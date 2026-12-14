@@ -121,8 +121,10 @@ def main():
         # a new learner starts at World 1, unit 1
         check(pg.locator(".hero h1").inner_text() == "להציג את עצמי", "home of a new learner: " + pg.locator(".hero h1").inner_text())
 
-        # every screen, no sideways scroll
-        for v in VIEWS:
+        # every screen, no sideways scroll: the fixed list, then every unit, tool, scene and mission of the build
+        dyn = pg.evaluate("""() => { const o = []; for (const u of window.UNITS) { o.push('unit-' + u.id, 'scene-' + u.id); for (const t of u.tools) o.push('tool-' + t.id); }
+            for (const m of Object.keys(window.MISSIONS)) o.push('mission-' + m); return o; }""")
+        for v in [x for x in VIEWS if x not in dyn] + dyn + ["unit-u3"]:
             pg.evaluate(f"location.hash='#{v}'")
             pg.wait_for_timeout(150)
             check(pg.locator("#view h1, #view .hero h1").count() > 0, f"{v}: no heading")
@@ -287,7 +289,7 @@ def main():
         pg.evaluate("location.hash='#map'")
         pg.wait_for_timeout(150)
         check(pg.locator(".world").count() == 7 and pg.locator(".herechip", has_text="אתה כאן").count() == 1, "map: worlds or 'you are here'")
-        check(pg.locator("a.unit.ready").count() == 4 and pg.locator(".unit.on").count() == 1, "map: built units or the current one")
+        check(pg.locator("a.unit.ready").count() == pg.evaluate("window.UNITS.length") and pg.locator(".unit.on").count() == 1, "map: built units or the current one")
         hp = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress'))")
         check(bool(hp.get("cu")), "placement did not choose a home unit")
         pg.evaluate("location.hash='#progress'")

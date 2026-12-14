@@ -570,7 +570,12 @@ details summary{cursor:pointer;color:var(--sky);font-size:14px;padding:8px 0;min
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-14c";
+const APP_VERSION="fq-2026-12-14d";
+/* ---- content_common.js ---- */
+/* Shared by every unit file. Loaded first. */
+window.FQ_CTX = {work:"עבודה",tech:"טכנולוגיה",travel:"טיולים",food:"אוכל",home:"בית ומשפחה",friends:"חברים",fun:"פנאי",feel:"רגשות",learn:"לימודים",daily:"יומיום"};
+window.UNITS = window.UNITS || [];
+
 /* ---- content_u1a.js ---- */
 /* World 1, unit 1: introducing yourself with be (am, is, are), questions and negatives with be. */
 window.UNITS = window.UNITS || [];
@@ -939,7 +944,7 @@ window.UNITS.push({
       {h:"איך מוסיפים את ה־s", p:[
         "ברוב הפעלים מוסיפים s: works, lives, likes, plays.",
         "אחרי s, sh, ch, x ו־o מוסיפים es: watches, finishes, teaches, goes, does.",
-        "עיצור ואחריו y: ה־y הופכת ל־ies: study ← studies, try ← tries. אבל תנועה ואחריה y: רק s: play ← plays, buy ← buys.",
+        "עיצור ואחריו y: ה־y הופכת ל־ies: study ← studies · try ← tries. אבל תנועה ואחריה y: רק s: play ← plays · buy ← buys.",
         "חריג אחד חשוב: have הופך ל־has: He has two kids.",
         "בהגייה הסיומת נשמעת s (works), z (lives) או ״איז״ אחרי ch, sh ו־s (watches, finishes)."
       ]},
@@ -1533,6 +1538,615 @@ window.UNITS.push({
   }
 });
 
+/* ---- content_u2a.js ---- */
+/* World 2, unit 1: what I did. Past simple: regular and irregular verbs, was / were, questions and negatives with did. */
+window.UNITS.push({
+  id: "u2a", world: 2, order: 1,
+  chapter: "עולם 2 · התמקמות",
+  title: "לספר מה עשיתי",
+  story: "יום שני בבוקר במשרד בניו יורק. מאיה, הקולגה, שואלת איך היה סוף השבוע, ואתה רוצה לספר לה: לאן הלכת, מה אכלתם, מה היה טוב ומה פחות. בסוף היחידה תספר סיפור קצר מההתחלה ועד הסוף, ותשאל אותה בחזרה.",
+  goals: [
+    "לספר מה עשית: I went to the beach. We had a great time.",
+    "להשתמש בפעלים הנפוצים בעבר בלי לחשוב: went, had, saw, made, got, took, bought",
+    "להשתמש ב־was ו־were: It was great. We weren't at home.",
+    "לשאול ולהגיד מה לא קרה: Did you see it? I didn't sleep well.",
+    "לספר סיפור קצר לפי הסדר: first, then, after that"
+  ],
+  coach: "World 2 (A2), unit 'What I did': past simple for finished events at a specific time (yesterday, last week, two days ago, in 2024), regular -ed (spelling and the three pronunciations /t/ /d/ /id/) and common irregular verbs (went, had, saw, made, got, took, bought, told, met, left), was / were, questions and negatives with did / didn't + base verb (Did you see…? I didn't sleep), was / were questions without did, wh-questions (What did you do? Where did you go?), subject questions without did (What happened? Who called?), short answers, and sequencing (first, then, after that). Typical Hebrew-speaker errors: a present verb with a past time word (I go yesterday), regularized irregulars (goed, buyed), double past (Did you went? I didn't saw), 'before two years' instead of two years ago, 'in the last week' for last week, 'It was to me' for I had, 'Where did you born?'.",
+  ctx: window.FQ_CTX,
+  mission: "w2",
+  tools: [
+  {
+    id: "pst",
+    name: "מה עשיתי: עבר פשוט",
+    tag: "I went / I worked / It was",
+    goal: "לספר על משהו שקרה ונגמר, בזמן מסוים בעבר.",
+    time: "past",
+    train: [["I","subj","מי"],["went","v2","צורת עבר"],["to the beach","rest","השאר"],["yesterday","time","זמן מוגדר"]],
+    hint: ["קרה ונגמר, ויש זמן בעבר (yesterday, last week, ago, in 2024)? צורת העבר של הפועל: I went, I worked","פועל רגיל: מוסיפים ed. חריג: צורה משלו (go ← went · have ← had · see ← saw)","be בעבר: was עם I, he, she, it; were עם you, we, they","״היה לי״ = I had. ״היה קר״ = It was cold"],
+    dis: ["go","was","did","have"],
+    chunks: [
+      {e:"I went to …", h:"הלכתי / נסעתי ל…"},
+      {e:"I had a great time.", h:"נהניתי מאוד.", n:"״היה לי״ = I had."},
+      {e:"It was …", h:"זה היה … / היה …", n:"It was cold. It was amazing."},
+      {e:"yesterday / last night / last week", h:"אתמול / אתמול בלילה / בשבוע שעבר", n:"last בלי the ובלי in."},
+      {e:"… ago", h:"לפני … (מעכשיו)", n:"two days ago: המשך ואחריו ago."},
+      {e:"First, … Then, … After that, …", h:"קודם … אחר כך … אחרי זה …"},
+      {e:"When I was a kid, …", h:"כשהייתי ילד, …"},
+      {e:"We were …", h:"היינו …"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "צורת העבר מספרת על משהו שקרה ונגמר, בזמן מסוים בעבר: אתמול, בשבוע שעבר, ב־2019, לפני שעתיים. I went to the beach yesterday. She called me last night.",
+        "בספרים קוראים לזה past simple. ברכבת זה הכי פשוט שיש: מי שעושה, ואחריו הפועל בצורת עבר. בלי קרונות לפני הפועל.",
+        "ההבדל מהעברית קטן: בעברית ״הלכתי״, ״הלכנו״, ״הלכה״ משתנים לפי מי שעושה. באנגלית צורת העבר זהה לכולם: I went, she went, they went."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§Subject + past verb (V2) + the rest",
+        "אין כאן s, ואין am, is או are: I worked, she worked, they worked.",
+        "לפועל יש שתי אפשרויות: פועל רגיל, שמוסיפים לו ed, או פועל חריג, שיש לו צורת עבר משלו."
+      ]},
+      {h:"פעלים רגילים: ed", p:[
+        "ברוב הפעלים מוסיפים ed: work ← worked · visit ← visited · call ← called.",
+        "פועל שנגמר ב־e: מוסיפים רק d: live ← lived · like ← liked.",
+        "עיצור ואחריו y: ה־y הופכת ל־ied: study ← studied · try ← tried. אבל תנועה ואחריה y: רק ed: play ← played.",
+        "מילה קצרה שנגמרת בתנועה אחת ועיצור אחד: מכפילים את העיצור: stop ← stopped · plan ← planned.",
+        "בהגייה יש שלושה צלילים: t אחרי צליל אטום (worked נשמע ״וורקט״, watched), d (lived, played), ו״איד״ רק אחרי t ו־d (visited, needed). worked זו הברה אחת, לא ״וורקד״ ולא ״וורקֶד״."
+      ]},
+      {h:"פעלים חריגים", p:[
+        "לכמה עשרות פעלים נפוצים יש צורת עבר משלהם. אלה הנפוצים ביותר: go ← went · have ← had · see ← saw · eat ← ate · do ← did · make ← made · get ← got · take ← took · come ← came · buy ← bought · say ← said · tell ← told · think ← thought · find ← found · give ← gave · know ← knew · leave ← left · meet ← met · pay ← paid · sleep ← slept · lose ← lost · send ← sent · feel ← felt · forget ← forgot.",
+        "לא צריך לשנן אותם ברשימה. הם חוזרים שוב ושוב בדוגמאות ובתרגול, ובעולם 3 הם מסודרים במשפחות שחוזרות על עצמן.",
+        "יש פעלים שצורת העבר שלהם זהה לבסיס: cost, put, cut, hit, let. The tickets cost 200 shekels."
+      ]},
+      {h:"be בעבר: was ו־were", p:[
+        "I, he, she, it: was. you, we, they: were. I was tired. The movie was great. We were at home.",
+        "״היה״ בעברית מתורגם לפי המשמעות: It was cold (היה קר: מזג אוויר). I had a great day (היה לי יום נהדר: ״היה לי״ = I had). There was a problem (הייתה בעיה: משהו היה קיים).",
+        "It was to me או There was to me לא קיימים באנגלית."
+      ]},
+      {h:"מילות זמן בעבר", p:[
+        "yesterday (אתמול), last night (אתמול בלילה), last week, last year, last summer: last בלי the ובלי in.",
+        "two days ago (לפני יומיים): המשך הזמן, ואחריו ago. ago נמדד מעכשיו. before two days שגוי.",
+        "in 2019, in May, on Monday, at nine, when I was a kid.",
+        "שים לב: in the last week פירושו ״בשבוע האחרון, עד עכשיו״, וזה כבר שייך ל־have (עולם 3). ״בשבוע שעבר״ הוא last week."
+      ]},
+      {h:"לספר סיפור לפי הסדר", p:[
+        "סיפור בעבר הוא רצף של משפטים קצרים, לפי סדר האירועים: First, we had breakfast. Then, we went to the museum. After that, we ate lunch by the river. Finally, we took a taxi home.",
+        "המילים first, then, after that, later, finally עוזרות לשומע לעקוב, ונותנות לך שנייה לחשוב על המשפט הבא."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית אין פעלים חריגים: כל פועל מתנהג לפי הבניין שלו. באנגלית צריך להכיר את החריגים, ולכן יוצא goed, buyed, eated, כמו אצל ילדים דוברי אנגלית.",
+        "טעות נוספת: להשאיר את הפועל בהווה ולסמוך על מילת הזמן: I go to the beach yesterday. דובר אנגלית יבין, אבל המשפט צורם: הפועל אומר הווה, ו־yesterday אומר עבר.",
+        "I buyed נשמע ילדותי. Yesterday I was go נשמע שבור. I go yesterday מובן אבל לא נכון."
+      ]}
+    ],
+    bridges: [
+      {h:"הלכתי לים אתמול", e:"I went to the beach yesterday.", n:"went: go בעבר"},
+      {h:"היה לי יום טוב", e:"I had a good day.", n:"״היה לי״ = I had"},
+      {h:"היה קר", e:"It was cold.", n:"It + was"},
+      {h:"לפני שבועיים", e:"two weeks ago", n:"ago אחרי המשך"},
+      {h:"בשבוע שעבר", e:"last week", n:"בלי the ובלי in"},
+      {h:"כשהייתי ילד", e:"when I was a kid", n:"was עם I"},
+      {h:"נהניתי", e:"I had a great time.", n:"לא I enjoyed (בלי משהו אחריו)"}
+    ],
+    pairs: [
+      {a:["I work from home.","אני עובד מהבית (בדרך כלל)."], b:["I worked from home yesterday.","עבדתי מהבית אתמול."], w:"הפועל לבד מתאר שגרה. עם ed הוא מספר על משהו שקרה ונגמר בזמן מסוים."},
+      {a:["I have a car.","יש לי רכב."], b:["I had a car.","היה לי רכב (ועכשיו כבר אין)."], w:"have בהווה: יש לי עכשיו. had: היה לי פעם, וזה כבר נגמר."},
+      {a:["It was cold.","היה קר (מזג האוויר)."], b:["I was cold.","היה לי קר."], w:"It was מתאר את מזג האוויר או את המקום. I was מתאר מה הרגשת."},
+      {a:["I left two hours ago.","יצאתי לפני שעתיים."], b:["I left after two hours.","יצאתי אחרי שעתיים."], w:"ago נמדד מעכשיו: לפני שעתיים מהרגע הזה. after נמדד מנקודה אחרת בסיפור: אחרי שעתיים שם."}
+    ],
+    examples: [
+      {e:"I went to the beach yesterday.", h:"הלכתי לים אתמול.", c:"fun", n:"go ← went."},
+      {e:"We had a great weekend.", h:"היה לנו סוף שבוע נהדר.", c:"fun", n:"״היה לנו״ = we had."},
+      {e:"She called me last night.", h:"היא התקשרה אליי אתמול בלילה.", c:"friends"},
+      {e:"I worked from home on Monday.", h:"עבדתי מהבית ביום שני.", c:"work", n:"worked נשמע ״וורקט״, הברה אחת."},
+      {e:"It was really cold.", h:"היה ממש קר.", c:"daily"},
+      {e:"They moved to Haifa two years ago.", h:"הם עברו לחיפה לפני שנתיים.", c:"home", n:"ago אחרי המשך הזמן."},
+      {e:"I saw a great movie last week.", h:"ראיתי סרט מעולה בשבוע שעבר.", c:"fun", n:"see ← saw."},
+      {e:"He bought a new phone.", h:"הוא קנה טלפון חדש.", c:"tech", n:"buy ← bought."},
+      {e:"We ate at a new restaurant.", h:"אכלנו במסעדה חדשה.", c:"food", n:"eat ← ate."},
+      {e:"I was tired after work.", h:"הייתי עייף אחרי העבודה.", c:"feel"},
+      {e:"The kids were at school.", h:"הילדים היו בבית הספר.", c:"home"},
+      {e:"She studied English in London.", h:"היא למדה אנגלית בלונדון.", c:"learn", n:"study ← studied."},
+      {e:"I met my wife at university.", h:"הכרתי את אשתי באוניברסיטה.", c:"friends", n:"״הכרתי״ במובן ״פגשתי לראשונה״ = met."},
+      {e:"The meeting started at nine.", h:"הישיבה התחילה בתשע.", c:"work"},
+      {e:"I forgot my keys at home.", h:"שכחתי את המפתחות בבית.", c:"daily", n:"forget ← forgot."},
+      {e:"We stayed at a small hotel.", h:"התאכסנו במלון קטן.", c:"travel"},
+      {e:"I lost my wallet on the train.", h:"איבדתי את הארנק ברכבת.", c:"travel", n:"lose ← lost."},
+      {e:"He told me a funny story.", h:"הוא סיפר לי סיפור מצחיק.", c:"friends", n:"tell ← told."},
+      {e:"I cooked dinner for my family.", h:"בישלתי ארוחת ערב למשפחה שלי.", c:"food"},
+      {e:"My parents visited us last Saturday.", h:"ההורים שלי ביקרו אותנו בשבת שעברה.", c:"home", n:"visited: אחרי t, הסיומת נשמעת ״איד״."},
+      {e:"The app crashed this morning.", h:"האפליקציה קרסה הבוקר.", c:"tech", n:"הבוקר כבר נגמר, ולכן עבר."},
+      {e:"I felt much better the next day.", h:"הרגשתי הרבה יותר טוב למחרת.", c:"feel", n:"feel ← felt."},
+      {e:"We took a taxi to the airport.", h:"לקחנו מונית לשדה התעופה.", c:"travel", n:"take ← took."},
+      {e:"She sent me the file an hour ago.", h:"היא שלחה לי את הקובץ לפני שעה.", c:"work", n:"send ← sent."},
+      {e:"When I was a kid, I played football every day.", h:"כשהייתי ילד, שיחקתי כדורגל כל יום.", c:"fun", n:"הרגל שהיה ונגמר: עדיין עבר."},
+      {e:"I finished the course in 2024.", h:"סיימתי את הקורס ב־2024.", c:"learn"},
+      {e:"First, we had breakfast. Then, we went to the museum.", h:"קודם אכלנו ארוחת בוקר. אחר כך הלכנו למוזיאון.", c:"travel"},
+      {e:"The tickets cost 200 shekels.", h:"הכרטיסים עלו 200 שקל.", c:"fun", n:"cost בעבר נשאר cost."},
+      {e:"I learned a lot from this project.", h:"למדתי הרבה מהפרויקט הזה.", c:"learn"},
+      {e:"He was late again yesterday.", h:"הוא איחר שוב אתמול.", c:"work", n:"״איחר״ = was late."},
+      {e:"I fixed the bug last night.", h:"תיקנתי את הבאג אתמול בלילה.", c:"tech"},
+      {e:"It rained all day.", h:"ירד גשם כל היום.", c:"daily"}
+    ]
+  },
+  {
+    id: "pstq",
+    name: "שאלות ושלילה בעבר",
+    tag: "Did you…? / I didn't… / Was it…?",
+    goal: "לשאול מה קרה, ולהגיד מה לא קרה.",
+    time: "past",
+    train: [["Did","do","did קפץ קדימה"],["you","subj","מי"],["see","v","פועל בבסיס"],["the game?","rest","השאר"]],
+    hint: ["שאלה או שלילה עם פועל רגיל בעבר: did או didn't, והפועל אחריו בבסיס: Did you go? I didn't see","did כבר אומר ״עבר״, ולכן הפועל לא בעבר: Did you see, לא Did you saw","עם was ו־were אין did: Was it good? I wasn't at home","שאלה על מי שעושה (What happened? Who called?): בלי did"],
+    dis: ["went","saw","was","does"],
+    chunks: [
+      {e:"Did you …?", h:"…ת? (שאלה בעבר)"},
+      {e:"I didn't …", h:"לא …תי"},
+      {e:"What did you do …?", h:"מה עשית …?"},
+      {e:"Where did you go?", h:"לאן הלכת / נסעת?"},
+      {e:"How was …?", h:"איך היה …?", n:"בלי did, כי was."},
+      {e:"Was it …? / Were you …?", h:"זה היה …? / היית …?"},
+      {e:"Yes, I did. / No, I didn't.", h:"כן. / לא."},
+      {e:"What happened?", h:"מה קרה?", n:"בלי did."}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "כך שואלים מה קרה, ומספרים מה לא קרה, בעבר: Did you see the game? I didn't sleep well. Was it expensive?"
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§Did + subject + base verb + the rest?",
+        "§Subject + didn't + base verb + the rest",
+        "זה בדיוק כמו do ו־does בהווה, רק עם did. did מתאים לכל מי שעושה: Did you, Did she, Did they. didn't הוא קיצור של did not."
+      ]},
+      {h:"did לוקח את העבר", p:[
+        "זוכר את הכלל של ה־s? רק מילה אחת במשפט מסמנת אותו. אותו דבר כאן: רק מילה אחת מסמנת עבר.",
+        "בשאלה ובשלילה, did כבר אומר ״עבר״, ולכן הפועל חוזר לבסיס: Did you go? (לא Did you went?). I didn't see him (לא I didn't saw him).",
+        "Did you went זה כמו לומר ״עבר״ פעמיים, ודובר אנגלית שומע את זה מיד."
+      ]},
+      {h:"was ו־were: בלי did", p:[
+        "עם be הכלל לא משתנה בעבר: be קופץ קדימה בשאלה ומקבל not בשלילה, בלי did.",
+        "Was it good? Were you at home? It wasn't expensive. We weren't ready.",
+        "Did it was? ו־Did you were? שגויים. מבחן: יש בחיוב was או were? אז בשאלה הם קופצים. יש פועל אחר? אז did."
+      ]},
+      {h:"שאלות מידע", p:[
+        "מילת שאלה, ואחריה did, מי שעושה והפועל בבסיס: What did you do yesterday? Where did you go? When did it start? Who did you meet?",
+        "עם be: How was the trip? Where were you? (בלי did).",
+        "שאלה על מי שעושה, בלי did: What happened? Who called? Who told you? כאן מילת השאלה היא מי שעושה, והפועל בעבר."
+      ]},
+      {h:"תשובות קצרות", p:[
+        "Did you like it? Yes, I did. או No, I didn't. Was it far? Yes, it was. או No, it wasn't.",
+        "לא חוזרים על הפועל: לא Yes, I liked."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית ״ראית את המשחק?״ זה אותו משפט כמו ״ראית את המשחק״, עם מנגינה של שאלה. לכן הראש לא מחפש did, ויוצא You saw the game? או Did you saw.",
+        "עוד טעות: ״נולדתי״ בעברית הוא פועל, ובאנגלית זה be born: I was born, Where were you born? ולא Where did you born?"
+      ]},
+      {h:"מה דובר אנגלית שומע", p:[
+        "Did you went?: טעות ברורה, עבר כפול.",
+        "Where you went?: מובן, נשמע כמו אנגלית שבורה.",
+        "What did happen?: נשמע כמו הדגשה מוזרה (״אז מה כן קרה?״). השאלה הרגילה: What happened?"
+      ]}
+    ],
+    bridges: [
+      {h:"ראית את המשחק?", e:"Did you see the game?", n:"did, ו־see בבסיס"},
+      {h:"לא ישנתי טוב", e:"I didn't sleep well.", n:"didn't + בסיס"},
+      {h:"מה עשית בסוף השבוע?", e:"What did you do on the weekend?", n:"שני do: did הוא הקרון"},
+      {h:"איך היה?", e:"How was it?", n:"בלי did, כי was"},
+      {h:"זה היה יקר?", e:"Was it expensive?", n:"was קפץ קדימה"},
+      {h:"מה קרה?", e:"What happened?", n:"what הוא מי שעושה: בלי did"},
+      {h:"איפה נולדת?", e:"Where were you born?", n:"be born"}
+    ],
+    pairs: [
+      {a:["Did you like it?","אהבת את זה? (אז, בפעם ההיא)"], b:["Do you like it?","אתה אוהב את זה? (עכשיו, באופן כללי)"], w:"did שואל על חוויה שהייתה ונגמרה. do שואל על טעם קבוע."},
+      {a:["What happened?","מה קרה?"], b:["What did you do?","מה עשית?"], w:"בלי did, what הוא מי שעושה: מה קרה. עם did, you הוא מי שעושה: מה אתה עשית."},
+      {a:["Was it good?","זה היה טוב?"], b:["Did it go well?","זה עבר טוב?"], w:"good הוא תיאור, ולכן was. go הוא פועל, ולכן did. שתי השאלות שואלות בערך אותו דבר."},
+      {a:["I didn't see him.","לא ראיתי אותו (בפעם מסוימת)."], b:["I haven't seen him.","לא ראיתי אותו (עד עכשיו)."], w:"didn't מדבר על זמן מסוים שנגמר. haven't מסתכל על כל הזמן עד הרגע הזה, ונלמד אותו בעולם 3."}
+    ],
+    examples: [
+      {e:"Did you see the game last night?", h:"ראית את המשחק אתמול בלילה?", c:"fun"},
+      {e:"I didn't sleep well.", h:"לא ישנתי טוב.", c:"feel"},
+      {e:"What did you do on the weekend?", h:"מה עשית בסוף השבוע?", c:"fun"},
+      {e:"Where did you go on vacation?", h:"לאן נסעת בחופשה?", c:"travel"},
+      {e:"How was your trip?", h:"איך היה הטיול שלך?", c:"travel", n:"How + was, בלי did."},
+      {e:"Was it expensive?", h:"זה היה יקר?", c:"food"},
+      {e:"Were you at home yesterday?", h:"היית בבית אתמול?", c:"home"},
+      {e:"She didn't come to the meeting.", h:"היא לא באה לישיבה.", c:"work"},
+      {e:"We didn't have time.", h:"לא היה לנו זמן.", c:"daily", n:"״לא היה לנו״ = we didn't have."},
+      {e:"Did he call you back?", h:"הוא חזר אליך (בטלפון)?", c:"friends", n:"call back = לחזור למישהו בטלפון."},
+      {e:"When did you start this job?", h:"מתי התחלת את העבודה הזאת?", c:"work"},
+      {e:"I didn't know that.", h:"לא ידעתי את זה.", c:"learn"},
+      {e:"It wasn't my fault.", h:"זה לא היה באשמתי.", c:"feel"},
+      {e:"They weren't ready.", h:"הם לא היו מוכנים.", c:"work"},
+      {e:"What happened?", h:"מה קרה?", c:"daily", n:"what הוא מי שעושה: בלי did."},
+      {e:"Who told you?", h:"מי סיפר לך?", c:"friends", n:"who הוא מי שעושה: בלי did."},
+      {e:"Did you like the food?", h:"אהבת את האוכל?", c:"food"},
+      {e:"Yes, I did.", h:"כן. (תשובה לשאלה Did you like it?)", c:"daily", n:"לא Yes, I liked."},
+      {e:"No, she didn't.", h:"לא. (תשובה לשאלה Did she call?)", c:"friends"},
+      {e:"Why didn't you tell me?", h:"למה לא סיפרת לי?", c:"friends"},
+      {e:"How did you find this place?", h:"איך מצאת את המקום הזה?", c:"travel"},
+      {e:"I didn't understand the question.", h:"לא הבנתי את השאלה.", c:"learn"},
+      {e:"Did the update work?", h:"העדכון עבד?", c:"tech"},
+      {e:"The app didn't save my changes.", h:"האפליקציה לא שמרה את השינויים שלי.", c:"tech"},
+      {e:"How long did it take?", h:"כמה זמן זה לקח?", c:"daily"},
+      {e:"Did you have a good time?", h:"נהנית?", c:"fun", n:"״נהנית?״ באנגלית: Did you have a good time?"},
+      {e:"We didn't eat out last week.", h:"לא אכלנו בחוץ בשבוע שעבר.", c:"food"},
+      {e:"Was the hotel nice?", h:"המלון היה נחמד?", c:"travel"},
+      {e:"Where were you born?", h:"איפה נולדת?", c:"home", n:"״נולדתי״ = I was born, עם be."},
+      {e:"I wasn't sure, so I didn't say anything.", h:"לא הייתי בטוח, אז לא אמרתי כלום.", c:"feel", n:"wasn't עם be (sure), didn't עם פועל (say)."},
+      {e:"What did your manager say?", h:"מה המנהל שלך אמר?", c:"work"},
+      {e:"Did you get my message?", h:"קיבלת את ההודעה שלי?", c:"tech"}
+    ]
+  }
+  ],
+  traps: [
+    {t:"pst", h:"הלכתי לים אתמול.", w:"I go to the beach yesterday.", o:["I went to the beach yesterday.","I go to the beach yesterday.","I goed to the beach yesterday."],
+     y:"כשמספרים על משהו שקרה ונגמר אתמול, הפועל עצמו עובר לעבר: went. בעברית הפועל משתנה ממילא (״הלכתי״), אבל כשמתרגמים מהר, הראש לפעמים משאיר את go וסומך על yesterday. דובר אנגלית יבין, אבל ישמע סתירה: הפועל בהווה והזמן בעבר. goed לא קיים: go הוא פועל חריג, וצורת העבר שלו היא went."},
+    {t:"pst", h:"היה לי יום ארוך.", w:"It was to me a long day.", o:["I had a long day.","It was to me a long day.","There was to me a long day."],
+     y:"״היה לי״ באנגלית הוא I had, עבר של I have (״יש לי״). It was to me ו־There was to me הם תרגום מילה במילה מעברית, ולא קיימים באנגלית. דובר אנגלית יבין אולי, אבל יתקשה. אותו כלל בהווה: ״יש לי״ = I have, ובעבר: ״היה לי״ = I had."},
+    {t:"pst", h:"קניתי טלפון חדש.", w:"I buyed a new phone.", o:["I bought a new phone.","I buyed a new phone.","I was buy a new phone."],
+     y:"buy הוא פועל חריג, וצורת העבר שלו היא bought (נשמע ״בוֹט״). buyed נשמע כמו ילד שעוד לומד לדבר, כי הוא מוסיף ed לפועל שאין לו ed. I was buy שגוי כי was לא בא לפני פועל רגיל. אותה משפחה של צלילים: think ← thought · bring ← brought."},
+    {t:"pst", h:"הם עברו דירה לפני שנתיים.", w:"They moved before two years.", o:["They moved two years ago.","They moved before two years.","They moved ago two years."],
+     y:"״לפני שנתיים״ (מעכשיו) באנגלית: two years ago. קודם המשך הזמן, ואחריו ago. before two years הוא תרגום מילה במילה, ונשמע לדובר אנגלית כמו ״לפני שעברו שנתיים״, שזו משמעות אחרת. ago two years הוא הסדר ההפוך, וגם הוא שגוי."},
+    {t:"pst", h:"בשבוע שעבר הייתי בחיפה.", w:"In the last week I was in Haifa.", o:["Last week I was in Haifa.","In the last week I was in Haifa.","The last week I was in Haifa."],
+     y:"״בשבוע שעבר״ באנגלית: last week, בלי in ובלי the. in the last week פירושו ״במהלך השבוע האחרון, עד עכשיו״, וזו משמעות אחרת, שבאה בדרך כלל עם have (עולם 3). the last week לבד נשמע כמו ״השבוע האחרון (של משהו)״."},
+    {t:"pst", h:"הייתי עייף.", w:"I were tired.", o:["I was tired.","I were tired.","I tired."],
+     y:"be בעבר: was עם I, he, she, it, ו־were עם you, we, they. לכן I was tired. I were נשמע כמו טעות ברורה (הוא נכון רק במשפטי דמיון כמו If I were you, בעולם 3). I tired חסר את be: tired הוא תיאור, ותיאור צריך be."},
+    {t:"pst", h:"אתמול עבדתי מהבית.", w:"Yesterday I was work from home.", o:["Yesterday I worked from home.","Yesterday I was work from home.","Yesterday I work from home."],
+     y:"בעבר פשוט הפועל עצמו מקבל ed: worked. was לא בא לפני פועל רגיל, בדיוק כמו ש־am לא בא לפני פועל בהווה (I am work). I work נשאר בהווה, ולכן סותר את yesterday. worked נשמע ״וורקט״, הברה אחת."},
+    {t:"pstq", h:"ראית את המשחק?", w:"Did you saw the game?", o:["Did you see the game?","Did you saw the game?","Do you saw the game?"],
+     y:"did כבר מסמן שזו שאלה בעבר, ולכן הפועל אחריו חוזר לבסיס: see. Did you saw אומר ״עבר״ פעמיים, ודובר אנגלית מזהה את זה מיד. זה אותו כלל כמו ה־s: רק מילה אחת במשפט מקבלת את הסימן. Do you saw מערבב הווה ועבר."},
+    {t:"pstq", h:"לא ישנתי טוב.", w:"I didn't slept well.", o:["I didn't sleep well.","I didn't slept well.","I not slept well."],
+     y:"אחרי didn't הפועל בבסיס, כי did כבר נושא את העבר: I didn't sleep. slept אחרי didn't זה עבר כפול. I not slept חסר את הקרון: כדי ש־not ייכנס, צריך קרון, וכשאין be, הקרון הוא did."},
+    {t:"pstq", h:"לאן נסעת?", w:"Where you went?", o:["Where did you go?","Where you went?","Where did you went?"],
+     y:"שאלה בעבר עם פועל רגיל: מילת השאלה, אחריה did, מי שעושה, והפועל בבסיס: Where did you go? Where you went הוא סדר של עברית ונשמע שבור. Where did you went אומר עבר פעמיים. ״לאן״ באנגלית הוא Where."},
+    {t:"pstq", h:"זה היה יקר?", w:"Did it was expensive?", o:["Was it expensive?","Did it was expensive?","Did it be expensive?"],
+     y:"expensive הוא תיאור, ולכן המשפט בנוי עם be: It was expensive. בשאלה, was עצמו קופץ קדימה: Was it expensive? did לא בא עם be, לא בהווה ולא בעבר. Did it be שגוי מאותה סיבה."},
+    {t:"pstq", h:"מה קרה?", w:"What did happen?", o:["What happened?","What did happen?","What was happen?"],
+     y:"כאן what הוא מי שעושה (מה קרה), ולכן אין did, והפועל בעבר: What happened? What did happen נשמע כמו הדגשה (״אז מה כן קרה?״) ולא כמו שאלה רגילה. What was happen שגוי כי was לא בא לפני פועל רגיל."},
+    {t:"pstq", h:"לא היה לנו זמן.", w:"There wasn't to us time.", o:["We didn't have time.","There wasn't to us time.","We didn't had time."],
+     y:"״לא היה לנו״ היא השלילה של We had: We didn't have time. There wasn't to us הוא תרגום מילה במילה ולא קיים באנגלית. We didn't had שגוי כי אחרי didn't הפועל בבסיס: have."},
+    {t:"pstq", h:"איפה נולדת?", w:"Where did you born?", o:["Where were you born?","Where did you born?","Where you were born?"],
+     y:"״להיוולד״ באנגלית הוא be born, ולכן ״נולדתי״ הוא I was born, והשאלה: Where were you born? were קופץ קדימה, כמו בכל שאלה עם be. Where did you born שגוי כי born הוא לא פועל שעומד לבד. Where you were born הוא סדר של משפט רגיל, לא של שאלה."}
+  ],
+  choose: [
+    {t:"pst", s:"I ___ to Eilat last summer.", o:["went","go","goed"], y:"התשובה: went. last summer הוא זמן שנגמר, ולכן עבר. go הוא פועל חריג, וצורת העבר שלו היא went. go נשאר בהווה, ו־goed לא קיים."},
+    {t:"pst", s:"We ___ a great time at the party.", o:["had","have","haved"], y:"התשובה: had. ״נהנינו״ באנגלית: We had a great time. had היא צורת העבר של have. have נשאר בהווה, ו־haved לא קיים."},
+    {t:"pst", s:"It ___ really hot yesterday.", o:["was","were","is"], y:"התשובה: was. yesterday מסמן עבר, ועם it משתמשים ב־was. were מתאים ל־you, we, they, ו־is הוא הווה."},
+    {t:"pst", s:"She ___ me an hour ago.", o:["called","calls","was call"], y:"התשובה: called. an hour ago (לפני שעה) מסמן עבר, ו־call הוא פועל רגיל, ולכן מוסיפים ed. calls הוא הווה, ו־was call שגוי כי was לא בא לפני פועל רגיל."},
+    {t:"pst", s:"They ___ to Haifa in 2020.", o:["moved","move","moving"], y:"התשובה: moved. in 2020 היא שנה בעבר, ו־move פועל רגיל: מוסיפים d (כי הוא נגמר ב־e). move הוא הווה, ו־moving לבד חסר be ולא מתאים לאירוע שנגמר."},
+    {t:"pst", s:"I ___ my keys this morning.", o:["lost","losed","lose"], y:"התשובה: lost. הבוקר כבר נגמר, ולכן עבר. lose הוא פועל חריג: lose ← lost. losed לא קיים, ו־lose הוא הווה."},
+    {t:"pst", s:"We ___ at home all day.", o:["were","was","did"], y:"התשובה: were. at home הוא מקום ולא פעולה, ולכן be. עם we, be בעבר הוא were. was מתאים ל־I, he, she, it, ו־did לא בא לפני מקום."},
+    {t:"pstq", s:"___ you see the game last night?", o:["Did","Do","Were"], y:"התשובה: Did. השאלה על אתמול בלילה, ולכן עבר, ו־see הוא פועל, ולכן did קופץ קדימה. Do הוא הווה, ו־Were לא בא לפני פועל רגיל."},
+    {t:"pstq", s:"I didn't ___ well last night.", o:["sleep","slept","sleeping"], y:"התשובה: sleep. אחרי didn't הפועל בבסיס, כי did כבר נושא את העבר. slept אחרי didn't זה עבר כפול, ו־sleeping לא בא אחרי didn't."},
+    {t:"pstq", s:"Where ___ you go last night?", o:["did","were","do"], y:"התשובה: did. go הוא פועל, last night מסמן עבר, ולכן did אחרי מילת השאלה. were לא בא לפני פועל רגיל, ו־do הוא הווה."},
+    {t:"pstq", s:"___ it expensive?", o:["Was","Did","Were"], y:"התשובה: Was. expensive הוא תיאור, ולכן be, ועם it, be בעבר הוא was. Did לא בא עם תיאור, ו־Were מתאים ל־you, we, they."},
+    {t:"pstq", s:"What ___ at the meeting?", o:["happened","did happen","was happen"], y:"התשובה: happened. what הוא מי שעושה (מה קרה), ולכן אין did, והפועל בעבר. did happen נשמע כמו הדגשה מוזרה, ו־was happen שגוי כי was לא בא לפני פועל רגיל."},
+    {t:"pstq", s:"She ___ come to the party.", o:["didn't","wasn't","don't"], y:"התשובה: didn't. come הוא פועל, ולכן השלילה בעבר היא didn't, והפועל בבסיס. wasn't בא עם תיאור או מקום, ו־don't הוא הווה ולא מתאים ל־she."},
+    {t:"pstq", s:"___ you at home last night?", o:["Were","Did","Was"], y:"התשובה: Were. at home הוא מקום, ולכן be, ועם you, be בעבר הוא were. Did לא בא לפני מקום, ו־Was מתאים ל־I, he, she, it."}
+  ],
+  meaning: [
+    {t:"pst", e:"I had a great time.", o:["נהניתי מאוד","הייתה לי שעה טובה","היה לי זמן פנוי"], y:"I had a great time הוא הביטוי הרגיל ל״נהניתי מאוד״. time כאן פירושו ״חוויה״, לא ״שעה״. ״היה לי זמן פנוי״ הוא I had free time."},
+    {t:"pst", e:"They moved two years ago.", o:["הם עברו דירה לפני שנתיים","הם יעברו בעוד שנתיים","הם גרים שם שנתיים"], y:"moved הוא עבר, ו־ago פירושו ״לפני״, נמדד מעכשיו. ״בעוד שנתיים״ הוא in two years, ו״גרים שם שנתיים״ הוא They've lived there for two years."},
+    {t:"pst", e:"I was cold.", o:["היה לי קר","היה קר בחוץ","הייתי מצונן"], y:"I was cold מתאר מה הרגשת: היה לך קר. מזג האוויר הוא It was cold, ו״הייתי מצונן״ הוא I had a cold."},
+    {t:"pst", e:"She left an hour ago.", o:["היא יצאה לפני שעה","היא יצאה אחרי שעה","היא תצא בעוד שעה"], y:"left הוא עבר של leave (לצאת, לעזוב), ו־ago פירושו לפני, מעכשיו. ״אחרי שעה״ הוא after an hour, ו״בעוד שעה״ הוא in an hour."},
+    {t:"pstq", e:"Did you have a good time?", o:["נהנית?","היה לך זמן?","השעה הייתה טובה?"], y:"Did you have a good time? היא הדרך הרגילה לשאול ״נהנית?״. ״היה לך זמן?״ הוא Did you have time? בלי good."},
+    {t:"pstq", e:"What happened?", o:["מה קרה?","מה עשית?","מה יקרה?"], y:"happened הוא עבר של happen (לקרות), ואין did כי what הוא מי שעושה. ״מה עשית?״ הוא What did you do? ו״מה יקרה?״ הוא What will happen?"},
+    {t:"pstq", e:"Where were you born?", o:["איפה נולדת?","איפה גדלת?","איפה היית?"], y:"be born פירושו ״להיוולד״, ולכן Where were you born? = איפה נולדת. ״איפה גדלת?״ הוא Where did you grow up? ו״איפה היית?״ הוא Where were you?"},
+    {t:"pstq", e:"Why didn't you tell me?", o:["למה לא סיפרת לי?","למה אתה לא מספר לי?","למה סיפרת לי?"], y:"didn't הוא שלילה בעבר, ולכן ״למה לא סיפרת לי?״. ״למה אתה לא מספר לי?״ הוא Why don't you tell me? בהווה, ו״למה סיפרת לי?״ הוא Why did you tell me?"}
+  ],
+  scene: {
+    who: "Maya · coworker, Monday morning",
+    intro: "ענה למאיה כמו שאתה יכול עכשיו, גם אם לא בטוח. אין ציון. בסוף היחידה תשווה.",
+    after: "שים לב לתשובות לדוגמה: הפועל בצורת עבר (went, had, got), was ו־were לתיאור, ו־didn't עם פועל בבסיס.",
+    q: [
+      {e:"Hey! How was your weekend?", h:"ספר איך היה סוף השבוע.", m:"It was great, thanks. / It was nice and quiet."},
+      {e:"What did you do?", h:"ספר מה עשית.", m:"I went to the beach with my family."},
+      {e:"Oh, nice! Was it crowded?", h:"ענה אם היה עמוס.", m:"No, it wasn't. It was quiet."},
+      {e:"Did you eat anything good?", h:"ספר מה אכלתם.", m:"Yes, we did. We had fish at a small restaurant."},
+      {e:"What time did you get home?", h:"ספר מתי חזרתם הביתה.", m:"We got home at about eight."},
+      {e:"And did you watch the game on Saturday?", h:"ענה אם ראית את המשחק, ולמה.", m:"No, I didn't. I was too tired."}
+    ]
+  }
+});
+
+/* ---- content_u2b.js ---- */
+/* World 2, unit 2: what's happening now. Present continuous (be + -ing), and choosing between it and the present simple. */
+window.UNITS.push({
+  id: "u2b", world: 2, order: 2,
+  chapter: "עולם 2 · התמקמות",
+  title: "מה קורה עכשיו",
+  story: "בן, חבר מלונדון, מתקשר אליך בשיחת וידאו. הוא שומע רעש ושואל מה אתה עושה, איפה כולם, ומה קורה אצלך בתקופה הזאת. בסוף היחידה תתאר מה קורה סביבך ברגע הזה, ותבחר בלי לחשוב בין ״עכשיו״ לבין ״בדרך כלל״.",
+  goals: [
+    "לתאר מה קורה ממש עכשיו: I'm cooking. It's raining. The kids are sleeping.",
+    "לספר מה קורה בתקופה הזאת: I'm learning English these days.",
+    "לשאול ולהגיד מה לא קורה: Are you listening? She isn't coming.",
+    "לבחור בין I work לבין I'm working לפי המשמעות",
+    "לזהות פעלים של מצב שלא באים עם ing: I know, I need, I understand"
+  ],
+  coach: "World 2 (A2), unit 'What's happening now': present continuous (am / is / are + -ing) for actions in progress now and for temporary situations (I'm working from home this week; I'm learning English these days), -ing spelling, questions and negatives with be (Are you listening? She isn't coming), and the contrast with the present simple for habits and facts (I usually drive, but today I'm taking the train), time signals (right now, at the moment, these days vs every day, usually), state verbs without -ing (know, like, want, need, understand, believe, belong, seem), verbs with two meanings (think, have, see, look, taste), and always + -ing for complaints. Typical Hebrew-speaker errors: 'I work now' for an action in progress, 'I working' without be, 'I am work' without -ing, 'Do you working?', 'I'm knowing', 'I'm needing', 'Raining.' without It's.",
+  ctx: window.FQ_CTX,
+  mission: "w2",
+  tools: [
+  {
+    id: "pc",
+    name: "מה קורה עכשיו",
+    tag: "I'm working / It's raining",
+    goal: "לתאר מה קורה ברגע הזה, או בתקופה הזאת.",
+    time: "now",
+    train: [["I'm","be","אני + am"],["cooking","ing","בתהליך"],["dinner","rest","השאר"],["right now","time","עכשיו"]],
+    hint: ["קורה ממש עכשיו, או רק בתקופה הזאת? am, is, are ואחריו פועל עם ing","שאלה: be קופץ קדימה (Are you listening?). שלילה: not אחרי be (I'm not watching). בלי do","פעלים של מצב (know, need, want, understand) בלי ing, גם עכשיו"],
+    dis: ["do","am","is","are"],
+    chunks: [
+      {e:"I'm … right now.", h:"אני … עכשיו."},
+      {e:"What are you doing?", h:"מה אתה עושה (עכשיו)?"},
+      {e:"I'm working on …", h:"אני עובד על …"},
+      {e:"I'm looking for …", h:"אני מחפש …", n:"look for = לחפש."},
+      {e:"We're waiting for …", h:"אנחנו מחכים ל…", n:"wait for, עם for."},
+      {e:"It's raining.", h:"יורד גשם.", n:"באנגלית חייבים It."},
+      {e:"These days I'm …", h:"בימים אלה אני …"},
+      {e:"I'm just looking, thanks.", h:"אני רק מסתכל, תודה (בחנות)."}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "be ואחריו פועל עם ing מתאר משהו שבתהליך: קורה ממש עכשיו, ברגע הדיבור (I'm cooking dinner), או קורה בתקופה הזאת, באופן זמני (I'm learning English these days. We're staying with my parents this week).",
+        "בספרים קוראים לזה present continuous. ברכבת: קרון be, ואחריו הפועל עם הסיומת ing, שאומרת ״באמצע, בתהליך״."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§Subject + am / is / are + verb-ing + the rest",
+        "be כאן הוא קרון: הוא נושא את מי שעושה ואת ההווה (I'm, she's, they're), והפועל עם ing אחריו אומר מה בתהליך.",
+        "בדיבור כמעט תמיד מקצרים: I'm working, she's sleeping, they're playing.",
+        "שני החלקים חובה: I working (בלי be) ו־I am work (בלי ing) שבורים."
+      ]},
+      {h:"איך מוסיפים ing", p:[
+        "ברוב הפעלים מוסיפים ing: work ← working · eat ← eating · play ← playing.",
+        "פועל שנגמר ב־e אחרי עיצור: מורידים את ה־e: make ← making · write ← writing · come ← coming.",
+        "מילה קצרה שנגמרת בתנועה אחת ועיצור אחד: מכפילים את העיצור: sit ← sitting · run ← running · swim ← swimming · stop ← stopping.",
+        "ie הופך ל־y: lie ← lying · die ← dying."
+      ]},
+      {h:"שאלה ושלילה: be עושה את העבודה", p:[
+        "בשאלה, be קופץ לפני מי שעושה: Are you listening? Is it working? What are you doing?",
+        "בשלילה, not נכנס אחרי be: I'm not watching. She isn't coming. They aren't working today.",
+        "בלי do: Do you working? ו־I don't working שגויים. יש be במשפט, ולכן הוא הקרון שקופץ ומקבל not."
+      ]},
+      {h:"עכשיו, או בתקופה הזאת", p:[
+        "״עכשיו״ לא חייב להיות השנייה הזאת. I'm reading a great book: אני באמצע הספר בתקופה הזאת, גם אם עכשיו אני לא קורא. He's looking for a new job: הוא בתהליך חיפוש.",
+        "גם מגמה שמתפתחת: Prices are going up. The team is growing fast.",
+        "המילים שמסמנות את זה: now, right now, at the moment, today, this week, these days, currently, וגם Look! ו־Listen!"
+      ]},
+      {h:"פעלים שלא באים עם ing", p:[
+        "יש פעלים שמתארים מצב ולא פעולה, והם כמעט תמיד בלי ing, גם כשמדברים על עכשיו: know, like, love, hate, want, need, prefer, understand, believe, remember, forget, mean, belong, seem.",
+        "I know the answer (לא I'm knowing). I need help now (לא I'm needing). Do you understand? (לא Are you understanding).",
+        "בכלי הבא נראה פעלים שיש להם שתי משמעויות, כמו think ו־have."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית ״אני עובד״ אומר גם ״עכשיו״ וגם ״בדרך כלל״. אין הבחנה, ולכן הראש לא יודע שצריך לבחור. התוצאה: I work now במקום I'm working now, או I am work, חצי מבנה.",
+        "וגם: ״יורד גשם״ בלי נושא. באנגלית חייבים It: It's raining."
+      ]},
+      {h:"מה דובר אנגלית שומע", p:[
+        "I working: חסר be, נשמע שבור.",
+        "I work now: יבין, אבל זה נשמע כמו ״מעכשיו אני עובד (באופן קבוע)״, ולא כמו ״אני באמצע לעבוד״.",
+        "I'm knowing: צורם מאוד, כמו טעות ברורה."
+      ]}
+    ],
+    bridges: [
+      {h:"מה אתה עושה (עכשיו)?", e:"What are you doing?", n:"are קפץ, doing עם ing"},
+      {h:"אני עובד על פרויקט חדש", e:"I'm working on a new project.", n:"work on = לעבוד על"},
+      {h:"יורד גשם", e:"It's raining.", n:"It + is + raining"},
+      {h:"אני מחפש את המפתחות", e:"I'm looking for my keys.", n:"look for = לחפש"},
+      {h:"היא מדברת בטלפון", e:"She's talking on the phone.", n:"on the phone"},
+      {h:"אנחנו מחכים לך", e:"We're waiting for you.", n:"wait for"},
+      {h:"אני לא מבין", e:"I don't understand.", n:"פועל מצב: בלי ing"}
+    ],
+    pairs: [
+      {a:["What do you do?","במה אתה עובד?"], b:["What are you doing?","מה אתה עושה עכשיו?"], w:"הפועל לבד שואל על משהו קבוע, ולכן זו השאלה על המקצוע. be + ing שואל על הרגע הזה."},
+      {a:["It rains a lot here.","יורד פה הרבה גשם (בדרך כלל)."], b:["It's raining.","יורד גשם (עכשיו)."], w:"rains לבד מתאר משהו שחוזר, אקלים. is raining מתאר מה קורה ברגע הזה."},
+      {a:["Water boils at 100 degrees.","מים רותחים ב־100 מעלות (עובדה)."], b:["The water is boiling.","המים רותחים (עכשיו, בסיר)."], w:"עובדה קבועה: הפועל לבד. משהו שבתהליך עכשיו: be + ing."},
+      {a:["I'm reading a great book.","אני קורא ספר מעולה (בתקופה הזאת)."], b:["I read a lot.","אני קורא הרבה (באופן כללי)."], w:"be + ing יכול לתאר משהו שאתה באמצעו בתקופה הזאת. הפועל לבד מתאר הרגל."}
+    ],
+    examples: [
+      {e:"I'm cooking dinner right now.", h:"אני מבשל ארוחת ערב עכשיו.", c:"food"},
+      {e:"What are you doing?", h:"מה אתה עושה (עכשיו)?", c:"daily"},
+      {e:"She's talking on the phone.", h:"היא מדברת בטלפון.", c:"friends"},
+      {e:"It's raining again.", h:"שוב יורד גשם.", c:"daily"},
+      {e:"We're waiting for the bus.", h:"אנחנו מחכים לאוטובוס.", c:"travel", n:"wait for."},
+      {e:"The kids are sleeping.", h:"הילדים ישנים.", c:"home"},
+      {e:"I'm working on a new project.", h:"אני עובד על פרויקט חדש.", c:"work"},
+      {e:"He's looking for a new job.", h:"הוא מחפש עבודה חדשה.", c:"work", n:"בתקופה הזאת, לא בהכרח ברגע זה."},
+      {e:"I'm learning English these days.", h:"אני לומד אנגלית בימים אלה.", c:"learn"},
+      {e:"Are you listening?", h:"אתה מקשיב?", c:"daily"},
+      {e:"I'm not watching, you can turn it off.", h:"אני לא צופה, אפשר לכבות.", c:"fun"},
+      {e:"Is it working now?", h:"זה עובד עכשיו?", c:"tech"},
+      {e:"They're building a new mall near us.", h:"בונים קניון חדש לידנו.", c:"home", n:"״בונים״ בסתמי: they're building."},
+      {e:"My phone is charging.", h:"הטלפון שלי בטעינה.", c:"tech"},
+      {e:"She's wearing a red dress.", h:"היא לובשת שמלה אדומה.", c:"friends"},
+      {e:"We're staying with my parents this week.", h:"אנחנו גרים אצל ההורים שלי השבוע.", c:"home", n:"זמני: השבוע."},
+      {e:"Why are you laughing?", h:"למה אתה צוחק?", c:"feel"},
+      {e:"I'm reading a great book.", h:"אני קורא ספר מעולה.", c:"learn", n:"בתקופה הזאת."},
+      {e:"The water is boiling.", h:"המים רותחים.", c:"food"},
+      {e:"Who's calling?", h:"מי מתקשר?", c:"friends", n:"who's = who is."},
+      {e:"I'm trying to fix the printer.", h:"אני מנסה לתקן את המדפסת.", c:"tech"},
+      {e:"Prices are going up.", h:"המחירים עולים.", c:"food", n:"מגמה שמתפתחת עכשיו."},
+      {e:"He isn't feeling well today.", h:"הוא לא מרגיש טוב היום.", c:"feel"},
+      {e:"We're having lunch. Can I call you back?", h:"אנחנו אוכלים צהריים. אפשר לחזור אליך?", c:"food", n:"have במובן ״לאכול״ הוא פעולה, ולכן ing."},
+      {e:"Everyone is waiting for you.", h:"כולם מחכים לך.", c:"work", n:"everyone כמו he: is."},
+      {e:"I'm thinking about it.", h:"אני חושב על זה (שוקל).", c:"feel"},
+      {e:"The team is growing fast.", h:"הצוות גדל מהר.", c:"work"},
+      {e:"My son is learning to ride a bike.", h:"הבן שלי לומד לרכוב על אופניים.", c:"home"},
+      {e:"Are you still working there?", h:"אתה עדיין עובד שם?", c:"work"},
+      {e:"I'm just looking, thanks.", h:"אני רק מסתכל, תודה.", c:"fun", n:"בחנות, כשמוכר שואל אם אפשר לעזור."},
+      {e:"The baby is crying.", h:"התינוק בוכה.", c:"home"}
+    ]
+  },
+  {
+    id: "pcs",
+    name: "עכשיו או בדרך כלל",
+    tag: "I work / I'm working",
+    goal: "לבחור בין הפועל לבד (קבוע) לבין be + ing (עכשיו, זמני), ולזהות פעלים של מצב.",
+    train: [["I","subj","מי"],["usually","adv","בדרך כלל"],["drive","v","הפועל לבד"],["but today I'm walking","rest","והיום: be + ing"]],
+    hint: ["אפשר להוסיף ״בדרך כלל״, ״תמיד״ או ״כל יום״? הפועל לבד: I work","אפשר להוסיף ״ממש עכשיו״, ״בימים אלה״ או ״השבוע״? be + ing: I'm working","פעלים של מצב (know, want, need, like, understand): בלי ing, גם עכשיו"],
+    dis: ["am","is","are","do"],
+    chunks: [
+      {e:"I usually …, but today I'm …", h:"בדרך כלל אני …, אבל היום אני …"},
+      {e:"at the moment / these days", h:"כרגע / בימים אלה"},
+      {e:"every day / usually / always", h:"כל יום / בדרך כלל / תמיד"},
+      {e:"I think … / I'm thinking about …", h:"אני חושב ש… (דעה) / אני שוקל …"},
+      {e:"You look …", h:"אתה נראה …", n:"look במובן ״נראה״: בלי ing."},
+      {e:"I know. / I understand. / I need …", h:"אני יודע. / אני מבין. / אני צריך …", n:"פעלים של מצב."}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "באנגלית יש שני זמני הווה, ובעברית אחד. הפועל לבד מתאר משהו קבוע: הרגל, שגרה, עובדה (I work in a bank). be + ing מתאר משהו שבתהליך: עכשיו, או רק בתקופה הזאת (I'm working from home this week).",
+        "המשמעות היא שמחליטה, לא המילה בעברית. ״אני עובד״ יכול להיות כל אחד מהשניים."
+      ]},
+      {h:"מבחן מהיר", p:[
+        "שאל את עצמך: אפשר להוסיף ״בדרך כלל״, ״תמיד״ או ״כל יום״? אז הפועל לבד.",
+        "אפשר להוסיף ״ממש עכשיו״, ״בימים אלה״ או ״השבוע״? אז be + ing.",
+        "§usually, always, every day  →  I work",
+        "§right now, today, these days  →  I'm working"
+      ]},
+      {h:"המילים שעוזרות", p:[
+        "הרגל וקביעות: every day, usually, always, often, sometimes, never, on Mondays, in the morning.",
+        "עכשיו או זמני: now, right now, at the moment, today, this week, these days, currently, Look!, Listen!",
+        "אפשר לחבר את שניהם במשפט אחד: I usually drive to work, but today I'm taking the train."
+      ]},
+      {h:"פעלים של מצב", p:[
+        "know, like, love, hate, want, need, prefer, understand, believe, remember, forget, mean, own, belong, seem, cost: הם מתארים מצב ולא פעולה, ולכן כמעט תמיד בלי ing, גם עכשיו.",
+        "I need a break now. Do you understand me? This bag belongs to me. I want a coffee."
+      ]},
+      {h:"פעלים עם שתי משמעויות", p:[
+        "think: דעה, בלי ing (I think it's a good idea), או תהליך של שקילה, עם ing (I'm thinking about changing jobs).",
+        "have: ״יש לי״, בלי ing (I have two brothers), או פעולה כמו לאכול או לעשות, עם ing (I'm having lunch. We're having a great time).",
+        "look: ״נראה״, בלי ing (You look tired), או ״מסתכל״, עם ing (What are you looking at?).",
+        "taste: ״יש לו טעם״, בלי ing (This coffee tastes great), או ״טועם״, עם ing (I'm tasting the sauce)."
+      ]},
+      {h:"always עם ing: תלונה", p:[
+        "בדרך כלל always בא עם הפועל לבד (She always takes the bus). אבל always עם be + ing מביע תלונה, משהו שקורה ״כל הזמן״ ומעצבן: She's always complaining. He's always losing his keys."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית אין צורך לבחור, ולכן הבחירה באנגלית מרגישה כמו כלל דקדוקי מיותר. אבל לדובר אנגלית זה משנה משמעות: I'm working in a bank נשמע זמני (עבודה לתקופה), ו־I work in a bank נשמע קבוע.",
+        "הטעויות הנפוצות: He's playing basketball on Fridays (הרגל עם ing, נשמע מוזר), I'm knowing, I'm needing, ו־I am understand."
+      ]},
+      {h:"מה דובר אנגלית שומע", p:[
+        "I'm working every day: נשמע כאילו זה זמני, לתקופה הזאת בלבד.",
+        "I'm wanting a coffee: יבין, אבל זה נשמע לא טבעי.",
+        "I work now (במקום I'm working now): נשמע כמו ״מעכשיו אני עובד״."
+      ]}
+    ],
+    bridges: [
+      {h:"אני עובד בהייטק (קבוע)", e:"I work in high-tech.", n:"קבוע: הפועל לבד"},
+      {h:"היום אני עובד מהבית", e:"Today I'm working from home.", n:"זמני: be + ing"},
+      {h:"אני חושב שזה טוב", e:"I think it's good.", n:"דעה: בלי ing"},
+      {h:"אני חושב על זה (שוקל)", e:"I'm thinking about it.", n:"שוקל: עם ing"},
+      {h:"אתה נראה עייף", e:"You look tired.", n:"look = נראה: בלי ing"},
+      {h:"אני צריך הפסקה", e:"I need a break.", n:"פועל מצב"}
+    ],
+    pairs: [
+      {a:["I live in Tel Aviv.","אני גר בתל אביב (זה הבית שלי)."], b:["I'm living with my parents right now.","אני גר אצל ההורים שלי כרגע (באופן זמני)."], w:"live לבד מתאר את הבית הקבוע. be + ing מתאר מצב זמני."},
+      {a:["She plays the piano.","היא מנגנת בפסנתר (יודעת לנגן, מנגנת באופן קבוע)."], b:["She's playing the piano.","היא מנגנת בפסנתר (עכשיו)."], w:"הפועל לבד מתאר יכולת או הרגל. be + ing מתאר מה שקורה ברגע הזה."},
+      {a:["I think so.","אני חושב שכן (דעה)."], b:["I'm thinking.","אני חושב (עכשיו, בתהליך)."], w:"think כדעה הוא מצב, ולכן בלי ing. think כתהליך של מחשבה הוא פעולה, ולכן עם ing."},
+      {a:["He's always late.","הוא תמיד מאחר (עובדה)."], b:["He's always complaining.","הוא כל הזמן מתלונן (וזה מעצבן)."], w:"be עם תיאור (late) מתאר עובדה. always עם be + ing מוסיף טון של תלונה."}
+    ],
+    examples: [
+      {e:"I usually drive to work, but today I'm taking the train.", h:"בדרך כלל אני נוסע לעבודה ברכב, אבל היום אני נוסע ברכבת.", c:"travel"},
+      {e:"She works in a bank, but this month she's working from home.", h:"היא עובדת בבנק, אבל החודש היא עובדת מהבית.", c:"work"},
+      {e:"I know the answer.", h:"אני יודע את התשובה.", c:"learn", n:"פועל מצב: בלי ing."},
+      {e:"I need a break.", h:"אני צריך הפסקה.", c:"feel"},
+      {e:"Do you understand me?", h:"אתה מבין אותי?", c:"learn"},
+      {e:"We usually eat at seven.", h:"בדרך כלל אנחנו אוכלים בשבע.", c:"food"},
+      {e:"Look! It's snowing.", h:"תראה! יורד שלג.", c:"daily"},
+      {e:"He plays basketball on Fridays.", h:"הוא משחק כדורסל בימי שישי.", c:"fun", n:"הרגל: הפועל לבד."},
+      {e:"He's playing basketball right now.", h:"הוא משחק כדורסל עכשיו.", c:"fun"},
+      {e:"I think it's a good idea.", h:"אני חושב שזה רעיון טוב.", c:"work", n:"דעה: בלי ing."},
+      {e:"I'm thinking about changing jobs.", h:"אני שוקל להחליף עבודה.", c:"work", n:"שוקל: עם ing."},
+      {e:"You look tired.", h:"אתה נראה עייף.", c:"feel"},
+      {e:"What are you looking at?", h:"על מה אתה מסתכל?", c:"daily"},
+      {e:"I have two brothers.", h:"יש לי שני אחים.", c:"home"},
+      {e:"We're having a great time here.", h:"אנחנו נהנים פה מאוד.", c:"fun", n:"have a good time: פעולה, עם ing."},
+      {e:"This coffee tastes great.", h:"הקפה הזה טעים מאוד.", c:"food", n:"taste = יש לו טעם: מצב."},
+      {e:"She's always complaining about her job.", h:"היא כל הזמן מתלוננת על העבודה שלה.", c:"work", n:"always + ing: תלונה."},
+      {e:"It rains a lot in winter.", h:"יורד הרבה גשם בחורף.", c:"daily"},
+      {e:"I don't remember his name.", h:"אני לא זוכר את השם שלו.", c:"friends"},
+      {e:"Are you using this chair?", h:"אתה משתמש בכיסא הזה?", c:"daily"},
+      {e:"I use my laptop every day.", h:"אני משתמש במחשב הנייד שלי כל יום.", c:"tech"},
+      {e:"These days I'm reading a lot about AI.", h:"בימים אלה אני קורא הרבה על AI.", c:"tech"},
+      {e:"My brother lives in Berlin, but he's visiting us this week.", h:"אחי גר בברלין, אבל הוא מבקר אצלנו השבוע.", c:"home"},
+      {e:"I want a coffee.", h:"אני רוצה קפה.", c:"food", n:"want: מצב, בלי ing."},
+      {e:"This bag belongs to me.", h:"התיק הזה שלי.", c:"daily"},
+      {e:"What does this button do?", h:"מה הכפתור הזה עושה?", c:"tech", n:"מה הוא עושה באופן קבוע: הפועל לבד."},
+      {e:"Why is the computer making that noise?", h:"למה המחשב עושה את הרעש הזה?", c:"tech", n:"עכשיו: be + ing."},
+      {e:"I'm not feeling well, so I'm staying home today.", h:"אני לא מרגיש טוב, אז אני נשאר בבית היום.", c:"feel"},
+      {e:"She speaks three languages.", h:"היא מדברת שלוש שפות.", c:"learn", n:"יכולת קבועה."},
+      {e:"She's speaking English with the new client.", h:"היא מדברת אנגלית עם הלקוח החדש (עכשיו).", c:"work"},
+      {e:"Do you see that man over there?", h:"אתה רואה את האיש ההוא שם?", c:"friends", n:"see = לראות: מצב, בלי ing."}
+    ]
+  }
+  ],
+  traps: [
+    {t:"pc", h:"אני עובד עכשיו (באמצע העבודה).", w:"I work now.", o:["I'm working now.","I work now.","I working now."],
+     y:"כשמשהו בתהליך ברגע הזה, באנגלית משתמשים ב־be + ing: I'm working now. I work now יובן, אבל לדובר אנגלית הוא נשמע כמו ״מעכשיו אני עובד (באופן קבוע)״, למשל אחרי שמצאת עבודה. I working חסר את be, ונשמע שבור. בעברית ״אני עובד״ משמש לשתי המשמעויות, ולכן קל לפספס את הבחירה."},
+    {t:"pc", h:"יורד גשם.", w:"Raining.", o:["It's raining.","Raining.","It rains now."],
+     y:"באנגלית משפט חייב נושא, ובמזג אוויר הנושא הוא It: It's raining. בעברית ״יורד גשם״ בלי נושא, ולכן הראש מדלג עליו. Raining לבד נשמע כמו כותרת ולא כמו משפט. It rains now מערבב: rains לבד מתאר משהו שחוזר, ו־now מתאר את הרגע."},
+    {t:"pc", h:"מה אתה עושה (עכשיו)?", w:"What do you doing?", o:["What are you doing?","What do you doing?","What you do now?"],
+     y:"שאלה על משהו שבתהליך: be קופץ קדימה, והפועל עם ing: What are you doing? do לא בא עם be + ing, ולכן What do you doing שגוי. What you do now חסר קרון ונשמע שבור. שים לב: What do you do? היא שאלה אחרת, ״במה אתה עובד?״."},
+    {t:"pc", h:"היא לא באה (היא לא מגיעה הערב).", w:"She doesn't coming.", o:["She isn't coming.","She doesn't coming.","She not coming."],
+     y:"השלילה של be + ing: not אחרי be: She isn't coming (או She's not coming). doesn't לא בא עם ing. She not coming חסר את be. כאן be + ing מתאר תוכנית קרובה, וגם בה החוקים זהים."},
+    {t:"pc", h:"אני מחפש את המפתחות שלי.", w:"I'm searching my keys.", o:["I'm looking for my keys.","I'm searching my keys.","I look my keys."],
+     y:"״לחפש״ באנגלית יומיומית: look for: I'm looking for my keys. search my keys פירושו לחפש בתוך המפתחות (לסרוק אותם), כמו search the room. אם רוצים search, אומרים search for my keys, אבל זה פחות טבעי. I look my keys חסר גם be + ing וגם for."},
+    {t:"pc", h:"אנחנו מחכים לך.", w:"We are wait to you.", o:["We're waiting for you.","We are wait to you.","We're waiting to you."],
+     y:"שני דברים: be + ing צריך את ה־ing (waiting), ו״לחכות ל…״ באנגלית הוא wait for, לא wait to. We are wait חסר ing ונשמע שבור, ו־waiting to you הוא תרגום של ״ל־״ העברית. wait to בא רק לפני פועל: I can't wait to see you."},
+    {t:"pcs", h:"אני יודע.", w:"I'm knowing.", o:["I know.","I'm knowing.","I am know."],
+     y:"know הוא פועל של מצב, לא של פעולה, ולכן הוא לא בא עם ing, גם כשמדברים על עכשיו: I know. I'm knowing צורם מאוד לדובר אנגלית. I am know מערבב be עם פועל רגיל. אותו כלל ל־need, want, like, understand, remember."},
+    {t:"pcs", h:"אני צריך עזרה.", w:"I'm needing help.", o:["I need help.","I'm needing help.","I am need help."],
+     y:"need מתאר מצב, ולכן הפועל לבד: I need help, גם אם צריך את העזרה ממש עכשיו. I'm needing נשמע לא טבעי. I am need מערבב be עם פועל. בעברית ״אני צריך״ נשמע כמו פעולה, ולכן מתפתים להוסיף ing."},
+    {t:"pcs", h:"אני עובד בהייטק (זו העבודה הקבועה שלי).", w:"I'm working in high-tech.", o:["I work in high-tech.","I'm working in high-tech.","I am work in high-tech."],
+     y:"עבודה קבועה היא עובדה על החיים שלך, ולכן הפועל לבד: I work in high-tech. I'm working in high-tech אינו שגוי, אבל הוא נשמע זמני, כאילו זו עבודה לתקופה. I am work חסר ing ושבור."},
+    {t:"pcs", h:"אני חושב שזה רעיון טוב.", w:"I'm thinking it's a good idea.", o:["I think it's a good idea.","I'm thinking it's a good idea.","I am think it's a good idea."],
+     y:"think במובן ״זו הדעה שלי״ הוא מצב, ולכן בלי ing: I think it's a good idea. עם ing, think פירושו ״שוקל, באמצע תהליך״: I'm thinking about it. I'm thinking it's a good idea שומעים לפעמים, אבל הוא נשמע מהסס ולא כמו דעה. I am think שבור."},
+    {t:"pcs", h:"הוא משחק כדורסל בימי שישי.", w:"He's playing basketball on Fridays.", o:["He plays basketball on Fridays.","He's playing basketball on Fridays.","He play basketball on Fridays."],
+     y:"on Fridays (בכל יום שישי) מתאר הרגל, ולכן הפועל לבד, עם s: He plays. He's playing on Fridays נשמע זמני ומוזר, כאילו רק בתקופה הזאת. He play חסר את ה־s של he."},
+    {t:"pcs", h:"התיק הזה שלי.", w:"This bag is belonging to me.", o:["This bag belongs to me.","This bag is belonging to me.","This bag belong to me."],
+     y:"belong (שייך ל…) מתאר מצב, ולכן הפועל לבד, עם s כי the bag הוא it: This bag belongs to me. is belonging צורם. belong בלי s חסר את ה־s של it. אפשר גם לומר פשוט This bag is mine."}
+  ],
+  choose: [
+    {t:"pc", s:"Shh! The baby ___.", o:["is sleeping","sleeps","sleeping"], y:"התשובה: is sleeping. Shh! אומר שזה קורה עכשיו, ולכן be + ing. sleeps מתאר הרגל, ו־sleeping לבד חסר be."},
+    {t:"pc", s:"Look! It ___.", o:["is snowing","snows","snowing"], y:"התשובה: is snowing. Look! מסמן שזה קורה עכשיו, ולכן be + ing. snows מתאר משהו שחוזר (It snows in winter), ו־snowing לבד חסר be."},
+    {t:"pc", s:"What ___ you doing?", o:["are","do","is"], y:"התשובה: are. doing עם ing דורש be לפניו, ועם you, be הוא are. do לא בא עם ing, ו־is מתאים ל־he, she, it."},
+    {t:"pc", s:"I'm ___ for my keys.", o:["looking","look","looks"], y:"התשובה: looking. אחרי I'm (be) בא פועל עם ing: I'm looking for. look ו־looks אחרי be שגויים. look for פירושו ״לחפש״."},
+    {t:"pc", s:"She ___ coming tonight.", o:["isn't","doesn't","not"], y:"התשובה: isn't. coming עם ing, ולכן השלילה היא not אחרי be: She isn't coming. doesn't לא בא עם ing, ו־not לבד חסר את be."},
+    {t:"pc", s:"We ___ for the bus right now.", o:["are waiting","wait","waiting"], y:"התשובה: are waiting. right now מסמן את הרגע הזה, ולכן be + ing. wait לבד מתאר הרגל, ו־waiting לבד חסר be."},
+    {t:"pc", s:"My phone ___. Can I call you later?", o:["is charging","charges","charging"], y:"התשובה: is charging. הטלפון בטעינה עכשיו, בתהליך, ולכן be + ing. charges מתאר משהו שחוזר, ו־charging לבד חסר be."},
+    {t:"pcs", s:"I ___ the answer.", o:["know","am knowing","knowing"], y:"התשובה: know. know הוא פועל של מצב, ולכן בלי ing, גם עכשיו. am knowing צורם, ו־knowing לבד חסר גם be וגם משמעות נכונה."},
+    {t:"pcs", s:"She usually ___ the bus.", o:["takes","is taking","take"], y:"התשובה: takes. usually מסמן הרגל, ולכן הפועל לבד, עם s כי she. is taking מתאר עכשיו, ו־take חסר את ה־s."},
+    {t:"pcs", s:"Today she ___ a taxi.", o:["is taking","takes","take"], y:"התשובה: is taking. today, בניגוד להרגל, מסמן משהו זמני של היום, ולכן be + ing. takes מתאר הרגל, ו־take חסר s ומתאים ל־I, you, we, they."},
+    {t:"pcs", s:"I ___ it's a great idea.", o:["think","am thinking","thinking"], y:"התשובה: think. כאן think הוא דעה, מצב, ולכן בלי ing. am thinking פירושו ״שוקל״, ונשמע מהסס לפני דעה. thinking לבד חסר be."},
+    {t:"pcs", s:"These days I ___ about changing jobs.", o:["am thinking","think","thinks"], y:"התשובה: am thinking. These days ו״לשקול״ הם תהליך שקורה בתקופה הזאת, ולכן be + ing. think about לבד מתאר הרגל (I often think about it), ו־thinks לא מתאים ל־I."},
+    {t:"pcs", s:"He ___ basketball every Friday.", o:["plays","is playing","play"], y:"התשובה: plays. every Friday מסמן הרגל, ולכן הפועל לבד, עם s כי he. is playing מתאר עכשיו, ו־play חסר את ה־s."},
+    {t:"pcs", s:"Do you ___ what I mean?", o:["understand","understanding","understands"], y:"התשובה: understand. אחרי do הפועל בבסיס, ו־understand הוא פועל של מצב שלא בא עם ing. understanding אחרי do שגוי, ו־understands עם s לא בא אחרי do."}
+  ],
+  meaning: [
+    {t:"pc", e:"I'm just looking.", o:["אני רק מסתכל (בחנות, לא צריך עזרה)","אני מחפש משהו מסוים","אני רק מחכה"], y:"I'm just looking היא התשובה הרגילה בחנות כשמוכר שואל Can I help you? פירושה: אני רק מסתכל, תודה. ״אני מחפש משהו״ הוא I'm looking for something."},
+    {t:"pc", e:"What are you doing?", o:["מה אתה עושה עכשיו?","במה אתה עובד?","מה עשית?"], y:"be + ing שואל על הרגע הזה. ״במה אתה עובד?״ הוא What do you do? ו״מה עשית?״ הוא What did you do?"},
+    {t:"pc", e:"It's raining.", o:["יורד גשם עכשיו","יורד פה הרבה גשם בדרך כלל","ירד גשם"], y:"is raining מתאר מה שקורה עכשיו. ״הרבה גשם בדרך כלל״ הוא It rains a lot, ו״ירד גשם״ הוא It rained."},
+    {t:"pc", e:"He's looking for a job.", o:["הוא מחפש עבודה (בתקופה הזאת)","הוא מסתכל על העבודה שלו","הוא מצא עבודה"], y:"look for פירושו לחפש, ו־be + ing מתאר תהליך בתקופה הזאת. ״מסתכל על״ הוא look at, ו״מצא״ הוא found."},
+    {t:"pcs", e:"She's always complaining.", o:["היא כל הזמן מתלוננת (וזה מעצבן)","היא תמיד צודקת","היא התלוננה פעם אחת"], y:"always עם be + ing מביע תלונה: משהו שקורה שוב ושוב ומעצבן. ״תמיד צודקת״ הוא She's always right, ו״התלוננה פעם אחת״ הוא She complained once."},
+    {t:"pcs", e:"I'm thinking about it.", o:["אני שוקל את זה","אני חושב שזה טוב","חשבתי על זה"], y:"think עם ing פירושו שקילה, תהליך. ״אני חושב שזה טוב״ הוא דעה: I think it's good, בלי ing. ״חשבתי על זה״ הוא I thought about it."},
+    {t:"pcs", e:"I'm having lunch.", o:["אני אוכל ארוחת צהריים עכשיו","יש לי ארוחת צהריים בתיק","אכלתי צהריים"], y:"have עם ing הוא פעולה, כאן ״לאכול״. ״יש לי ארוחה בתיק״ הוא I have lunch in my bag, בלי ing, ו״אכלתי״ הוא I had lunch."},
+    {t:"pcs", e:"He plays the guitar.", o:["הוא מנגן בגיטרה (יודע, באופן קבוע)","הוא מנגן בגיטרה עכשיו","הוא ניגן אתמול"], y:"הפועל לבד מתאר יכולת או הרגל: הוא יודע לנגן, ומנגן מדי פעם. ״עכשיו״ הוא He's playing the guitar, ו״ניגן״ הוא He played."}
+  ],
+  scene: {
+    who: "Ben · video call from London",
+    intro: "ענה לבן כמו שאתה יכול עכשיו, גם אם לא בטוח. אין ציון. בסוף היחידה תשווה.",
+    after: "שים לב לתשובות לדוגמה: be + ing למה שקורה עכשיו ובתקופה הזאת, והפועל לבד למה שקורה בדרך כלל.",
+    q: [
+      {e:"Hey! I can hear some noise. What are you doing right now?", h:"ספר מה אתה עושה עכשיו.", m:"I'm cooking dinner. / I'm making coffee."},
+      {e:"Where is everyone?", h:"ספר מה האנשים בבית עושים עכשיו.", m:"My family is watching TV in the living room."},
+      {e:"Is it raining there? It's raining here, as usual.", h:"ספר מה מזג האוויר עכשיו.", m:"No, it isn't. It's sunny and hot."},
+      {e:"What are you working on these days?", h:"ספר על מה אתה עובד בתקופה הזאת.", m:"I'm working on an automation project."},
+      {e:"Do you still work at the same place?", h:"ענה אם אתה עדיין עובד באותו מקום, ומה אתה עושה שם בדרך כלל.", m:"Yes, I do. I usually teach in the morning."},
+      {e:"Are you learning anything new?", h:"ספר מה אתה לומד בימים אלה.", m:"Yes. I'm learning English, and I'm practicing every day."}
+    ]
+  }
+});
+
 /* ---- content_u3.js ---- */
 window.UNIT = {
   id: "u3",
@@ -1895,7 +2509,7 @@ window.V3 = {
     {id:"ought", t:"משפחת ‎-ought / ‎-aught", d:"העבר והצורה השלישית זהים, ונשמעים ״אוֹט״: bought, thought, taught."},
     {id:"same23", t:"עבר = צורה שלישית", d:"הצורה השנייה והשלישית זהות. מספיק להכיר את העבר, והצורה השלישית כבר אצלך."},
     {id:"back", t:"חוזר לבסיס", d:"הצורה השלישית חוזרת להיות כמו הבסיס: come, came, come."},
-    {id:"reg", t:"פעלים רגילים", d:"מוסיפים ed, והצורה השנייה והשלישית זהות. שים לב לאיות: try ← tried, stop ← stopped."}
+    {id:"reg", t:"פעלים רגילים", d:"מוסיפים ed, והצורה השנייה והשלישית זהות. שים לב לאיות: try ← tried · stop ← stopped."}
   ],
   verbs: [
     {b:"be",h:"להיות",p:"was / were",pp:"been",f:"en"},
@@ -2125,6 +2739,29 @@ window.MISSIONS = {
     task: "Here is a job-interview transcript. Emma is the interviewer; the candidate is the learner.",
     q: window.SCENE.q
   },
+  w2: {
+    id: "w2", world: 2, title: "לשכור דירה בטלפון", who: "Tom Collins · landlord", them: "Landlord", me: "Caller", turns: 8, scene: null,
+    tools: ["pst", "pstq", "pc", "pcs"], label: "משימת בוס: לשכור דירה בטלפון",
+    intro: "אתה מתקשר לבעל דירה בניו יורק בקשר לדירה להשכרה. הוא שואל עליך, ואתה שואל על הדירה: כמה היא עולה, מה יש בה, ומתי אפשר לראות אותה. 8 תורות, בלי תיקונים באמצע, ובסוף משוב מפורט עם עד 3 תיקונים חשובים.",
+    offline: "המאמן AI לא פעיל עכשיו, ולכן השיחה תרוץ במסלול קבוע של 8 תורות, ובסוף תשווה לתשובות לדוגמה. עם מפתח API וחיבור לאינטרנט בעל הדירה מגיב לתשובות שלך ונותן משוב אישי.",
+    start: "התקשר", busy: "בעל הדירה מדבר…", again: "שיחה חדשה", last: "המשוב מהשיחה הקודמת",
+    focus: "past simple (did, was, -ed), present continuous for now and for plans, going to / will, comparisons, quantities (some, any, much, many), have to / should, and asking questions with do, did and be",
+    instr: "Role-play on the phone. You are Tom Collins, a friendly landlord in New York. The caller is an Israeli learner (A2) asking about your one-bedroom apartment for rent: $2,400 a month with water included, second floor, no elevator, no parking, a small balcony, near a park and a subway station, available next month. Speak in short, clear, natural sentences. Ask about the caller too (What do you do? Are you moving here with family? When are you planning to move? Did you rent an apartment before?), and answer their questions honestly with the facts above. One or two short sentences per turn, and end most turns with a question. Do not correct their English. Plain text only, no stage directions.",
+    open: "(You answer the phone. The caller saw your ad for the apartment. Greet them and ask how you can help.)",
+    pre: "(After this answer, ask your last question: Do you have any other questions about the apartment?)",
+    close: "(This was the caller's last turn. Answer briefly, suggest a time to see the apartment, and say goodbye. Do not ask another question.)",
+    task: "Here is a phone call about renting an apartment. The landlord speaks with the caller, who is the learner, an A2 speaker.",
+    q: [
+      {e:"Hello, this is Tom Collins. How can I help you?", h:"אמור שאתה מתקשר בקשר לדירה.", m:"Hi, I'm calling about the apartment for rent."},
+      {e:"Sure. Are you looking for a place for yourself?", h:"ספר בשביל מי הדירה ומתי אתם עוברים.", m:"For me and my wife. We're moving to New York next month."},
+      {e:"Great. What do you do?", h:"ספר במה אתה עובד.", m:"I'm a teacher, and I'm starting a new job here."},
+      {e:"Did you rent an apartment before?", h:"ענה אם שכרת דירה בעבר, ואיפה.", m:"Yes, I did. We rented an apartment in Tel Aviv for three years."},
+      {e:"Okay. What would you like to know about the apartment?", h:"שאל כמה עולה שכר הדירה.", m:"How much is the rent?"},
+      {e:"It's 2,400 dollars a month, with water included.", h:"שאל אם יש מעלית או חניה.", m:"Is there an elevator? / Is there any parking?"},
+      {e:"No, there isn't, but the apartment is only on the second floor.", h:"שאל מתי אפשר לראות את הדירה.", m:"When can I see it?"},
+      {e:"Are you free on Thursday at five?", h:"ענה שכן, ושתגיע.", m:"Yes, I am. I'll be there at five. Thank you!"}
+    ]
+  },
   w1: {
     id: "w1", world: 1, title: "ביקורת הגבולות", who: "Officer Miller · JFK", them: "Officer", me: "Traveler", turns: 8, scene: null,
     tools: ["be1", "beq", "ps", "psn", "doq", "whq"], label: "משימת בוס: ביקורת הגבולות",
@@ -2235,8 +2872,8 @@ window.WORLDS = [
    boss:"ביקורת הגבולות", m:"w1"},
   {n:2, lv:"A2", t:"התמקמות", story:"שוכרים דירה, הולכים לרופא, ומספרים לחברים חדשים מה עשיתם בסוף השבוע.",
    can:"לספר מה עשית, לתאר מה קורה עכשיו, לתכנן ולהשוות.",
-   units:[{t:"לספר מה עשיתי", e:"past simple"},{t:"מה קורה עכשיו", e:"present continuous"},{t:"לתכנן", e:"going to / will"},{t:"להשוות", e:"better than / the best"},{t:"כמה?", e:"some, any, much, many"},{t:"חובות ועצות", e:"have to / should / must"}],
-   boss:"לשכור דירה בטלפון"},
+   units:[{t:"לספר מה עשיתי", e:"past simple", u:"u2a"},{t:"מה קורה עכשיו", e:"present continuous", u:"u2b"},{t:"לתכנן", e:"going to / will"},{t:"להשוות", e:"better than / the best"},{t:"כמה?", e:"some, any, much, many"},{t:"חובות ועצות", e:"have to / should / must"}],
+   boss:"לשכור דירה בטלפון", m:"w2"},
   {n:3, lv:"B1", t:"יום ראשון בעבודה", story:"ראיון בחברת AI בינלאומית, ישיבת צוות ראשונה, ותקלה שצריך להסביר ללקוח.",
    can:"לספר על ניסיון, לתאר משך, לדמיין, לבקש מאחרים ולחבר משפטים לסיפור.",
    units:[{t:"לספר על ניסיון שלי", e:"have + V3 / for, since, ago", u:"u3"},{t:"חדשות ועדכונים", e:"just / already / yet"},{t:"פעם הייתי…", e:"used to"},{t:"לדמיין", e:"If I had…, I would…"},{t:"לבקש מאחרים", e:"want you to / let / make"},{t:"מה נעשה, ולא מי עשה", e:"passive"},{t:"לחבר משפטים", e:"who, which, because, although"}],
@@ -2323,12 +2960,22 @@ function diffHTML(user,accList,raw){let best=null;const cv=x=>raw?[words(x).join
  <p class="mut small" style="margin-top:8px">הגרסה הנכונה (בקו תחתון: מה שהיה חסר אצלך):</p><div class="ltr" style="font-size:17px">${best.B.map((w,i)=>best.r.ub[i]?esc(w):`<span class="miss">${esc(w)}</span>`).join(' ')}</div>`}
 const words=s=>String(s).replace(/[.,!?]/g,'').split(/\s+/).filter(Boolean);
 const PP={},PS={};V3.verbs.forEach(v=>{PP[v.pp]=v.b;v.p.split(' / ').forEach(x=>{PS[x]=v.b})});
+/* common irregular verbs that the forms drill does not list */
+[['get','got','gotten'],['pay','paid','paid'],['grow','grew','grown'],['hold','held','held'],['keep','kept','kept'],['sell','sold','sold'],['sit','sat','sat'],['stand','stood','stood'],['steal','stole','stolen'],['throw','threw','thrown'],['understand','understood','understood'],['wake','woke','woken'],['set','set','set'],['shut','shut','shut']].forEach(([b,p,pp])=>{if(!PS[p])PS[p]=b;if(!PP[pp])PP[pp]=b});
 const AUXC={"i've":"I have","you've":"you have","we've":"we have","they've":"they have"};
 const SKIP=new Set(['never','ever','already','just','not','only','always','really','you','he','she','it','we','they','i','anyone','your','my','the','kids','boss','his','her']);
 const ADJ=new Set(['tired','married','interested','bored','excited','worried','scared','surprised','confused','stressed','used','supposed','based','related','stuck']);
 const isV3=w=>w==='been'||PP[w]!==undefined||(/ed$/.test(w)&&w.length>3&&!ADJ.has(w));
 const BEC={"i'm":"I am","you're":"you are","we're":"we are","they're":"they are"};
+const STATEV={know:'לדעת, להכיר',need:'להיות צריך',want:'לרצות',understand:'להבין',believe:'להאמין',remember:'לזכור',belong:'להיות שייך',seem:'להיראות כאילו',prefer:'להעדיף',mean:'להתכוון, פירושו',taste:'יש לו טעם',own:'להיות בעלים'};
 const QW=new Set(['where','what','when','why','how','who','which']);
+const NOTING=new Set(['thing','something','nothing','anything','everything','morning','evening','building','during','king','ring','spring','string','interesting','boring','amazing','exciting','ceiling','meeting','wedding','sing','bring','swing','wing','thing','ping','ding','sibling','darling','feeling']);
+const BEW=/^(am|is|are|was|were|isn't|aren't|wasn't|weren't|i'm|you're|we're|they're|he's|she's|it's|that's|there's|who's|what's|where's)$/;
+/* Ready-made chunks of every tool, for the breakdown: a sentence that uses one is told which one. */
+let CHUNKX=null;
+function chunkIndex(){if(CHUNKX)return CHUNKX;const nz=x=>String(x).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z' …]+/g,' ').replace(/\s+/g,' ').trim();CHUNKX=[];
+ T.forEach(t=>(t.chunks||[]).forEach(c=>{const segs=String(c.e).split(/…|\.\.\./).map(nz).filter(Boolean);const n=segs.join(' ').split(' ').length;if(n>=2&&!/\//.test(c.e))CHUNKX.push({segs,e:c.e,h:c.h})}));
+ return CHUNKX}
 const FREQ={always:'תמיד',usually:'בדרך כלל',often:'לעיתים קרובות',sometimes:'לפעמים'};
 function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'"));const out=[],seen=new Set();let perf=false;
  const add=(k,t)=>{const kk=k.toLowerCase();if(!seen.has(kk)){seen.add(kk);out.push([k,t])}};
@@ -2340,10 +2987,14 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
  const DOQ=L.some(x=>/^(do|does|don't|doesn't)$/.test(x));
  const qAux=i=>isQ&&i<=4&&SUBJ.has(L[i+1]||'');
  const short=/^(yes|no)$/.test(L[0]||'')&&L.length<=4;
+ const ingAhead=i=>{for(let j=i+1;j<Math.min(L.length,i+4);j++){const x=L[j];if(/ing$/.test(x)&&x.length>4&&!NOTING.has(x))return true;if(!(SKIP.has(x)||x==='not'||x==='still'||x==='also'))return false}return false};
+ const ingBefore=i=>{for(let j=i-1;j>=Math.max(0,i-4);j--){const x=L[j];if(BEW.test(x))return x;if(!(SKIP.has(x)||x==='not'||x==='still'||x==='also'||(j===i-1&&false)))return null}return null};
  for(let i=0;i<L.length;i++){const w=L[i],W=raw[i];
   if(short&&i===L.length-1&&/^(do|does|don't|doesn't|am|is|are|isn't|aren't|not)$/.test(w)){add(W,'תשובה קצרה: חוזרים על הקרון מהשאלה ('+(/^do|^does|^don|^doesn/.test(w)?'do':'be')+'), בלי לחזור על הפועל.'+(/^(am|is|are)$/.test(w)?' בתשובה חיובית לא מקצרים: לא Yes, I\'m.':''));continue}
   if(AUXC[w]){add(W,'קיצור של '+AUXC[w]+'. קרון have: מסתכלים על הזמן עד עכשיו, בלי רגע מסוים.');perf=true;continue}
-  if(BEC[w]){add(W,'קיצור של '+BEC[w]+'. be בהווה: '+(w==="i'm"?'am עם I.':'are עם you, we, they.'));continue}
+  if(BEC[w]){add(W,'קיצור של '+BEC[w]+'. '+(ingAhead(i)?'be כקרון: אחריו פועל עם ing, ויחד הם אומרים ״עכשיו, בתהליך״.':'be בהווה: '+(w==="i'm"?'am עם I.':'are עם you, we, they.')));continue}
+  if(/^(he|she|it|that|who|what)'s$/.test(w)&&ingAhead(i)){add(W,'קיצור של '+W.replace(/['’]s$/i,'')+' is. be כקרון: אחריו פועל עם ing, ויחד הם אומרים ״עכשיו, בתהליך״.');continue}
+  if(w==="there's"||(w==='there'&&/^(is|are|was|were|isn't|aren't|wasn't|weren't)$/.test(L[i+1]||''))||(/^(is|are|was|were)$/.test(w)&&L[i+1]==='there'&&isQ)){const k=w==='there'?'there '+raw[i+1]:/^(is|are|was|were)$/.test(w)?W+' there':W;add(k,/^(is|are|was|were)$/.test(w)?'שאלה: ״יש …?״. be קפץ לפני there.':'״יש״ (משהו קיים, נמצא במקום). there is לאחד, there are לרבים, ובעבר there was / there were.');if(w==='there')i++;else if(/^(is|are|was|were)$/.test(w))i++;continue}
   if(w==="it's"&&i===0&&!ahead(i)&&!/^(a|an|my|the|your|his|her|not)$/.test(L[i+1]||'')){add(W,'קיצור של It is. באנגלית משפט חייב נושא, גם כשבעברית אין (״קר״, ״מאוחר״, ״השעה חמש״).');continue}
   if(/^(he|she|it|that|there|what|who|where|how)'s$/.test(w)){const base=W.replace(/['’]s$/i,'');if(ahead(i)){add(W,'קיצור של '+base+' has. קרון have (עם he, she, it משתמשים ב־has).');perf=true}else add(W,'קיצור של '+base+' is.');continue}
   if((w==='have'||w==='has')&&ahead(i)){const q=i===0||['long','what','when','where','who','how','why'].includes(L[i-1]);add(W,q?'הקרון הראשון קפץ לפני מי שעושה, וכך נוצרת שאלה. have אומר ״עד עכשיו״.':'קרון have: מחבר את העבר להווה.');perf=true;continue}
@@ -2355,27 +3006,35 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if(w==='been'&&perf){const nx=L[i+1]||'';if(nx==='to')add('been to','הצורה השלישית של be. been to פירושו ״ביקרת שם וחזרת״.');else if(/ing$/.test(nx)&&nx.length>4){add(W,'הצורה השלישית של be. אחרי have חייבת לבוא צורה שלישית.');add(raw[i+1],'הסיומת ing אומרת שהפעולה עדיין בתהליך ונמשכת עד עכשיו.');i++}else if(ADJ.has(nx)){add(W,'הצורה השלישית של be. אחרי have חייבת לבוא צורה שלישית.');add(raw[i+1],'תואר שמתאר מצב. מצב לא בא עם ing, ולכן been ואחריו המצב.');i++}else add(W,'הצורה השלישית של be. אחרי have חייבת לבוא צורה שלישית.');perf=false;continue}
   if(perf&&isV3(w)){add(W,(PP[w]?'הצורה השלישית של '+PP[w]+'.':'הצורה השלישית של פועל רגיל (מוסיפים ed).')+' אחרי have תמיד באה הצורה השלישית.'+(w==='gone'?' gone to פירושו שנסע ועדיין שם.':'')+(w==='had'?' had היא הצורה השלישית של have, ולכן have had.':''));perf=false;continue}
   if(w==='did'||w==="didn't"){add(W,w==='did'?'עבר פשוט בשאלה. אחריו הפועל חוזר לצורת הבסיס.':'קיצור של did not. שלילה בעבר פשוט. אחריו הפועל בצורת בסיס.');continue}
-  if(w==='was'||w==='were'){add(W,'be בעבר פשוט (הייתי, היה, היו).');continue}
+  if(w==='was'||w==='were'){add(W,ingAhead(i)?'be בעבר, כקרון לפני ing: באמצע, בתהליך, ברגע מסוים בעבר.':L[i+1]==='born'?'be בעבר, כי ״להיוולד״ באנגלית הוא be born.':qAux(i)?W+' קפץ לפני מי שעושה: שאלה בעבר עם be, בלי did.':'be בעבר פשוט: '+(w==='was'?'was עם I, he, she, it.':'were עם you, we, they.'));continue}
+  if(w==="wasn't"||w==="weren't"){add(W,'קיצור של '+(w==="wasn't"?'was':'were')+' not. שלילה עם be בעבר: not אחרי be, בלי did.');continue}
+  if(w==='born'){add(W,'נולד. באנגלית be born, ולכן I was born ולא I born.');continue}
+  if(/ing$/.test(w)&&w.length>4&&!NOTING.has(w)&&ingBefore(i)){add(W,'הסיומת ing אחרי be: הפעולה בתהליך'+(/^(was|were|wasn't|weren't)$/.test(ingBefore(i))?' באותו רגע בעבר.':', עכשיו או בתקופה הזאת.'));continue}
   /* questions and negatives with do and be */
   if((w==='do'||w==='does')&&qAux(i)){add(W,w==='do'?'do קפץ לפני מי שעושה, וכך נוצרת שאלה. אין be במשפט, ולכן קוראים ל־do. אחריו הפועל בצורת בסיס.':'does: do עם he, she, it. הוא קפץ לשאלה ולקח איתו את ה־s, ולכן הפועל אחריו בלי s.');continue}
   if(w==='do'&&DOQ&&i>0&&L.slice(0,i).some(x=>x==='do'||x==='does')){add(raw[i-1]+' '+W,'כאן do הוא הפועל ״לעשות״ עצמו, בצורת בסיס. ה־do הראשון הוא הקרון.');continue}
   if(w==="don't"||w==="doesn't"){if(w==="don't"&&L[i-1]==='why'&&isQ)add("Why don't you","״למה שלא…״: הצעה, או שאלה למה משהו לא קורה.");else add(W,w==="don't"?'קיצור של do not. שלילה עם פועל רגיל: אחריו הפועל בצורת בסיס.':'קיצור של does not, עם he, she, it. ה־s עברה ל־does, ולכן הפועל אחריו בלי s.');continue}
+  if(/^(am|is|are)$/.test(w)&&ingAhead(i)){add(W,qAux(i)?'be קפץ לפני מי שעושה, וכך נוצרת שאלה. אחריו פועל עם ing: בתהליך, עכשיו.':'be כקרון: אחריו פועל עם ing, ויחד הם אומרים ״עכשיו, בתהליך״.');continue}
   if(/^(am|is|are)$/.test(w)){add(W,qAux(i)?'be קפץ לפני מי שעושה, וכך נוצרת שאלה. אין פועל אחר במשפט, ולכן be ולא do.':w==='am'?'be עם I. אין פועל אחר במשפט, ולכן be.':w==='is'?'be עם he, she, it, או עם אדם אחד או דבר אחד.':'be עם you, we, they, או עם כמה.');continue}
   if(w==="isn't"||w==="aren't"){add(W,'קיצור של '+(w==="isn't"?'is':'are')+' not. שלילה עם be: not בא מיד אחרי be, בלי do.');continue}
   if(w==='not'&&/^(am|is|are|i'm|you're|we're|they're|he's|she's|it's)$/.test(L[i-1]||'')){add('not','שלילה עם be: not בא מיד אחרי be, בלי do.');continue}
-  if(i===0&&QW.has(w)){const nx=L[i+1]||'';
+  if(i===0&&w==='when'&&!isQ){add('When','״כש…״, ״כאשר״: מחבר שני חלקים של משפט.');continue}
+  if(i===0&&QW.has(w)&&isQ){const nx=L[i+1]||'';
    if(w==='how'&&nx==='long'){add('How long',PERF?'כמה זמן (משך). בתשובה באים for או since.':'כמה זמן (משך).');i++;continue}
    if(w==='how'&&/^(old|much|many|often)$/.test(nx)){add('How '+raw[i+1],{old:'בן כמה: שאלה על גיל, עם be.',much:'כמה: לדברים שלא סופרים (כסף, זמן).',many:'כמה: לדברים שסופרים (ילדים, שפות, שעות).',often:'כמה פעמים, באיזו תדירות.'}[nx]);i++;continue}
    if(w==='what'&&(nx==='time'||nx==='kind')){add(nx==='time'?'What time':'What kind of',nx==='time'?'באיזו שעה. אחריו הקרון שקופץ (do או be).':'איזה סוג.');i++;continue}
    if(w==='when'&&(PERF||/^(did|was|were)$/.test(nx))){add(W,'שאלה על נקודה בזמן, ולכן תמיד עבר פשוט.');continue}
+   if((w==='who'||w==='what')&&/ed$/.test(nx)||((w==='who'||w==='what')&&PS[nx])){add(W,(w==='who'?'מי':'מה')+'. כאן מילת השאלה היא מי שעושה, ולכן בלי did, והפועל בעבר.');continue}
    if((w==='who'||w==='what')&&S3B[nx]&&nx!=='does'&&nx!=='has'){add(W,(w==='who'?'מי':'מה')+'. כאן מילת השאלה היא מי שעושה, ולכן בלי do, והפועל עם s.');continue}
    add(W,{where:'איפה, וגם לאן.',what:'מה.',when:'מתי.',why:'למה.',how:'איך.',who:'מי.',which:'איזה, מתוך כמה אפשרויות.'}[w]+' מילת השאלה באה ראשונה, ואחריה הקרון שקופץ (be או do).');continue}
   if(S3B[w]&&w!=='does'&&!['the','a','my','your','his','her','our'].includes(L[i-1]||'')){add(W,w==='has'?'has: הצורה של have עם he, she, it (״יש לו״, ״יש לה״).':S3B[w]+' עם s: עם he, she, it (או אדם אחד, או דבר אחד) מוסיפים s לפועל בהווה.');continue}
   if(BASEV.includes(w)&&DOQ&&L.slice(Math.max(0,i-3),i).some(x=>x==='does'||x==="doesn't")){add(W,'צורת בסיס, בלי s: אחרי does ו־doesn\'t הפועל חוזר לבסיס.');continue}
+  if(BASEV.includes(w)&&L.slice(Math.max(0,i-3),i).some(x=>x==='did'||x==="didn't")){add(W,'צורת בסיס: did כבר אומר ״עבר״, ולכן הפועל חוזר לבסיס.');continue}
+  if(STATEV[w]||(S3B[w]&&STATEV[S3B[w]])){const b=STATEV[w]?w:S3B[w];add(W,b+' ('+STATEV[b]+'): פועל של מצב, ולא של פעולה. בא בלי ing, גם כשמדברים על עכשיו'+(b!==w?', ועם he, she, it מקבל s.':'.'));continue}
   if(w==='have'&&!ahead(i)){add(W,'״יש לי״, להחזיק. עם he, she, it: has.');continue}
   if(BASEV.includes(w)&&/^(i|you|we|they)$/.test(L[i-1]||'')&&!DOQ){add(W,'הפועל בצורת בסיס, כמו במילון: עם I, you, we, they אין s.');continue}
   if(BASEV.includes(w)&&i>0&&/[^s]s$/.test(L[i-1])&&!S3B[L[i-1]]&&!DOQ){add(W,'הפועל בצורת בסיס: מי שעושה הוא כמה (כמו they), ולכן בלי s.');continue}
-  if(!perf&&!DOQ&&PS[w]&&!['read','put','cut','let','hit'].includes(w)&&!['to','did',"didn't",'will','can'].includes(L[i-1]||'')){add(W,'הצורה השנייה של '+PS[w]+'. עבר פשוט: אירוע מסוים שקרה ונגמר.');continue}
+  if(!perf&&!DOQ&&PS[w]&&!['read','put','cut','let','hit','set','shut','cost','hurt'].includes(w)&&!['to','did',"didn't",'will','can'].includes(L[i-1]||'')){add(W,'הצורה השנייה של '+PS[w]+'. עבר פשוט: אירוע מסוים שקרה ונגמר.');continue}
   if(!perf&&/ed$/.test(w)&&w.length>4&&!PS[w]&&!ADJ.has(w)&&!['need','feed','speed'].includes(w)&&i>0&&!['to','the','a','so','very','really','felt','feel','am','is','are','was','were','get','got'].includes(L[i-1])){add(W,'עבר פשוט (הצורה השנייה) של פועל רגיל: מוסיפים ed.');continue}
   if(w==='for'){const nx=L.slice(i+1,i+4).join(' ');if(L[i+1]!=='the'&&/\b(years?|hours?|minutes?|days?|weeks?|months?|ages|while|time|decades?)\b/.test(nx))add('for','משך: כמה זמן זה נמשך.');continue}
   if(w==='since'){add('since','נקודת ההתחלה (״מאז״). המשך מגיע עד עכשיו, ולכן have.');continue}
@@ -2386,7 +3045,7 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if(w==='last'&&/^(week|year|month|summer|winter|night|weekend|saturday|sunday|friday|time)$/.test(L[i+1]||'')){const k='last '+raw[i+1];add(k,sinceBefore(i)?'נקודת ההתחלה של since: מאז ועד עכשיו.':'זמן מוגדר שנגמר, ולכן עבר פשוט.');i++;continue}
   if(w==='in'&&/^(19|20)\d\d$/.test(L[i+1]||'')){add('in '+raw[i+1],'שנה מוגדרת בעבר, ולכן עבר פשוט.');i++;continue}
   if(w==='once'||w==='twice'||w==='times'){const hab=L[i+1]==='a'&&/^(day|week|month|year)$/.test(L[i+2]||'');add(w==='times'?'… times':W,hab?'כמה פעמים בתקופה (a week = בשבוע): הרגל, ולכן הפועל לבד. בסוף המשפט.':'כמה פעמים בחיים. המילים האלה באות בסוף המשפט.');continue}
-  if(w==='every'&&/^(day|morning|evening|night|week|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday|summer|winter)$/.test(L[i+1]||'')){add('every '+raw[i+1],'הרגל, משהו שחוזר: הפועל לבד, בלי קרונות. בסוף המשפט.');i++;continue}
+  if(w==='every'&&/^(day|morning|evening|night|week|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday|summer|winter)$/.test(L[i+1]||'')){add('every '+raw[i+1],'הרגל, משהו שחוזר. בא בסוף המשפט.');i++;continue}
   if(w==='on'&&/^(mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays)$/.test(L[i+1]||'')){add('on '+raw[i+1],'יום ברבים: בכל שבוע. הרגל, ולכן הפועל לבד.');i++;continue}
   if((w==='today'||(w==='this'&&/^(week|year|month|morning)$/.test(L[i+1]||'')))&&PERF){const k=w==='today'?'today':'this '+raw[i+1];add(k,'תקופה שעוד לא נגמרה, ולכן אפשר have.');if(w==='this')i++;continue}
   if(w==='first'&&L[i+1]==='time'&&PERF){add('the first time','סופרים פעמים עד עכשיו, ולכן אחריו have.');continue}
@@ -2396,7 +3055,13 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if(/^(from|with|for|about)$/.test(w)&&i===L.length-1&&isQ){add(W,'מילת היחס נשארת בסוף השאלה, לא בהתחלה כמו בעברית.');continue}
   if(w==='an'){add('an','a לפני מילה שמתחילה בצליל של תנועה (an engineer).');continue}
   if(w==='anymore'){add(W,'כבר לא. בא בסוף משפט שלילי.');continue}
+  if(/^(first|then|finally)$/.test(w)&&(i===0||L[i-1]==='and')&&!isQ){add(W,{first:'קודם כול',then:'אחר כך',finally:'ולבסוף'}[w]+': מסדר את האירועים בסיפור.');continue}
+  if(w==='after'&&L[i+1]==='that'){add('After that','אחרי זה: האירוע הבא בסיפור.');i++;continue}
  }
+ /* chunks used in the sentence, after the grammar notes */
+ const NS=' '+L.join(' ')+' ';let ch=0;
+ for(const c of chunkIndex()){if(ch>=2)break;let pos=0,ok=true;for(const sg of c.segs){const k=NS.indexOf(' '+sg+' ',pos);if(k<0){ok=false;break}pos=k+sg.length}
+  if(ok&&!seen.has(c.e.toLowerCase())){seen.add(c.e.toLowerCase());out.push([c.e,'גוש מוכן: '+c.h]);ch++}}
  return out}
 function bdHTML(s){const b=bd(s);if(!b.length)return '';return `<ul class="bd" aria-label="פירוק המשפט">${b.map(([k,t])=>`<li><b dir="ltr">${esc(k)}</b> · ${fmt(t)}</li>`).join('')}</ul>`}
 const HINT_OTHER=["חשוב קודם על המשמעות: מתי זה קרה? זה קבוע או עכשיו? זו שאלה או שלילה? יש פועל, או רק תיאור (be)? ואז בחר את הקרונות."];
@@ -2405,7 +3070,9 @@ const DOUBLE=new Set(['stop','swim','run','begin','win','get','sit','put','cut',
 const ing=b=>b==='be'?'being':DOUBLE.has(b)?b+b.slice(-1)+'ing':/[^e]e$/.test(b)?b.slice(0,-1)+'ing':b+'ing';
 function v3opts(v){const p0=v.p.split(' / ')[0];const c=[v.pp,p0,v.b,ing(v.b),v.b+'ed'];const o=[];for(const x of c)if(!o.includes(x))o.push(x);return o.slice(0,3)}
 function tileToks(s){return words(s)}
-const BASEV='work live teach go drink wake eat speak open leave cost have take play watch use send start boil rise cook love need feel get know want make study like do say mean rain hurt begin finish close call sleep help buy pay come think understand remember matter include stop drive answer complain mind turn happen sit learn include travel stay try'.split(' ');
+const BASEV='see save fix forget lose send tell move visit stay finish crash rain cook learn feel get happen like eat have work live teach go drink wake eat speak open leave cost have take play watch use send start boil rise cook love need feel get know want make study like do say mean rain hurt begin finish close call sleep help buy pay come think understand remember matter include stop drive answer complain mind turn happen sit learn include travel stay try'.split(' ');
+V3.verbs.forEach(v=>{if(!BASEV.includes(v.b)&&v.b!=='be')BASEV.push(v.b)});
+Object.keys(STATEV).forEach(b=>{if(!BASEV.includes(b))BASEV.push(b)});
 const s3=b=>b==='have'?'has':b==='be'?'is':/(s|sh|ch|x|z|o)$/.test(b)?b+'es':/[^aeiou]y$/.test(b)?b.slice(0,-1)+'ies':b+'s';
 const S3B={};BASEV.forEach(b=>{S3B[s3(b)]=b});
 const SUBJ=new Set(['i','you','he','she','it','we','they','this','that','the','your','my','his','her','our','their','its']);
@@ -2421,7 +3088,11 @@ function distract(t,tk){const L=tk.map(w=>w.toLowerCase().replace(/[’]/g,"'"))
  else if(t==='ps'){const b=sVerb();if(b)ds.push(b);else{const w=L.find((x,i)=>BASEV.includes(x)&&i>0);if(w)ds.push(s3(w))}if(!ds.length)ds.push('am')}
  else if(t==='psn'){const a=afterDoes();if(a)ds.push(a);else if(has("don't"))ds.push("doesn't");else if(has('never'))ds.push("don't");else if(has("doesn't"))ds.push("don't");if(!ds.length)ds.push('not')}
  else if(t==='doq'||t==='whq'){const a=afterDoes();if(a)ds.push(a);else if(/^(who|what)$/.test(L[0])&&S3B[L[1]])ds.push('does');else if(has('do'))ds.push('are');else if(has('much'))ds.push('many');else if(has('many'))ds.push('much');if(!ds.length)ds.push(has('are')||has('is')?'do':'is')}
- else ds.push('did');
+ else{const tl=TM[t];const psv=L.find(x=>PS[x]&&!['read','put','cut','let','hit','set','shut','cost','hurt'].includes(x));
+  if(t==='pst'&&psv)ds.push(PS[psv]);
+  else if(t==='pstq'){const j=L.findIndex(x=>x==='did'||x==="didn't");const b=j>=0?L.slice(j+1,j+4).find(x=>BASEV.includes(x)):null;const v=b&&V3.verbs.find(x=>x.b===b);if(v)ds.push(v.p.split(' / ')[0]);else if(b)ds.push(b+(b.endsWith('e')?'d':'ed'));else if(L.some(x=>/^(was|were|wasn't|weren't)$/.test(x)))ds.push('did')}
+  else if(t==='pc'||t==='pcs'){const g=L.find(x=>/ing$/.test(x)&&x.length>4&&!NOTING.has(x));if(g&&/^(i'm|you're|we're|they're|he's|she's|it's|am|is|are)$/.test(L.find(x=>BEW.test(x))||''))ds.push(L.includes('are')||L.includes('is')?'do':'am');else{const s=L.find(x=>S3B[x]&&x!=='does');if(s)ds.push(ing(S3B[s]))}}
+  ds.push(...((tl&&tl.dis)||['did']))}
  let out=ds.filter(d=>!L.includes(d.toLowerCase()));
  if(!out.length&&TM[t]&&TM[t].dis)out=TM[t].dis.filter(d=>!L.includes(d)).slice(0,1);
  return out}

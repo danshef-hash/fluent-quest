@@ -49,7 +49,7 @@ window.UNITS.push({
       {h:"איך מוסיפים את ה־s", p:[
         "ברוב הפעלים מוסיפים s: works, lives, likes, plays.",
         "אחרי s, sh, ch, x ו־o מוסיפים es: watches, finishes, teaches, goes, does.",
-        "עיצור ואחריו y: ה־y הופכת ל־ies: study ← studies, try ← tries. אבל תנועה ואחריה y: רק s: play ← plays, buy ← buys.",
+        "עיצור ואחריו y: ה־y הופכת ל־ies: study ← studies · try ← tries. אבל תנועה ואחריה y: רק s: play ← plays · buy ← buys.",
         "חריג אחד חשוב: have הופך ל־has: He has two kids.",
         "בהגייה הסיומת נשמעת s (works), z (lives) או ״איז״ אחרי ch, sh ו־s (watches, finishes)."
       ]},

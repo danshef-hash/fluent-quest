@@ -3,7 +3,8 @@
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm"), assert = require("assert");
 const SRC = path.join(__dirname, "..", "src"), FIX = path.join(__dirname, "fixtures");
-const FILES = ["content_u1a.js", "content_u1b.js", "content_u1c.js", "content_u3.js", "content_missions.js", "content_place.js", "content_map.js", "core.js", "store.js", "speech.js", "ai.js", "game.js", "place.js", "practice.js"];
+/* the same files and order as the build, without the two that drive the page (views, main) */
+const FILES = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "build.py"), "utf8").match(/JS_ORDER = (\[[^\]]*\])/)[1]).filter(f => !["views.js", "main.js"].includes(f));
 
 function sandbox(stored) {
   const ls = Object.assign({}, stored || {});
@@ -338,7 +339,8 @@ test("the home unit: the first built unit of the placement world, or the one ope
   const P = t.blank(); t.setP(P);
   assert.strictEqual(t.curUnit().id, "u1a", "no placement: the first unit");
   P.place = { world: 1 }; assert.strictEqual(t.curUnit().id, "u1a");
-  P.place = { world: 2 }; assert.strictEqual(t.curUnit().id, "u3", "nothing built in world 2 yet: the next built unit");
+  P.place = { world: 0 }; assert.strictEqual(t.curUnit().id, UNITS.find(u => u.world >= 0).id, "nothing built in world 0 yet: the next built unit");
+  P.place = { world: 2 }; assert.strictEqual(t.curUnit().world, 2);
   P.place = { world: 6 }; assert.strictEqual(t.curUnit().id, "u3", "past the last built unit: the last one");
   P.cu = "u1c"; assert.strictEqual(t.curUnit().id, "u1c");
   P.cu = "nope"; assert.strictEqual(t.curUnit().id, "u3", "an unknown unit id falls back");
@@ -347,7 +349,7 @@ test("finishing the placement test moves the home screen to the first unit of th
   const P = t.blank(); t.setP(P); P.cu = "u3";
   t.placeNew(); const PL = t.getPL(); PL.scores = { 0: 4, 1: 1 }; PL.cando = [2, 0, 0, 0, 0];
   t.placeFinish();
-  assert.strictEqual(P.place.world, 2); assert.strictEqual(P.cu, "u3");
+  assert.strictEqual(P.place.world, 2); assert.strictEqual(P.cu, UNITS.find(u => u.world >= 2).id);
   t.placeNew(); const PL2 = t.getPL(); PL2.scores = { 0: 1 }; PL2.cando = [1, 0, 0, 0, 0];
   t.placeFinish(); assert.strictEqual(P.place.world, 1); assert.strictEqual(P.cu, "u1a");
 });

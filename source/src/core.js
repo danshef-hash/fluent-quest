@@ -65,12 +65,22 @@ function diffHTML(user,accList,raw){let best=null;const cv=x=>raw?[words(x).join
  <p class="mut small" style="margin-top:8px">הגרסה הנכונה (בקו תחתון: מה שהיה חסר אצלך):</p><div class="ltr" style="font-size:17px">${best.B.map((w,i)=>best.r.ub[i]?esc(w):`<span class="miss">${esc(w)}</span>`).join(' ')}</div>`}
 const words=s=>String(s).replace(/[.,!?]/g,'').split(/\s+/).filter(Boolean);
 const PP={},PS={};V3.verbs.forEach(v=>{PP[v.pp]=v.b;v.p.split(' / ').forEach(x=>{PS[x]=v.b})});
+/* common irregular verbs that the forms drill does not list */
+[['get','got','gotten'],['pay','paid','paid'],['grow','grew','grown'],['hold','held','held'],['keep','kept','kept'],['sell','sold','sold'],['sit','sat','sat'],['stand','stood','stood'],['steal','stole','stolen'],['throw','threw','thrown'],['understand','understood','understood'],['wake','woke','woken'],['set','set','set'],['shut','shut','shut']].forEach(([b,p,pp])=>{if(!PS[p])PS[p]=b;if(!PP[pp])PP[pp]=b});
 const AUXC={"i've":"I have","you've":"you have","we've":"we have","they've":"they have"};
 const SKIP=new Set(['never','ever','already','just','not','only','always','really','you','he','she','it','we','they','i','anyone','your','my','the','kids','boss','his','her']);
 const ADJ=new Set(['tired','married','interested','bored','excited','worried','scared','surprised','confused','stressed','used','supposed','based','related','stuck']);
 const isV3=w=>w==='been'||PP[w]!==undefined||(/ed$/.test(w)&&w.length>3&&!ADJ.has(w));
 const BEC={"i'm":"I am","you're":"you are","we're":"we are","they're":"they are"};
+const STATEV={know:'לדעת, להכיר',need:'להיות צריך',want:'לרצות',understand:'להבין',believe:'להאמין',remember:'לזכור',belong:'להיות שייך',seem:'להיראות כאילו',prefer:'להעדיף',mean:'להתכוון, פירושו',taste:'יש לו טעם',own:'להיות בעלים'};
 const QW=new Set(['where','what','when','why','how','who','which']);
+const NOTING=new Set(['thing','something','nothing','anything','everything','morning','evening','building','during','king','ring','spring','string','interesting','boring','amazing','exciting','ceiling','meeting','wedding','sing','bring','swing','wing','thing','ping','ding','sibling','darling','feeling']);
+const BEW=/^(am|is|are|was|were|isn't|aren't|wasn't|weren't|i'm|you're|we're|they're|he's|she's|it's|that's|there's|who's|what's|where's)$/;
+/* Ready-made chunks of every tool, for the breakdown: a sentence that uses one is told which one. */
+let CHUNKX=null;
+function chunkIndex(){if(CHUNKX)return CHUNKX;const nz=x=>String(x).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z' …]+/g,' ').replace(/\s+/g,' ').trim();CHUNKX=[];
+ T.forEach(t=>(t.chunks||[]).forEach(c=>{const segs=String(c.e).split(/…|\.\.\./).map(nz).filter(Boolean);const n=segs.join(' ').split(' ').length;if(n>=2&&!/\//.test(c.e))CHUNKX.push({segs,e:c.e,h:c.h})}));
+ return CHUNKX}
 const FREQ={always:'תמיד',usually:'בדרך כלל',often:'לעיתים קרובות',sometimes:'לפעמים'};
 function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'"));const out=[],seen=new Set();let perf=false;
  const add=(k,t)=>{const kk=k.toLowerCase();if(!seen.has(kk)){seen.add(kk);out.push([k,t])}};
@@ -82,10 +92,14 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
  const DOQ=L.some(x=>/^(do|does|don't|doesn't)$/.test(x));
  const qAux=i=>isQ&&i<=4&&SUBJ.has(L[i+1]||'');
  const short=/^(yes|no)$/.test(L[0]||'')&&L.length<=4;
+ const ingAhead=i=>{for(let j=i+1;j<Math.min(L.length,i+4);j++){const x=L[j];if(/ing$/.test(x)&&x.length>4&&!NOTING.has(x))return true;if(!(SKIP.has(x)||x==='not'||x==='still'||x==='also'))return false}return false};
+ const ingBefore=i=>{for(let j=i-1;j>=Math.max(0,i-4);j--){const x=L[j];if(BEW.test(x))return x;if(!(SKIP.has(x)||x==='not'||x==='still'||x==='also'||(j===i-1&&false)))return null}return null};
  for(let i=0;i<L.length;i++){const w=L[i],W=raw[i];
   if(short&&i===L.length-1&&/^(do|does|don't|doesn't|am|is|are|isn't|aren't|not)$/.test(w)){add(W,'תשובה קצרה: חוזרים על הקרון מהשאלה ('+(/^do|^does|^don|^doesn/.test(w)?'do':'be')+'), בלי לחזור על הפועל.'+(/^(am|is|are)$/.test(w)?' בתשובה חיובית לא מקצרים: לא Yes, I\'m.':''));continue}
   if(AUXC[w]){add(W,'קיצור של '+AUXC[w]+'. קרון have: מסתכלים על הזמן עד עכשיו, בלי רגע מסוים.');perf=true;continue}
-  if(BEC[w]){add(W,'קיצור של '+BEC[w]+'. be בהווה: '+(w==="i'm"?'am עם I.':'are עם you, we, they.'));continue}
+  if(BEC[w]){add(W,'קיצור של '+BEC[w]+'. '+(ingAhead(i)?'be כקרון: אחריו פועל עם ing, ויחד הם אומרים ״עכשיו, בתהליך״.':'be בהווה: '+(w==="i'm"?'am עם I.':'are עם you, we, they.')));continue}
+  if(/^(he|she|it|that|who|what)'s$/.test(w)&&ingAhead(i)){add(W,'קיצור של '+W.replace(/['’]s$/i,'')+' is. be כקרון: אחריו פועל עם ing, ויחד הם אומרים ״עכשיו, בתהליך״.');continue}
+  if(w==="there's"||(w==='there'&&/^(is|are|was|were|isn't|aren't|wasn't|weren't)$/.test(L[i+1]||''))||(/^(is|are|was|were)$/.test(w)&&L[i+1]==='there'&&isQ)){const k=w==='there'?'there '+raw[i+1]:/^(is|are|was|were)$/.test(w)?W+' there':W;add(k,/^(is|are|was|were)$/.test(w)?'שאלה: ״יש …?״. be קפץ לפני there.':'״יש״ (משהו קיים, נמצא במקום). there is לאחד, there are לרבים, ובעבר there was / there were.');if(w==='there')i++;else if(/^(is|are|was|were)$/.test(w))i++;continue}
   if(w==="it's"&&i===0&&!ahead(i)&&!/^(a|an|my|the|your|his|her|not)$/.test(L[i+1]||'')){add(W,'קיצור של It is. באנגלית משפט חייב נושא, גם כשבעברית אין (״קר״, ״מאוחר״, ״השעה חמש״).');continue}
   if(/^(he|she|it|that|there|what|who|where|how)'s$/.test(w)){const base=W.replace(/['’]s$/i,'');if(ahead(i)){add(W,'קיצור של '+base+' has. קרון have (עם he, she, it משתמשים ב־has).');perf=true}else add(W,'קיצור של '+base+' is.');continue}
   if((w==='have'||w==='has')&&ahead(i)){const q=i===0||['long','what','when','where','who','how','why'].includes(L[i-1]);add(W,q?'הקרון הראשון קפץ לפני מי שעושה, וכך נוצרת שאלה. have אומר ״עד עכשיו״.':'קרון have: מחבר את העבר להווה.');perf=true;continue}
@@ -97,27 +111,35 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if(w==='been'&&perf){const nx=L[i+1]||'';if(nx==='to')add('been to','הצורה השלישית של be. been to פירושו ״ביקרת שם וחזרת״.');else if(/ing$/.test(nx)&&nx.length>4){add(W,'הצורה השלישית של be. אחרי have חייבת לבוא צורה שלישית.');add(raw[i+1],'הסיומת ing אומרת שהפעולה עדיין בתהליך ונמשכת עד עכשיו.');i++}else if(ADJ.has(nx)){add(W,'הצורה השלישית של be. אחרי have חייבת לבוא צורה שלישית.');add(raw[i+1],'תואר שמתאר מצב. מצב לא בא עם ing, ולכן been ואחריו המצב.');i++}else add(W,'הצורה השלישית של be. אחרי have חייבת לבוא צורה שלישית.');perf=false;continue}
   if(perf&&isV3(w)){add(W,(PP[w]?'הצורה השלישית של '+PP[w]+'.':'הצורה השלישית של פועל רגיל (מוסיפים ed).')+' אחרי have תמיד באה הצורה השלישית.'+(w==='gone'?' gone to פירושו שנסע ועדיין שם.':'')+(w==='had'?' had היא הצורה השלישית של have, ולכן have had.':''));perf=false;continue}
   if(w==='did'||w==="didn't"){add(W,w==='did'?'עבר פשוט בשאלה. אחריו הפועל חוזר לצורת הבסיס.':'קיצור של did not. שלילה בעבר פשוט. אחריו הפועל בצורת בסיס.');continue}
-  if(w==='was'||w==='were'){add(W,'be בעבר פשוט (הייתי, היה, היו).');continue}
+  if(w==='was'||w==='were'){add(W,ingAhead(i)?'be בעבר, כקרון לפני ing: באמצע, בתהליך, ברגע מסוים בעבר.':L[i+1]==='born'?'be בעבר, כי ״להיוולד״ באנגלית הוא be born.':qAux(i)?W+' קפץ לפני מי שעושה: שאלה בעבר עם be, בלי did.':'be בעבר פשוט: '+(w==='was'?'was עם I, he, she, it.':'were עם you, we, they.'));continue}
+  if(w==="wasn't"||w==="weren't"){add(W,'קיצור של '+(w==="wasn't"?'was':'were')+' not. שלילה עם be בעבר: not אחרי be, בלי did.');continue}
+  if(w==='born'){add(W,'נולד. באנגלית be born, ולכן I was born ולא I born.');continue}
+  if(/ing$/.test(w)&&w.length>4&&!NOTING.has(w)&&ingBefore(i)){add(W,'הסיומת ing אחרי be: הפעולה בתהליך'+(/^(was|were|wasn't|weren't)$/.test(ingBefore(i))?' באותו רגע בעבר.':', עכשיו או בתקופה הזאת.'));continue}
   /* questions and negatives with do and be */
   if((w==='do'||w==='does')&&qAux(i)){add(W,w==='do'?'do קפץ לפני מי שעושה, וכך נוצרת שאלה. אין be במשפט, ולכן קוראים ל־do. אחריו הפועל בצורת בסיס.':'does: do עם he, she, it. הוא קפץ לשאלה ולקח איתו את ה־s, ולכן הפועל אחריו בלי s.');continue}
   if(w==='do'&&DOQ&&i>0&&L.slice(0,i).some(x=>x==='do'||x==='does')){add(raw[i-1]+' '+W,'כאן do הוא הפועל ״לעשות״ עצמו, בצורת בסיס. ה־do הראשון הוא הקרון.');continue}
   if(w==="don't"||w==="doesn't"){if(w==="don't"&&L[i-1]==='why'&&isQ)add("Why don't you","״למה שלא…״: הצעה, או שאלה למה משהו לא קורה.");else add(W,w==="don't"?'קיצור של do not. שלילה עם פועל רגיל: אחריו הפועל בצורת בסיס.':'קיצור של does not, עם he, she, it. ה־s עברה ל־does, ולכן הפועל אחריו בלי s.');continue}
+  if(/^(am|is|are)$/.test(w)&&ingAhead(i)){add(W,qAux(i)?'be קפץ לפני מי שעושה, וכך נוצרת שאלה. אחריו פועל עם ing: בתהליך, עכשיו.':'be כקרון: אחריו פועל עם ing, ויחד הם אומרים ״עכשיו, בתהליך״.');continue}
   if(/^(am|is|are)$/.test(w)){add(W,qAux(i)?'be קפץ לפני מי שעושה, וכך נוצרת שאלה. אין פועל אחר במשפט, ולכן be ולא do.':w==='am'?'be עם I. אין פועל אחר במשפט, ולכן be.':w==='is'?'be עם he, she, it, או עם אדם אחד או דבר אחד.':'be עם you, we, they, או עם כמה.');continue}
   if(w==="isn't"||w==="aren't"){add(W,'קיצור של '+(w==="isn't"?'is':'are')+' not. שלילה עם be: not בא מיד אחרי be, בלי do.');continue}
   if(w==='not'&&/^(am|is|are|i'm|you're|we're|they're|he's|she's|it's)$/.test(L[i-1]||'')){add('not','שלילה עם be: not בא מיד אחרי be, בלי do.');continue}
-  if(i===0&&QW.has(w)){const nx=L[i+1]||'';
+  if(i===0&&w==='when'&&!isQ){add('When','״כש…״, ״כאשר״: מחבר שני חלקים של משפט.');continue}
+  if(i===0&&QW.has(w)&&isQ){const nx=L[i+1]||'';
    if(w==='how'&&nx==='long'){add('How long',PERF?'כמה זמן (משך). בתשובה באים for או since.':'כמה זמן (משך).');i++;continue}
    if(w==='how'&&/^(old|much|many|often)$/.test(nx)){add('How '+raw[i+1],{old:'בן כמה: שאלה על גיל, עם be.',much:'כמה: לדברים שלא סופרים (כסף, זמן).',many:'כמה: לדברים שסופרים (ילדים, שפות, שעות).',often:'כמה פעמים, באיזו תדירות.'}[nx]);i++;continue}
    if(w==='what'&&(nx==='time'||nx==='kind')){add(nx==='time'?'What time':'What kind of',nx==='time'?'באיזו שעה. אחריו הקרון שקופץ (do או be).':'איזה סוג.');i++;continue}
    if(w==='when'&&(PERF||/^(did|was|were)$/.test(nx))){add(W,'שאלה על נקודה בזמן, ולכן תמיד עבר פשוט.');continue}
+   if((w==='who'||w==='what')&&/ed$/.test(nx)||((w==='who'||w==='what')&&PS[nx])){add(W,(w==='who'?'מי':'מה')+'. כאן מילת השאלה היא מי שעושה, ולכן בלי did, והפועל בעבר.');continue}
    if((w==='who'||w==='what')&&S3B[nx]&&nx!=='does'&&nx!=='has'){add(W,(w==='who'?'מי':'מה')+'. כאן מילת השאלה היא מי שעושה, ולכן בלי do, והפועל עם s.');continue}
    add(W,{where:'איפה, וגם לאן.',what:'מה.',when:'מתי.',why:'למה.',how:'איך.',who:'מי.',which:'איזה, מתוך כמה אפשרויות.'}[w]+' מילת השאלה באה ראשונה, ואחריה הקרון שקופץ (be או do).');continue}
   if(S3B[w]&&w!=='does'&&!['the','a','my','your','his','her','our'].includes(L[i-1]||'')){add(W,w==='has'?'has: הצורה של have עם he, she, it (״יש לו״, ״יש לה״).':S3B[w]+' עם s: עם he, she, it (או אדם אחד, או דבר אחד) מוסיפים s לפועל בהווה.');continue}
   if(BASEV.includes(w)&&DOQ&&L.slice(Math.max(0,i-3),i).some(x=>x==='does'||x==="doesn't")){add(W,'צורת בסיס, בלי s: אחרי does ו־doesn\'t הפועל חוזר לבסיס.');continue}
+  if(BASEV.includes(w)&&L.slice(Math.max(0,i-3),i).some(x=>x==='did'||x==="didn't")){add(W,'צורת בסיס: did כבר אומר ״עבר״, ולכן הפועל חוזר לבסיס.');continue}
+  if(STATEV[w]||(S3B[w]&&STATEV[S3B[w]])){const b=STATEV[w]?w:S3B[w];add(W,b+' ('+STATEV[b]+'): פועל של מצב, ולא של פעולה. בא בלי ing, גם כשמדברים על עכשיו'+(b!==w?', ועם he, she, it מקבל s.':'.'));continue}
   if(w==='have'&&!ahead(i)){add(W,'״יש לי״, להחזיק. עם he, she, it: has.');continue}
   if(BASEV.includes(w)&&/^(i|you|we|they)$/.test(L[i-1]||'')&&!DOQ){add(W,'הפועל בצורת בסיס, כמו במילון: עם I, you, we, they אין s.');continue}
   if(BASEV.includes(w)&&i>0&&/[^s]s$/.test(L[i-1])&&!S3B[L[i-1]]&&!DOQ){add(W,'הפועל בצורת בסיס: מי שעושה הוא כמה (כמו they), ולכן בלי s.');continue}
-  if(!perf&&!DOQ&&PS[w]&&!['read','put','cut','let','hit'].includes(w)&&!['to','did',"didn't",'will','can'].includes(L[i-1]||'')){add(W,'הצורה השנייה של '+PS[w]+'. עבר פשוט: אירוע מסוים שקרה ונגמר.');continue}
+  if(!perf&&!DOQ&&PS[w]&&!['read','put','cut','let','hit','set','shut','cost','hurt'].includes(w)&&!['to','did',"didn't",'will','can'].includes(L[i-1]||'')){add(W,'הצורה השנייה של '+PS[w]+'. עבר פשוט: אירוע מסוים שקרה ונגמר.');continue}
   if(!perf&&/ed$/.test(w)&&w.length>4&&!PS[w]&&!ADJ.has(w)&&!['need','feed','speed'].includes(w)&&i>0&&!['to','the','a','so','very','really','felt','feel','am','is','are','was','were','get','got'].includes(L[i-1])){add(W,'עבר פשוט (הצורה השנייה) של פועל רגיל: מוסיפים ed.');continue}
   if(w==='for'){const nx=L.slice(i+1,i+4).join(' ');if(L[i+1]!=='the'&&/\b(years?|hours?|minutes?|days?|weeks?|months?|ages|while|time|decades?)\b/.test(nx))add('for','משך: כמה זמן זה נמשך.');continue}
   if(w==='since'){add('since','נקודת ההתחלה (״מאז״). המשך מגיע עד עכשיו, ולכן have.');continue}
@@ -128,7 +150,7 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if(w==='last'&&/^(week|year|month|summer|winter|night|weekend|saturday|sunday|friday|time)$/.test(L[i+1]||'')){const k='last '+raw[i+1];add(k,sinceBefore(i)?'נקודת ההתחלה של since: מאז ועד עכשיו.':'זמן מוגדר שנגמר, ולכן עבר פשוט.');i++;continue}
   if(w==='in'&&/^(19|20)\d\d$/.test(L[i+1]||'')){add('in '+raw[i+1],'שנה מוגדרת בעבר, ולכן עבר פשוט.');i++;continue}
   if(w==='once'||w==='twice'||w==='times'){const hab=L[i+1]==='a'&&/^(day|week|month|year)$/.test(L[i+2]||'');add(w==='times'?'… times':W,hab?'כמה פעמים בתקופה (a week = בשבוע): הרגל, ולכן הפועל לבד. בסוף המשפט.':'כמה פעמים בחיים. המילים האלה באות בסוף המשפט.');continue}
-  if(w==='every'&&/^(day|morning|evening|night|week|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday|summer|winter)$/.test(L[i+1]||'')){add('every '+raw[i+1],'הרגל, משהו שחוזר: הפועל לבד, בלי קרונות. בסוף המשפט.');i++;continue}
+  if(w==='every'&&/^(day|morning|evening|night|week|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday|summer|winter)$/.test(L[i+1]||'')){add('every '+raw[i+1],'הרגל, משהו שחוזר. בא בסוף המשפט.');i++;continue}
   if(w==='on'&&/^(mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays)$/.test(L[i+1]||'')){add('on '+raw[i+1],'יום ברבים: בכל שבוע. הרגל, ולכן הפועל לבד.');i++;continue}
   if((w==='today'||(w==='this'&&/^(week|year|month|morning)$/.test(L[i+1]||'')))&&PERF){const k=w==='today'?'today':'this '+raw[i+1];add(k,'תקופה שעוד לא נגמרה, ולכן אפשר have.');if(w==='this')i++;continue}
   if(w==='first'&&L[i+1]==='time'&&PERF){add('the first time','סופרים פעמים עד עכשיו, ולכן אחריו have.');continue}
@@ -138,7 +160,13 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if(/^(from|with|for|about)$/.test(w)&&i===L.length-1&&isQ){add(W,'מילת היחס נשארת בסוף השאלה, לא בהתחלה כמו בעברית.');continue}
   if(w==='an'){add('an','a לפני מילה שמתחילה בצליל של תנועה (an engineer).');continue}
   if(w==='anymore'){add(W,'כבר לא. בא בסוף משפט שלילי.');continue}
+  if(/^(first|then|finally)$/.test(w)&&(i===0||L[i-1]==='and')&&!isQ){add(W,{first:'קודם כול',then:'אחר כך',finally:'ולבסוף'}[w]+': מסדר את האירועים בסיפור.');continue}
+  if(w==='after'&&L[i+1]==='that'){add('After that','אחרי זה: האירוע הבא בסיפור.');i++;continue}
  }
+ /* chunks used in the sentence, after the grammar notes */
+ const NS=' '+L.join(' ')+' ';let ch=0;
+ for(const c of chunkIndex()){if(ch>=2)break;let pos=0,ok=true;for(const sg of c.segs){const k=NS.indexOf(' '+sg+' ',pos);if(k<0){ok=false;break}pos=k+sg.length}
+  if(ok&&!seen.has(c.e.toLowerCase())){seen.add(c.e.toLowerCase());out.push([c.e,'גוש מוכן: '+c.h]);ch++}}
  return out}
 function bdHTML(s){const b=bd(s);if(!b.length)return '';return `<ul class="bd" aria-label="פירוק המשפט">${b.map(([k,t])=>`<li><b dir="ltr">${esc(k)}</b> · ${fmt(t)}</li>`).join('')}</ul>`}
 const HINT_OTHER=["חשוב קודם על המשמעות: מתי זה קרה? זה קבוע או עכשיו? זו שאלה או שלילה? יש פועל, או רק תיאור (be)? ואז בחר את הקרונות."];
@@ -147,7 +175,9 @@ const DOUBLE=new Set(['stop','swim','run','begin','win','get','sit','put','cut',
 const ing=b=>b==='be'?'being':DOUBLE.has(b)?b+b.slice(-1)+'ing':/[^e]e$/.test(b)?b.slice(0,-1)+'ing':b+'ing';
 function v3opts(v){const p0=v.p.split(' / ')[0];const c=[v.pp,p0,v.b,ing(v.b),v.b+'ed'];const o=[];for(const x of c)if(!o.includes(x))o.push(x);return o.slice(0,3)}
 function tileToks(s){return words(s)}
-const BASEV='work live teach go drink wake eat speak open leave cost have take play watch use send start boil rise cook love need feel get know want make study like do say mean rain hurt begin finish close call sleep help buy pay come think understand remember matter include stop drive answer complain mind turn happen sit learn include travel stay try'.split(' ');
+const BASEV='see save fix forget lose send tell move visit stay finish crash rain cook learn feel get happen like eat have work live teach go drink wake eat speak open leave cost have take play watch use send start boil rise cook love need feel get know want make study like do say mean rain hurt begin finish close call sleep help buy pay come think understand remember matter include stop drive answer complain mind turn happen sit learn include travel stay try'.split(' ');
+V3.verbs.forEach(v=>{if(!BASEV.includes(v.b)&&v.b!=='be')BASEV.push(v.b)});
+Object.keys(STATEV).forEach(b=>{if(!BASEV.includes(b))BASEV.push(b)});
 const s3=b=>b==='have'?'has':b==='be'?'is':/(s|sh|ch|x|z|o)$/.test(b)?b+'es':/[^aeiou]y$/.test(b)?b.slice(0,-1)+'ies':b+'s';
 const S3B={};BASEV.forEach(b=>{S3B[s3(b)]=b});
 const SUBJ=new Set(['i','you','he','she','it','we','they','this','that','the','your','my','his','her','our','their','its']);
@@ -163,7 +193,11 @@ function distract(t,tk){const L=tk.map(w=>w.toLowerCase().replace(/[’]/g,"'"))
  else if(t==='ps'){const b=sVerb();if(b)ds.push(b);else{const w=L.find((x,i)=>BASEV.includes(x)&&i>0);if(w)ds.push(s3(w))}if(!ds.length)ds.push('am')}
  else if(t==='psn'){const a=afterDoes();if(a)ds.push(a);else if(has("don't"))ds.push("doesn't");else if(has('never'))ds.push("don't");else if(has("doesn't"))ds.push("don't");if(!ds.length)ds.push('not')}
  else if(t==='doq'||t==='whq'){const a=afterDoes();if(a)ds.push(a);else if(/^(who|what)$/.test(L[0])&&S3B[L[1]])ds.push('does');else if(has('do'))ds.push('are');else if(has('much'))ds.push('many');else if(has('many'))ds.push('much');if(!ds.length)ds.push(has('are')||has('is')?'do':'is')}
- else ds.push('did');
+ else{const tl=TM[t];const psv=L.find(x=>PS[x]&&!['read','put','cut','let','hit','set','shut','cost','hurt'].includes(x));
+  if(t==='pst'&&psv)ds.push(PS[psv]);
+  else if(t==='pstq'){const j=L.findIndex(x=>x==='did'||x==="didn't");const b=j>=0?L.slice(j+1,j+4).find(x=>BASEV.includes(x)):null;const v=b&&V3.verbs.find(x=>x.b===b);if(v)ds.push(v.p.split(' / ')[0]);else if(b)ds.push(b+(b.endsWith('e')?'d':'ed'));else if(L.some(x=>/^(was|were|wasn't|weren't)$/.test(x)))ds.push('did')}
+  else if(t==='pc'||t==='pcs'){const g=L.find(x=>/ing$/.test(x)&&x.length>4&&!NOTING.has(x));if(g&&/^(i'm|you're|we're|they're|he's|she's|it's|am|is|are)$/.test(L.find(x=>BEW.test(x))||''))ds.push(L.includes('are')||L.includes('is')?'do':'am');else{const s=L.find(x=>S3B[x]&&x!=='does');if(s)ds.push(ing(S3B[s]))}}
+  ds.push(...((tl&&tl.dis)||['did']))}
  let out=ds.filter(d=>!L.includes(d.toLowerCase()));
  if(!out.length&&TM[t]&&TM[t].dis)out=TM[t].dis.filter(d=>!L.includes(d)).slice(0,1);
  return out}

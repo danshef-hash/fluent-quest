@@ -14,6 +14,29 @@ window.MISSIONS = {
     task: "Here is a job-interview transcript. Emma is the interviewer; the candidate is the learner.",
     q: window.SCENE.q
   },
+  w2: {
+    id: "w2", world: 2, title: "לשכור דירה בטלפון", who: "Tom Collins · landlord", them: "Landlord", me: "Caller", turns: 8, scene: null,
+    tools: ["pst", "pstq", "pc", "pcs"], label: "משימת בוס: לשכור דירה בטלפון",
+    intro: "אתה מתקשר לבעל דירה בניו יורק בקשר לדירה להשכרה. הוא שואל עליך, ואתה שואל על הדירה: כמה היא עולה, מה יש בה, ומתי אפשר לראות אותה. 8 תורות, בלי תיקונים באמצע, ובסוף משוב מפורט עם עד 3 תיקונים חשובים.",
+    offline: "המאמן AI לא פעיל עכשיו, ולכן השיחה תרוץ במסלול קבוע של 8 תורות, ובסוף תשווה לתשובות לדוגמה. עם מפתח API וחיבור לאינטרנט בעל הדירה מגיב לתשובות שלך ונותן משוב אישי.",
+    start: "התקשר", busy: "בעל הדירה מדבר…", again: "שיחה חדשה", last: "המשוב מהשיחה הקודמת",
+    focus: "past simple (did, was, -ed), present continuous for now and for plans, going to / will, comparisons, quantities (some, any, much, many), have to / should, and asking questions with do, did and be",
+    instr: "Role-play on the phone. You are Tom Collins, a friendly landlord in New York. The caller is an Israeli learner (A2) asking about your one-bedroom apartment for rent: $2,400 a month with water included, second floor, no elevator, no parking, a small balcony, near a park and a subway station, available next month. Speak in short, clear, natural sentences. Ask about the caller too (What do you do? Are you moving here with family? When are you planning to move? Did you rent an apartment before?), and answer their questions honestly with the facts above. One or two short sentences per turn, and end most turns with a question. Do not correct their English. Plain text only, no stage directions.",
+    open: "(You answer the phone. The caller saw your ad for the apartment. Greet them and ask how you can help.)",
+    pre: "(After this answer, ask your last question: Do you have any other questions about the apartment?)",
+    close: "(This was the caller's last turn. Answer briefly, suggest a time to see the apartment, and say goodbye. Do not ask another question.)",
+    task: "Here is a phone call about renting an apartment. The landlord speaks with the caller, who is the learner, an A2 speaker.",
+    q: [
+      {e:"Hello, this is Tom Collins. How can I help you?", h:"אמור שאתה מתקשר בקשר לדירה.", m:"Hi, I'm calling about the apartment for rent."},
+      {e:"Sure. Are you looking for a place for yourself?", h:"ספר בשביל מי הדירה ומתי אתם עוברים.", m:"For me and my wife. We're moving to New York next month."},
+      {e:"Great. What do you do?", h:"ספר במה אתה עובד.", m:"I'm a teacher, and I'm starting a new job here."},
+      {e:"Did you rent an apartment before?", h:"ענה אם שכרת דירה בעבר, ואיפה.", m:"Yes, I did. We rented an apartment in Tel Aviv for three years."},
+      {e:"Okay. What would you like to know about the apartment?", h:"שאל כמה עולה שכר הדירה.", m:"How much is the rent?"},
+      {e:"It's 2,400 dollars a month, with water included.", h:"שאל אם יש מעלית או חניה.", m:"Is there an elevator? / Is there any parking?"},
+      {e:"No, there isn't, but the apartment is only on the second floor.", h:"שאל מתי אפשר לראות את הדירה.", m:"When can I see it?"},
+      {e:"Are you free on Thursday at five?", h:"ענה שכן, ושתגיע.", m:"Yes, I am. I'll be there at five. Thank you!"}
+    ]
+  },
   w1: {
     id: "w1", world: 1, title: "ביקורת הגבולות", who: "Officer Miller · JFK", them: "Officer", me: "Traveler", turns: 8, scene: null,
     tools: ["be1", "beq", "ps", "psn", "doq", "whq"], label: "משימת בוס: ביקורת הגבולות",
