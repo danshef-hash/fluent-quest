@@ -1,5 +1,5 @@
 /* Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. */
-const VERSION = "fq-2026-12-14b";
+const VERSION = "fq-2026-12-14c";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));

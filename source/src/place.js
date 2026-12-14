@@ -21,6 +21,7 @@ const lvName=i=>i<0?'מתחת ל־A1':PL_LV[i];
 function placeFinish(){const g=placeLevel(PL.scores),s=speakLevel(PL.cando);const base=Math.min(g,s);const world=Math.max(0,Math.min(6,base+2));
  const parts={};PL.ans.forEach(a=>{const p=PLB[a.i].p;parts[p]=parts[p]||[0,0];parts[p][1]++;if(a.ok)parts[p][0]++});
  P.place={t:Date.now(),g,s,world,parts,n:PL.ans.length,scores:PL.scores,wrong:PL.ans.filter(a=>!a.ok).map(a=>({i:a.i,a:a.a}))};
+ const fu=UNITS.find(u=>u.world>=world);if(fu)P.cu=fu.id;
  PL.stage='res';achCheck();save()}
 function vPlace(){if(!PL)placeNew();const st=PL.stage;
  if(st==='intro')return `<section class="band"><div class="kicker">מבחן אבחון</div><h1>איפה אתה עומד?</h1>
@@ -37,7 +38,8 @@ function vPlace(){if(!PL)placeNew();const st=PL.stage;
  return placeResHTML(P.place)}
 function placeResHTML(r){if(!r)return '';const W=window.WORLDS[r.world];const gap=r.g-r.s;
  const parts=Object.keys(r.parts).map(p=>[p,r.parts[p][0],r.parts[p][1]]).sort((a,b)=>a[1]/a[2]-b[1]/b[2]);
- const where=r.world===3?'בדיוק כאן נמצאת היחידה הפתוחה עכשיו, ״לספר על ניסיון שלי״.':r.world<3?'היחידה הפתוחה עכשיו היא בעולם 3, ואפשר להתחיל בה כבר עכשיו, עם הרמזים וההסברים. היחידות של העולם שלך ייבנו ראשונות בשלב הבא.':'היחידה הפתוחה עכשיו (עולם 3) תהיה לך חזרה וביסוס. היחידות של העולם שלך ייבנו ראשונות בשלב הבא.';
+ const here=UNITS.filter(u=>u.world===r.world),near=UNITS.find(u=>u.world>=r.world);
+ const where=here.length?(here.length===1?'בעולם הזה כבר פתוחה יחידה, ״'+here[0].title+'״, והיא מחכה לך במסך הבית.':'בעולם הזה כבר פתוחות '+here.length+' יחידות, והראשונה, ״'+here[0].title+'״, מחכה לך במסך הבית.'):near?'היחידות של העולם שלך עוד בבנייה. בינתיים היחידה הקרובה, ״'+near.title+'״ (עולם '+near.world+'), מחכה לך במסך הבית.':'היחידות של העולם שלך עוד בבנייה. בינתיים היחידות הפתוחות יהיו לך חזרה וביסוס.';
  return `<section class="band"><div class="kicker">מבחן אבחון · תוצאות</div><h1>העולם שלך: ${W.n} · ${esc(W.t)}</h1><p class="lead">${esc(W.story)}</p>
  <div class="grid2">${statBox(lvName(r.g),'זיהוי והשלמה')}${statBox(lvName(r.s),'דיבור (ההערכה שלך)')}</div>
  <div class="card"><h3>איך נקבע העולם</h3><p style="margin:0">העולם נקבע לפי החלש מבין השניים, ומתחיל ברמה שאחריו: שם צריך לעבוד עכשיו. ${where}</p>${gap>0?'<p style="margin:8px 0 0">הזיהוי שלך גבוה מהדיבור. זה בדיוק הפער שהאפליקציה בנויה לסגור: התרגול מעביר מבנים מ״מזהה״ ל״אומר״, עד שהם יוצאים לבד.</p>':''}</div>
@@ -48,11 +50,12 @@ function placeResHTML(r){if(!r)return '';const W=window.WORLDS[r.world];const ga
  <button class="ghost wide" style="margin-top:8px" data-act="plagain">לעשות את המבחן שוב</button></section>`}
 
 /* ---------- the map ---------- */
-function vMap(){const here=P.place?P.place.world:3;
- return `<section class="band"><h1>המפה</h1><p class="mut">שבעה עולמות, מאפס ועד במה. כל יחידה היא משהו שרוצים להגיד, והדקדוק מגיע בתור הכלי שחסר לך. ${P.place?'אתה בעולם '+here+', לפי מבחן האבחון.':'עוד לא עשית מבחן אבחון, אז הסימון הוא על היחידה הפתוחה.'}</p>
+function vMap(){const cu=curUnit(),here=cu.world,pw=P.place?P.place.world:null;
+ const uLink=x=>{const u=UM[x.u];const on=u===cu;return `<a class="unit ready${on?' on':''}" href="#unit-${u.id}"><span>${esc(x.t)}${on?' · <b>אתה כאן</b>':''}</span><bdi class="en small" dir="ltr">${esc(x.e)}</bdi><span class="small mut">${unitStars(u)}/${unitMax(u)} ★</span></a>`};
+ return `<section class="band"><h1>המפה</h1><p class="mut">שבעה עולמות, מאפס ועד במה. כל יחידה היא משהו שרוצים להגיד, והדקדוק מגיע בתור הכלי שחסר לך. אפשר לפתוח כל יחידה פתוחה, והיחידה שפתחת אחרונה היא זו שמחכה לך בבית.${pw!=null?' מבחן האבחון המליץ על עולם '+pw+'.':''}</p>
  ${P.place?'':'<a href="#place" class="btn" style="display:block;text-align:center;padding:12px;border-radius:12px;text-decoration:none;margin-bottom:12px">מבחן אבחון: איפה אני על המפה?</a>'}
- <div class="map">${window.WORLDS.map(W=>{const ready=W.units.filter(u=>u.u).length;return `<div class="world ${W.n===here?'here':''}"><div class="wnum">${W.n}</div><div class="wbody">
- <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(W.t)}</h2><span class="chip en">${esc(W.lv)}</span></div>${W.n===here?'<div class="herechip">אתה כאן</div>':''}
+ <div class="map">${window.WORLDS.map(W=>{const ready=W.units.filter(u=>u.u&&UM[u.u]).length;const M=W.m&&MIS[W.m];return `<div class="world ${W.n===here?'here':''}"><div class="wnum">${W.n}</div><div class="wbody">
+ <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(W.t)}</h2><span class="chip en">${esc(W.lv)}</span></div>${W.n===here?'<div class="herechip">אתה כאן</div>':''}${pw===W.n&&W.n!==here?'<div class="herechip" style="background:var(--violet)">המלצת האבחון</div>':''}
  <p class="mut small" style="margin:6px 0">${esc(W.story)}</p><p class="small" style="margin:0 0 6px"><b>בסוף העולם:</b> ${esc(W.can)}</p>
- <details${W.n===here||ready?' open':''}><summary>${W.units.length} יחידות${ready?' · '+ready+' פתוחה':''}</summary>${W.units.map(u=>u.u?`<a class="unit ready" href="#unit"><span>${esc(u.t)}</span><span class="en small">${esc(u.e)}</span></a>`:`<div class="unit"><span>${esc(u.t)}</span><span class="en small mut">${esc(u.e)}</span><span class="small mut">בבנייה</span></div>`).join('')}
- <div class="unit boss"><span>משימת בוס: ${esc(W.boss)}</span>${W.n===3?'<a href="#mission" class="small" style="color:var(--sky)">למשימה</a>':'<span class="small mut">בבנייה</span>'}</div></details></div></div>`}).join('')}</div></section>`}
+ <details${W.n===here||ready?' open':''}><summary>${W.units.length} יחידות${ready?' · '+(ready===1?'אחת פתוחה':ready+' פתוחות'):''}</summary>${W.units.map(u=>u.u&&UM[u.u]?uLink(u):`<div class="unit"><span>${esc(u.t)}</span><bdi class="en small mut" dir="ltr">${esc(u.e)}</bdi><span class="small mut">בבנייה</span></div>`).join('')}
+ <div class="unit boss"><span>משימת בוס: ${esc(W.boss)}${M&&missionOf(M.id).done?' ✓':''}</span>${M?`<a href="#mission-${M.id}" class="small" style="color:var(--sky)">למשימה</a>`:'<span class="small mut">בבנייה</span>'}</div></details></div></div>`}).join('')}</div></section>`}

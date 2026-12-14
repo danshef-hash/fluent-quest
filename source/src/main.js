@@ -1,14 +1,19 @@
 /* ---------- router & events ---------- */
 let cur='home';
 const NAV=[['home','בית',IC.home],['map','מפה',IC.map],['practice','אימון',IC.target],['mine','המשפט שלי',IC.chat],['progress','התקדמות',IC.chart]];
-function nav(){const sec={home:'home',map:'map',unit:'map',learn:'map',forms:'map',glossary:'map',scene:'map',place:'map',practice:'practice',session:'practice',mission:'practice',mine:'mine',progress:'progress'}[cur]||(cur.startsWith('tool-')?'map':'home');
+function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'map',unit:'map',learn:'map',forms:'map',glossary:'map',scene:'map',place:'map',tool:'map',practice:'practice',session:'practice',mission:'practice',mine:'mine',progress:'progress'}[base]||'home';
  $('#nav').innerHTML=NAV.map(([h,l,i])=>`<a href="#${h}" class="${sec===h?'cur':''}" ${sec===h?'aria-current="page"':''}>${i}<span>${l}</span></a>`).join('')}
-function render(){const h=cur;
+/* Routes: unit-<id>, tool-<id>, scene-<unit id>, mission-<mission id>. unit, learn, scene and mission alone mean the current unit. */
+function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')+1)],has=h.includes('-');
  if(h==='session'){if(!S){location.hash='#practice';return}nav();renderSession();return}
  let html;
- if(h==='learn'||h==='unit')html=vLearn();else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(h.startsWith('tool-')&&TM[h.slice(5)])html=vTool(h.slice(5));else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(h==='scene')html=vScene();else if(h==='mission')html=vMission();else html=vHome();
+ if(base==='learn'||base==='unit')html=vUnit(has?arg:curUnit().id);else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else html=vHome();
  view.innerHTML=html;nav();aiChip()}
-function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;cur=h;if(h==='scene'&&changed)SCN={i:0,ans:[]};if(h==='place'&&changed&&(!PL||PL.stage==='res')){placeNew();if(P.place)PL.stage='res'}clearTimer();if(h!=='session'&&S&&changed&&S.i>=S.items.length)S=null;render();if(changed)window.scrollTo(0,0)}
+function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;cur=h;const base=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);
+ if(base==='scene'&&changed)SCN={uid:h.includes('-')?arg:curUnit().id,i:0,ans:[]};
+ /* opening a unit makes it the one on the home screen */
+ if(base==='unit'&&h.includes('-')&&UM[arg]&&P.cu!==arg){P.cu=arg;save()}
+ if(h==='place'&&changed&&(!PL||PL.stage==='res')){placeNew();if(P.place)PL.stage='res'}clearTimer();if(h!=='session'&&S&&changed&&S.i>=S.items.length)S=null;render();if(changed)window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 let undo=null;
 function toast(msg,undoFn,label){const old=document.querySelector('.toast');if(old)old.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');const s=document.createElement('span');s.textContent=msg;d.appendChild(s);if(undoFn){const b=document.createElement('button');b.textContent=label||'בטל';b.className='btn2';b.onclick=()=>{undoFn();d.remove()};d.appendChild(b)}document.body.appendChild(d);setTimeout(()=>d.remove(),undoFn?6000:4500)}
@@ -34,12 +39,12 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'bd':{const slot=el.nextElementSibling;if(slot)slot.innerHTML=slot.innerHTML?'':bdHTML(el.dataset.s)}break;
  case 'filter':FIL[el.dataset.id]=el.dataset.c;$('#exlist').innerHTML=exList(el.dataset.id);document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===el?'true':'false'));break;
  case 'more':moreEx(el);break;
- case 'scnext':case 'scskip':{const f=$('#scA');const v=(f&&f.value||'').trim();if(a==='scnext'&&!v){$('#err').textContent='כתוב או הכתב תשובה, או לחץ ״דלג״.';return}if(MICUSED&&v)addSpoken();MICUSED=false;SCN.ans[SCN.i]=v;SCN.i++;view.innerHTML=vScene();window.scrollTo(0,0)}break;
+ case 'scnext':case 'scskip':{const f=$('#scA');const v=(f&&f.value||'').trim();if(a==='scnext'&&!v){$('#err').textContent='כתוב או הכתב תשובה, או לחץ ״דלג״.';return}if(MICUSED&&v)addSpoken();MICUSED=false;SCN.ans[SCN.i]=v;SCN.i++;view.innerHTML=vScene(SCN.uid);window.scrollTo(0,0)}break;
  case 'mstart':mStart();break;
  case 'msend':mSend();break;
  case 'mfb':mFeedback();break;
  case 'mreset':MS=null;render();break;
- case 'mlast':MS.fb=P.mission.fb;MS.n=MTURNS;render();break;
+ case 'mlast':{const M=curM();MS.fb=missionOf(M.id).fb;MS.n=M.turns;render()}break;
  case 'mbuild':{const v=($('#mHe').value||'').trim();if(!v){$('#err').textContent='כתוב משפט בעברית קודם.';return}mBuild(v)}break;
  case 'msave':{const v=($('#mHe').value||'').trim();if(!v){$('#err').textContent='כתוב משפט בעברית קודם.';return}const x={id:'m'+Date.now().toString(36),he:v,en:'',ts:Date.now(),pending:true};MINE.unshift(x);saveMine();render();toast('המשפט נשמר. הוא יעובד כשהמאמן יהיה זמין.')}break;
  case 'mproc':{const m=MINE.find(x=>x.id===el.dataset.id);if(m){window.scrollTo(0,0);mBuild(m.he,m.id)}}break;
@@ -74,8 +79,8 @@ async function testKey(){const msg=$('#aimsg');if(msg){msg.style.color='';msg.te
 function regSW(){if(!('serviceWorker' in navigator)||location.protocol==='file:')return;const had=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)toast('גרסה חדשה של האפליקציה מוכנה. ההתקדמות נשמרת.',()=>location.reload(),'טען עכשיו')});
  addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}
-async function moreEx(el){const id=el.dataset.id,t=TM[id],box=$('#morebox');const c=FIL[id]&&FIL[id]!=='all'?U.ctx[FIL[id]]:'';el.disabled=true;box.innerHTML='<p class="mut small">המאמן כותב דוגמאות…</p>';
- try{const r=await aiJSON(COACH+`\n\nTask: Write 5 new, varied, natural example sentences for this structure: ${t.tag}. Context: ${c?'Hebrew topic '+JSON.stringify(c):'mixed everyday situations'}. Vary the subject (I, you, he, she, we, they), the form (statement, question, negative) and the length. B1 level, American English. Return JSON: {"examples": [{"en": "...", "he": "natural Hebrew translation", "note": "Hebrew, one short sentence on what to notice"}]}`);
+async function moreEx(el){const id=el.dataset.id,t=TM[id],u=unitOf(id),box=$('#morebox');const c=FIL[id]&&FIL[id]!=='all'?CTX[FIL[id]]:'';el.disabled=true;box.innerHTML='<p class="mut small">המאמן כותב דוגמאות…</p>';
+ try{const r=await aiJSON(coachFor(u)+`\n\nTask: Write 5 new, varied, natural example sentences for this structure: ${t.tag} (${t.goal}). Context: ${c?'Hebrew topic '+JSON.stringify(c):'mixed everyday situations'}. Vary the subject (I, you, he, she, we, they) and the length${/[?]|n't|not/.test(t.tag)?'':', and the form (statement, question, negative)'}. ${worldOf(u.world).lv||'B1'} level, American English. Return JSON: {"examples": [{"en": "...", "he": "natural Hebrew translation", "note": "Hebrew, one short sentence on what to notice"}]}`);
   box.innerHTML='<h3 style="margin-top:12px">דוגמאות חדשות מהמאמן</h3>'+exRows(r.examples)}catch(e){box.innerHTML=`<p class="mut small">${esc(aiErr(e))}</p>`}el.disabled=false}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say);return}const m=e.target.closest('[data-mic]');if(m){toggleDict(m.dataset.mic,m);return}const a=e.target.closest('[data-act]');if(a&&!a.disabled)act(a.dataset.act,a)});
 document.addEventListener('input',e=>{if(e.target&&e.target.id){const er=$('#err');if(er)er.textContent='';const er2=$('#err2');if(er2)er2.textContent=''}});

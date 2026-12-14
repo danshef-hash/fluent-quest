@@ -3,7 +3,7 @@
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm"), assert = require("assert");
 const SRC = path.join(__dirname, "..", "src"), FIX = path.join(__dirname, "fixtures");
-const FILES = ["content_u3.js", "content_place.js", "content_map.js", "core.js", "store.js", "speech.js", "ai.js", "game.js", "place.js", "practice.js"];
+const FILES = ["content_u1a.js", "content_u1b.js", "content_u1c.js", "content_u3.js", "content_missions.js", "content_place.js", "content_map.js", "core.js", "store.js", "speech.js", "ai.js", "game.js", "place.js", "practice.js"];
 
 function sandbox(stored) {
   const ls = Object.assign({}, stored || {});
@@ -20,7 +20,8 @@ function sandbox(stored) {
   const code = '"use strict";const APP_VERSION="test";\n' + FILES.map(f => fs.readFileSync(path.join(SRC, f), "utf8")).join("\n") +
     "\nglobalThis.__t={canon,same,bd,distract,v3opts,merge,migrate,blank,fix,deckUpdate,build,pool,mk,transferCode,loadTransfer," +
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
-    "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH};";
+    "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
+    "curUnit,activeTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,unitStars,unitMax};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
 }
@@ -29,35 +30,59 @@ let passed = 0, failed = 0;
 function test(name, fn) { try { fn(); passed++; } catch (e) { failed++; console.error("FAIL " + name + "\n  " + (e && e.message)); } }
 
 const { t, win } = sandbox();
-const U = win.UNIT, TOOLS = win.TOOLS, TRAPS = win.TRAPS, CHOOSE = win.CHOOSE, MEANING = win.MEANING, V3 = win.V3, SCENE = win.SCENE;
+const UNITS = t.UNITS, V3 = win.V3, MIS = t.MIS;
+const TOOLS = UNITS.reduce((a, u) => a.concat(u.tools), []);
 const toolIds = TOOLS.map(x => x.id);
+const firstModel = m => m.split(" / ")[0];
 
 /* ---------- content ---------- */
+test("units: unique ids, each with a world, an order, a story, goals, a coach brief and a mission that exists", () => {
+  assert.strictEqual(new Set(UNITS.map(u => u.id)).size, UNITS.length);
+  assert.strictEqual(new Set(toolIds).size, toolIds.length, "tool ids must be unique across units");
+  assert.ok(UNITS.length >= 4);
+  for (const u of UNITS) {
+    assert.ok(u.world >= 0 && u.order >= 1 && u.title && u.story && u.goals.length >= 3 && u.coach && u.ctx, u.id + ": a unit field is missing");
+    assert.ok(MIS[u.mission], u.id + ": unknown mission " + u.mission);
+  }
+  assert.strictEqual(UNITS.filter(u => u.legacy).length, 1, "exactly one unit keeps the original card keys");
+});
 test("every tool is complete and has at least 30 varied examples", () => {
-  for (const tool of TOOLS) {
+  for (const u of UNITS) for (const tool of u.tools) {
     assert.ok(tool.examples.length >= 30, tool.id + " has " + tool.examples.length + " examples");
     const seen = new Set();
     for (const e of tool.examples) {
       assert.ok(e.e && e.h && e.c, tool.id + ": example missing a field: " + JSON.stringify(e));
-      assert.ok(U.ctx[e.c], tool.id + ": unknown context " + e.c);
+      assert.ok(u.ctx[e.c], tool.id + ": unknown context " + e.c);
       assert.ok(!seen.has(e.e), tool.id + ": duplicate example " + e.e); seen.add(e.e);
       for (const a of e.a || []) assert.ok(a !== e.e, "alternative repeats the example: " + a);
+      assert.ok(!/"/.test(e.h), tool.id + ": ASCII double quote in Hebrew: " + e.h);
     }
     assert.ok(new Set(tool.examples.map(e => e.c)).size >= 6, tool.id + ": fewer than 6 contexts");
     assert.ok(tool.chunks.length >= 6 && tool.sections.length >= 6 && tool.bridges.length >= 5 && tool.pairs.length >= 4, tool.id + ": a lesson part is too short");
+    assert.ok(Array.isArray(tool.hint) && tool.hint.length >= 2, tool.id + ": needs hints for choosing the structure");
+    assert.ok(Array.isArray(tool.train) && tool.train.length >= 2, tool.id + ": needs a train");
     for (const s of tool.sections) assert.ok(s.h && s.p.length, tool.id + ": empty section");
   }
 });
-test("every trap, gap-fill and meaning item has 3 different options and a detailed explanation", () => {
-  for (const [list, name] of [[TRAPS, "trap"], [CHOOSE, "choose"], [MEANING, "meaning"]]) {
-    list.forEach((x, i) => {
-      assert.ok(toolIds.includes(x.t), name + " " + i + ": unknown tool " + x.t);
-      assert.strictEqual(new Set(x.o).size, 3, name + " " + i + ": options are not 3 different ones");
-      assert.ok(x.y && x.y.length > 90, name + " " + i + ": explanation too short");
-    });
+test("every trap, gap-fill and meaning item has 3 different options, a tool of its own unit and a detailed explanation", () => {
+  for (const u of UNITS) {
+    const own = u.tools.map(x => x.id);
+    for (const [list, name] of [[u.traps, "trap"], [u.choose, "choose"], [u.meaning, "meaning"]]) {
+      list.forEach((x, i) => {
+        assert.ok(own.includes(x.t), u.id + " " + name + " " + i + ": tool " + x.t + " is not in this unit");
+        assert.strictEqual(new Set(x.o).size, 3, u.id + " " + name + " " + i + ": options are not 3 different ones");
+        assert.ok(x.y && x.y.length > 90, u.id + " " + name + " " + i + ": explanation too short (" + (x.y || "").length + ")");
+      });
+    }
+    u.choose.forEach((x, i) => assert.strictEqual(x.s.split("___").length, 2, u.id + " choose " + i + ": needs exactly one blank"));
+    u.traps.forEach((x, i) => assert.ok(x.y.length > 120, u.id + " trap " + i + ": the explanation must be detailed"));
+    for (const tl of u.tools) {
+      assert.ok(u.traps.filter(x => x.t === tl.id).length >= 5, tl.id + ": fewer than 5 traps");
+      assert.ok(u.choose.filter(x => x.t === tl.id).length >= 6, tl.id + ": fewer than 6 gap-fills");
+      assert.ok(u.meaning.filter(x => x.t === tl.id).length >= 3, tl.id + ": fewer than 3 meaning items");
+    }
+    assert.ok(u.choose.length + u.meaning.length >= 20, u.id + ": a speed round needs 20 items");
   }
-  CHOOSE.forEach((x, i) => assert.strictEqual(x.s.split("___").length, 2, "choose " + i + ": needs exactly one blank"));
-  TRAPS.forEach((x, i) => assert.ok(x.y.length > 120, "trap " + i + ": the explanation must be detailed"));
 });
 test("verbs: unique, in a known family, and every drill has 3 different options including the right one", () => {
   const fam = new Set(V3.families.map(f => f.id)), seen = new Set();
@@ -69,17 +94,32 @@ test("verbs: unique, in a known family, and every drill has 3 different options 
     assert.ok(o.includes(v.pp), v.b + ": options miss the right form");
   }
 });
-test("the interview scene has 6 questions with hints and model answers", () => {
-  assert.strictEqual(SCENE.q.length, 6);
-  for (const q of SCENE.q) assert.ok(q.e && q.h && q.m);
+test("every unit has an opening scene of 6 questions with hints and model answers", () => {
+  for (const u of UNITS) {
+    assert.ok(u.scene && u.scene.who && u.scene.intro && u.scene.after, u.id + ": scene fields");
+    assert.strictEqual(u.scene.q.length, 6, u.id);
+    for (const q of u.scene.q) assert.ok(q.e && q.h && q.m, u.id + ": scene question");
+  }
+});
+test("missions: a fixed route for every turn, known tools, and every world boss on the map points to a mission", () => {
+  for (const id of Object.keys(MIS)) {
+    const M = MIS[id];
+    assert.ok(M.title && M.intro && M.offline && M.instr && M.open && M.close && M.task && M.focus && M.label, id + ": a field is missing");
+    assert.ok(M.q.length >= M.turns, id + ": the fixed route is shorter than the mission");
+    for (const q of M.q) assert.ok(q.e && q.h && q.m, id + ": route question");
+    for (const tl of M.tools) assert.ok(toolIds.includes(tl), id + ": unknown tool " + tl);
+  }
+  for (const W of win.WORLDS) if (W.m) assert.ok(MIS[W.m] && MIS[W.m].world === W.n, "world " + W.n + ": boss mission");
 });
 
 /* ---------- language logic ---------- */
 test("answer matching accepts contractions and digits, and rejects wrong grammar", () => {
   const yes = [["I've been working here for three years.", "I have been working here for 3 years"], ["She's been sick since Sunday.", "she has been sick since sunday"],
-    ["It's been raining all day.", "It has been raining all day"], ["I haven't seen her for ages.", "I have not seen her for ages."], ["Have you ever been to Japan?", "have you ever been to japan"]];
+    ["It's been raining all day.", "It has been raining all day"], ["I haven't seen her for ages.", "I have not seen her for ages."], ["Have you ever been to Japan?", "have you ever been to japan"],
+    ["She doesn't work on Fridays.", "she does not work on fridays"], ["She isn't at work today.", "She's not at work today"], ["I'm not sure.", "I am not sure"], ["Where's the bathroom?", "Where is the bathroom"]];
   const no = [["I've been working here for three years.", "I work here three years"], ["I went to London in 2019.", "I've been to London in 2019"],
-    ["I've known him for ten years.", "I've been knowing him for ten years"]];
+    ["I've known him for ten years.", "I've been knowing him for ten years"], ["She doesn't work on Fridays.", "She doesn't works on Fridays"],
+    ["Do you speak English?", "You speak English?"], ["Where do you live?", "Where you live?"], ["I live near Tel Aviv.", "I am live near Tel Aviv"], ["She works from home.", "She work from home"]];
   for (const [a, b] of yes) assert.ok(t.same(a, b), "should match: " + b);
   for (const [a, b] of no) assert.ok(!t.same(a, b), "should not match: " + b);
 });
@@ -89,19 +129,44 @@ test("every speakable example matches itself and its alternatives are different 
     for (const a of e.a || []) assert.ok(!t.same(e.e, a), "alternative is the same sentence: " + a);
   }
 });
-test("every example gets a part-by-part breakdown", () => {
+test("every example, scene answer and mission answer gets a part-by-part breakdown", () => {
   for (const tool of TOOLS) for (const e of tool.examples) assert.ok(t.bd(e.e).length > 0, "no breakdown: " + e.e);
+  for (const u of UNITS) for (const q of u.scene.q) assert.ok(t.bd(firstModel(q.m)).length > 0, "no breakdown: " + q.m);
+  for (const id of Object.keys(MIS)) for (const q of MIS[id].q) assert.ok(t.bd(firstModel(q.m)).length > 0, "no breakdown: " + q.m);
 });
 test("the breakdown names has, not is, before a past participle", () => {
   const b = t.bd("She's been sick since Sunday.");
   assert.ok(/has/.test(b[0][1]), JSON.stringify(b[0]));
   assert.ok(/is\./.test(t.bd("She's happy.")[0][1]));
 });
-test("the extra tile is never already in the sentence", () => {
+test("the breakdown explains do, does, the -s and questions about the subject, and keeps have-only notes out of the present", () => {
+  const txt = s => t.bd(s).map(x => x[0] + " " + x[1]).join(" | ");
+  assert.ok(/does not/.test(txt("She doesn't work on Fridays.")) && /בלי s/.test(txt("She doesn't work on Fridays.")), txt("She doesn't work on Fridays."));
+  assert.ok(/קפץ/.test(t.bd("Do you speak English?")[0][1]), txt("Do you speak English?"));
+  assert.ok(/בלי do/.test(txt("Who lives here?")), txt("Who lives here?"));
+  assert.ok(/עם s/.test(txt("She works from home.")), txt("She works from home."));
+  assert.ok(/don't/.test(txt("I never eat breakfast.")) && !/have/.test(txt("I never eat breakfast.")), txt("I never eat breakfast."));
+  assert.ok(!/have/.test(txt("It's cold today.")), txt("It's cold today."));
+  assert.ok(!/have/.test(txt("It's my first time in New York.")), txt("It's my first time in New York."));
+  assert.ok(/קרון/.test(txt("Yes, I do.")), txt("Yes, I do."));
+  assert.ok(!/עבר/.test(txt("Does it hurt?")), txt("Does it hurt?"));
+  assert.ok(/הרגל/.test(txt("He goes to the gym three times a week.")), txt("He goes to the gym three times a week."));
+});
+test("the extra tile is never already in the sentence, and every tile item gets one", () => {
   for (const tool of TOOLS) for (const e of tool.examples) {
     const w = t.words(e.e).map(x => x.toLowerCase());
-    for (const d of t.distract(tool.id, t.words(e.e))) assert.ok(!w.includes(d.toLowerCase()), e.e + " / " + d);
+    const ds = t.distract(tool.id, t.words(e.e));
+    for (const d of ds) assert.ok(!w.includes(d.toLowerCase()), e.e + " / " + d);
+    const n = w.length, tile = !e.x && n >= 3 && n <= 11 && !/[.?!]\s+\S/.test(e.e);
+    if (tile) assert.ok(ds.length >= 1, tool.id + ": no extra tile for " + e.e);
   }
+});
+test("the extra tile is the typical mistake", () => {
+  assert.ok(t.distract("ps", t.words("She works from home.")).includes("work"));
+  assert.ok(t.distract("psn", t.words("She doesn't work on Fridays.")).includes("works"));
+  assert.ok(t.distract("doq", t.words("Does she work with you?")).includes("works"));
+  assert.ok(t.distract("whq", t.words("Who lives here?")).includes("does"));
+  assert.ok(t.distract("be1", t.words("They are my parents.")).includes("is"));
 });
 
 /* ---------- progress, spaced review, sessions ---------- */
@@ -212,11 +277,14 @@ test("speaking self-assessment: the highest level answered yes, with every level
   assert.strictEqual(t.speakLevel([1, 2, 2, 2, 2]), -1);
   assert.strictEqual(t.speakLevel([0, 0, 0, 0, 0]), -1);
 });
-test("the map has 7 worlds, every unit names its structure, and the built unit is in world 3", () => {
+test("the map has 7 worlds, every unit names its structure, and every built unit sits in its own world", () => {
   const W = win.WORLDS;
   assert.strictEqual(W.length, 7);
   W.forEach((w, i) => { assert.strictEqual(w.n, i); assert.ok(w.units.length >= 3 && w.boss && w.can && w.story); w.units.forEach(u => assert.ok(u.t && u.e)); });
-  assert.ok(W[3].units.some(u => u.u === "u3"));
+  const onMap = {};
+  W.forEach(w => w.units.forEach(u => { if (u.u) onMap[u.u] = w.n; }));
+  for (const u of UNITS) assert.strictEqual(onMap[u.id], u.world, u.id + " is not on the map in world " + u.world);
+  for (const id of Object.keys(onMap)) assert.ok(UNITS.some(u => u.id === id), "the map links to a unit that does not exist: " + id);
 });
 test("progress from version 1 gets XP for everything already done, and nothing is lost", () => {
   const raw = JSON.parse(fs.readFileSync(path.join(FIX, "progress_v1.json"), "utf8"));
@@ -263,6 +331,72 @@ test("achievements are awarded once, from real progress", () => {
   assert.ok(P.ach.scene && P.ach.v10 && !P.ach.v100);
   const first = P.ach.scene; t.achCheck(true); assert.strictEqual(P.ach.scene, first);
   assert.strictEqual(new Set(t.ACH.map(a => a.id)).size, t.ACH.length);
+});
+
+/* ---------- phase 4: units ---------- */
+test("the home unit: the first built unit of the placement world, or the one opened last", () => {
+  const P = t.blank(); t.setP(P);
+  assert.strictEqual(t.curUnit().id, "u1a", "no placement: the first unit");
+  P.place = { world: 1 }; assert.strictEqual(t.curUnit().id, "u1a");
+  P.place = { world: 2 }; assert.strictEqual(t.curUnit().id, "u3", "nothing built in world 2 yet: the next built unit");
+  P.place = { world: 6 }; assert.strictEqual(t.curUnit().id, "u3", "past the last built unit: the last one");
+  P.cu = "u1c"; assert.strictEqual(t.curUnit().id, "u1c");
+  P.cu = "nope"; assert.strictEqual(t.curUnit().id, "u3", "an unknown unit id falls back");
+});
+test("finishing the placement test moves the home screen to the first unit of that world", () => {
+  const P = t.blank(); t.setP(P); P.cu = "u3";
+  t.placeNew(); const PL = t.getPL(); PL.scores = { 0: 4, 1: 1 }; PL.cando = [2, 0, 0, 0, 0];
+  t.placeFinish();
+  assert.strictEqual(P.place.world, 2); assert.strictEqual(P.cu, "u3");
+  t.placeNew(); const PL2 = t.getPL(); PL2.scores = { 0: 1 }; PL2.cando = [1, 0, 0, 0, 0];
+  t.placeFinish(); assert.strictEqual(P.place.world, 1); assert.strictEqual(P.cu, "u1a");
+});
+test("practice: a new learner practices only the current unit; a started unit joins with a smaller weight", () => {
+  const P = t.blank(); t.setP(P);
+  let w = t.activeTools();
+  assert.deepStrictEqual(Object.keys(w).sort(), ["be1", "beq"]);
+  for (let k = 0; k < 5; k++) for (const it of t.build("mixed", null)) assert.ok(["be1", "beq"].includes(it.t), "mixed drew " + it.t);
+  P.tools.ever.rec = 3; P.cu = "u1b";
+  w = t.activeTools();
+  assert.ok(w.ps > w.ever && w.psn > w.dur && w.dur >= 1, JSON.stringify(w));
+  assert.ok(!w.be1, "an unstarted unit stays out");
+  const speed = t.build("speed", null);
+  assert.strictEqual(speed.length, 20);
+});
+test("card keys: unit 3 keeps type:index, later units use type:unit:index, and both load", () => {
+  assert.strictEqual(t.mcqKey("trap", "u3", 2), "trap:2");
+  assert.strictEqual(t.mcqKey("trap", "u1b", 3), "trap:u1b:3");
+  assert.strictEqual(t.mk("trap:2").src, win.TRAPS[2]);
+  const u1b = UNITS.find(u => u.id === "u1b");
+  assert.strictEqual(t.mk("trap:u1b:3").src, u1b.traps[3]);
+  assert.strictEqual(t.mk("choose:u1c:0").t, UNITS.find(u => u.id === "u1c").choose[0].t);
+  assert.strictEqual(t.mk("trap:u1b:999"), null);
+  const P = t.blank(); t.setP(P); const now = t.dayNum(t.today());
+  P.deck["trap:u1b:3"] = { b: 0, d: now, u: 1, w: 1 }; P.deck["meaning:4"] = { b: 0, d: now, u: 1, w: 1 }; P.deck["speak:doq:2"] = { b: 0, d: now, u: 1, w: 1 };
+  assert.strictEqual(t.build("review", null).length, 3);
+});
+test("scenes and missions: unit 3 keeps the original fields, other units get their own, and merge keeps both", () => {
+  const P = t.blank(); t.setP(P);
+  assert.strictEqual(t.sceneOf("u3"), P.scene); assert.strictEqual(t.missionOf("u3"), P.mission);
+  t.sceneOf("u1a").first = ["a"]; t.sceneOf("u1a").ft = 5; t.missionOf("w1").done = 1; t.missionOf("w1").t = 9;
+  assert.deepStrictEqual(Array.from(P.scenes.u1a.first), ["a"]); assert.strictEqual(P.missions.w1.done, 1);
+  const a = t.blank(), b = t.blank(); a.u = 1; b.u = 2;
+  a.scenes.u1a = { first: ["old"], ft: 1, last: null, lt: 0 }; b.scenes.u1a = { first: ["new"], ft: 4, last: ["later"], lt: 8 };
+  a.missions.w1 = { done: 3, fb: { x: 1 }, t: 50 }; b.missions.w1 = { done: 1, fb: { x: 2 }, t: 20 }; b.scenes.u1c = { first: ["c"], ft: 2, last: null, lt: 0 };
+  const m = t.merge(a, b);
+  assert.deepStrictEqual(Array.from(m.scenes.u1a.first), ["old"]); assert.deepStrictEqual(Array.from(m.scenes.u1a.last), ["later"]);
+  assert.strictEqual(m.missions.w1.done, 3); assert.strictEqual(m.missions.w1.fb.x, 1); assert.ok(m.scenes.u1c.first);
+});
+test("progress from phase 3 (schema 2) loads with every unit-3 counter, card and scene, and gains the new units", () => {
+  const raw = JSON.parse(fs.readFileSync(path.join(FIX, "progress_v2.json"), "utf8"));
+  const s = sandbox({ "fq:progress": JSON.stringify(raw) });
+  const P = s.t.getP();
+  assert.strictEqual(P.xp, raw.xp); assert.strictEqual(P.place.world, raw.place.world);
+  assert.deepStrictEqual(Object.keys(P.deck).sort(), Object.keys(raw.deck).sort());
+  assert.deepStrictEqual(Array.from(P.scene.first), raw.scene.first);
+  for (const id of ["be1", "beq", "ps", "psn", "doq", "whq"]) assert.ok(P.tools[id] && P.tools[id].rec === 0, id);
+  assert.strictEqual(s.t.curUnit().id, "u1a", "placement world 1 opens World 1");
+  for (const k of Object.keys(P.deck)) if (!/^mine:/.test(k)) assert.ok(s.t.mk(k), "an old card no longer loads: " + k);
 });
 
 console.log(`${passed} passed, ${failed} failed`);

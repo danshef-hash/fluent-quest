@@ -1,5 +1,5 @@
 /* The world map: 7 worlds from absolute zero to professional. Every unit is something you want to say, and the grammar
-   arrives as the tool for it. u = the unit id when the unit is built; units without u are planned. */
+   arrives as the tool for it. u = the unit id when the unit is built; units without u are planned. m = the boss mission id when it is built. */
 window.WORLDS = [
   {n:0, lv:"Pre-A1", t:"יסודות", story:"לפני הטיסה: מתכוננים. הצלילים של אנגלית, המילים הכי שימושיות, והמשפט הראשון.",
    can:"לקרוא ולהגות מילים בסיסיות, ולבנות משפט קצר של מי + פעולה.",
@@ -7,8 +7,8 @@ window.WORLDS = [
    boss:"להציג את עצמך בשלושה משפטים"},
   {n:1, lv:"A1", t:"נחיתה", story:"נחתת. ביקורת גבולות, מונית, צ'ק־אין במלון ושיחה ראשונה עם השכנים.",
    can:"להציג את עצמך, לשאול ולענות על שאלות פשוטות, ולתאר את היום שלך.",
-   units:[{t:"להציג את עצמי", e:"I'm… / I'm from… (be)"},{t:"מה אני עושה בכל יום", e:"present simple"},{t:"לשאול שאלות", e:"Do you…? / Does she…?"},{t:"יש ואין", e:"there is / I have"},{t:"מה אני יכול", e:"can / can't"},{t:"a, an או the", e:"articles"}],
-   boss:"ביקורת הגבולות"},
+   units:[{t:"להציג את עצמי", e:"I'm… / I'm from… (be)", u:"u1a"},{t:"מה אני עושה בכל יום", e:"present simple", u:"u1b"},{t:"לשאול שאלות", e:"Do you…? / Does she…?", u:"u1c"},{t:"יש ואין", e:"there is / I have"},{t:"מה אני יכול", e:"can / can't"},{t:"a, an או the", e:"articles"}],
+   boss:"ביקורת הגבולות", m:"w1"},
   {n:2, lv:"A2", t:"התמקמות", story:"שוכרים דירה, הולכים לרופא, ומספרים לחברים חדשים מה עשיתם בסוף השבוע.",
    can:"לספר מה עשית, לתאר מה קורה עכשיו, לתכנן ולהשוות.",
    units:[{t:"לספר מה עשיתי", e:"past simple"},{t:"מה קורה עכשיו", e:"present continuous"},{t:"לתכנן", e:"going to / will"},{t:"להשוות", e:"better than / the best"},{t:"כמה?", e:"some, any, much, many"},{t:"חובות ועצות", e:"have to / should / must"}],
@@ -16,7 +16,7 @@ window.WORLDS = [
   {n:3, lv:"B1", t:"יום ראשון בעבודה", story:"ראיון בחברת AI בינלאומית, ישיבת צוות ראשונה, ותקלה שצריך להסביר ללקוח.",
    can:"לספר על ניסיון, לתאר משך, לדמיין, לבקש מאחרים ולחבר משפטים לסיפור.",
    units:[{t:"לספר על ניסיון שלי", e:"have + V3 / for, since, ago", u:"u3"},{t:"חדשות ועדכונים", e:"just / already / yet"},{t:"פעם הייתי…", e:"used to"},{t:"לדמיין", e:"If I had…, I would…"},{t:"לבקש מאחרים", e:"want you to / let / make"},{t:"מה נעשה, ולא מי עשה", e:"passive"},{t:"לחבר משפטים", e:"who, which, because, although"}],
-   boss:"הראיון עם אמה"},
+   boss:"הראיון עם אמה", m:"u3"},
   {n:4, lv:"B2", t:"מוביל פרויקטים", story:"מקבלים פרויקט, מציגים אותו להנהלה, וצריכים לחלוק על מישהו בכיר בלי להעליב.",
    can:"להתחרט ולדמיין אחורה, לנחש מה קרה, לספר מה אמרו, ולחלוק בנימוס.",
    units:[{t:"להתחרט", e:"I should have… / If I had…"},{t:"לנחש מה קרה", e:"must have / might have"},{t:"לספר מה אמרו", e:"reported speech"},{t:"לחלוק בנימוס", e:"I see your point, but…"},{t:"מייל מקצועי", e:"professional email"},{t:"להציג פרויקט", e:"presenting"}],

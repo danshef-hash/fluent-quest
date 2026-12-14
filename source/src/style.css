@@ -36,6 +36,9 @@ p{margin:0 0 10px}
 .car.v2{border-color:var(--violet);background:#272653}
 .car.ing{border-color:var(--coral);background:#40261f}
 .car.adv{border-color:var(--pink);background:#3f2140}
+.car.be,.car.do{border-color:var(--teal);background:#103a3a}
+.car.v{border-color:var(--sky);background:#0f2f4d}
+.car.q{border-color:var(--violet);background:#272653}
 .car.time,.car.dur{border-color:var(--pink);border-style:dashed}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -124,4 +127,6 @@ body .needai{display:none!important}body.has-ai .needai{display:block!important}
 details summary{cursor:pointer;color:var(--sky);font-size:14px;padding:8px 0;min-height:40px}
 .unit{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;color:var(--ink);text-decoration:none;min-height:44px}
 .unit.ready{border-color:var(--teal);background:#103a3a}
+.unit.on{border-width:2px;border-color:var(--sky)}
+.card.nextu{border-color:var(--teal)}
 .unit.boss{border-style:dashed}

@@ -1,35 +1,37 @@
 /* ---------- items & sessions ---------- */
-function mk(key){const [ty,a,b]=key.split(':');
- if(ty==='meaning'&&ME[+a])return {type:ty,key,t:ME[+a].t,src:ME[+a]};
- if(ty==='choose'&&CH[+a])return {type:ty,key,t:CH[+a].t,src:CH[+a]};
- if(ty==='trap'&&TR[+a])return {type:ty,key,t:TR[+a].t,src:TR[+a]};
+const MCQ={meaning:'meaning',choose:'choose',trap:'traps'};
+const mcqKey=(ty,uid,i)=>uid===LEGACY?ty+':'+i:ty+':'+uid+':'+i;
+function mk(key){const p=String(key).split(':'),ty=p[0];
+ if(MCQ[ty]){const uid=p.length===2?LEGACY:p[1],i=+(p.length===2?p[1]:p[2]);const u=UM[uid],x=u&&u[MCQ[ty]][i];return x?{type:ty,key,t:x.t,src:x}:null}
+ const a=p[1],b=p[2];
  if((ty==='tiles'||ty==='speak'||ty==='shadow')&&TM[a]&&TM[a].examples[+b])return {type:ty,key,t:a,src:TM[a].examples[+b]};
  if(ty==='v3'&&V3.verbs[+a])return {type:ty,key,t:'v3',src:V3.verbs[+a]};
  if(ty==='mine'){const m=MINE.find(x=>x.id===a);if(m&&m.en)return {type:'speak',key,t:TM[m.tool]?m.tool:'other',src:{e:m.en,h:m.he,a:arr(m.alts),c:''}}}
  return null}
-function pool(type,tool){const k=[];
- if(type==='meaning')ME.forEach((m,i)=>{if(!tool||m.t===tool)k.push('meaning:'+i)});
- if(type==='choose')CH.forEach((m,i)=>{if(!tool||m.t===tool)k.push('choose:'+i)});
- if(type==='trap')TR.forEach((m,i)=>{if(!tool||m.t===tool)k.push('trap:'+i)});
- if(type==='tiles'||type==='speak'||type==='shadow')T.forEach(t=>{if(tool&&t.id!==tool)return;t.examples.forEach((e,i)=>{if(e.x)return;const n=words(e.e).length;if(type==='tiles'&&(n<3||n>11||/[.?!]\s+\S/.test(e.e)))return;k.push(type+':'+t.id+':'+i)})});
+/* tool: null (every unit), one tool id, or a Set of tool ids. */
+function pool(type,tool){const k=[];const ok=id=>!tool||(typeof tool==='string'?id===tool:tool.has(id));
+ if(MCQ[type])UNITS.forEach(u=>u[MCQ[type]].forEach((m,i)=>{if(ok(m.t))k.push(mcqKey(type,u.id,i))}));
+ if(type==='tiles'||type==='speak'||type==='shadow')T.forEach(t=>{if(!ok(t.id))return;t.examples.forEach((e,i)=>{if(e.x)return;const n=words(e.e).length;if(type==='tiles'&&(n<3||n>11||/[.?!]\s+\S/.test(e.e)))return;k.push(type+':'+t.id+':'+i)})});
  if(type==='v3')V3.verbs.forEach((v,i)=>k.push('v3:'+i));
  return k}
 const RECENT=[];
 const pick=(a,n)=>shuffle(a.slice()).slice(0,n);
 function wpick(W){const ks=Object.keys(W).filter(k=>W[k]>0);const tot=ks.reduce((a,k)=>a+W[k],0);let r=Math.random()*tot;for(const k of ks){r-=W[k];if(r<=0)return k}return ks[0]}
 function spread(items){const out=[],rest=items.slice();while(rest.length){let i=rest.findIndex(x=>!out.length||x.type!==out[out.length-1].type);if(i<0)i=0;out.push(rest.splice(i,1)[0])}return out}
-function build(mode,tool){let keys=[];const now=dayNum(today());
+function build(mode,tool){let keys=[];const act=activeTools(),AS=new Set(Object.keys(act));
+ /* the forms drill (v3) joins only when the unit that teaches it is in play */
+ const v3on=tool?tool==='ever':[...AS].some(id=>{const u=unitOf(id);return u&&u.forms});
  if(mode==='review'){keys=shuffle(dueKeys()).slice(0,15)}
- else if(mode==='speed'){keys=pick([...pool('meaning',tool),...pool('choose',tool),...(tool&&tool!=='ever'?[]:pick(pool('v3'),12))],20)}
+ else if(mode==='speed'){keys=pick([...pool('meaning',tool||AS),...pool('choose',tool||AS),...(v3on?pick(pool('v3'),12):[])],20)}
  else if(mode==='v3'){keys=pick(pool('v3'),15)}
- else if(mode==='indep'){keys=pick(pool('speak',tool),5)}
- else if(mode==='shadow'){keys=pick(pool('shadow',tool),8)}
+ else if(mode==='indep'){keys=pick(pool('speak',tool||AS),5)}
+ else if(mode==='shadow'){keys=pick(pool('shadow',tool||AS),8)}
  else{const n=mode==='quick'?6:15;if(!tool)keys=pick(dueKeys(),mode==='quick'?2:4);
   const acc=accuracy();const W=acc>=.85?{meaning:1,choose:2,tiles:2,trap:3,speak:4,v3:1}:(acc<=.6&&P.answers>=10)?{meaning:3,choose:3,tiles:3,trap:2,speak:1,v3:2}:{meaning:2,choose:3,tiles:3,trap:3,speak:3,v3:1};
-  if(tool&&tool!=='ever')W.v3=0;
-  const tw={};T.forEach(t=>tw[t.id]=6-stars(t.id));
+  if(!v3on)W.v3=0;
+  const tw=tool?{[tool]:1}:act;
   const used=new Set(keys);let g=0;
-  while(keys.length<n&&g++<600){const ty=wpick(W);const tl=tool||wpick(tw);const pl=pool(ty,ty==='v3'?null:tl).filter(k=>!used.has(k)&&(g>300||!RECENT.includes(k)));if(!pl.length)continue;const k=pl[Math.floor(Math.random()*pl.length)];used.add(k);keys.push(k)}}
+  while(keys.length<n&&g++<600){const ty=wpick(W);const tl=wpick(tw);const pl=pool(ty,ty==='v3'?null:tl).filter(k=>!used.has(k)&&(g>300||!RECENT.includes(k)));if(!pl.length)continue;const k=pl[Math.floor(Math.random()*pl.length)];used.add(k);keys.push(k)}}
  let items=keys.map(mk).filter(Boolean);
  if(mode==='shadow')items.forEach(it=>it.type='shadow');
  return mode==='review'||mode==='mixed'||mode==='quick'||mode==='tool'?spread(items):items}
@@ -46,7 +48,7 @@ function renderSession(){clearTimer();if(!S){location.hash='#practice';return}
  let body='';
  if(['meaning','choose','trap','v3'].includes(it.type))body=mcqHTML(it);else if(it.type==='tiles')body=tilesHTML(it);else if(it.type==='speak')body=speakHTML(it);else if(it.type==='shadow')body=shadowHTML(it);
  const label={meaning:'מה זה אומר?',choose:'השלמה',trap:'מלכודת עברית',v3:'הצורה השלישית',tiles:'בונה משפטים',speak:'אמור את זה',shadow:'הקשב וחזור'}[it.type];
- view.innerHTML=`<section class="band"><div class="row" style="justify-content:space-between"><div><div class="kicker">${esc(S.title)}</div><div class="mut small">${esc(label)}${it.t&&TM[it.t]?' · '+esc(TM[it.t].name):''}${it._re?' · חוזר אחרי טעות':''}</div></div><button class="ghost" data-act="quit">סיום</button></div>
+ view.innerHTML=`<section class="band"><div class="row" style="justify-content:space-between"><div><div class="kicker">${fmt(S.title)}</div><div class="mut small">${esc(label)}${it.t&&TM[it.t]?' · '+fmt(TM[it.t].name):''}${it._re?' · חוזר אחרי טעות':''}</div></div><button class="ghost" data-act="quit">סיום</button></div>
  <div class="bar" style="margin:10px 0 4px"><i style="width:${pct}%"></i></div><div class="mut small">${S.i+1} מתוך ${S.items.length}</div>
  ${S.mode==='speed'?'<div style="margin-top:8px" class="bar"><i id="tm" class="timer" style="width:100%"></i></div>':''}
  <div class="card">${body}</div></section>`;
@@ -80,7 +82,7 @@ function tcheck(){const it=S.items[S.i];if(it._done)return;if(!it._sel.length){$
  document.querySelectorAll('#ansrow button,#bank button').forEach(b=>b.disabled=true);finish(it,ok);
  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?'נכון!':'הסדר לא מדויק. הנה המשפט וההסבר:'}</h3>${ok?'':diffHTML(user,[it.src.e],true)}<div class="row" style="margin-top:10px">${playBtn(it.src.e)}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(it.src.e)}</div></div>${it.src.n?`<p class="n" style="color:var(--teal);margin-top:6px">${fmt(it.src.n)}</p>`:''}<h3 style="margin-top:12px">פירוק המשפט</h3>${bdHTML(it.src.e)}${ok?'':`<h3 style="margin-top:12px">איך בוחרים את המבנה</h3>${hintHTML(it.t)}`}${nextBtn}</div>`}
 function speakHTML(it){const s=it.src,ind=S.mode==='indep';it._acc=[s.e].concat(arr(s.a));it._done=false;it._said=false;
- return `<p class="mut">אמור את זה באנגלית בקול, ואז כתוב או הכתב:</p><div class="q">${esc(s.h)}</div>${s.c&&U.ctx[s.c]?`<span class="chip">${esc(U.ctx[s.c])}</span>`:''}
+ return `<p class="mut">אמור את זה באנגלית בקול, ואז כתוב או הכתב:</p><div class="q">${esc(s.h)}</div>${s.c&&CTX[s.c]?`<span class="chip">${esc(CTX[s.c])}</span>`:''}
  ${ind?'<p class="mut small" style="margin-top:8px">מבחן עצמאות: בלי רמזים.</p>':`<div class="row" style="margin:10px 0 0"><button class="ghost small" data-act="hint1">רמז: איזה מבנה?</button><button class="ghost small" data-act="hint2">רמז: אותיות ראשונות</button></div><div id="hint" class="small" style="margin:6px 0"></div>`}
  <div class="row" style="align-items:flex-start;margin-top:10px;flex-wrap:nowrap"><textarea id="sp" rows="2" dir="ltr" placeholder="Type or dictate your sentence" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>${micBtn('sp')}</div>
  <p class="mut small" style="margin-top:6px">אין כאן כפתור מיקרופון? אפשר ללחוץ על המיקרופון במקלדת של הטלפון ולדבר.</p>
@@ -98,7 +100,7 @@ async function scheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp'
  if(!ok){h+=`<h3 style="margin-top:12px">איך בוחרים את המבנה</h3>${hintHTML(it.t)}<div id="aibox"><p class="mut small needai">המאמן כותב לך הסבר אישי על המשפט שלך…</p><p class="mut small noai">כשמאמן ה־AI פעיל (מפתח API במסך ההתקדמות וחיבור לאינטרנט), יופיע כאן הסבר אישי מפורט על המשפט שכתבת.</p></div>`;if(canSelf)h+=`<button class="ghost small noai" data-act="selfok" style="margin-top:8px">אני בטוח שגם המשפט שלי נכון (סמן כנכון)</button>`}
  h+=`<button class="btn2 wide" style="margin-top:12px" data-act="spoke1">אמרתי את המשפט הנכון בקול</button>${nextBtn}</div>`;
  $('#fb').innerHTML=h;
- if(!ok&&hasAI()){try{const r=await aiJSON(checkPrompt(s.h,it._acc,val));if(S&&S.items[S.i]===it){const box=$('#aibox');if(box)box.innerHTML=aiCheckHTML(r);if(r.correct===true&&!it._flipped)flip(it)}}catch(e){const box=$('#aibox');if(box)box.innerHTML=`<p class="mut small">${esc(aiErr(e))}</p>`}}}
+ if(!ok&&hasAI()){try{const r=await aiJSON(checkPrompt(s.h,it._acc,val,unitOf(it.t)||curUnit()));if(S&&S.items[S.i]===it){const box=$('#aibox');if(box)box.innerHTML=aiCheckHTML(r);if(r.correct===true&&!it._flipped)flip(it)}}catch(e){const box=$('#aibox');if(box)box.innerHTML=`<p class="mut small">${esc(aiErr(e))}</p>`}}}
 function flip(it){it._flipped=true;P.correct++;addXP(XP.answer);if(P.daily){P.daily.correct++;P.daily.types.speak=(P.daily.types.speak||0)+1;questCheck()}if(P.recent.length)P.recent[P.recent.length-1]=1;const tt=P.tools[it.t];if(tt)tt.say++;if(P.err[it.t])P.err[it.t]--;if(P.err['type_'+it.type])P.err['type_'+it.type]--;if(it._prev)P.deck[it.key]=it._prev;else delete P.deck[it.key];S.ok++;const wi=S.wrong.lastIndexOf(it.key);if(wi>=0)S.wrong.splice(wi,1);save();const h=$('#fb h3');if(h)h.textContent='נכון! המשפט שלך נכון.';const fbx=$('#fb .fb');if(fbx){fbx.classList.remove('no');fbx.classList.add('ok')}}
 function shadowHTML(it){const s=it.src;return `<p class="mut">הקשב, וחזור בקול מיד אחרי, באותו קצב ובאותה מנגינה. אפשר לחזור כמה פעמים.</p><div class="q">${esc(s.h)}</div>
  <div class="row"><button class="btn" data-say="${esc(s.e)}">השמע</button><button class="btn2" data-act="slow" data-s="${esc(s.e)}">לאט</button></div>
@@ -106,8 +108,8 @@ function shadowHTML(it){const s=it.src;return `<p class="mut">הקשב, וחזו
 function next(){clearTimer();if(!S)return;S.i++;renderSession()}
 function summary(){clearTimer();const pct=S.done?Math.round(100*S.ok/S.done):0;let extra='';if(!S._fin){S._fin=1;gameSession(S)}
  if(S.mode==='indep'){const pass=S.ok>=5&&S.done>=5;if(pass&&P.tools[S.tool]&&!P.tools[S.tool].indep){const sb=starSnap();P.tools[S.tool].indep=1;addXP(XP.indep);starDiff(sb);achCheck();save()}extra=pass?'<div class="card" style="border-color:var(--teal)"><h3>עברת את מבחן העצמאות</h3><p>בנית ואמרת 5 משפטים חדשים בלי רמזים. זה הכוכב החמישי של הכלי הזה.</p></div>':'<div class="card"><h3>עוד לא 5 מתוך 5</h3><p>כדי לקבל את הכוכב החמישי צריך לבנות 5 משפטים חדשים בלי רמזים, כולם נכונים. המשפטים שטעית בהם נכנסו לחזרה המרווחת. תתאמן עוד קצת ונסה שוב.</p></div>'}
- view.innerHTML=`<section class="band"><div class="kicker">${esc(S.title)}</div><h1>סיכום הסבב</h1><div class="grid2">${statBox(S.ok+'/'+S.done,S.mode==='shadow'?'משפטים שחזרת עליהם':'תשובות נכונות')}${statBox(S.mode==='shadow'?P.spoken:pct+'%',S.mode==='shadow'?'סך הכול משפטים בקול':'דיוק בסבב')}</div>${extra}
+ view.innerHTML=`<section class="band"><div class="kicker">${fmt(S.title)}</div><h1>סיכום הסבב</h1><div class="grid2">${statBox(S.ok+'/'+S.done,S.mode==='shadow'?'משפטים שחזרת עליהם':'תשובות נכונות')}${statBox(S.mode==='shadow'?P.spoken:pct+'%',S.mode==='shadow'?'סך הכול משפטים בקול':'דיוק בסבב')}</div>${extra}
  ${S.wrong.length?`<div class="card"><h3>יחזרו אליך בחזרה המרווחת</h3><p class="mut">${S.wrong.length} פריטים. הם יופיעו שוב מחר, ואחרי כל תשובה נכונה המרווח יגדל: 3 ימים, שבוע, ויותר.</p></div>`:''}
- <div class="card"><h3>כוכבי שליטה</h3>${T.map(t=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${esc(t.name)}</span>${starsHTML(t.id)}</div>`).join('')}<div class="row" style="justify-content:space-between;padding:4px 0"><span>הצורה השלישית</span>${starsHTML('v3')}</div></div>
+ ${(()=>{const su=S.tool&&TU[S.tool]?UM[TU[S.tool]]:curUnit();return `<div class="card"><h3>כוכבי שליטה · ${esc(su.title)}</h3>${su.tools.map(t=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${fmt(t.name)}</span>${starsHTML(t.id)}</div>`).join('')}${su.forms?`<div class="row" style="justify-content:space-between;padding:4px 0"><span>הצורה השלישית</span>${starsHTML('v3')}</div>`:''}</div>`})()}
  <div class="grid2"><button class="btn" data-act="again">עוד סבב</button><button class="btn2" data-act="go" data-h="home">לבית</button></div></section>`;window.scrollTo(0,0)}
 

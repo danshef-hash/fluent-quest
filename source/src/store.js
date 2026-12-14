@@ -4,18 +4,30 @@
    bumps SCHEMA and adds a step to migrate(), so progress saved by any older version still loads. */
 const SCHEMA=2;
 const LK='fq:progress',MK='fq:mine',SK='fq:settings';
-const blank=()=>({v:SCHEMA,u:0,days:[],spoken:0,answers:0,correct:0,recent:[],tools:{ever:{rec:0,build:0,say:0,fast:0,indep:0},past:{rec:0,build:0,say:0,fast:0,indep:0},dur:{rec:0,build:0,say:0,fast:0,indep:0},v3:{rec:0,fast:0}},deck:{},scene:{first:null,last:null,ft:0,lt:0},mission:{done:0,fb:null,t:0},read:{},err:{},rate:1,
- xp:0,ach:{},best:0,freeze:0,fz7:0,fzd:'',frozen:[],daily:null,week:null,place:null,stat:{sessions:0,speedBest:0,reviewClear:0,allQuests:0}});
+/* Fields added after version 2 only add to the object, each with a default, so they need no migration step:
+   scenes and missions hold every unit and mission except u3, whose scene and mission stay in the original fields
+   (scene, mission) so the version inside Claude keeps reading them; cu = the unit on the home screen. */
+const blankTools=()=>{const o={};T.forEach(t=>o[t.id]={rec:0,build:0,say:0,fast:0,indep:0});o.v3={rec:0,fast:0};return o};
+const blankScene=()=>({first:null,last:null,ft:0,lt:0}),blankMission=()=>({done:0,fb:null,t:0});
+const blank=()=>({v:SCHEMA,u:0,days:[],spoken:0,answers:0,correct:0,recent:[],tools:blankTools(),deck:{},scene:blankScene(),mission:blankMission(),read:{},err:{},rate:1,
+ xp:0,ach:{},best:0,freeze:0,fz7:0,fzd:'',frozen:[],daily:null,week:null,place:null,stat:{sessions:0,speedBest:0,reviewClear:0,allQuests:0},
+ scenes:{},missions:{},cu:''});
 function lsGet(k){try{const v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function fix(o){const b=blank();if(!o||typeof o!=='object'||Array.isArray(o))return b;for(const k in b){if(o[k]===undefined||o[k]===null&&b[k]!==null)o[k]=b[k]}
  o.tools=o.tools&&typeof o.tools==='object'?o.tools:{};for(const t in b.tools)o.tools[t]=Object.assign({},b.tools[t],o.tools[t]||{});
  o.scene=Object.assign({},b.scene,o.scene||{});o.mission=Object.assign({},b.mission,o.mission||{});
+ ['scenes','missions'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
+ for(const k in o.scenes)o.scenes[k]=Object.assign(blankScene(),o.scenes[k]||{});for(const k in o.missions)o.missions[k]=Object.assign(blankMission(),o.missions[k]||{});
+ if(typeof o.cu!=='string')o.cu='';
  if(!Array.isArray(o.days))o.days=[];if(!Array.isArray(o.recent))o.recent=[];if(!Array.isArray(o.frozen))o.frozen=[];
  o.stat=Object.assign({},b.stat,o.stat&&typeof o.stat==='object'?o.stat:{});if(!o.ach||typeof o.ach!=='object'||Array.isArray(o.ach))o.ach={};
  ['best','freeze','fz7','xp'].forEach(k=>{o[k]=+o[k]||0});
  ['deck','read','err'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
  ['spoken','answers','correct','u'].forEach(k=>{o[k]=+o[k]||0});return o}
+/* The scene and the mission of a unit. u3 keeps the original fields. */
+const sceneOf=id=>id===LEGACY?P.scene:(P.scenes[id]=P.scenes[id]||blankScene());
+const missionOf=id=>id===LEGACY?P.mission:(P.missions[id]=P.missions[id]||blankMission());
 function migrate(o){if(!o||typeof o!=='object'||Array.isArray(o))return blank();
  const v=+o.v||1;fix(o);
  /* v1 → v2 (phase 3): XP, achievements, streak freezes and the placement test. What was already done is counted:
@@ -39,6 +51,10 @@ function merge(a,b){a=migrate(a);b=migrate(b);const newer=a.u>=b.u?a:b,o=newer==
  if(o.scene.last&&(o.scene.lt||0)>(n.scene.lt||0)){n.scene.last=o.scene.last;n.scene.lt=o.scene.lt}
  n.mission.done=Math.max(a.mission.done||0,b.mission.done||0);
  if((o.mission.t||0)>(n.mission.t||0)){n.mission.fb=o.mission.fb;n.mission.t=o.mission.t}
+ for(const k in o.scenes){const x=o.scenes[k],y=n.scenes[k];if(!y){n.scenes[k]=x;continue}
+  if(x.first&&(!y.first||x.ft<y.ft)){y.first=x.first;y.ft=x.ft}if(x.last&&(x.lt||0)>(y.lt||0)){y.last=x.last;y.lt=x.lt}}
+ for(const k in o.missions){const x=o.missions[k],y=n.missions[k];if(!y){n.missions[k]=x;continue}
+  y.done=Math.max(x.done||0,y.done||0);if((x.t||0)>(y.t||0)){y.fb=x.fb;y.t=x.t}}
  ['xp','best'].forEach(k=>n[k]=Math.max(a[k]||0,b[k]||0));
  for(const k in n.stat)n.stat[k]=Math.max((a.stat||{})[k]||0,(b.stat||{})[k]||0);
  n.ach=Object.assign({},a.ach,b.ach);for(const k in a.ach||{})if(b.ach&&b.ach[k])n.ach[k]=Math.min(a.ach[k],b.ach[k]);
@@ -50,6 +66,7 @@ function saveMine(){if(!lsSet(MK,MINE))saveFailed()}
 function saveSet(){lsSet(SK,SET)}
 function saveFailed(){if(window.FQS&&window.FQS.failed)window.FQS.failed()}
 /* Transfer code: the same JSON as the backup button of the version inside Claude, so progress moves both ways.
+   unit stays 'u3' (the only unit the version inside Claude has); the other units travel inside P.
    Loading merges: nothing is lost, and every counter keeps the higher value. */
 function transferCode(){return JSON.stringify({app:'fluent-quest',unit:'u3',v:SCHEMA,P,MINE})}
 function loadTransfer(text){const o=parseJ(String(text||'').trim());if(!o||o.app!=='fluent-quest'||!o.P||typeof o.P!=='object')return false;

@@ -15,7 +15,9 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "dist"))
 FIX = os.path.join(HERE, "fixtures")
-VIEWS = ["home", "map", "unit", "place", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "progress", "glossary", "scene", "mission"]
+VIEWS = ["home", "map", "unit", "place", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "progress", "glossary", "scene", "mission",
+         "unit-u1a", "unit-u1b", "unit-u1c", "unit-u3", "tool-be1", "tool-beq", "tool-ps", "tool-psn", "tool-doq", "tool-whq",
+         "scene-u1a", "scene-u1b", "scene-u1c", "scene-u3", "mission-w1", "mission-u3"]
 FAILS = []
 
 
@@ -48,7 +50,7 @@ def fake_api(route):
         p = body["messages"][-1]["content"]
         if "single word OK" in p:
             text = "OK"
-        elif "job-interview transcript" in p:
+        elif "job-interview transcript" in p or "border-control conversation" in p:
             text = json.dumps({"summary": "עבודה טובה.", "good": ["פתחת עם I've"], "fixes": [{"said": "I work in education three years", "better": "I've been working in education for three years", "why": "זה התחיל בעבר ועדיין נמשך.", "more": [{"en": "I've been teaching for two years.", "he": "אני מלמד כבר שנתיים."}]}], "tools_used": ["dur"], "next": "פתח עם have."})
         elif "wants to say this in English" in p:
             text = json.dumps({"tool": "dur", "hints": ["זה עדיין נמשך?", "יש משך?"], "skeleton": "I've ___ ___ on this project for a month.", "english": "I've been working on this project for a month.", "spoken": "I've been working on this project for a month.", "alternatives": [], "parts": [{"part": "I've", "why": "קרון have"}], "explanation": "הסבר.", "more": [{"en": "She's been studying for an hour.", "he": "היא לומדת כבר שעה."}]})
@@ -116,6 +118,9 @@ def main():
         pg.wait_for_function("navigator.serviceWorker && navigator.serviceWorker.controller !== null || document.readyState === 'complete'")
         pg.wait_for_timeout(800)
 
+        # a new learner starts at World 1, unit 1
+        check(pg.locator(".hero h1").inner_text() == "להציג את עצמי", "home of a new learner: " + pg.locator(".hero h1").inner_text())
+
         # every screen, no sideways scroll
         for v in VIEWS:
             pg.evaluate(f"location.hash='#{v}'")
@@ -124,6 +129,42 @@ def main():
             check(pg.evaluate("document.documentElement.scrollWidth") <= 361, f"{v}: wider than the screen")
         check(pg.inner_text("#aiChip") == "מאמן AI: לא מוגדר", "AI chip without a key")
         check(pg.locator("body.has-ai").count() == 0, "AI features shown without a key")
+        pg.evaluate("location.hash='#home'")
+        pg.wait_for_timeout(150)
+        check(pg.locator(".hero h1").inner_text() == "לספר על ניסיון שלי", "the unit opened last (unit-u3 in the list above) is the home unit")
+
+        # opening a unit makes it the home unit; its scene runs to the end and is saved
+        pg.evaluate("location.hash='#unit-u1c'")
+        pg.wait_for_timeout(150)
+        pg.evaluate("location.hash='#home'")
+        pg.wait_for_timeout(150)
+        check(pg.locator(".hero h1").inner_text() == "לשאול שאלות", "the opened unit is not on the home screen")
+        pg.evaluate("location.hash='#scene'")
+        pg.wait_for_timeout(150)
+        for i in range(6):
+            pg.fill("#scA", "Where do you live?")
+            pg.click("[data-act=scnext]")
+            pg.wait_for_timeout(60)
+        check(pg.locator("text=כל הכבוד שניסית").count() == 1, "scene of unit u1c did not end")
+        sc = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).scenes")
+        check(sc and sc.get("u1c") and len(sc["u1c"]["first"]) == 6, "scene of unit u1c not saved: " + str(sc))
+
+        # the World 1 boss mission without the coach: the fixed route of 8 questions, then the model answers
+        pg.evaluate("location.hash='#mission'")
+        pg.wait_for_timeout(150)
+        check(pg.locator("h1").inner_text() == "ביקורת הגבולות", "the mission of World 1 units")
+        pg.click("[data-act=mstart]")
+        for _ in range(10):
+            if not pg.locator("#mA").count():
+                break
+            pg.fill("#mA", "I'm from Israel.")
+            pg.click("[data-act=msend]")
+            pg.wait_for_timeout(60)
+        pg.click("[data-act=mfb]")
+        pg.wait_for_timeout(150)
+        check(pg.locator("text=השוואה לתשובות לדוגמה").count() == 1 and pg.locator("#view .card .bubble").count() == 8, "offline mission w1: no comparison of 8 answers")
+        ms = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).missions")
+        check(ms and ms.get("w1", {}).get("done") == 1, "mission w1 not saved: " + str(ms))
 
         # practice to the summary, progress saved in both copies
         check(run_session(pg, "mixed"), "mixed session did not reach the summary")
@@ -191,11 +232,11 @@ def main():
         pg.wait_for_timeout(600)
         check(pg.locator(".ai h3").count() == 1, "no coach explanation after a wrong sentence")
         pg.click("[data-act=quit]")
-        pg.evaluate("location.hash='#mission'")
+        pg.evaluate("location.hash='#mission-u3'")
         pg.wait_for_timeout(150)
         pg.click("[data-act=mstart]")
         pg.wait_for_timeout(500)
-        for _ in range(6):
+        for _ in range(10):
             if not pg.locator("#mA").count():
                 break
             pg.fill("#mA", "I work in education three years")
@@ -245,7 +286,10 @@ def main():
         check(pg.locator("text=הטעויות, עם ההסבר המלא").count() + pg.locator("text=לא טעית באף שאלה").count() == 1, "placement: no review of mistakes")
         pg.evaluate("location.hash='#map'")
         pg.wait_for_timeout(150)
-        check(pg.locator(".world").count() == 7 and pg.locator(".herechip").count() == 1, "map: worlds or 'you are here'")
+        check(pg.locator(".world").count() == 7 and pg.locator(".herechip", has_text="אתה כאן").count() == 1, "map: worlds or 'you are here'")
+        check(pg.locator("a.unit.ready").count() == 4 and pg.locator(".unit.on").count() == 1, "map: built units or the current one")
+        hp = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress'))")
+        check(bool(hp.get("cu")), "placement did not choose a home unit")
         pg.evaluate("location.hash='#progress'")
         pg.wait_for_timeout(150)
         check(pg.locator(".ach.got").count() >= 3, "progress: achievements not shown")

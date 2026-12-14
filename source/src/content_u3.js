@@ -540,7 +540,7 @@ window.SCENE = {
 window.GLOSS = {
   v3: ["הצורה השלישית (V3)","הצורה של הפועל שבאה אחרי have. בפעלים רגילים היא מסתיימת ב־ed (worked), ולפעלים חריגים יש צורה משלהם (been, seen, written). בספרי דקדוק קוראים לה past participle."],
   v2: ["הצורה השנייה (V2)","צורת העבר הפשוט: went, saw, worked. היא באה לבד, בלי have."],
-  base: ["צורת בסיס","הפועל כמו שהוא מופיע במילון, בלי תוספות: go, eat, work. היא באה אחרי did, will, can ו־to."],
+  base: ["צורת בסיס","הפועל כמו שהוא מופיע במילון, בלי תוספות: go, eat, work. היא באה אחרי do, does, did, will, can ו־to."],
   pp: ["present perfect","השם בספרים למבנה have + V3, כמו I've been. אצלנו זה ״קרון have״: מתישהו, או מאז, ועד עכשיו."],
   ppc: ["present perfect continuous","have + been + ing, כמו I've been working. התחיל בעבר ועדיין בתהליך."],
   ps: ["past simple (עבר פשוט)","I went, I worked, I was. לאירוע שקרה ונגמר בזמן מסוים."],
@@ -551,3 +551,23 @@ window.GLOSS = {
   shadow: ["Shadowing","שומעים משפט וחוזרים עליו מיד, באותו קצב ובאותה מנגינה. בונה הגייה ושטף."],
   srs: ["חזרה מרווחת","מה שטעית בו חוזר אליך אחרי יום, ואז אחרי 3 ימים, שבוע ויותר. כל פעם שאתה צודק המרווח גדל. כך הזיכרון נבנה בלי שינון."]
 };
+
+/* Unit 3 was the first unit built, before there was a list of units. Its parts keep their own globals (V3 and GLOSS are
+   used by the forms page and the glossary), its gap-fill, meaning and trap cards keep their original keys (type:index,
+   with no unit id), and it joins the unit list here. */
+window.UNITS = window.UNITS || [];
+window.UNITS.push(Object.assign({}, window.UNIT, {
+  world: 3, order: 1, legacy: true, forms: true, mission: "u3",
+  coach: "World 3 (B1), unit 'Talking about my experience': present perfect for life experience (Have you ever…? I've never…), switching to past simple for details with a specific time (I went there in 2019), and duration with for / since / ago (I've been working here for three years).",
+  tools: window.TOOLS, traps: window.TRAPS, choose: window.CHOOSE, meaning: window.MEANING,
+  scene: Object.assign({}, window.SCENE, {
+    intro: "ענה לאמה כמו שאתה יכול עכשיו, גם אם לא בטוח. אין ציון. בסוף היחידה נשווה בין התשובות של עכשיו לתשובות של אחר כך.",
+    after: "שים לב לקרונות בתשובות לדוגמה: have בפתיחה, עבר פשוט כשיש זמן, ו־for או since כשמדברים על משך."
+  })
+}));
+(function(){
+  const H = {ever:["ניסיון בחיים, בלי זמן מוגדר? have + הצורה השלישית","שאלה: Have you ever + הצורה השלישית?","אף פעם: I've never + הצורה השלישית, בלי not"],
+    past:["יש זמן מוגדר בעבר (yesterday, last week, in 2019, ago) או שאלה עם When? עבר פשוט, כלומר הצורה השנייה","שאלה או שלילה בעבר פשוט: did + צורת בסיס","אין זמן, ומדובר על מתישהו עד היום? have + הצורה השלישית"],
+    dur:["התחיל בעבר ועדיין נמשך? have been + ing","פועל מצב (know, have, be, want)? have + הצורה השלישית, בלי ing","משך זמן: for. נקודת התחלה: since","״לפני״ מעכשיו: ago, עם עבר פשוט"]};
+  window.TOOLS.forEach(t => { if (!t.hint) t.hint = H[t.id]; });
+})();
