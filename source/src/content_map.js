@@ -1,10 +1,10 @@
 /* The world map: 7 worlds from absolute zero to professional. Every unit is something you want to say, and the grammar
-   arrives as the tool for it. u = the unit id when the unit is built; units without u are planned. m = the boss mission id when it is built. */
+   arrives as the tool for it. u = the unit id when the unit is built; href = a page of the app that teaches it (sounds, words); units without u or href are planned. m = the boss mission id when it is built. */
 window.WORLDS = [
   {n:0, lv:"Pre-A1", t:"יסודות", story:"לפני הטיסה: מתכוננים. הצלילים של אנגלית, המילים הכי שימושיות, והמשפט הראשון.",
    can:"לקרוא ולהגות מילים בסיסיות, ולבנות משפט קצר של מי + פעולה.",
-   units:[{t:"הצלילים של אנגלית מול עברית", e:"th, w/v, ship/sheep"},{t:"100 המילים הכי שימושיות", e:"the most common words"},{t:"המשפט הראשון שלי", e:"I + verb"}],
-   boss:"להציג את עצמך בשלושה משפטים"},
+   units:[{t:"הצלילים של אנגלית מול עברית", e:"th, w/v, ship/sheep", href:"#sounds"},{t:"100 המילים הכי שימושיות", e:"the most common words", href:"#words"},{t:"המשפט הראשון שלי", e:"I + verb / a big house", u:"u0c"}],
+   boss:"להציג את עצמך בשלושה משפטים", m:"w0"},
   {n:1, lv:"A1", t:"נחיתה", story:"נחתת. ביקורת גבולות, מונית, צ'ק־אין במלון ושיחה ראשונה עם השכנים.",
    can:"להציג את עצמך, לשאול ולענות על שאלות פשוטות, ולתאר את היום שלך.",
    units:[{t:"להציג את עצמי", e:"I'm… / I'm from… (be)", u:"u1a"},{t:"מה אני עושה בכל יום", e:"present simple", u:"u1b"},{t:"לשאול שאלות", e:"Do you…? / Does she…?", u:"u1c"},{t:"יש ואין", e:"there is / I have", u:"u1d"},{t:"מה אני יכול", e:"can / can't", u:"u1e"},{t:"a, an או the", e:"articles", u:"u1f"}],

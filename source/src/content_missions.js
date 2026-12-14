@@ -131,4 +131,23 @@ window.MISSIONS = {
       {e:"Thank you! Anything else for the audience?", h:"הודה, והזמן אותם לדבר איתך אחרי ההרצאה.", m:"Thank you so much for listening. I'll be around after the talk if you'd like to chat."}
     ]
   }
+  ,
+  w0: {
+    id: "w0", world: 0, title: "להציג את עצמך בשלושה משפטים", who: "Ms. Lee · English teacher, first day", them: "Ms. Lee", me: "Student", turns: 3, scene: null,
+    tools: ["svo", "adjn"], label: "משימת בוס: להציג את עצמך בשלושה משפטים",
+    intro: "יום ראשון בקורס אנגלית. המורה, גב׳ לי, מבקשת מכל אחד להציג את עצמו בשלושה משפטים קצרים: איפה אתה גר, מה אתה אוהב, ואיך הבית שלך. 3 תורות, בלי תיקונים באמצע, ובסוף משוב עם תיקון חשוב אחד או שניים.",
+    offline: "המאמן AI לא פעיל עכשיו, ולכן השיחה תרוץ במסלול קבוע של 3 תורות, ובסוף תשווה לתשובות לדוגמה. עם מפתח API וחיבור לאינטרנט גב׳ לי מגיבה לתשובות שלך ונותנת משוב אישי.",
+    start: "להציג את עצמי", busy: "גב׳ לי חושבת…", again: "שוב מההתחלה", last: "המשוב מהפעם הקודמת",
+    focus: "very simple sentences: subject + verb + object (I live in…, I like…, I have…), never dropping the subject, no am / is before a verb, and an adjective before the noun (a small house, an old car)",
+    instr: "Role-play. You are Ms. Lee, a warm English teacher on the first day of a beginners' class. The learner is an Israeli absolute beginner (Pre-A1). Use VERY simple English: short sentences, present simple, the most common words, and speak slowly. Ask ONE short question per turn: where they live, what they like, and what their home is like. Be encouraging. Do not correct their English. Plain text only, no stage directions.",
+    open: "(The learner has just sat down. Greet them in one very short sentence and ask where they live.)",
+    pre: "(After this answer, ask your last question, very simply: Tell me about your home. Is it big or small?)",
+    close: "(This was the learner's last turn. Praise them warmly in one or two very simple sentences and end. Do not ask another question.)",
+    task: "Here is a first English lesson where a beginner (the learner, Pre-A1) introduces themselves to Ms. Lee, the teacher.",
+    q: [
+      {e:"Hello! Welcome to the class. Where do you live?", h:"אמור איפה אתה גר: אני גר בתל אביב.", m:"I live in Tel Aviv."},
+      {e:"Nice! What do you like?", h:"אמור מה אתה אוהב: אני אוהב מוזיקה.", m:"I like music."},
+      {e:"Great. Tell me about your home. Is it big or small?", h:"תאר: יש לי בית קטן.", m:"I have a small house."}
+    ]
+  }
 };

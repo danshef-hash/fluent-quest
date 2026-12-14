@@ -338,9 +338,9 @@ test("achievements are awarded once, from real progress", () => {
 /* ---------- phase 4: units ---------- */
 test("the home unit: the first built unit of the placement world, or the one opened last", () => {
   const P = t.blank(); t.setP(P);
-  assert.strictEqual(t.curUnit().id, "u1a", "no placement: the first unit");
+  assert.strictEqual(t.curUnit().id, UNITS[0].id, "no placement: the very first unit, in World 0");
   P.place = { world: 1 }; assert.strictEqual(t.curUnit().id, "u1a");
-  P.place = { world: 0 }; assert.strictEqual(t.curUnit().id, UNITS.find(u => u.world >= 0).id, "nothing built in world 0 yet: the next built unit");
+  P.place = { world: 0 }; assert.strictEqual(t.curUnit().id, UNITS.find(u => u.world >= 0).id, "world 0: its first built unit");
   P.place = { world: 2 }; assert.strictEqual(t.curUnit().world, 2);
   P.place = { world: 6 }; assert.strictEqual(t.curUnit().id, UNITS.find(u => u.world === 6).id, "world 6: its first unit");
   P.place = { world: 7 }; assert.strictEqual(t.curUnit().id, UNITS[UNITS.length - 1].id, "past the last built unit: the last one");
@@ -358,8 +358,9 @@ test("finishing the placement test moves the home screen to the first unit of th
 test("practice: a new learner practices only the current unit; a started unit joins with a smaller weight", () => {
   const P = t.blank(); t.setP(P);
   let w = t.activeTools();
-  assert.deepStrictEqual(Object.keys(w).sort(), ["be1", "beq"]);
-  for (let k = 0; k < 5; k++) for (const it of t.build("mixed", null)) assert.ok(["be1", "beq", "real"].includes(it.t), "mixed drew " + it.t);
+  const cur = Array.from(t.curUnit().tools, x => x.id).sort();
+  assert.deepStrictEqual(Object.keys(w).sort(), cur);
+  for (let k = 0; k < 5; k++) for (const it of t.build("mixed", null)) assert.ok(cur.concat("real").includes(it.t), "mixed drew " + it.t);
   P.tools.ever.rec = 3; P.cu = "u1b";
   w = t.activeTools();
   assert.ok(w.ps > w.ever && w.psn > w.dur && w.dur >= 1, JSON.stringify(w));

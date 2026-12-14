@@ -17,7 +17,7 @@ window.UNITS.push({
   tools: [
   {
     id: "open",
-    name: "לפתוח הרצאה: Thank you for having me.",
+    name: "לפתוח הרצאה: Thank you for having me",
     tag: "Thank you for having me. / Raise your hand if… / By the end of this talk, you'll…",
     goal: "לפתוח הרצאה כך שכל האולם מקשיב: תודה קצרה, משהו שתופס, ומפה של מה שיבוא.",
     train: [["Raise","v","הרימו"],["your hand","rest","את היד"],["if","q","אם"],["you've ever","have","אי פעם"],["forgotten a password.","rest","השאר"]],

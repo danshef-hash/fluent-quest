@@ -122,8 +122,9 @@ def main():
         pg.wait_for_function("navigator.serviceWorker && navigator.serviceWorker.controller !== null || document.readyState === 'complete'")
         pg.wait_for_timeout(800)
 
-        # a new learner starts at World 1, unit 1
-        check(pg.locator(".hero h1").inner_text() == "להציג את עצמי", "home of a new learner: " + pg.locator(".hero h1").inner_text())
+        # a new learner starts at the first unit of the map (World 0, the first sentence)
+        first = pg.evaluate("[...window.UNITS].sort((a, b) => a.world - b.world || a.order - b.order)[0].title")
+        check(pg.locator(".hero h1").inner_text() == first, "home of a new learner: " + pg.locator(".hero h1").inner_text())
 
         # every screen, no sideways scroll: the fixed list, then every unit, tool, scene and mission of the build
         dyn = pg.evaluate("""() => { const o = []; for (const u of window.UNITS) { o.push('unit-' + u.id, 'scene-' + u.id); for (const t of u.tools) o.push('tool-' + t.id); }
@@ -293,7 +294,8 @@ def main():
         pg.evaluate("location.hash='#map'")
         pg.wait_for_timeout(150)
         check(pg.locator(".world").count() == 7 and pg.locator(".herechip", has_text="אתה כאן").count() == 1, "map: worlds or 'you are here'")
-        check(pg.locator("a.unit.ready").count() == pg.evaluate("window.UNITS.length") and pg.locator(".unit.on").count() == 1, "map: built units or the current one")
+        check(pg.locator("a.unit.ready[href^='#unit-']").count() == pg.evaluate("window.UNITS.length") and pg.locator(".unit.on").count() == 1, "map: built units or the current one")
+        check(pg.locator("a.unit.ready[href='#sounds']").count() == 1 and pg.locator("a.unit.ready[href='#words']").count() == 1, "map: World 0 links to the sounds and words pages")
         hp = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress'))")
         check(bool(hp.get("cu")), "placement did not choose a home unit")
         pg.evaluate("location.hash='#progress'")

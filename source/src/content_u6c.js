@@ -17,7 +17,7 @@ window.UNITS.push({
   tools: [
   {
     id: "iron",
-    name: "אירוניה והקטנה: Well, that went well.",
+    name: "אירוניה והקטנה: Well, that went well",
     tag: "Well, that went well. / It wasn't my finest hour. / Let's just say…",
     goal: "להבין אירוניה, להשתמש בה בעדינות, ולצחוק על עצמך בביטחון, כמו שדוברי אנגלית עושים כל הזמן.",
     train: [["Well,","rest","נו,"],["that","subj","זה"],["went","v2","הלך"],["well.","adv","טוב (באירוניה)"]],
