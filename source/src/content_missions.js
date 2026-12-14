@@ -83,4 +83,28 @@ window.MISSIONS = {
       {e:"Fair enough. What's the one thing you need from us?", h:"בקש בנימוס עוד מפתח אחד לצוות.", m:"I was wondering if we could get one more developer for the team."}
     ]
   }
+  ,
+  w5: {
+    id: "w5", world: 5, title: "פיץ' למשקיעים", who: "Rachel Stein · Partner, Northlight Ventures", them: "Rachel", me: "Founder", turns: 8, scene: null,
+    tools: ["cleft", "inv", "hedge", "polite", "frm", "phr", "col", "idm", "qa", "brg"], label: "משימת בוס: פיץ' למשקיעים",
+    intro: "אתה מציג את הסטארט־אפ שלך לרייצ׳ל שטיין, שותפה בקרן הון סיכון. יש לך עשר דקות. היא מקשיבה, שואלת שאלות קשות, ובודקת אם אתה מבטיח יותר ממה שהנתונים אומרים. 8 תורות, בלי תיקונים באמצע, ובסוף משוב מפורט עם עד 3 תיקונים חשובים.",
+    offline: "המאמן AI לא פעיל עכשיו, ולכן הפיץ׳ ירוץ במסלול קבוע של 8 תורות, ובסוף תשווה לתשובות לדוגמה. עם מפתח API וחיבור לאינטרנט רייצ׳ל מגיבה לתשובות שלך ונותנת משוב אישי.",
+    start: "התחל את הפיץ׳", busy: "רייצ׳ל חושבת…", again: "פיץ׳ חדש", last: "המשוב מהפיץ׳ הקודם",
+    focus: "emphasis (cleft sentences, What we need is…, emphatic do, Not only… but also, Never have I…), hedging claims (seem, tend to, likely to, to some extent), diplomatic language, formal vs everyday register, natural collocations and a few idioms, and handling tough questions (checking the question, I'll get back to you, bridging with What I can tell you is…)",
+    instr: "Role-play. You are Rachel Stein, a partner at a fictional venture capital fund. The founder is an Israeli (C1) pitching their startup: an AI learning app that helps teachers see what students really learned. Facts you can use: 40 schools use it, revenue grew three times this year, they want to raise two million dollars, the first version was slow, and a big competitor just launched something similar. Ask ONE short, sharp, realistic investor question per turn: what they need the money for, why they will win, a doubt about one of their claims (for example 'all teachers love it'), the competitor, what went wrong, a number they might not know by heart (such as the exact churn rate), and the biggest risk. Be polite but skeptical. Do not correct their English. Plain text only, no stage directions.",
+    open: "(The founder has just walked in. Greet them briefly and ask them what they're building, in one sentence.)",
+    pre: "(After this answer, ask your last question: Why should we invest in you, and not in the others?)",
+    close: "(This was the founder's last turn. Thank them, say briefly that you'll discuss it with your partners and get back to them, and end the meeting. Do not ask another question.)",
+    task: "Here is an investor meeting where a founder (the learner, a C1 speaker) pitches to Rachel, a venture capital partner.",
+    q: [
+      {e:"Welcome. So, in one sentence, what are you building?", h:"הדגש: מה שאתם בונים זה כלי שמראה למורים מה התלמידים באמת למדו.", m:"What we're building is a tool that shows teachers what their students really learned."},
+      {e:"And how much are you raising, and what for?", h:"אמור שאתם מגייסים שני מיליון דולר, בעיקר כדי לגייס מפתחים.", m:"We're raising two million dollars, mainly to hire developers."},
+      {e:"Your deck says teachers love it. All of them?", h:"גדר: נראה שרוב המורים אוהבים אותו, ונוטים להשתמש בו כל יום.", m:"Most teachers seem to love it, and they tend to use it every day."},
+      {e:"What's your traction so far?", h:"אמור בהיפוך: לא רק שההכנסות גדלו פי שלושה, אלא גם 40 בתי ספר משתמשים בכלי.", m:"Not only did our revenue grow three times, but 40 schools are also using the tool."},
+      {e:"I heard your first version had problems.", h:"הכר בחשש, וגשר: הגרסה הראשונה הייתה איטית, ומה שאתה יכול לומר הוא שהחדשה מהירה הרבה יותר.", m:"That's a fair concern. The first version was slow. What I can tell you is that the new one is much faster."},
+      {e:"What's your exact churn rate?", h:"אמור שאין לך את המספר המדויק, אבל תחזור אליה עד מחר.", m:"I don't have the exact figure with me, but I'll get back to you by tomorrow."},
+      {e:"A big competitor just launched something similar. Worried?", h:"מסגר מחדש: השאלה האמיתית היא מי מבין מורים, ואתם מורים בעצמכם.", m:"The real question is who really understands teachers, and we're teachers ourselves."},
+      {e:"Why should we invest in you, and not in the others?", h:"סכם עם ניב: בקיצור, אתם מכירים את הבעיה מבפנים.", m:"In a nutshell, we know the problem from the inside."}
+    ]
+  }
 };
