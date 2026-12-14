@@ -3,12 +3,12 @@
 window.MISSIONS = {
   u3: {
     id: "u3", world: 3, title: "הראיון עם אמה", who: "Emma · Nova Labs", them: "Emma", me: "Candidate", turns: 6, scene: "u3",
-    tools: ["ever", "past", "dur"], label: "20 דקות: משימת הראיון",
+    tools: ["ever", "past", "dur", "just", "yet", "usd", "beus", "if1", "if2", "wantto", "letmake", "pas", "pasm", "rel", "conn"], label: "20 דקות: משימת הראיון",
     intro: "6 שאלות על הניסיון שלך. אמה לא מתקנת אותך באמצע, כדי שתדבר בחופשיות. בסוף מקבלים משוב מפורט עם עד 3 תיקונים חשובים.",
     offline: "המאמן AI לא פעיל עכשיו, ולכן הראיון ירוץ במסלול קבוע של 6 שאלות, ובסוף תשווה לתשובות לדוגמה. עם מפתח API וחיבור לאינטרנט אמה מגיבה לתשובות שלך ונותנת משוב אישי.",
     start: "התחל ראיון", busy: "אמה כותבת…", again: "ראיון חדש", last: "המשוב מהראיון הקודם",
-    focus: "present perfect for life experience, past simple for details with a specific time, and duration with for / since / ago",
-    instr: "Role-play. You are Emma, a friendly recruiter at Nova Labs, a fictional AI company. You are interviewing an Israeli candidate in English about their experience: work in education, AI and automation tools, projects, presentations, and learning English. Ask ONE short question per turn (one or two short sentences), in simple, natural spoken English. React briefly and warmly to what they say before the next question. Do not correct their English. Use present perfect and past simple naturally (Have you ever…? When did you…? How long have you been…?). Reply with plain text only, no stage directions.",
+    focus: "present perfect for life experience and news (just, already, yet), past simple for details with a specific time, duration with for / since / ago, used to, conditionals (If I had…, I would…), the passive, and joining ideas with who, which, because and although",
+    instr: "Role-play. You are Emma, a friendly recruiter at Nova Labs, a fictional AI company. You are interviewing an Israeli candidate in English about their experience: work in education, AI and automation tools, projects, presentations, and learning English. Ask ONE short question per turn (one or two short sentences), in simple, natural spoken English. React briefly and warmly to what they say before the next question. Do not correct their English. Use present perfect and past simple naturally (Have you ever…? When did you…? How long have you been…?). Across the interview, also ask questions that invite other B1 structures: what they used to do before, something they have just finished or haven't done yet, what they would do in a hypothetical situation (What would you do if…?), and why they changed careers (so they can join ideas with because, so or although). Reply with plain text only, no stage directions.",
     open: "(The candidate has joined the video call. Greet them and ask your first question.)",
     close: "(This was the candidate's last answer. Reply briefly, thank them, and say goodbye. Do not ask another question.)",
     task: "Here is a job-interview transcript. Emma is the interviewer; the candidate is the learner.",

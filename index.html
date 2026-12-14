@@ -578,7 +578,7 @@ details summary{cursor:pointer;color:var(--sky);font-size:14px;padding:8px 0;min
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-14g";
+const APP_VERSION="fq-2026-12-14h";
 /* ---- content_common.js ---- */
 /* Shared by every unit file. Loaded first. */
 window.FQ_CTX = {work:"עבודה",tech:"טכנולוגיה",travel:"טיולים",food:"אוכל",home:"בית ומשפחה",friends:"חברים",fun:"פנאי",feel:"רגשות",learn:"לימודים",daily:"יומיום"};
@@ -4793,18 +4793,1774 @@ window.UNITS.push(Object.assign({}, window.UNIT, {
   window.TOOLS.forEach(t => { if (!t.hint) t.hint = H[t.id]; });
 })();
 
+/* ---- content_u3b.js ---- */
+/* World 3, unit 2: news and updates. have just / already + V3 for fresh news; yet, still and already in questions and negatives. */
+window.UNITS.push({
+  id: "u3b", world: 3, order: 2,
+  chapter: "עולם 3 · יום ראשון בעבודה",
+  title: "חדשות ועדכונים",
+  story: "בוקר ב־Nova Labs. ריטה, ראש הצוות, פותחת את ישיבת הבוקר: מה כבר עשית, מה עוד לא, ומה קרה הרגע. בסוף היחידה תדווח על חדשות ועל מה שעוד מחכה, בלי להתבלבל בין just, already, yet ו־still.",
+  goals: [
+    "לספר מה קרה הרגע: I've just sent you the file.",
+    "להגיד מה כבר עשית: I've already paid.",
+    "לשאול אם משהו כבר קרה: Have you finished yet?",
+    "להגיד שעוד לא: I haven't decided yet. He still hasn't answered.",
+    "לדעת מתי עוברים לעבר פשוט: I lost my keys yesterday."
+  ],
+  coach: "World 3 (B1), unit 'News and updates': present perfect for fresh news with a present result (I've lost my keys; The server has gone down), have just + V3 (just happened), have already + V3 (sooner than expected; in questions: surprise), switching to past simple once a finished time is named (I started on Sunday), gone to vs been to; yet in questions and negatives at the end (Have you finished yet? I haven't decided yet), still before haven't (He still hasn't answered) and still for continuing situations (I'm still waiting), not … anymore, short answers (Not yet. Yes, I have.); American past simple with just / already / yet is acceptable in speech. Typical Hebrew-speaker errors: 'I have just send', 'I've lost my keys yesterday', 'I already have paid', 'She just has left', 'I didn't eat yet' (acceptable in US speech, prefer present perfect), 'Did you finish already yet?', 'He didn't answer still', 'I'm yet waiting', 'I already didn't pay'.",
+  ctx: window.FQ_CTX,
+  mission: "u3",
+  tools: [
+  {
+    id: "just",
+    name: "חדשות: I've just…",
+    tag: "I've just… / I've already… / I've lost my keys!",
+    goal: "לספר מה קרה הרגע, מה כבר עשית, וחדשות שהתוצאה שלהן חשובה עכשיו.",
+    train: [["I've","have","I + have"],["just","adv","הרגע"],["sent","v3","צורה שלישית"],["the file","rest","השאר"]],
+    hint: ["קרה הרגע, וחשוב עכשיו? have + just + צורה שלישית (I've just sent it)","כבר עשית, מוקדם ממה שחשבו? have + already + צורה שלישית","חדשות בלי זמן (I've lost my keys)? have + צורה שלישית. ברגע שאומרים מתי (yesterday, at nine), עוברים לעבר פשוט","just ו־already נכנסים בין have לבין הצורה השלישית"],
+    dis: ["did","yet","was","ago"],
+    chunks: [
+      {e:"I've just …", h:"הרגע …"},
+      {e:"She's just …", h:"היא הרגע …"},
+      {e:"I've already …", h:"כבר …"},
+      {e:"Have you heard?", h:"שמעת?"},
+      {e:"Guess what? I've …", h:"נחש מה? …"},
+      {e:"It's just happened.", h:"זה קרה הרגע."},
+      {e:"I've lost my …", h:"איבדתי את ה… (ועדיין אין לי)"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "have + צורה שלישית מספר חדשות: משהו קרה, והתוצאה חשובה עכשיו. I've lost my keys (ועכשיו אין לי אותם). She's just left (היא יצאה הרגע, היא לא פה).",
+        "לא אומרים מתי. הזמן הוא ״עד עכשיו״, והחדשות הן העיקר."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§I / you / we / they + have ('ve) + just + V3",
+        "§he / she / it + has ('s) + just + V3",
+        "§have + already + V3",
+        "just ו־already נכנסים בין have לבין הצורה השלישית: I've just arrived. We've already paid."
+      ]},
+      {h:"just: הרגע", p:[
+        "just פירושו ״הרגע, ממש עכשיו״: I've just arrived. The meeting has just started.",
+        "בעברית ״הרגע הגעתי״ בעבר, ובאנגלית have + just + צורה שלישית.",
+        "just בלי have, באמצע משפט רגיל, פירושו בדרך כלל ״רק״ או ״פשוט״: It's just a question."
+      ]},
+      {h:"already: כבר", p:[
+        "already פירושו ״כבר״, לפעמים מוקדם ממה שציפו: I've already paid. She's already left.",
+        "בשאלה already מראה הפתעה: Have you already eaten? (כבר אכלת?! מוקדם ממה שחשבתי).",
+        "אפשר גם בסוף: I've paid already."
+      ]},
+      {h:"חדשות מול סיפור", p:[
+        "את הכותרת אומרים עם have, בלי זמן: I've found a new job! The company has opened a new office.",
+        "את הפרטים, ברגע שיש זמן או פרטים של אירוע שנגמר, אומרים בעבר פשוט: I started on Sunday. It was great.",
+        "לכן I've started on Sunday שגוי: on Sunday הוא זמן מוגדר, ואיתו רק עבר פשוט."
+      ]},
+      {h:"באנגלית אמריקאית", p:[
+        "בדיבור בארה״ב שומעים הרבה just ו־already עם עבר פשוט: I just sent it. I already ate. זה נכון בדיבור אמריקאי.",
+        "בבריטית ובכתיבה מסודרת have נפוץ יותר. אם אתה בספק, have תמיד נכון."
+      ]},
+      {h:"gone ו־been", p:[
+        "He's gone to Paris: נסע, והוא שם עכשיו.",
+        "He's been to Paris: היה שם וחזר (ניסיון).",
+        "השרת נפל: The server has gone down. go down = הפסיק לעבוד."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית ״הרגע סיימתי״, ״כבר שילמתי״, ״איבדתי מפתחות״ הם עבר רגיל, ואין שום have. לכן קשה לזכור שבאנגלית החדשות בנויות אחרת.",
+        "הטעות הכי נפוצה הפוכה: have יחד עם זמן מוגדר, כמו I've lost my keys yesterday. עם yesterday, last week או at nine, רק עבר פשוט."
+      ]}
+    ],
+    bridges: [
+      {h:"הרגע שלחתי לך את הקובץ", e:"I've just sent you the file.", n:"have + just + V3"},
+      {h:"כבר שילמתי", e:"I've already paid.", n:"have + already + V3"},
+      {h:"הישיבה התחילה הרגע", e:"The meeting has just started.", n:"has עם the meeting"},
+      {h:"איבדתי את המפתחות", e:"I've lost my keys.", n:"חדשות: בלי זמן"},
+      {h:"היא יצאה הרגע", e:"She's just left.", n:"She's = She has"},
+      {h:"מצאתי עבודה חדשה!", e:"I've found a new job!", n:"הכותרת עם have"}
+    ],
+    pairs: [
+      {a:["I've lost my keys.","איבדתי את המפתחות (ועדיין אין לי)."], b:["I lost my keys yesterday.","איבדתי את המפתחות אתמול (סיפור, עם זמן)."], w:"have: החדשות, והתוצאה עכשיו. עבר פשוט: כשאומרים מתי."},
+      {a:["She's just left.","היא יצאה הרגע."], b:["She left an hour ago.","היא יצאה לפני שעה."], w:"just: הרגע, בלי זמן מדויק. ago: זמן מדויק, ולכן עבר פשוט."},
+      {a:["I've already eaten.","כבר אכלתי."], b:["Have you already eaten?","כבר אכלת?! (הפתעה)"], w:"already בחיוב: כבר. בשאלה: הפתעה, מוקדם ממה שחשבתי."},
+      {a:["He's gone to Paris.","הוא נסע לפריז (והוא שם)."], b:["He's been to Paris.","הוא היה בפריז (וחזר)."], w:"gone: נסע ועדיין שם. been: ביקר וחזר."}
+    ],
+    examples: [
+      {e:"I've just sent you the file.", h:"הרגע שלחתי לך את הקובץ.", c:"work"},
+      {e:"The meeting has just started.", h:"הישיבה התחילה הרגע.", c:"work"},
+      {e:"She's just left.", h:"היא יצאה הרגע.", c:"work"},
+      {e:"I've already paid.", h:"כבר שילמתי.", c:"food"},
+      {e:"I've lost my keys!", h:"איבדתי את המפתחות!", c:"home"},
+      {e:"We've just moved to a new apartment.", h:"הרגע עברנו לדירה חדשה.", c:"home"},
+      {e:"Have you heard? Dana has found a new job.", h:"שמעת? דנה מצאה עבודה חדשה.", c:"friends"},
+      {e:"I've already seen this movie.", h:"כבר ראיתי את הסרט הזה.", c:"fun"},
+      {e:"The app has just crashed.", h:"האפליקציה קרסה הרגע.", c:"tech"},
+      {e:"I've just woken up.", h:"הרגע התעוררתי.", c:"daily"},
+      {e:"They've already left for the airport.", h:"הם כבר יצאו לשדה התעופה.", c:"travel"},
+      {e:"Our flight has just landed.", h:"הטיסה שלנו נחתה הרגע.", c:"travel"},
+      {e:"I've broken my phone.", h:"שברתי את הטלפון.", c:"tech"},
+      {e:"Prices have gone up again.", h:"המחירים עלו שוב.", c:"daily"},
+      {e:"I've just finished the report.", h:"הרגע סיימתי את הדוח.", c:"work"},
+      {e:"Have you already eaten?", h:"כבר אכלת?", c:"food", n:"already בשאלה: הפתעה."},
+      {e:"He's just called me.", h:"הוא הרגע התקשר אליי.", c:"friends"},
+      {e:"The baby has just fallen asleep.", h:"התינוקת הרגע נרדמה.", c:"home"},
+      {e:"I've already told you.", h:"כבר אמרתי לך.", c:"friends"},
+      {e:"We've just launched the new version.", h:"הרגע השקנו את הגרסה החדשה.", c:"tech"},
+      {e:"She's already done her homework.", h:"היא כבר הכינה את שיעורי הבית.", c:"learn"},
+      {e:"I've cut my finger.", h:"חתכתי את האצבע.", c:"feel"},
+      {e:"The rain has stopped.", h:"הגשם הפסיק.", c:"daily"},
+      {e:"I've just remembered something.", h:"הרגע נזכרתי במשהו.", c:"feel"},
+      {e:"Someone has taken my seat.", h:"מישהו לקח לי את המקום.", c:"travel"},
+      {e:"I've already booked the hotel.", h:"כבר הזמנתי את המלון.", c:"travel"},
+      {e:"The kids have just come home.", h:"הילדים הרגע הגיעו הביתה.", c:"home"},
+      {e:"I've forgotten his name.", h:"שכחתי את השם שלו.", c:"friends"},
+      {e:"You've already learned a lot.", h:"כבר למדת הרבה.", c:"learn"},
+      {e:"The store has just opened.", h:"החנות הרגע נפתחה.", c:"fun"},
+      {e:"I've just eaten, thanks.", h:"הרגע אכלתי, תודה.", c:"food"},
+      {e:"The server has gone down.", h:"השרת נפל.", c:"tech", n:"go down = הפסיק לעבוד."}
+    ]
+  },
+  {
+    id: "yet",
+    name: "עוד לא? yet, still, already",
+    tag: "Have you … yet? / I haven't … yet. / I still haven't…",
+    goal: "לשאול אם משהו כבר קרה, להגיד שעוד לא, ולהגיד מה עדיין נמשך.",
+    train: [["I","subj","מי"],["haven't","have","have + not"],["finished","v3","צורה שלישית"],["yet","adv","עוד לא"]],
+    hint: ["שואלים אם קרה, ומצפים שיקרה? Have you + צורה שלישית + yet?","עוד לא: haven't + צורה שלישית + yet. yet בא בסוף המשפט","עדיין לא, ומתחיל להיות מאוחר? still haven't: still לפני haven't","כבר, בחיוב: already באמצע. yet רק בשאלה ובשלילה"],
+    dis: ["already","still","did","didn't"],
+    chunks: [
+      {e:"Have you … yet?", h:"כבר …?"},
+      {e:"Not yet.", h:"עוד לא."},
+      {e:"I haven't … yet.", h:"עוד לא …"},
+      {e:"I still haven't …", h:"עדיין לא …"},
+      {e:"Has it arrived yet?", h:"זה כבר הגיע?"},
+      {e:"Not yet, but …", h:"עוד לא, אבל …"},
+      {e:"I'm still …", h:"אני עדיין …"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "yet פירושו ״עד עכשיו״, והוא בא בשאלה ובשלילה. מי שאומר אותו מצפה שהדבר יקרה.",
+        "Have you finished yet? (סיימת כבר?) · I haven't finished yet (עוד לא סיימתי, אבל אסיים)."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§Have / Has + מי + V3 + yet?",
+        "§מי + haven't / hasn't + V3 + yet",
+        "§מי + still + haven't / hasn't + V3",
+        "yet בא בסוף המשפט. still בא לפני haven't."
+      ]},
+      {h:"already, yet, still", p:[
+        "already: כבר, בחיוב (I've already paid). בשאלה: הפתעה.",
+        "yet: כבר? / עוד לא. רק בשאלה ובשלילה.",
+        "still: עדיין. still haven't = עדיין לא, ויש בזה תסכול או דחיפות: He still hasn't answered."
+      ]},
+      {h:"תשובות קצרות", p:[
+        "Not yet (עוד לא) · Yes, I have · No, I haven't · Yes, just now (כן, בדיוק עכשיו).",
+        "התשובה הקצרה חוזרת על הקרון מהשאלה: have."
+      ]},
+      {h:"still עם משהו שנמשך", p:[
+        "still גם בלי have: I'm still waiting (אני עדיין מחכה). She still lives there. It still doesn't work.",
+        "still בא לפני הפועל הרגיל, ואחרי be: She still lives / I'm still waiting.",
+        "ההפך: not … anymore (כבר לא): She doesn't live there anymore."
+      ]},
+      {h:"באנגלית אמריקאית", p:[
+        "בדיבור בארה״ב שומעים Did you eat yet? ו־I didn't finish yet. זה מקובל בדיבור.",
+        "Have you eaten yet? ו־I haven't finished yet נכונים בכל מקום, ובכתיבה עדיפים."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "״עוד לא אכלתי״ בעברית בעבר, ולכן יוצא I didn't eat yet.",
+        "״כבר״ ו״עוד לא״ קרובים בעברית, ולכן יוצא already בשלילה (I already didn't). already בא רק בחיוב.",
+        "וגם ״אני עדיין מחכה״ הופך ל־I'm yet waiting. ״עדיין״ במשפט חיובי הוא still."
+      ]},
+      {h:"מה דובר אנגלית שומע", p:[
+        "I didn't finish yet: באמריקאית מדוברת, בסדר.",
+        "I don't finished yet: שגוי, מעורבב.",
+        "I already didn't pay: לא ברור. אומרים I haven't paid yet."
+      ]}
+    ],
+    bridges: [
+      {h:"סיימת כבר?", e:"Have you finished yet?", n:"yet בסוף"},
+      {h:"עוד לא", e:"Not yet.", n:"תשובה קצרה"},
+      {h:"עוד לא אכלתי", e:"I haven't eaten yet.", n:"haven't + V3 + yet"},
+      {h:"החבילה כבר הגיעה?", e:"Has the package arrived yet?", n:"Has עם the package"},
+      {h:"הוא עדיין לא ענה", e:"He still hasn't answered.", n:"still לפני hasn't"},
+      {h:"אני עדיין מחכה", e:"I'm still waiting.", n:"still אחרי be"}
+    ],
+    pairs: [
+      {a:["Have you finished yet?","סיימת כבר? (שאלה רגילה)"], b:["Have you already finished?","כבר סיימת?! (הפתעה)"], w:"yet: שאלה רגילה, מצפים שזה יקרה. already בשאלה: מופתעים שזה כבר קרה."},
+      {a:["I haven't paid yet.","עוד לא שילמתי."], b:["I still haven't paid.","עדיין לא שילמתי (ומתחיל להיות מאוחר)."], w:"still haven't מוסיף תסכול או דחיפות."},
+      {a:["I've already called.","כבר התקשרתי."], b:["I haven't called yet.","עוד לא התקשרתי."], w:"already בחיוב, yet בשלילה."},
+      {a:["I'm still waiting.","אני עדיין מחכה."], b:["I'm not waiting anymore.","אני כבר לא מחכה."], w:"still: עדיין. not … anymore: כבר לא."}
+    ],
+    examples: [
+      {e:"Have you finished yet?", h:"סיימת כבר?", c:"work"},
+      {e:"I haven't eaten yet.", h:"עוד לא אכלתי.", c:"food"},
+      {e:"Has the package arrived yet?", h:"החבילה כבר הגיעה?", c:"home"},
+      {e:"Not yet.", h:"עוד לא.", c:"daily"},
+      {e:"He still hasn't answered my email.", h:"הוא עדיין לא ענה למייל שלי.", c:"work"},
+      {e:"I'm still waiting for the bus.", h:"אני עדיין מחכה לאוטובוס.", c:"travel"},
+      {e:"Have you seen the new episode yet?", h:"ראית כבר את הפרק החדש?", c:"fun"},
+      {e:"We haven't decided yet.", h:"עוד לא החלטנו.", c:"home"},
+      {e:"Has she called you back yet?", h:"היא כבר חזרה אליך?", c:"friends"},
+      {e:"I haven't read it yet.", h:"עוד לא קראתי את זה.", c:"learn"},
+      {e:"The doctor hasn't come yet.", h:"הרופא עוד לא הגיע.", c:"feel"},
+      {e:"Have you booked the flights yet?", h:"הזמנת כבר את הטיסות?", c:"travel"},
+      {e:"I still haven't found my keys.", h:"עדיין לא מצאתי את המפתחות.", c:"home"},
+      {e:"She still lives with her parents.", h:"היא עדיין גרה עם ההורים שלה.", c:"home"},
+      {e:"Has the meeting started yet?", h:"הישיבה כבר התחילה?", c:"work"},
+      {e:"I haven't updated the app yet.", h:"עוד לא עדכנתי את האפליקציה.", c:"tech"},
+      {e:"Are you still working on it?", h:"אתה עדיין עובד על זה?", c:"work"},
+      {e:"Have you had lunch yet?", h:"אכלת כבר צהריים?", c:"food"},
+      {e:"They haven't paid us yet.", h:"הם עוד לא שילמו לנו.", c:"work"},
+      {e:"Is it still raining?", h:"עדיין יורד גשם?", c:"daily"},
+      {e:"The results haven't come out yet.", h:"התוצאות עוד לא יצאו.", c:"learn"},
+      {e:"I haven't told anyone yet.", h:"עוד לא סיפרתי לאף אחד.", c:"friends"},
+      {e:"Have you tried the new café yet?", h:"ניסית כבר את בית הקפה החדש?", c:"food"},
+      {e:"It still doesn't work.", h:"זה עדיין לא עובד.", c:"tech"},
+      {e:"I'm not ready yet.", h:"אני עוד לא מוכן.", c:"daily", n:"yet גם עם be."},
+      {e:"We still haven't met in person.", h:"עוד לא נפגשנו פנים אל פנים.", c:"friends"},
+      {e:"Have you decided yet?", h:"החלטת כבר?", c:"fun"},
+      {e:"I still feel tired.", h:"אני עדיין מרגיש עייף.", c:"feel"},
+      {e:"He hasn't replied yet, but he will.", h:"הוא עוד לא ענה, אבל הוא יענה.", c:"work"},
+      {e:"Has the new version come out yet?", h:"הגרסה החדשה כבר יצאה?", c:"tech"},
+      {e:"The kids haven't gone to sleep yet.", h:"הילדים עוד לא הלכו לישון.", c:"home"},
+      {e:"I haven't been to the new mall yet.", h:"עוד לא הייתי בקניון החדש.", c:"fun"}
+    ]
+  }
+  ],
+  traps: [
+    {t:"just", h:"הרגע שלחתי לך את זה.", w:"I have just send it to you.", o:["I've just sent it to you.","I have just send it to you.","I'm just sent it to you."],
+     y:"אחרי have באה הצורה השלישית: sent, לא send. ו־have, לא am: I'm just sent אומר משהו אחר לגמרי. בעברית ״הרגע שלחתי״ בעבר, ולכן קל לשכוח שאחרי have צריך את הצורה השלישית."},
+    {t:"just", h:"איבדתי את המפתחות אתמול.", w:"I've lost my keys yesterday.", o:["I lost my keys yesterday.","I've lost my keys yesterday.","I've lose my keys yesterday."],
+     y:"כשאומרים מתי (yesterday, last week, at nine) עוברים לעבר פשוט: I lost my keys yesterday. have לא בא עם זמן מוגדר שנגמר. בלי yesterday, כחדשות עם תוצאה עכשיו, אומרים I've lost my keys!"},
+    {t:"just", h:"כבר שילמתי.", w:"I already have paid.", o:["I've already paid.","I already have paid.","I've paid already yet."],
+     y:"already נכנס בין have לבין הצורה השלישית: I've already paid. אפשר גם בסוף: I've paid already. already ו־yet לא באים יחד: yet רק בשאלה ובשלילה."},
+    {t:"just", h:"היא יצאה הרגע.", w:"She just has left.", o:["She's just left.","She just has left.","She has left just."],
+     y:"just בא אחרי has ולפני הצורה השלישית: She's just left (She has just left). just לפני has, או בסוף המשפט, נשמע לא טבעי. בדיבור אמריקאי אומרים גם She just left, בעבר פשוט."},
+    {t:"just", h:"הוא נסע לאילת (והוא שם עכשיו).", w:"He's been to Eilat.", o:["He's gone to Eilat.","He's been to Eilat.","He's went to Eilat."],
+     y:"gone to: נסע, ועדיין שם. been to: היה שם וחזר (ניסיון). went היא הצורה השנייה (עבר פשוט), והיא לא באה אחרי have, ולכן He's went שגוי."},
+    {t:"just", h:"התחלתי עבודה חדשה ביום ראשון.", w:"I've started a new job on Sunday.", o:["I started a new job on Sunday.","I've started a new job on Sunday.","I've start a new job on Sunday."],
+     y:"on Sunday הוא זמן מוגדר, ולכן עבר פשוט: I started. בכותרת בלי זמן אפשר have (I've started a new job!), אבל ברגע שמוסיפים מתי, עוברים לעבר פשוט. start בלי ed אחרי have שגוי בכל מקרה."},
+    {t:"yet", h:"עוד לא אכלתי.", w:"I didn't eat yet.", o:["I haven't eaten yet.","I didn't eat yet.","I haven't eat yet."],
+     y:"הדרך שנכונה בכל מקום: I haven't eaten yet (have + not + צורה שלישית). I didn't eat yet נשמע בדיבור אמריקאי, אבל בכתיבה ובבריטית עדיף have. אחרי haven't באה הצורה השלישית (eaten), לא eat."},
+    {t:"yet", h:"סיימת כבר?", w:"Did you finish already yet?", o:["Have you finished yet?","Did you finish already yet?","Have you finish yet?"],
+     y:"שאלה רגילה של ״כבר?״: Have you + צורה שלישית + yet? already ו־yet לא באים יחד באותו משפט. אחרי have בא finished (צורה שלישית), לא finish."},
+    {t:"yet", h:"הוא עדיין לא ענה.", w:"He didn't answer still.", o:["He still hasn't answered.","He didn't answer still.","He hasn't still answered."],
+     y:"still בא לפני haven't או hasn't: He still hasn't answered (עדיין לא, ומתחיל להיות מאוחר). still בסוף המשפט, או בין hasn't לבין הפועל, נשמע לא טבעי."},
+    {t:"yet", h:"עוד לא החלטנו.", w:"We haven't yet decided yet.", o:["We haven't decided yet.","We haven't yet decided yet.","We didn't decided yet."],
+     y:"yet פעם אחת, בסוף: We haven't decided yet. פעמיים זו כפילות. ואחרי didn't הפועל חוזר לבסיס (decide), ולכן didn't decided שגוי בכל מקרה."},
+    {t:"yet", h:"אני עדיין מחכה.", w:"I'm yet waiting.", o:["I'm still waiting.","I'm yet waiting.","I still wait now."],
+     y:"״עדיין״ עם משהו שנמשך: still: I'm still waiting. yet לא אומר ״עדיין״ במשפט חיובי. I still wait now מערבב הרגל עם עכשיו: לפעולה שקורה עכשיו צריך be + ing."},
+    {t:"yet", h:"עוד לא שילמתי.", w:"I already didn't pay.", o:["I haven't paid yet.","I already didn't pay.","I didn't already pay."],
+     y:"already לא בא בשלילה. ״עוד לא״: haven't + צורה שלישית + yet: I haven't paid yet. בעברית ״כבר״ ו״עוד לא״ קרובים, ולכן מתבלבלים. already בחיוב (I've already paid), ו־yet בשלילה ובשאלה."}
+  ],
+  choose: [
+    {t:"just", s:"I've just ___ you the file.", o:["sent","send","sending"], y:"התשובה: sent. אחרי have (ו־just) באה הצורה השלישית: sent. send הוא הבסיס, ו־sending צריך be לפניו, לא have."},
+    {t:"just", s:"She ___ just left the office.", o:["has","have","is"], y:"התשובה: has. have עם she הוא has: She has just left (She's just left). She is left היה אומר שהיא ״נשארה״, משמעות אחרת."},
+    {t:"just", s:"I lost my wallet ___.", o:["yesterday","just","already"], y:"התשובה: yesterday. lost בעבר פשוט מתאים לזמן מוגדר שנגמר. just ו־already באים עם have (I've just lost it), ובאמצע המשפט, לא בסוף."},
+    {t:"just", s:"I've ___ paid. You don't need to.", o:["already","yet","ago"], y:"התשובה: already. ״כבר שילמתי״, בחיוב: already, בין have לבין הצורה השלישית. yet בא בשאלה ובשלילה, ו־ago בא אחרי משך זמן, עם עבר פשוט."},
+    {t:"just", s:"He's ___ to London. He'll be back next week.", o:["gone","been","went"], y:"התשובה: gone. הוא שם עכשיו (יחזור בשבוע הבא), ולכן gone to. been to פירושו שביקר וחזר, ו־went לא בא אחרי have."},
+    {t:"just", s:"The meeting ___ just started.", o:["has","is","did"], y:"התשובה: has. just + צורה שלישית בא אחרי have, ועם the meeting (it) זה has. is started שגוי כאן, ו־did just started מערבב שני מבנים."},
+    {t:"just", s:"I've ___ my phone! I can't call anyone.", o:["broken","broke","break"], y:"התשובה: broken. אחרי have באה הצורה השלישית: broken. broke היא הצורה השנייה (עבר פשוט), ו־break הוא הבסיס."},
+    {t:"yet", s:"Have you finished ___?", o:["yet","already yet","still"], y:"התשובה: yet. בשאלה ״כבר?״ yet בא בסוף. already yet הוא כפילות, ו־still (עדיין) לא מתאים לשאלה הזאת."},
+    {t:"yet", s:"I haven't ___ it yet.", o:["read","readed","reading"], y:"התשובה: read. אחרי haven't באה הצורה השלישית, ושל read היא read (נכתבת אותו דבר, ונשמעת red). readed לא קיים, ו־reading צריך be. הצורה הראשונה נשמעת ״ריד״."},
+    {t:"yet", s:"He ___ hasn't called me back.", o:["still","yet","already"], y:"התשובה: still. ״עדיין לא״: still לפני hasn't, ויש בזה תסכול. yet בא בסוף המשפט, ו־already לא בא בשלילה."},
+    {t:"yet", s:"___ the package arrived yet?", o:["Has","Did","Is"], y:"התשובה: Has. שאלה עם yet בנויה עם have: Has the package arrived yet? Did צריך פועל בבסיס אחריו (Did it arrive), ו־Is arrived שגוי."},
+    {t:"yet", s:"We haven't decided ___.", o:["yet","already","still"], y:"התשובה: yet. בשלילה, בסוף המשפט: yet. already לא בא בשלילה, ו־still בא לפני haven't, לא בסוף."},
+    {t:"yet", s:"Is it ___ raining?", o:["still","yet","already"], y:"התשובה: still. ״עדיין יורד גשם?״: still, עם משהו שנמשך. yet לא אומר ״עדיין״, ו־already היה אומר ״כבר?!״ בהפתעה."},
+    {t:"yet", s:"I'm not ready ___.", o:["yet","still","already"], y:"התשובה: yet. ״עוד לא מוכן״: not ו־yet בסוף. still not ready אפשרי, אבל בסדר אחר (I'm still not ready). already לא בא בשלילה."}
+  ],
+  meaning: [
+    {t:"just", e:"She's just left.", o:["היא יצאה הרגע","היא רק יצאה, לא יותר","היא תצא עוד מעט"], y:"have just + צורה שלישית: קרה הרגע, ממש עכשיו. ״תצא עוד מעט״ הוא She's about to leave, ו־just כאן לא אומר ״רק״."},
+    {t:"just", e:"I've lost my keys.", o:["איבדתי את המפתחות, ועדיין אין לי אותם","איבדתי את המפתחות פעם, מזמן","אני מאבד מפתחות כל הזמן"], y:"have + צורה שלישית בלי זמן: חדשות, והתוצאה חשובה עכשיו. ״פעם, מזמן״ הוא I lost them years ago, ו״כל הזמן״ הוא I always lose my keys."},
+    {t:"just", e:"Have you already eaten?", o:["כבר אכלת?! (מוקדם ממה שחשבתי)","עוד לא אכלת?","אתה אוכל עכשיו?"], y:"already בשאלה מראה הפתעה: כבר?! ״עוד לא אכלת?״ הוא Haven't you eaten yet?, ו״אתה אוכל עכשיו?״ הוא Are you eating?"},
+    {t:"just", e:"He's been to Japan.", o:["הוא היה ביפן (וחזר)","הוא נמצא ביפן עכשיו","הוא נוסע ליפן"], y:"been to: ביקר וחזר, ניסיון. ״נמצא שם עכשיו״ הוא He's gone to Japan, ו״נוסע ליפן״ הוא He's going to Japan."},
+    {t:"yet", e:"I haven't finished yet.", o:["עוד לא סיימתי (אבל אסיים)","לא אסיים בכלל","כבר סיימתי"], y:"haven't + yet: עוד לא, ומצפים שזה יקרה. ״לא אסיים בכלל״ הוא I won't finish, ו״כבר סיימתי״ הוא I've already finished."},
+    {t:"yet", e:"He still hasn't paid.", o:["הוא עדיין לא שילם (וזה מתחיל להציק)","הוא שילם בשקט","הוא עוד ישלם"], y:"still haven't: עדיין לא, ויש בזה תסכול או דחיפות. ״הוא עוד ישלם״ הוא He'll pay later, ו״שילם בשקט״ הוא He paid quietly."},
+    {t:"yet", e:"Not yet.", o:["עוד לא","כבר לא","בכלל לא"], y:"Not yet: עוד לא, אבל זה יקרה. ״כבר לא״ הוא Not anymore, ו״בכלל לא״ הוא Not at all. בעברית ״עוד לא״, ובאנגלית yet בסוף."},
+    {t:"yet", e:"She still lives in Haifa.", o:["היא עדיין גרה בחיפה","היא גרה בשקט בחיפה","היא כבר לא גרה בחיפה"], y:"still: עדיין, משהו שנמשך. ״כבר לא גרה״ הוא She doesn't live in Haifa anymore, ו״בשקט״ הוא quietly."}
+  ],
+  scene: {
+    who: "Rita · the morning stand-up",
+    intro: "ריטה, ראש הצוות ב־Nova Labs, פותחת את ישיבת הבוקר ושואלת מה המצב. ענה כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תעשה את זה שוב.",
+    after: "שים לב לתשובות לדוגמה: have + just או already + צורה שלישית לחדשות, haven't … yet ל״עוד לא״, ו־still לפני hasn't.",
+    q: [
+      {e:"Good morning! Have you finished the report yet?", h:"אמור שהרגע סיימת.", m:"Yes, I've just finished it."},
+      {e:"Great. Have you sent it to the client?", h:"אמור שעוד לא, ושתשלח היום.", m:"Not yet. I'll send it today."},
+      {e:"Has the client answered your email from Monday?", h:"אמור שהוא עדיין לא ענה.", m:"No, he still hasn't answered."},
+      {e:"Hmm. Have you called him?", h:"אמור שכבר התקשרת פעמיים.", m:"Yes, I've already called him twice."},
+      {e:"Any news from the tech team?", h:"ספר שהשרת נפל הרגע, אבל הם כבר מטפלים בזה.", m:"The server has just gone down, but they're already working on it."},
+      {e:"Okay. Anything else?", h:"אמור שעוד לא קראת את המייל החדש שלה.", m:"Yes. I haven't read your new email yet. Sorry!"}
+    ]
+  }
+});
+
+/* ---- content_u3c.js ---- */
+/* World 3, unit 3: "I used to…". used to + base verb for past habits and states; be used to / get used to + noun or -ing. */
+window.UNITS.push({
+  id: "u3c", world: 3, order: 3,
+  chapter: "עולם 3 · יום ראשון בעבודה",
+  title: "פעם הייתי…",
+  story: "הפסקת קפה עם דן, קולגה מהצוות. הוא שואל מה עשית לפני העבודה הזאת, מה השתנה מאז, ואיך אתה מתרגל למקום החדש. בסוף היחידה תספר על מה שהיה פעם ועל מה שאתה רגיל אליו, בלי להתבלבל בין used to לבין be used to.",
+  goals: [
+    "לספר על הרגל או מצב שהיה ונגמר: I used to live in Haifa.",
+    "לשאול ולהגיד ״פעם לא״: Did you use to…? I didn't use to like coffee.",
+    "להגיד ״פעם היה פה…״: There used to be a cinema here.",
+    "להגיד שאתה רגיל למשהו: I'm used to working late.",
+    "להגיד שאתה מתרגל: I'm getting used to the new job. You'll get used to it."
+  ],
+  coach: "World 3 (B1), unit 'I used to…': used to + base verb for past habits and states that are over (I used to live in Haifa), questions and negatives with did + use to (Did you use to…? I didn't use to…), There used to be…, the contrast with past simple for single events, counted times and exact periods (I went there three times; I lived there for five years), would for repeated past actions (not states), not … anymore for the present; be used to + noun or -ing (I'm used to working late: it is familiar), get used to (process: I'm getting used to it; You'll get used to it; It took me a month to get used to it), negatives and questions with be. Typical Hebrew-speaker errors: 'I was used to live', 'Did you used to', 'I was play football' for a past habit, used to with counted times, 'I use to get up at six' for a present habit, 'I'm used to work late', 'I used to the heat', 'I'm using to', 'You will used to it', 'He doesn't used to speaking'.",
+  ctx: window.FQ_CTX,
+  mission: "u3",
+  tools: [
+  {
+    id: "usd",
+    name: "פעם: used to",
+    tag: "I used to… / Did you use to…? / I didn't use to…",
+    goal: "לספר על הרגלים ומצבים שהיו פעם, ונגמרו.",
+    time: "pasthabit",
+    train: [["I","subj","מי"],["used to","have","פעם"],["live","v","פועל בבסיס"],["in Haifa","rest","השאר"]],
+    hint: ["הרגל או מצב בעבר שכבר לא קיים? used to + פועל בבסיס","שאלה ושלילה: did, ו־use בלי d (Did you use to…? I didn't use to…)","אירוע אחד, זמן מסוים, או ספירת פעמים? עבר פשוט, לא used to","הרגל של היום? הווה פשוט (I usually…). used to רק לעבר"],
+    dis: ["use","was","usually","did"],
+    chunks: [
+      {e:"I used to …", h:"פעם הייתי …"},
+      {e:"Did you use to …?", h:"פעם היית …?"},
+      {e:"I didn't use to …", h:"פעם לא הייתי …"},
+      {e:"There used to be …", h:"פעם היה פה …"},
+      {e:"… but now I …", h:"… אבל עכשיו אני …"},
+      {e:"When I was a kid, I used to …", h:"כשהייתי ילד, הייתי …"},
+      {e:"I don't … anymore.", h:"אני כבר לא …"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "used to פירושו ״פעם הייתי…״: הרגל או מצב שהיה, ונגמר. I used to play football (פעם שיחקתי, היום כבר לא). She used to live in London (פעם גרה שם).",
+        "המשפט מרמז שהיום זה כבר לא כך, גם בלי לומר את זה."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§מי + used to + פועל בבסיס",
+        "§Did + מי + use to + פועל בבסיס?",
+        "§מי + didn't use to + פועל בבסיס",
+        "אותו דבר לכל מי שעושה: I used to, she used to, בלי s.",
+        "בשאלה ובשלילה did כבר לוקח את העבר, ולכן כותבים use בלי d."
+      ]},
+      {h:"used to או עבר פשוט?", p:[
+        "עבר פשוט: אירוע אחד, זמן מוגדר, משך מדויק או ספירת פעמים. I went to Paris in 2019. I lived in Haifa for five years. I went there three times.",
+        "used to: ״פעם, בתור הרגל או מצב, ונגמר״, בלי פרטים: I used to go there a lot.",
+        "לכן I used to go there three times שגוי: כשסופרים, אומרים went."
+      ]},
+      {h:"הגייה", p:[
+        "used to נשמע ״יוּסְטוּ״, עם s ולא z, ובלי הפסקה באמצע.",
+        "use to (בשאלה ובשלילה) נשמע בדיוק אותו דבר."
+      ]},
+      {h:"There used to be", p:[
+        "״פעם היה פה…״: There used to be a cinema here. There used to be a bakery on the corner.",
+        "בשאלה: Did there use to be…? (נדיר יותר)."
+      ]},
+      {h:"would להרגל בעבר", p:[
+        "בסיפור על ילדות שומעים גם would: When I was a kid, we would go to the beach every Saturday.",
+        "would מתאים רק לפעולות שחזרו, לא למצבים: I would live in Haifa שגוי. used to מתאים לשניהם, ולכן הוא הבחירה הבטוחה."
+      ]},
+      {h:"ועכשיו?", p:[
+        "״כבר לא״: not … anymore, בסוף: I don't smoke anymore.",
+        "ניגוד: I used to smoke, but now I run every morning."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית ״פעם הייתי משחק״ בנוי עם ״הייתי״ ופועל, ולכן יוצא I was play, או I was playing (שפירושו ״הייתי באמצע לשחק״ ברגע מסוים).",
+        "ו״אני רגיל ל…״ מתבלבל עם used to. זה מבנה אחר, עם be, והוא בכלי הבא."
+      ]}
+    ],
+    bridges: [
+      {h:"פעם גרתי בחיפה", e:"I used to live in Haifa.", n:"used to + בסיס"},
+      {h:"פעם עישנת?", e:"Did you use to smoke?", n:"did + use to"},
+      {h:"פעם לא אהבתי קפה", e:"I didn't use to like coffee.", n:"didn't + use to"},
+      {h:"פעם היה פה בית קולנוע", e:"There used to be a cinema here.", n:"There used to be"},
+      {h:"פעם הוא היה ביישן", e:"He used to be shy.", n:"גם מצב, לא רק הרגל"},
+      {h:"כשהייתי ילד, שיחקתי כדורגל כל יום", e:"When I was a kid, I used to play football every day.", n:"הרגל בילדות"}
+    ],
+    pairs: [
+      {a:["I used to live in Haifa.","פעם גרתי בחיפה (היום לא)."], b:["I lived in Haifa for five years.","גרתי בחיפה חמש שנים."], w:"used to: מצב שהיה ונגמר, בלי פרטים. עבר פשוט: עם זמן או משך מדויק."},
+      {a:["I used to smoke.","פעם עישנתי."], b:["I usually smoke after lunch.","אני בדרך כלל מעשן אחרי הצהריים (היום)."], w:"used to רק לעבר. הרגל של היום: הווה פשוט עם usually."},
+      {a:["Did you use to play?","פעם שיחקת?"], b:["Did you play yesterday?","שיחקת אתמול?"], w:"Did you use to…: הרגל פעם. Did you…: אירוע אחד."},
+      {a:["I didn't use to like it.","פעם לא אהבתי את זה (היום כן)."], b:["I don't like it anymore.","אני כבר לא אוהב את זה."], w:"didn't use to: פעם לא, היום כן. not … anymore: פעם כן, היום לא."}
+    ],
+    examples: [
+      {e:"I used to live in Haifa.", h:"פעם גרתי בחיפה.", c:"home"},
+      {e:"She used to work as a teacher.", h:"פעם היא עבדה כמורה.", c:"work"},
+      {e:"We used to go to the beach every Saturday.", h:"פעם הלכנו לים כל שבת.", c:"fun"},
+      {e:"Did you use to play an instrument?", h:"פעם ניגנת על כלי?", c:"fun"},
+      {e:"I didn't use to like coffee.", h:"פעם לא אהבתי קפה.", c:"food"},
+      {e:"There used to be a cinema here.", h:"פעם היה פה בית קולנוע.", c:"daily"},
+      {e:"He used to be very shy.", h:"פעם הוא היה מאוד ביישן.", c:"feel"},
+      {e:"My parents used to have a small shop.", h:"להורים שלי הייתה פעם חנות קטנה.", c:"home"},
+      {e:"I used to smoke, but I stopped.", h:"פעם עישנתי, אבל הפסקתי.", c:"feel"},
+      {e:"Computers used to be much bigger.", h:"פעם מחשבים היו הרבה יותר גדולים.", c:"tech"},
+      {e:"We used to write letters.", h:"פעם כתבנו מכתבים.", c:"tech"},
+      {e:"Did they use to live near you?", h:"פעם הם גרו לידך?", c:"friends"},
+      {e:"I used to hate math at school.", h:"פעם שנאתי מתמטיקה בבית הספר.", c:"learn"},
+      {e:"She used to call me every day.", h:"פעם היא התקשרה אליי כל יום.", c:"friends"},
+      {e:"This street used to be really quiet.", h:"פעם הרחוב הזה היה ממש שקט.", c:"daily"},
+      {e:"I used to eat a lot of junk food.", h:"פעם אכלתי הרבה ג׳אנק פוד.", c:"food"},
+      {e:"People used to pay with cash.", h:"פעם אנשים שילמו במזומן.", c:"daily"},
+      {e:"He used to travel a lot for work.", h:"פעם הוא נסע הרבה בשביל העבודה.", c:"travel"},
+      {e:"We didn't use to have a car.", h:"פעם לא היה לנו רכב.", c:"travel"},
+      {e:"I used to be afraid of dogs.", h:"פעם פחדתי מכלבים.", c:"feel"},
+      {e:"What did you use to do on weekends?", h:"מה היית עושה פעם בסופי שבוע?", c:"fun"},
+      {e:"My grandfather used to tell us stories.", h:"סבא שלי היה מספר לנו סיפורים.", c:"home"},
+      {e:"I used to work on weekends, but not anymore.", h:"פעם עבדתי בסופי שבוע, אבל כבר לא.", c:"work"},
+      {e:"Phones didn't use to have cameras.", h:"פעם לטלפונים לא היו מצלמות.", c:"tech"},
+      {e:"She used to be my boss.", h:"פעם היא הייתה הבוסית שלי.", c:"work"},
+      {e:"We used to play football after school.", h:"פעם שיחקנו כדורגל אחרי בית הספר.", c:"friends"},
+      {e:"There used to be a bakery on the corner.", h:"פעם הייתה מאפייה בפינה.", c:"food"},
+      {e:"I used to speak French, but I forgot it.", h:"פעם דיברתי צרפתית, אבל שכחתי.", c:"learn"},
+      {e:"Did you use to wear glasses?", h:"פעם הרכבת משקפיים?", c:"feel"},
+      {e:"Flights used to be cheaper.", h:"פעם טיסות היו זולות יותר.", c:"travel"},
+      {e:"I used to study at night.", h:"פעם למדתי בלילה.", c:"learn"},
+      {e:"Kids used to play outside more.", h:"פעם ילדים שיחקו יותר בחוץ.", c:"home"}
+    ]
+  },
+  {
+    id: "beus",
+    name: "רגיל ל…: be used to, get used to",
+    tag: "I'm used to… / I'm getting used to… / You'll get used to it.",
+    goal: "להגיד שמשהו כבר מוכר ונוח לך, או שאתה מתרגל אליו.",
+    train: [["I'm","be","אני + am"],["used to","rest","רגיל ל…"],["working","ing","פועל + ing"],["late","rest","השאר"]],
+    hint: ["רגיל ל… (מצב עכשיו)? be used to + שם, או פועל עם ing","מתרגל (תהליך)? get used to: I'm getting used to it","אחרי be used to אין בסיס: used to working, לא used to work","פעם הייתי (עבר שנגמר)? used to + בסיס, בלי be"],
+    dis: ["work","use","was","get"],
+    chunks: [
+      {e:"I'm used to …", h:"אני רגיל ל…"},
+      {e:"I'm not used to …", h:"אני לא רגיל ל…"},
+      {e:"I'm getting used to …", h:"אני מתרגל ל…"},
+      {e:"You'll get used to it.", h:"תתרגל."},
+      {e:"I got used to …", h:"התרגלתי ל…"},
+      {e:"It takes time to get used to …", h:"לוקח זמן להתרגל ל…"},
+      {e:"Are you used to … yet?", h:"כבר התרגלת ל…?"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "be used to פירושו ״רגיל ל…״: זה כבר מוכר, ולא קשה לי. I'm used to the heat.",
+        "get used to פירושו ״להתרגל״: להפוך לרגיל. You'll get used to it."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§מי + am / is / are + used to + שם",
+        "§מי + am / is / are + used to + פועל-ing",
+        "§מי + get / got / am getting + used to + …"
+      ]},
+      {h:"למה ing", p:[
+        "כאן to היא מילת יחס, כמו ״ל…״ לפני שם (I'm used to the noise), ולא חלק מהפועל. לכן אחריה בא שם, או פועל עם ing שמתפקד כמו שם.",
+        "I'm used to working late, ולא I'm used to work late."
+      ]},
+      {h:"שלוש צורות, שלוש משמעויות", p:[
+        "I used to work late: פעם עבדתי עד מאוחר, והיום לא.",
+        "I'm used to working late: אני רגיל, זה לא קשה לי.",
+        "I'm getting used to working late: אני מתרגל, עוד לא לגמרי."
+      ]},
+      {h:"בכל הזמנים", p:[
+        "I was used to (הייתי רגיל) · I got used to (התרגלתי) · I'll get used to it (אתרגל) · I've got used to it (כבר התרגלתי; באמריקאית I've gotten used to it).",
+        "It took me a month to get used to it (לקח לי חודש להתרגל)."
+      ]},
+      {h:"שלילה ושאלה", p:[
+        "כמו be רגיל: I'm not used to… · Are you used to…? · She isn't used to…",
+        "עם get: Did you get used to…? · I can't get used to… (מנסה, ולא מצליח)."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "״אני רגיל לעבוד״ בעברית עם ל׳ ופועל בשם הפועל, ולכן יוצא I'm used to work.",
+        "ומתבלבלים עם used to של ״פעם״: I used to the heat (בלי am) חסר את be, ונשמע כמו התחלה של ״פעם…״."
+      ]}
+    ],
+    bridges: [
+      {h:"אני רגיל לחום", e:"I'm used to the heat.", n:"be used to + שם"},
+      {h:"אני לא רגיל לקום מוקדם", e:"I'm not used to getting up early.", n:"be used to + ing"},
+      {h:"אני מתרגל לעבודה החדשה", e:"I'm getting used to the new job.", n:"get used to, בתהליך"},
+      {h:"תתרגל", e:"You'll get used to it.", n:"will get used to"},
+      {h:"לקח לי חודש להתרגל", e:"It took me a month to get used to it.", n:"to get used to"},
+      {h:"כבר התרגלת לגור פה?", e:"Are you used to living here yet?", n:"Are you used to + ing"}
+    ],
+    pairs: [
+      {a:["I used to work late.","פעם עבדתי עד מאוחר (היום לא)."], b:["I'm used to working late.","אני רגיל לעבוד עד מאוחר."], w:"used to + בסיס: פעם. be used to + ing: רגיל."},
+      {a:["I'm used to it.","אני רגיל לזה."], b:["I'm getting used to it.","אני מתרגל לזה."], w:"be used to: מצב. get used to: תהליך."},
+      {a:["I got used to it.","התרגלתי."], b:["I'll get used to it.","אתרגל."], w:"get used to בכל הזמנים: got בעבר, will get בעתיד."},
+      {a:["I'm not used to the cold.","אני לא רגיל לקור."], b:["I can't get used to the cold.","אני לא מצליח להתרגל לקור."], w:"can't get used to: מנסה, ולא מצליח."}
+    ],
+    examples: [
+      {e:"I'm used to the heat.", h:"אני רגיל לחום.", c:"daily"},
+      {e:"I'm not used to getting up so early.", h:"אני לא רגיל לקום כל כך מוקדם.", c:"daily"},
+      {e:"I'm getting used to the new job.", h:"אני מתרגל לעבודה החדשה.", c:"work"},
+      {e:"You'll get used to it.", h:"תתרגל.", c:"feel"},
+      {e:"She's used to working late.", h:"היא רגילה לעבוד עד מאוחר.", c:"work"},
+      {e:"It took me a month to get used to it.", h:"לקח לי חודש להתרגל לזה.", c:"feel"},
+      {e:"Are you used to living here yet?", h:"כבר התרגלת לגור פה?", c:"home"},
+      {e:"We're used to the noise.", h:"אנחנו רגילים לרעש.", c:"home"},
+      {e:"I can't get used to the cold.", h:"אני לא מצליח להתרגל לקור.", c:"travel"},
+      {e:"He's not used to speaking in public.", h:"הוא לא רגיל לדבר מול קהל.", c:"learn"},
+      {e:"I got used to the new keyboard quickly.", h:"התרגלתי מהר למקלדת החדשה.", c:"tech"},
+      {e:"The kids are used to sleeping early.", h:"הילדים רגילים ללכת לישון מוקדם.", c:"home"},
+      {e:"Are you used to driving on the left?", h:"אתה רגיל לנהוג בצד שמאל?", c:"travel"},
+      {e:"I'm used to spicy food.", h:"אני רגיל לאוכל חריף.", c:"food"},
+      {e:"It's hard to get used to a new city.", h:"קשה להתרגל לעיר חדשה.", c:"travel"},
+      {e:"I'm slowly getting used to the new system.", h:"אני לאט לאט מתרגל למערכת החדשה.", c:"tech"},
+      {e:"She isn't used to working from home.", h:"היא לא רגילה לעבוד מהבית.", c:"work"},
+      {e:"I'm used to being alone.", h:"אני רגיל להיות לבד.", c:"feel"},
+      {e:"You'll soon get used to the accent.", h:"תתרגל מהר למבטא.", c:"learn"},
+      {e:"We got used to the small apartment.", h:"התרגלנו לדירה הקטנה.", c:"home"},
+      {e:"I'm not used to this kind of weather.", h:"אני לא רגיל למזג אוויר כזה.", c:"daily"},
+      {e:"Did you get used to your new phone?", h:"התרגלת לטלפון החדש?", c:"tech"},
+      {e:"I'm used to hearing English every day.", h:"אני רגיל לשמוע אנגלית כל יום.", c:"learn"},
+      {e:"My dog isn't used to cats.", h:"הכלב שלי לא רגיל לחתולים.", c:"home"},
+      {e:"They're used to working with clients.", h:"הם רגילים לעבוד עם לקוחות.", c:"work"},
+      {e:"I'm still getting used to the time difference.", h:"אני עדיין מתרגל להפרש השעות.", c:"travel"},
+      {e:"He's used to eating dinner late.", h:"הוא רגיל לאכול ארוחת ערב מאוחר.", c:"food"},
+      {e:"I'm not used to people being so direct.", h:"אני לא רגיל שאנשים כל כך ישירים.", c:"friends"},
+      {e:"Getting used to a new team takes time.", h:"להתרגל לצוות חדש לוקח זמן.", c:"work"},
+      {e:"I'm used to it by now.", h:"כבר התרגלתי לזה.", c:"daily"},
+      {e:"She's getting used to her new glasses.", h:"היא מתרגלת למשקפיים החדשים שלה.", c:"feel"},
+      {e:"We're not used to so much rain.", h:"אנחנו לא רגילים לכל כך הרבה גשם.", c:"daily"}
+    ]
+  }
+  ],
+  traps: [
+    {t:"usd", h:"פעם גרתי בחיפה.", w:"I was used to live in Haifa.", o:["I used to live in Haifa.","I was used to live in Haifa.","I use to live in Haifa."],
+     y:"״פעם גרתי״: used to + בסיס, בלי was: I used to live. was used to פירושו ״הייתי רגיל ל…״, משמעות אחרת לגמרי. use to בלי d נכתב רק אחרי did (Did you use to…?)."},
+    {t:"usd", h:"פעם עישנת?", w:"Did you used to smoke?", o:["Did you use to smoke?","Did you used to smoke?","Used you to smoke?"],
+     y:"בשאלה did כבר לוקח את העבר, ולכן use בלי d: Did you use to smoke? (זה נשמע בדיוק אותו דבר). Used you to…? הוא מבנה ישן מאוד, וכמעט לא שומעים אותו היום."},
+    {t:"usd", h:"פעם שיחקתי כדורגל.", w:"I was play football.", o:["I used to play football.","I was play football.","I was used to play football."],
+     y:"בעברית ״פעם הייתי משחק״ בנוי עם ״הייתי״, ולכן מתפתים ל־I was play. באנגלית הרגל בעבר הוא used to + בסיס. I was playing פירושו ״הייתי באמצע לשחק״ ברגע מסוים, ו־was used to פירושו ״הייתי רגיל ל…״."},
+    {t:"usd", h:"הלכתי לשם שלוש פעמים.", w:"I used to go there three times.", o:["I went there three times.","I used to go there three times.","I was going there three times."],
+     y:"כשסופרים פעמים, זה עבר פשוט: I went there three times. used to מתאר הרגל כללי, בלי ספירה (I used to go there a lot). I was going מתאר רגע באמצע פעולה, לא ספירה."},
+    {t:"usd", h:"פעם לא אהבתי ירקות.", w:"I didn't used to like vegetables.", o:["I didn't use to like vegetables.","I didn't used to like vegetables.","I used to not liked vegetables."],
+     y:"בשלילה didn't כבר לוקח את העבר, ולכן use בלי d: I didn't use to like. אחרי used to (או use to) הפועל בבסיס (like), ולכן liked שגוי."},
+    {t:"usd", h:"אני בדרך כלל קם בשש.", w:"I used to get up at six.", o:["I usually get up at six.","I used to get up at six.","I use to get up at six."],
+     y:"הרגל של היום: הווה פשוט עם usually: I usually get up at six. used to רק לעבר שנגמר, ולכן I used to get up at six אומר שהיום כבר לא. I use to בהווה לא קיים במשמעות הזאת."},
+    {t:"beus", h:"אני רגיל לעבוד עד מאוחר.", w:"I'm used to work late.", o:["I'm used to working late.","I'm used to work late.","I used to working late."],
+     y:"אחרי be used to בא שם, או פועל עם ing: I'm used to working late. to כאן היא מילת יחס, כמו ״ל…״ לפני שם, ולא חלק מהפועל. I used to working מחבר שני מבנים: בלי am זה ״פעם״."},
+    {t:"beus", h:"אני רגיל לחום.", w:"I used to the heat.", o:["I'm used to the heat.","I used to the heat.","I use to the heat."],
+     y:"״רגיל ל…״ צריך be: I'm used to the heat. בלי am, used to פירושו ״פעם הייתי…״, ואז חסר פועל. use to לבד לא קיים במשמעות הזאת."},
+    {t:"beus", h:"אני מתרגל לעבודה החדשה.", w:"I'm using to the new job.", o:["I'm getting used to the new job.","I'm using to the new job.","I'm used to getting the new job."],
+     y:"״מתרגל״ הוא get used to, וכאן בתהליך: I'm getting used to the new job. using to לא קיים. האפשרות השלישית אומרת ״אני רגיל לקבל את העבודה״, משמעות אחרת."},
+    {t:"beus", h:"תתרגל.", w:"You will used to it.", o:["You'll get used to it.","You will used to it.","You'll use to it."],
+     y:"בעתיד: will get used to: You'll get used to it. used בלי get אחרי will שגוי, ו־use to לא אומר ״להתרגל״. get היא המילה שעושה את התהליך."},
+    {t:"beus", h:"לקח לי זמן להתרגל לזה.", w:"It took me time to use to it.", o:["It took me time to get used to it.","It took me time to use to it.","It took me time to be used it."],
+     y:"״להתרגל״ הוא to get used to: It took me time to get used to it. use to לבד אומר משהו אחר, ו־be used it חסר את to (be used to it). get used to הוא ביטוי אחד, ואי אפשר לוותר על אף חלק בו."},
+    {t:"beus", h:"הוא לא רגיל לדבר מול קהל.", w:"He doesn't used to speaking in public.", o:["He's not used to speaking in public.","He doesn't used to speaking in public.","He didn't use to speak in public."],
+     y:"״לא רגיל ל…״ בנוי עם be: He's not used to speaking. doesn't used to שגוי: used כאן הוא תיאור אחרי be, לא פועל. האפשרות השלישית נכונה דקדוקית, אבל אומרת ״פעם הוא לא דיבר מול קהל״, משמעות אחרת."}
+  ],
+  choose: [
+    {t:"usd", s:"I ___ to live in Haifa.", o:["used","was used","use"], y:"התשובה: used. ״פעם גרתי״: used to + בסיס. was used to פירושו ״הייתי רגיל ל…״, ו־use to בלי did שגוי."},
+    {t:"usd", s:"Did you ___ to play the guitar?", o:["use","used","using"], y:"התשובה: use. אחרי did, בלי d: Did you use to…? did כבר לוקח את העבר, ולכן used היה עבר כפול."},
+    {t:"usd", s:"She used to ___ in a bank.", o:["work","working","worked"], y:"התשובה: work. אחרי used to בא פועל בבסיס, בלי ing ובלי ed, בדיוק כמו אחרי to רגיל. She used to work = פעם היא עבדה."},
+    {t:"usd", s:"There ___ to be a cinema here.", o:["used","was","is"], y:"התשובה: used. ״פעם היה פה…״: There used to be. There was to be שגוי, ו־There is to be פירושו ״אמור להיות״."},
+    {t:"usd", s:"I ___ there three times last year.", o:["went","used to go","was used to go"], y:"התשובה: went. סופרים פעמים, ולכן עבר פשוט. used to מתאים להרגל כללי בלי ספירה, ו־was used to go שגוי."},
+    {t:"usd", s:"I didn't ___ to like coffee.", o:["use","used","using"], y:"התשובה: use. אחרי didn't, בלי d: I didn't use to like coffee. didn't כבר אומר ״עבר״. ההגייה של use to ו־used to זהה."},
+    {t:"usd", s:"He used to smoke, but he doesn't ___.", o:["anymore","already","still"], y:"התשובה: anymore. ״כבר לא״: not … anymore, בסוף המשפט. already לא בא בשלילה, ו־doesn't still הפוך: still בא לפני doesn't."},
+    {t:"beus", s:"I'm used to ___ late.", o:["working","work","worked"], y:"התשובה: working. אחרי be used to בא פועל עם ing (או שם). to כאן היא מילת יחס, ולא חלק מהפועל."},
+    {t:"beus", s:"I'm ___ used to the new job.", o:["getting","get","got"], y:"התשובה: getting. ״מתרגל״ עכשיו, בתהליך: be + getting used to. I'm get ו־I'm got שגויים: אחרי am בא פועל עם ing."},
+    {t:"beus", s:"Don't worry, you'll ___ used to it.", o:["get","use","got"], y:"התשובה: get. ״תתרגל״: will get used to it. use to לא אומר ״להתרגל״, ו־will got שגוי, כי אחרי will בא בסיס."},
+    {t:"beus", s:"She ___ used to working from home.", o:["isn't","doesn't","didn't"], y:"התשובה: isn't. ״לא רגילה ל…״ בנוי עם be: She isn't used to working. doesn't ו־didn't לא באים עם used to + ing."},
+    {t:"beus", s:"Are you used to ___ here yet?", o:["living","live","lived"], y:"התשובה: living. אחרי used to של ״רגיל ל…״ בא פועל עם ing. live בבסיס מתאים רק ל־used to של ״פעם״, בלי be."},
+    {t:"beus", s:"It took me a month to get used ___ it.", o:["to","with","for"], y:"התשובה: to. get used to: ה־to קבוע בביטוי. with ו־for לא מתאימים, גם אם בעברית ״להתרגל ל…״ נשמע כאילו אפשר כל מילת יחס."},
+    {t:"beus", s:"I ___ used to the heat now.", o:["am","use","was"], y:"התשובה: am. ״אני רגיל עכשיו״: am used to. use לבד לא בונה את המשמעות הזאת, ו־was לא מתאים ל־now."}
+  ],
+  meaning: [
+    {t:"usd", e:"I used to play football.", o:["פעם שיחקתי כדורגל (היום לא)","אני רגיל לשחק כדורגל","אני משחק כדורגל בדרך כלל"], y:"used to + בסיס: הרגל בעבר, שנגמר. ״רגיל לשחק״ הוא I'm used to playing, ו״בדרך כלל״ הוא I usually play."},
+    {t:"usd", e:"There used to be a park here.", o:["פעם היה פה פארק","יש פה פארק עכשיו","ישתמשו פה בפארק"], y:"There used to be: פעם היה, והיום כבר לא. ״יש פה פארק״ הוא There's a park here, ו־use כאן לא קשור ל״להשתמש״."},
+    {t:"usd", e:"I didn't use to like coffee.", o:["פעם לא אהבתי קפה (היום כן)","אני לא אוהב קפה","לא השתמשתי בקפה"], y:"didn't use to: פעם לא, ומשתמע שהיום כן. ״לא אוהב היום״ הוא I don't like coffee. בשאלה: Did you use to like coffee?"},
+    {t:"usd", e:"Did you use to live here?", o:["פעם גרת פה?","אתה רגיל לגור פה?","גרת פה אתמול?"], y:"Did you use to…: שאלה על משהו שהיה פעם. ״רגיל לגור פה?״ הוא Are you used to living here?, ו״אתמול״ הוא Did you live here yesterday?"},
+    {t:"beus", e:"I'm used to working late.", o:["אני רגיל לעבוד עד מאוחר","פעם עבדתי עד מאוחר","עבדתי עד מאוחר אתמול"], y:"be used to + ing: רגיל, זה לא קשה לי. ״פעם עבדתי״ הוא I used to work late, בלי be ועם בסיס."},
+    {t:"beus", e:"You'll get used to it.", o:["תתרגל לזה","תשתמש בזה","היית רגיל לזה"], y:"get used to: להתרגל, תהליך. ״תשתמש בזה״ הוא You'll use it, ו״היית רגיל״ הוא You were used to it."},
+    {t:"beus", e:"I'm getting used to the new office.", o:["אני מתרגל למשרד החדש","אני רגיל למשרד החדש מזמן","אני משתמש במשרד החדש"], y:"be getting used to: מתרגל עכשיו, עוד לא לגמרי. ״רגיל מזמן״ הוא I've been used to it for a long time."},
+    {t:"beus", e:"She isn't used to the cold.", o:["היא לא רגילה לקור","פעם היא לא אהבה קור","היא לא משתמשת בקור"], y:"isn't used to: לא רגילה, זה עדיין קשה לה. ״פעם לא אהבה״ הוא She didn't use to like the cold."}
+  ],
+  scene: {
+    who: "Dan · the coffee break",
+    intro: "דן, קולגה מהצוות, שואל אותך בהפסקת הקפה מה עשית לפני העבודה הזאת, ואיך אתה מתרגל. ענה כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תעשה את זה שוב.",
+    after: "שים לב לתשובות לדוגמה: used to + בסיס ל״פעם״, not … anymore ל״כבר לא״, be used to + ing ל״רגיל ל…״, ו־getting used to ל״מתרגל״.",
+    q: [
+      {e:"So, what did you use to do before this job?", h:"ספר מה עשית פעם.", m:"I used to be a teacher."},
+      {e:"Really? Did you use to work with kids?", h:"ענה, והוסף מה לימדת.", m:"Yes, I did. I used to teach math."},
+      {e:"Is it hard to work in an office now?", h:"אמור שאתה עוד מתרגל.", m:"A little. I'm still getting used to it."},
+      {e:"Are you used to sitting at a computer all day?", h:"אמור שאתה לא רגיל.", m:"Not really. I'm not used to sitting all day."},
+      {e:"Do you still teach sometimes?", h:"אמור שכבר לא, אבל פעם לימדת גם בערב.", m:"No, not anymore. But I used to teach in the evenings too."},
+      {e:"Well, you'll get used to it soon!", h:"הסכם, ואמור שלנסיעה כבר התרגלת.", m:"I hope so. At least I'm used to the commute now."}
+    ]
+  }
+});
+
+/* ---- content_u3d.js ---- */
+/* World 3, unit 4: imagining. Real conditions (If it rains, we'll…; when / as soon as + present) and unreal ones (If I had…, I'd…; If I were you; I wish). */
+window.UNITS.push({
+  id: "u3d", world: 3, order: 4,
+  chapter: "עולם 3 · יום ראשון בעבודה",
+  title: "לדמיין",
+  story: "ארוחת צהריים עם הצוות. עומר מציע משחק: ״מה היית עושה אם…״, ובדרך מתכננים גם את המסיבה של יום שישי. בסוף היחידה תדבר על מה שיקרה אם…, ועל מה שהיה קורה אילו…, בלי להכניס will או would למקום הלא נכון.",
+  goals: [
+    "תנאי אמיתי בעתיד: If it rains, we'll stay home.",
+    "להשאיר את if ו־when בהווה: When I get home, I'll call you.",
+    "לדמיין: If I had more time, I'd learn Spanish.",
+    "לתת עצה: If I were you, I'd take the job.",
+    "להגיד ״הלוואי״: I wish I had more time."
+  ],
+  coach: "World 3 (B1), unit 'Imagining': first conditional for real future conditions (If + present simple, will / can / might / imperative), no will after if, when, as soon as, before, after, until (When I get home, I'll call you), unless = if not, zero conditional for general truths (If you heat ice, it melts); second conditional for unreal or unlikely present and future situations (If + past simple, would / 'd + base verb; could, might), the past form does not mean past time, were with I / he / she / it (If I were you, I'd…; was is common in speech), What would you do if…?, I'd love to…, It would be great if…, I wish + past (I wish I had…, I wish I could…) vs I hope + will. Typical Hebrew-speaker errors: 'If it will rain', 'When I will get home', 'As soon as I'll know', 'unless I won't be', 'If I would have money, I would buy', 'If I was you, I will', 'I wish I have', 'What will you do if you would win'.",
+  ctx: window.FQ_CTX,
+  mission: "u3",
+  tools: [
+  {
+    id: "if1",
+    name: "אם… אז: If it rains, we'll…",
+    tag: "If + הווה, will + פועל / When I get home, I'll…",
+    goal: "לדבר על תנאי אמיתי: משהו שיכול לקרות, ומה יקרה אז.",
+    time: "future",
+    train: [["If","q","אם"],["it rains,","rest","הווה פשוט"],["we'll","have","will"],["stay","v","פועל בבסיס"],["home","rest","השאר"]],
+    hint: ["תנאי אמיתי, שיכול לקרות? If + הווה פשוט, ואז will + בסיס","אחרי if לא בא will, גם כשמדברים על העתיד: If it rains (לא If it will rain)","אותו כלל אחרי when, as soon as, before, after, until: When I get home, I'll call you","אמת כללית, שקורה תמיד? If + הווה, ואז שוב הווה: If you heat ice, it melts"],
+    dis: ["will","would","rained","when"],
+    chunks: [
+      {e:"If you want, I'll …", h:"אם תרצה, אני …"},
+      {e:"If I have time, I'll …", h:"אם יהיה לי זמן, …"},
+      {e:"If it rains, …", h:"אם יירד גשם, …"},
+      {e:"When I get home, I'll …", h:"כשאגיע הביתה, …"},
+      {e:"as soon as …", h:"ברגע ש…"},
+      {e:"unless …", h:"אלא אם כן …"},
+      {e:"What will you do if …?", h:"מה תעשה אם …?"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "תנאי אמיתי: משהו שיכול בהחלט לקרות, ומה יקרה אם הוא יקרה. If it rains, we'll stay home. If you need help, call me."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§If + הווה פשוט, will + פועל בבסיס",
+        "§will + פועל בבסיס + if + הווה פשוט",
+        "הסדר חופשי. כשהחלק של if בא ראשון, שמים אחריו פסיק: If it rains, we'll stay home. כשהוא בא שני, בלי פסיק: We'll stay home if it rains."
+      ]},
+      {h:"אחרי if: בלי will", p:[
+        "באנגלית החלק של if נשאר בהווה, גם כשהוא מדבר על העתיד: If I see him, I'll tell him. לא If I will see him.",
+        "בעברית ״אם אראה אותו״ בעתיד, ולכן זו הטעות הנפוצה ביותר ביחידה."
+      ]},
+      {h:"when, as soon as, before, after, until", p:[
+        "אותו כלל בדיוק: When I get home, I'll call you. As soon as I know, I'll tell you. I'll wait until you come.",
+        "if: אולי זה יקרה. when: בטוח שזה יקרה, השאלה רק מתי."
+      ]},
+      {h:"בחלק השני: לא רק will", p:[
+        "ציווי: If you're tired, go to sleep.",
+        "can, might, should: If you need help, you can call me. If it's sunny, we might go to the beach."
+      ]},
+      {h:"unless: אלא אם כן", p:[
+        "unless = if … not: I'll be there unless I'm sick (אם לא אהיה חולה).",
+        "גם אחרי unless בלי will, ובלי שלילה נוספת."
+      ]},
+      {h:"אמת כללית", p:[
+        "כשמשהו קורה תמיד, שני החלקים בהווה: If you heat water to 100 degrees, it boils. If you mix blue and yellow, you get green."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית ״אם יירד גשם, נישאר בבית״: שני החלקים בעתיד. לכן יוצא If it will rain.",
+        "ו״כשאגיע״ הופך ל־When I will arrive. באנגלית העתיד נמצא רק בחלק של התוצאה."
+      ]}
+    ],
+    bridges: [
+      {h:"אם יירד גשם, נישאר בבית", e:"If it rains, we'll stay home.", n:"If + הווה, will"},
+      {h:"אם תצטרך עזרה, תתקשר אליי", e:"If you need help, call me.", n:"ציווי בחלק השני"},
+      {h:"כשאגיע הביתה, אתקשר אליך", e:"When I get home, I'll call you.", n:"when + הווה"},
+      {h:"ברגע שאדע, אגיד לך", e:"As soon as I know, I'll tell you.", n:"as soon as + הווה"},
+      {h:"אבוא, אלא אם כן אהיה חולה", e:"I'll come unless I'm sick.", n:"unless = if not"},
+      {h:"מה תעשה אם לא תקבל את העבודה?", e:"What will you do if you don't get the job?", n:"if + don't"}
+    ],
+    pairs: [
+      {a:["If it rains, we'll stay home.","אם יירד גשם, נישאר בבית."], b:["When it rains, we stay home.","כשיורד גשם, אנחנו נשארים בבית (תמיד)."], w:"if + will: פעם אחת, אולי. when + הווה בשני החלקים: הרגל או אמת כללית."},
+      {a:["If I see him, I'll tell him.","אם אראה אותו, אגיד לו (אולי אראה)."], b:["When I see him, I'll tell him.","כשאראה אותו, אגיד לו (בטוח שאראה)."], w:"if: אולי זה יקרה. when: בטוח שזה יקרה, השאלה רק מתי."},
+      {a:["I'll come if I'm not sick.","אבוא אם לא אהיה חולה."], b:["I'll come unless I'm sick.","אבוא, אלא אם כן אהיה חולה."], w:"unless = if … not. אותה משמעות."},
+      {a:["If you're tired, go to sleep.","אם אתה עייף, לך לישון."], b:["If you're tired, you should rest.","אם אתה עייף, כדאי לך לנוח."], w:"בחלק השני גם ציווי או should, לא רק will."}
+    ],
+    examples: [
+      {e:"If it rains, we'll stay home.", h:"אם יירד גשם, נישאר בבית.", c:"daily"},
+      {e:"If you need help, call me.", h:"אם תצטרך עזרה, תתקשר אליי.", c:"friends"},
+      {e:"When I get home, I'll call you.", h:"כשאגיע הביתה, אתקשר אליך.", c:"home"},
+      {e:"I'll tell him if I see him.", h:"אגיד לו אם אראה אותו.", c:"work"},
+      {e:"If you're tired, go to sleep.", h:"אם אתה עייף, לך לישון.", c:"feel"},
+      {e:"As soon as I know, I'll tell you.", h:"ברגע שאדע, אגיד לך.", c:"work"},
+      {e:"What will you do if you don't get the job?", h:"מה תעשה אם לא תקבל את העבודה?", c:"work"},
+      {e:"If we leave now, we'll catch the train.", h:"אם נצא עכשיו, נספיק את הרכבת.", c:"travel"},
+      {e:"I'll be there unless I'm sick.", h:"אהיה שם, אלא אם כן אהיה חולה.", c:"friends"},
+      {e:"If you heat ice, it melts.", h:"אם מחממים קרח, הוא נמס.", c:"learn", n:"אמת כללית: הווה בשני החלקים."},
+      {e:"If the app crashes, restart your phone.", h:"אם האפליקציה קורסת, תפעיל מחדש את הטלפון.", c:"tech"},
+      {e:"I won't buy it if it's too expensive.", h:"לא אקנה את זה אם זה יקר מדי.", c:"fun"},
+      {e:"If you practice every day, you'll improve fast.", h:"אם תתרגל כל יום, תשתפר מהר.", c:"learn"},
+      {e:"We'll start when everyone arrives.", h:"נתחיל כשכולם יגיעו.", c:"work"},
+      {e:"If it's sunny tomorrow, we might go to the beach.", h:"אם יהיה שמשי מחר, אולי נלך לים.", c:"fun"},
+      {e:"I'll wait here until you come back.", h:"אחכה פה עד שתחזור.", c:"daily"},
+      {e:"If you don't hurry, you'll miss the bus.", h:"אם לא תמהר, תפספס את האוטובוס.", c:"travel"},
+      {e:"If I have time, I'll cook dinner.", h:"אם יהיה לי זמן, אבשל ארוחת ערב.", c:"food"},
+      {e:"Call me before you leave.", h:"תתקשר אליי לפני שאתה יוצא.", c:"travel"},
+      {e:"If the baby wakes up, I'll feed her.", h:"אם התינוקת תתעורר, אאכיל אותה.", c:"home"},
+      {e:"You can stay with us if you want.", h:"אתה יכול להישאר אצלנו אם תרצה.", c:"friends"},
+      {e:"If you send me the file, I'll check it today.", h:"אם תשלח לי את הקובץ, אבדוק אותו היום.", c:"work"},
+      {e:"If it doesn't work, try again.", h:"אם זה לא עובד, תנסה שוב.", c:"tech"},
+      {e:"I'll buy the tickets as soon as they're available.", h:"אקנה את הכרטיסים ברגע שהם יהיו זמינים.", c:"fun"},
+      {e:"If you eat too much sugar, you'll feel tired.", h:"אם תאכל יותר מדי סוכר, תרגיש עייף.", c:"food"},
+      {e:"We won't finish on time unless we work harder.", h:"לא נסיים בזמן, אלא אם כן נעבוד קשה יותר.", c:"work"},
+      {e:"If I pass the exam, I'll celebrate.", h:"אם אעבור את המבחן, אחגוג.", c:"learn"},
+      {e:"If you get lost, ask someone.", h:"אם תלך לאיבוד, תשאל מישהו.", c:"travel"},
+      {e:"If you mix blue and yellow, you get green.", h:"אם מערבבים כחול וצהוב, מקבלים ירוק.", c:"learn"},
+      {e:"I'll feel better after I sleep.", h:"ארגיש טוב יותר אחרי שאשן.", c:"feel"},
+      {e:"If it's cold, take a jacket.", h:"אם קר, קח מעיל.", c:"daily"},
+      {e:"If the price goes down, I'll buy it.", h:"אם המחיר יירד, אקנה את זה.", c:"tech"}
+    ]
+  },
+  {
+    id: "if2",
+    name: "לדמיין: If I had…, I'd…",
+    tag: "If + עבר, would + פועל / If I were you… / I wish…",
+    goal: "לדמיין מצב שלא קיים עכשיו, ולהגיד מה היה קורה אז.",
+    time: "unreal",
+    train: [["If","q","אם"],["I had","v2","עבר (דמיון)"],["more time,","rest","השאר"],["I'd","have","would"],["travel","v","פועל בבסיס"]],
+    hint: ["דמיון: לא אמיתי עכשיו, או כמעט בלתי אפשרי? If + עבר פשוט, would ('d) + בסיס","העבר אחרי if לא מדבר על העבר: If I had money = אילו היה לי כסף (עכשיו)","עצה: If I were you, I'd… (were גם עם I)","גם כאן: אחרי if בלי would (If I had, לא If I would have)"],
+    dis: ["will","have","would","was"],
+    chunks: [
+      {e:"If I were you, I'd …", h:"במקומך, הייתי …"},
+      {e:"If I had …, I'd …", h:"אם היה לי …, הייתי …"},
+      {e:"What would you do if …?", h:"מה היית עושה אם …?"},
+      {e:"I'd love to …", h:"הייתי שמח ל…"},
+      {e:"It would be great if …", h:"היה נהדר אם …"},
+      {e:"I wish I had …", h:"הלוואי שהיה לי …"},
+      {e:"I wouldn't …", h:"לא הייתי …"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "דמיון: מצב שלא קיים עכשיו, או שכמעט בלתי אפשרי. If I had more time, I'd learn Spanish (אין לי זמן). If I won the lottery, I'd buy a house."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§If + עבר פשוט, would ('d) + פועל בבסיס",
+        "§would + פועל בבסיס + if + עבר פשוט",
+        "would ו־'d אותו דבר לכל מי שעושה: I'd, she'd, they'd."
+      ]},
+      {h:"עבר שהוא לא עבר", p:[
+        "אחרי if העבר רק מסמן ״לא אמיתי״: If I lived in Paris = אילו גרתי בפריז (עכשיו, לא בעבר).",
+        "זה בדיוק התפקיד של ״אילו״ בעברית: הוא לא אומר מתי, הוא אומר שזה דמיון."
+      ]},
+      {h:"were", p:[
+        "בדמיון אומרים were גם עם I, he, she, it: If I were you… If she were here…",
+        "בדיבור שומעים גם was (If I was rich), אבל If I were you הוא ביטוי קבוע, תמיד עם were."
+      ]},
+      {h:"תנאי אמיתי או דמיון?", p:[
+        "If I have time, I'll call you: אולי יהיה לי זמן. אפשרי באמת.",
+        "If I had time, I'd call you: אין לי זמן. דמיון.",
+        "הבחירה תלויה בכמה זה אפשרי בעיניך."
+      ]},
+      {h:"עצה: If I were you", p:[
+        "If I were you, I'd take the job (במקומך, הייתי לוקח את העבודה). דרך רכה ונפוצה מאוד לייעץ.",
+        "קצר יותר: I'd take it (הייתי לוקח). ובשלילה: I wouldn't worry (לא הייתי דואג)."
+      ]},
+      {h:"I wish: הלוואי", p:[
+        "I wish I had more time (אין לי). I wish I could speak French (אני לא יכול). I wish it weren't so hot.",
+        "אחרי wish, כמו אחרי if בדמיון: עבר. לתקווה אמיתית אומרים hope: I hope I'll have time."
+      ]},
+      {h:"could ו־might", p:[
+        "could: הייתי יכול: If I had a car, I could drive you.",
+        "might: אולי: If you asked him, he might say yes."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית ״אם היה לי כסף, הייתי קונה״: ״הייתי״ מופיע בשני החלקים. לכן יוצא If I would have money, I would buy.",
+        "באנגלית would רק בחלק של התוצאה, ואחרי if בא עבר פשוט."
+      ]}
+    ],
+    bridges: [
+      {h:"אם היה לי יותר זמן, הייתי לומד ספרדית", e:"If I had more time, I'd learn Spanish.", n:"If + עבר, would"},
+      {h:"במקומך, הייתי לוקח את העבודה", e:"If I were you, I'd take the job.", n:"If I were you"},
+      {h:"מה היית עושה אם היית זוכה בלוטו?", e:"What would you do if you won the lottery?", n:"would בשאלה"},
+      {h:"הלוואי שהייתי יכול לבוא", e:"I wish I could come.", n:"wish + could"},
+      {h:"היה נהדר אם תוכל לעזור", e:"It would be great if you could help.", n:"בקשה מנומסת"},
+      {h:"לא הייתי עושה את זה", e:"I wouldn't do that.", n:"wouldn't"}
+    ],
+    pairs: [
+      {a:["If I have time, I'll call you.","אם יהיה לי זמן, אתקשר (אולי)."], b:["If I had time, I'd call you.","אם היה לי זמן, הייתי מתקשר (אין לי)."], w:"הווה + will: אפשרי באמת. עבר + would: דמיון."},
+      {a:["I would go.","הייתי הולך."], b:["I will go.","אני אלך."], w:"would: דמיון, ״הייתי…״. will: עתיד אמיתי."},
+      {a:["If I were you…","במקומך…"], b:["If I was there…","אילו הייתי שם… (דיבור)"], w:"If I were you קבוע. במקומות אחרים בדיבור שומעים גם was."},
+      {a:["I wish I had a car.","הלוואי שהיה לי רכב (אין)."], b:["I hope I'll have a car.","אני מקווה שיהיה לי רכב (אולי)."], w:"wish + עבר: דמיון, משהו שלא קיים. hope + will: תקווה אמיתית."}
+    ],
+    examples: [
+      {e:"If I had more time, I'd learn Spanish.", h:"אם היה לי יותר זמן, הייתי לומד ספרדית.", c:"learn"},
+      {e:"If I were you, I'd take the job.", h:"במקומך, הייתי לוקח את העבודה.", c:"work"},
+      {e:"What would you do if you won the lottery?", h:"מה היית עושה אם היית זוכה בלוטו?", c:"fun"},
+      {e:"I'd travel the world if I had the money.", h:"הייתי מטייל בעולם אם היה לי הכסף.", c:"travel"},
+      {e:"If I lived closer, I'd visit more often.", h:"אם הייתי גר קרוב יותר, הייתי מבקר יותר.", c:"friends"},
+      {e:"I wish I had more free time.", h:"הלוואי שהיה לי יותר זמן פנוי.", c:"feel"},
+      {e:"It would be great if you could help.", h:"היה נהדר אם תוכל לעזור.", c:"work"},
+      {e:"If she knew the answer, she'd tell us.", h:"אם היא הייתה יודעת את התשובה, היא הייתה אומרת לנו.", c:"learn"},
+      {e:"I wouldn't do that if I were you.", h:"לא הייתי עושה את זה במקומך.", c:"friends"},
+      {e:"If we had a bigger car, we could take everyone.", h:"אם היה לנו רכב גדול יותר, היינו יכולים לקחת את כולם.", c:"travel"},
+      {e:"If I could live anywhere, I'd live by the sea.", h:"אם הייתי יכול לגור בכל מקום, הייתי גר ליד הים.", c:"home"},
+      {e:"I'd love to come, but I'm busy.", h:"הייתי שמח לבוא, אבל אני עסוק.", c:"friends"},
+      {e:"If it were cheaper, I'd buy it.", h:"אם זה היה זול יותר, הייתי קונה את זה.", c:"fun"},
+      {e:"If I didn't have to work, I'd sleep late.", h:"אם לא הייתי צריך לעבוד, הייתי ישן עד מאוחר.", c:"daily"},
+      {e:"What would you change if you were the boss?", h:"מה היית משנה אם היית הבוס?", c:"work"},
+      {e:"If I spoke English better, I'd feel more confident.", h:"אם הייתי מדבר אנגלית טוב יותר, הייתי מרגיש בטוח יותר.", c:"learn"},
+      {e:"I wish I could cook like my mother.", h:"הלוואי שהייתי יודע לבשל כמו אמא שלי.", c:"food"},
+      {e:"If the app were faster, more people would use it.", h:"אם האפליקציה הייתה מהירה יותר, יותר אנשים היו משתמשים בה.", c:"tech"},
+      {e:"If I had a dog, I'd walk it every morning.", h:"אם היה לי כלב, הייתי מוציא אותו כל בוקר.", c:"home"},
+      {e:"Would you move abroad if you had the chance?", h:"היית עובר לחו״ל אם הייתה לך הזדמנות?", c:"travel"},
+      {e:"If I knew his number, I'd call him.", h:"אם הייתי יודע את המספר שלו, הייתי מתקשר אליו.", c:"friends"},
+      {e:"She'd be happier if she worked less.", h:"היא הייתה מאושרת יותר אם הייתה עובדת פחות.", c:"feel"},
+      {e:"If computers could think, what would happen?", h:"אם מחשבים היו יכולים לחשוב, מה היה קורה?", c:"tech"},
+      {e:"I wish it weren't so hot today.", h:"הלוואי שלא היה כל כך חם היום.", c:"daily"},
+      {e:"If we ate out every night, we'd spend too much.", h:"אם היינו אוכלים בחוץ כל ערב, היינו מוציאים יותר מדי.", c:"food"},
+      {e:"He'd help you if you asked him.", h:"הוא היה עוזר לך אם היית מבקש ממנו.", c:"work"},
+      {e:"If I were rich, I'd open a school.", h:"אם הייתי עשיר, הייתי פותח בית ספר.", c:"learn"},
+      {e:"If you could have any job, what would it be?", h:"אם היית יכול לעבוד בכל עבודה, מה היא הייתה?", c:"work"},
+      {e:"I wouldn't worry about it.", h:"לא הייתי דואג בגלל זה.", c:"feel"},
+      {e:"If I had a robot, it would do the dishes.", h:"אם היה לי רובוט, הוא היה שוטף את הכלים.", c:"tech"},
+      {e:"If it snowed in Tel Aviv, everyone would go crazy.", h:"אם היה יורד שלג בתל אביב, כולם היו משתגעים.", c:"daily"},
+      {e:"It would be nice to have a garden.", h:"היה נחמד שתהיה לנו גינה.", c:"home"}
+    ]
+  }
+  ],
+  traps: [
+    {t:"if1", h:"אם יירד גשם, נישאר בבית.", w:"If it will rain, we'll stay home.", o:["If it rains, we'll stay home.","If it will rain, we'll stay home.","If it rains, we stay home tomorrow."],
+     y:"אחרי if בא הווה פשוט, גם כשמדברים על העתיד: If it rains. will בא רק בחלק השני (we'll stay). בעברית ״אם יירד״ בעתיד, ולכן זו הטעות הנפוצה ביותר. בלי will בחלק השני (we stay) עם tomorrow לא טבעי."},
+    {t:"if1", h:"כשאגיע הביתה, אתקשר אליך.", w:"When I will get home, I'll call you.", o:["When I get home, I'll call you.","When I will get home, I'll call you.","When I get home, I call you."],
+     y:"אחרי when (וגם as soon as, before, after, until) בא הווה, גם בעתיד: When I get home. will רק בחלק השני. בלי will בחלק השני (I call you) זה נשמע כמו הרגל, ולא כמו הבטחה."},
+    {t:"if1", h:"אם תצטרך עזרה, תתקשר אליי.", w:"If you will need help, call me.", o:["If you need help, call me.","If you will need help, call me.","If you needed help, call me."],
+     y:"תנאי אמיתי: If + הווה: If you need help. will לא בא אחרי if. needed (עבר) מתאים לדמיון (If you needed help, I'd come), לא לתנאי אמיתי עם ציווי."},
+    {t:"if1", h:"אבוא, אלא אם כן אהיה חולה.", w:"I'll come unless I won't be sick.", o:["I'll come unless I'm sick.","I'll come unless I won't be sick.","I'll come if I'm sick."],
+     y:"unless כבר אומר ״אם לא״, ולכן אחריו חיובי ובהווה: unless I'm sick. won't אחרי unless הוא גם will אחרי מילת תנאי וגם שלילה כפולה. if I'm sick הופך את המשמעות."},
+    {t:"if1", h:"ברגע שאדע, אגיד לך.", w:"As soon as I'll know, I'll tell you.", o:["As soon as I know, I'll tell you.","As soon as I'll know, I'll tell you.","As soon as I knew, I'll tell you."],
+     y:"אחרי as soon as, כמו אחרי if ו־when, בא הווה: As soon as I know. 'll אחרי as soon as שגוי. knew (עבר) לא מתאים לעתיד אמיתי."},
+    {t:"if1", h:"אם מחממים קרח, הוא נמס.", w:"If you will heat ice, it melts.", o:["If you heat ice, it melts.","If you will heat ice, it melts.","If you heat ice, it would melt."],
+     y:"אמת כללית, שקורה תמיד: הווה בשני החלקים: If you heat ice, it melts. will לא בא אחרי if. would מתאים לדמיון, לא לעובדה מדעית."},
+    {t:"if2", h:"אם היה לי כסף, הייתי קונה בית.", w:"If I would have money, I would buy a house.", o:["If I had money, I'd buy a house.","If I would have money, I would buy a house.","If I have money, I would buy a house."],
+     y:"בדמיון, אחרי if בא עבר פשוט: If I had money. would בא רק בחלק של התוצאה. בעברית ״הייתי״ מופיע בשני החלקים, ולכן מתפתים ל־If I would have. If I have עם would מערבב תנאי אמיתי עם דמיון."},
+    {t:"if2", h:"במקומך, הייתי לוקח את העבודה.", w:"If I was you, I will take the job.", o:["If I were you, I'd take the job.","If I was you, I will take the job.","If I am you, I'd take the job."],
+     y:"עצה בדמיון: If I were you, I'd (I would) take the job. were גם עם I, בביטוי הקבוע הזה. will לא מתאים, כי זה דמיון (אני לא אתה). If I am you לא הגיוני."},
+    {t:"if2", h:"הלוואי שהיה לי יותר זמן.", w:"I wish I have more time.", o:["I wish I had more time.","I wish I have more time.","I wish I will have more time."],
+     y:"אחרי wish, כמו אחרי if בדמיון, בא עבר: I wish I had more time (אין לי). have בהווה ו־will have בעתיד לא מתאימים ל־wish. לתקווה אמיתית אומרים I hope I'll have more time."},
+    {t:"if2", h:"מה היית עושה אם היית זוכה בלוטו?", w:"What will you do if you would win the lottery?", o:["What would you do if you won the lottery?","What will you do if you would win the lottery?","What would you do if you will win the lottery?"],
+     y:"דמיון: would בשאלה, ועבר אחרי if: What would you do if you won…? would לא בא אחרי if, ו־will לא מתאים לדמיון. won היא הצורה השנייה של win."},
+    {t:"if2", h:"הוא היה עוזר לך אם היית מבקש.", w:"He helps you if you asked him.", o:["He'd help you if you asked him.","He helps you if you asked him.","He'll help you if you would ask him."],
+     y:"דמיון: would + בסיס בתוצאה, ו־if + עבר: He'd help you if you asked. helps (הווה) עם asked (עבר) לא מתחברים. would אחרי if שגוי בכל מקרה."},
+    {t:"if2", h:"היה נהדר אם תוכל לבוא.", w:"It will be great if you could come.", o:["It would be great if you could come.","It will be great if you could come.","It would be great if you can came."],
+     y:"could אחרי if מסמן דמיון או בקשה מנומסת, ולכן בחלק השני would: It would be great. will עם could מערבב שני סוגים. אחרי can ו־could בא בסיס (come), לא came."}
+  ],
+  choose: [
+    {t:"if1", s:"If it ___ tomorrow, we'll stay home.", o:["rains","will rain","rained"], y:"התשובה: rains. תנאי אמיתי: אחרי if בא הווה, גם כשמדברים על מחר. will rain לא בא אחרי if, ו־rained מתאים לדמיון."},
+    {t:"if1", s:"When I ___ home, I'll call you.", o:["get","will get","got"], y:"התשובה: get. אחרי when (בעתיד) בא הווה, כמו אחרי if. will get שגוי אחרי when, ו־got הוא עבר."},
+    {t:"if1", s:"If you don't hurry, you ___ miss the bus.", o:["will","would","did"], y:"התשובה: will. תנאי אמיתי: הווה אחרי if, ו־will בתוצאה (בדיבור you'll). would מתאים לדמיון, ו־did לא בונה עתיד."},
+    {t:"if1", s:"I'll come ___ I'm sick.", o:["unless","if","when"], y:"התשובה: unless. ״אלא אם כן אהיה חולה״: unless = if not. if I'm sick הופך את המשמעות (אבוא אם אהיה חולה), ו־when לא הגיוני כאן."},
+    {t:"if1", s:"If you heat ice, it ___.", o:["melts","would melt","melted"], y:"התשובה: melts. אמת כללית שקורה תמיד: הווה בשני החלקים. would melt מתאים לדמיון, ו־melted הוא עבר."},
+    {t:"if1", s:"I'll tell you as soon as I ___.", o:["know","will know","knew"], y:"התשובה: know. אחרי as soon as, כמו אחרי if ו־when, בא הווה גם בעתיד. will know שגוי כאן, ו־knew הוא עבר."},
+    {t:"if1", s:"If you need help, ___ me.", o:["call","you called","would call"], y:"התשובה: call. בחלק השני של תנאי אמיתי אפשר גם ציווי: call me. you called הוא עבר, ו־would call מתאים לדמיון."},
+    {t:"if2", s:"If I ___ more time, I'd learn Spanish.", o:["had","have","would have"], y:"התשובה: had. דמיון: אחרי if בא עבר פשוט (אין לי זמן). have מתאים לתנאי אמיתי עם will, ו־would have לא בא אחרי if."},
+    {t:"if2", s:"If I ___ you, I'd take the job.", o:["were","am","would be"], y:"התשובה: were. If I were you: ביטוי קבוע לעצה, were גם עם I. am לא הגיוני (אני לא אתה), ו־would be לא בא אחרי if."},
+    {t:"if2", s:"What ___ you do if you won the lottery?", o:["would","will","did"], y:"התשובה: would. דמיון: What would you do? will מתאים לתנאי אמיתי, ו־did שואל על העבר. בדמיון, would קופץ בשאלה לפני you."},
+    {t:"if2", s:"I wish I ___ speak French.", o:["could","can","will"], y:"התשובה: could. אחרי wish בא עבר: could (אני לא יכול עכשיו). can ו־will לא באים אחרי wish במשמעות הזאת."},
+    {t:"if2", s:"He'd help you if you ___ him.", o:["asked","ask","would ask"], y:"התשובה: asked. דמיון: would בתוצאה, ועבר אחרי if. ask מתאים לתנאי אמיתי (He'll help you if you ask), ו־would ask לא בא אחרי if."},
+    {t:"if2", s:"If it ___ cheaper, I'd buy it.", o:["were","is","will be"], y:"התשובה: were. דמיון: עבר אחרי if, ו־were גם עם it (בדיבור שומעים גם was). is ו־will be לא מתאימים ל־I'd בחלק השני."},
+    {t:"if2", s:"It ___ be great if you could come.", o:["would","will","is"], y:"התשובה: would. could אחרי if מסמן דמיון או בקשה מנומסת, ולכן would בתוצאה. will ו־is לא מתאימים ל־could."}
+  ],
+  meaning: [
+    {t:"if1", e:"If I see him, I'll tell him.", o:["אם אראה אותו, אגיד לו (אולי אראה)","אילו ראיתי אותו, הייתי אומר לו","כשאני רואה אותו, אני אומר לו"], y:"If + הווה, will: תנאי אמיתי, יכול לקרות. ״אילו ראיתי, הייתי אומר״ הוא דמיון (If I saw him, I'd tell him), ו״כשאני רואה״ הוא הרגל."},
+    {t:"if1", e:"I'll come unless I'm sick.", o:["אבוא, אלא אם כן אהיה חולה","אבוא רק אם אהיה חולה","לא אבוא כי אני חולה"], y:"unless = if not: אבוא אם לא אהיה חולה. ״רק אם אהיה חולה״ הוא only if I'm sick, ו״כי אני חולה״ הוא because I'm sick."},
+    {t:"if1", e:"When I get home, I'll call you.", o:["כשאגיע הביתה, אתקשר אליך","כשהגעתי הביתה, התקשרתי אליך","אם אגיע הביתה, אולי אתקשר"], y:"When + הווה, will: בעתיד, ובטוח שאגיע. ״כשהגעתי, התקשרתי״ הוא עבר (When I got home, I called you), ו־if היה מוסיף ספק."},
+    {t:"if1", e:"If you heat ice, it melts.", o:["אם מחממים קרח, הוא נמס (תמיד)","אם תחמם קרח, אולי הוא יימס","אילו חיממת קרח, הוא היה נמס"], y:"הווה בשני החלקים: אמת כללית, קורה תמיד. ״אילו חיממת…״ הוא דמיון (If you heated ice, it would melt)."},
+    {t:"if2", e:"If I had more time, I'd learn Spanish.", o:["אין לי מספיק זמן, אבל אם היה לי, הייתי לומד ספרדית","פעם היה לי זמן, ולמדתי ספרדית","אם יהיה לי זמן, אלמד ספרדית"], y:"If + עבר, would: דמיון. העבר כאן לא מדבר על העבר, הוא אומר ״לא אמיתי עכשיו״. ״אם יהיה לי זמן, אלמד״ הוא If I have time, I'll learn."},
+    {t:"if2", e:"If I were you, I'd say no.", o:["במקומך, הייתי מסרב","הייתי אתה, ואמרתי לא","אני אגיד לא"], y:"If I were you, I'd…: עצה מנומסת, ״במקומך הייתי…״. זה לא סיפור על העבר, וגם לא החלטה שלי. במקום I'd אפשר להגיד I would."},
+    {t:"if2", e:"I wish I could come.", o:["הלוואי שהייתי יכול לבוא (אבל אני לא יכול)","אני מקווה שאוכל לבוא","יכולתי לבוא"], y:"wish + could: משהו שלא אפשרי עכשיו, וחבל. ״מקווה שאוכל״ הוא I hope I can come, ו״יכולתי לבוא״ הוא I could come, בעבר."},
+    {t:"if2", e:"What would you do if you lost your job?", o:["מה היית עושה אם היית מאבד את העבודה? (דמיון)","מה עשית כשאיבדת את העבודה?","מה תעשה כשתאבד את העבודה?"], y:"would + if עם עבר: שאלה דמיונית, לא מצפים שזה יקרה. ״מה עשית כש…״ הוא What did you do when…, ו״מה תעשה כש…״ הוא What will you do when…"}
+  ],
+  scene: {
+    who: "Omar · lunch with the team",
+    intro: "בארוחת צהריים עם הצוות, עומר מציע משחק: ״מה היית עושה אם…״. ענה כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תעשה את זה שוב.",
+    after: "שים לב לתשובות לדוגמה: If + עבר ו־would ('d) לדמיון, If I were you לעצה, wish + עבר, ו־If + הווה עם will לתנאי אמיתי.",
+    q: [
+      {e:"Okay, first question: what would you do if you won a million dollars?", h:"אמור מה היית עושה.", m:"I'd buy a house and travel for a year."},
+      {e:"Nice! And if you could live anywhere, where would you live?", h:"בחר מקום, ואמור למה.", m:"I'd live in Lisbon, because it's beautiful."},
+      {e:"If you weren't working here, what would you do?", h:"אמור מה היית עושה.", m:"I'd probably be a teacher again."},
+      {e:"I'm thinking about leaving my job to start a company. What do you think?", h:"תן עצה עם If I were you.", m:"If I were you, I'd start it on the side first."},
+      {e:"Good idea. Are you coming to the party on Friday?", h:"אמור שתבוא אם תסיים את העבודה בזמן.", m:"If I finish my work on time, I'll come."},
+      {e:"Great. Is there anything you wish you could change?", h:"אמור מה היית רוצה (I wish…).", m:"I wish I had more time for my family."}
+    ]
+  }
+});
+
+/* ---- content_u3e.js ---- */
+/* World 3, unit 5: asking others. want / ask / tell / need + object + to; let / make / help + object + base verb. */
+window.UNITS.push({
+  id: "u3e", world: 3, order: 5,
+  chapter: "עולם 3 · יום ראשון בעבודה",
+  title: "לבקש מאחרים",
+  story: "ליאור, קולגה מהצוות, יוצא מחר לחופשה ומעביר אליך את הלקוח שלו. צריך להבין מה הוא רוצה שתעשה, מה הבוסית ביקשה, ומה מותר ואסור. בסוף היחידה תגיד מה אתה רוצה שאחרים יעשו, ותמסור בקשות, בלי that ובלי to מיותר.",
+  goals: [
+    "להגיד מה אתה רוצה שמישהו אחר יעשה: I want you to call him.",
+    "להציע: Do you want me to drive? Would you like me to help?",
+    "למסור בקשות והוראות: She asked me to wait. He told me not to worry.",
+    "להגיד מי מרשה ומי מכריח: My boss lets me work from home. They made us wait.",
+    "להציע לעשות בעצמך: Let me help you. Let me know."
+  ],
+  coach: "World 3 (B1), unit 'Asking others': verb + object + to-infinitive with want, would like, need, ask, tell, remind, invite, advise, allow, expect (I want you to call him; She asked me to wait; He told me not to worry), object pronouns (me, him, her, us, them), negative not before to, offers with Do you want me to…? / Would you like me to…?; let / make + object + bare infinitive (My boss lets me work from home; They made us wait), make + object + adjective (It makes me happy), help + object + (to) infinitive, Let me…, Let me know, allow + object + to vs let without to. Typical Hebrew-speaker errors: 'I want that you come', 'She wants that I will wait', 'He said me to wait', 'He told me don't worry', 'I asked from him to help', 'Let me to help you', 'It made me to cry', 'They allow us park here', 'They made us waiting'.",
+  ctx: window.FQ_CTX,
+  mission: "u3",
+  tools: [
+  {
+    id: "wantto",
+    name: "רוצה שתעשה: want you to",
+    tag: "I want you to… / Can you ask him to…? / She told me to…",
+    goal: "להגיד מה אתה רוצה שמישהו אחר יעשה, ולמסור בקשות והוראות.",
+    train: [["I","subj","מי"],["want","v","רוצה"],["you","rest","מי יעשה"],["to call","v","to + פועל"],["him","rest","השאר"]],
+    hint: ["רוצה שמישהו אחר יעשה? want + מי + to + פועל (I want you to come). אין that","בנימוס: I'd like you to… / Would you like me to…?","בקשה או הוראה שמישהו נתן: ask / tell + מי + to + פועל (She told me to wait)","שלילה: not לפני to (He told me not to worry)"],
+    dis: ["that","will","from","said"],
+    chunks: [
+      {e:"I want you to …", h:"אני רוצה שתעשה …"},
+      {e:"Do you want me to …?", h:"אתה רוצה ש…?"},
+      {e:"I'd like you to …", h:"הייתי רוצה ש… (מנומס)"},
+      {e:"Would you like me to …?", h:"תרצה ש…? (הצעה)"},
+      {e:"Can you ask him to …?", h:"תוכל לבקש ממנו ל…?"},
+      {e:"She told me to …", h:"היא אמרה לי ל…"},
+      {e:"He told me not to …", h:"הוא אמר לי לא ל…"},
+      {e:"I need you to …", h:"אני צריך שתעשה …"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "כשרוצים שמישהו אחר יעשה משהו: I want you to call him (אני רוצה שתתקשר אליו). My boss wants me to finish by Friday."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§want + מי + to + פועל בבסיס",
+        "§ask / tell + מי + to + פועל בבסיס",
+        "§need / would like / expect + מי + to + פועל בבסיס",
+        "״מי״ בא בצורת מושא: me, you, him, her, us, them, או שם (I asked Dana to help)."
+      ]},
+      {h:"בלי that", p:[
+        "בעברית ״אני רוצה ש…״, ולכן יוצא I want that you come. באנגלית want לא מקבל that.",
+        "אומרים I want you to come: הפועל השני בא עם to, ולא בעתיד."
+      ]},
+      {h:"ask או tell", p:[
+        "ask = לבקש, בנימוס, ואפשר לסרב: She asked me to wait.",
+        "tell = להגיד, להורות: She told me to wait.",
+        "באותו מבנה: remind (להזכיר), invite (להזמין), advise (לייעץ), allow (להרשות), expect (לצפות)."
+      ]},
+      {h:"שלילה", p:[
+        "not בא לפני to: He told me not to worry. I asked them not to call after ten.",
+        "לא He told me don't worry."
+      ]},
+      {h:"הצעה: שאני אעשה?", p:[
+        "Do you want me to drive? (אתה רוצה שאני אנהג?)",
+        "Would you like me to send you the link? (מנומס יותר)"
+      ]},
+      {h:"say או tell", p:[
+        "say לא בא עם מי ישירות אחריו: He said me שגוי.",
+        "tell בא עם מי: He told me to wait. ו־say בלי מי: He said he was busy."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "״אני רוצה שתבוא״ בנוי עם ש׳ ועם עתיד, ולכן יוצא I want that you will come.",
+        "״ביקשתי ממנו״ עם מ׳, ולכן יוצא I asked from him. באנגלית ask בא ישר עם מי: I asked him."
+      ]}
+    ],
+    bridges: [
+      {h:"אני רוצה שתתקשר אליו", e:"I want you to call him.", n:"want + מי + to"},
+      {h:"אתה רוצה שאני אנהג?", e:"Do you want me to drive?", n:"הצעה"},
+      {h:"היא ביקשה ממני לחכות", e:"She asked me to wait.", n:"ask + מי + to"},
+      {h:"הוא אמר לי לא לדאוג", e:"He told me not to worry.", n:"not לפני to"},
+      {h:"הייתי רוצה שתבדוק את זה", e:"I'd like you to check this.", n:"would like, מנומס"},
+      {h:"אני צריך שתעזור לי", e:"I need you to help me.", n:"need + מי + to"}
+    ],
+    pairs: [
+      {a:["I want to call him.","אני רוצה להתקשר אליו (אני)."], b:["I want you to call him.","אני רוצה שאתה תתקשר אליו."], w:"want to: אני עושה. want + מי + to: מישהו אחר עושה."},
+      {a:["She asked me to wait.","היא ביקשה ממני לחכות."], b:["She told me to wait.","היא אמרה לי לחכות (הוראה)."], w:"ask: בקשה. tell: הוראה."},
+      {a:["He told me to call.","הוא אמר לי להתקשר."], b:["He told me not to call.","הוא אמר לי לא להתקשר."], w:"שלילה: not לפני to."},
+      {a:["Do you want me to help?","אתה רוצה שאעזור?"], b:["Would you like me to help?","תרצה שאעזור? (מנומס יותר)"], w:"would like מנומס יותר מ־want."}
+    ],
+    examples: [
+      {e:"I want you to call him.", h:"אני רוצה שתתקשר אליו.", c:"work"},
+      {e:"Do you want me to drive?", h:"אתה רוצה שאני אנהג?", c:"travel"},
+      {e:"She asked me to wait.", h:"היא ביקשה ממני לחכות.", c:"daily"},
+      {e:"He told me not to worry.", h:"הוא אמר לי לא לדאוג.", c:"feel"},
+      {e:"I'd like you to check this report.", h:"הייתי רוצה שתבדוק את הדוח הזה.", c:"work"},
+      {e:"I need you to help me with something.", h:"אני צריך שתעזור לי במשהו.", c:"home"},
+      {e:"Would you like me to send you the link?", h:"תרצה שאשלח לך את הקישור?", c:"tech"},
+      {e:"My boss wants me to finish by Friday.", h:"הבוס שלי רוצה שאסיים עד יום שישי.", c:"work"},
+      {e:"Can you ask her to call me back?", h:"תוכל לבקש ממנה לחזור אליי?", c:"work"},
+      {e:"The doctor told me to rest.", h:"הרופא אמר לי לנוח.", c:"feel"},
+      {e:"My mom wants us to come for dinner.", h:"אמא שלי רוצה שנבוא לארוחת ערב.", c:"home"},
+      {e:"I asked them not to make noise.", h:"ביקשתי מהם לא לעשות רעש.", c:"home"},
+      {e:"Do you want me to pick you up?", h:"אתה רוצה שאאסוף אותך?", c:"friends"},
+      {e:"The teacher told us to read chapter five.", h:"המורה אמרה לנו לקרוא את פרק חמש.", c:"learn"},
+      {e:"They invited us to stay for the weekend.", h:"הם הזמינו אותנו להישאר לסוף השבוע.", c:"friends"},
+      {e:"I don't want you to get hurt.", h:"אני לא רוצה שתיפגע.", c:"feel"},
+      {e:"He reminded me to buy milk.", h:"הוא הזכיר לי לקנות חלב.", c:"food"},
+      {e:"What do you want me to do?", h:"מה אתה רוצה שאעשה?", c:"work"},
+      {e:"She wants me to learn Python.", h:"היא רוצה שאלמד פייתון.", c:"learn"},
+      {e:"Tell him to wait outside.", h:"תגיד לו לחכות בחוץ.", c:"daily"},
+      {e:"The app asked me to update my password.", h:"האפליקציה ביקשה ממני לעדכן סיסמה.", c:"tech"},
+      {e:"I'd like you to meet my wife.", h:"הייתי רוצה שתכיר את אשתי.", c:"friends"},
+      {e:"We need everyone to be on time.", h:"אנחנו צריכים שכולם יגיעו בזמן.", c:"work"},
+      {e:"Can you remind me to call the bank?", h:"תוכל להזכיר לי להתקשר לבנק?", c:"daily"},
+      {e:"My friend advised me to take the job.", h:"חבר שלי יעץ לי לקחת את העבודה.", c:"work"},
+      {e:"They don't allow us to use phones here.", h:"לא מרשים לנו להשתמש בטלפונים פה.", c:"learn"},
+      {e:"Would you like me to book a table?", h:"תרצה שאזמין שולחן?", c:"food"},
+      {e:"The guide told us not to touch anything.", h:"המדריך אמר לנו לא לגעת בשום דבר.", c:"travel"},
+      {e:"I expect you to be honest.", h:"אני מצפה שתהיה כן.", c:"feel"},
+      {e:"She asked the waiter to bring the bill.", h:"היא ביקשה מהמלצר להביא את החשבון.", c:"food"},
+      {e:"Do you want me to explain again?", h:"אתה רוצה שאסביר שוב?", c:"learn"},
+      {e:"The hotel asked us to leave by eleven.", h:"המלון ביקש מאיתנו לצאת עד אחת עשרה.", c:"travel"}
+    ]
+  },
+  {
+    id: "letmake",
+    name: "מרשה, גורם, עוזר: let, make, help",
+    tag: "Let me… / They made me wait. / Can you help me carry this?",
+    goal: "להגיד מי מרשה, מי גורם או מכריח, ומי עוזר למישהו לעשות משהו.",
+    train: [["Let","v","תן, הרשה"],["me","rest","מי יעשה"],["help","v","פועל בבסיס"],["you","rest","השאר"]],
+    hint: ["מרשה? let + מי + פועל בבסיס, בלי to (My boss lets me work from home)","גורם, מכריח? make + מי + פועל בבסיס, בלי to (It makes me laugh)","עוזר? help + מי + פועל בבסיס (to אפשרי, לא חובה)","מציעים לעשות בעצמך? Let me + פועל (תן לי, אני אעשה)"],
+    dis: ["to","for","that","will"],
+    chunks: [
+      {e:"Let me …", h:"תן לי …, אני אעשה …"},
+      {e:"Let me know.", h:"תעדכן אותי."},
+      {e:"Let me think.", h:"תן לי לחשוב."},
+      {e:"It makes me …", h:"זה גורם לי … / זה עושה לי …"},
+      {e:"They made me …", h:"הכריחו אותי …"},
+      {e:"Can you help me …?", h:"תוכל לעזור לי …?"},
+      {e:"My parents let me …", h:"ההורים שלי מרשים לי …"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "let = לתת, להרשות. make = לגרום, להכריח. help = לעזור.",
+        "בשלושתם בא מי שעושה, ואחריו פועל: Let me help. It made me laugh. Help me carry this."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§let + מי + פועל בבסיס",
+        "§make + מי + פועל בבסיס",
+        "§help + מי + (to) + פועל בבסיס",
+        "אחרי let ו־make אין to. אחרי help אפשר עם to ובלי, ובלי נפוץ יותר."
+      ]},
+      {h:"let", p:[
+        "My boss lets me work from home (מרשה לי). Let me help you (תן לי לעזור, אני אעזור). Let me know (תעדכן אותי).",
+        "לא Let me to help."
+      ]},
+      {h:"make", p:[
+        "גורם: This movie makes me cry. This song makes me happy (+ תיאור).",
+        "מכריח: They made me wait an hour. בעבר: made."
+      ]},
+      {h:"help", p:[
+        "Can you help me carry this? / Can you help me to carry this? שתיהן נכונות.",
+        "This app helps me learn new words."
+      ]},
+      {h:"allow: להרשות, עם to", p:[
+        "allow + מי + to + פועל: They don't allow us to park here. רשמי יותר מ־let.",
+        "let בלי to, allow עם to. כל אחד עם הכלל שלו."
+      ]},
+      {h:"Let me או Let's", p:[
+        "Let me = תן לי, אני אעשה: Let me pay.",
+        "Let's = בוא נעשה, ביחד: Let's go."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "״תן לי לעזור״ ו״זה גורם לי לצחוק״: בעברית ל׳ לפני הפועל, ולכן יוצא Let me to help ו־It makes me to laugh.",
+        "באנגלית אחרי let ו־make הפועל בא בלי to."
+      ]}
+    ],
+    bridges: [
+      {h:"תן לי לעזור לך", e:"Let me help you.", n:"let + מי + בסיס"},
+      {h:"תעדכן אותי", e:"Let me know.", n:"ביטוי קבוע"},
+      {h:"זה מצחיק אותי", e:"It makes me laugh.", n:"make + מי + בסיס"},
+      {h:"הכריחו אותנו לחכות שעה", e:"They made us wait an hour.", n:"made + מי + בסיס"},
+      {h:"תוכל לעזור לי לסחוב את זה?", e:"Can you help me carry this?", n:"help + מי + בסיס"},
+      {h:"הבוס שלי מרשה לי לעבוד מהבית", e:"My boss lets me work from home.", n:"lets עם s"}
+    ],
+    pairs: [
+      {a:["My parents let me go.","ההורים שלי הרשו לי ללכת."], b:["My parents made me go.","ההורים שלי הכריחו אותי ללכת."], w:"let: מרשה (אני רציתי). make: מכריח (לא רציתי)."},
+      {a:["Let me help.","תן לי לעזור (אני)."], b:["Let's help.","בוא נעזור (ביחד)."], w:"Let me: אני. Let's: אנחנו."},
+      {a:["They let us park here.","הם מרשים לנו לחנות פה."], b:["They allow us to park here.","מותר לנו לחנות פה (רשמי)."], w:"let בלי to, allow עם to."},
+      {a:["It makes me happy.","זה משמח אותי."], b:["It makes me laugh.","זה מצחיק אותי."], w:"make + מי + תיאור, או + פועל בבסיס."}
+    ],
+    examples: [
+      {e:"Let me help you.", h:"תן לי לעזור לך.", c:"friends"},
+      {e:"Let me know if you need anything.", h:"תעדכן אותי אם אתה צריך משהו.", c:"work"},
+      {e:"My boss lets me work from home.", h:"הבוס שלי מרשה לי לעבוד מהבית.", c:"work"},
+      {e:"This song makes me happy.", h:"השיר הזה משמח אותי.", c:"fun"},
+      {e:"They made us wait an hour.", h:"הם הכריחו אותנו לחכות שעה.", c:"travel"},
+      {e:"Can you help me carry this?", h:"תוכל לעזור לי לסחוב את זה?", c:"home"},
+      {e:"Let me think about it.", h:"תן לי לחשוב על זה.", c:"work"},
+      {e:"Don't make me laugh!", h:"אל תצחיק אותי!", c:"friends"},
+      {e:"My parents didn't let me go to the party.", h:"ההורים שלי לא הרשו לי ללכת למסיבה.", c:"home"},
+      {e:"The movie made me cry.", h:"הסרט גרם לי לבכות.", c:"fun"},
+      {e:"Let me show you how it works.", h:"תן לי להראות לך איך זה עובד.", c:"tech"},
+      {e:"She helped me write my CV.", h:"היא עזרה לי לכתוב קורות חיים.", c:"work"},
+      {e:"The teacher made us rewrite the essay.", h:"המורה הכריחה אותנו לכתוב את החיבור מחדש.", c:"learn"},
+      {e:"Let me pay for dinner.", h:"תן לי לשלם על ארוחת הערב.", c:"food"},
+      {e:"Will they let you take photos?", h:"ירשו לך לצלם?", c:"travel"},
+      {e:"Spicy food makes me sweat.", h:"אוכל חריף גורם לי להזיע.", c:"food"},
+      {e:"Could you help me find the station?", h:"תוכל לעזור לי למצוא את התחנה?", c:"travel"},
+      {e:"Let me check my calendar.", h:"תן לי לבדוק ביומן.", c:"work"},
+      {e:"What made you choose this job?", h:"מה גרם לך לבחור בעבודה הזאת?", c:"work"},
+      {e:"Our landlord doesn't let us have pets.", h:"בעל הדירה לא מרשה לנו חיות מחמד.", c:"home"},
+      {e:"Coffee makes me feel awake.", h:"קפה גורם לי להרגיש ער.", c:"food"},
+      {e:"Let me introduce myself.", h:"הרשו לי להציג את עצמי.", c:"work"},
+      {e:"This app helps me learn new words.", h:"האפליקציה הזאת עוזרת לי ללמוד מילים חדשות.", c:"tech"},
+      {e:"Don't let him drive tonight.", h:"אל תיתן לו לנהוג הלילה.", c:"daily"},
+      {e:"The cold made my hands hurt.", h:"הקור גרם לידיים שלי לכאוב.", c:"daily"},
+      {e:"Let me try again.", h:"תן לי לנסות שוב.", c:"tech"},
+      {e:"My friend helped me move.", h:"חבר שלי עזר לי לעבור דירה.", c:"friends"},
+      {e:"They let the kids play outside.", h:"הם נותנים לילדים לשחק בחוץ.", c:"home"},
+      {e:"The noise makes it hard to sleep.", h:"הרעש מקשה לישון.", c:"home"},
+      {e:"Let me explain.", h:"תן לי להסביר.", c:"learn"},
+      {e:"Exercise makes me feel better.", h:"ספורט גורם לי להרגיש טוב יותר.", c:"feel"},
+      {e:"Please let me finish.", h:"בבקשה תן לי לסיים.", c:"feel"}
+    ]
+  }
+  ],
+  traps: [
+    {t:"wantto", h:"אני רוצה שתבוא.", w:"I want that you come.", o:["I want you to come.","I want that you come.","I want you come."],
+     y:"want לא מקבל that. כשרוצים שמישהו אחר יעשה: want + מי + to + פועל: I want you to come. בעברית ״אני רוצה ש…״ עם ש׳, ולכן מתפתים ל־that. בלי to (I want you come) המבנה חסר."},
+    {t:"wantto", h:"היא רוצה שאני אחכה.", w:"She wants that I will wait.", o:["She wants me to wait.","She wants that I will wait.","She wants I wait."],
+     y:"מי שיעשה בא בצורת מושא: me, him, her, us, them: She wants me to wait. that ו־will לא באים כאן. She wants I wait חסר to, ו־I צריך להפוך ל־me."},
+    {t:"wantto", h:"הוא אמר לי לחכות.", w:"He said me to wait.", o:["He told me to wait.","He said me to wait.","He said to me wait."],
+     y:"say לא בא עם מי ישירות אחריו, ולכן said me שגוי. להוראה אומרים tell: He told me to wait. אחרי told me בא to + פועל, ולכן He said to me wait חסר to."},
+    {t:"wantto", h:"הוא אמר לי לא לדאוג.", w:"He told me don't worry.", o:["He told me not to worry.","He told me don't worry.","He told me to don't worry."],
+     y:"בשלילה not בא לפני to: He told me not to worry. don't לא בא אחרי told me, וגם לא אחרי to. בציטוט ישיר אפשר: He said, ״Don't worry.״, אבל אז זה משפט אחר."},
+    {t:"wantto", h:"אתה רוצה שאני אנהג?", w:"Do you want that I drive?", o:["Do you want me to drive?","Do you want that I drive?","Do you want I will drive?"],
+     y:"הצעה: Do you want me to + פועל? me ולא I, ובלי that. Do you want I will drive מתרגם מילה במילה מעברית, ולכן נשמע זר לגמרי."},
+    {t:"wantto", h:"ביקשתי ממנו לעזור.", w:"I asked from him to help.", o:["I asked him to help.","I asked from him to help.","I asked him help."],
+     y:"ask בא ישר עם מי, בלי from: I asked him to help. בעברית ״ביקשתי ממנו״, ולכן מתפתים ל־from. ואחרי him צריך to + פועל: asked him help חסר to."},
+    {t:"letmake", h:"תן לי לעזור לך.", w:"Let me to help you.", o:["Let me help you.","Let me to help you.","Let me helping you."],
+     y:"אחרי let + מי בא פועל בבסיס, בלי to: Let me help you. בעברית ״לעזור״ עם ל׳, ולכן מתפתים להוסיף to. helping שגוי: אחרי let אין ing."},
+    {t:"letmake", h:"הסרט הזה גרם לי לבכות.", w:"The movie made me to cry.", o:["The movie made me cry.","The movie made me to cry.","The movie made me crying."],
+     y:"אחרי make + מי בא פועל בבסיס, בלי to: The movie made me cry. בעברית ״גרם לי לבכות״, ולכן נכנס to. crying שגוי כאן: אחרי make + מי לא בא ing."},
+    {t:"letmake", h:"הבוס מרשה לי לעבוד מהבית.", w:"My boss lets me to work from home.", o:["My boss lets me work from home.","My boss lets me to work from home.","My boss lets that I work from home."],
+     y:"let + מי + בסיס, בלי to: lets me work. let לא מקבל that. אם רוצים to, יש מילה אחרת: allow: My boss allows me to work from home."},
+    {t:"letmake", h:"מותר לנו לחנות פה.", w:"They allow us park here.", o:["They allow us to park here.","They allow us park here.","They let us to park here."],
+     y:"allow (להרשות, רשמי) בא עם to: allow us to park. let בא בלי to: let us park. לכל אחד הכלל שלו, ולכן גם let us to park שגוי."},
+    {t:"letmake", h:"הכריחו אותנו לחכות.", w:"They made us waiting.", o:["They made us wait.","They made us waiting.","They made us to wait."],
+     y:"make + מי + פועל בבסיס: They made us wait. בלי ing ובלי to. made הוא העבר של make, אבל הפועל שאחרי us נשאר בבסיס. גם בשאלה: Did they make you wait?"},
+    {t:"letmake", h:"זה משמח אותי.", w:"It makes me to happy.", o:["It makes me happy.","It makes me to happy.","It makes happy me."],
+     y:"make + מי + תיאור: It makes me happy. to לא בא לפני תיאור. הסדר הוא make, אחריו מי, ואחריו התיאור, ולכן makes happy me שגוי."}
+  ],
+  choose: [
+    {t:"wantto", s:"I want you ___ call him.", o:["to","that","will"], y:"התשובה: to. want + מי + to + פועל. that ו־will לא באים במבנה הזה, גם אם בעברית ״רוצה שתתקשר״."},
+    {t:"wantto", s:"She wants ___ to wait.", o:["me","I","that I"], y:"התשובה: me. אחרי want בא מי שיעשה בצורת מושא: me, him, her, us, them. I ו־that I לא מתאימים כאן."},
+    {t:"wantto", s:"He ___ me to wait outside.", o:["told","said","say"], y:"התשובה: told. הוראה למישהו: tell + מי + to. said ו־say לא באים עם מי ישירות אחריהם (said me שגוי)."},
+    {t:"wantto", s:"The doctor told me ___ to eat sugar.", o:["not","don't","no"], y:"התשובה: not. שלילה במבנה הזה: not לפני to. don't ו־no לא באים כאן. כך גם בבקשה: I asked them not to call."},
+    {t:"wantto", s:"Do you want me ___ drive?", o:["to","that","for"], y:"התשובה: to. Do you want me to drive? (שאנהג?). that ו־for לא מתאימים, גם אם בעברית ״ש…״. me ולא I, כי זה מי שהפועל מכוון אליו."},
+    {t:"wantto", s:"I asked ___ to help me.", o:["him","from him","he"], y:"התשובה: him. ask + מי, בלי from: I asked him. he צריך להפוך ל־him אחרי הפועל. בעברית ״ביקשתי ממנו״, ולכן מתפתים ל־from."},
+    {t:"wantto", s:"I'd like you ___ meet my wife.", o:["to","that","will"], y:"התשובה: to. would like + מי + to + פועל, כמו want, רק מנומס יותר. that ו־will לא באים כאן. I'd like = I would like."},
+    {t:"letmake", s:"Let me ___ you.", o:["help","to help","helping"], y:"התשובה: help. אחרי let + מי בא פועל בבסיס, בלי to ובלי ing. בעברית ״לעזור״ עם ל׳, ובאנגלית let me help."},
+    {t:"letmake", s:"This song makes me ___.", o:["happy","to happy","happily"], y:"התשובה: happy. make + מי + תיאור: makes me happy. to לא בא לפני תיאור, ו־happily (בשמחה) הוא תואר פועל, ולא מתאים כאן."},
+    {t:"letmake", s:"They made us ___ an hour.", o:["wait","to wait","waiting"], y:"התשובה: wait. make + מי + בסיס, גם בעבר (made). בלי to ובלי ing. בעברית ״הכריחו אותנו לחכות״ עם ל׳, ובאנגלית בלי to."},
+    {t:"letmake", s:"They don't allow us ___ park here.", o:["to","(בלי מילה)","for"], y:"התשובה: to. allow בא עם to: allow us to park. בלי to זה המבנה של let, ו־for לא מתאים. let us park ו־allow us to park אומרים אותו דבר."},
+    {t:"letmake", s:"My parents didn't ___ me go to the party.", o:["let","allow","make"], y:"התשובה: let. didn't let me go: לא הרשו לי ללכת. allow צריך to (allow me to go), ו־make me go פירושו ״הכריחו אותי ללכת״, הפוך."},
+    {t:"letmake", s:"Can you help me ___ this?", o:["carry","carrying","carried"], y:"התשובה: carry. help + מי + בסיס (או to + בסיס). carrying ו־carried לא מתאימים אחרי help me."},
+    {t:"letmake", s:"___ me know if you need anything.", o:["Let","Make","Allow"], y:"התשובה: Let. Let me know = תעדכן אותי, ביטוי קבוע. Make me know ו־Allow me know לא קיימים. בסוף מיילים: Let me know if you have questions."}
+  ],
+  meaning: [
+    {t:"wantto", e:"I want you to call him.", o:["אני רוצה שאתה תתקשר אליו","אני רוצה להתקשר אליו","אני רוצה שהוא יתקשר אליך"], y:"want + you + to: מי שצריך לעשות הוא you. ״אני רוצה להתקשר״ הוא I want to call him, בלי you."},
+    {t:"wantto", e:"She told me not to worry.", o:["היא אמרה לי לא לדאוג","היא לא אמרה לי לדאוג","היא אמרה שהיא לא דואגת"], y:"told me not to: הוראה או עצה בשלילה. ״לא אמרה לי״ הוא She didn't tell me, ו״היא לא דואגת״ הוא She isn't worried."},
+    {t:"wantto", e:"Would you like me to book a table?", o:["תרצה שאזמין שולחן?","תרצה להזמין שולחן?","הזמנת שולחן?"], y:"Would you like me to…: הצעה, ״שאני אעשה…״. ״תרצה להזמין?״ הוא Would you like to book a table?, בלי me."},
+    {t:"wantto", e:"He asked me to wait.", o:["הוא ביקש ממני לחכות","הוא שאל אותי אם אני מחכה","הוא חיכה לי"], y:"ask + מי + to: לבקש ממישהו לעשות. ״שאל אם אני מחכה״ הוא He asked me if I was waiting, ו״חיכה לי״ הוא He waited for me."},
+    {t:"letmake", e:"My parents made me study.", o:["ההורים שלי הכריחו אותי ללמוד","ההורים שלי הרשו לי ללמוד","ההורים שלי למדו איתי"], y:"make + מי + בסיס: הכריחו, גרמו. ״הרשו לי״ הוא My parents let me study, ו״למדו איתי״ הוא studied with me."},
+    {t:"letmake", e:"Let me know.", o:["תעדכן אותי","תן לי לדעת הכול עכשיו","אני יודע"], y:"Let me know: ביטוי קבוע, ״תעדכן אותי, תגיד לי״. ״אני יודע״ הוא I know. משתמשים בו המון בעבודה ובמיילים, בסוף בקשה."},
+    {t:"letmake", e:"It makes me laugh.", o:["זה מצחיק אותי","זה גורם לי לצחוק על מישהו","אני אצחק על זה מחר"], y:"make + me + פועל: זה גורם לי לעשות את זה, כלומר זה מצחיק אותי. אין כאן ״על מישהו״, ואין עתיד."},
+    {t:"letmake", e:"They let us stay late.", o:["הם הרשו לנו להישאר עד מאוחר","הם הכריחו אותנו להישאר עד מאוחר","הם נשארו איתנו עד מאוחר"], y:"let + מי + בסיס: הרשו. ״הכריחו״ הוא They made us stay late, ו״נשארו איתנו״ הוא They stayed with us."}
+  ],
+  scene: {
+    who: "Lior · before his vacation",
+    intro: "ליאור, קולגה, יוצא מחר לחופשה ומעביר אליך את הלקוח שלו. ענה כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תעשה את זה שוב.",
+    after: "שים לב לתשובות לדוגמה: want + מי + to, ask או tell + מי + to, Let me + בסיס בלי to, ו־make + מי + בסיס.",
+    q: [
+      {e:"I'm leaving tomorrow. Can you take care of my client while I'm away?", h:"הסכם, ושאל מה הוא רוצה שתעשה.", m:"Sure. What do you want me to do?"},
+      {e:"Just answer his emails. And the design team will send you a file.", h:"שאל אם לבקש מהם לשלוח אותו גם אליו.", m:"Should I ask them to send it to you too?"},
+      {e:"No, I don't want them to send me anything. I'm on vacation!", h:"הצע להראות לו את התוכנית שלך לפני שהוא יוצא (Let me…).", m:"Of course. Let me show you my plan before you go."},
+      {e:"Great. Oh, and the boss told me something about Friday.", h:"שאל מה הבוסית אמרה לו לעשות.", m:"What did she tell you to do?"},
+      {e:"She wants us to finish the demo by Friday.", h:"אמור שזה קשה, כי הלקוח גרם לך לשנות הכול אתמול.", m:"That's hard. The client made me change everything yesterday."},
+      {e:"I know. Anything else you need from me?", h:"בקש ממנו לעדכן אותך אם הוא שומע משהו.", m:"Just let me know if you hear anything."}
+    ]
+  }
+});
+
+/* ---- content_u3f.js ---- */
+/* World 3, unit 6: what was done, not who did it. Passive in the present and past (is made, was built), and with will, have, modals and being (will be sent, has been fixed, can be done, is being repaired). */
+window.UNITS.push({
+  id: "u3f", world: 3, order: 6,
+  chapter: "עולם 3 · יום ראשון בעבודה",
+  title: "מה נעשה, ולא מי עשה",
+  story: "המערכת של לקוח חשוב נפלה בבוקר, ומר גרנט מתקשר, כועס. צריך להסביר מה קרה, מה כבר תוקן ומה ייעשה, בלי להאשים אף אחד. בסוף היחידה תדווח כמו איש מקצוע: The issue has been fixed. A new system will be installed.",
+  goals: [
+    "להגיד מה נעשה בלי להגיד מי: The house was built in 1920. My bike was stolen.",
+    "להשתמש בביטויים הקבועים: I was born… It's made in… What is this called?",
+    "לשאול ולשלול בסביל: Where was it made? The email wasn't sent.",
+    "לדווח על מה שכבר נעשה ומה ייעשה: The bug has been fixed. It will be sent tomorrow.",
+    "להגיד מה אפשר או חייבים לעשות: This can be done online. The form must be signed."
+  ],
+  coach: "World 3 (B1), unit 'Passive': be + past participle in the present (is / are made, cleaned, spoken, included, called) and past (was / were built, stolen, born, invited, cancelled, delayed), by + agent only when useful, questions and negatives with be (Where was it made? It wasn't sent), common fixed passives (I was born, It's called, It's made of / in, I was told, It's included, It's located); passive with other forms: will be + V3, has / have been + V3, can / must / should be + V3, is / are being + V3 (in progress); professional, non-blaming reports (The issue has been resolved; Mistakes were made; Your request will be handled). Typical Hebrew-speaker errors (Hebrew uses one-word nif'al / pu'al forms): 'The house built in 1920', 'I born in', 'My bike stole', 'was build', 'The email didn't sent', 'Where it was taken?', subjectless 'Speak English here', 'It will send tomorrow', 'The bug has fixed', 'Can do it online', 'The road is repairing', 'The form must sign'.",
+  ctx: window.FQ_CTX,
+  mission: "u3",
+  tools: [
+  {
+    id: "pas",
+    name: "סביל: It's made in…",
+    tag: "is made / was built / were invited",
+    goal: "להגיד מה נעשה, כשמי שעשה לא חשוב, לא ידוע, או ברור מעצמו.",
+    train: [["This phone","subj","מה"],["was","be","be בעבר"],["made","v3","צורה שלישית"],["in China","rest","השאר"]],
+    hint: ["חשוב מה נעשה, ולא מי? be + צורה שלישית (It was built in 1990)","הזמן עובר ל־be: is / are בהווה, was / were בעבר. הצורה השלישית לא משתנה","רוצים להגיד מי עשה? by בסוף: It was written by a student","שאלה: be קופץ (Where was it made?). שלילה: not אחרי be (It wasn't sent)"],
+    dis: ["did","does","make","from"],
+    chunks: [
+      {e:"It's made in …", h:"זה מיוצר ב…"},
+      {e:"It was built in …", h:"זה נבנה ב…"},
+      {e:"I was born in …", h:"נולדתי ב…"},
+      {e:"What is this called?", h:"איך קוראים לזה?"},
+      {e:"It was written by …", h:"זה נכתב על ידי …"},
+      {e:"I was told to …", h:"אמרו לי ל…"},
+      {e:"Is … included?", h:"… כלול?"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "סביל (passive): המשפט מתחיל במה שקרה לו משהו, ולא במי שעשה: This house was built in 1920. Coffee is grown in Brazil.",
+        "הדבר החשוב הוא הפעולה והתוצאה, לא מי עשה אותה."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§מה + am / is / are + V3 (הווה)",
+        "§מה + was / were + V3 (עבר)",
+        "be לוקח את הזמן ואת היחיד או הרבים, והצורה השלישית נשארת קבועה: is made, was made, were made."
+      ]},
+      {h:"מתי משתמשים", p:[
+        "כשמי שעשה לא ידוע: My bike was stolen.",
+        "כשהוא לא חשוב: The room is cleaned every day.",
+        "כשהוא ברור: He was arrested (ברור שעל ידי המשטרה).",
+        "בחדשות, בדיווחים, בהוראות ובמדע, הסביל נפוץ מאוד."
+      ]},
+      {h:"by: מי עשה", p:[
+        "The book was written by a teacher. The photo was taken by my son.",
+        "רק כשזה חשוב או מעניין. ברוב המשפטים בסביל אין by בכלל."
+      ]},
+      {h:"שאלה ושלילה", p:[
+        "be מתנהג כמו תמיד: קופץ בשאלה (Where was it made? Is breakfast included?), ומקבל not בשלילה (It wasn't sent).",
+        "בלי did ובלי does: did made ו־didn't sent שגויים."
+      ]},
+      {h:"ביטויים קבועים בסביל", p:[
+        "I was born in… · It's called… · It's made of wood · It's made in China · I was told… · We were invited… · It's included · It's located in…",
+        "את אלה כדאי ללמוד כגושים מוכנים."
+      ]},
+      {h:"״אומרים״, ״מדברים״", p:[
+        "בעברית ״מדברים פה אנגלית״ בלי נושא. באנגלית חייב נושא: English is spoken here, או They speak English here, או People speak English here."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית יש בניינים שעושים סביל במילה אחת: נבנה, נגנב, נכתב, נולד. באנגלית צריך שתי מילים: be + צורה שלישית.",
+        "לכן יוצא The house built in 1920 (בלי was), או I born in Jerusalem. ולפעמים יוצאת הצורה הלא נכונה: was build במקום was built."
+      ]}
+    ],
+    bridges: [
+      {h:"הבית נבנה ב־1920", e:"The house was built in 1920.", n:"was + V3"},
+      {h:"האופניים שלי נגנבו", e:"My bike was stolen.", n:"מי גנב? לא ידוע"},
+      {h:"זה מיוצר בסין", e:"It's made in China.", n:"is + V3"},
+      {h:"נולדתי בירושלים", e:"I was born in Jerusalem.", n:"תמיד was born"},
+      {h:"ארוחת בוקר כלולה?", e:"Is breakfast included?", n:"שאלה: is קופץ"},
+      {h:"הספר נכתב על ידי מורה", e:"The book was written by a teacher.", n:"by: מי עשה"}
+    ],
+    pairs: [
+      {a:["Someone stole my bike.","מישהו גנב לי את האופניים."], b:["My bike was stolen.","האופניים שלי נגנבו."], w:"פעיל: מתחילים במי שעשה. סביל: מתחילים במה שקרה לו."},
+      {a:["They clean the room every day.","מנקים את החדר כל יום."], b:["The room is cleaned every day.","החדר מנוקה כל יום."], w:"שני משפטים נכונים. הסביל שם במרכז את החדר."},
+      {a:["It was built in 1920.","זה נבנה ב־1920."], b:["It was built by my grandfather.","זה נבנה על ידי סבא שלי."], w:"by רק כשחשוב להגיד מי עשה."},
+      {a:["The email was sent.","המייל נשלח."], b:["The email wasn't sent.","המייל לא נשלח."], w:"שלילה: not אחרי was, בלי did."}
+    ],
+    examples: [
+      {e:"This phone was made in China.", h:"הטלפון הזה יוצר בסין.", c:"tech"},
+      {e:"The house was built in 1920.", h:"הבית נבנה ב־1920.", c:"home"},
+      {e:"My bike was stolen last night.", h:"האופניים שלי נגנבו אתמול בלילה.", c:"daily"},
+      {e:"I was born in Jerusalem.", h:"נולדתי בירושלים.", c:"home"},
+      {e:"Is breakfast included?", h:"ארוחת הבוקר כלולה?", c:"travel"},
+      {e:"English is spoken all over the world.", h:"מדברים אנגלית בכל העולם.", c:"learn"},
+      {e:"The meeting was cancelled.", h:"הישיבה בוטלה.", c:"work"},
+      {e:"The room is cleaned every day.", h:"החדר מנוקה כל יום.", c:"travel"},
+      {e:"The book was written by a teacher.", h:"הספר נכתב על ידי מורה.", c:"learn"},
+      {e:"What is this called in English?", h:"איך קוראים לזה באנגלית?", c:"learn"},
+      {e:"Coffee is grown in Brazil.", h:"מגדלים קפה בברזיל.", c:"food"},
+      {e:"We were invited to the wedding.", h:"הוזמנו לחתונה.", c:"friends"},
+      {e:"The email wasn't sent.", h:"המייל לא נשלח.", c:"tech"},
+      {e:"The bridge was closed for repairs.", h:"הגשר נסגר לתיקונים.", c:"travel"},
+      {e:"Where were these photos taken?", h:"איפה צולמו התמונות האלה?", c:"fun"},
+      {e:"The results are published every Monday.", h:"התוצאות מתפרסמות כל יום שני.", c:"work"},
+      {e:"I was told to wait here.", h:"אמרו לי לחכות פה.", c:"daily"},
+      {e:"The pizza was delivered late.", h:"הפיצה הגיעה באיחור.", c:"food"},
+      {e:"Our flight was delayed.", h:"הטיסה שלנו התעכבה.", c:"travel"},
+      {e:"The windows are opened every morning.", h:"פותחים את החלונות כל בוקר.", c:"home"},
+      {e:"He was hired last month.", h:"הוא התקבל לעבודה בחודש שעבר.", c:"work"},
+      {e:"This song was written in 1975.", h:"השיר הזה נכתב ב־1975.", c:"fun"},
+      {e:"The data is stored in the cloud.", h:"המידע נשמר בענן.", c:"tech"},
+      {e:"The thief was caught.", h:"הגנב נתפס.", c:"daily"},
+      {e:"Smoking isn't allowed here.", h:"אסור לעשן פה.", c:"daily"},
+      {e:"These cars are made in Germany.", h:"המכוניות האלה מיוצרות בגרמניה.", c:"tech"},
+      {e:"The decision was made yesterday.", h:"ההחלטה התקבלה אתמול.", c:"work"},
+      {e:"I wasn't invited.", h:"לא הזמינו אותי.", c:"feel"},
+      {e:"The bread is baked every morning.", h:"הלחם נאפה כל בוקר.", c:"food"},
+      {e:"Was the package delivered?", h:"החבילה נמסרה?", c:"home"},
+      {e:"She was given a prize.", h:"היא קיבלה פרס.", c:"learn", n:"בעברית ״קיבלה״, באנגלית ״ניתן לה״."},
+      {e:"The office is located in Tel Aviv.", h:"המשרד נמצא בתל אביב.", c:"work"}
+    ]
+  },
+  {
+    id: "pasm",
+    name: "סביל בכל הזמנים: will be, has been",
+    tag: "will be sent / has been fixed / can be done / is being repaired",
+    goal: "להגיד מה ייעשה, מה כבר נעשה, ומה אפשר או צריך לעשות, בלי להגיד מי.",
+    train: [["The bug","subj","מה"],["has been","have","have + been"],["fixed","v3","צורה שלישית"]],
+    hint: ["עתיד: will be + צורה שלישית (It will be sent tomorrow)","כבר נעשה, והתוצאה חשובה עכשיו: has / have been + צורה שלישית","אפשר, חייבים, כדאי: can / must / should be + צורה שלישית","קורה עכשיו, בתהליך: is / are being + צורה שלישית"],
+    dis: ["is","did","was","be"],
+    chunks: [
+      {e:"It will be done by …", h:"זה ייעשה עד …"},
+      {e:"It has been fixed.", h:"זה תוקן."},
+      {e:"It can be done.", h:"אפשר לעשות את זה."},
+      {e:"It must be signed.", h:"חייבים לחתום על זה."},
+      {e:"It's being repaired.", h:"זה בתיקון עכשיו."},
+      {e:"You'll be told.", h:"יודיעו לך."},
+      {e:"It should be checked.", h:"כדאי לבדוק את זה."}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "אותו סביל, בכל זמן ועם כל modal: be לוקח את הזמן, והצורה השלישית תמיד בסוף.",
+        "will be sent, has been fixed, can be done, is being repaired."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§will be + V3 (עתיד)",
+        "§has / have been + V3 (כבר נעשה)",
+        "§can / must / should be + V3",
+        "§is / are being + V3 (בתהליך, עכשיו)"
+      ]},
+      {h:"will be: עתיד", p:[
+        "It will be sent tomorrow (זה יישלח מחר). You'll be told (יודיעו לך). The winners will be announced on Friday."
+      ]},
+      {h:"has been: כבר נעשה", p:[
+        "The bug has been fixed (תוקן, ועכשיו זה עובד). Your order has been shipped.",
+        "בדיווחים בעבודה זה נפוץ מאוד: מה כבר נעשה, בלי להגיד מי ובלי להגיד מתי."
+      ]},
+      {h:"can, must, should", p:[
+        "This can be done online (אפשר). The form must be signed (חייבים). It should be checked again (כדאי). It can't be opened (אי אפשר).",
+        "אחרי can, must ו־should בא בסיס, ובסביל הבסיס הוא be."
+      ]},
+      {h:"being: בתהליך", p:[
+        "The road is being repaired (מתקנים את הכביש עכשיו). My car is being fixed.",
+        "בלי being (The road is repaired) זה מצב: הכביש כבר מתוקן."
+      ]},
+      {h:"בעבודה ובשירות לקוחות", p:[
+        "סביל נשמע מקצועי ולא מאשים: The issue has been resolved. Your request will be handled. Mistakes were made.",
+        "כשמשהו השתבש, הוא עוזר להתמקד בפתרון ולא באשמה."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "״אפשר לעשות את זה אונליין״ בעברית בלי נושא. באנגלית: This can be done online.",
+        "״זה יישלח מחר״ הוא מילה אחת בעברית, ובאנגלית שלוש: will be sent. לכן יוצא It will send, שפירושו ״זה ישלח משהו״."
+      ]}
+    ],
+    bridges: [
+      {h:"זה יישלח מחר", e:"It will be sent tomorrow.", n:"will be + V3"},
+      {h:"הבאג תוקן", e:"The bug has been fixed.", n:"has been + V3"},
+      {h:"אפשר לעשות את זה אונליין", e:"This can be done online.", n:"can be + V3"},
+      {h:"חייבים לחתום על הטופס", e:"The form must be signed.", n:"must be + V3"},
+      {h:"מתקנים את הכביש", e:"The road is being repaired.", n:"is being + V3"},
+      {h:"יודיעו לך", e:"You'll be told.", n:"will be told"}
+    ],
+    pairs: [
+      {a:["It was fixed yesterday.","זה תוקן אתמול."], b:["It has been fixed.","זה תוקן (ועכשיו עובד)."], w:"was: עם זמן בעבר. has been: חדשות, והתוצאה עכשיו."},
+      {a:["They will send it.","הם ישלחו את זה."], b:["It will be sent.","זה יישלח."], w:"פעיל: מי שולח. סביל: מה יישלח."},
+      {a:["The road is repaired.","הכביש מתוקן (מצב)."], b:["The road is being repaired.","הכביש בתיקון עכשיו."], w:"being: בתהליך, ממש עכשיו."},
+      {a:["It can be done.","אפשר לעשות את זה."], b:["It must be done.","חייבים לעשות את זה."], w:"modal + be + V3: אפשרות, חובה או עצה."}
+    ],
+    examples: [
+      {e:"It will be sent tomorrow.", h:"זה יישלח מחר.", c:"work"},
+      {e:"The bug has been fixed.", h:"הבאג תוקן.", c:"tech"},
+      {e:"This can be done online.", h:"אפשר לעשות את זה אונליין.", c:"tech"},
+      {e:"The form must be signed.", h:"חייבים לחתום על הטופס.", c:"work"},
+      {e:"The road is being repaired.", h:"מתקנים את הכביש.", c:"travel"},
+      {e:"You'll be told when it's ready.", h:"יודיעו לך כשזה יהיה מוכן.", c:"daily"},
+      {e:"Your order has been shipped.", h:"ההזמנה שלך נשלחה.", c:"tech"},
+      {e:"The winners will be announced on Friday.", h:"הזוכים יוכרזו ביום שישי.", c:"fun"},
+      {e:"This should be checked again.", h:"כדאי לבדוק את זה שוב.", c:"work"},
+      {e:"My car is being fixed.", h:"הרכב שלי בתיקון.", c:"daily"},
+      {e:"All the tickets have been sold.", h:"כל הכרטיסים נמכרו.", c:"fun"},
+      {e:"The meeting has been moved to Thursday.", h:"הישיבה הועברה ליום חמישי.", c:"work"},
+      {e:"Dinner will be served at eight.", h:"ארוחת הערב תוגש בשמונה.", c:"food"},
+      {e:"It can't be opened without a password.", h:"אי אפשר לפתוח את זה בלי סיסמה.", c:"tech"},
+      {e:"The house is being painted.", h:"צובעים את הבית.", c:"home"},
+      {e:"New rules will be introduced next year.", h:"כללים חדשים ייכנסו בשנה הבאה.", c:"learn"},
+      {e:"Has the problem been solved?", h:"הבעיה נפתרה?", c:"work"},
+      {e:"The kids must be picked up by four.", h:"חייבים לאסוף את הילדים עד ארבע.", c:"home"},
+      {e:"Your request will be handled soon.", h:"הבקשה שלך תטופל בקרוב.", c:"work"},
+      {e:"Mistakes have been made.", h:"נעשו טעויות.", c:"work", n:"דרך מקצועית לקבל אחריות בלי להאשים."},
+      {e:"The rooms are being cleaned now.", h:"מנקים את החדרים עכשיו.", c:"travel"},
+      {e:"Phones must be turned off during the show.", h:"חייבים לכבות טלפונים במהלך ההופעה.", c:"fun"},
+      {e:"The results will be published online.", h:"התוצאות יפורסמו באינטרנט.", c:"learn"},
+      {e:"This dish should be eaten hot.", h:"כדאי לאכול את המנה הזאת חמה.", c:"food"},
+      {e:"The new office will be opened in May.", h:"המשרד החדש ייפתח במאי.", c:"work"},
+      {e:"I've been invited to speak at the conference.", h:"הזמינו אותי לדבר בכנס.", c:"learn"},
+      {e:"It can be done in two hours.", h:"אפשר לעשות את זה בשעתיים.", c:"work"},
+      {e:"The flight has been cancelled.", h:"הטיסה בוטלה.", c:"travel"},
+      {e:"The data will be deleted after 30 days.", h:"המידע יימחק אחרי 30 יום.", c:"tech"},
+      {e:"Nothing has been decided yet.", h:"עוד לא הוחלט כלום.", c:"work"},
+      {e:"Children must be accompanied by an adult.", h:"ילדים חייבים להיות בליווי מבוגר.", c:"fun"},
+      {e:"The documents have been signed.", h:"המסמכים נחתמו.", c:"work"}
+    ]
+  }
+  ],
+  traps: [
+    {t:"pas", h:"הבית נבנה ב־1920.", w:"The house built in 1920.", o:["The house was built in 1920.","The house built in 1920.","The house was build in 1920."],
+     y:"סביל צריך שני חלקים: be + צורה שלישית: was built. בעברית ״נבנה״ היא מילה אחת, ולכן שוכחים את was. build בבסיס אחרי was שגוי: צריך את הצורה השלישית, built."},
+    {t:"pas", h:"נולדתי בירושלים.", w:"I born in Jerusalem.", o:["I was born in Jerusalem.","I born in Jerusalem.","I am born in Jerusalem."],
+     y:"״נולדתי״ באנגלית בסביל: I was born. בלי was המשפט חסר. am born בהווה לא מתאים לאירוע שכבר קרה; הוא מתאים רק לעובדה כללית (Babies are born every minute)."},
+    {t:"pas", h:"האופניים שלי נגנבו.", w:"My bike stole.", o:["My bike was stolen.","My bike stole.","My bike was stole."],
+     y:"האופניים לא גנבו, גנבו אותם: was stolen (be + צורה שלישית). My bike stole אומר שהאופניים גנבו משהו. stole היא הצורה השנייה, ואחרי was באה השלישית: stolen."},
+    {t:"pas", h:"המייל לא נשלח.", w:"The email didn't sent.", o:["The email wasn't sent.","The email didn't sent.","The email not sent."],
+     y:"שלילה בסביל: not אחרי be: wasn't sent. did לא בא עם הצורה השלישית, ולכן didn't sent שגוי. בלי be (The email not sent) המשפט חסר פועל."},
+    {t:"pas", h:"איפה זה צולם?", w:"Where it was taken?", o:["Where was it taken?","Where it was taken?","Where did it taken?"],
+     y:"בשאלה be קופץ לפני מה שקרה לו: Where was it taken? בעברית הסדר לא משתנה, ולכן יוצא Where it was taken. did לא בא עם סביל, ו־did + taken שגוי."},
+    {t:"pas", h:"מדברים פה אנגלית.", w:"Speak English here.", o:["English is spoken here.","Speak English here.","Is spoken English here."],
+     y:"באנגלית חייב נושא. ״מדברים פה אנגלית״: English is spoken here (סביל), או They speak English here. Speak English here הוא ציווי (תדבר!). Is spoken English שם את be במקום הלא נכון."},
+    {t:"pasm", h:"זה יישלח מחר.", w:"It will send tomorrow.", o:["It will be sent tomorrow.","It will send tomorrow.","It will sent tomorrow."],
+     y:"סביל בעתיד: will be + צורה שלישית: will be sent. It will send אומר שזה ישלח משהו. אחרי will בא בסיס, ולכן will sent שגוי, וצריך be באמצע."},
+    {t:"pasm", h:"הבאג תוקן.", w:"The bug has fixed.", o:["The bug has been fixed.","The bug has fixed.","The bug has be fixed."],
+     y:"סביל עם have: has been + צורה שלישית: has been fixed. The bug has fixed אומר שהבאג תיקן משהו. אחרי has באה הצורה השלישית של be, שהיא been, ולא be."},
+    {t:"pasm", h:"אפשר לעשות את זה אונליין.", w:"Can do it online.", o:["It can be done online.","Can do it online.","It can done online."],
+     y:"באנגלית חייב נושא, ו״אפשר לעשות את זה״ הוא סביל עם can: It can be done online. Can do it online חסר נושא. can done חסר את be: אחרי can בא בסיס, וכאן הבסיס הוא be."},
+    {t:"pasm", h:"מתקנים את הכביש עכשיו.", w:"The road is repairing now.", o:["The road is being repaired now.","The road is repairing now.","The road is repaired being now."],
+     y:"סביל בתהליך: is being + צורה שלישית: is being repaired. The road is repairing אומר שהכביש מתקן משהו. being בא לפני הצורה השלישית, לא אחריה."},
+    {t:"pasm", h:"חייבים לחתום על הטופס.", w:"The form must sign.", o:["The form must be signed.","The form must sign.","The form must signed."],
+     y:"חובה בסביל: must be + צורה שלישית: must be signed. The form must sign אומר שהטופס חייב לחתום. אחרי must בא בסיס, ולכן צריך be לפני signed."},
+    {t:"pasm", h:"עוד לא הוחלט כלום.", w:"Nothing has decided yet.", o:["Nothing has been decided yet.","Nothing has decided yet.","Nothing was decided yet."],
+     y:"סביל עם have: has been decided. Nothing has decided אומר שה״כלום״ החליט. yet מתחבר בדרך כלל ל־have, ולכן was decided yet פחות טבעי."}
+  ],
+  choose: [
+    {t:"pas", s:"This phone was ___ in China.", o:["made","make","making"], y:"התשובה: made. סביל: was + צורה שלישית. make הוא הבסיס, ו־was making פירושו ״היה באמצע לייצר״, בפעיל."},
+    {t:"pas", s:"I ___ born in 1990.", o:["was","am","did"], y:"התשובה: was. ״נולדתי״: I was born. am born לא מתאים לאירוע שכבר קרה, ו־did לא בא עם born. born תמיד בא אחרי was או were."},
+    {t:"pas", s:"Breakfast ___ included in the price.", o:["is","does","has"], y:"התשובה: is. סביל בהווה: is + צורה שלישית. does ו־has לא בונים כאן סביל (has included פירושו ״כלל״, בפעיל)."},
+    {t:"pas", s:"The book was written ___ a teacher.", o:["by","from","of"], y:"התשובה: by. מי שעשה, בסביל, בא אחרי by. from ו־of לא מתאימים, גם אם בעברית אומרים ״על ידי״ או ״מ…״."},
+    {t:"pas", s:"Where ___ these photos taken?", o:["were","did","was"], y:"התשובה: were. photos ברבים, ובעבר: were. did לא בא עם סביל, ו־was מתאים ליחיד. גם בשאלה, be קופץ לפני מה שקרה לו."},
+    {t:"pas", s:"The email ___ sent. Can you check?", o:["wasn't","didn't","not"], y:"התשובה: wasn't. שלילה בסביל: not אחרי be. didn't לא בא עם צורה שלישית, ו־not לבד צריך be לפניו."},
+    {t:"pas", s:"What is this ___ in English?", o:["called","call","calling"], y:"התשובה: called. ״איך קוראים לזה?״: What is this called? (סביל). call ו־calling לא בונים את המשמעות הזאת."},
+    {t:"pasm", s:"It will be ___ tomorrow.", o:["sent","send","sending"], y:"התשובה: sent. סביל בעתיד: will be + צורה שלישית. send הוא בסיס, ו־will be sending פירושו ״יהיה באמצע לשלוח״, בפעיל."},
+    {t:"pasm", s:"The bug has ___ fixed.", o:["been","be","being"], y:"התשובה: been. סביל עם have: has been + צורה שלישית. אחרי has באה הצורה השלישית של be, been."},
+    {t:"pasm", s:"This form must be ___.", o:["signed","sign","signing"], y:"התשובה: signed. must be + צורה שלישית. sign ו־signing לא בונים סביל אחרי be. הצורה השלישית signed לא משתנה בשום זמן."},
+    {t:"pasm", s:"The road is ___ repaired.", o:["being","been","be"], y:"התשובה: being. בתהליך עכשיו: is being + צורה שלישית. is been ו־is be שגויים. בלי being זה מצב: is repaired = כבר מתוקן."},
+    {t:"pasm", s:"It ___ be done online.", o:["can","is","has"], y:"התשובה: can. אפשרות בסביל: can be + צורה שלישית. is be ו־has be שגויים: אחרי is ו־has לא בא be בבסיס."},
+    {t:"pasm", s:"___ the problem been solved?", o:["Has","Did","Is"], y:"התשובה: Has. שאלה עם has been: has קופץ לפני מה שקרה לו. Did ו־Is לא באים עם been. בתשובה קצרה: Yes, it has."},
+    {t:"pasm", s:"Dinner will ___ served at eight.", o:["be","been","being"], y:"התשובה: be. אחרי will בא בסיס, ובסביל זה be: will be served. been ו־being לא באים אחרי will כאן."}
+  ],
+  meaning: [
+    {t:"pas", e:"My bike was stolen.", o:["גנבו לי את האופניים","האופניים שלי גנבו משהו","גנבתי אופניים"], y:"was + צורה שלישית: משהו קרה לאופניים, ולא ידוע מי. ״האופניים גנבו״ הוא My bike stole, וזה לא הגיוני."},
+    {t:"pas", e:"English is spoken here.", o:["מדברים פה אנגלית","אנגלית מדברת פה","תדבר פה אנגלית"], y:"סביל בהווה: is spoken = מדברים, בלי להגיד מי. ״תדבר אנגלית״ הוא ציווי: Speak English. אפשר גם They speak English here."},
+    {t:"pas", e:"The book was written by a teacher.", o:["מורה כתב את הספר","הספר כתב על מורה","מורה כותב ספר"], y:"by בסביל מגלה מי עשה: מורה. ״כתב על מורה״ הוא about a teacher, ו״כותב״ הוא בהווה. בלי by, לא יודעים מי כתב."},
+    {t:"pas", e:"We were invited to the wedding.", o:["הזמינו אותנו לחתונה","הזמנו אנשים לחתונה","הלכנו לחתונה"], y:"were + צורה שלישית: מישהו הזמין אותנו. ״הזמנו אנשים״ הוא We invited people, בפעיל. בעברית ״הוזמנו״, מילה אחת."},
+    {t:"pasm", e:"The bug has been fixed.", o:["הבאג תוקן (ועכשיו זה עובד)","הבאג תיקן משהו","יתקנו את הבאג"], y:"has been + צורה שלישית: נעשה, והתוצאה חשובה עכשיו. ״יתקנו״ הוא will be fixed, בעתיד. ככה מדווחים בעבודה על מה שכבר נעשה."},
+    {t:"pasm", e:"You'll be told.", o:["יודיעו לך","תגיד להם","סיפרו לך"], y:"will be told: מישהו יגיד לך בעתיד. ״תגיד להם״ הוא You'll tell them, ו״סיפרו לך״ הוא You were told."},
+    {t:"pasm", e:"It can be done in two hours.", o:["אפשר לעשות את זה בשעתיים","זה נעשה בשעתיים","הוא יכול לעשות את זה בשעתיים"], y:"can be + צורה שלישית: אפשרות, בלי להגיד מי. ״הוא יכול לעשות״ הוא He can do it, בפעיל. בעברית ״אפשר״ בלי נושא, ובאנגלית It can be done."},
+    {t:"pasm", e:"The road is being repaired.", o:["מתקנים את הכביש עכשיו","הכביש מתוקן כבר","הכביש מתקן משהו"], y:"is being + צורה שלישית: בתהליך, ממש עכשיו. ״מתוקן כבר״ הוא has been repaired. בעברית ״מתקנים״ בלי נושא."}
+  ],
+  scene: {
+    who: "Mr. Grant · an angry client",
+    intro: "מר גרנט, לקוח, מתקשר כי המערכת שלו לא עבדה בבוקר. הסבר מה קרה ומה כבר נעשה, בלי להאשים אף אחד. ענה כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תעשה את זה שוב.",
+    after: "שים לב לתשובות לדוגמה: was / were + צורה שלישית למה שקרה, has been לחדשות, will be לעתיד, ו־can be לאפשרות. כך מדווחים בלי להאשים.",
+    q: [
+      {e:"Your system was down all morning! What happened?", h:"הסבר שהשרת ניזוק בלילה (was damaged).", m:"I'm sorry. The server was damaged during the night."},
+      {e:"Was any of our data lost?", h:"הרגע אותו: שום מידע לא אבד.", m:"No, nothing was lost. All your data is safe."},
+      {e:"Is it working now?", h:"אמור שהבעיה תוקנה.", m:"Yes, the problem has been fixed."},
+      {e:"How can I be sure it won't happen again?", h:"אמור שמערכת גיבוי חדשה תותקן בשבוע הבא.", m:"A new backup system will be installed next week."},
+      {e:"And what about the reports we needed today?", h:"אמור שאפשר לשלוח אותם תוך שעה.", m:"They can be sent within an hour."},
+      {e:"Okay. Please keep me updated.", h:"הבטח שיעדכנו אותו בכל שלב (You'll be updated).", m:"Of course. You'll be updated at every step."}
+    ]
+  }
+});
+
+/* ---- content_u3g.js ---- */
+/* World 3, unit 7: joining sentences. Relative clauses (who, which, that, where, whose; dropping that; preposition at the end) and connectors (because / because of, so, but, although, even though, however, to / so that, while). */
+window.UNITS.push({
+  id: "u3g", world: 3, order: 7,
+  chapter: "עולם 3 · יום ראשון בעבודה",
+  title: "לחבר משפטים",
+  story: "ערב מקצועי אחרי העבודה. שרה, מפתחת מחברה אחרת, שואלת על החברה שלך, על מה שאתה עושה ולמה עברת מהוראה לטכנולוגיה. בסוף היחידה תדבר ברצף: תתאר אנשים ודברים בתוך המשפט, ותחבר סיבה, תוצאה, ניגוד ומטרה, במקום שורה של משפטים קצרים.",
+  goals: [
+    "לתאר אדם, דבר או מקום בתוך המשפט: a friend who lives in Berlin, the app I use, the city where I was born",
+    "להשאיר את מילת היחס בסוף: the people I work with",
+    "לתת סיבה ותוצאה: because, because of, so",
+    "להגיד ניגוד: but, although, even though, however",
+    "להגיד מטרה: to + פועל, so that + משפט"
+  ],
+  coach: "World 3 (B1), unit 'Joining sentences': defining relative clauses with who (people), which (things), that (both, common in speech), where (places), whose (possession), no repeated pronoun inside the clause (the app that I use, not …use it), dropping that / who when it is the object (the movie I saw), preposition at the end (the people I work with), what = the thing that (I need what you have), commas for extra information (My brother, who lives in London, …); connectors: because + clause vs because of + noun, so for results, but, although / even though without but, however at the start of a new sentence with a comma, to + infinitive and so that + clause for purpose (not for to), while for time and contrast, That's why. Typical Hebrew-speaker errors: 'a friend which', 'the thing what', 'the app that I use it', 'the man who he lives', 'the city which I was born', 'the people with who I work them', 'Although…, but…', 'because the rain', 'I came for to help', 'because of I want', 'however' joining two clauses with a comma.",
+  ctx: window.FQ_CTX,
+  mission: "u3",
+  tools: [
+  {
+    id: "rel",
+    name: "ש…: who, which, that, where",
+    tag: "the man who… / the app that… / the city where…",
+    goal: "לחבר תיאור לאדם, לדבר או למקום, במקום שני משפטים קצרים.",
+    train: [["I have","rest","השאר"],["a friend","rest","על מי"],["who","q","ש…"],["lives","v","פועל"],["in Berlin","rest","השאר"]],
+    hint: ["ש… על אדם? who (או that): the woman who called","ש… על דבר? which או that: the app that I use","ש… על מקום? where: the city where I was born","אחרי who, which או that לא חוזרים על he, it או them: the app that I use (בלי it)"],
+    dis: ["what","he","it","which"],
+    chunks: [
+      {e:"someone who …", h:"מישהו ש…"},
+      {e:"something that …", h:"משהו ש…"},
+      {e:"the place where …", h:"המקום שבו …"},
+      {e:"the one that …", h:"זה ש…"},
+      {e:"the reason why …", h:"הסיבה ש…"},
+      {e:"a friend whose …", h:"חבר ש… שלו"},
+      {e:"the people I work with", h:"האנשים שאני עובד איתם"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "״ש…״ שמחבר תיאור לשם שלפניו: I have a friend who lives in Berlin (יש לי חבר שגר בברלין).",
+        "במקום שני משפטים קצרים (I have a friend. He lives in Berlin.) יוצא משפט אחד רציף."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§אדם + who + פועל",
+        "§דבר + which / that + פועל",
+        "§מקום + where + מי + פועל",
+        "who לאנשים, which לדברים, that לשניהם (ובדיבור הוא הכי נפוץ)."
+      ]},
+      {h:"לא חוזרים על הנושא", p:[
+        "who, which ו־that כבר מחליפים את he, it או them, ולכן לא חוזרים עליהם: the man who lives here, ולא the man who he lives here.",
+        "the app that I use, ולא the app that I use it. בעברית ״האפליקציה שאני משתמש בה״ יש ״בה״, ובאנגלית אין."
+      ]},
+      {h:"מתי אפשר לוותר על that", p:[
+        "כשאחרי ״ש…״ בא נושא אחר (I, you, we…), אפשר לוותר: the movie (that) I saw, the people (who) I work with.",
+        "כשה״ש…״ הוא מי שעושה, חובה להשאיר: the man who called, ולא the man called."
+      ]},
+      {h:"where, when ו־why", p:[
+        "the city where I was born (שבה). the day (when) we met (שבו). the reason (why) I left (הסיבה ש…)."
+      ]},
+      {h:"מילת היחס בסוף", p:[
+        "באנגלית מדוברת מילת היחס עוברת לסוף: the people I work with (האנשים שאני עובד איתם), the house I grew up in (הבית שגדלתי בו).",
+        "with whom I work נכון, אבל רשמי מאוד."
+      ]},
+      {h:"whose ו־what", p:[
+        "whose = ש… שלו / שלה: a friend whose wife is a doctor (חבר שאשתו רופאה).",
+        "what = ״מה ש…״, בלי שם לפניו: I need what you have. אחרי שם לא בא what: the thing that you have."
+      ]},
+      {h:"פסיקים: מידע נוסף", p:[
+        "My brother, who lives in London, is a doctor: עם פסיקים, זה מידע נוסף (יש לי אח אחד, ואגב הוא גר בלונדון).",
+        "במשפט עם פסיקים לא משתמשים ב־that, ואי אפשר לוותר על who או which."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית ״ש״ אחת לכל דבר, ולכן מתבלבלים: a friend which, the book who, או the thing what.",
+        "ובעברית חוזרים על הכינוי (״שאני משתמש בה״, ״שאני עובד איתם״), ולכן יוצא the app that I use it."
+      ]}
+    ],
+    bridges: [
+      {h:"יש לי חבר שגר בברלין", e:"I have a friend who lives in Berlin.", n:"who: אדם"},
+      {h:"זו האפליקציה שאני משתמש בה", e:"This is the app I use.", n:"בלי that ובלי it"},
+      {h:"העיר שבה נולדתי", e:"the city where I was born", n:"where: מקום"},
+      {h:"האישה שהתקשרה אתמול", e:"the woman who called yesterday", n:"who חובה: היא התקשרה"},
+      {h:"האנשים שאני עובד איתם", e:"the people I work with", n:"with בסוף"},
+      {h:"חבר שאשתו רופאה", e:"a friend whose wife is a doctor", n:"whose = ש… שלו"}
+    ],
+    pairs: [
+      {a:["the man who called","האיש שהתקשר"], b:["the man (who) I called","האיש שהתקשרתי אליו"], w:"כש־who הוא מי שעשה, הוא חובה. כשיש אחריו נושא אחר (I), אפשר לוותר עליו."},
+      {a:["a friend who lives in Berlin","חבר שגר בברלין"], b:["a city where I lived","עיר שגרתי בה"], w:"who לאנשים, where למקום (״שבו״)."},
+      {a:["I need a phone that works.","אני צריך טלפון שעובד."], b:["I need what you have.","אני צריך את מה שיש לך."], w:"that אחרי שם. what בלי שם לפניו: ״מה ש…״."},
+      {a:["My brother who lives in London is a doctor.","האח שלי שגר בלונדון רופא (יש לי עוד אחים)."], b:["My brother, who lives in London, is a doctor.","אחי, שגר בלונדון, רופא (מידע נוסף)."], w:"בלי פסיקים: מזהה איזה אח. עם פסיקים: מידע נוסף, ובלי that."}
+    ],
+    examples: [
+      {e:"I have a friend who lives in Berlin.", h:"יש לי חבר שגר בברלין.", c:"friends"},
+      {e:"This is the app I use every day.", h:"זו האפליקציה שאני משתמש בה כל יום.", c:"tech"},
+      {e:"That's the city where I was born.", h:"זו העיר שבה נולדתי.", c:"home"},
+      {e:"The woman who called yesterday is my boss.", h:"האישה שהתקשרה אתמול היא הבוסית שלי.", c:"work"},
+      {e:"I need a phone that works.", h:"אני צריך טלפון שעובד.", c:"tech"},
+      {e:"The people I work with are great.", h:"האנשים שאני עובד איתם נהדרים.", c:"work"},
+      {e:"Do you know a place where we can talk?", h:"אתה מכיר מקום שבו נוכל לדבר?", c:"friends"},
+      {e:"This is the book I told you about.", h:"זה הספר שסיפרתי לך עליו.", c:"learn"},
+      {e:"He's the guy who fixed my car.", h:"הוא הבחור שתיקן לי את הרכב.", c:"daily"},
+      {e:"I found the keys that I lost.", h:"מצאתי את המפתחות שאיבדתי.", c:"home"},
+      {e:"The restaurant where we met has closed.", h:"המסעדה שבה נפגשנו נסגרה.", c:"food"},
+      {e:"She's someone who always helps.", h:"היא מישהי שתמיד עוזרת.", c:"feel"},
+      {e:"Is this the bus that goes to the airport?", h:"זה האוטובוס שנוסע לשדה התעופה?", c:"travel"},
+      {e:"The movie we saw last night was amazing.", h:"הסרט שראינו אתמול בערב היה מדהים.", c:"fun"},
+      {e:"I have a friend whose wife is a doctor.", h:"יש לי חבר שאשתו רופאה.", c:"friends"},
+      {e:"The house I grew up in was small.", h:"הבית שגדלתי בו היה קטן.", c:"home"},
+      {e:"That's the reason why I left.", h:"זו הסיבה שעזבתי.", c:"feel"},
+      {e:"Students who study every day improve faster.", h:"תלמידים שלומדים כל יום משתפרים מהר יותר.", c:"learn"},
+      {e:"This is the hotel where we stayed.", h:"זה המלון שבו התארחנו.", c:"travel"},
+      {e:"The code that you wrote works perfectly.", h:"הקוד שכתבת עובד מצוין.", c:"tech"},
+      {e:"The dish I ordered was cold.", h:"המנה שהזמנתי הייתה קרה.", c:"food"},
+      {e:"Anyone who wants to come is welcome.", h:"כל מי שרוצה לבוא מוזמן.", c:"friends"},
+      {e:"I remember the day we met.", h:"אני זוכר את היום שבו נפגשנו.", c:"feel"},
+      {e:"We need someone who speaks Spanish.", h:"אנחנו צריכים מישהו שמדבר ספרדית.", c:"work"},
+      {e:"The town where my parents live is very quiet.", h:"העיירה שבה ההורים שלי גרים שקטה מאוד.", c:"home"},
+      {e:"What's the name of the song that's playing?", h:"מה השם של השיר שמתנגן?", c:"fun"},
+      {e:"The teacher who taught me English was amazing.", h:"המורה שלימדה אותי אנגלית הייתה מדהימה.", c:"learn"},
+      {e:"The things I need are in my bag.", h:"הדברים שאני צריך נמצאים בתיק.", c:"daily"},
+      {e:"Is there anything I can do for you?", h:"יש משהו שאני יכול לעשות בשבילך?", c:"feel"},
+      {e:"The company I work for makes software.", h:"החברה שאני עובד בה מפתחת תוכנה.", c:"work"},
+      {e:"I like people who are honest.", h:"אני אוהב אנשים שהם כנים.", c:"friends"},
+      {e:"The café where I work has the best coffee.", h:"בבית הקפה שבו אני עובד יש את הקפה הכי טוב.", c:"food"}
+    ]
+  },
+  {
+    id: "conn",
+    name: "לחבר: because, so, although",
+    tag: "because / so / but / although / however / to / so that",
+    goal: "לחבר שני רעיונות: סיבה, תוצאה, ניגוד ומטרה, כדי לדבר ברצף.",
+    train: [["I stayed home","rest","משפט 1"],["because","q","כי"],["I was sick","rest","משפט 2"]],
+    hint: ["סיבה (כי)? because + משפט. בגלל + שם? because of","תוצאה (אז, ולכן)? so + משפט","ניגוד: but באמצע. although או even though = ״למרות ש…״, ובלי but אחריו","מטרה (כדי)? to + פועל, או so that + משפט. לא for to"],
+    dis: ["but","for","then","of"],
+    chunks: [
+      {e:"… because …", h:"… כי …"},
+      {e:"because of …", h:"בגלל …"},
+      {e:"…, so …", h:"…, אז / ולכן …"},
+      {e:"Although …, …", h:"למרות ש…, …"},
+      {e:"even though …", h:"אפילו ש…, למרות ש…"},
+      {e:"However, …", h:"עם זאת, …"},
+      {e:"… so that …", h:"… כדי ש…"},
+      {e:"That's why …", h:"בגלל זה …"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "מילים שמחברות שני רעיונות: סיבה, תוצאה, ניגוד או מטרה.",
+        "הן מה שהופך רשימה של משפטים קצרים לדיבור רציף ובוגר."
+      ]},
+      {h:"סיבה: because", p:[
+        "§because + משפט (נושא + פועל)",
+        "§because of + שם",
+        "I stayed home because I was sick. The flight was delayed because of the weather.",
+        "אפשר גם בתחילת המשפט: Because it was late, we took a taxi."
+      ]},
+      {h:"תוצאה: so", p:[
+        "§משפט, so + משפט",
+        "I was sick, so I stayed home. That's why… = בגלל זה.",
+        "so הפוך מ־because: because בא לפני הסיבה, so בא לפני התוצאה."
+      ]},
+      {h:"ניגוד: but, although, even though", p:[
+        "but באמצע: It's small, but it's cozy.",
+        "although = ״למרות ש…״: Although it was cold, we went out. אחרי although לא בא but.",
+        "even though חזק יותר: Even though he's busy, he always answers."
+      ]},
+      {h:"however", p:[
+        "however = ״עם זאת״. הוא מתחיל משפט חדש, עם נקודה לפניו ופסיק אחריו: The plan is good. However, it's expensive.",
+        "מתאים לכתיבה ולמצגות. בדיבור יומיומי but נפוץ יותר."
+      ]},
+      {h:"מטרה: to, so that", p:[
+        "§to + פועל בבסיס (כשאותו אדם עושה)",
+        "§so that + משפט (כשמישהו אחר, או עם can / could)",
+        "I came to help. I'll send it now so that you can read it tonight. לא for to help."
+      ]},
+      {h:"while", p:[
+        "while = בזמן ש…: While I was cooking, the phone rang.",
+        "וגם ״ואילו״: I like tea, while my wife likes coffee."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "״למרות ש… אבל…״ נשמע טבעי בעברית, ולכן יוצא Although…, but…",
+        "״כדי ל…״ מתורגם ל־for to, ו״בגלל הגשם״ ל־because the rain, בלי of."
+      ]}
+    ],
+    bridges: [
+      {h:"נשארתי בבית כי הייתי חולה", e:"I stayed home because I was sick.", n:"because + משפט"},
+      {h:"הייתי עייף, אז הלכתי לישון", e:"I was tired, so I went to sleep.", n:"so לפני התוצאה"},
+      {h:"למרות שהיה קר, יצאנו", e:"Although it was cold, we went out.", n:"בלי but"},
+      {h:"בגלל הגשם", e:"because of the rain", n:"because of + שם"},
+      {h:"באתי כדי לעזור", e:"I came to help.", n:"to + פועל"},
+      {h:"הרעיון טוב. עם זאת, הוא יקר", e:"The idea is good. However, it's expensive.", n:"However, בתחילת משפט"}
+    ],
+    pairs: [
+      {a:["I stayed home because I was sick.","נשארתי בבית כי הייתי חולה."], b:["I was sick, so I stayed home.","הייתי חולה, אז נשארתי בבית."], w:"because לפני הסיבה. so לפני התוצאה."},
+      {a:["because it rained","כי ירד גשם"], b:["because of the rain","בגלל הגשם"], w:"because + משפט. because of + שם."},
+      {a:["It's small, but it's cozy.","היא קטנה, אבל נעימה."], b:["Although it's small, it's cozy.","למרות שהיא קטנה, היא נעימה."], w:"but באמצע. although בהתחלה, ובלי but."},
+      {a:["I came to help.","באתי כדי לעזור."], b:["I came so that you could rest.","באתי כדי שתוכל לנוח."], w:"to + פועל: אותו אדם. so that + משפט: מישהו אחר."}
+    ],
+    examples: [
+      {e:"I stayed home because I was sick.", h:"נשארתי בבית כי הייתי חולה.", c:"feel"},
+      {e:"I was tired, so I went to bed early.", h:"הייתי עייף, אז הלכתי לישון מוקדם.", c:"daily"},
+      {e:"Although it was cold, we went to the beach.", h:"למרות שהיה קר, הלכנו לים.", c:"fun"},
+      {e:"The flight was delayed because of the weather.", h:"הטיסה התעכבה בגלל מזג האוויר.", c:"travel"},
+      {e:"It's small, but it's very cozy.", h:"היא קטנה, אבל נעימה מאוד.", c:"home"},
+      {e:"I came early to help you.", h:"באתי מוקדם כדי לעזור לך.", c:"friends"},
+      {e:"The plan is good. However, it's too expensive.", h:"התוכנית טובה. עם זאת, היא יקרה מדי.", c:"work"},
+      {e:"Even though he's busy, he always answers.", h:"למרות שהוא עסוק, הוא תמיד עונה.", c:"work"},
+      {e:"I'm learning English because I want a better job.", h:"אני לומד אנגלית כי אני רוצה עבודה טובה יותר.", c:"learn"},
+      {e:"It was late, so we took a taxi.", h:"היה מאוחר, אז לקחנו מונית.", c:"travel"},
+      {e:"I'll send it now so that you can read it tonight.", h:"אשלח את זה עכשיו כדי שתוכל לקרוא הערב.", c:"work"},
+      {e:"She likes tea, while her husband likes coffee.", h:"היא אוהבת תה, ואילו בעלה אוהב קפה.", c:"food"},
+      {e:"We didn't go out because it was raining.", h:"לא יצאנו כי ירד גשם.", c:"daily"},
+      {e:"I saved money so I could travel.", h:"חסכתי כסף כדי שאוכל לטייל.", c:"travel"},
+      {e:"That's why I'm here.", h:"בגלל זה אני פה.", c:"feel"},
+      {e:"The app is free, but it has ads.", h:"האפליקציה חינמית, אבל יש בה פרסומות.", c:"tech"},
+      {e:"Although I studied hard, I failed the test.", h:"למרות שלמדתי קשה, נכשלתי במבחן.", c:"learn"},
+      {e:"I called her to say sorry.", h:"התקשרתי אליה כדי להתנצל.", c:"friends"},
+      {e:"The restaurant was full, so we went somewhere else.", h:"המסעדה הייתה מלאה, אז הלכנו למקום אחר.", c:"food"},
+      {e:"He's tired because he worked all night.", h:"הוא עייף כי הוא עבד כל הלילה.", c:"work"},
+      {e:"Even though it's expensive, it's worth it.", h:"למרות שזה יקר, זה שווה את זה.", c:"fun"},
+      {e:"I use this app because it's simple.", h:"אני משתמש באפליקציה הזאת כי היא פשוטה.", c:"tech"},
+      {e:"While I was cooking, the phone rang.", h:"בזמן שבישלתי, הטלפון צלצל.", c:"home"},
+      {e:"It's a good idea. However, we need more time.", h:"זה רעיון טוב. עם זאת, אנחנו צריכים יותר זמן.", c:"work"},
+      {e:"I opened the window to get some fresh air.", h:"פתחתי את החלון כדי לקבל קצת אוויר צח.", c:"home"},
+      {e:"I don't eat meat, so I ordered the salad.", h:"אני לא אוכל בשר, אז הזמנתי את הסלט.", c:"food"},
+      {e:"She stayed calm although she was scared.", h:"היא נשארה רגועה למרות שפחדה.", c:"feel"},
+      {e:"We left early so that we wouldn't miss the train.", h:"יצאנו מוקדם כדי שלא נפספס את הרכבת.", c:"travel"},
+      {e:"I'm happy because you're here.", h:"אני שמח כי אתה פה.", c:"feel"},
+      {e:"He speaks English well, but he's shy.", h:"הוא מדבר אנגלית טוב, אבל הוא ביישן.", c:"learn"},
+      {e:"I restarted the computer, but it still doesn't work.", h:"הפעלתי מחדש את המחשב, אבל הוא עדיין לא עובד.", c:"tech"},
+      {e:"Because the traffic was bad, I was late.", h:"בגלל שהפקקים היו קשים, איחרתי.", c:"travel"}
+    ]
+  }
+  ],
+  traps: [
+    {t:"rel", h:"יש לי חבר שגר בברלין.", w:"I have a friend which lives in Berlin.", o:["I have a friend who lives in Berlin.","I have a friend which lives in Berlin.","I have a friend what lives in Berlin."],
+     y:"״ש…״ על אדם: who (או that): a friend who lives. which רק לדברים, ו־what לא בא אחרי שם. בעברית ״ש״ אחת לכל דבר, ולכן קל להתבלבל."},
+    {t:"rel", h:"זו האפליקציה שאני משתמש בה.", w:"This is the app that I use it.", o:["This is the app that I use.","This is the app that I use it.","This is the app what I use."],
+     y:"אחרי that לא חוזרים על הדבר: the app that I use, בלי it. בעברית ״שאני משתמש בה״ יש ״בה״, ולכן מתפתים להוסיף it. what לא בא אחרי שם."},
+    {t:"rel", h:"האיש שגר פה הוא רופא.", w:"The man who he lives here is a doctor.", o:["The man who lives here is a doctor.","The man who he lives here is a doctor.","The man lives here is a doctor."],
+     y:"who כבר מחליף את he, ולכן לא חוזרים עליו: the man who lives here. בלי who (The man lives here is…) יש שני פעלים בלי חיבור. כשה״ש…״ הוא מי שעושה, אי אפשר לוותר עליו."},
+    {t:"rel", h:"העיר שבה נולדתי.", w:"the city which I was born", o:["the city where I was born","the city which I was born","the city where I was born there"],
+     y:"״שבה״ על מקום: where: the city where I was born. which צריך מילת יחס בסוף (the city which I was born in), ולכן which בלי in חסר. there בסוף כפול: where כבר אומר ״שם״."},
+    {t:"rel", h:"האנשים שאני עובד איתם.", w:"the people with who I work them", o:["the people I work with","the people with who I work them","the people I work with them"],
+     y:"באנגלית מדוברת מילת היחס עוברת לסוף, ולא חוזרים על them: the people I work with. בעברית ״איתם״ באמצע, ולכן מוסיפים them. with whom I work נכון, אבל רשמי מאוד."},
+    {t:"rel", h:"אני צריך את מה שיש לך.", w:"I need the thing what you have.", o:["I need what you have.","I need the thing what you have.","I need that you have."],
+     y:"what פירושו ״מה ש…״, והוא בא בלי שם לפניו: I need what you have. אחרי שם באים that או which (the thing that you have). I need that you have חסר: that צריך שם לפניו."},
+    {t:"conn", h:"למרות שהיה קר, יצאנו.", w:"Although it was cold, but we went out.", o:["Although it was cold, we went out.","Although it was cold, but we went out.","Although cold, but we went out."],
+     y:"although כבר עושה את הניגוד, ולכן אחריו לא בא but: Although it was cold, we went out. בעברית ״למרות ש… אבל…״ נשמע טבעי, ולכן קל להוסיף but. אחרי although צריך משפט שלם, עם נושא ופועל."},
+    {t:"conn", h:"בגלל הגשם", w:"because the rain", o:["because of the rain","because the rain","because from the rain"],
+     y:"לפני שם בא because of: because of the rain. because לבד בא לפני משפט שלם (because it rained). from לא מתאים כאן, גם אם בעברית ״מ…״."},
+    {t:"conn", h:"באתי כדי לעזור.", w:"I came for to help.", o:["I came to help.","I came for to help.","I came for help you."],
+     y:"״כדי ל…״ עם פועל: to + בסיס: I came to help. for to שגוי. for בא לפני שם (I came for the meeting), לא לפני פועל. בעברית ״בשביל ל…״, ולכן נכנס for."},
+    {t:"conn", h:"הייתי עייף, אז הלכתי לישון.", w:"I was tired, because I went to sleep.", o:["I was tired, so I went to sleep.","I was tired, because I went to sleep.","I was tired, then so I went to sleep."],
+     y:"התוצאה באה אחרי so: I was tired, so I went to sleep. because הופך את הכיוון: ״הייתי עייף כי הלכתי לישון״. then so מחבר שתי מילים מיותרות."},
+    {t:"conn", h:"הרעיון טוב. עם זאת, הוא יקר.", w:"The idea is good, however it's expensive.", o:["The idea is good. However, it's expensive.","The idea is good, however it's expensive.","The idea is good. However it expensive."],
+     y:"however מתחיל משפט חדש, עם נקודה לפניו ופסיק אחריו: The idea is good. However, it's expensive. בתוך אותו משפט, אחרי פסיק, אומרים but. ואחרי however צריך משפט שלם (it's expensive)."},
+    {t:"conn", h:"אני לומד אנגלית כי אני רוצה עבודה טובה יותר.", w:"I learn English because of I want a better job.", o:["I'm learning English because I want a better job.","I learn English because of I want a better job.","I'm learning English because want a better job."],
+     y:"לפני משפט (I want…) בא because, בלי of. because of רק לפני שם. אחרי because צריך נושא: because I want, לא because want. ו־I'm learning מתאר תקופה של עכשיו, ולכן מתאים יותר."}
+  ],
+  choose: [
+    {t:"rel", s:"I have a friend ___ lives in Berlin.", o:["who","which","what"], y:"התשובה: who. על אדם: who (או that). which לדברים, ו־what לא בא אחרי שם. בעברית ״ש״ אחת לכל דבר, ובאנגלית בוחרים לפי מה שלפניה."},
+    {t:"rel", s:"This is the app ___ I use every day.", o:["that","who","where"], y:"התשובה: that. על דבר: that (או which, או בלי מילה בכלל). who לאנשים, ו־where למקומות. אחרי that לא חוזרים על it."},
+    {t:"rel", s:"That's the city ___ I was born.", o:["where","which","who"], y:"התשובה: where. על מקום, ״שבה״: where. which צריך in בסוף (which I was born in), ו־who לאנשים."},
+    {t:"rel", s:"The man ___ called you is my boss.", o:["who","he","what"], y:"התשובה: who. ה״ש…״ כאן הוא מי שעשה (התקשר), ולכן חובה who או that. he לא מחבר משפטים, ו־what לא בא אחרי שם."},
+    {t:"rel", s:"I have a friend ___ wife is a doctor.", o:["whose","who","who's"], y:"התשובה: whose. ״שאשתו״ = whose wife. who לבד לא אומר ״שלו״, ו־who's הוא who is. whose בא תמיד לפני שם."},
+    {t:"rel", s:"These are the people I work ___.", o:["with","with them","them"], y:"התשובה: with. מילת היחס בסוף, בלי לחזור על them: the people I work with. with them כפול. בעברית ״איתם״ באמצע."},
+    {t:"rel", s:"I need ___ you have.", o:["what","that","which"], y:"התשובה: what. ״את מה ש…״, בלי שם לפניו: what. that ו־which באים אחרי שם (the thing that you have)."},
+    {t:"conn", s:"I stayed home ___ I was sick.", o:["because","so","although"], y:"התשובה: because. הסיבה (הייתי חולה) באה אחרי because. so היה הופך את הכיוון, ו־although אומר ״למרות ש…״."},
+    {t:"conn", s:"It was late, ___ we took a taxi.", o:["so","because","although"], y:"התשובה: so. התוצאה (לקחנו מונית) באה אחרי so. because היה אומר שהיה מאוחר בגלל המונית, ו־although לא הגיוני כאן."},
+    {t:"conn", s:"___ it was cold, we went to the beach.", o:["Although","Because","So"], y:"התשובה: Although. ניגוד: למרות שהיה קר, הלכנו. Because לא הגיוני (הלכנו לים כי קר?), ו־So לא בא בתחילת המשפט הזה."},
+    {t:"conn", s:"The flight was delayed because ___ the weather.", o:["of","(בלי מילה)","from"], y:"התשובה: of. לפני שם (the weather): because of. בלי of המשפט חסר, ו־from לא מתאים. because לבד בא לפני משפט שלם (because it rained)."},
+    {t:"conn", s:"I came early ___ help you.", o:["to","for","for to"], y:"התשובה: to. ״כדי ל…״ לפני פועל: to + בסיס. for בא לפני שם, ו־for to שגוי. I came to help = באתי כדי לעזור."},
+    {t:"conn", s:"The plan is good. ___, it's too expensive.", o:["However","But although","Because"], y:"התשובה: However. ניגוד בתחילת משפט חדש, עם פסיק: However. But although מחבר שתי מילות ניגוד, ו־Because לא מתאים."},
+    {t:"conn", s:"Even ___ he's busy, he always answers.", o:["though","if","so"], y:"התשובה: though. even though = ״למרות ש…״, חזק. even if פירושו ״גם אם״ (אולי), ו־even so פירושו ״ובכל זאת״ ובא בתחילת משפט נפרד."}
+  ],
+  meaning: [
+    {t:"rel", e:"the man who called", o:["האיש שהתקשר","האיש שהתקשרו אליו","מי האיש שהתקשר?"], y:"who הוא מי שעשה: האיש עשה את הפעולה. ״שהתקשרו אליו״ הוא the man (who) they called, וזו גם לא שאלה."},
+    {t:"rel", e:"the people I work with", o:["האנשים שאני עובד איתם","האנשים שעובדים בשבילי","האנשים שאני עובד בשבילם"], y:"work with בסוף: עובד איתם. ״בשבילם״ הוא the people I work for, ו״עובדים בשבילי״ הוא the people who work for me."},
+    {t:"rel", e:"a friend whose brother is famous", o:["חבר שאחיו מפורסם","חבר מפורסם של אחי","אח מפורסם של חבר שלי"], y:"whose + שם: ״ש… שלו״: החבר הוא זה שאחיו מפורסם. ״חבר מפורסם של אחי״ הוא my brother's famous friend."},
+    {t:"rel", e:"the place where we met", o:["המקום שבו נפגשנו","המקום שאליו נלך","איפה נפגשנו?"], y:"where אחרי מקום: ״שבו״. זו לא שאלה, ו״נלך״ הוא עתיד: the place we'll go to. where מחליף את ״שבו״ של העברית."},
+    {t:"conn", e:"Although it was expensive, I bought it.", o:["למרות שזה היה יקר, קניתי","בגלל שזה היה יקר, קניתי","זה היה יקר, אז לא קניתי"], y:"although: ״למרות ש…״, ניגוד. ״בגלל ש…״ הוא because, ו״אז לא קניתי״ הוא so I didn't buy it. אחרי although לא בא but."},
+    {t:"conn", e:"I was sick, so I stayed home.", o:["הייתי חולה, ולכן נשארתי בבית","נשארתי בבית, ולכן הייתי חולה","הייתי חולה, אבל נשארתי בבית"], y:"so מציג תוצאה: המחלה גרמה להישאר. ״ולכן הייתי חולה״ הופך את הכיוון, ו״אבל״ הוא but. because היה הופך את הסדר: I stayed home because I was sick."},
+    {t:"conn", e:"because of the traffic", o:["בגלל הפקקים","למרות הפקקים","כדי לעקוף את הפקקים"], y:"because of + שם: בגלל. ״למרות״ הוא despite (או in spite of), ו״כדי״ הוא to או so that. because בלי of בא לפני משפט שלם."},
+    {t:"conn", e:"I'll send it now so that you can read it tonight.", o:["אשלח עכשיו כדי שתוכל לקרוא הערב","אשלח עכשיו, אז קראת הערב","אשלח עכשיו כי קראת הערב"], y:"so that + משפט: מטרה, ״כדי ש…״. so לבד הוא תוצאה, ו־because הוא סיבה. so that מחבר שני חלקים, ובחלק השני בדרך כלל can או could."}
+  ],
+  scene: {
+    who: "Sarah · a meetup after work",
+    intro: "בערב מקצועי אחרי העבודה, שרה, מפתחת מחברה אחרת, מתעניינת בך ובעבודה שלך. ענה כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תעשה את זה שוב.",
+    after: "שים לב לתשובות לדוגמה: who, that ו־where כדי לתאר בתוך המשפט, because ו־so לסיבה ולתוצאה, although לניגוד, ו־to + פועל למטרה.",
+    q: [
+      {e:"So, what does your company do?", h:"תאר את החברה במשפט אחד, עם that.", m:"It's a company that builds AI tools for schools."},
+      {e:"Interesting! And what's your job there?", h:"אמור שאתה עובד עם האנשים שבונים את המוצר.", m:"I work with the people who build the product."},
+      {e:"Why did you leave teaching?", h:"תן סיבה עם because.", m:"I left because I wanted to work with technology."},
+      {e:"Was it hard to change careers?", h:"אמור שהיה קשה, אבל אתה שמח שעשית את זה (although).", m:"Although it was hard, I'm happy I did it."},
+      {e:"Where do you live?", h:"אמור שאתה גר בעיר שבה גדלת (where).", m:"I live in the town where I grew up."},
+      {e:"Do you come to these meetups often?", h:"אמור שאתה בא כדי ללמוד, ולכן תחזור בחודש הבא.", m:"I come to learn, so I'll be back next month."}
+    ]
+  }
+});
+
 /* ---- content_missions.js ---- */
 /* Boss missions: a live role-play with the AI coach, or a fixed route of questions when the coach is off.
    A mission belongs to a unit (u3) or closes a whole world (w1). q = the fixed route, with a hint and a model answer. */
 window.MISSIONS = {
   u3: {
     id: "u3", world: 3, title: "הראיון עם אמה", who: "Emma · Nova Labs", them: "Emma", me: "Candidate", turns: 6, scene: "u3",
-    tools: ["ever", "past", "dur"], label: "20 דקות: משימת הראיון",
+    tools: ["ever", "past", "dur", "just", "yet", "usd", "beus", "if1", "if2", "wantto", "letmake", "pas", "pasm", "rel", "conn"], label: "20 דקות: משימת הראיון",
     intro: "6 שאלות על הניסיון שלך. אמה לא מתקנת אותך באמצע, כדי שתדבר בחופשיות. בסוף מקבלים משוב מפורט עם עד 3 תיקונים חשובים.",
     offline: "המאמן AI לא פעיל עכשיו, ולכן הראיון ירוץ במסלול קבוע של 6 שאלות, ובסוף תשווה לתשובות לדוגמה. עם מפתח API וחיבור לאינטרנט אמה מגיבה לתשובות שלך ונותנת משוב אישי.",
     start: "התחל ראיון", busy: "אמה כותבת…", again: "ראיון חדש", last: "המשוב מהראיון הקודם",
-    focus: "present perfect for life experience, past simple for details with a specific time, and duration with for / since / ago",
-    instr: "Role-play. You are Emma, a friendly recruiter at Nova Labs, a fictional AI company. You are interviewing an Israeli candidate in English about their experience: work in education, AI and automation tools, projects, presentations, and learning English. Ask ONE short question per turn (one or two short sentences), in simple, natural spoken English. React briefly and warmly to what they say before the next question. Do not correct their English. Use present perfect and past simple naturally (Have you ever…? When did you…? How long have you been…?). Reply with plain text only, no stage directions.",
+    focus: "present perfect for life experience and news (just, already, yet), past simple for details with a specific time, duration with for / since / ago, used to, conditionals (If I had…, I would…), the passive, and joining ideas with who, which, because and although",
+    instr: "Role-play. You are Emma, a friendly recruiter at Nova Labs, a fictional AI company. You are interviewing an Israeli candidate in English about their experience: work in education, AI and automation tools, projects, presentations, and learning English. Ask ONE short question per turn (one or two short sentences), in simple, natural spoken English. React briefly and warmly to what they say before the next question. Do not correct their English. Use present perfect and past simple naturally (Have you ever…? When did you…? How long have you been…?). Across the interview, also ask questions that invite other B1 structures: what they used to do before, something they have just finished or haven't done yet, what they would do in a hypothetical situation (What would you do if…?), and why they changed careers (so they can join ideas with because, so or although). Reply with plain text only, no stage directions.",
     open: "(The candidate has joined the video call. Greet them and ask your first question.)",
     close: "(This was the candidate's last answer. Reply briefly, thank them, and say goodbye. Do not ask another question.)",
     task: "Here is a job-interview transcript. Emma is the interviewer; the candidate is the learner.",
@@ -5237,7 +6993,7 @@ window.WORLDS = [
    boss:"לשכור דירה בטלפון", m:"w2"},
   {n:3, lv:"B1", t:"יום ראשון בעבודה", story:"ראיון בחברת AI בינלאומית, ישיבת צוות ראשונה, ותקלה שצריך להסביר ללקוח.",
    can:"לספר על ניסיון, לתאר משך, לדמיין, לבקש מאחרים ולחבר משפטים לסיפור.",
-   units:[{t:"לספר על ניסיון שלי", e:"have + V3 / for, since, ago", u:"u3"},{t:"חדשות ועדכונים", e:"just / already / yet"},{t:"פעם הייתי…", e:"used to"},{t:"לדמיין", e:"If I had…, I would…"},{t:"לבקש מאחרים", e:"want you to / let / make"},{t:"מה נעשה, ולא מי עשה", e:"passive"},{t:"לחבר משפטים", e:"who, which, because, although"}],
+   units:[{t:"לספר על ניסיון שלי", e:"have + V3 / for, since, ago", u:"u3"},{t:"חדשות ועדכונים", e:"just / already / yet", u:"u3b"},{t:"פעם הייתי…", e:"used to / be used to", u:"u3c"},{t:"לדמיין", e:"If it rains… / If I had…, I would…", u:"u3d"},{t:"לבקש מאחרים", e:"want you to / let / make", u:"u3e"},{t:"מה נעשה, ולא מי עשה", e:"passive: is made, has been fixed", u:"u3f"},{t:"לחבר משפטים", e:"who, which, because, although", u:"u3g"}],
    boss:"הראיון עם אמה", m:"u3"},
   {n:4, lv:"B2", t:"מוביל פרויקטים", story:"מקבלים פרויקט, מציגים אותו להנהלה, וצריכים לחלוק על מישהו בכיר בלי להעליב.",
    can:"להתחרט ולדמיין אחורה, לנחש מה קרה, לספר מה אמרו, ולחלוק בנימוס.",
@@ -5352,9 +7108,13 @@ const SOMEW={something:'משהו',someone:'מישהו',somebody:'מישהו',som
 const POSS=new Set(['my','your','his','her','our','their','its']);
 function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'"));const out=[],seen=new Set();let perf=false;
  const add=(k,t)=>{const kk=k.toLowerCase();if(!seen.has(kk)){seen.add(kk);out.push([k,t])}};
- const ahead=i=>{for(let j=i+1;j<Math.min(L.length,i+5);j++){if(isV3(L[j]))return true;if(!SKIP.has(L[j]))return false}return false};
+ const ahead=i=>{for(let j=i+1;j<Math.min(L.length,i+5);j++){if(isV3(L[j]))return true;if(!SKIP.has(L[j])&&!(isQ&&i<=1&&j<=i+3&&!BASEV.includes(L[j])&&!S3B[L[j]]&&!PS[L[j]]&&!/^(a|an|any|some|lunch|time)$/.test(L[j])))return false}return false};
+ /* 's + V3: has (perfect) or is (passive)? */
+ const sHas=i=>{for(let j=i+1;j<Math.min(L.length,i+5);j++){const x=L[j];if(x==='used'&&L[j+1]==='to')return false;if(/^(just|already|never|ever|been|gone|recently|finally)$/.test(x))return true;if(isV3(x)){if(/^(left|gone|arrived|come|started|finished|stopped|changed|happened|become|got|had)$/.test(x))return true;if(/^(made|called|located|included|based|known|allowed|done|broken|closed)$/.test(x))return false;if(L.some(y=>/^(ever|never|before|yet|since|already|just|times|twice|once)$/.test(y)))return true;const nx=L[j+1]||'';return !!nx&&!/^(by|in|on|at|for|from|of|with|during|every|yesterday|last|this|now|today|here|there|again|online|and|as|after|before|into|later|soon)$/.test(nx)}if(!SKIP.has(x)&&x!=='not')return false}return false};
  const sinceBefore=i=>L[i-1]==='since';
  const isQ=/\?\s*$/.test(String(s));
+ const shortEnd=i=>(SST.has(i+1)||i===L.length-1)&&/^(i|you|he|she|it|we|they)$/.test(L[i-1]||'')&&/^(yes|no)$/.test(L[i-2]||'')&&SST.has(i-2);
+ const SST=new Set();{let k=0;String(s).split(/(?<=[.!?])\s+/).forEach(p=>{SST.add(k);k+=words(p).length})}
   /* going to + verb (a plan), not going to + a place */
   const VTO=j=>{const x=L[j]||'',r=raw[j]||'';return !!x&&(BASEV.includes(x)||x==='be'||!(/^(the|a|an|my|your|his|her|our|their|this|that|these|those|school|work|bed|church|class|town|hospital|university|college|prison|court|sea|it|him|them|me|us|there|here)$/.test(x)||/^[A-Z]/.test(r)))};
   const GT=j=>L[j]==='going'&&L[j+1]==='to'&&VTO(j+2);
@@ -5362,25 +7122,45 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   /* a future time word turns be + -ing into a fixed plan */
   const FUTT=/ (tomorrow|tonight|next|soon) | this (weekend|evening|afternoon) | on (monday|tuesday|wednesday|thursday|friday|saturday|sunday) | at (one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|\d+) | what time /.test(' '+L.join(' ')+' ');
   const ALSOV=new Set(['meeting','feeling']);
+  /* passive: be + V3 */
+  const PASJ=new Set(),PSKIP=new Set(['not','being','also','still','just','already','never','always','usually','often','sometimes','really','all','both']);
+  const pasAhead=i=>{for(let j=i+1;j<Math.min(L.length,i+5);j++){const x=L[j];if(isV3(x)&&x!=='been'&&!ADJ.has(x)&&!/^(born|used|gone)$/.test(x))return j;if(PSKIP.has(x)||(isQ&&j<=i+3&&!BASEV.includes(x)&&!S3B[x]&&!PS[x]&&!/ing$/.test(x)))continue;return -1}return -1};
+  /* if / wish + past = imagining; will / 'll in the sentence = a real future */
+  const IFI=L.indexOf('if'),WISHI=L.findIndex(x=>/^wish(es)?$/.test(x)),WOULDI=(()=>{const a=L.findIndex(x=>x==='would'||x==="wouldn't"||/^[a-z]+'d$/.test(x));if(a>=0)return a;const IF0=L.indexOf('if');if(IF0<0)return -1;const b=L.findIndex((x,k)=>k>IF0+2&&/^(could|might)$/.test(x));return b>0&&L.slice(IF0+1,b).some(x=>(PS[x]&&!BASEV.includes(x))||x==='were'||x==="didn't")?b:-1})();
+  const UNREAL=(IFI>=0&&WOULDI>=0)||WISHI>=0;
+  const unrealZone=i=>UNREAL&&((IFI>=0&&i>IFI&&(WOULDI<IFI||i<WOULDI))||(WISHI>=0&&i>WISHI));
+  const FUTW=L.some(x=>x==='will'||x==="won't"||/'ll$/.test(x));
+  const PASTS=L.some(x=>(PS[x]&&!BASEV.includes(x))||/^(was|were|did|didn't)$/.test(x)||(/ed$/.test(x)&&x.length>4&&!ADJ.has(x)));
  /* PERF: the sentence has the have wagon (have + V3). Time words like today or the first time mean something else without it. */
- const PERF=L.some((x,j)=>AUXC[x]||x==="haven't"||x==="hasn't"||((x==='have'||x==='has'||/^(he|she|it|that|there|what|who)'s$/.test(x))&&ahead(j)));
+ const PERF=L.some((x,j)=>AUXC[x]||x==="haven't"||x==="hasn't"||(((x==='have'||x==='has')&&ahead(j))||(/^(he|she|it|that|there|what|who)'s$/.test(x)&&ahead(j)&&sHas(j))));
  const DOQ=L.some(x=>/^(do|does|don't|doesn't)$/.test(x));
  const qAux=i=>isQ&&i<=4&&SUBJ.has(L[i+1]||'');
  const short=/^(yes|no)$/.test(L[0]||'')&&L.length<=4;
  const ingAhead=i=>{for(let j=i+1;j<Math.min(L.length,i+4);j++){const x=L[j];if(GT(j))return false;if(/ing$/.test(x)&&x.length>4&&(!NOTING.has(x)||(j===i+1&&ALSOV.has(x))))return true;if(!(SKIP.has(x)||x==='not'||x==='still'||x==='also'))return false}return false};
  const ingBefore=i=>{for(let j=i-1;j>=Math.max(0,i-4);j--){const x=L[j];if(BEW.test(x))return x;if(!(SKIP.has(x)||x==='not'||x==='still'||x==='also'||(j===i-1&&false)))return null}return null};
  for(let i=0;i<L.length;i++){const w=L[i],W=raw[i];
-  if(short&&i===L.length-1&&/^(do|does|don't|doesn't|am|is|are|isn't|aren't|not)$/.test(w)){add(W,'תשובה קצרה: חוזרים על הקרון מהשאלה ('+(/^do|^does|^don|^doesn/.test(w)?'do':'be')+'), בלי לחזור על הפועל.'+(/^(am|is|are)$/.test(w)?' בתשובה חיובית לא מקצרים: לא Yes, I\'m.':''));continue}
-  if(short&&i===L.length-1&&MODALS[w]){add(W,'תשובה קצרה: חוזרים על הקרון מהשאלה ('+W+'), בלי לחזור על הפועל.');continue}
+  if((short&&i===L.length-1||shortEnd(i))&&/^(do|does|don't|doesn't|did|didn't|am|is|are|isn't|aren't|not)$/.test(w)){add(W,'תשובה קצרה: חוזרים על הקרון מהשאלה ('+(/^did/.test(w)?'did':/^do|^does|^don|^doesn/.test(w)?'do':'be')+'), בלי לחזור על הפועל.'+(/^(am|is|are)$/.test(w)?' בתשובה חיובית לא מקצרים: לא Yes, I\'m.':''));continue}
+  if((short&&i===L.length-1||shortEnd(i))&&MODALS[w]){add(W,'תשובה קצרה: חוזרים על הקרון מהשאלה ('+W+'), בלי לחזור על הפועל.');continue}
+  /* World 3: passive, unreal if / wish, That's why */
+  if(w==="that's"&&L[i+1]==='why'){add("That's why",'בגלל זה: מציג תוצאה של מה שנאמר קודם.');i++;continue}
+  if(isV3(w)&&w!=='been'&&/^(get|gets|got|getting)$/.test(L[i-1]||'')&&!(L[i+1]==='to'&&w==='used')){add(W,'get + צורה שלישית: נהיה, נעשה (get lost = ללכת לאיבוד, get married = להתחתן).');continue}
+  if(PASJ.has(i)){const b=PP[w];add(W,'הצורה השלישית'+(b?' של '+b:'')+': בסביל היא באה אחרי be, ולא משתנה לפי הזמן.');continue}
+  if(/^(am|is|are|was|were|be|isn't|aren't|wasn't|weren't|i'm|you're|we're|they're)$/.test(w)&&!unrealZone(i)){const j=pasAhead(i);if(j>0&&!(/^(am|is|are|isn't|aren't|i'm|you're|we're|they're)$/.test(w)&&/^(closed|broken|tired|lost|done|finished|gone)$/.test(L[j]))){PASJ.add(j);add(W,(qAux(i)||(isQ&&i<=1)?W+' קפץ לפני מה שקרה לו, וכך נוצרת שאלה בסביל. ':'')+(w==='be'?'be + צורה שלישית: סביל. אחרי will, can, must ו־should בא be בבסיס.':'be + צורה שלישית: סביל. חשוב מה נעשה, ולא מי עשה. be לוקח את הזמן.'));continue}}
+  if(unrealZone(i)&&(w==='were'||w==="weren't")){add(W,'were בדמיון: גם עם I, he, she, it (If I were you). זה לא עבר, אלא ״אילו…״.');continue}
+  if(unrealZone(i)&&w==="didn't"){add(W,"didn't בדמיון: ״אילו לא…״. זה לא עבר אמיתי. אחריו הפועל בבסיס.");continue}
+  if(unrealZone(i)&&w==='could'){add(W,'could בדמיון: ״הייתי יכול״, ״היה אפשר״. אחריו הפועל בבסיס.');continue}
+  if(unrealZone(i)&&((PS[w]&&!BASEV.includes(w))||(/ed$/.test(w)&&w.length>4&&!ADJ.has(w)))){add(W,'הצורה השנייה'+(PS[w]?' של '+PS[w]:'')+': כאן זה לא עבר, אלא דמיון (אחרי if או wish).');continue}
   if((/^[a-z]+'d$/.test(w)||w==='had')&&L[i+1]==='better'){add(W+' better',(w==='had'?'':'קיצור של '+W.replace(/['’]d$/i,'')+' had better. ')+'had better: כדאי מאוד, אחרת תהיה בעיה (אזהרה). ה־\'d כאן הוא had, לא would. אחריו הפועל בבסיס, בלי to'+(L[i+2]==='not'?', ובשלילה not בא מיד אחרי better.':'.'));i++;continue}
   if(BASEV.includes(w)&&(L[i-1]==='better'||(L[i-1]==='not'&&L[i-2]==='better'))){add(W,'צורת בסיס: אחרי had better הפועל בבסיס, בלי to.');continue}
   if(/^(don't|doesn't|didn't)$/.test(w)&&L[i+1]==='have'&&L[i+2]==='to'){add(W+' have to',(w==="didn't"?'לא הייתי חייב (בעבר)':'לא חייב')+': אין צורך, אבל מותר. זה לא mustn\'t, שפירושו ״אסור״.'+(w==="doesn't"?' עם he, she, it: doesn\'t, ו־have נשאר בבסיס.':''));i+=2;continue}
   if(w==='had'&&L[i+1]==='to'&&VTO(i+2)){add('had to','הייתי חייב: העבר של have to, וגם של must (ל־must אין עבר). אחריו הפועל בבסיס.');i++;continue}
-  if(MODALS[w]){add(W,(qAux(i)?W+' קפץ לפני מי שעושה, וכך נוצרת שאלה. ':'')+MODALS[w]+'. קרון: אותו דבר לכל מי שעושה, ואחריו הפועל בבסיס, בלי to.');continue}
+  if(MODALS[w]&&!(w==='may'&&/^(in|on|of|since|until|by|next|last|early|late|mid)$/.test(L[i-1]||''))){add(W,(qAux(i)?W+' קפץ לפני מי שעושה, וכך נוצרת שאלה. ':'')+MODALS[w]+'. קרון: אותו דבר לכל מי שעושה, ואחריו הפועל בבסיס, בלי to.');continue}
   if(MODC[w]&&!(/'d$/.test(w)&&ahead(i))){add(W,'קיצור של '+MODC[w]+'. '+(/'ll$/.test(w)?'will: עתיד, החלטה או הבטחה.':'would: דמיון, או נימוס.')+' אחריו הפועל בבסיס.');continue}
   if((w==='have'||w==='has')&&L[i+1]==='to'){add(W+' to','חייב (חובה). אחריו הפועל בבסיס.'+(w==='has'?' has to עם he, she, it.':''));i++;continue}
   if(GT(i)){add('going to','תוכנית או כוונה שכבר החלטת עליה (או תחזית לפי מה שרואים עכשיו). אחריו הפועל בבסיס.');i++;continue}
   if(w==='gonna'){add(W,'gonna: going to בדיבור מהיר. כותבים going to. אחריו הפועל בבסיס.');continue}
+  if(w==='used'&&L[i+1]==='to'&&/^(get|gets|got|getting|gotten)$/.test(L[i-1]||'')){add(raw[i-1]+' used to','get used to: להתרגל (תהליך). אחריו שם, או פועל עם ing.');i++;continue}
+  if(w==='used'&&L[i+1]==='to'&&L.slice(Math.max(0,i-3),i).some(x=>/^(am|is|are|was|were|be|been|i'm|you're|we're|they're|he's|she's|it's|isn't|aren't|wasn't|weren't)$/.test(x))&&!L.slice(Math.max(0,i-3),i).some(x=>/^(did|didn't)$/.test(x))){add('used to','be used to: ״רגיל ל…״ (זה כבר מוכר). אחריו שם, או פועל עם ing, ולא בסיס.');i++;continue}
   if(w==='used'&&L[i+1]==='to'){add('used to','פעם: הרגל או מצב בעבר שכבר לא קיים. אחריו הפועל בבסיס.');i++;continue}
   if(w==='use'&&L[i+1]==='to'&&L.slice(0,i).some(x=>x==='did'||x==="didn't")){add('use to','used to בשאלה ובשלילה: did לוקח את העבר, ולכן use בלי d.');i++;continue}
   if(AUXC[w]){add(W,'קיצור של '+AUXC[w]+'. קרון have: מסתכלים על הזמן עד עכשיו, בלי רגע מסוים.');perf=true;continue}
@@ -5389,19 +7169,20 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if(/^(he|she|it|that|who|what)'s$/.test(w)&&gtAhead(i)){add(W,'קיצור של '+W.replace(/['’]s$/i,'')+' is. be + going to: is עם he, she, it, ואחריו going to.');continue}
   if(w==="there's"||(w==='there'&&/^(is|are|was|were|isn't|aren't|wasn't|weren't)$/.test(L[i+1]||''))||(/^(is|are|was|were)$/.test(w)&&L[i+1]==='there'&&isQ)){const k=w==='there'?'there '+raw[i+1]:/^(is|are|was|were)$/.test(w)?W+' there':W;add(k,/^(is|are|was|were)$/.test(w)?'שאלה: ״יש …?״. be קפץ לפני there.':'״יש״ (משהו קיים, נמצא במקום). there is לאחד, there are לרבים, ובעבר there was / there were.');if(w==='there')i++;else if(/^(is|are|was|were)$/.test(w))i++;continue}
   if(w==="it's"&&i===0&&!ahead(i)&&!/^(a|an|my|the|your|his|her|not)$/.test(L[i+1]||'')){add(W,'קיצור של It is. באנגלית משפט חייב נושא, גם כשבעברית אין (״קר״, ״מאוחר״, ״השעה חמש״).');continue}
-  if(/^(he|she|it|that|there|what|who|where|how)'s$/.test(w)){const base=W.replace(/['’]s$/i,'');if(ahead(i)){add(W,'קיצור של '+base+' has. קרון have (עם he, she, it משתמשים ב־has).');perf=true}else add(W,'קיצור של '+base+' is.');continue}
+  if(/^(he|she|it|that|there|what|who|where|how)'s$/.test(w)){const base=W.replace(/['’]s$/i,'');if(ahead(i)&&sHas(i)){add(W,'קיצור של '+base+' has. קרון have (עם he, she, it משתמשים ב־has).');perf=true}else if(ahead(i)&&pasAhead(i)>0){PASJ.add(pasAhead(i));add(W,'קיצור של '+base+' is. be + צורה שלישית: סביל. חשוב מה נעשה, ולא מי עשה.')}else add(W,'קיצור של '+base+' is.');continue}
   if((w==='have'||w==='has')&&ahead(i)){const q=i===0||['long','what','when','where','who','how','why'].includes(L[i-1]);add(W,q?'הקרון הראשון קפץ לפני מי שעושה, וכך נוצרת שאלה. have אומר ״עד עכשיו״.':'קרון have: מחבר את העבר להווה.');perf=true;continue}
   if(w==="haven't"||w==="hasn't"){add(W,'קיצור של '+(w==="haven't"?'have':'has')+' not. בשלילה not נכנס מיד אחרי קרון have.');perf=true;continue}
   if(w==='never'){add(W,ahead(i)?'אף פעם. כבר שלילית, ולכן בלי not. נכנסת בין have לבין הצורה השלישית.':'אף פעם. כבר שלילית, ולכן בלי don\'t. באה לפני הפועל, ועם he או she הפועל שומר על ה־s.');continue}
   if(FREQ[w]){add(W,FREQ[w]+'. נכנס לפני הפועל הרגיל, אבל אחרי be: I usually drink / I\'m usually tired.');continue}
   if(w==='ever'){add(W,isQ?'אי פעם, מתישהו. באה בשאלות על ניסיון, לפני הצורה השלישית.':L.slice(0,i).some(x=>SUPR[x]||x==='most'||x==='least')?'אי פעם: אחרי ״הכי״ (the best … I\'ve ever …), מכל מה שקרה עד עכשיו. באה לפני הצורה השלישית.':'אי פעם, מתישהו. באה לפני הצורה השלישית.');continue}
   if(w==='already'){add(W,'כבר: משהו שקרה לפני עכשיו.');continue}
-  if(w==='been'&&perf){const nx=L[i+1]||'';if(nx==='to')add('been to','הצורה השלישית של be. been to פירושו ״ביקרת שם וחזרת״.');else if(/ing$/.test(nx)&&nx.length>4){add(W,'הצורה השלישית של be. אחרי have חייבת לבוא צורה שלישית.');add(raw[i+1],'הסיומת ing אומרת שהפעולה עדיין בתהליך ונמשכת עד עכשיו.');i++}else if(ADJ.has(nx)){add(W,'הצורה השלישית של be. אחרי have חייבת לבוא צורה שלישית.');add(raw[i+1],'תואר שמתאר מצב. מצב לא בא עם ing, ולכן been ואחריו המצב.');i++}else add(W,'הצורה השלישית של be. אחרי have חייבת לבוא צורה שלישית.');perf=false;continue}
-  if(perf&&isV3(w)){add(W,(PP[w]?'הצורה השלישית של '+PP[w]+'.':'הצורה השלישית של פועל רגיל (מוסיפים ed).')+' אחרי have תמיד באה הצורה השלישית.'+(w==='gone'?' gone to פירושו שנסע ועדיין שם.':'')+(w==='had'?' had היא הצורה השלישית של have, ולכן have had.':''));perf=false;continue}
+  if(w==='been'&&perf){const nx=L[i+1]||'';if(isV3(nx)&&!ADJ.has(nx)&&nx!=='been'){add(W,'been + צורה שלישית: סביל עם have (נעשה, והתוצאה חשובה עכשיו).');PASJ.add(i+1)}else if(nx==='to')add('been to','הצורה השלישית של be. been to פירושו ״ביקרת שם וחזרת״.');else if(/ing$/.test(nx)&&nx.length>4){add(W,'הצורה השלישית של be. אחרי have חייבת לבוא צורה שלישית.');add(raw[i+1],'הסיומת ing אומרת שהפעולה עדיין בתהליך ונמשכת עד עכשיו.');i++}else if(ADJ.has(nx)){add(W,'הצורה השלישית של be. אחרי have חייבת לבוא צורה שלישית.');add(raw[i+1],'תואר שמתאר מצב. מצב לא בא עם ing, ולכן been ואחריו המצב.');i++}else add(W,'הצורה השלישית של be. אחרי have חייבת לבוא צורה שלישית.');perf=false;continue}
+  if(perf&&isV3(w)){add(W,(PP[w]?'הצורה השלישית של '+PP[w]+'.':'הצורה השלישית של פועל רגיל (מוסיפים ed).')+' אחרי have תמיד באה הצורה השלישית.'+(w==='gone'&&L[i+1]==='to'&&!/^(sleep|bed)$/.test(L[i+2]||'')?' gone to פירושו שנסע ועדיין שם.':'')+(w==='had'?' had היא הצורה השלישית של have, ולכן have had.':''));perf=false;continue}
   if(w==='did'||w==="didn't"){add(W,w==='did'?'עבר פשוט בשאלה. אחריו הפועל חוזר לצורת הבסיס.':'קיצור של did not. שלילה בעבר פשוט. אחריו הפועל בצורת בסיס.');continue}
   if(w==='was'||w==='were'){add(W,ingAhead(i)?'be בעבר, כקרון לפני ing: באמצע, בתהליך, ברגע מסוים בעבר.':L[i+1]==='born'?'be בעבר, כי ״להיוולד״ באנגלית הוא be born.':qAux(i)?W+' קפץ לפני מי שעושה: שאלה בעבר עם be, בלי did.':'be בעבר פשוט: '+(w==='was'?'was עם I, he, she, it.':'were עם you, we, they.'));continue}
   if(w==="wasn't"||w==="weren't"){add(W,'קיצור של '+(w==="wasn't"?'was':'were')+' not. שלילה עם be בעבר: not אחרי be, בלי did.');continue}
   if(w==='born'){add(W,'נולד. באנגלית be born, ולכן I was born ולא I born.');continue}
+  if(/ing$/.test(w)&&w.length>4&&L[i-1]==='to'&&L[i-2]==='used'){add(W,'ing אחרי used to (״רגיל ל…״): to כאן היא מילת יחס, ולכן אחריה ing ולא בסיס.');continue}
   if(/ing$/.test(w)&&w.length>4&&(!NOTING.has(w)||(ALSOV.has(w)&&BEW.test(L[i-1]||'')))&&ingBefore(i)){const pb=/^(was|were|wasn't|weren't)$/.test(ingBefore(i));add(W,!pb&&FUTT?'הסיומת ing אחרי be, עם זמן בעתיד: תוכנית שכבר נקבעה.':'הסיומת ing אחרי be: הפעולה בתהליך'+(pb?' באותו רגע בעבר.':', עכשיו או בתקופה הזאת.'));continue}
   /* questions and negatives with do and be */
   if((w==='do'||w==='does')&&qAux(i)){add(W,w==='do'?'do קפץ לפני מי שעושה, וכך נוצרת שאלה. אין be במשפט, ולכן קוראים ל־do. אחריו הפועל בצורת בסיס.':'does: do עם he, she, it. הוא קפץ לשאלה ולקח איתו את ה־s, ולכן הפועל אחריו בלי s.');continue}
@@ -5413,20 +7194,20 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if(/^(am|is|are)$/.test(w)){add(W,qAux(i)?'be קפץ לפני מי שעושה, וכך נוצרת שאלה. אין פועל אחר במשפט, ולכן be ולא do.':w==='am'?'be עם I. אין פועל אחר במשפט, ולכן be.':w==='is'?'be עם he, she, it, או עם אדם אחד או דבר אחד.':'be עם you, we, they, או עם כמה.');continue}
   if(w==="isn't"||w==="aren't"){add(W,'קיצור של '+(w==="isn't"?'is':'are')+' not. שלילה עם be: not בא מיד אחרי be, בלי do.');continue}
   if(w==='not'&&/^(am|is|are|i'm|you're|we're|they're|he's|she's|it's)$/.test(L[i-1]||'')){add('not','שלילה עם be: not בא מיד אחרי be, בלי do.');continue}
-  if(i===0&&w==='when'&&!isQ){add('When','״כש…״, ״כאשר״: מחבר שני חלקים של משפט.');continue}
+  if(i===0&&w==='when'&&!isQ){add('When',FUTW?'When + הווה: ״כש…״ בעתיד. אחרי when בלי will; will בא בחלק השני.':'״כש…״, ״כאשר״: מחבר שני חלקים של משפט.');continue}
   if(i===0&&QW.has(w)&&isQ){const nx=L[i+1]||'';
    if(w==='how'&&nx==='long'){add('How long',PERF?'כמה זמן (משך). בתשובה באים for או since.':'כמה זמן (משך).');i++;continue}
    if(w==='how'&&/^(old|much|many|often)$/.test(nx)){add('How '+raw[i+1],{old:'בן כמה: שאלה על גיל, עם be.',much:'כמה: לדברים שלא סופרים (כסף, זמן).',many:'כמה: לדברים שסופרים (ילדים, שפות, שעות).',often:'כמה פעמים, באיזו תדירות.'}[nx]);i++;continue}
    if(w==='what'&&(nx==='time'||nx==='kind')){add(nx==='time'?'What time':'What kind of',nx==='time'?'באיזו שעה. אחריו הקרון שקופץ (do או be).':'איזה סוג.');i++;continue}
    if(w==='when'&&(PERF||/^(did|was|were)$/.test(nx))){add(W,'שאלה על נקודה בזמן, ולכן תמיד עבר פשוט.');continue}
-   if((w==='who'||w==='what')&&/ed$/.test(nx)||((w==='who'||w==='what')&&PS[nx])){add(W,(w==='who'?'מי':'מה')+'. כאן מילת השאלה היא מי שעושה, ולכן בלי did, והפועל בעבר.');continue}
+   if(nx!=='did'&&nx!=='had'&&((w==='who'||w==='what')&&/ed$/.test(nx)||((w==='who'||w==='what')&&PS[nx]))){add(W,(w==='who'?'מי':'מה')+'. כאן מילת השאלה היא מי שעושה, ולכן בלי did, והפועל בעבר.');continue}
    if((w==='who'||w==='what')&&S3B[nx]&&nx!=='does'&&nx!=='has'){add(W,(w==='who'?'מי':'מה')+'. כאן מילת השאלה היא מי שעושה, ולכן בלי do, והפועל עם s.');continue}
    add(W,{where:'איפה, וגם לאן.',what:'מה.',when:'מתי.',why:'למה.',how:'איך.',who:'מי.',which:'איזה, מתוך כמה אפשרויות.'}[w]+' מילת השאלה באה ראשונה, ואחריה הקרון שקופץ (be או do).');continue}
   /* quantities: some, any, no, much, many, a lot of, a few, a little, too, enough */
   if(w==='how'&&/^(much|many)$/.test(L[i+1]||'')){add('how '+raw[i+1],L[i+1]==='much'?'כמה: לדברים שלא סופרים (כסף, זמן), וגם מחיר.':'כמה: לדברים שסופרים, ואחריו רבים.');i++;continue}
   if(w==='some'){add(W,isQ?'some בשאלה: הצעה או בקשה, כשמצפים לתשובה ״כן״ (Would you like some…?).':'some: קצת, כמה, בלי מספר מדויק. במשפט חיובי. לפני רבים (some apples) או לפני דבר שלא סופרים (some water).');continue}
-  if(w==='any'){const neg=L.some(x=>/n't$/.test(x)||x==='not'||x==='never'||x==='cannot');add(W,neg?'any בשלילה, במקום some: not + any = אין.':isQ?'any בשאלה, במקום some: שואלים אם יש בכלל.':'any במשפט חיובי: כל … שהוא, מה שתרצה (any time).');continue}
-  if(SOMEW[w]){const neg=L.some(x=>/n't$/.test(x)||x==='not'||x==='never'||x==='cannot');const k=w.slice(0,2);add(W,SOMEW[w]+'. '+(k==='so'?'some + thing, one, where: במשפט חיובי, ובהצעה או בבקשה.':k==='an'?(neg?'any + …: בשלילה, במקום some.':isQ?'any + …: בשאלה, במקום some.':'any + …: במשפט חיובי, ״כל … שהוא״.'):'כבר שלילי, ולכן הפועל חיובי, בלי not.'+(S3B[L[i+1]||'']?' ומתנהג כמו he: הפועל אחריו עם s.':'')));continue}
+  if(w==='any'){const neg=L.some(x=>/n't$/.test(x)||x==='not'||x==='never'||x==='cannot');add(W,neg?'any בשלילה, במקום some: not + any = אין.':(isQ||(IFI>=0&&i>IFI))?'any בשאלה, במקום some: שואלים אם יש בכלל.':'any במשפט חיובי: כל … שהוא, מה שתרצה (any time).');continue}
+  if(SOMEW[w]){const neg=L.some(x=>/n't$/.test(x)||x==='not'||x==='never'||x==='cannot');const k=w.slice(0,2);add(W,SOMEW[w]+'. '+(k==='so'?'some + thing, one, where: במשפט חיובי, ובהצעה או בבקשה.':k==='an'?(neg?'any + …: בשלילה, במקום some.':isQ?'any + …: בשאלה, במקום some.':(IFI>=0&&i>IFI)?'any + …: אחרי if, כמו בשאלה.':'any + …: במשפט חיובי, ״כל … שהוא״.'):'כבר שלילי, ולכן הפועל חיובי, בלי not.'+(S3B[L[i+1]||'']?' ומתנהג כמו he: הפועל אחריו עם s.':'')));continue}
   if(w==='no'&&i>0&&L[i+1]&&!/^(one|longer|problem|idea)$/.test(L[i+1])){add('no','no + שם: אין בכלל (כמו not any). הפועל נשאר חיובי, בלי not.');continue}
   if(w==='none'){add(W,'אף אחד, כלום: תשובה לבד, בלי שם אחריה.');continue}
   if(w==='a'&&L[i+1]==='lot'){if(L[i+2]==='of'){add('a lot of','הרבה, לשני הסוגים (a lot of people, a lot of time). הכי טבעי במשפט חיובי, ובלי of אי אפשר לפני שם.');i+=2}else{add('a lot',CMPR[L[i+2]||'']||L[i+2]==='more'?'a lot לפני השוואה: הרבה יותר.':'a lot לבד, בסוף המשפט: הרבה, מאוד (Thanks a lot).');i++}continue}
@@ -5451,8 +7232,36 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if((w==='most'||w==='least')&&L[i-1]==='the'){add('the '+W,w==='least'?'the least: הכי פחות (ההפך של the most).':LONGADJ.test(L[i+1]||'')?'the most + מילה ארוכה: הכי (the most expensive). מילה קצרה מקבלת est.':'the most: הכי הרבה.');continue}
   if(w==='most'){add(W,'most בלי the: רוב (most people).');continue}
   if(w==='less'){add(W,'less: פחות (לדברים שלא סופרים, או לפני תיאור).');continue}
+  /* World 3: just, still, conditions, asking others, let / make / help, relative clauses, connectors */
+  if(w==='just'){const nx=L[i+1]||'';add(W,PERF&&!isQ?'just: הרגע. נכנס בין have לבין הצורה השלישית.':PERF?'just: הרגע.':(PS[nx]&&!BASEV.includes(nx))?'just + עבר פשוט: הרגע (נפוץ בדיבור אמריקאי).':'just: רק, פשוט.');continue}
+  if(w==='still'){add(W,/^(haven't|hasn't)$/.test(L[i+1]||'')?'still haven\'t: עדיין לא, ומתחיל להיות מאוחר. still בא לפני haven\'t.':'still: עדיין, משהו שנמשך. בא לפני הפועל הרגיל, ואחרי be.');continue}
+  if(w==='if'){add(W,UNREAL?'If + עבר: דמיון, לא אמיתי עכשיו. בחלק השני would (\'d) + בסיס. אחרי if בלי would.':FUTW?'If + הווה: תנאי אמיתי. בחלק השני will (או ציווי). אחרי if בלי will, גם כשמדברים על העתיד.':'if: אם. אחרי if בא הווה, גם כשמדברים על העתיד.');continue}
+  if(w==='unless'){add(W,'unless = if not: ״אלא אם כן״. אחריו הווה, בלי will ובלי not.');continue}
+  if(w==='wish'||w==='wishes'){add(W,'wish: הלוואי. אחריו עבר (I wish I had…): משהו שלא קיים עכשיו. לתקווה אמיתית: hope.');continue}
+  if(w==='as'&&L[i+1]==='soon'&&L[i+2]==='as'){add('as soon as','ברגע ש…: אחריו הווה, גם כשמדברים על העתיד (בלי will).');i+=2;continue}
+  if(/^(until|after|before)$/.test(w)&&FUTW&&i>0&&SUBJ.has(L[i+1]||'')){add(W,W+' + הווה, בעתיד: כמו אחרי if ו־when, בלי will.');continue}
+  if(/^(want|wants|wanted|need|needs|needed|like|expect|expects|ask|asks|asked|tell|tells|told|remind|reminded|invite|invited|advise|advised|allow|allows|allowed)$/.test(w)){let j=-1;for(let k=i+1;k<=Math.min(L.length-1,i+3);k++){if(L[k]==='to'){j=k;break}if(BASEV.includes(L[k])||S3B[L[k]]||(PS[L[k]]&&!/^(read)$/.test(L[k])))break}
+   if(j>i+1){const neg=L[j-1]==='not';const obj=raw.slice(i+1,neg?j-1:j).join(' ');const g=/^(ask|asks|asked)$/.test(w)?'ask + מי + to: לבקש ממישהו לעשות, בלי from.':/^(tell|tells|told)$/.test(w)?'tell + מי + to: להגיד למישהו לעשות (הוראה).':/^(want|wants|wanted|need|needs|needed|like|expect|expects)$/.test(w)?({wants:'want',wanted:'want',needs:'need',needed:'need',expects:'expect'}[w]||w)+' + מי + to: רוצה שמישהו אחר יעשה. בלי that, והפועל אחרי to בבסיס.':'הפועל + מי + to + פועל בבסיס.';add(W+' '+obj+(neg?' not':'')+' to',g+(neg?' בשלילה not בא לפני to.':''));i=j;continue}}
+  if(w==='let'&&L[i+1]==='me'&&(i===0||SST.has(i)||/^(please|just|and|then|so|but)$/.test(L[i-1]))){add('Let me',L[i+2]==='know'?'Let me know: ״תעדכן אותי״, ״תגיד לי״.':'Let me + פועל בבסיס: ״תן לי…״, ״אני אעשה…״. הצעה, בלי to.');i++;continue}
+  if(/^(let|lets|make|makes|made|making|help|helps|helped)$/.test(w)){const OBJ1=/^(me|you|him|her|us|them|it|everyone|people)$/,DET=/^(the|my|your|his|her|our|their|a)$/;let k=-1;if(OBJ1.test(L[i+1]||''))k=i+2;else if(DET.test(L[i+1]||'')&&L[i+2])k=i+3;const nx=k>0?(L[k]||''):'';const adj=CADJ.includes(nx)||/^(happy|sad|angry|nervous|tired|crazy|sick|hungry|awake|sleepy|possible|impossible|comfortable|proud|jealous|easier|harder|better|worse)$/.test(nx);
+   if(k>0&&nx&&(BASEV.includes(nx)||adj||(!/^(to|the|a|an|in|at|on|for|from|of|with|by|and|but|so|up|down|out|back|this|that|my|your|his|her|our|their|last|next|yesterday|today|tonight|now|again|already|very|too|really|every|more|less|here|there|home|first|later|soon|before|after|yet|still|again)$/.test(nx)&&!/(ing|ed|ly)$/.test(nx)))){const obj=raw.slice(i+1,k).join(' ');const b=w.replace(/(s|ed|ing)$/,'').replace(/^mad$/,'make').replace(/^mak$/,'make');add(W+' '+obj,(b==='let'?'let + מי + פועל בבסיס, בלי to: מרשה, נותן.':b==='help'?'help + מי + פועל בבסיס (אפשר גם עם to): עוזר.':adj?'make + מי + תיאור: גורם להיות (makes me happy).':'make + מי + פועל בבסיס, בלי to: גורם, או מכריח.'));i=k-1;continue}}
+  if(w==='whose'){add(W,'whose: ״ש… שלו / שלה״ (a friend whose wife is a doctor).');continue}
+  if(i>0&&!SST.has(i)&&/^(who|which|where|that)$/.test(w)&&!(w==='that'&&/^(one|is|was|way|much|many|day|time)$/.test(L[i+1]||''))){const pv=L[i-1]||'',nx=L[i+1]||'';const bad=/^(think|thought|know|knew|sure|say|said|says|hope|so|like|is|was|are|were|all|than|believe|mean|realize|feel|felt|told|tell|guess|that|of|at|in|on|about|for|with|to|and|but|because|if|when|wonder|ask|asked|see|saw|remember|understand|do|does|did|me|you|him|her|us|them)$/.test(pv);const nounish=!bad&&!BASEV.includes(pv)&&!MODALS[pv]&&!PS[pv];const verbNext=S3B[nx]||(BASEV.includes(nx)&&!SUBJ.has(nx))||(PS[nx]&&!BASEV.includes(nx))||/^(is|are|was|were|can|will|has|have|had|always|never|helps|lives|works)$/.test(nx)||/ed$/.test(nx);
+   if(nounish&&(w!=='that'||SUBJ.has(nx)||verbNext)){add(W,(w==='who'?'who: ״ש…״ על אדם':w==='which'?'which: ״ש…״ על דבר':w==='where'?'where: ״שבו״, ״שבה״ על מקום':'that: ״ש…״ על אדם או דבר')+'. מחבר תיאור לשם שלפניו'+(w!=='where'&&verbNext&&!SUBJ.has(nx)?', וכאן הוא גם מי שעושה, ולכן אי אפשר לוותר עליו.':', בלי לחזור על he, it או them.'));continue}}
+  if(w==="that's"&&i>0&&!/^(think|know|said|sure|so|is|was)$/.test(L[i-1]||'')&&(/ing$/.test(L[i+1]||''))){add(W,"that's = that is: ״ש…״ + is.");continue}
+  if(i>0&&/^(with|in|for|about|to|on|at|from)$/.test(w)&&!isQ&&(i===L.length-1||/^(is|are|was|were|makes|make|has|have)$/.test(L[i+1]||'')||S3B[L[i+1]||''])&&[L[i-2],L[i-3]].some(x=>/^(i|you|we|they|he|she)$/.test(x||''))){add(W,'מילת היחס נשארת בסוף, אחרי הפועל (the people I work with). בעברית היא באמצע (״איתם״, ״בו״).');continue}
+  if(w==='what'&&i>0&&!isQ&&SUBJ.has(L[i+1]||'')){add(W,'what = ״מה ש…״. בא בלי שם לפניו (I need what you have).');continue}
+  if(w==='why'&&i>0&&L[i-1]==='reason'){add(W,'the reason why: ״הסיבה ש…״.');continue}
+  if(w==='to'&&i>1&&BASEV.includes(L[i+1]||'')&&!/^(go|goes|went|gone|come|comes|came|get|got|listen|talk|speak|say|said|belong|happen|happened|look|looking|want|wants|wanted|need|needs|needed|like|likes|love|have|has|had|going|used|use|try|tried|trying|able|ought|got|hope|plan|decide|decided|learn|learned|forget|remember|start|started|begin|seem|would|how|what|where|when|easy|hard|nice|time|way|something|anything|nothing|ready|happy|sorry|first|last|next|is|are|was|were|be|chance|enough|too|month|week|year|hour|hours|minutes|long|nowhere|somewhere)$/.test(L[i-1])&&!/'d$/.test(L[i-1])&&!L.some(x=>/^(took|take|takes|taking)$/.test(x))&&L.slice(0,i-1).some(x=>(PS[x]&&!BASEV.includes(x))||/ed$/.test(x)||BASEV.includes(x)||S3B[x])){add('to',L[i-1]==='enough'?'to + פועל: ״כדי ל…״.':'to + פועל: ״כדי ל…״ (מטרה). לא for to.');continue}
+  if(w==='because'){if(L[i+1]==='of'){add('because of','בגלל + שם (because of the rain). לפני משפט שלם: because בלי of.');i++}else add(W,i===0?'Because בתחילת המשפט: הסיבה קודם, ואחריה פסיק והתוצאה.':'because: כי, בגלל ש… ואחריו משפט שלם (נושא + פועל).');continue}
+  if(w==='so'&&i>0){const nx=L[i+1]||'';if(nx==='that'){add('so that','כדי ש… + משפט (בדרך כלל עם can, could או would).');i++;continue}if(SUBJ.has(nx)&&!/^(the|this|that|my|your|his|her|our|their|its)$/.test(nx)){add(W,L.slice(i+1,i+4).some(x=>/^(could|can|would)$/.test(x))?'so + can / could: ״כדי ש…״ (מטרה).':'so: ״אז״, ״ולכן״. מציג תוצאה, והסיבה באה לפניו.');continue}if(CADJ.includes(nx)||LONGADJ.test(nx)||/^(late|early|quickly|well|fast)$/.test(nx)){add(W,'so + תיאור: כל כך.');continue}}
+  if(w==='even'&&L[i+1]==='though'){add('even though','למרות ש… (חזק יותר מ־although). אחריו משפט שלם, ובלי but אחריו.');i++;continue}
+  if(w==='although'){add(W,'although: ״למרות ש…״. אחריו משפט שלם, ובחלק השני בלי but.');continue}
+  if(w==='however'){add(W,'However, …: ״עם זאת״. מתחיל משפט חדש, עם פסיק אחריו. בתוך משפט אומרים but.');continue}
+  if(w==='but'&&i>0){add(W,'but: ״אבל״. בא באמצע, בין שני חלקים.');continue}
+  if(w==='while'&&L[i-1]!=='a'){add(W,'while: ״בזמן ש…״, או ״ואילו״ (ניגוד בין שני דברים).');continue}
   if(S3B[w]&&w!=='does'&&!['the','a','my','your','his','her','our','their','any','some','no','many','few','more','enough','of','these','those','two','three'].includes(L[i-1]||'')){add(W,w==='has'?'has: הצורה של have עם he, she, it (״יש לו״, ״יש לה״).':S3B[w]+' עם s: עם he, she, it (או אדם אחד, או דבר אחד) מוסיפים s לפועל בהווה.');continue}
-  if(BASEV.includes(w)&&DOQ&&L.slice(Math.max(0,i-3),i).some(x=>x==='does'||x==="doesn't")){add(W,'צורת בסיס, בלי s: אחרי does ו־doesn\'t הפועל חוזר לבסיס.');continue}
+  if(BASEV.includes(w)&&DOQ&&(()=>{let k=-1;for(let q=i-1;q>=Math.max(0,i-3);q--)if(L[q]==='does'||L[q]==="doesn't"){k=q;break}return k>=0&&!L.slice(k+1,i).some(x=>BASEV.includes(x))})()){add(W,'צורת בסיס, בלי s: אחרי does ו־doesn\'t הפועל חוזר לבסיס.');continue}
   if(BASEV.includes(w)&&L[i-1]!=='to'&&L.slice(Math.max(0,i-3),i).some(x=>MODALS[x]||MODC[x])){const m=L.slice(Math.max(0,i-3),i).reverse().find(x=>MODALS[x]||MODC[x]);add(W,'צורת בסיס: אחרי '+(MODC[m]?MODC[m].split(' ')[1]:m)+' הפועל בבסיס, בלי to ובלי s.');continue}
   if(BASEV.includes(w)&&L.slice(Math.max(0,i-3),i).some(x=>x==='did'||x==="didn't")){add(W,'צורת בסיס: did כבר אומר ״עבר״, ולכן הפועל חוזר לבסיס.');continue}
   if(STATEV[w]||(S3B[w]&&STATEV[S3B[w]])){const b=STATEV[w]?w:S3B[w];add(W,b+' ('+STATEV[b]+'): פועל של מצב, ולא של פעולה. בא בלי ing, גם כשמדברים על עכשיו'+(b!==w?', ועם he, she, it מקבל s.':'.'));continue}
@@ -5460,13 +7269,13 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if(BASEV.includes(w)&&/^(i|you|we|they)$/.test(L[i-1]||'')&&!DOQ){add(W,'הפועל בצורת בסיס, כמו במילון: עם I, you, we, they אין s.');continue}
   if(BASEV.includes(w)&&i>0&&/[^s']s$/.test(L[i-1])&&!S3B[L[i-1]]&&!DOQ){add(W,'הפועל בצורת בסיס: מי שעושה הוא כמה (כמו they), ולכן בלי s.');continue}
   if(w==='left'&&L.slice(0,i).some(x=>/^(there|there's|no|any|much|many|nothing|some|little|few|anything)$/.test(x))){add(W,'left כאן: נשאר (There\'s no milk left = לא נשאר חלב).');continue}
-  if(!perf&&!DOQ&&PS[w]&&!['read','put','cut','let','hit','set','shut','cost','hurt'].includes(w)&&!['to','did',"didn't",'will','can'].includes(L[i-1]||'')){add(W,'הצורה השנייה של '+PS[w]+'. עבר פשוט: אירוע מסוים שקרה ונגמר.');continue}
+  if(!perf&&!DOQ&&PS[w]&&!['read','put','cut','let','hit','set','shut','cost','hurt'].includes(w)&&!['to','did',"didn't",'will','can','the','a','an','my','your','his','her','our','their'].includes(L[i-1]||'')){add(W,'הצורה השנייה של '+PS[w]+'. עבר פשוט: אירוע מסוים שקרה ונגמר.');continue}
   if(!perf&&/ed$/.test(w)&&w.length>4&&!PS[w]&&!ADJ.has(w)&&!['need','feed','speed'].includes(w)&&i>0&&!['to','the','a','so','very','really','felt','feel','am','is','are','was','were','get','got'].includes(L[i-1])){add(W,'עבר פשוט (הצורה השנייה) של פועל רגיל: מוסיפים ed.');continue}
   if(w==='for'){const nx=L.slice(i+1,i+4).join(' ');if(L[i+1]!=='the'&&/\b(years?|hours?|minutes?|days?|weeks?|months?|ages|while|time|decades?)\b/.test(nx))add('for','משך: כמה זמן זה נמשך.');continue}
   if(w==='since'){add('since','נקודת ההתחלה (״מאז״). המשך מגיע עד עכשיו, ולכן have.');continue}
   if(w==='ago'){add('ago','״לפני״, נמדד מעכשיו. בא אחרי משך הזמן, ותמיד עם עבר פשוט.');continue}
   if(w==='how'&&L[i+1]==='long'){add('How long','כמה זמן (משך). בתשובה באים for או since.');i++;continue}
-  if(w==='when'){add(W,i===0?'שאלה על נקודה בזמן, ולכן תמיד עבר פשוט.':'״כאשר״. מסמן זמן מוגדר בעבר, ולכן עבר פשוט.');continue}
+  if(w==='when'){add(W,i===0?'שאלה על נקודה בזמן, ולכן תמיד עבר פשוט.':FUTW?'when + הווה, בעתיד: ״כש…״. בלי will אחרי when.':PASTS?'״כאשר״. מסמן זמן מוגדר בעבר, ולכן עבר פשוט.':'״כש…״, ״כאשר״.');continue}
   if(w==='yesterday'&&L[i-1]==='than'){add(W,'בהשוואה: than yesterday = מאשר אתמול.');continue}
   if(w==='yesterday'){add(W,sinceBefore(i)?'נקודת ההתחלה של since.':'זמן מוגדר שנגמר, ולכן עבר פשוט.');continue}
   if(w==='last'&&/^(week|year|month|summer|winter|night|weekend|saturday|sunday|friday|time)$/.test(L[i+1]||'')){const k='last '+raw[i+1];add(k,sinceBefore(i)?'נקודת ההתחלה של since: מאז ועד עכשיו.':'זמן מוגדר שנגמר, ולכן עבר פשוט.');i++;continue}
@@ -5479,7 +7288,7 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if(w==='first'&&L[i+1]==='time'&&PERF){add('the first time','סופרים פעמים עד עכשיו, ולכן אחריו have.');continue}
   if(w==='abroad'){add(W,'חו״ל. באה בלי to.');continue}
   if(w==='before'&&i===L.length-1){add(W,'בסוף המשפט: ״בעבר״, כבר קרה לפני עכשיו.');continue}
-  if(w==='yet'){add(W,'עדיין, עוד (בשאלה ובשלילה).');continue}
+  if(w==='yet'){add(W,isQ?'yet בשאלה: ״כבר?״. בא בסוף, ומצפים שזה יקרה.':'yet בשלילה: ״עוד לא״. בא בסוף המשפט.');continue}
   if(/^(from|with|for|about)$/.test(w)&&i===L.length-1&&isQ){add(W,'מילת היחס נשארת בסוף השאלה, לא בהתחלה כמו בעברית.');continue}
   if(w==='an'){add('an','a לפני מילה שמתחילה בצליל של תנועה (an engineer).');continue}
   if(w==='anymore'){add(W,'כבר לא. בא בסוף משפט שלילי.');continue}
@@ -5575,7 +7384,7 @@ const ERULE={
 const ESHIFT={ps:['past','pc','going'],pc:['ps','pastc'],past:['ps','pp'],pastc:['past'],pp:['past'],ppc:['pp'],going:['will'],will:['going'],can:['should'],should:['must'],must:['should'],would:['will'],used:['ps']};
 const ESHIFTH={ps:'כהרגל, שחוזר (every day)',pc:'כמשהו שקורה עכשיו (right now)',past:'כמשהו שקרה אתמול (yesterday)',pastc:"כמשהו שהיה באמצע, ברגע בעבר (at eight o'clock)",pp:'כניסיון בחיים, עד עכשיו (before)',ppc:'כמשהו שעדיין נמשך כבר שעתיים (for two hours)',going:'כתוכנית למחר שכבר החלטת עליה (going to)',will:'כהבטחה או החלטה למחר (tomorrow)',can:'כיכולת (can)',should:'כעצה (should)',must:'כחובה (have to)',would:'כדמיון (would)',used:'כהרגל בעבר שכבר נגמר (used to)'};
 /* which tool practices which structure, so the transformation game can join that tool's practice */
-const TOOL_ENG={ps:'ps',psn:'ps',doq:'ps',whq:'ps',pst:'past',pstq:'past',pc:'pc',pcs:'pc',ever:'pp',past:'past',dur:'ppc',gt:'going',wil:'will',can:'can',canr:'can',must:'must',shd:'should',if2:'would',usd:'used',stry:'pastc'};
+const TOOL_ENG={just:'pp',yet:'pp',ps:'ps',psn:'ps',doq:'ps',whq:'ps',pst:'past',pstq:'past',pc:'pc',pcs:'pc',ever:'pp',past:'past',dur:'ppc',gt:'going',wil:'will',can:'can',canr:'can',must:'must',shd:'should',if2:'would',usd:'used',stry:'pastc'};
 const TIME_DEFAULT={ps:'habit',psn:'habit',ever:'life',dur:'dur',past:'past'};
 const TL={habit:'הרגל או עובדה: חוזר, או נכון תמיד',now:'עכשיו, בתהליך (או בתקופה הזאת)',past:'קרה ונגמר, בזמן מסוים בעבר',pastint:'היה באמצע, ברגע מסוים בעבר',life:'מתישהו בחיים, עד עכשיו (בלי זמן)',dur:'התחיל בעבר ועדיין נמשך',future:'בעתיד: תוכנית, החלטה או תחזית',unreal:'דמיון: לא אמיתי, או לא עכשיו',pasthabit:'הרגל בעבר שכבר לא קיים',regret:'חרטה על משהו שלא קרה בעבר'};
 

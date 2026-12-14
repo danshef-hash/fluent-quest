@@ -342,9 +342,9 @@ test("the home unit: the first built unit of the placement world, or the one ope
   P.place = { world: 1 }; assert.strictEqual(t.curUnit().id, "u1a");
   P.place = { world: 0 }; assert.strictEqual(t.curUnit().id, UNITS.find(u => u.world >= 0).id, "nothing built in world 0 yet: the next built unit");
   P.place = { world: 2 }; assert.strictEqual(t.curUnit().world, 2);
-  P.place = { world: 6 }; assert.strictEqual(t.curUnit().id, "u3", "past the last built unit: the last one");
+  P.place = { world: 6 }; assert.strictEqual(t.curUnit().id, UNITS[UNITS.length - 1].id, "past the last built unit: the last one");
   P.cu = "u1c"; assert.strictEqual(t.curUnit().id, "u1c");
-  P.cu = "nope"; assert.strictEqual(t.curUnit().id, "u3", "an unknown unit id falls back");
+  P.cu = "nope"; assert.strictEqual(t.curUnit().id, UNITS[UNITS.length - 1].id, "an unknown unit id falls back");
 });
 test("finishing the placement test moves the home screen to the first unit of that world", () => {
   const P = t.blank(); t.setP(P); P.cu = "u3";

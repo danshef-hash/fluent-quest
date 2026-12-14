@@ -15,7 +15,7 @@ window.WORLDS = [
    boss:"לשכור דירה בטלפון", m:"w2"},
   {n:3, lv:"B1", t:"יום ראשון בעבודה", story:"ראיון בחברת AI בינלאומית, ישיבת צוות ראשונה, ותקלה שצריך להסביר ללקוח.",
    can:"לספר על ניסיון, לתאר משך, לדמיין, לבקש מאחרים ולחבר משפטים לסיפור.",
-   units:[{t:"לספר על ניסיון שלי", e:"have + V3 / for, since, ago", u:"u3"},{t:"חדשות ועדכונים", e:"just / already / yet"},{t:"פעם הייתי…", e:"used to"},{t:"לדמיין", e:"If I had…, I would…"},{t:"לבקש מאחרים", e:"want you to / let / make"},{t:"מה נעשה, ולא מי עשה", e:"passive"},{t:"לחבר משפטים", e:"who, which, because, although"}],
+   units:[{t:"לספר על ניסיון שלי", e:"have + V3 / for, since, ago", u:"u3"},{t:"חדשות ועדכונים", e:"just / already / yet", u:"u3b"},{t:"פעם הייתי…", e:"used to / be used to", u:"u3c"},{t:"לדמיין", e:"If it rains… / If I had…, I would…", u:"u3d"},{t:"לבקש מאחרים", e:"want you to / let / make", u:"u3e"},{t:"מה נעשה, ולא מי עשה", e:"passive: is made, has been fixed", u:"u3f"},{t:"לחבר משפטים", e:"who, which, because, although", u:"u3g"}],
    boss:"הראיון עם אמה", m:"u3"},
   {n:4, lv:"B2", t:"מוביל פרויקטים", story:"מקבלים פרויקט, מציגים אותו להנהלה, וצריכים לחלוק על מישהו בכיר בלי להעליב.",
    can:"להתחרט ולדמיין אחורה, לנחש מה קרה, לספר מה אמרו, ולחלוק בנימוס.",
