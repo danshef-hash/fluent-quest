@@ -72,6 +72,9 @@ const SKIP=new Set(['never','ever','already','just','not','only','always','reall
 const ADJ=new Set(['tired','married','interested','bored','excited','worried','scared','surprised','confused','stressed','used','supposed','based','related','stuck']);
 const isV3=w=>w==='been'||PP[w]!==undefined||(/ed$/.test(w)&&w.length>3&&!ADJ.has(w));
 const BEC={"i'm":"I am","you're":"you are","we're":"we are","they're":"they are"};
+/* modal wagons: one form for every subject, then the base verb without to */
+const MODALS={can:'יכול: יכולת, אפשרות או רשות',"can't":'לא יכול, או אסור',cannot:'לא יכול, או אסור',could:'could: can בעבר (יכולתי), או בקשה מנומסת',"couldn't":'לא יכולתי (can בעבר)',should:'כדאי: עצה',"shouldn't":'לא כדאי',must:'חייב (חובה חזקה, או מסקנה בטוחה)',"mustn't":'אסור',will:'עתיד: החלטה, הבטחה או תחזית',"won't":'will not: לא, בעתיד',would:'היה …: דמיון, או נימוס',"wouldn't":'לא היה …',might:'אולי, יכול להיות',may:'אולי, או רשות רשמית'};
+const MODC={"i'll":'I will',"you'll":'you will',"he'll":'he will',"she'll":'she will',"we'll":'we will',"they'll":'they will',"it'll":'it will',"that'll":'that will',"i'd":'I would',"you'd":'you would',"he'd":'he would',"she'd":'she would',"we'd":'we would',"they'd":'they would'};
 const STATEV={know:'לדעת, להכיר',need:'להיות צריך',want:'לרצות',understand:'להבין',believe:'להאמין',remember:'לזכור',belong:'להיות שייך',seem:'להיראות כאילו',prefer:'להעדיף',mean:'להתכוון, פירושו',taste:'יש לו טעם',own:'להיות בעלים'};
 const QW=new Set(['where','what','when','why','how','who','which']);
 const NOTING=new Set(['thing','something','nothing','anything','everything','morning','evening','building','during','king','ring','spring','string','interesting','boring','amazing','exciting','ceiling','meeting','wedding','sing','bring','swing','wing','thing','ping','ding','sibling','darling','feeling']);
@@ -92,10 +95,17 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
  const DOQ=L.some(x=>/^(do|does|don't|doesn't)$/.test(x));
  const qAux=i=>isQ&&i<=4&&SUBJ.has(L[i+1]||'');
  const short=/^(yes|no)$/.test(L[0]||'')&&L.length<=4;
- const ingAhead=i=>{for(let j=i+1;j<Math.min(L.length,i+4);j++){const x=L[j];if(/ing$/.test(x)&&x.length>4&&!NOTING.has(x))return true;if(!(SKIP.has(x)||x==='not'||x==='still'||x==='also'))return false}return false};
+ const ingAhead=i=>{for(let j=i+1;j<Math.min(L.length,i+4);j++){const x=L[j];if(x==='going'&&L[j+1]==='to'&&BASEV.includes(L[j+2]||''))return false;if(/ing$/.test(x)&&x.length>4&&!NOTING.has(x))return true;if(!(SKIP.has(x)||x==='not'||x==='still'||x==='also'))return false}return false};
  const ingBefore=i=>{for(let j=i-1;j>=Math.max(0,i-4);j--){const x=L[j];if(BEW.test(x))return x;if(!(SKIP.has(x)||x==='not'||x==='still'||x==='also'||(j===i-1&&false)))return null}return null};
  for(let i=0;i<L.length;i++){const w=L[i],W=raw[i];
   if(short&&i===L.length-1&&/^(do|does|don't|doesn't|am|is|are|isn't|aren't|not)$/.test(w)){add(W,'תשובה קצרה: חוזרים על הקרון מהשאלה ('+(/^do|^does|^don|^doesn/.test(w)?'do':'be')+'), בלי לחזור על הפועל.'+(/^(am|is|are)$/.test(w)?' בתשובה חיובית לא מקצרים: לא Yes, I\'m.':''));continue}
+  if(short&&i===L.length-1&&MODALS[w]){add(W,'תשובה קצרה: חוזרים על הקרון מהשאלה ('+W+'), בלי לחזור על הפועל.');continue}
+  if(MODALS[w]){add(W,(qAux(i)?W+' קפץ לפני מי שעושה, וכך נוצרת שאלה. ':'')+MODALS[w]+'. קרון: אותו דבר לכל מי שעושה, ואחריו הפועל בבסיס, בלי to.');continue}
+  if(MODC[w]&&!(/'d$/.test(w)&&ahead(i))){add(W,'קיצור של '+MODC[w]+'. '+(/'ll$/.test(w)?'will: עתיד, החלטה או הבטחה.':'would: דמיון, או נימוס.')+' אחריו הפועל בבסיס.');continue}
+  if((w==='have'||w==='has')&&L[i+1]==='to'){add(W+' to','חייב (חובה). אחריו הפועל בבסיס.'+(w==='has'?' has to עם he, she, it.':''));i++;continue}
+  if(w==='going'&&L[i+1]==='to'&&BASEV.includes(L[i+2]||'')){add('going to','תוכנית או כוונה שכבר החלטת עליה. אחריו הפועל בבסיס.');i++;continue}
+  if(w==='used'&&L[i+1]==='to'){add('used to','פעם: הרגל או מצב בעבר שכבר לא קיים. אחריו הפועל בבסיס.');i++;continue}
+  if(w==='use'&&L[i+1]==='to'&&L.slice(0,i).some(x=>x==='did'||x==="didn't")){add('use to','used to בשאלה ובשלילה: did לוקח את העבר, ולכן use בלי d.');i++;continue}
   if(AUXC[w]){add(W,'קיצור של '+AUXC[w]+'. קרון have: מסתכלים על הזמן עד עכשיו, בלי רגע מסוים.');perf=true;continue}
   if(BEC[w]){add(W,'קיצור של '+BEC[w]+'. '+(ingAhead(i)?'be כקרון: אחריו פועל עם ing, ויחד הם אומרים ״עכשיו, בתהליך״.':'be בהווה: '+(w==="i'm"?'am עם I.':'are עם you, we, they.')));continue}
   if(/^(he|she|it|that|who|what)'s$/.test(w)&&ingAhead(i)){add(W,'קיצור של '+W.replace(/['’]s$/i,'')+' is. be כקרון: אחריו פועל עם ing, ויחד הם אומרים ״עכשיו, בתהליך״.');continue}
@@ -134,6 +144,7 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
    add(W,{where:'איפה, וגם לאן.',what:'מה.',when:'מתי.',why:'למה.',how:'איך.',who:'מי.',which:'איזה, מתוך כמה אפשרויות.'}[w]+' מילת השאלה באה ראשונה, ואחריה הקרון שקופץ (be או do).');continue}
   if(S3B[w]&&w!=='does'&&!['the','a','my','your','his','her','our'].includes(L[i-1]||'')){add(W,w==='has'?'has: הצורה של have עם he, she, it (״יש לו״, ״יש לה״).':S3B[w]+' עם s: עם he, she, it (או אדם אחד, או דבר אחד) מוסיפים s לפועל בהווה.');continue}
   if(BASEV.includes(w)&&DOQ&&L.slice(Math.max(0,i-3),i).some(x=>x==='does'||x==="doesn't")){add(W,'צורת בסיס, בלי s: אחרי does ו־doesn\'t הפועל חוזר לבסיס.');continue}
+  if(BASEV.includes(w)&&L.slice(Math.max(0,i-3),i).some(x=>MODALS[x]||MODC[x])){const m=L.slice(Math.max(0,i-3),i).reverse().find(x=>MODALS[x]||MODC[x]);add(W,'צורת בסיס: אחרי '+(MODC[m]?MODC[m].split(' ')[1]:m)+' הפועל בבסיס, בלי to ובלי s.');continue}
   if(BASEV.includes(w)&&L.slice(Math.max(0,i-3),i).some(x=>x==='did'||x==="didn't")){add(W,'צורת בסיס: did כבר אומר ״עבר״, ולכן הפועל חוזר לבסיס.');continue}
   if(STATEV[w]||(S3B[w]&&STATEV[S3B[w]])){const b=STATEV[w]?w:S3B[w];add(W,b+' ('+STATEV[b]+'): פועל של מצב, ולא של פעולה. בא בלי ing, גם כשמדברים על עכשיו'+(b!==w?', ועם he, she, it מקבל s.':'.'));continue}
   if(w==='have'&&!ahead(i)){add(W,'״יש לי״, להחזיק. עם he, she, it: has.');continue}
@@ -163,6 +174,8 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if(/^(first|then|finally)$/.test(w)&&(i===0||L[i-1]==='and')&&!isQ){add(W,{first:'קודם כול',then:'אחר כך',finally:'ולבסוף'}[w]+': מסדר את האירועים בסיפור.');continue}
   if(w==='after'&&L[i+1]==='that'){add('After that','אחרי זה: האירוע הבא בסיפור.');i++;continue}
  }
+ if(!out.length){const NS0=' '+L.join(' ')+' ';const ph=[['no problem','No problem','אין בעיה.'],['of course','Of course','כמובן.'],['go ahead','Go ahead','בבקשה, תעשה (רשות).'],['sure','Sure','בטח: הסכמה לבקשה.'],['no worries','No worries','אין בעיה, הכול בסדר.'],['thank you','Thank you','תודה.'],['excuse me','Excuse me','סליחה (כדי לפנות או לעבור).']].find(p=>NS0.includes(' '+p[0]+' '));if(ph)add(ph[1],ph[2])}
+ if(!out.length){const j=L.findIndex(x=>x==='a'||x==='the');if(j>=0)add(raw[j],L[j]==='a'?'a: אחד, כלשהו, או לפני מקצוע ותיאור.':'the: מסוים, ששני הצדדים יודעים על מה מדובר.')}
  /* chunks used in the sentence, after the grammar notes */
  const NS=' '+L.join(' ')+' ';let ch=0;
  for(const c of chunkIndex()){if(ch>=2)break;let pos=0,ok=true;for(const sg of c.segs){const k=NS.indexOf(' '+sg+' ',pos);if(k<0){ok=false;break}pos=k+sg.length}

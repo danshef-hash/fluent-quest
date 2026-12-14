@@ -578,7 +578,7 @@ details summary{cursor:pointer;color:var(--sky);font-size:14px;padding:8px 0;min
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-14e";
+const APP_VERSION="fq-2026-12-14f";
 /* ---- content_common.js ---- */
 /* Shared by every unit file. Loaded first. */
 window.FQ_CTX = {work:"עבודה",tech:"טכנולוגיה",travel:"טיולים",food:"אוכל",home:"בית ומשפחה",friends:"חברים",fun:"פנאי",feel:"רגשות",learn:"לימודים",daily:"יומיום"};
@@ -1542,6 +1542,874 @@ window.UNITS.push({
       {e:"A little. My wife is Israeli.", h:"שאל במה אשתו עובדת.", m:"What does she do?"},
       {e:"She's a doctor. She works at Ichilov.", h:"שאל אם היא עובדת הרבה שעות.", m:"Does she work long hours?"},
       {e:"Yes, she does! And what about you? Ask me anything about the team.", h:"שאל מי עוד עובד בצוות שלו.", m:"Who else works on your team?"}
+    ]
+  }
+});
+
+/* ---- content_u1d.js ---- */
+/* World 1, unit 4: there is and I have. Two Hebrew "יש": something exists in a place, and something belongs to someone. */
+window.UNITS.push({
+  id: "u1d", world: 1, order: 4,
+  chapter: "עולם 1 · נחיתה",
+  title: "יש ואין",
+  story: "הגעת לצ'ק־אין במלון בניו יורק. פקידת הקבלה שואלת אם יש לך הזמנה ודרכון, ואתה שואל מה יש במלון ובשכונה: בריכה, Wi-Fi, בית קפה קרוב. בסוף היחידה תשאל ״יש…?״ ותענה ״יש לי״ או ״אין לי״ בלי לחשוב איזה ״יש״ צריך.",
+  goals: [
+    "להגיד מה יש במקום ומה אין: There's a pool. There aren't any towels.",
+    "לשאול מה יש: Is there a café near here? Are there any questions?",
+    "להגיד מה יש לך ומה אין לך: I have a reservation. I don't have a car.",
+    "לשאול ״יש לך…?״: Do you have a minute? Does she have a passport?",
+    "לבחור בין there is לבין have לפי המשמעות"
+  ],
+  coach: "World 1 (A1), unit 'There is and I have': there is / there are for things that exist in a place (There's a pool in the hotel. There are two beds.), questions and negatives (Is there…? Are there any…? There isn't / There aren't any / There's no…), short answers (Yes, there is.), there was / there were, there vs it; and have / has for possession (I have a question. She has two kids.), questions and negatives with do (Do you have…? I don't have time.), have got, and have in expressions (I have a headache, I have a cold, I have no idea, Do you have the time?). Typical Hebrew-speaker errors: 'In the hotel have a pool', 'There is two beds', 'Is a pool?', 'Have questions?', 'There is to me a question', 'I not have time', 'She have', 'Do you has'.",
+  ctx: window.FQ_CTX,
+  mission: "w1",
+  tools: [
+  {
+    id: "thr",
+    name: "יש במקום: there is",
+    tag: "There's a… / Is there…? / There aren't any…",
+    goal: "להגיד ולשאול מה יש (ומה אין) במקום מסוים.",
+    train: [["There's","be","יש (אחד)"],["a pool","rest","מה"],["in the hotel","rest","איפה"]],
+    hint: ["משהו קיים במקום (יש בריכה, יש פקקים)? There is לאחד, There are לכמה","שאלה: be קופץ לפני there: Is there…? Are there any…?","שלילה: There isn't a… / There aren't any… / There's no…"],
+    dis: ["have","is","are","it"],
+    chunks: [
+      {e:"There's a …", h:"יש … (אחד)", n:"there's = there is."},
+      {e:"There are …", h:"יש … (כמה)"},
+      {e:"Is there a … near here?", h:"יש … קרוב לכאן?"},
+      {e:"Are there any …?", h:"יש …? (ברבים)"},
+      {e:"There isn't a … / There aren't any …", h:"אין …"},
+      {e:"There's no …", h:"אין … (בכלל)"},
+      {e:"There was / There were …", h:"היה / היו …"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "בעברית ״יש״ משמש לשני דברים: משהו שקיים במקום (״יש מעלית בבניין״), ומשהו ששייך למישהו (״יש לי רכב״). באנגלית אלה שני מבנים שונים: there is למשהו שקיים במקום, ו־have לבעלות.",
+        "בכלי הזה: there is. There's a pool in the hotel. There are two beds in the room."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§There is / There are + something + place",
+        "דבר אחד: there is, ובקיצור there's. כמה דברים: there are. There's a café. There are three cafés.",
+        "there כאן לא אומר ״שם״. הוא פשוט הנושא של המשפט, כמו It ב־It's cold: באנגלית חייבים נושא."
+      ]},
+      {h:"שאלה ושלילה", p:[
+        "בשאלה, be קופץ לפני there: Is there a pool? Are there any towels?",
+        "בשלילה: There isn't a pool. There aren't any towels. או עם no, בלי not: There's no pool. There are no towels.",
+        "תשובה קצרה: Yes, there is. No, there isn't. Yes, there are. No, there aren't."
+      ]},
+      {h:"a, some, any", p:[
+        "לפני דבר אחד: a: There's a café on the corner.",
+        "לפני כמה דברים, בחיוב: some (כמה): There are some mistakes in the report.",
+        "בשאלה ובשלילה: any: Are there any questions? There aren't any towels.",
+        "דבר שלא סופרים (מים, זמן, רעש, פקקים) בא עם is: There's a lot of traffic. Is there any milk? (פרטים ביחידה ״כמה?״ בעולם 2.)"
+      ]},
+      {h:"בעבר: there was, there were", p:[
+        "There was a problem. There were twenty people at the party. Was there a problem with the order?",
+        "״היו הרבה פקקים״: There was a lot of traffic, כי traffic הוא דבר שלא סופרים."
+      ]},
+      {h:"there או it", p:[
+        "there מציג משהו חדש: There's a museum here. it מדבר עליו אחר כך: It's very old.",
+        "It's a pharmacy (זה בית מרקחת: מה זה) שונה מ־There's a pharmacy (יש פה בית מרקחת: שהוא קיים)."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "״יש״ בעברית לא משתנה ליחיד ולרבים, ואין לו נושא. לכן יוצא There is two beds, Is a pool?, או In the hotel have a pool, שהוא תרגום מילה במילה של ״במלון יש בריכה״.",
+        "דובר אנגלית יבין את In the hotel have a pool בקושי: have צריך מישהו שמחזיק, ו־in the hotel הוא מקום, לא מי שעושה."
+      ]},
+      {h:"מה דובר אנגלית שומע", p:[
+        "There is two beds: מובן, אבל צורם. בדיבור מהיר שומעים לפעמים There's two, אבל בכתב ובדיבור זהיר: There are.",
+        "Is a pool?: חסר there, נשמע שבור.",
+        "Have questions?: נשמע כמו קיצור של Do you have questions?, חד מדי."
+      ]}
+    ],
+    bridges: [
+      {h:"יש בריכה במלון", e:"There's a pool in the hotel.", n:"there's = there is"},
+      {h:"יש שתי מיטות", e:"There are two beds.", n:"רבים: are"},
+      {h:"יש פה שירותים?", e:"Is there a bathroom here?", n:"is קפץ לפני there"},
+      {h:"אין מגבות", e:"There aren't any towels.", n:"any בשלילה"},
+      {h:"אין בעיה", e:"There's no problem.", n:"no = אין"},
+      {h:"היו הרבה פקקים", e:"There was a lot of traffic.", n:"traffic לא סופרים: was"}
+    ],
+    pairs: [
+      {a:["There's a pharmacy here.","יש פה בית מרקחת."], b:["It's a pharmacy.","זה בית מרקחת."], w:"there אומר שמשהו קיים במקום. it מזהה מה הדבר."},
+      {a:["There isn't any milk.","אין חלב."], b:["There's no milk.","אין חלב (בכלל)."], w:"המשמעות כמעט זהה. no נשמע קצת חזק יותר, ובא בלי not."},
+      {a:["There are some chairs.","יש כמה כיסאות."], b:["Are there any chairs?","יש כיסאות?"], w:"some בחיוב, any בשאלה ובשלילה."},
+      {a:["There was a problem.","הייתה בעיה."], b:["We had a problem.","הייתה לנו בעיה."], w:"there was מתאר משהו שהיה קיים. we had מדגיש שזה היה שלנו. שניהם נכונים."}
+    ],
+    examples: [
+      {e:"There's a pool in the hotel.", h:"יש בריכה במלון.", c:"travel"},
+      {e:"There are two beds in the room.", h:"יש שתי מיטות בחדר.", c:"travel", n:"רבים: are."},
+      {e:"Is there a pharmacy near here?", h:"יש בית מרקחת קרוב לכאן?", c:"daily"},
+      {e:"Are there any vegetarian dishes?", h:"יש מנות צמחוניות?", c:"food"},
+      {e:"There isn't an elevator.", h:"אין מעלית.", c:"home"},
+      {e:"There aren't any towels in the bathroom.", h:"אין מגבות במקלחת.", c:"travel"},
+      {e:"There's no Wi-Fi on the train.", h:"אין Wi-Fi ברכבת.", c:"tech", n:"no בלי not."},
+      {e:"There's a meeting at ten.", h:"יש ישיבה בעשר.", c:"work"},
+      {e:"There are a lot of people here.", h:"יש פה הרבה אנשים.", c:"fun"},
+      {e:"Is there a problem?", h:"יש בעיה?", c:"work"},
+      {e:"Yes, there is.", h:"כן, יש. (תשובה ל־Is there…?)", c:"daily"},
+      {e:"No, there aren't.", h:"לא, אין. (תשובה ל־Are there…?)", c:"daily"},
+      {e:"There's a good café on the corner.", h:"יש בית קפה טוב בפינה.", c:"food"},
+      {e:"There are three bedrooms in the apartment.", h:"יש שלושה חדרי שינה בדירה.", c:"home"},
+      {e:"Is there any milk in the fridge?", h:"יש חלב במקרר?", c:"food", n:"milk לא סופרים: is + any."},
+      {e:"There's something wrong with my phone.", h:"משהו לא בסדר עם הטלפון שלי.", c:"tech", n:"״משהו לא בסדר״ = there's something wrong."},
+      {e:"There are no free tables.", h:"אין שולחנות פנויים.", c:"food"},
+      {e:"There was a lot of traffic this morning.", h:"היו הרבה פקקים הבוקר.", c:"travel", n:"traffic לא סופרים, ולכן was."},
+      {e:"There were twenty people at the party.", h:"היו עשרים אנשים במסיבה.", c:"friends"},
+      {e:"Was there a problem with the order?", h:"הייתה בעיה עם ההזמנה?", c:"work"},
+      {e:"There's a new message for you.", h:"יש לך הודעה חדשה.", c:"tech"},
+      {e:"There aren't many good restaurants here.", h:"אין פה הרבה מסעדות טובות.", c:"food"},
+      {e:"Is there a bus to the airport?", h:"יש אוטובוס לשדה התעופה?", c:"travel"},
+      {e:"There's a park next to our building.", h:"יש פארק ליד הבניין שלנו.", c:"home"},
+      {e:"There are some mistakes in the report.", h:"יש כמה טעויות בדוח.", c:"work", n:"some בחיוב."},
+      {e:"There isn't time for that now.", h:"אין זמן לזה עכשיו.", c:"work"},
+      {e:"There's a museum here. It's very old.", h:"יש פה מוזיאון. הוא מאוד עתיק.", c:"travel", n:"there מציג, it ממשיך."},
+      {e:"Are there any questions?", h:"יש שאלות?", c:"learn"},
+      {e:"There's a lot of noise outside.", h:"יש הרבה רעש בחוץ.", c:"home"},
+      {e:"There's a class tonight at seven.", h:"יש שיעור הערב בשבע.", c:"learn"},
+      {e:"There are two ways to do this.", h:"יש שתי דרכים לעשות את זה.", c:"learn"}
+    ]
+  },
+  {
+    id: "hv",
+    name: "יש לי: have",
+    tag: "I have… / Do you have…? / I don't have…",
+    goal: "להגיד מה יש לך ומה אין לך, ולשאול ״יש לך…?״.",
+    train: [["She","subj","מי"],["has","v","יש לה"],["two kids","rest","מה"]],
+    hint: ["״יש לי״ = I have. עם he, she, it: has","שאלה: Do / Does + מי + have? שלילה: don't / doesn't have","יש במקום (לא שייך לאף אחד)? There is"],
+    dis: ["is","are","there","has"],
+    chunks: [
+      {e:"I have …", h:"יש לי …"},
+      {e:"I don't have …", h:"אין לי …"},
+      {e:"Do you have …?", h:"יש לך …?"},
+      {e:"She has …", h:"יש לה …", n:"has עם he, she, it."},
+      {e:"I have a question.", h:"יש לי שאלה."},
+      {e:"I have no idea.", h:"אין לי מושג."},
+      {e:"Do you have a minute?", h:"יש לך רגע?"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "״יש לי״ באנגלית הוא I have. בעברית זה לא פועל (״יש״ + ״לי״), ובאנגלית have הוא פועל רגיל: להחזיק, להיות בעל. I have a car. She has two kids. Do you have a minute?"
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§Subject + have / has + something",
+        "I, you, we, they: have. he, she, it: has. My phone has a great camera. The hotel has a gym.",
+        "מי שיש לו הוא הנושא של המשפט, בהתחלה: ״לאחי יש רכב״ = My brother has a car."
+      ]},
+      {h:"שאלה ושלילה: עם do", p:[
+        "have כאן הוא פועל רגיל, ולכן בשאלה ובשלילה קוראים ל־do: Do you have a pen? Does she have a car? I don't have time. He doesn't have kids.",
+        "תשובה קצרה: Yes, I do. No, she doesn't.",
+        "Have you a pen? ו־I haven't a car הם צורות ישנות. היום אומרים Do you have…? ו־I don't have…."
+      ]},
+      {h:"have got", p:[
+        "בבריטניה, ובדיבור בכלל, שומעים גם have got: I've got two tickets. Have you got a pen? המשמעות זהה ל־have.",
+        "באנגלית אמריקאית: I have, Do you have."
+      ]},
+      {h:"have בביטויים", p:[
+        "I have a question. I have an idea. I have time. I have a problem.",
+        "בגוף: I have a headache (כואב לי הראש), I have a cold (אני מצונן, ולא ״קר לי״).",
+        "I have no idea (אין לי מושג). Do you have the time? (מה השעה?)."
+      ]},
+      {h:"have או there is", p:[
+        "שתי הדרכים לפעמים נכונות: The hotel has a pool. There's a pool in the hotel.",
+        "have כשיש בעלים (אדם, מקום, מכשיר): We have a small apartment. there is כשמדברים על מה קיים במקום: There's a park near us."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית ״יש לי״ בנוי עם ״יש״, ולכן הראש מתרגם There is to me או To me is. באנגלית מי שיש לו הוא מי שעושה: I have.",
+        "ועוד: She have במקום She has, ו־Do you has במקום Do you have (ה־s כבר עברה ל־does, ועם you אין s בכלל)."
+      ]},
+      {h:"מה דובר אנגלית שומע", p:[
+        "There is to me a question: מבלבל מאוד, לא אנגלית.",
+        "I not have time: מובן, שבור.",
+        "She have two kids: מובן, טעות בולטת."
+      ]}
+    ],
+    bridges: [
+      {h:"יש לי שאלה", e:"I have a question.", n:"״יש לי״ = I have"},
+      {h:"אין לי זמן", e:"I don't have time.", n:"don't have"},
+      {h:"יש לך מטען?", e:"Do you have a charger?", n:"Do you have…?"},
+      {h:"יש לה שני ילדים", e:"She has two kids.", n:"has עם she"},
+      {h:"כואב לי הראש", e:"I have a headache.", n:"have + …ache"},
+      {h:"למלון יש בריכה", e:"The hotel has a pool.", n:"או There's a pool in the hotel"}
+    ],
+    pairs: [
+      {a:["I have a car.","יש לי רכב."], b:["I have to go.","אני חייב ללכת."], w:"have ואחריו דבר: יש לי. have to ואחריו פועל: אני חייב (ביחידה ״חובות ועצות״)."},
+      {a:["There's a pool.","יש בריכה (במקום)."], b:["We have a pool.","יש לנו בריכה (שלנו)."], w:"there is מתאר מה קיים. have מתאר של מי זה."},
+      {a:["I have a cold.","אני מצונן."], b:["I'm cold.","קר לי."], w:"have a cold היא הצטננות. כדי להגיד שקר לך: I'm cold."},
+      {a:["Do you have time?","יש לך זמן (פנוי)?"], b:["Do you have the time?","מה השעה? (יודע מה השעה?)"], w:"the time פירושו ״השעה״. בלי the זו שאלה על זמן פנוי."}
+    ],
+    examples: [
+      {e:"I have a question.", h:"יש לי שאלה.", c:"learn"},
+      {e:"I don't have time right now.", h:"אין לי זמן עכשיו.", c:"work"},
+      {e:"Do you have a charger?", h:"יש לך מטען?", c:"tech"},
+      {e:"She has two kids.", h:"יש לה שני ילדים.", c:"home"},
+      {e:"We have a small apartment.", h:"יש לנו דירה קטנה.", c:"home"},
+      {e:"They don't have a car.", h:"אין להם רכב.", c:"travel"},
+      {e:"Does he have a passport?", h:"יש לו דרכון?", c:"travel"},
+      {e:"I have an idea!", h:"יש לי רעיון!", c:"work"},
+      {e:"My phone has a great camera.", h:"לטלפון שלי יש מצלמה מעולה.", c:"tech"},
+      {e:"The hotel has a gym.", h:"למלון יש חדר כושר.", c:"travel"},
+      {e:"I have a headache.", h:"כואב לי הראש.", c:"feel", n:"״כואב לי…״ = I have a …ache."},
+      {e:"Do you have any brothers or sisters?", h:"יש לך אחים או אחיות?", c:"friends"},
+      {e:"Yes, I do. I have one brother.", h:"כן. יש לי אח אחד.", c:"friends"},
+      {e:"He doesn't have much experience.", h:"אין לו הרבה ניסיון.", c:"work"},
+      {e:"We have a meeting at three.", h:"יש לנו ישיבה בשלוש.", c:"work"},
+      {e:"Do you have a reservation?", h:"יש לך הזמנה?", c:"travel", n:"בקבלה של מלון או מסעדה."},
+      {e:"I have a reservation under the name Cohen.", h:"יש לי הזמנה על השם כהן.", c:"travel"},
+      {e:"She has beautiful eyes.", h:"יש לה עיניים יפות.", c:"friends"},
+      {e:"I don't have any money on me.", h:"אין עליי כסף.", c:"daily"},
+      {e:"Does your apartment have a balcony?", h:"יש לדירה שלך מרפסת?", c:"home"},
+      {e:"They have a dog and two cats.", h:"יש להם כלב ושני חתולים.", c:"home"},
+      {e:"I have a cold.", h:"אני מצונן.", c:"feel", n:"לא ״קר לי״."},
+      {e:"Do you have a minute?", h:"יש לך רגע?", c:"work"},
+      {e:"We don't have any milk.", h:"אין לנו חלב.", c:"food"},
+      {e:"The app has a dark mode.", h:"לאפליקציה יש מצב כהה.", c:"tech"},
+      {e:"I have English class on Tuesdays.", h:"יש לי שיעור אנגלית בימי שלישי.", c:"learn"},
+      {e:"Does it have Wi-Fi?", h:"יש בזה Wi-Fi?", c:"tech"},
+      {e:"He has a lot of friends.", h:"יש לו הרבה חברים.", c:"friends"},
+      {e:"I have no idea.", h:"אין לי מושג.", c:"learn", n:"no = אין בכלל."},
+      {e:"Do you have the time?", h:"מה השעה?", c:"daily", n:"the time = השעה."},
+      {e:"We have a problem.", h:"יש לנו בעיה.", c:"work"},
+      {e:"I've got two tickets for tonight.", h:"יש לי שני כרטיסים להערב.", c:"fun", n:"I've got = I have."}
+    ]
+  }
+  ],
+  traps: [
+    {t:"thr", h:"יש בריכה במלון.", w:"In the hotel have a pool.", o:["There's a pool in the hotel.","In the hotel have a pool.","Is a pool in the hotel."],
+     y:"״יש״ במובן ״קיים במקום״ הוא there is: There's a pool in the hotel. In the hotel have a pool הוא תרגום מילה במילה של ״במלון יש בריכה״, אבל have צריך מישהו שמחזיק, ו־in the hotel הוא מקום. אפשר גם The hotel has a pool, כשהמלון עצמו הוא הנושא. Is a pool חסר there."},
+    {t:"thr", h:"יש שתי מיטות בחדר.", w:"There is two beds in the room.", o:["There are two beds in the room.","There is two beds in the room.","Have two beds in the room."],
+     y:"there is לדבר אחד, there are לכמה: There are two beds. בעברית ״יש״ לא משתנה, ולכן קל לשכוח. בדיבור מהיר שומעים לפעמים There's two beds, אבל זה נחשב לא תקני. Have two beds חסר נושא ונשמע כמו פקודה."},
+    {t:"thr", h:"יש פה שירותים?", w:"Have here a bathroom?", o:["Is there a bathroom here?","Have here a bathroom?","There is a bathroom here?"],
+     y:"שאלה עם there is: be קופץ לפני there: Is there a bathroom here? Have here הוא תרגום של ״יש פה״ ולא קיים באנגלית. There is a bathroom here? עם מנגינה של שאלה נשמע כמו הפתעה (״רגע, יש פה שירותים?״), ולא כמו שאלה רגילה."},
+    {t:"thr", h:"אין מעלית.", w:"Not have an elevator.", o:["There's no elevator.","Not have an elevator.","There no elevator."],
+     y:"״אין״ במקום: There's no elevator (או There isn't an elevator). no בא אחרי there's, בלי not. Not have an elevator חסר נושא, ו־There no elevator חסר את is. בעברית ״אין״ היא מילה אחת, ובאנגלית צריך את כל המבנה."},
+    {t:"thr", h:"היו הרבה אנשים.", w:"Were a lot of people.", o:["There were a lot of people.","Were a lot of people.","It was a lot of people."],
+     y:"״היו״ במובן ״היו קיימים״ הוא There were. Were a lot of people חסר את there, הנושא שאנגלית דורשת. It was a lot of people אומר בערך ״זה היה הרבה אנשים״, ונשמע לא טבעי. בעבר: there was לאחד או לדבר שלא סופרים, there were לרבים."},
+    {t:"thr", h:"יש שאלות?", w:"Have questions?", o:["Are there any questions?","Have questions?","Is there any questions?"],
+     y:"בסוף הרצאה או שיעור שואלים Are there any questions? (או Any questions? בקצרה). Have questions נשמע כמו קיצור חד של Do you have questions?. Is there any questions שגוי כי questions ברבים, ולכן are."},
+    {t:"hv", h:"יש לי שאלה.", w:"There is to me a question.", o:["I have a question.","There is to me a question.","To me is a question."],
+     y:"״יש לי״ באנגלית: I have. מי שיש לו הוא הנושא, והפועל have: I have a question. There is to me ו־To me is הם תרגום מילה במילה של ״יש לי״, ולא קיימים באנגלית. דובר אנגלית יתבלבל."},
+    {t:"hv", h:"אין לי זמן.", w:"I not have time.", o:["I don't have time.","I not have time.","Not to me time."],
+     y:"have הוא פועל רגיל, ולכן השלילה עם do: I don't have time. I not have חסר את הקרון do. אפשר גם I have no time, שנשמע קצת יותר נחרץ."},
+    {t:"hv", h:"יש לה שני ילדים.", w:"She have two kids.", o:["She has two kids.","She have two kids.","She is two kids."],
+     y:"עם he, she, it הפועל have הופך ל־has: She has two kids. She have היא טעות בולטת. She is two kids אומר ״היא שני ילדים״, וזה לא הגיוני."},
+    {t:"hv", h:"יש לך מטען?", w:"Do you has a charger?", o:["Do you have a charger?","Do you has a charger?","Have you charger?"],
+     y:"שאלה עם have: Do you have…? עם you אין s, וגם כשיש s (he, she) היא עוברת ל־does: Does she have…?. Do you has שגוי. Have you charger חסר גם do וגם a."},
+    {t:"hv", h:"כואב לי הראש.", w:"Is hurting me the head.", o:["I have a headache.","Is hurting me the head.","I have head pain."],
+     y:"״כואב לי הראש״ באנגלית: I have a headache (או My head hurts). Is hurting me the head הוא תרגום מילה במילה, ולא אנגלית. head pain אינו שגוי לגמרי, אבל לא טבעי בשיחה יומיומית. כך גם stomachache, toothache, backache."},
+    {t:"hv", h:"יש לו דרכון?", w:"Does he has a passport?", o:["Does he have a passport?","Does he has a passport?","Is he have a passport?"],
+     y:"ה־s של he עוברת ל־does, ולכן have חוזר לבסיס: Does he have a passport? Does he has הוא s פעמיים. Is he have מערבב be עם פועל רגיל."}
+  ],
+  choose: [
+    {t:"thr", s:"There ___ a pool in the hotel.", o:["is","are","have"], y:"התשובה: is. a pool הוא דבר אחד, ולכן there is. are מתאים לרבים, ו־have לא בא אחרי there. בעברית ״יש״ לא משתנה, ובאנגלית צריך לבחור לפי הכמות."},
+    {t:"thr", s:"There ___ two beds in the room.", o:["are","is","have"], y:"התשובה: are. two beds הן כמה, ולכן there are. is מתאים לדבר אחד, ו־have לא בא אחרי there. בעברית ״יש״ לא משתנה, ובאנגלית צריך לבחור לפי הכמות."},
+    {t:"thr", s:"___ there a pharmacy near here?", o:["Is","Are","Does"], y:"התשובה: Is. בשאלה, be קופץ לפני there, ו־a pharmacy הוא אחד, ולכן Is. Are מתאים לרבים, ו־Does לא בא עם there."},
+    {t:"thr", s:"Are there ___ towels?", o:["any","a","much"], y:"התשובה: any. בשאלה, לפני רבים, באה any. a בא רק לפני דבר אחד, ו־much בא עם דברים שלא סופרים."},
+    {t:"thr", s:"There ___ a lot of traffic yesterday.", o:["was","were","is"], y:"התשובה: was. yesterday מסמן עבר, ו־traffic הוא דבר שלא סופרים, ולכן was. were מתאים לרבים, ו־is הוא הווה."},
+    {t:"thr", s:"There's ___ Wi-Fi on the train.", o:["no","not","any"], y:"התשובה: no. אחרי there's, ״אין״ הוא no: There's no Wi-Fi. not בא אחרי is בצורה There isn't any. any לבד אחרי there's שגוי."},
+    {t:"thr", s:"Is there a bus to the airport? No, there ___.", o:["isn't","aren't","doesn't"], y:"התשובה: isn't. השאלה עם is (a bus, אחד), ולכן התשובה No, there isn't. aren't מתאים לרבים, ו־doesn't לא בא עם there."},
+    {t:"hv", s:"I ___ a question.", o:["have","has","am"], y:"התשובה: have. ״יש לי״ = I have. has מתאים ל־he, she, it, ו־am אומר ״אני (משהו)״, לא ״יש לי״."},
+    {t:"hv", s:"She ___ two kids.", o:["has","have","is"], y:"התשובה: has. עם she הפועל have הופך ל־has. is אומר ״היא (משהו)״. בעברית ״יש לה״ בנוי אחרת, ובאנגלית מי שיש לה היא הנושא: She has."},
+    {t:"hv", s:"___ you have a charger?", o:["Do","Are","Have"], y:"התשובה: Do. have הוא פועל רגיל, ולכן בשאלה do קופץ קדימה. Are לא בא לפני have, ו־Have you have שגוי."},
+    {t:"hv", s:"He doesn't ___ a passport.", o:["have","has","having"], y:"התשובה: have. אחרי doesn't הפועל חוזר לבסיס, כי ה־s כבר ב־does. has אחרי doesn't זה s פעמיים, ו־having לא בא אחרי doesn't."},
+    {t:"hv", s:"I ___ have time today.", o:["don't","haven't","not"], y:"התשובה: don't. השלילה של have כפועל רגיל: I don't have. haven't בא רק לפני הצורה השלישית (I haven't seen), ו־not לבד חסר את do."},
+    {t:"hv", s:"Does your apartment have a balcony? Yes, it ___.", o:["does","has","is"], y:"התשובה: does. השאלה עם does, ולכן התשובה הקצרה: Yes, it does. Yes, it has נשמע לא טבעי בתשובה קצרה, ו־is לא מתאים לשאלה עם does."},
+    {t:"hv", s:"I have a ___. (כואב לי הראש)", o:["headache","head hurt","pain head"], y:"התשובה: headache. ״כואב לי הראש״ = I have a headache. head hurt ו־pain head לא קיימים בצורה הזאת. אפשר גם My head hurts."}
+  ],
+  meaning: [
+    {t:"thr", e:"There's no problem.", o:["אין בעיה","יש בעיה","זו לא הבעיה שלי"], y:"There's no problem פירושו ״אין בעיה״. no אחרי there's אומר ״אין בכלל״. ״זו לא הבעיה שלי״ הוא It's not my problem."},
+    {t:"thr", e:"Is there a problem?", o:["יש בעיה?","זו בעיה?","הבעיה פה?"], y:"Is there…? שואל אם משהו קיים: יש בעיה? ״זו בעיה?״ הוא Is it a problem? או Is that a problem?"},
+    {t:"thr", e:"There's something wrong with it.", o:["משהו לא בסדר איתו","יש בו משהו טוב","הוא לא נכון"], y:"There's something wrong with… פירושו ״משהו לא בסדר עם…״, למשל עם מכשיר. ״הוא לא נכון״ הוא It's wrong."},
+    {t:"thr", e:"There were a lot of people.", o:["היו הרבה אנשים","יש הרבה אנשים","יהיו הרבה אנשים"], y:"There were הוא עבר ברבים: היו. ״יש״ הוא There are, ו״יהיו״ הוא There will be. there were מתאר משהו שהיה קיים במקום, כמו אנשים במסיבה."},
+    {t:"hv", e:"I have a cold.", o:["אני מצונן","קר לי","יש לי משהו קר"], y:"have a cold היא הצטננות: אני מצונן. ״קר לי״ הוא I'm cold, עם be. ״יש לי קר״ לא קיים בשום צורה. אותו מבנה: I have a headache (כואב לי הראש)."},
+    {t:"hv", e:"Do you have the time?", o:["מה השעה?","יש לך זמן פנוי?","יש לך שעון?"], y:"Do you have the time? היא שאלה מנומסת על השעה. ״יש לך זמן פנוי?״ הוא Do you have time? בלי the."},
+    {t:"hv", e:"I have no idea.", o:["אין לי מושג","אין לי רעיונות","יש לי רעיון"], y:"I have no idea פירושו ״אין לי מושג״, לא יודע בכלל. ״יש לי רעיון״ הוא I have an idea. no אחרי have אומר ״אף״, ולכן התשובה חזקה יותר מ־I don't know."},
+    {t:"hv", e:"Do you have a minute?", o:["יש לך רגע (לדבר)?","יש לך שעון?","אתה צריך דקה?"], y:"Do you have a minute? היא דרך נפוצה לבקש רגע של מישהו. ״אתה צריך דקה?״ הוא Do you need a minute?"}
+  ],
+  scene: {
+    who: "Front desk · hotel check-in",
+    intro: "ענה לפקידת הקבלה ושאל אותה, כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תשווה.",
+    after: "שים לב לתשובות לדוגמה: I have ו־I don't have למה ששלך, ו־Is there…? למה שיש (או אין) במקום.",
+    q: [
+      {e:"Good evening! Do you have a reservation?", h:"ענה שיש לך הזמנה, ועל איזה שם.", m:"Yes, I do. I have a reservation under the name Cohen."},
+      {e:"Great. Do you have your passport?", h:"ענה שכן.", m:"Yes, I have it right here."},
+      {e:"Here's your key. Do you have any questions?", h:"שאל אם יש בריכה במלון.", m:"Yes. Is there a pool in the hotel?"},
+      {e:"Yes, there's a pool on the roof. Anything else?", h:"שאל אם יש Wi-Fi בחדר.", m:"Is there Wi-Fi in the room?"},
+      {e:"Of course. The password is on the card.", h:"שאל אם יש בית קפה טוב קרוב.", m:"Is there a good café near here?"},
+      {e:"There are two on this street. Do you have a car?", h:"ענה שאין לך רכב.", m:"No, I don't. I don't have a car."}
+    ]
+  }
+});
+
+/* ---- content_u1e.js ---- */
+/* World 1, unit 5: what I can do. can / can't for ability and possibility; Can I…? / Could you…? for permission and requests. */
+window.UNITS.push({
+  id: "u1e", world: 1, order: 5,
+  chapter: "עולם 1 · נחיתה",
+  title: "מה אני יכול",
+  story: "יום ראשון בעבודה בחברה בניו יורק. לינדה, המנהלת, שואלת מה אתה יודע לעשות, ואתה צריך גם לבקש: את הסיסמה ל־Wi-Fi, מקום לשים את התיק, ושידברו קצת יותר לאט. בסוף היחידה תספר מה אתה יכול ומה לא, ותבקש בנימוס, כמו דובר אנגלית.",
+  goals: [
+    "להגיד מה אתה יודע לעשות ומה לא: I can swim. I can't drive.",
+    "לשאול על יכולת: Can you speak Hebrew? Yes, I can.",
+    "להגיד מה אפשר ומה אסור: You can park here. You can't smoke here.",
+    "לבקש רשות ודברים: Can I sit here? Can I have a coffee, please?",
+    "לבקש בנימוס ממישהו: Could you help me? Could you speak more slowly?"
+  ],
+  coach: "World 1 (A1), unit 'What I can do': can / can't + base verb for ability (I can swim), possibility and permission (You can park here; You can't smoke here), questions and short answers without do (Can you drive? Yes, I can.), could / couldn't as the past of can (I couldn't sleep), know how to; and requests: Can I…? for permission, Can I have…? for asking for things, Can / Could you…, please? for asking others (could is more polite), replies (Sure. Of course. Sorry, I can't.). Typical Hebrew-speaker errors: 'I know to swim', 'I can to swim', 'She cans', 'Do you can…?', 'I no can', 'I didn't can', 'Possible to sit here?', 'Give me a coffee' (too direct), 'Can you help you?'.",
+  ctx: window.FQ_CTX,
+  mission: "w1",
+  tools: [
+  {
+    id: "can",
+    name: "יכול: can, can't",
+    tag: "I can swim / I can't come / Can you…?",
+    goal: "להגיד מה אתה יודע או יכול לעשות, ומה אפשר ומה אסור.",
+    train: [["I","subj","מי"],["can","have","יכול"],["swim","v","פועל בבסיס"]],
+    hint: ["יכולת או אפשרות: can ואחריו הפועל בבסיס, בלי to","can לא משתנה: I can, she can (בלי s)","שאלה: Can קופץ קדימה. שלילה: can't. בלי do","בעבר: could / couldn't"],
+    dis: ["to","do","cans","is"],
+    chunks: [
+      {e:"I can …", h:"אני יכול / יודע ל…"},
+      {e:"I can't …", h:"אני לא יכול / לא יודע ל…"},
+      {e:"Can you …?", h:"אתה יכול / יודע ל…?"},
+      {e:"Yes, I can. / No, I can't.", h:"כן. / לא."},
+      {e:"You can … / You can't …", h:"אפשר … / אסור …"},
+      {e:"I can't wait!", h:"אני לא יכול לחכות! (מחכה בקוצר רוח)"},
+      {e:"I couldn't …", h:"לא הצלחתי … / לא יכולתי …", n:"could = can בעבר."}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "can מתאר יכולת (I can swim: אני יודע לשחות), אפשרות (You can park here: אפשר לחנות פה), ואי־יכולת או איסור (I can't come tonight. You can't smoke here)."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§Subject + can / can't + base verb",
+        "can הוא קרון שנשאר אותו דבר לכל מי שעושה: I can, she can, they can. בלי s: She cans שגוי.",
+        "אחריו הפועל בבסיס, בלי to: I can swim, ולא I can to swim."
+      ]},
+      {h:"שאלה ושלילה: can עושה הכול לבד", p:[
+        "can הוא קרון, ולכן הוא קופץ קדימה בשאלה (Can you swim?) ומקבל not בשלילה (cannot, בדיבור can't).",
+        "בלי do: Do you can? ו־I don't can שגויים.",
+        "תשובה קצרה: Yes, I can. No, I can't. Yes, she can."
+      ]},
+      {h:"״יודע ל…״", p:[
+        "בעברית ״אני יודע לשחות״, עם ״יודע״. באנגלית: I can swim. I know to swim שגוי.",
+        "אפשר גם I know how to swim, ״אני יודע איך לשחות״, אבל can קצר וטבעי יותר.",
+        "״לא מוצא״, ״לא שומע״, ״לא מבין״ (ברגע מסוים) הם הרבה פעמים can't: I can't find my keys. I can't hear you."
+      ]},
+      {h:"could: can בעבר", p:[
+        "I could swim when I was five (ידעתי לשחות). I couldn't sleep last night (לא הצלחתי לישון). We couldn't find parking.",
+        "I didn't can שגוי: could כבר אומר עבר."
+      ]},
+      {h:"איך זה נשמע", p:[
+        "בחיוב, can נבלע ונשמע ״קְן״ חלש: I can GO. בשלילה, can't חזק ומודגש, ״קֶנְט״: I CAN'T go. לפעמים ה־t כמעט לא נשמע, ולכן ההבדל הוא בעיקר בהדגשה.",
+        "בנושא ״can או can't״ בצלילים והגייה יש תרגיל שמאמן בדיוק את זה."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית ״יכול״ מתנהג כמו פועל רגיל (יכול, יכולה, יכולים), ולכן יוצא She cans, Do you can, ו־I can to, כמו ״יכול ל…״.",
+        "ו״יודע ל…״ מתורגם ל־know to, שלא קיים כך באנגלית."
+      ]},
+      {h:"מה דובר אנגלית שומע", p:[
+        "I can to swim: מובן, שבור.",
+        "Do you can cook?: נשמע כמו טעות ברורה.",
+        "I no can come: נשמע כמו אנגלית של תייר מאוד מתחיל."
+      ]}
+    ],
+    bridges: [
+      {h:"אני יודע לשחות", e:"I can swim.", n:"לא I know to swim"},
+      {h:"אני לא יכול לבוא", e:"I can't come.", n:"can't + בסיס"},
+      {h:"אתה יודע לנהוג?", e:"Can you drive?", n:"Can קפץ קדימה"},
+      {h:"אפשר לחנות פה", e:"You can park here.", n:"״אפשר״ = you can"},
+      {h:"לא הצלחתי לישון", e:"I couldn't sleep.", n:"could = can בעבר"},
+      {h:"אני לא מוצא את המפתחות", e:"I can't find my keys.", n:"״לא מוצא״ = can't find"}
+    ],
+    pairs: [
+      {a:["I can swim.","אני יודע לשחות."], b:["I'm swimming.","אני שוחה (עכשיו)."], w:"can מתאר יכולת. be + ing מתאר מה שקורה ברגע הזה."},
+      {a:["I can't come.","אני לא יכול לבוא."], b:["I don't want to come.","אני לא רוצה לבוא."], w:"can't אומר שמשהו מונע ממך. don't want אומר שאתה לא רוצה. can't נשמע עדין יותר."},
+      {a:["I could swim at five.","ידעתי לשחות בגיל חמש."], b:["I can swim.","אני יודע לשחות."], w:"could הוא can בעבר: יכולת שהייתה אז."},
+      {a:["You can't park here.","אסור לחנות פה."], b:["You don't have to park here.","אתה לא חייב לחנות פה."], w:"can't = אסור. don't have to = אין חובה, אבל מותר."}
+    ],
+    examples: [
+      {e:"I can swim.", h:"אני יודע לשחות.", c:"fun"},
+      {e:"I can't come tonight.", h:"אני לא יכול לבוא הערב.", c:"friends"},
+      {e:"Can you drive?", h:"אתה יודע לנהוג?", c:"travel"},
+      {e:"She can speak three languages.", h:"היא יודעת לדבר שלוש שפות.", c:"learn"},
+      {e:"We can meet on Sunday.", h:"אנחנו יכולים להיפגש ביום ראשון.", c:"friends"},
+      {e:"You can park here.", h:"אפשר לחנות פה.", c:"travel", n:"״אפשר״ = you can."},
+      {e:"You can't smoke here.", h:"אסור לעשן פה.", c:"daily", n:"can't גם ״אסור״."},
+      {e:"I can't find my keys.", h:"אני לא מוצא את המפתחות שלי.", c:"daily"},
+      {e:"Can you hear me?", h:"אתה שומע אותי?", c:"tech", n:"בשיחות וידאו: Can you hear me?"},
+      {e:"I can't hear you.", h:"אני לא שומע אותך.", c:"tech"},
+      {e:"He can't cook at all.", h:"הוא בכלל לא יודע לבשל.", c:"food"},
+      {e:"Yes, I can.", h:"כן. (תשובה ל־Can you…?)", c:"daily"},
+      {e:"No, she can't.", h:"לא. (תשובה ל־Can she…?)", c:"daily"},
+      {e:"I can help you with that.", h:"אני יכול לעזור לך עם זה.", c:"work"},
+      {e:"I can't wait!", h:"אני לא יכול לחכות! (מחכה בקוצר רוח)", c:"feel"},
+      {e:"You can use my laptop.", h:"אתה יכול להשתמש במחשב שלי.", c:"tech"},
+      {e:"Can you see the sign?", h:"אתה רואה את השלט?", c:"travel"},
+      {e:"I can't understand his accent.", h:"אני לא מבין את המבטא שלו.", c:"learn"},
+      {e:"Kids can be very funny.", h:"ילדים יכולים להיות מצחיקים מאוד.", c:"home"},
+      {e:"The app can translate in real time.", h:"האפליקציה יודעת לתרגם בזמן אמת.", c:"tech"},
+      {e:"I could swim when I was five.", h:"ידעתי לשחות כשהייתי בן חמש.", c:"fun", n:"could = can בעבר."},
+      {e:"I couldn't sleep last night.", h:"לא הצלחתי לישון אתמול בלילה.", c:"feel"},
+      {e:"We couldn't find a parking spot.", h:"לא מצאנו חניה.", c:"travel"},
+      {e:"Where can I buy a SIM card?", h:"איפה אפשר לקנות כרטיס סים?", c:"travel", n:"״איפה אפשר…?״ = Where can I…?"},
+      {e:"What can I do?", h:"מה אני יכול לעשות?", c:"feel"},
+      {e:"How can I help?", h:"איך אני יכול לעזור?", c:"work"},
+      {e:"I can't eat that. It's not kosher.", h:"אני לא יכול לאכול את זה. זה לא כשר.", c:"food"},
+      {e:"You can do it!", h:"אתה יכול!", c:"feel"},
+      {e:"It can get very hot here in summer.", h:"בקיץ יכול להיות פה חם מאוד.", c:"daily", n:"can = יכול לקרות לפעמים."},
+      {e:"I can't believe it!", h:"אני לא מאמין!", c:"feel"},
+      {e:"Can she come with us?", h:"היא יכולה לבוא איתנו?", c:"friends"}
+    ]
+  },
+  {
+    id: "canr",
+    name: "לבקש: Can I…? Could you…?",
+    tag: "Can I…? / Could you…, please?",
+    goal: "לבקש רשות, לבקש דברים, ולבקש ממישהו לעשות משהו, בנימוס.",
+    train: [["Could","have","בקשה מנומסת"],["you","subj","מי"],["help","v","פועל בבסיס"],["me, please?","rest","השאר"]],
+    hint: ["מבקש רשות לעצמך? Can I…? (אפשר ש…)","מבקש משהו? Can I have…, please?","מבקש ממישהו לעשות משהו? Could you…, please? (could מנומס יותר)"],
+    dis: ["to","do","possible","give"],
+    chunks: [
+      {e:"Can I …?", h:"אפשר …? / מותר לי …?"},
+      {e:"Can I have …, please?", h:"אפשר לקבל …, בבקשה?"},
+      {e:"Could you …, please?", h:"תוכל …, בבקשה?"},
+      {e:"Could you say that again?", h:"תוכל לחזור על זה?"},
+      {e:"Could you speak more slowly, please?", h:"אפשר לדבר לאט יותר, בבקשה?"},
+      {e:"Can I ask you something?", h:"אפשר לשאול אותך משהו?"},
+      {e:"Sure. / Of course. / Sorry, you can't.", h:"בטח. / כמובן. / סליחה, אי אפשר."}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "can ו־could משמשים גם לבקש: רשות לעצמך (Can I sit here? אפשר לשבת פה?), דבר שאתה רוצה (Can I have a coffee, please?), ועזרה ממישהו (Could you help me?)."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§Can I + base verb …?",
+        "§Can / Could you + base verb …, please?",
+        "Can I…? כשאתה זה שיעשה. Can you…? או Could you…? כשהשני יעשה."
+      ]},
+      {h:"could: יותר מנומס", p:[
+        "Could you…? נשמע רך ומנומס יותר מ־Can you…?. עם זרים, בעבודה ובשירות: could. עם חברים: can מספיק.",
+        "please בסוף הבקשה, או אחרי you: Could you please send me the file?",
+        "כאן could לא אומר עבר. הוא פשוט צורה מנומסת."
+      ]},
+      {h:"״אפשר לקבל…?״", p:[
+        "בבית קפה, במסעדה ובחנות: Can I have a coffee, please? או Could I have…?. באמריקאית שומעים הרבה גם Can I get…?.",
+        "I want a coffee נשמע חד, ו־Give me a coffee נשמע כמו פקודה, גם אם זו לא הכוונה."
+      ]},
+      {h:"תשובות", p:[
+        "כן: Sure. Of course. No problem. Go ahead (בבקשה, תעשה).",
+        "לא: Sorry, I can't. I'm afraid not. Sorry, you can't (park) here.",
+        "על Could you…? לא עונים Yes, I could. אומרים Sure או Of course."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית ״אפשר…?״ בלי מי שעושה. באנגלית חייבים להגיד מי: Can I…? (אני), Can you…? (אתה). לכן יוצא Possible to sit here? או Can sit here?.",
+        "ובנוסף, בעברית בקשה ישירה (״תן לי קפה״) נשמעת רגילה. באנגלית היא נשמעת גסה, ולכן חשוב להכיר את הצורות המנומסות."
+      ]},
+      {h:"מה דובר אנגלית שומע", p:[
+        "Give me a coffee: נשמע כמו פקודה, גס.",
+        "Possible to sit here?: מובן, שבור.",
+        "Can you help you?: מבלבל. מוכר שמציע עזרה אומר Can I help you?."
+      ]}
+    ],
+    bridges: [
+      {h:"אפשר לשבת פה?", e:"Can I sit here?", n:"Can I…?"},
+      {h:"אפשר לקבל קפה?", e:"Can I have a coffee, please?", n:"לא Give me"},
+      {h:"תוכל לעזור לי?", e:"Could you help me?", n:"could מנומס"},
+      {h:"תוכל לחזור על זה?", e:"Could you say that again?", n:"say that again"},
+      {h:"אפשר לדבר לאט יותר?", e:"Could you speak more slowly, please?", n:"slowly"},
+      {h:"אפשר לשאול משהו?", e:"Can I ask you something?", n:"ask you something"}
+    ],
+    pairs: [
+      {a:["Can I help you?","אני יכול לעזור לך? (הצעה)"], b:["Can you help me?","אתה יכול לעזור לי? (בקשה)"], w:"Can I מציע לעשות משהו בשביל השני. Can you מבקש מהשני."},
+      {a:["Can you open the door?","אתה יכול לפתוח את הדלת?"], b:["Could you open the door?","תוכל לפתוח את הדלת, בבקשה?"], w:"אותה בקשה. could נשמע מנומס ורך יותר."},
+      {a:["Can I have a coffee, please?","אפשר לקבל קפה, בבקשה?"], b:["I want a coffee.","אני רוצה קפה."], w:"שתיהן מובנות. Can I have נשמע מנומס, ו־I want נשמע חד מול מלצר."},
+      {a:["Could you open the window?","תוכל לפתוח את החלון? (בקשה, עכשיו)"], b:["Could you swim as a kid?","ידעת לשחות בתור ילד? (יכולת בעבר)"], w:"could בבקשה הוא נימוס, לא עבר. could בשאלה על ילדות הוא can בעבר."}
+    ],
+    examples: [
+      {e:"Can I sit here?", h:"אפשר לשבת פה?", c:"travel"},
+      {e:"Can I have a coffee, please?", h:"אפשר לקבל קפה, בבקשה?", c:"food"},
+      {e:"Could you help me, please?", h:"תוכל לעזור לי, בבקשה?", c:"daily"},
+      {e:"Could you say that again?", h:"תוכל לחזור על זה?", c:"learn"},
+      {e:"Could you speak more slowly, please?", h:"אפשר לדבר לאט יותר, בבקשה?", c:"learn"},
+      {e:"Can I ask you something?", h:"אפשר לשאול אותך משהו?", c:"friends"},
+      {e:"Can I pay by card?", h:"אפשר לשלם בכרטיס?", c:"food"},
+      {e:"Could you send me the file?", h:"תוכל לשלוח לי את הקובץ?", c:"work"},
+      {e:"Can I use your phone?", h:"אפשר להשתמש בטלפון שלך?", c:"tech"},
+      {e:"Could you open the window, please?", h:"תוכל לפתוח את החלון, בבקשה?", c:"home"},
+      {e:"Can I get the check, please?", h:"אפשר לקבל את החשבון, בבקשה?", c:"food", n:"check = חשבון במסעדה (אמריקאית)."},
+      {e:"Can you show me how it works?", h:"אתה יכול להראות לי איך זה עובד?", c:"tech"},
+      {e:"Could you spell that, please?", h:"תוכל לאיית את זה, בבקשה?", c:"learn"},
+      {e:"Can I come in?", h:"אפשר להיכנס?", c:"work"},
+      {e:"Could I leave a bit early today?", h:"אפשר שאצא קצת מוקדם היום?", c:"work"},
+      {e:"Can you take a photo of us?", h:"אתה יכול לצלם אותנו?", c:"travel"},
+      {e:"Could you tell me the way to the station?", h:"תוכל להגיד לי איך מגיעים לתחנה?", c:"travel"},
+      {e:"Can I try this on?", h:"אפשר למדוד את זה?", c:"fun", n:"בחנות בגדים."},
+      {e:"Can you call me back later?", h:"אתה יכול לחזור אליי אחר כך?", c:"friends"},
+      {e:"Sure, no problem.", h:"בטח, אין בעיה.", c:"daily"},
+      {e:"Sorry, you can't park here.", h:"סליחה, אסור לחנות פה.", c:"travel"},
+      {e:"Could you turn the music down?", h:"תוכל להנמיך את המוזיקה?", c:"home"},
+      {e:"Can I have the Wi-Fi password?", h:"אפשר לקבל את הסיסמה ל־Wi-Fi?", c:"tech"},
+      {e:"Could you check it for me?", h:"תוכל לבדוק את זה בשבילי?", c:"work"},
+      {e:"Can I bring a friend?", h:"אפשר להביא חבר?", c:"friends"},
+      {e:"Could you wait a minute?", h:"תוכל לחכות רגע?", c:"daily"},
+      {e:"Can we sit outside?", h:"אפשר לשבת בחוץ?", c:"food"},
+      {e:"Could you explain that again?", h:"תוכל להסביר את זה שוב?", c:"learn"},
+      {e:"Can I help you?", h:"אפשר לעזור לך?", c:"fun", n:"מוכר בחנות: הצעה."},
+      {e:"Could you keep an eye on my bag?", h:"תוכל לשים עין על התיק שלי?", c:"travel"},
+      {e:"Of course. Go ahead.", h:"כמובן. בבקשה.", c:"daily", n:"Go ahead = בבקשה, תעשה."}
+    ]
+  }
+  ],
+  traps: [
+    {t:"can", h:"אני יודע לשחות.", w:"I know to swim.", o:["I can swim.","I know to swim.","I can to swim."],
+     y:"״יודע ל…״ במובן יכולת באנגלית: can: I can swim. I know to swim הוא תרגום מילה במילה, ולא קיים כך. אפשר לומר I know how to swim, אבל can קצר וטבעי יותר. I can to swim שגוי כי אחרי can בא הפועל בבסיס, בלי to."},
+    {t:"can", h:"היא יודעת לנהוג.", w:"She cans drive.", o:["She can drive.","She cans drive.","She can drives."],
+     y:"can הוא קרון שלא משתנה: I can, she can, they can, בלי s. והפועל אחריו בבסיס: drive, לא drives. בעברית ״יכולה״ משתנה לפי מי שעושה, ולכן מתפתים להוסיף s."},
+    {t:"can", h:"אתה יודע לבשל?", w:"Do you can cook?", o:["Can you cook?","Do you can cook?","You can cook?"],
+     y:"can הוא קרון, ולכן הוא עצמו קופץ קדימה בשאלה: Can you cook? אין צורך ב־do. Do you can שגוי. You can cook? עם מנגינה של שאלה נשמע כמו הפתעה (״רגע, אתה יודע לבשל?״)."},
+    {t:"can", h:"אני לא יכול לבוא.", w:"I no can come.", o:["I can't come.","I no can come.","I don't can come."],
+     y:"השלילה של can: can't (או cannot): I can't come. no לא בא לפני can, ו־don't לא בא עם can, כי can הוא כבר קרון שמקבל not בעצמו."},
+    {t:"can", h:"לא הצלחתי לישון.", w:"I didn't can sleep.", o:["I couldn't sleep.","I didn't can sleep.","I can't slept."],
+     y:"העבר של can הוא could, והשלילה couldn't: I couldn't sleep. I didn't can שגוי כי can לא בא אחרי did. I can't slept מערבב הווה ועבר."},
+    {t:"can", h:"איפה אפשר לקנות כרטיס?", w:"Where possible to buy a ticket?", o:["Where can I buy a ticket?","Where possible to buy a ticket?","Where I can buy a ticket?"],
+     y:"״איפה אפשר…?״ באנגלית: Where can I…? באנגלית צריך להגיד מי, ו־can קופץ אחרי מילת השאלה. Where possible הוא תרגום מילה במילה. Where I can buy הוא סדר של משפט רגיל, לא של שאלה."},
+    {t:"canr", h:"אפשר לשבת פה?", w:"Possible to sit here?", o:["Can I sit here?","Possible to sit here?","Can sit here?"],
+     y:"כשמבקשים רשות לעצמך: Can I…? באנגלית חייבים את I: Can I sit here? Possible to sit here הוא תרגום של ״אפשר לשבת״, ונשמע שבור. Can sit here חסר את מי שעושה."},
+    {t:"canr", h:"אפשר לקבל קפה? (בבית קפה)", w:"Give me a coffee.", o:["Can I have a coffee, please?","Give me a coffee.","Can I to have a coffee?"],
+     y:"Give me a coffee נכון דקדוקית, אבל באנגלית הוא נשמע כמו פקודה, גס. הצורה הרגילה והמנומסת: Can I have a coffee, please? (או Can I get…?). Can I to have שגוי כי אחרי can אין to."},
+    {t:"canr", h:"תוכל לחזור על זה?", w:"Can you say again?", o:["Could you say that again?","Can you say again?","Could you to say that again?"],
+     y:"say צריך משהו אחריו: say that again (תגיד את זה שוב). Can you say again חסר את that. could מנומס יותר מ־can, ואחריו הפועל בבסיס, בלי to."},
+    {t:"canr", h:"תוכל לעזור לי?", w:"You can help me?", o:["Could you help me?","You can help me?","Could you helping me?"],
+     y:"בבקשה, הקרון (could או can) קופץ לפני you: Could you help me? You can help me? עם מנגינה של שאלה נשמע כמו בדיקה או הפתעה, ולא כמו בקשה מנומסת. אחרי could בא הפועל בבסיס, לא helping."},
+    {t:"canr", h:"אפשר לדבר לאט יותר?", w:"Can you speak more slow?", o:["Could you speak more slowly, please?","Can you speak more slow?","Can you slow speak?"],
+     y:"״לאט״ כשמתארים איך מדברים הוא slowly: speak more slowly. בדיבור שומעים לפעמים speak slower, אבל more slow נשמע שבור. could ו־please הופכים את הבקשה למנומסת. Can you slow speak בסדר מילים לא נכון."},
+    {t:"canr", h:"אפשר לעזור לך? (מוכר בחנות)", w:"Can you help you?", o:["Can I help you?","Can you help you?","Do I can help you?"],
+     y:"מוכר שמציע עזרה אומר Can I help you?: אני (I) מציע לעזור לך (you). Can you help you מבלבל את מי עושה מה. Do I can שגוי כי can לא בא עם do."}
+  ],
+  choose: [
+    {t:"can", s:"I ___ swim.", o:["can","cans","can to"], y:"התשובה: can. can לא משתנה ובא בלי to: I can swim. cans לא קיים, ו־can to שגוי. can הוא קרון, ולכן הוא לא מקבל s ולא to."},
+    {t:"can", s:"She can ___ three languages.", o:["speak","speaks","to speak"], y:"התשובה: speak. אחרי can הפועל בבסיס: בלי s ובלי to. can כבר עושה את העבודה של ״יכול״, והפועל אחריו פשוט כמו במילון: She can speak."},
+    {t:"can", s:"___ you drive?", o:["Can","Do","Are"], y:"התשובה: Can. שאלה על יכולת: can קופץ קדימה. Do לא בא עם can, ו־Are לא בא לפני פועל רגיל. התשובה הקצרה תהיה Yes, I can."},
+    {t:"can", s:"I ___ come tonight, sorry.", o:["can't","don't can","no can"], y:"התשובה: can't. השלילה של can היא can't (cannot). don't can ו־no can שגויים. בדיבור can't מודגש, וכך השומע מבחין בינו לבין can."},
+    {t:"can", s:"I ___ sleep last night.", o:["couldn't","can't","didn't can"], y:"התשובה: couldn't. last night מסמן עבר, והעבר של can הוא could. can't הוא הווה, ו־didn't can שגוי."},
+    {t:"can", s:"Can you hear me? Yes, I ___.", o:["can","do","am"], y:"התשובה: can. על שאלה עם can עונים עם can: Yes, I can. do ו־am שייכים לשאלות אחרות. לא חוזרים על הפועל: לא Yes, I can hear."},
+    {t:"can", s:"You ___ smoke here. It's not allowed.", o:["can't","don't","aren't"], y:"התשובה: can't. ״אסור״ באנגלית יומיומית: you can't. don't smoke היא הוראה (״אל תעשן״), אבל כאן מתארים חוק. aren't לא בא לפני פועל."},
+    {t:"canr", s:"___ I sit here?", o:["Can","Do","Am"], y:"התשובה: Can. בקשת רשות: Can I…? Do I sit שואל על הרגל, ו־Am I sit שגוי. Can I…? היא הדרך הרגילה לבקש רשות לעצמך."},
+    {t:"canr", s:"Could you ___ me, please?", o:["help","helping","to help"], y:"התשובה: help. אחרי could הפועל בבסיס, בלי to ובלי ing. could כאן הוא נימוס ולא עבר, והפועל אחריו בבסיס כמו אחרי can."},
+    {t:"canr", s:"Can I ___ a coffee, please?", o:["have","to have","having"], y:"התשובה: have. ״אפשר לקבל…?״ = Can I have…? אחרי can הפועל בבסיס, בלי to ובלי ing. Can I have…? מנומס הרבה יותר מ־Give me…."},
+    {t:"canr", s:"___ you say that again?", o:["Could","Do","Are"], y:"התשובה: Could. בקשה מנומסת: Could you…? Do you say שואל על הרגל, ו־Are you say שגוי. Could you…? מתאים לזרים, בעבודה ובשירות."},
+    {t:"canr", s:"Can you speak more ___, please?", o:["slowly","slowing","slows"], y:"התשובה: slowly. כשמתארים איך עושים משהו (מדברים לאט), משתמשים ב־slowly. slowing ו־slows הם צורות של פועל, ולא מתאימים כאן."},
+    {t:"canr", s:"Could you open the window? ___!", o:["Sure","Yes, I could","You're welcome"], y:"התשובה: Sure. על בקשה עונים Sure או Of course. Yes, I could נשמע מוזר, כי could כאן הוא נימוס ולא שאלה על יכולת. You're welcome עונים על תודה."},
+    {t:"canr", s:"___ I have the check, please?", o:["Can","Do","Will"], y:"התשובה: Can. ״אפשר לקבל את החשבון?״ = Can I have the check? (או Could I). Do ו־Will לא יוצרים בקשה כזו."}
+  ],
+  meaning: [
+    {t:"can", e:"I can't wait!", o:["אני מחכה בקוצר רוח, מתרגש","אני לא יכול לחכות יותר, אני הולך","אסור לי לחכות"], y:"I can't wait! אומרים כשמתרגשים ממשהו שיקרה: ״אני לא יכול לחכות!״. זה לא אומר שהולכים. ״אני לא מחכה יותר״ הוא I'm not waiting anymore."},
+    {t:"can", e:"You can't park here.", o:["אסור לחנות פה","אתה לא יודע לחנות","אין מקום פנוי"], y:"You can't + פועל הוא הדרך היומיומית לומר ״אסור״. ״אין מקום״ הוא There's no space. בשלטים כתוב No parking, ובדיבור אומרים You can't park here."},
+    {t:"can", e:"I can't believe it!", o:["אני לא מאמין! (הפתעה)","אסור לי להאמין","אני לא יודע"], y:"I can't believe it! מביע הפתעה גדולה, טובה או רעה. זה לא באמת ״לא מאמין״. אומרים את זה גם על חדשות טובות: I got the job! I can't believe it!"},
+    {t:"can", e:"It can get cold at night.", o:["לפעמים קר בלילה","חייב להיות קר בלילה","יהיה קר הלילה"], y:"can כאן מתאר משהו שיכול לקרות לפעמים. ״יהיה קר הלילה״ הוא It will be cold tonight. can כזה מתאר משהו אפשרי, שקורה מדי פעם."},
+    {t:"canr", e:"Could you say that again?", o:["תוכל לחזור על זה?","יכולת להגיד את זה קודם","תגיד משהו אחר"], y:"Could you…? היא בקשה מנומסת, ו־say that again פירושו ״תחזור על זה״. could כאן לא אומר עבר. התשובה המסכימה: Sure."},
+    {t:"canr", e:"Can I help you?", o:["אני יכול לעזור לך? (הצעה)","אתה יכול לעזור לי?","אתה צריך לעזור"], y:"Can I help you? היא הצעה: ״אפשר לעזור לך?״, כמו שמוכר שואל. ״אתה יכול לעזור לי?״ הוא Can you help me?"},
+    {t:"canr", e:"Can I get the check?", o:["אפשר לקבל את החשבון?","אפשר לבדוק?","אפשר לקבל צ'ק?"], y:"check במסעדה אמריקאית הוא החשבון. Can I get…? = אפשר לקבל…?. בבריטניה אומרים the bill. הבקשה עצמה מנומסת: Can I get the check, please?"},
+    {t:"canr", e:"Go ahead.", o:["בבקשה, תעשה (רשות)","תתקדם קדימה","לך מפה"], y:"Go ahead היא תשובה שנותנת רשות: ״בבקשה, תעשה״. למשל: Can I sit here? Go ahead. זו הסכמה נעימה, לא פקודה."}
+  ],
+  scene: {
+    who: "Linda · your new manager",
+    intro: "ענה ללינדה ובקש ממנה, כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תשווה.",
+    after: "שים לב לתשובות לדוגמה: can ו־can't עם פועל בבסיס, Could you…? ו־Could I…? לבקשות מנומסות.",
+    q: [
+      {e:"Welcome to the team! Can you tell me a little about your skills?", h:"ספר מה אתה יודע לעשות.", m:"Sure. I can build automations, and I can teach."},
+      {e:"Great. Can you use Python?", h:"ענה אם אתה יודע, ובאיזו רמה.", m:"Yes, I can, but I can't write very complex code yet."},
+      {e:"No problem. Do you need anything?", h:"בקש בנימוס את הסיסמה ל־Wi-Fi.", m:"Yes. Could I have the Wi-Fi password, please?"},
+      {e:"Here you go. Anything else?", h:"שאל איפה אפשר להשאיר את התיק.", m:"Where can I leave my bag?"},
+      {e:"In the closet over there. We talk fast here, sorry!", h:"בקש שידברו קצת יותר לאט.", m:"Could you speak a little more slowly, please?"},
+      {e:"Of course! Can you come to the meeting at two?", h:"ענה שאתה לא יכול, ואמור למה.", m:"Sorry, I can't. I have a training at two."}
+    ]
+  }
+});
+
+/* ---- content_u1f.js ---- */
+/* World 1, unit 6: a, an or the. a / an for one, new or any; the for the one we both know; no article for things in general. */
+window.UNITS.push({
+  id: "u1f", world: 1, order: 6,
+  chapter: "עולם 1 · נחיתה",
+  title: "a, an או the",
+  story: "מצאת דירה בברוקלין, ואתה מספר לג'וש, חבר, בטלפון: מה יש בדירה, מה ראית בשכונה, ומה אתה אוהב באופן כללי. בסוף היחידה תדע מתי a, מתי the, ומתי בלי שום מילה, וזה יישמע טבעי.",
+  goals: [
+    "להשתמש ב־a ו־an לדבר אחד, חדש או כללי: I found an apartment. She's a nurse.",
+    "לבחור בין a לבין an לפי הצליל: an hour, a university",
+    "להשתמש ב־the לדבר שכבר ידוע: The apartment is small. Close the door.",
+    "לדבר באופן כללי בלי שום מילה: I love coffee. Life is short.",
+    "להכיר ביטויים קבועים: at home, to work, in the morning, once a week"
+  ],
+  coach: "World 1 (A1), unit 'a, an or the': a / an for one countable thing that is new, any or one of many, jobs and descriptions (She's a nurse. It's a good idea.), a vs an by sound (an hour, an MBA, a university, a European), expressions (a lot of, a few, once a week, 30 dollars an hour, What a day!); the for something specific both speakers know (already mentioned, clear from the situation, unique: the sun, the internet; superlatives and the same / the first / the only); no article for things in general (I like dogs. Coffee is expensive. Life is short. Music helps.), most names and countries (Israel, London) vs the US / the UK; fixed phrases (at home, to work, to bed, by bus, in the morning, at night). Typical Hebrew-speaker errors: dropping a (She is nurse. It's good idea.), a / an by spelling (an university, a hour), 'The life is short', 'I like the dogs' for a general statement, 'Close door', 'in the home', 'the Israel', 'It's best place'.",
+  ctx: window.FQ_CTX,
+  mission: "w1",
+  tools: [
+  {
+    id: "art",
+    name: "a ו־an: אחד, חדש, כללי",
+    tag: "a phone / an hour / I'm a teacher",
+    goal: "להשתמש ב־a ו־an לפני דבר אחד שמזכירים בפעם הראשונה, אחד כלשהו, או מקצוע.",
+    train: [["I","subj","מי"],["bought","v2","עבר"],["a","rest","אחד"],["new phone","rest","מה"]],
+    hint: ["דבר אחד שסופרים, ושהשומע עוד לא יודע על איזה? a או an","an לפני צליל של תנועה (an hour, an idea), a לפני צליל של עיצור (a university)","מקצוע ותיאור: I'm a teacher. It's a good idea. בעברית אין מילה, באנגלית חובה"],
+    dis: ["the","an","a","one"],
+    chunks: [
+      {e:"a … / an …", h:"… (אחד, כלשהו)", n:"an לפני צליל של תנועה."},
+      {e:"I'm a …", h:"אני … (מקצוע)"},
+      {e:"What a …!", h:"איזה …!"},
+      {e:"once a week / twice a day", h:"פעם בשבוע / פעמיים ביום"},
+      {e:"a lot of …", h:"הרבה …"},
+      {e:"a few … / a little …", h:"כמה … / קצת …"},
+      {e:"30 dollars an hour", h:"30 דולר לשעה"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "a (או an) פירושו ״אחד, אחד כלשהו״. משתמשים בו כשמזכירים משהו בפעם הראשונה, כשלא חשוב או לא ידוע איזה בדיוק, ולפני מקצוע: I bought a phone. I need a pen. She's a nurse.",
+        "בעברית אין מילה כזו, ולכן זו אחת הטעויות הכי מזוהות עם ישראלים: I bought new phone, She is nurse."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§a / an + one thing you can count",
+        "רק לפני דבר אחד שאפשר לספור: a car, a book, an idea.",
+        "לא לפני רבים (a cars שגוי), ולא לפני דברים שלא סופרים, כמו water, money, advice, information, traffic: a water שגוי. במקומם: some water, a glass of water."
+      ]},
+      {h:"a או an: לפי הצליל", p:[
+        "an לפני צליל של תנועה: an apple, an idea, an email, an hour (ה־h לא נשמעת), an honor, an MBA (״אֶם״).",
+        "a לפני צליל של עיצור: a car, a university (״יוּ״), a European (״יוּ״), a one-way ticket (״וואן״).",
+        "קובע הצליל, לא האות. ולכן an university ו־a hour שגויים."
+      ]},
+      {h:"מקצוע ותיאור", p:[
+        "I'm a teacher. He's an engineer. She's a really good cook.",
+        "It's a good idea. It was a great trip. That's an interesting question.",
+        "אבל ברבים, בלי a: They're teachers. These are good ideas."
+      ]},
+      {h:"ביטויים עם a", p:[
+        "a lot of (הרבה), a few (כמה, לדברים שסופרים), a little (קצת, לדברים שלא סופרים).",
+        "תדירות ומחיר: once a week, twice a day, 30 dollars an hour, 100 kilometers an hour.",
+        "התפעלות: What a beautiful day! What a mess!",
+        "Wait a minute. Take a break. Have a look."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית אין מילה ל״אחד, כלשהו״ לפני שם עצם, ולכן הראש משמיט אותה: I have car, It's good idea, She is nurse.",
+        "וכשכבר זוכרים, בוחרים לפי האות ולא לפי הצליל: an university, a hour."
+      ]},
+      {h:"מה דובר אנגלית שומע", p:[
+        "It's good idea: מובן לגמרי, אבל מזוהה מיד עם דוברים של שפות בלי a, כמו עברית, רוסית וסינית.",
+        "I have car: מובן, נשמע זר.",
+        "an university: נשמע כמו טעות קטנה, אבל בולטת."
+      ]}
+    ],
+    bridges: [
+      {h:"קניתי טלפון חדש", e:"I bought a new phone.", n:"a: אחד, בפעם הראשונה"},
+      {h:"היא אחות", e:"She's a nurse.", n:"a לפני מקצוע"},
+      {h:"יש לי רעיון", e:"I have an idea.", n:"an לפני צליל של תנועה"},
+      {h:"פעם בשבוע", e:"once a week", n:"a = ב… (לכל)"},
+      {h:"איזה יום יפה!", e:"What a beautiful day!", n:"What a …!"},
+      {h:"לפני שעה", e:"an hour ago", n:"an: ה־h לא נשמעת"}
+    ],
+    pairs: [
+      {a:["I need a pen.","אני צריך עט (כלשהו)."], b:["I need the pen.","אני צריך את העט (המסוים)."], w:"a: כל עט שהוא. the: עט מסוים ששנינו יודעים עליו."},
+      {a:["a university","אוניברסיטה (הצליל ״יו״)"], b:["an umbrella","מטרייה (הצליל ״אַ״)"], w:"שתיהן מתחילות באות u, אבל הצליל שונה, ולכן a ו־an."},
+      {a:["She's a teacher.","היא מורה (המקצוע שלה)."], b:["She's the teacher.","היא המורה (המסוימת, של הכיתה)."], w:"a מציינת מקצוע או אחת מרבות. the מציינת מישהי מסוימת."},
+      {a:["I'd like a coffee.","אני רוצה (כוס) קפה."], b:["I like coffee.","אני אוהב קפה (באופן כללי)."], w:"a coffee היא כוס אחת, בבית קפה. coffee בלי כלום הוא קפה באופן כללי."}
+    ],
+    examples: [
+      {e:"I bought a new phone.", h:"קניתי טלפון חדש.", c:"tech"},
+      {e:"She's a nurse.", h:"היא אחות.", c:"work", n:"a לפני מקצוע."},
+      {e:"He's an engineer.", h:"הוא מהנדס.", c:"work"},
+      {e:"I have an idea.", h:"יש לי רעיון.", c:"work"},
+      {e:"It's a good question.", h:"זו שאלה טובה.", c:"learn"},
+      {e:"We waited for an hour.", h:"חיכינו שעה.", c:"travel", n:"an hour: ה־h לא נשמעת."},
+      {e:"I go to the gym twice a week.", h:"אני הולך לחדר כושר פעמיים בשבוע.", c:"fun", n:"a week = בשבוע."},
+      {e:"What a beautiful day!", h:"איזה יום יפה!", c:"daily"},
+      {e:"Can I have a glass of water?", h:"אפשר לקבל כוס מים?", c:"food", n:"water לא סופרים, אבל כוס כן."},
+      {e:"There's a bank on the corner.", h:"יש בנק בפינה.", c:"daily"},
+      {e:"She works at a university.", h:"היא עובדת באוניברסיטה.", c:"learn", n:"a university: הצליל ״יו״."},
+      {e:"I need an umbrella.", h:"אני צריך מטרייה.", c:"daily"},
+      {e:"He has a lot of friends.", h:"יש לו הרבה חברים.", c:"friends"},
+      {e:"It was a great trip.", h:"זה היה טיול מעולה.", c:"travel"},
+      {e:"I'm looking for an apartment.", h:"אני מחפש דירה.", c:"home"},
+      {e:"We have a meeting at ten.", h:"יש לנו ישיבה בעשר.", c:"work"},
+      {e:"It costs 30 dollars an hour.", h:"זה עולה 30 דולר לשעה.", c:"work", n:"an hour = לשעה."},
+      {e:"She has an older brother.", h:"יש לה אח גדול.", c:"home"},
+      {e:"I ate an apple and a banana.", h:"אכלתי תפוח ובננה.", c:"food"},
+      {e:"That's an interesting idea.", h:"זה רעיון מעניין.", c:"work"},
+      {e:"He's a really good cook.", h:"הוא מבשל ממש טוב.", c:"food"},
+      {e:"I'd like a coffee, please.", h:"אני רוצה קפה, בבקשה.", c:"food", n:"a coffee = כוס קפה."},
+      {e:"Is this a good time to talk?", h:"זה זמן טוב לדבר?", c:"work"},
+      {e:"I have a few questions.", h:"יש לי כמה שאלות.", c:"learn"},
+      {e:"Wait a minute!", h:"רגע!", c:"daily"},
+      {e:"I got an email from the bank.", h:"קיבלתי מייל מהבנק.", c:"tech", n:"an email: צליל של תנועה."},
+      {e:"They live in a small town.", h:"הם גרים בעיירה קטנה.", c:"home"},
+      {e:"She's an amazing teacher.", h:"היא מורה מדהימה.", c:"learn"},
+      {e:"I need a day off.", h:"אני צריך יום חופש.", c:"work"},
+      {e:"It's an honor to meet you.", h:"זה כבוד לפגוש אותך.", c:"friends", n:"an honor: ה־h שקטה."},
+      {e:"I saw a funny video yesterday.", h:"ראיתי סרטון מצחיק אתמול.", c:"fun"}
+    ]
+  },
+  {
+    id: "the",
+    name: "the, או בלי מילה",
+    tag: "the door / the best / I love music",
+    goal: "להשתמש ב־the לדבר מסוים ששני הצדדים יודעים עליו, ובלי שום מילה כשמדברים באופן כללי.",
+    train: [["Close","v","פועל"],["the","rest","המסוים"],["door","rest","מה"]],
+    hint: ["משהו מסוים ששנינו יודעים עליו (הזכרנו, ברור מהמצב, יש רק אחד)? the","באופן כללי (כלבים, קפה, החיים)? בלי שום מילה: I like dogs. Life is short","ביטויים קבועים בלי the: at home, to work, to bed, by bus"],
+    dis: ["a","an","the","one"],
+    chunks: [
+      {e:"the …", h:"ה… (המסוים)"},
+      {e:"the best / the first / the same", h:"הכי טוב / הראשון / אותו"},
+      {e:"in the morning / in the evening", h:"בבוקר / בערב"},
+      {e:"at home / at work / to bed", h:"בבית / בעבודה / למיטה", n:"בלי the."},
+      {e:"I like … (dogs, coffee, music)", h:"אני אוהב … (באופן כללי)", n:"בלי the."},
+      {e:"the US / the UK", h:"ארצות הברית / בריטניה", n:"עם the, אבל Israel בלי."}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "the הוא כמו ה׳ הידיעה: משהו מסוים, שהשומע יודע על איזה מדובר. Close the door (הדלת של החדר הזה). I saw a dog. The dog was huge (הכלב שכבר הזכרתי)."
+      ]},
+      {h:"מתי the", p:[
+        "כבר הזכרנו: I bought a car. The car is red.",
+        "ברור מהמצב: Pass the salt. Where's the bathroom? Turn off the lights.",
+        "יש רק אחד: the sun, the moon, the internet, the president.",
+        "הכי, הראשון, אותו, היחיד: the best, the first, the same, the only, the next."
+      ]},
+      {h:"בלי שום מילה: באופן כללי", p:[
+        "כשמדברים על דברים באופן כללי, ברבים או על דברים שלא סופרים, באנגלית לא שמים שום מילה: I like dogs. Coffee is expensive. Life is short. Music helps me relax.",
+        "בעברית לפעמים אומרים ״אני אוהב את הכלבים״ או ״החיים קצרים״ במובן כללי. באנגלית I like the dogs פירושו ״את הכלבים המסוימים האלה״, ו־The life is short נשמע מוזר."
+      ]},
+      {h:"שמות ומקומות", p:[
+        "רוב השמות באים בלי the: Israel, London, Tel Aviv, Daniel, Google, English.",
+        "אבל: the US, the UK, the Netherlands, ושמות של ימים ונהרות: the Dead Sea, the Mediterranean, the Jordan River."
+      ]},
+      {h:"ביטויים קבועים", p:[
+        "בלי the: at home, at work, go to work, go to school, go to bed, by bus, by car, on Monday, next week, last year, at night.",
+        "עם the: in the morning, in the afternoon, in the evening, the day after tomorrow.",
+        "He's at home (בבית שלו). He's in the house (בתוך הבניין)."
+      ]},
+      {h:"איך הוגים", p:[
+        "the לפני צליל של עיצור נשמע ״דְה״ חלש: the book, the car.",
+        "לפני צליל של תנועה נשמע ״דִי״: the apple, the end, the hour.",
+        "th כאן הוא הצליל הקולי של this ו־that. תרגול בנושא th בצלילים והגייה."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "ה׳ הידיעה בעברית עובדת אחרת: ״החיים קצרים״, ״הבריאות הכי חשובה״. ולכן ישראלים מוסיפים the כשמדברים באופן כללי (The life is short, I love the music), או משמיטים אותו כשצריך (Close door)."
+      ]},
+      {h:"מה דובר אנגלית שומע", p:[
+        "The life is short: נשמע כמו ״החיים המסוימים האלה״, מוזר.",
+        "I like the dogs (כשרצית כלבים בכלל): השומע ישאל ״איזה כלבים?״.",
+        "Close door: מובן, נשמע כמו פקודה של אנגלית שבורה."
+      ]}
+    ],
+    bridges: [
+      {h:"תסגור את הדלת", e:"Close the door.", n:"הדלת המסוימת"},
+      {h:"החיים קצרים", e:"Life is short.", n:"כללי: בלי the"},
+      {h:"אני אוהב כלבים", e:"I like dogs.", n:"כללי: בלי the"},
+      {h:"הוא בבית", e:"He's at home.", n:"at home, בלי the"},
+      {h:"זה המקום הכי טוב", e:"It's the best place.", n:"the לפני הכי"},
+      {h:"בבוקר", e:"in the morning", n:"עם the"}
+    ],
+    pairs: [
+      {a:["I like dogs.","אני אוהב כלבים (באופן כללי)."], b:["I like the dogs.","אני אוהב את הכלבים (האלה, המסוימים)."], w:"בלי the: כל הכלבים בעולם. עם the: הכלבים מסוימים ששנינו מכירים."},
+      {a:["I need a pen.","אני צריך עט (כלשהו)."], b:["Can you pass the pen?","תעביר את העט? (זה שעל השולחן)"], w:"a לכל אחד מסוגו. the למסוים, שברור מהמצב."},
+      {a:["He's at home.","הוא בבית (שלו)."], b:["He's in the house.","הוא בתוך הבית (הבניין)."], w:"at home הוא ביטוי קבוע: בבית, לא בחוץ. in the house מתאר מיקום בתוך בניין מסוים."},
+      {a:["Coffee is good for you.","קפה בריא (באופן כללי)."], b:["The coffee here is great.","הקפה פה מעולה."], w:"קפה באופן כללי: בלי the. הקפה המסוים של המקום: the."}
+    ],
+    examples: [
+      {e:"Close the door, please.", h:"תסגור את הדלת, בבקשה.", c:"home"},
+      {e:"Where's the bathroom?", h:"איפה השירותים?", c:"travel"},
+      {e:"I bought a car. The car is red.", h:"קניתי רכב. הרכב אדום.", c:"travel", n:"קודם a, ואחר כך the."},
+      {e:"The sun is very strong today.", h:"השמש חזקה מאוד היום.", c:"daily"},
+      {e:"It's the best pizza in town.", h:"זו הפיצה הכי טובה בעיר.", c:"food"},
+      {e:"I like dogs.", h:"אני אוהב כלבים.", c:"home", n:"כללי: בלי the."},
+      {e:"Life is short.", h:"החיים קצרים.", c:"feel", n:"כללי: בלי the."},
+      {e:"Coffee is expensive here.", h:"קפה יקר פה.", c:"food"},
+      {e:"The coffee here is great.", h:"הקפה פה מעולה.", c:"food", n:"הקפה המסוים של המקום: the."},
+      {e:"He's at home.", h:"הוא בבית.", c:"home", n:"at home בלי the."},
+      {e:"I go to work by bus.", h:"אני נוסע לעבודה באוטובוס.", c:"travel", n:"to work, by bus: בלי the."},
+      {e:"I usually read in the morning.", h:"בדרך כלל אני קורא בבוקר.", c:"learn"},
+      {e:"We're the first ones here.", h:"אנחנו הראשונים פה.", c:"friends"},
+      {e:"Can you pass the salt?", h:"תוכל להעביר את המלח?", c:"food"},
+      {e:"The internet is slow today.", h:"האינטרנט איטי היום.", c:"tech"},
+      {e:"Music helps me relax.", h:"מוזיקה עוזרת לי להירגע.", c:"fun"},
+      {e:"She lives in the US.", h:"היא גרה בארצות הברית.", c:"travel", n:"the US עם the."},
+      {e:"I live in Israel.", h:"אני גר בישראל.", c:"home", n:"Israel בלי the."},
+      {e:"The meeting is on Monday.", h:"הישיבה ביום שני.", c:"work"},
+      {e:"It's the same problem again.", h:"זו שוב אותה בעיה.", c:"work"},
+      {e:"Is this the right way to the station?", h:"זו הדרך הנכונה לתחנה?", c:"travel"},
+      {e:"I love the movies he makes.", h:"אני אוהב את הסרטים שהוא עושה.", c:"fun", n:"הסרטים המסוימים שלו: the."},
+      {e:"Kids need sleep.", h:"ילדים צריכים שינה.", c:"home", n:"כללי."},
+      {e:"The kids are asleep.", h:"הילדים ישנים.", c:"home", n:"הילדים שלנו: the."},
+      {e:"English is the language of business.", h:"אנגלית היא שפת העסקים.", c:"learn", n:"English בלי the."},
+      {e:"Turn off the lights, please.", h:"כבה את האורות, בבקשה.", c:"home"},
+      {e:"What's the name of this street?", h:"מה השם של הרחוב הזה?", c:"travel"},
+      {e:"I'm going to bed.", h:"אני הולך לישון.", c:"daily", n:"to bed בלי the."},
+      {e:"She's the only doctor in the village.", h:"היא הרופאה היחידה בכפר.", c:"work"},
+      {e:"People are friendly here.", h:"האנשים פה ידידותיים.", c:"friends", n:"כללי: בלי the."},
+      {e:"The end of the movie was sad.", h:"סוף הסרט היה עצוב.", c:"fun"},
+      {e:"We saw the Dead Sea.", h:"ראינו את ים המלח.", c:"travel"}
+    ]
+  }
+  ],
+  traps: [
+    {t:"art", h:"היא אחות.", w:"She is nurse.", o:["She's a nurse.","She is nurse.","She's an nurse."],
+     y:"לפני מקצוע באנגלית באה a: She's a nurse. בעברית אין מילה כזו, ולכן מתפתים להשמיט אותה. דובר אנגלית יבין, אבל She is nurse נשמע מיד כמו אנגלית של מי שהשפה שלו בלי a. an בא רק לפני צליל של תנועה, ו־nurse מתחיל בעיצור."},
+    {t:"art", h:"יש לי רעיון.", w:"I have a idea.", o:["I have an idea.","I have a idea.","I have idea."],
+     y:"idea מתחילה בצליל של תנועה (״אַי״), ולכן an: an idea. a idea קשה להגייה ונשמע כמו טעות. I have idea חסר את a, ונשמע זר. ההגייה הנכונה: ״אַן אַיידיאה״."},
+    {t:"art", h:"חיכינו שעה.", w:"We waited a hour.", o:["We waited an hour.","We waited a hour.","We waited hour."],
+     y:"ב־hour ה־h לא נשמעת, והמילה מתחילה בצליל ״אַוּ״, ולכן an hour. קובע הצליל, לא האות. אותו דבר: an honor, an honest man. hour בלי כלום חסר את ״אחת״."},
+    {t:"art", h:"זה רעיון טוב.", w:"It's good idea.", o:["It's a good idea.","It's good idea.","It's an good idea."],
+     y:"לפני תיאור של דבר אחד באה a: It's a good idea. כאן a לפני good, ולכן a (צליל של עיצור), ולא an. It's good idea היא אחת הטעויות הכי מזוהות עם דוברי עברית."},
+    {t:"art", h:"היא עובדת באוניברסיטה.", w:"She works at an university.", o:["She works at a university.","She works at an university.","She works at university."],
+     y:"university מתחילה בצליל ״יוּ״, צליל של עיצור, ולכן a university, למרות שהאות הראשונה היא u. at university בלי a אומרים בבריטניה על מי שלומד שם, לא על מי שעובד שם."},
+    {t:"art", h:"אני צריך מים.", w:"I need a water.", o:["I need some water.","I need a water.","I need an water."],
+     y:"water הוא דבר שלא סופרים, ולכן לא בא אחרי a. אומרים I need water, I need some water, או a glass of water. a water אפשרי רק כשמזמינים בקבוק במסעדה, וגם אז נשמע לא רשמי."},
+    {t:"the", h:"החיים קצרים.", w:"The life is short.", o:["Life is short.","The life is short.","A life is short."],
+     y:"כשמדברים על דבר באופן כללי, באנגלית לא שמים the: Life is short. בעברית ״החיים״ עם ה׳ הידיעה, ולכן מתפתים להוסיף the. The life נשמע כמו ״החיים המסוימים האלה״."},
+    {t:"the", h:"אני אוהב כלבים (באופן כללי).", w:"I like the dogs.", o:["I like dogs.","I like the dogs.","I like a dogs."],
+     y:"כלבים באופן כללי: I like dogs, בלי the. I like the dogs נכון רק על כלבים מסוימים ששניכם מכירים, והשומע ישאל ״איזה כלבים?״. a dogs שגוי, כי a בא רק לפני אחד."},
+    {t:"the", h:"תסגור את הדלת.", w:"Close door.", o:["Close the door.","Close door.","Close a door."],
+     y:"הדלת המסוימת, שברור לשניכם על איזו מדובר: the door. Close door נשמע כמו אנגלית שבורה. Close a door פירושו ״תסגור דלת כלשהי״, וזה מוזר."},
+    {t:"the", h:"הוא בבית.", w:"He's in the home.", o:["He's at home.","He's in the home.","He's at the home."],
+     y:"״בבית״ במובן ״לא בחוץ, בבית שלו״ הוא ביטוי קבוע: at home, בלי the. in the home ו־at the home נשמעים כמו מוסד מסוים (למשל בית אבות)."},
+    {t:"the", h:"אני גר בישראל.", w:"I live in the Israel.", o:["I live in Israel.","I live in the Israel.","I live at Israel."],
+     y:"רוב שמות המדינות והערים באים בלי the: in Israel, in London. רק מעטים עם the, כמו the US ו־the UK. at Israel שגוי, כי לפני מדינה או עיר באה in."},
+    {t:"the", h:"זה המקום הכי טוב.", w:"It's best place.", o:["It's the best place.","It's best place.","It's a best place."],
+     y:"לפני ״הכי״ (best, biggest, most…) באה the: the best place. יש רק מקום אחד שהוא הכי טוב, ולכן הוא מסוים. a best שגוי. בלי the, It's best place נשמע שבור."}
+  ],
+  choose: [
+    {t:"art", s:"He's ___ doctor.", o:["a","an","the"], y:"התשובה: a. לפני מקצוע באה a, ו־doctor מתחיל בצליל של עיצור. an בא לפני צליל של תנועה, ו־the הייתה אומרת ״הרופא המסוים״."},
+    {t:"art", s:"I have ___ idea.", o:["an","a","the"], y:"התשובה: an. idea מתחילה בצליל של תנועה, ולכן an. the הייתה אומרת ״הרעיון המסוים״. an idea נשמע ״אַן אַיידיאה״, והמילים מתחברות."},
+    {t:"art", s:"We waited for ___ hour.", o:["an","a","(בלי מילה)"], y:"התשובה: an. ב־hour ה־h לא נשמעת, והצליל הראשון הוא תנועה, ולכן an. בלי מילה חסר ״אחת״. אותו דבר: an honor, an hour ago."},
+    {t:"art", s:"It's ___ good question.", o:["a","an","(בלי מילה)"], y:"התשובה: a. לפני תיאור של דבר אחד באה a, ו־good מתחיל בעיצור. בלי מילה נשמע זר. It's good idea היא אחת הטעויות הכי מזוהות עם דוברי עברית."},
+    {t:"art", s:"I go there twice ___ week.", o:["a","the","one"], y:"התשובה: a. פעמיים בשבוע: twice a week. a כאן פירושו ״לכל״. the week ו־one week לא מתאימים בביטוי הזה."},
+    {t:"art", s:"She studies at ___ university.", o:["a","an","the"], y:"התשובה: a. university מתחילה בצליל ״יו״, עיצור, ולכן a. the הייתה מתאימה רק אם מדובר באוניברסיטה מסוימת ששנינו יודעים עליה."},
+    {t:"art", s:"What ___ beautiful day!", o:["a","an","the"], y:"התשובה: a. ״איזה…!״ = What a …! לפני beautiful (צליל של עיצור) באה a. What a mess! What a great idea! What a day!"},
+    {t:"the", s:"Please close ___ door.", o:["the","a","(בלי מילה)"], y:"התשובה: the. הדלת המסוימת, שברור לשניכם על איזו מדובר. a הייתה אומרת ״דלת כלשהי״. כשהמצב מבהיר על מה מדובר, the."},
+    {t:"the", s:"I love ___ music. (באופן כללי)", o:["(בלי מילה)","the","a"], y:"התשובה: בלי מילה: I love music. מוזיקה באופן כללי באה בלי the. the music היא מוזיקה מסוימת, ו־a music שגוי, כי music לא סופרים."},
+    {t:"the", s:"___ sun is very strong today.", o:["The","A","(בלי מילה)"], y:"התשובה: The. יש רק שמש אחת, ולכן the sun. a sun הייתה אומרת ״שמש כלשהי״. כך גם the moon, the internet, the world."},
+    {t:"the", s:"He's at ___ now.", o:["home","the home","a home"], y:"התשובה: home. at home הוא ביטוי קבוע, בלי the. the home ו־a home שגויים בביטוי הזה. באותו אופן: at work, go to bed, go to school."},
+    {t:"the", s:"It's ___ best restaurant in town.", o:["the","a","(בלי מילה)"], y:"התשובה: the. לפני ״הכי״ (best) באה the. a best שגוי, ובלי מילה נשמע זר. כך גם the biggest, the first, the most important."},
+    {t:"the", s:"I live in ___.", o:["Israel","the Israel","a Israel"], y:"התשובה: Israel. רוב שמות המדינות באים בלי the. the Israel ו־a Israel שגויים. יוצאות דופן: the US, the UK, the Netherlands."},
+    {t:"the", s:"She lives in ___ US.", o:["the","a","(בלי מילה)"], y:"התשובה: the. the US (ארצות הברית) היא אחת המדינות שבאות עם the, כמו the UK. a US שגוי, ובלי מילה נשמע חסר."}
+  ],
+  meaning: [
+    {t:"art", e:"I need a pen.", o:["אני צריך עט כלשהו","אני צריך את העט המסוים","אני צריך עטים"], y:"a pen פירושו עט אחד, כל עט שהוא. את העט המסוים: the pen. עטים ברבים: pens. a מתאים כשכל עט יעזור לך."},
+    {t:"art", e:"She's a teacher.", o:["היא מורה (זה המקצוע שלה)","היא המורה (המסוימת)","היא מלמדת עכשיו"], y:"a לפני מקצוע מתארת מה היא. ״המורה המסוימת״ הוא She's the teacher, ו״מלמדת עכשיו״ הוא She's teaching."},
+    {t:"art", e:"It costs 20 dollars an hour.", o:["זה עולה 20 דולר לשעה","זה עלה 20 דולר לפני שעה","זה לוקח שעה ועולה 20"], y:"an hour אחרי מחיר פירושו ״לשעה״. אותו דבר: once a week (פעם בשבוע), 100 kilometers an hour."},
+    {t:"art", e:"What a day!", o:["איזה יום! (מתיש או מדהים)","מה היום?","איזה יום היום בשבוע?"], y:"What a …! מביע התפעלות, לטוב או לרע. ״איזה יום היום?״ הוא What day is it today? האינטונציה מספרת אם היום היה טוב או רע."},
+    {t:"the", e:"I like the dogs.", o:["אני אוהב את הכלבים האלה (המסוימים)","אני אוהב כלבים באופן כללי","אני אוהב כלב אחד"], y:"the dogs הם כלבים מסוימים ששנינו מכירים. כלבים באופן כללי: I like dogs, בלי the. בעברית ״אני אוהב את הכלבים״ יכול להיות כללי, ובאנגלית the תמיד מסוים."},
+    {t:"the", e:"He's at home.", o:["הוא בבית (שלו)","הוא בתוך בניין כלשהו","הוא בדרך הביתה"], y:"at home הוא ביטוי קבוע: בבית, לא בחוץ. ״בדרך הביתה״ הוא on his way home. באותו אופן at work ו־at school, בלי the."},
+    {t:"the", e:"Pass the salt.", o:["תעביר את המלח (שעל השולחן)","תעביר מלח כלשהו","תעבור ליד המלח"], y:"the salt הוא המלח המסוים, שברור לשניכם על איזה מדובר. pass כאן פירושו ״להעביר ליד״. כך מבקשים ליד שולחן אוכל, ומוסיפים please."},
+    {t:"the", e:"It's the same problem.", o:["זו אותה בעיה","זו בעיה דומה","זו הבעיה הראשונה"], y:"the same פירושו ״אותו, אותה״. ״דומה״ הוא similar, ו״הראשונה״ הוא the first. לדוגמה: It's the same problem again (שוב אותה בעיה)."}
+  ],
+  scene: {
+    who: "Josh · friend on the phone",
+    intro: "ספר לג'וש על הדירה, כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תשווה.",
+    after: "שים לב לתשובות לדוגמה: a כשמזכירים משהו בפעם הראשונה, the כשהוא כבר ידוע, ובלי שום מילה כשמדברים באופן כללי.",
+    q: [
+      {e:"So, you found an apartment?", h:"ענה שכן, ואמור איזו.", m:"Yes! I found a small apartment in Brooklyn."},
+      {e:"Nice! What's it like?", h:"תאר דבר אחד או שניים בדירה.", m:"It has a big kitchen and a balcony."},
+      {e:"Cool. And the neighborhood?", h:"ספר מה יש בשכונה.", m:"There's a park and a great café on the corner."},
+      {e:"Is the café good?", h:"ענה על בית הקפה המסוים.", m:"Yes, the coffee there is amazing."},
+      {e:"You and your coffee! Do you like it that much?", h:"ספר מה אתה אוהב באופן כללי.", m:"I love coffee. And I like quiet places."},
+      {e:"When can I visit?", h:"הצע זמן.", m:"Come on Saturday, in the afternoon."}
     ]
   }
 });
@@ -2772,7 +3640,7 @@ window.MISSIONS = {
   },
   w1: {
     id: "w1", world: 1, title: "ביקורת הגבולות", who: "Officer Miller · JFK", them: "Officer", me: "Traveler", turns: 8, scene: null,
-    tools: ["be1", "beq", "ps", "psn", "doq", "whq"], label: "משימת בוס: ביקורת הגבולות",
+    tools: ["be1", "beq", "ps", "psn", "doq", "whq", "thr", "hv", "can", "canr", "art", "the"], label: "משימת בוס: ביקורת הגבולות",
     intro: "נחתת בניו יורק. הקצין בדלפק שואל 8 שאלות קצרות: מי אתה, מאיפה, מה אתה עושה ולמה באת. בסוף הוא שואל אם יש לך שאלה, ואתה שואל אותו. הוא לא מתקן אותך באמצע. בסוף מקבלים משוב מפורט עם עד 3 תיקונים חשובים.",
     offline: "המאמן AI לא פעיל עכשיו, ולכן הביקורת תרוץ במסלול קבוע של 8 שאלות, ובסוף תשווה לתשובות לדוגמה. עם מפתח API וחיבור לאינטרנט הקצין מגיב לתשובות שלך ונותן משוב אישי.",
     start: "גש לדלפק", busy: "הקצין כותב…", again: "ביקורת חדשה", last: "המשוב מהביקורת הקודמת",
@@ -3166,7 +4034,7 @@ window.WORLDS = [
    boss:"להציג את עצמך בשלושה משפטים"},
   {n:1, lv:"A1", t:"נחיתה", story:"נחתת. ביקורת גבולות, מונית, צ'ק־אין במלון ושיחה ראשונה עם השכנים.",
    can:"להציג את עצמך, לשאול ולענות על שאלות פשוטות, ולתאר את היום שלך.",
-   units:[{t:"להציג את עצמי", e:"I'm… / I'm from… (be)", u:"u1a"},{t:"מה אני עושה בכל יום", e:"present simple", u:"u1b"},{t:"לשאול שאלות", e:"Do you…? / Does she…?", u:"u1c"},{t:"יש ואין", e:"there is / I have"},{t:"מה אני יכול", e:"can / can't"},{t:"a, an או the", e:"articles"}],
+   units:[{t:"להציג את עצמי", e:"I'm… / I'm from… (be)", u:"u1a"},{t:"מה אני עושה בכל יום", e:"present simple", u:"u1b"},{t:"לשאול שאלות", e:"Do you…? / Does she…?", u:"u1c"},{t:"יש ואין", e:"there is / I have", u:"u1d"},{t:"מה אני יכול", e:"can / can't", u:"u1e"},{t:"a, an או the", e:"articles", u:"u1f"}],
    boss:"ביקורת הגבולות", m:"w1"},
   {n:2, lv:"A2", t:"התמקמות", story:"שוכרים דירה, הולכים לרופא, ומספרים לחברים חדשים מה עשיתם בסוף השבוע.",
    can:"לספר מה עשית, לתאר מה קורה עכשיו, לתכנן ולהשוות.",
@@ -3265,6 +4133,9 @@ const SKIP=new Set(['never','ever','already','just','not','only','always','reall
 const ADJ=new Set(['tired','married','interested','bored','excited','worried','scared','surprised','confused','stressed','used','supposed','based','related','stuck']);
 const isV3=w=>w==='been'||PP[w]!==undefined||(/ed$/.test(w)&&w.length>3&&!ADJ.has(w));
 const BEC={"i'm":"I am","you're":"you are","we're":"we are","they're":"they are"};
+/* modal wagons: one form for every subject, then the base verb without to */
+const MODALS={can:'יכול: יכולת, אפשרות או רשות',"can't":'לא יכול, או אסור',cannot:'לא יכול, או אסור',could:'could: can בעבר (יכולתי), או בקשה מנומסת',"couldn't":'לא יכולתי (can בעבר)',should:'כדאי: עצה',"shouldn't":'לא כדאי',must:'חייב (חובה חזקה, או מסקנה בטוחה)',"mustn't":'אסור',will:'עתיד: החלטה, הבטחה או תחזית',"won't":'will not: לא, בעתיד',would:'היה …: דמיון, או נימוס',"wouldn't":'לא היה …',might:'אולי, יכול להיות',may:'אולי, או רשות רשמית'};
+const MODC={"i'll":'I will',"you'll":'you will',"he'll":'he will',"she'll":'she will',"we'll":'we will',"they'll":'they will',"it'll":'it will',"that'll":'that will',"i'd":'I would',"you'd":'you would',"he'd":'he would',"she'd":'she would',"we'd":'we would',"they'd":'they would'};
 const STATEV={know:'לדעת, להכיר',need:'להיות צריך',want:'לרצות',understand:'להבין',believe:'להאמין',remember:'לזכור',belong:'להיות שייך',seem:'להיראות כאילו',prefer:'להעדיף',mean:'להתכוון, פירושו',taste:'יש לו טעם',own:'להיות בעלים'};
 const QW=new Set(['where','what','when','why','how','who','which']);
 const NOTING=new Set(['thing','something','nothing','anything','everything','morning','evening','building','during','king','ring','spring','string','interesting','boring','amazing','exciting','ceiling','meeting','wedding','sing','bring','swing','wing','thing','ping','ding','sibling','darling','feeling']);
@@ -3285,10 +4156,17 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
  const DOQ=L.some(x=>/^(do|does|don't|doesn't)$/.test(x));
  const qAux=i=>isQ&&i<=4&&SUBJ.has(L[i+1]||'');
  const short=/^(yes|no)$/.test(L[0]||'')&&L.length<=4;
- const ingAhead=i=>{for(let j=i+1;j<Math.min(L.length,i+4);j++){const x=L[j];if(/ing$/.test(x)&&x.length>4&&!NOTING.has(x))return true;if(!(SKIP.has(x)||x==='not'||x==='still'||x==='also'))return false}return false};
+ const ingAhead=i=>{for(let j=i+1;j<Math.min(L.length,i+4);j++){const x=L[j];if(x==='going'&&L[j+1]==='to'&&BASEV.includes(L[j+2]||''))return false;if(/ing$/.test(x)&&x.length>4&&!NOTING.has(x))return true;if(!(SKIP.has(x)||x==='not'||x==='still'||x==='also'))return false}return false};
  const ingBefore=i=>{for(let j=i-1;j>=Math.max(0,i-4);j--){const x=L[j];if(BEW.test(x))return x;if(!(SKIP.has(x)||x==='not'||x==='still'||x==='also'||(j===i-1&&false)))return null}return null};
  for(let i=0;i<L.length;i++){const w=L[i],W=raw[i];
   if(short&&i===L.length-1&&/^(do|does|don't|doesn't|am|is|are|isn't|aren't|not)$/.test(w)){add(W,'תשובה קצרה: חוזרים על הקרון מהשאלה ('+(/^do|^does|^don|^doesn/.test(w)?'do':'be')+'), בלי לחזור על הפועל.'+(/^(am|is|are)$/.test(w)?' בתשובה חיובית לא מקצרים: לא Yes, I\'m.':''));continue}
+  if(short&&i===L.length-1&&MODALS[w]){add(W,'תשובה קצרה: חוזרים על הקרון מהשאלה ('+W+'), בלי לחזור על הפועל.');continue}
+  if(MODALS[w]){add(W,(qAux(i)?W+' קפץ לפני מי שעושה, וכך נוצרת שאלה. ':'')+MODALS[w]+'. קרון: אותו דבר לכל מי שעושה, ואחריו הפועל בבסיס, בלי to.');continue}
+  if(MODC[w]&&!(/'d$/.test(w)&&ahead(i))){add(W,'קיצור של '+MODC[w]+'. '+(/'ll$/.test(w)?'will: עתיד, החלטה או הבטחה.':'would: דמיון, או נימוס.')+' אחריו הפועל בבסיס.');continue}
+  if((w==='have'||w==='has')&&L[i+1]==='to'){add(W+' to','חייב (חובה). אחריו הפועל בבסיס.'+(w==='has'?' has to עם he, she, it.':''));i++;continue}
+  if(w==='going'&&L[i+1]==='to'&&BASEV.includes(L[i+2]||'')){add('going to','תוכנית או כוונה שכבר החלטת עליה. אחריו הפועל בבסיס.');i++;continue}
+  if(w==='used'&&L[i+1]==='to'){add('used to','פעם: הרגל או מצב בעבר שכבר לא קיים. אחריו הפועל בבסיס.');i++;continue}
+  if(w==='use'&&L[i+1]==='to'&&L.slice(0,i).some(x=>x==='did'||x==="didn't")){add('use to','used to בשאלה ובשלילה: did לוקח את העבר, ולכן use בלי d.');i++;continue}
   if(AUXC[w]){add(W,'קיצור של '+AUXC[w]+'. קרון have: מסתכלים על הזמן עד עכשיו, בלי רגע מסוים.');perf=true;continue}
   if(BEC[w]){add(W,'קיצור של '+BEC[w]+'. '+(ingAhead(i)?'be כקרון: אחריו פועל עם ing, ויחד הם אומרים ״עכשיו, בתהליך״.':'be בהווה: '+(w==="i'm"?'am עם I.':'are עם you, we, they.')));continue}
   if(/^(he|she|it|that|who|what)'s$/.test(w)&&ingAhead(i)){add(W,'קיצור של '+W.replace(/['’]s$/i,'')+' is. be כקרון: אחריו פועל עם ing, ויחד הם אומרים ״עכשיו, בתהליך״.');continue}
@@ -3327,6 +4205,7 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
    add(W,{where:'איפה, וגם לאן.',what:'מה.',when:'מתי.',why:'למה.',how:'איך.',who:'מי.',which:'איזה, מתוך כמה אפשרויות.'}[w]+' מילת השאלה באה ראשונה, ואחריה הקרון שקופץ (be או do).');continue}
   if(S3B[w]&&w!=='does'&&!['the','a','my','your','his','her','our'].includes(L[i-1]||'')){add(W,w==='has'?'has: הצורה של have עם he, she, it (״יש לו״, ״יש לה״).':S3B[w]+' עם s: עם he, she, it (או אדם אחד, או דבר אחד) מוסיפים s לפועל בהווה.');continue}
   if(BASEV.includes(w)&&DOQ&&L.slice(Math.max(0,i-3),i).some(x=>x==='does'||x==="doesn't")){add(W,'צורת בסיס, בלי s: אחרי does ו־doesn\'t הפועל חוזר לבסיס.');continue}
+  if(BASEV.includes(w)&&L.slice(Math.max(0,i-3),i).some(x=>MODALS[x]||MODC[x])){const m=L.slice(Math.max(0,i-3),i).reverse().find(x=>MODALS[x]||MODC[x]);add(W,'צורת בסיס: אחרי '+(MODC[m]?MODC[m].split(' ')[1]:m)+' הפועל בבסיס, בלי to ובלי s.');continue}
   if(BASEV.includes(w)&&L.slice(Math.max(0,i-3),i).some(x=>x==='did'||x==="didn't")){add(W,'צורת בסיס: did כבר אומר ״עבר״, ולכן הפועל חוזר לבסיס.');continue}
   if(STATEV[w]||(S3B[w]&&STATEV[S3B[w]])){const b=STATEV[w]?w:S3B[w];add(W,b+' ('+STATEV[b]+'): פועל של מצב, ולא של פעולה. בא בלי ing, גם כשמדברים על עכשיו'+(b!==w?', ועם he, she, it מקבל s.':'.'));continue}
   if(w==='have'&&!ahead(i)){add(W,'״יש לי״, להחזיק. עם he, she, it: has.');continue}
@@ -3356,6 +4235,8 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if(/^(first|then|finally)$/.test(w)&&(i===0||L[i-1]==='and')&&!isQ){add(W,{first:'קודם כול',then:'אחר כך',finally:'ולבסוף'}[w]+': מסדר את האירועים בסיפור.');continue}
   if(w==='after'&&L[i+1]==='that'){add('After that','אחרי זה: האירוע הבא בסיפור.');i++;continue}
  }
+ if(!out.length){const NS0=' '+L.join(' ')+' ';const ph=[['no problem','No problem','אין בעיה.'],['of course','Of course','כמובן.'],['go ahead','Go ahead','בבקשה, תעשה (רשות).'],['sure','Sure','בטח: הסכמה לבקשה.'],['no worries','No worries','אין בעיה, הכול בסדר.'],['thank you','Thank you','תודה.'],['excuse me','Excuse me','סליחה (כדי לפנות או לעבור).']].find(p=>NS0.includes(' '+p[0]+' '));if(ph)add(ph[1],ph[2])}
+ if(!out.length){const j=L.findIndex(x=>x==='a'||x==='the');if(j>=0)add(raw[j],L[j]==='a'?'a: אחד, כלשהו, או לפני מקצוע ותיאור.':'the: מסוים, ששני הצדדים יודעים על מה מדובר.')}
  /* chunks used in the sentence, after the grammar notes */
  const NS=' '+L.join(' ')+' ';let ch=0;
  for(const c of chunkIndex()){if(ch>=2)break;let pos=0,ok=true;for(const sg of c.segs){const k=NS.indexOf(' '+sg+' ',pos);if(k<0){ok=false;break}pos=k+sg.length}
@@ -3909,7 +4790,7 @@ function timeUp(it){if(it._done)return;it._done=true;document.querySelectorAll('
 const nextBtn='<button class="btn wide" style="margin-top:12px" data-act="next">הבא</button>';
 function fbHTML(it,ok){const s=it.src;let b='';if(['time','chunk','real','word'].includes(it.type))b=fbX(it);
  if(it.type==='meaning')b=`<p>${fmt(s.y)}</p><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1">${esc(s.e)}</div></div>${bdHTML(s.e)}`;
- if(it.type==='choose'){const full=s.s.replace('___',s.o[0]);b=`<div class="row">${playBtn(full)}<div class="ltr" style="flex:1;font-size:18px">${esc(full)}</div></div><p style="margin-top:8px">${fmt(s.y)}</p>${bdHTML(full)}`}
+ if(it.type==='choose'){const full=s.o[0]==='(בלי מילה)'?s.s.replace(/___ ?/,''):s.s.replace('___',s.o[0]);b=`<div class="row">${playBtn(full)}<div class="ltr" style="flex:1;font-size:18px">${esc(full)}</div></div><p style="margin-top:8px">${fmt(s.y)}</p>${bdHTML(full)}`}
  if(it.type==='trap')b=`<p class="mut small">המשפט הנכון:</p><div class="row">${playBtn(s.o[0])}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(s.o[0])}</div></div><h3 style="margin-top:12px">למה</h3><p>${fmt(s.y)}</p>${bdHTML(s.o[0])}<button class="btn2 wide" data-act="spoke1">אמרתי את המשפט הנכון בקול</button>`;
  if(it.type==='v3'){const f=V3.families.find(x=>x.id===s.f)||{};const p0=s.p;b=`<div class="row">${playBtn(s.b+', '+p0.replace(' / ',', ')+', '+s.pp)}<div class="ltr" style="flex:1;font-size:18px">${esc(s.b)} · ${esc(p0)} · <b style="color:var(--sky)">${esc(s.pp)}</b></div></div><p style="margin-top:8px"><b>${esc(f.t||'')}</b>: ${fmt(f.d||'')}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}<p class="mut small">הצורה השלישית באה אחרי have: I've ${esc(s.pp)}…</p>`}
  return `<div class="fb ${ok?'ok':'no'}"><h3>${ok?'נכון!':'לא בדיוק. הנה ההסבר המלא:'}</h3>${b}${nextBtn}</div>`}
