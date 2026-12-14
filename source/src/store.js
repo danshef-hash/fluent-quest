@@ -2,24 +2,34 @@
    Every key starts with "fq:" (the address danshef-hash.github.io is shared by several apps). guard.js keeps a second
    copy of these keys in IndexedDB and writes back anything localStorage loses. A change to the shape of a saved value
    bumps SCHEMA and adds a step to migrate(), so progress saved by any older version still loads. */
-const SCHEMA=1;
+const SCHEMA=2;
 const LK='fq:progress',MK='fq:mine',SK='fq:settings';
-const blank=()=>({v:SCHEMA,u:0,days:[],spoken:0,answers:0,correct:0,recent:[],tools:{ever:{rec:0,build:0,say:0,fast:0,indep:0},past:{rec:0,build:0,say:0,fast:0,indep:0},dur:{rec:0,build:0,say:0,fast:0,indep:0},v3:{rec:0,fast:0}},deck:{},scene:{first:null,last:null,ft:0,lt:0},mission:{done:0,fb:null,t:0},read:{},err:{},rate:1});
+const blank=()=>({v:SCHEMA,u:0,days:[],spoken:0,answers:0,correct:0,recent:[],tools:{ever:{rec:0,build:0,say:0,fast:0,indep:0},past:{rec:0,build:0,say:0,fast:0,indep:0},dur:{rec:0,build:0,say:0,fast:0,indep:0},v3:{rec:0,fast:0}},deck:{},scene:{first:null,last:null,ft:0,lt:0},mission:{done:0,fb:null,t:0},read:{},err:{},rate:1,
+ xp:0,ach:{},best:0,freeze:0,fz7:0,fzd:'',frozen:[],daily:null,week:null,place:null,stat:{sessions:0,speedBest:0,reviewClear:0,allQuests:0}});
 function lsGet(k){try{const v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function fix(o){const b=blank();if(!o||typeof o!=='object'||Array.isArray(o))return b;for(const k in b){if(o[k]===undefined||o[k]===null&&b[k]!==null)o[k]=b[k]}
  o.tools=o.tools&&typeof o.tools==='object'?o.tools:{};for(const t in b.tools)o.tools[t]=Object.assign({},b.tools[t],o.tools[t]||{});
  o.scene=Object.assign({},b.scene,o.scene||{});o.mission=Object.assign({},b.mission,o.mission||{});
- if(!Array.isArray(o.days))o.days=[];if(!Array.isArray(o.recent))o.recent=[];
+ if(!Array.isArray(o.days))o.days=[];if(!Array.isArray(o.recent))o.recent=[];if(!Array.isArray(o.frozen))o.frozen=[];
+ o.stat=Object.assign({},b.stat,o.stat&&typeof o.stat==='object'?o.stat:{});if(!o.ach||typeof o.ach!=='object'||Array.isArray(o.ach))o.ach={};
+ ['best','freeze','fz7','xp'].forEach(k=>{o[k]=+o[k]||0});
  ['deck','read','err'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
  ['spoken','answers','correct','u'].forEach(k=>{o[k]=+o[k]||0});return o}
 function migrate(o){if(!o||typeof o!=='object'||Array.isArray(o))return blank();
- /* v1 is the first schema. The next change adds a step here, for example: if((+o.v||1)<2){...;o.v=2} */
- o.v=SCHEMA;return fix(o)}
+ const v=+o.v||1;fix(o);
+ /* v1 → v2 (phase 3): XP, achievements, streak freezes and the placement test. What was already done is counted:
+    every right answer, sentence said aloud, finished mission, passed independence test and star. */
+ if(v<2){let st=0;for(const id of ['ever','past','dur']){const t=o.tools[id];st+=(t.rec>=6)+(t.build>=6)+(t.say>=6)+(t.fast>=8)+(t.indep?1:0)}
+  st+=(o.tools.v3.rec>=20)+(o.tools.v3.fast>=15);
+  const indep=['ever','past','dur'].filter(id=>o.tools[id].indep).length;
+  o.xp=o.correct*10+o.spoken*5+(o.mission.done||0)*100+indep*150+st*50;o._mig=1}
+ /* The next change adds a step here, for example: if(v<3){...} */
+ o.v=SCHEMA;return o}
 let P=migrate(lsGet(LK));
 let MINE=(Array.isArray(lsGet(MK))?lsGet(MK):[]).filter(x=>x&&typeof x==='object'&&x.id);
 const SET=Object.assign({model:'claude-sonnet-5-5'},lsGet(SK)||{});
-function merge(a,b){a=fix(a);b=fix(b);const newer=a.u>=b.u?a:b,o=newer===a?b:a;const n=JSON.parse(JSON.stringify(newer));
+function merge(a,b){a=migrate(a);b=migrate(b);const newer=a.u>=b.u?a:b,o=newer===a?b:a;const n=JSON.parse(JSON.stringify(newer));
  ['spoken','answers','correct'].forEach(k=>n[k]=Math.max(a[k]||0,b[k]||0));
  for(const t in n.tools)for(const k in n.tools[t])n.tools[t][k]=Math.max(((a.tools||{})[t]||{})[k]||0,((b.tools||{})[t]||{})[k]||0);
  n.days=[...new Set([...(a.days||[]),...(b.days||[])])].sort().slice(-200);
@@ -29,7 +39,12 @@ function merge(a,b){a=fix(a);b=fix(b);const newer=a.u>=b.u?a:b,o=newer===a?b:a;c
  if(o.scene.last&&(o.scene.lt||0)>(n.scene.lt||0)){n.scene.last=o.scene.last;n.scene.lt=o.scene.lt}
  n.mission.done=Math.max(a.mission.done||0,b.mission.done||0);
  if((o.mission.t||0)>(n.mission.t||0)){n.mission.fb=o.mission.fb;n.mission.t=o.mission.t}
- n.u=Math.max(a.u||0,b.u||0);n.v=SCHEMA;return n}
+ ['xp','best'].forEach(k=>n[k]=Math.max(a[k]||0,b[k]||0));
+ for(const k in n.stat)n.stat[k]=Math.max((a.stat||{})[k]||0,(b.stat||{})[k]||0);
+ n.ach=Object.assign({},a.ach,b.ach);for(const k in a.ach||{})if(b.ach&&b.ach[k])n.ach[k]=Math.min(a.ach[k],b.ach[k]);
+ n.frozen=[...new Set([...(a.frozen||[]),...(b.frozen||[])])].sort();
+ if(o.place&&(!n.place||(o.place.t||0)>(n.place.t||0)))n.place=o.place;
+ delete n._mig;n.u=Math.max(a.u||0,b.u||0);n.v=SCHEMA;return n}
 function save(){P.u=Date.now();if(!lsSet(LK,P))saveFailed()}
 function saveMine(){if(!lsSet(MK,MINE))saveFailed()}
 function saveSet(){lsSet(SK,SET)}

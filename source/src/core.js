@@ -6,15 +6,15 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LAT=/[A-Za-z][A-Za-z0-9'’\-+=\/,.?!… ]*[A-Za-z0-9'’?!…]|[A-Za-z]/g;
 function fmt(t){t=String(t??'');let out='',last=0;t.replace(LAT,(m,off)=>{out+=esc(t.slice(last,off))+'<bdi class="en" dir="ltr">'+esc(m)+'</bdi>';last=off+m.length;return m});return out+esc(t.slice(last))}
 const SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-const IC={home:SV+'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',book:SV+'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>',target:SV+'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',chat:SV+'<path d="M4 5h16v11H9l-5 4z"/></svg>',chart:SV+'<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></svg>',vol:SV+'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>',mic:SV+'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
+const IC={home:SV+'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',map:SV+'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',book:SV+'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>',target:SV+'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',chat:SV+'<path d="M4 5h16v11H9l-5 4z"/></svg>',chart:SV+'<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></svg>',vol:SV+'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>',mic:SV+'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 
 /* ---------- days, streak, deck ---------- */
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const dayNum=s=>{const [y,m,d]=s.split('-').map(Number);return Math.round(new Date(y,m-1,d,12).getTime()/864e5)};
+const dayNum=s=>{const [y,m,d]=String(s).split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
 function markDay(){const t=today();if(!P.days.includes(t)){P.days.push(t);P.days=P.days.slice(-200)}}
-function streak(){const set=new Set(P.days.map(dayNum));let n=dayNum(today());if(!set.has(n))n--;let c=0;while(set.has(n)){c++;n--}return c}
+function streak(){const set=new Set(P.days.concat(P.frozen||[]).map(dayNum));let n=dayNum(today());if(!set.has(n))n--;let c=0;while(set.has(n)){c++;n--}return c}
 const INT=[0,1,3,7,16,35];
 function deckUpdate(key,ok){if(!key)return;const d=P.deck[key],now=dayNum(today());
  if(!ok)P.deck[key]={b:0,d:now+1,u:Date.now(),w:((d&&d.w)||0)+1};
@@ -22,12 +22,12 @@ function deckUpdate(key,ok){if(!key)return;const d=P.deck[key],now=dayNum(today(
 const dueKeys=()=>{const now=dayNum(today());return Object.keys(P.deck).filter(k=>P.deck[k].d<=now)};
 const accuracy=()=>{const r=P.recent.slice(-20);return r.length<5?0.75:r.reduce((a,b)=>a+b,0)/r.length};
 const accPct=()=>P.answers?Math.round(100*P.correct/P.answers)+'%':'—';
-function rec(it,ok,o={}){P.answers++;if(ok)P.correct++;P.recent.push(ok?1:0);if(P.recent.length>30)P.recent.shift();markDay();
+function rec(it,ok,o={}){const sb=starSnap();P.answers++;if(ok)P.correct++;P.recent.push(ok?1:0);if(P.recent.length>30)P.recent.shift();markDay();
  const tt=P.tools[it.t];
  if(ok&&tt){if(o.speed)tt.fast=(tt.fast||0)+1;else if(it.type==='tiles')tt.build++;else if(it.type==='speak')tt.say++;else tt.rec++}
  if(!ok){P.err[it.t]=(P.err[it.t]||0)+1;P.err['type_'+it.type]=(P.err['type_'+it.type]||0)+1}
  it._prev=P.deck[it.key]?JSON.parse(JSON.stringify(P.deck[it.key])):null;
- deckUpdate(it.key,ok);save()}
+ deckUpdate(it.key,ok);gameAnswer(it,ok,sb);save()}
 function stars(id){const t=P.tools[id];if(!t)return 0;if(id==='v3')return (t.rec>=20?1:0)+(t.fast>=15?1:0);return (t.rec>=6?1:0)+(t.build>=6?1:0)+(t.say>=6?1:0)+(t.fast>=8?1:0)+(t.indep?1:0)}
 function starsHTML(id){const n=id==='v3'?2:5,s=stars(id);return `<span class="stars" role="img" aria-label="${s} מתוך ${n} כוכבים">${'<i>★</i>'.repeat(s)}${'☆'.repeat(n-s)}</span>`}
 const totalStars=()=>T.reduce((a,t)=>a+stars(t.id),0);

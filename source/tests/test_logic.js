@@ -3,7 +3,7 @@
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm"), assert = require("assert");
 const SRC = path.join(__dirname, "..", "src"), FIX = path.join(__dirname, "fixtures");
-const FILES = ["content_u3.js", "core.js", "store.js", "speech.js", "ai.js", "practice.js"];
+const FILES = ["content_u3.js", "content_place.js", "content_map.js", "core.js", "store.js", "speech.js", "ai.js", "game.js", "place.js", "practice.js"];
 
 function sandbox(stored) {
   const ls = Object.assign({}, stored || {});
@@ -12,13 +12,15 @@ function sandbox(stored) {
     key: i => Object.keys(ls)[i] || null, get length() { return Object.keys(ls).length; }
   };
   const win = { localStorage, addEventListener() { }, FQS: null, location: { hash: "" } };
-  const ctx = { window: win, localStorage, document: { querySelector: () => null, querySelectorAll: () => [], body: { classList: { toggle() { } } } },
+  const el = () => ({ setAttribute() { }, addEventListener() { }, remove() { }, set innerHTML(v) { }, className: "" });
+  const ctx = { window: win, localStorage, document: { querySelector: () => null, querySelectorAll: () => [], createElement: el, body: { classList: { toggle() { } }, appendChild() { } } },
     navigator: { onLine: true }, addEventListener() { }, setTimeout, clearTimeout, console, Math, Date, JSON, Promise };
   win.window = win; ctx.globalThis = ctx;
   vm.createContext(ctx);
   const code = '"use strict";const APP_VERSION="test";\n' + FILES.map(f => fs.readFileSync(path.join(SRC, f), "utf8")).join("\n") +
     "\nglobalThis.__t={canon,same,bd,distract,v3opts,merge,migrate,blank,fix,deckUpdate,build,pool,mk,transferCode,loadTransfer," +
-    "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec};";
+    "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
+    "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
 }
@@ -173,6 +175,94 @@ test("transfer code from the version inside Claude loads and merges", () => {
   assert.strictEqual(s.t.getMine().length, o.MINE.length, "loading twice does not duplicate sentences");
   assert.ok(!s.t.loadTransfer("not a code") && !s.t.loadTransfer('{"app":"other"}'));
   assert.ok(!/apikey|sk-ant/i.test(s.t.transferCode()), "the transfer code never carries the API key");
+});
+
+/* ---------- phase 3: placement, map, game ---------- */
+test("placement bank: 8 items per level, 3+ different options, a known part and a detailed explanation", () => {
+  const PL = win.PLACE, parts = win.PLACE_PARTS;
+  for (const lv of win.PLACE_LEVELS) assert.ok(PL.filter(x => x.lv === lv).length >= 8, lv);
+  PL.forEach((x, i) => {
+    assert.ok(parts[x.p], "item " + i + ": unknown part " + x.p);
+    assert.ok(new Set(x.o).size === x.o.length && x.o.length >= 3, "item " + i + ": options");
+    assert.ok(x.y.length > 120 && x.y.indexOf(x.o[0]) >= 0, "item " + i + ": explanation must be detailed and name the answer");
+  });
+  assert.strictEqual(win.CANDO.length, 5);
+});
+function simulate(ability) {
+  t.placeNew(); t.getPL().stage = "q"; t.placeBlock();
+  for (let guard = 0; guard < 60 && t.getPL().stage === "q"; guard++) {
+    const P = t.getPL(), i = P.block[P.bi], x = win.PLACE[i], li = win.PLACE_LEVELS.indexOf(x.lv);
+    const a = li <= ability ? x.o[0] : x.o[1];
+    P.ans.push({ i, a, ok: a === x.o[0] }); P.bi++;
+    if (P.bi >= P.block.length) t.placeNext();
+  }
+  return t.placeLevel(t.getPL().scores);
+}
+test("the adaptive placement finds the level of a simulated learner", () => {
+  t.setP(t.blank());
+  for (const ability of [-1, 0, 1, 2, 3, 4]) {
+    const got = simulate(ability);
+    assert.strictEqual(got, ability, "ability " + ability + " placed at " + got);
+    assert.ok(t.getPL().ans.length <= 20, "too many questions");
+  }
+});
+test("speaking self-assessment: the highest level answered yes, with every level below it at least partly", () => {
+  assert.strictEqual(t.speakLevel([2, 2, 1, 0, 0]), 1);
+  assert.strictEqual(t.speakLevel([2, 2, 2, 2, 2]), 4);
+  assert.strictEqual(t.speakLevel([1, 2, 2, 2, 2]), -1);
+  assert.strictEqual(t.speakLevel([0, 0, 0, 0, 0]), -1);
+});
+test("the map has 7 worlds, every unit names its structure, and the built unit is in world 3", () => {
+  const W = win.WORLDS;
+  assert.strictEqual(W.length, 7);
+  W.forEach((w, i) => { assert.strictEqual(w.n, i); assert.ok(w.units.length >= 3 && w.boss && w.can && w.story); w.units.forEach(u => assert.ok(u.t && u.e)); });
+  assert.ok(W[3].units.some(u => u.u === "u3"));
+});
+test("progress from version 1 gets XP for everything already done, and nothing is lost", () => {
+  const raw = JSON.parse(fs.readFileSync(path.join(FIX, "progress_v1.json"), "utf8"));
+  const p = t.migrate(JSON.parse(JSON.stringify(raw)));
+  assert.strictEqual(p.v, 2);
+  assert.ok(p.xp >= raw.correct * 10 + raw.spoken * 5 + 100, "xp " + p.xp);
+  assert.strictEqual(p.answers, raw.answers);
+  assert.ok(p._mig, "marked for the welcome message");
+  const again = t.migrate(JSON.parse(JSON.stringify(p)));
+  assert.strictEqual(again.xp, p.xp, "migrating twice changes nothing");
+});
+test("levels: 100 XP for level 2, 300 for level 3, 600 for level 4", () => {
+  assert.strictEqual(t.levelOf(0), 1); assert.strictEqual(t.levelOf(99), 1); assert.strictEqual(t.levelOf(100), 2);
+  assert.strictEqual(t.levelOf(299), 2); assert.strictEqual(t.levelOf(300), 3); assert.strictEqual(t.levelOf(600), 4);
+});
+test("daily quests: three different known quests, the same all day", () => {
+  t.setP(t.blank());
+  for (const d of ["2026-12-14", "2026-12-15", "2027-01-01"]) {
+    const a = t.pickQuests(d), b = t.pickQuests(d);
+    assert.deepStrictEqual(Array.from(a), Array.from(b));
+    assert.strictEqual(new Set(a).size, 3);
+    a.forEach(q => assert.ok(t.QUESTS[q], q));
+  }
+});
+test("a right answer adds XP and counts toward today's quests", () => {
+  const P = t.blank(); t.setP(P); t.rollDay();
+  t.gameAnswer({ type: "trap", t: "ever", key: "trap:0" }, true, {});
+  assert.strictEqual(P.daily.correct, 1); assert.strictEqual(P.daily.types.trap, 1); assert.ok(P.xp >= 10);
+  t.gameAnswer({ type: "trap", t: "ever", key: "trap:1" }, false, {});
+  assert.strictEqual(P.daily.correct, 1);
+});
+test("a freeze covers one missed day and keeps the streak", () => {
+  const P = t.blank(); t.setP(P); const n = t.dayNum(t.today());
+  P.days = [t.dayStr(n - 3), t.dayStr(n - 2)]; P.freeze = 1; P.fzd = "";
+  t.applyFreeze();
+  assert.strictEqual(P.freeze, 0); assert.ok(P.frozen.includes(t.dayStr(n - 1)));
+  assert.strictEqual(t.streak(), 3);
+  const Q = t.blank(); t.setP(Q); Q.days = [t.dayStr(n - 4)]; Q.freeze = 1; Q.fzd = "";
+  t.applyFreeze(); assert.strictEqual(Q.freeze, 1, "a gap longer than the freezes is not covered");
+});
+test("achievements are awarded once, from real progress", () => {
+  const P = t.blank(); t.setP(P); P.scene.first = ["x"]; P.spoken = 12;
+  t.achCheck(true);
+  assert.ok(P.ach.scene && P.ach.v10 && !P.ach.v100);
+  const first = P.ach.scene; t.achCheck(true); assert.strictEqual(P.ach.scene, first);
+  assert.strictEqual(new Set(t.ACH.map(a => a.id)).size, t.ACH.length);
 });
 
 console.log(`${passed} passed, ${failed} failed`);

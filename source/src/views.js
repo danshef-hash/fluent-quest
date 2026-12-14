@@ -1,7 +1,7 @@
 /* ---------- views ---------- */
 const cars=tr=>tr.map(([w,k,l])=>`<div class="car ${k}"><b>${esc(w)}</b><small>${esc(l)}</small></div>`).join('');
 const statBox=(v,l)=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
-function vHome(){const st=streak(),due=dueKeys().length;
+function vHome(){const due=dueKeys().length;rollDay();
  const steps=[
   ['#scene','סצנת פתיחה: נסה לפני שלומדים','הראיון עם אמה, בלי ציון',!!P.scene.first,''],
   ...T.map(t=>['#tool-'+t.id,t.name,t.tag,stars(t.id)>=3,starsHTML(t.id)]),
@@ -9,15 +9,18 @@ function vHome(){const st=streak(),due=dueKeys().length;
   ['#practice','אימון מעורב וחזרה','כל סוגי המשחקים, מותאם לרמה',P.answers>=40,''],
   ['#mission','משימת בוס: הראיון','שיחה עם אמה ומשוב מפורט',P.mission.done>0,''],
   ['#practice','מבחני עצמאות','5 משפטים חדשים בלי רמזים',T.every(t=>P.tools[t.id].indep),'']];
- return `<section class="hero"><div class="kicker">${esc(U.chapter)}</div><h1>${esc(U.title)}</h1><p class="lead">${fmt(U.story)}</p>
+ const W=window.WORLDS[3];
+ return `${P.place?'':`<section class="band welcome"><h2 style="margin:0 0 6px">בוא נמצא את הרמה שלך</h2><p style="margin:0 0 10px">מבחן אבחון קצר, כ־8 עד 10 דקות, שמראה איפה אתה עומד בזיהוי ובדיבור, ובאיזה עולם במפה כדאי לך לעבוד.</p><a href="#place" class="btn" style="display:block;text-align:center;padding:12px;border-radius:12px;text-decoration:none">למבחן האבחון</a></section>`}
+ <section class="hero"><div class="kicker">עולם ${W.n} · ${esc(W.t)} · ${esc(U.chapter)}</div><h1>${esc(U.title)}</h1><p class="lead">${fmt(U.story)}</p>
  <div class="track"><div class="train big">${cars(TM.ever.train)}</div></div>
  <p class="mut small" style="text-align:center;margin-top:-4px">כל פועל באנגלית הוא רכבת. המשמעות בוחרת אילו קרונות להוסיף.</p>
  <div class="grid2" style="margin-top:12px"><button class="btn" data-act="start" data-mode="mixed" data-title="אימון של 10 דקות">אימון 10 דקות</button><button class="btn2" data-act="start" data-mode="${due?'review':'quick'}" data-title="${due?'חזרה מרווחת':'אימון של 3 דקות'}">${due?'חזרה ('+due+')':'3 דקות מהירות'}</button></div>
  <button class="btn2 wide" style="margin-top:10px" data-act="go" data-h="mission">20 דקות: משימת הראיון</button></section>
- <section class="band"><div class="grid2">${statBox(st,'ימים ברצף')}${statBox(P.spoken,'משפטים שאמרת בקול')}${statBox(accPct(),'דיוק')}${statBox(totalStars()+'/15','כוכבי שליטה')}</div>
+ <section class="band">${playerHTML()}${questsHTML()}
  <h2 style="margin-top:22px">המסלול של היחידה</h2><div class="path">${steps.map((s,i)=>`<a href="${s[0]}" class="${s[3]?'done':''}"><span class="num">${s[3]?'✓':i+1}</span><span style="flex:1"><b style="font-weight:500">${esc(s[1])}</b><br><span class="mut small">${fmt(s[2])}</span></span>${s[4]}</a>`).join('')}</div>
- <div class="card"><h3>בסוף היחידה תוכל</h3><ul style="margin:0;padding-inline-start:20px">${U.goals.map(g=>`<li>${fmt(g)}</li>`).join('')}</ul></div></section>`}
-function vLearn(){return `<section class="band"><h1>למידה</h1><p class="mut">שלושה כלים לשיחה על ניסיון. בכל כלי: גושים מוכנים, הרכבת, הסבר מלא, גשרים מעברית, זוגות השוואה וקיר דוגמאות.</p>
+ <div class="card"><h3>בסוף היחידה תוכל</h3><ul style="margin:0;padding-inline-start:20px">${U.goals.map(g=>`<li>${fmt(g)}</li>`).join('')}</ul></div>
+ <a href="#map" class="card" style="display:block;text-decoration:none;color:var(--ink)"><h3 style="margin:0">המפה</h3><p class="mut small" style="margin:4px 0 0">${P.place?'אתה בעולם '+P.place.world+' מתוך 7 עולמות, מאפס ועד במה.':'7 עולמות, מאפס ועד במה. מבחן האבחון יסמן איפה אתה.'}</p></a></section>`}
+function vLearn(){return `<section class="band"><div class="kicker"><a href="#map" style="color:var(--sky)">המפה</a> · עולם 3 · יום ראשון בעבודה</div><h1>${esc(U.title)}</h1><p class="mut">שלושה כלים לשיחה על ניסיון. בכל כלי: גושים מוכנים, הרכבת, הסבר מלא, גשרים מעברית, זוגות השוואה וקיר דוגמאות.</p>
  ${T.map(t=>`<a href="#tool-${t.id}" class="card" style="display:block;text-decoration:none;color:var(--ink)"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(t.name)}</h2>${starsHTML(t.id)}</div><div class="ltr mut" style="margin:4px 0">${esc(t.tag)}</div><p style="margin:0">${fmt(t.goal)}</p><p class="mut small" style="margin:6px 0 0">${t.examples.length} דוגמאות${P.read[t.id]?' · נקרא':''}</p></a>`).join('')}
  <a href="#forms" class="card" style="display:block;text-decoration:none;color:var(--ink)"><div class="row" style="justify-content:space-between"><h2 style="margin:0">הצורה השלישית</h2>${starsHTML('v3')}</div><p style="margin:4px 0 0">${V3.verbs.length} פעלים נפוצים, מסודרים ב־6 משפחות שחוזרות על עצמן.</p></a>
  <a href="#scene" class="card" style="display:block;text-decoration:none;color:var(--ink)"><h2 style="margin:0">סצנת פתיחה</h2><p style="margin:4px 0 0">נסה לענות לאמה לפני שלומדים. אחר כך נשווה.</p></a>
@@ -84,7 +87,7 @@ function missionFbHTML(fb){if(fb.offline){return `<div class="ai"><h3>השווא
 async function mStart(){if(!hasAI()){MS.offline=true;MS.log=[{r:'them',t:SC.q[0].e}];MS.i=0;render();return}
  MS.busy=true;render();try{MS.msgs=[{role:'user',content:'(The candidate has joined the video call. Greet them and ask your first question.)'}];const t=String(await aiChat(MS.msgs,MINSTR)||'').trim()||SC.q[0].e;MS.msgs.push({role:'assistant',content:t});MS.log.push({r:'them',t})}catch(e){MS.offline=true;MS.log=[{r:'them',t:SC.q[0].e}];toast(aiErr(e)+' עוברים למסלול הקבוע.')}MS.busy=false;render()}
 async function mSend(){const f=$('#mA');const v=(f&&f.value||'').trim();if(!v){$('#err').textContent='כתוב או הכתב תשובה קודם.';return}
- if(MICUSED){P.spoken++;markDay();save()}MICUSED=false;MS.log.push({r:'me',t:v});MS.n++;
+ if(MICUSED)addSpoken();MICUSED=false;MS.log.push({r:'me',t:v});MS.n++;
  if(MS.offline){MS.i++;if(MS.n<MTURNS&&SC.q[MS.i])MS.log.push({r:'them',t:SC.q[MS.i].e});else if(MS.n<MTURNS){MS.n=MTURNS}render();return}
  MS.msgs.push({role:'user',content:MS.n>=MTURNS?v+'\n\n(This was the candidate\'s last answer. Reply briefly, thank them, and say goodbye. Do not ask another question.)':v});
  MS.busy=true;render();try{const t=String(await aiChat(MS.msgs,MINSTR)||'').trim();MS.msgs.push({role:'assistant',content:t||'Thank you!'});MS.log.push({r:'them',t:t||'Thank you!'})}catch(e){toast(aiErr(e))}MS.busy=false;render()}
@@ -93,7 +96,7 @@ async function mFeedback(){const ans=MS.log.filter(m=>m.r==='me').map(m=>m.t);
  MS.busy=true;render();const tr=MS.log.map(m=>(m.r==='them'?'Emma: ':'Candidate: ')+m.t).join('\n');
  const prompt=COACH+`\n\nTask: Here is a job-interview transcript. Emma is the interviewer; the candidate is the learner.\n${tr}\n\nGive feedback on the candidate's English. Return JSON: {"summary": "Hebrew, 2-3 warm and honest sentences", "good": ["Hebrew: specific things done well, quoting the learner's English"], "fixes": [{"said": "what the learner said", "better": "natural version", "why": "Hebrew, detailed: what changed, why by meaning, why Hebrew speakers do this, how a native speaker hears it", "more": [{"en": "...", "he": "..."}, {"en": "...", "he": "..."}]}], "tools_used": ["ever", "past", "dur"], "next": "Hebrew: one concrete tip for next time"}. Give at most 3 fixes, prioritized: first errors that hurt understanding, then this unit's structures, then anything else. If there are no errors, return an empty fixes list.`;
  try{const fb=await aiJSON(prompt);MS.fb=fb;finishMission(fb,ans)}catch(e){MS.fb={offline:true,ans};finishMission(MS.fb,ans);toast(aiErr(e))}MS.busy=false;render()}
-function finishMission(fb,ans){P.mission.done=(P.mission.done||0)+1;P.mission.fb=fb;P.mission.t=Date.now();P.scene.last=ans;P.scene.lt=Date.now();markDay();save()}
+function finishMission(fb,ans){P.mission.done=(P.mission.done||0)+1;P.mission.fb=fb;P.mission.t=Date.now();P.scene.last=ans;P.scene.lt=Date.now();markDay();gameMission();save()}
 
 /* ---------- my sentence ---------- */
 let MB=null;
@@ -114,13 +117,13 @@ function mbHTML(){if(MB.busy)return '<div class="card"><p class="mut">המאמן
 function mAnswerHTML(r){return `<div class="fb ok"><h3>המשפט</h3><div class="row">${playBtn(r.spoken||r.english)}<div class="ltr" style="flex:1;font-size:19px;color:var(--teal)">${esc(r.spoken||r.english)}</div></div>${arr(r.alternatives).length?`<p class="mut small">גם נכון: <bdi dir="ltr">${arr(r.alternatives).map(esc).join(' / ')}</bdi></p>`:''}
  ${arr(r.parts).length?`<h4 style="margin-top:10px">מה כל חלק עושה</h4><ul class="bd">${arr(r.parts).map(p=>`<li><b dir="ltr">${esc(p.part)}</b> · ${fmt(p.why)}</li>`).join('')}</ul>`:''}
  ${r.explanation?`<h4 style="margin-top:10px">ההסבר המלא</h4><p>${fmt(r.explanation)}</p>`:''}${arr(r.more).length?`<h4>עוד דוגמאות לאותו מבנה</h4>${exRows(r.more)}`:''}<p class="mut small">נשמר ברשימה שלך ונכנס לחזרה המרווחת.</p></div>`}
-function storeMine(he,r){const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const x={id,he,en:r.spoken||r.english,alts:[r.english].concat(arr(r.alternatives)).filter(a=>a&&a!==(r.spoken||r.english)),parts:arr(r.parts),explanation:r.explanation||'',more:arr(r.more),tool:r.tool||'other',ts:Date.now()};MINE.unshift(x);saveMine();P.deck['mine:'+id]={b:0,d:dayNum(today())+1,u:Date.now(),w:0};markDay();save();return x}
+function storeMine(he,r){const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const x={id,he,en:r.spoken||r.english,alts:[r.english].concat(arr(r.alternatives)).filter(a=>a&&a!==(r.spoken||r.english)),parts:arr(r.parts),explanation:r.explanation||'',more:arr(r.more),tool:r.tool||'other',ts:Date.now()};MINE.unshift(x);saveMine();P.deck['mine:'+id]={b:0,d:dayNum(today())+1,u:Date.now(),w:0};markDay();save();gameMine();return x}
 async function mBuild(he,pendingId){MB={he,busy:true,hn:0,sk:false,rev:false,r:null,pid:pendingId||null};const box=$('#mbox');if(box)box.innerHTML=mbHTML();
  try{const r=await aiJSON(minePrompt(he));MB.r=r;MB.busy=false}catch(e){MB=null;toast(aiErr(e))}
  if(cur==='mine'){const b=$('#mbox');if(b)b.innerHTML=MB?mbHTML():''}}
 function mReveal(){if(!MB||!MB.r)return;MB.rev=true;if(!MB.saved){MB.saved=true;if(MB.pid){MINE=MINE.filter(m=>m.id!==MB.pid);}storeMine(MB.he,MB.r)}render()}
 async function mTry(){const f=$('#mTry');const v=(f&&f.value||'').trim();if(!v){$('#err2').textContent='כתוב או הכתב ניסיון קודם.';return}
- if(MICUSED){P.spoken++;markDay();save()}const r=MB.r;const acc=[r.english,r.spoken].concat(arr(r.alternatives)).filter(Boolean);
+ if(MICUSED)addSpoken();const r=MB.r;const acc=[r.english,r.spoken].concat(arr(r.alternatives)).filter(Boolean);
  if(acc.some(a=>same(a,v))){$('#mtrybox').innerHTML='<p style="color:var(--teal);margin-top:8px">נכון! בנית את זה בעצמך.</p>';setTimeout(mReveal,900);return}
  $('#mtrybox').innerHTML='<p class="mut small" style="margin-top:8px">המאמן בודק את המשפט שלך…</p>';
  try{const c=await aiJSON(checkPrompt(MB.he,acc,v));$('#mtrybox').innerHTML=(c.correct?'<p style="color:var(--teal)">המשפט שלך נכון!</p>':'')+aiCheckHTML(c)+'<button class="btn2 wide" style="margin-top:8px" data-act="mrev">הצג את התשובה המלאה ושמור</button>'}catch(e){$('#mtrybox').innerHTML=`<p class="mut small">${esc(aiErr(e))}</p>`}}
@@ -129,12 +132,14 @@ async function mTry(){const f=$('#mTry');const v=(f&&f.value||'').trim();if(!v){
 function vProgress(){const deckN=Object.keys(P.deck).length,due=dueKeys().length;const errT=T.map(t=>[t.name,P.err[t.id]||0]).concat([['הצורה השלישית',P.err.v3||0]]);const maxE=Math.max(1,...errT.map(x=>x[1]));
  const TYN={meaning:'מה זה אומר',choose:'השלמה',trap:'מלכודת עברית',tiles:'בונה משפטים',speak:'אמור את זה',v3:'הצורה השלישית'};
  const row=(l,v,m)=>`<div style="margin:6px 0"><div class="row" style="justify-content:space-between"><span>${esc(l)}</span><span class="mut small">${v}</span></div><div class="bar"><i style="width:${Math.round(100*v/Math.max(1,m))}%;background:var(--coral)"></i></div></div>`;
- return `<section class="band"><h1>ההתקדמות שלך</h1><div class="grid2">${statBox(streak(),'ימים ברצף')}${statBox(P.spoken,'משפטים שאמרת בקול')}${statBox(P.answers,'תשובות')}${statBox(accPct(),'דיוק כללי')}${statBox(deckN,'פריטים בחזרה')}${statBox(due,'לחזרה היום')}</div>
+ return `<section class="band"><h1>ההתקדמות שלך</h1>${playerHTML()}<div class="grid2">${statBox(streak(),'ימים ברצף')}${statBox(P.spoken,'משפטים שאמרת בקול')}${statBox(P.answers,'תשובות')}${statBox(accPct(),'דיוק כללי')}${statBox(deckN,'פריטים בחזרה')}${statBox(due,'לחזרה היום')}</div>
  <div class="card"><h2>כוכבי שליטה</h2><p class="mut small">1 מזהה · 2 בונה · 3 אומר · 4 אומר מהר · 5 עצמאי</p>${T.map(t=>{const x=P.tools[t.id];return `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b style="font-weight:500">${esc(t.name)}</b>${starsHTML(t.id)}</div><div class="mut small">מזהה ${Math.min(x.rec,6)}/6 · בונה ${Math.min(x.build,6)}/6 · אומר ${Math.min(x.say,6)}/6 · מהר ${Math.min(x.fast,8)}/8 · מבחן עצמאות ${x.indep?'עבר':'עוד לא'}</div></div>`}).join('')}<div style="padding:8px 0"><div class="row" style="justify-content:space-between"><b style="font-weight:500">הצורה השלישית</b>${starsHTML('v3')}</div><div class="mut small">נכונות ${Math.min(P.tools.v3.rec,20)}/20 · במהירות ${Math.min(P.tools.v3.fast,15)}/15</div></div></div>
  <div class="card"><h2>מפת הטעויות</h2><p class="mut small">איפה טעית הכי הרבה. משם כדאי להתחיל את האימון הבא.</p>${errT.map(([l,v])=>row(l,v,maxE)).join('')}<h3 style="margin-top:12px">לפי סוג תרגיל</h3>${Object.keys(TYN).map(k=>row(TYN[k],P.err['type_'+k]||0,Math.max(1,...Object.keys(TYN).map(z=>P.err['type_'+z]||0)))).join('')}</div>
  <div class="card"><h2>לפני ואחרי</h2>${P.scene.first?SC.q.map((q,i)=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="ltr mut small">${esc(q.e)}</div><p class="mut small" style="margin:4px 0 0">בהתחלה:</p><div class="ltr">${esc((P.scene.first||[])[i]||'—')}</div>${P.scene.last?`<p class="mut small" style="margin:4px 0 0">עכשיו:</p><div class="ltr" style="color:var(--teal)">${esc((P.scene.last||[])[i]||'—')}</div>`:''}</div>`).join('')+(P.scene.last?'':'<p class="mut small" style="margin-top:8px">אחרי משימת הראיון יופיעו כאן גם התשובות החדשות שלך.</p>'):'<p class="mut">עוד לא עשית את סצנת הפתיחה.</p><a href="#scene" style="color:var(--sky)">לסצנת הפתיחה</a>'}</div>
  <div class="card"><h2>הגדרות</h2><p class="mut small">מהירות ההשמעה</p><div class="grid2"><button data-act="rate" data-v="1" class="${rate>=1?'btn':''}">רגילה</button><button data-act="rate" data-v="0.8" class="${rate<1?'btn':''}">איטית</button></div></div>
- ${settingsHTML()}</section>`}
+ ${placeCardHTML()}${achHTML()}${settingsHTML()}</section>`}
+function placeCardHTML(){const r=P.place;if(!r)return `<div class="card"><h2>מבחן אבחון</h2><p class="mut">עוד לא עשית מבחן אבחון. הוא מראה איפה אתה עומד בזיהוי ובדיבור, ובאיזה עולם כדאי לך לעבוד.</p><a href="#place" style="color:var(--sky)">למבחן האבחון</a></div>`;const d=new Date(r.t);
+ return `<div class="card"><h2>מבחן אבחון</h2><div class="grid2">${statBox(lvName(r.g),'זיהוי והשלמה')}${statBox(lvName(r.s),'דיבור')}</div><p class="mut small" style="margin:8px 0">עולם ${r.world} · ${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}</p><div class="grid2"><button class="btn2" data-act="go" data-h="place">התוצאות</button><button class="btn2" data-act="plnew">לעשות שוב</button></div></div>`}
 function settingsHTML(){const k=AIKEY?String(AIKEY):'';const m=aiModel();
  return `<div class="card" id="aiset"><h2>מאמן AI</h2><p>${AIKEY?(navigator.onLine===false?'המאמן מוגדר, אבל אין כרגע חיבור לאינטרנט.':'המאמן פעיל בטלפון הזה.'):'המאמן עוד לא מוגדר בטלפון הזה.'}</p>
  <p class="mut">ההסבר האישי על המשפט שלך, הראיון החי עם אמה, ״המשפט שלי״ ו״עוד דוגמאות״ עובדים עם מפתח API של Anthropic. כל השאר עובד בלי מפתח, וגם בלי אינטרנט. הגרסה של האפליקציה בתוך Claude עובדת עם המאמן בלי מפתח, ואפשר להעביר אליה את ההתקדמות בקוד העברה (למטה).</p>

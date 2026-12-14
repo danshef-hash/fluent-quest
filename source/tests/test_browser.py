@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "dist"))
 FIX = os.path.join(HERE, "fixtures")
-VIEWS = ["home", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "progress", "glossary", "scene", "mission"]
+VIEWS = ["home", "map", "unit", "place", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "progress", "glossary", "scene", "mission"]
 FAILS = []
 
 
@@ -219,8 +219,54 @@ def main():
         pg.wait_for_timeout(800)
         check(pg.locator("#morebox .ex").count() >= 1, "no new examples from the coach")
 
+        # phase 3: placement test to the end, the map, XP and achievements
+        pg.evaluate("location.hash='#home'")
+        pg.wait_for_timeout(150)
+        xp0 = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).xp")
+        check(xp0 > 0, "no XP after practice")
+        check(pg.locator(".player").count() == 1 and pg.locator(".quest").count() == 3, "home: no player card or no 3 quests")
+        pg.evaluate("location.hash='#place'")
+        pg.wait_for_timeout(150)
+        pg.click("[data-act=plstart]")
+        for _ in range(30):
+            if not pg.locator("[data-act=plans]").count():
+                break
+            pg.locator("[data-act=plans]").first.click()
+            pg.wait_for_timeout(60)
+        check(pg.locator("[data-act=plcando]").count() == 15, "placement: no speaking questions")
+        pg.click("[data-act=plfinish]")
+        check(pg.locator("#err").inner_text() != "", "placement: finished without answering the speaking questions")
+        for i in range(5):
+            pg.locator(f"[data-act=plcando][data-i='{i}'][data-v='{2 if i < 2 else 0}']").click()
+        pg.click("[data-act=plfinish]")
+        pg.wait_for_timeout(200)
+        place = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).place")
+        check(place and place["s"] == 1 and 0 <= place["world"] <= 6, "placement result not saved: " + str(place))
+        check(pg.locator("text=הטעויות, עם ההסבר המלא").count() + pg.locator("text=לא טעית באף שאלה").count() == 1, "placement: no review of mistakes")
+        pg.evaluate("location.hash='#map'")
+        pg.wait_for_timeout(150)
+        check(pg.locator(".world").count() == 7 and pg.locator(".herechip").count() == 1, "map: worlds or 'you are here'")
+        pg.evaluate("location.hash='#progress'")
+        pg.wait_for_timeout(150)
+        check(pg.locator(".ach.got").count() >= 3, "progress: achievements not shown")
+
         real = [e for e in errors if "401" not in e and "Failed to load resource" not in e]
         check(not real, "script errors: " + " | ".join(real[:5]))
+        b.close()
+        b = p.chromium.launch(**kw)
+        ctx2 = b.new_context(viewport={"width": 360, "height": 780})
+        v1 = open(os.path.join(FIX, "progress_v1.json"), encoding="utf8").read()
+        ctx2.add_init_script("if(!localStorage.getItem('fq:progress'))localStorage.setItem('fq:progress'," + json.dumps(v1) + ")")
+        pg2 = ctx2.new_page()
+        err2 = []
+        pg2.on("pageerror", lambda e: err2.append(str(e)))
+        pg2.goto(url)
+        pg2.wait_for_timeout(1200)
+        up = pg2.evaluate("JSON.parse(localStorage.getItem('fq:progress'))")
+        raw = json.loads(v1)
+        check(up["v"] == 2 and up["xp"] > 0 and up["answers"] == raw["answers"] and len(up["deck"]) == len(raw["deck"]), "upgrade from version 1 lost or did not count progress")
+        check(pg2.locator(".cel").count() >= 1, "no welcome message after the upgrade")
+        check(not err2, "upgrade: script errors " + " | ".join(err2[:3]))
         b.close()
     srv.shutdown()
     if FAILS:

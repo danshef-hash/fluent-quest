@@ -117,6 +117,31 @@ body .needai{display:none!important}body.has-ai .needai{display:block!important}
 .fq-note{position:fixed;top:12px;left:12px;right:12px;margin:auto;max-width:520px;z-index:20;background:#1d3566;border:1px solid var(--sky);border-radius:14px;padding:12px 14px;color:var(--ink)}
 .fq-note.warn{border-color:var(--coral)}.fq-note b{display:block;margin-bottom:4px}.fq-note p{margin:0 0 8px;font-size:15px}
 .foot{text-align:center;color:var(--mut);font-size:13px;padding:8px 16px 24px}
+/* phase 3: placement, map, game */
+.welcome{background:#13305a;border-bottom:1px solid var(--line)}
+.player .big{font-size:34px;font-weight:700;line-height:1;display:block}
+.ico{display:inline-grid;vertical-align:-3px}.ico svg{width:20px;height:20px}.ico.flame{color:var(--coral)}.ico.snow{color:var(--sky)}
+.quest{margin:10px 0}.quest.done span:first-child{color:var(--teal)}
+.achs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ach{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px;opacity:.6}
+.ach b{font-weight:500}
+.ach.got{opacity:1;border-color:#2b6f63;background:#10302f}
+.celic{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--card2);color:#ffd166;flex:none}.celic svg{width:20px;height:20px}
+.cel{position:fixed;left:12px;right:12px;bottom:84px;margin:auto;max-width:480px;z-index:30;display:flex;gap:10px;align-items:center;background:#1d3566;border:1px solid var(--sky);border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:celin .35s ease-out;pointer-events:none}
+.cel-level{border-color:#ffd166;background:#2a2a52}
+@keyframes celin{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.world{display:flex;gap:12px;position:relative;padding-bottom:16px}
+.world::before{content:"";position:absolute;inset-inline-start:21px;top:46px;bottom:0;width:3px;background:repeating-linear-gradient(180deg,#3a5486 0 10px,transparent 10px 16px)}
+.world:last-child::before{display:none}
+.wnum{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;background:var(--card2);border:2px solid var(--line)}
+.world.here .wnum{background:var(--sky);color:#06203a;border-color:var(--sky)}
+.wbody{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.world.here .wbody{border-color:var(--sky)}
+.herechip{display:inline-block;margin-top:6px;font-size:13px;color:#06203a;background:var(--sky);border-radius:999px;padding:2px 10px}
+details summary{cursor:pointer;color:var(--sky);font-size:14px;padding:8px 0;min-height:40px}
+.unit{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;color:var(--ink);text-decoration:none;min-height:44px}
+.unit.ready{border-color:var(--teal);background:#103a3a}
+.unit.boss{border-style:dashed}
 </style>
 <script>/* Fluent Quest storage guard. Runs before every other script on the page.
    1. All of the app's keys start with "fq:". The address danshef-hash.github.io is shared by several apps, so the prefix
@@ -540,7 +565,7 @@ body .needai{display:none!important}body.has-ai .needai{display:block!important}
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-14a";
+const APP_VERSION="fq-2026-12-14b";
 /* ---- content_u3.js ---- */
 window.UNIT = {
   id: "u3",
@@ -1096,6 +1121,111 @@ window.GLOSS = {
   srs: ["חזרה מרווחת","מה שטעית בו חוזר אליך אחרי יום, ואז אחרי 3 ימים, שבוע ויותר. כל פעם שאתה צודק המרווח גדל. כך הזיכרון נבנה בלי שינון."]
 };
 
+/* ---- content_place.js ---- */
+/* Placement test: 8 items per level, A1 to C1. p = the part of the sentence engine the item checks.
+   o[0] is the right answer; the options are shuffled on screen. y = the full explanation shown in the results. */
+window.PLACE_PARTS = {
+  be: "הפועל be (am, is, are)",
+  train: "רכבת הפועל: זמנים",
+  q: "שאלות ושלילה",
+  frame: "סדר המילים",
+  starter: "פותחנים: It / There",
+  noun: "a, the וכמויות",
+  modal: "קרונות של משמעות: can, should, must",
+  pattern: "תבניות פועל",
+  connect: "חיבור משפטים",
+  prag: "נימוס ורמת שפה"
+};
+window.PLACE_LEVELS = ["A1", "A2", "B1", "B2", "C1"];
+window.PLACE = [
+  /* ---------- A1 ---------- */
+  {lv:"A1", p:"be", s:"She ___ a teacher.", o:["is","are","am","be"], y:"התשובה: is. לפועל be יש שלוש צורות בהווה: I am, you/we/they are, he/she/it is. כאן הנושא הוא she, ולכן is. בעברית אומרים ״היא מורה״ בלי פועל בכלל, ולכן ישראלים לפעמים משמיטים אותו: She a teacher. באנגלית חייבים פועל בכל משפט."},
+  {lv:"A1", p:"q", s:"___ you like coffee?", o:["Do","Are","Does","Is"], y:"התשובה: Do. like הוא פועל רגיל, ולכן השאלה צריכה את הקרון העוזר do, שקופץ לתחילת המשפט. עם you משתמשים ב־do, ועם he, she, it ב־does. Are you like שגוי, כי are שייך ל־be ולא לפועל like."},
+  {lv:"A1", p:"q", s:"He ___ like fish.", o:["doesn't","don't","isn't","not"], y:"התשובה: doesn't. בשלילה של פועל רגיל בהווה נכנס do not, ועם he, she, it הוא הופך ל־does not (doesn't). אחריו הפועל בצורת בסיס, בלי s: He doesn't like. בעברית מספיקה המילה ״לא״, ולכן קל לכתוב He not like, שנשמע שבור."},
+  {lv:"A1", p:"train", s:"My brother ___ in Haifa.", o:["lives","live","living","is live"], y:"התשובה: lives. זו עובדה קבועה, ולכן הווה פשוט. עם he, she, it (כאן: my brother) מוסיפים s לפועל: lives. is live שגוי כי לא מחברים is לפועל רגיל, ו־living לבד לא יוצר משפט."},
+  {lv:"A1", p:"starter", s:"___ a bank near my house.", o:["There is","It is","Have","Is"], y:"התשובה: There is. כשאומרים ״יש״ במובן ״קיים במקום מסוים״, באנגלית פותחים ב־There is (ברבים There are). Have הוא ״יש לי״, בעלות, ולא ״יש במקום״. בעברית ״יש בנק ליד הבית״ מתחיל בלי נושא, ולכן ישראלים אומרים Have a bank או Is a bank, וזה שגוי."},
+  {lv:"A1", p:"noun", s:"She is ___ engineer.", o:["an","a","(בלי מילה)"], y:"התשובה: an. כשמזכירים מקצוע או דבר אחד בפעם הראשונה משתמשים ב־a, ולפני מילה שמתחילה בצליל של תנועה (a, e, i, o, u) a הופך ל־an, כי קל יותר להגות: an engineer, an apple. בעברית אין מילה כזו, ולכן ישראלים משמיטים אותה: She is engineer, וזה נשמע שבור."},
+  {lv:"A1", p:"modal", s:"I ___ swim.", o:["can","can to","cans"], y:"התשובה: can. can (יכול) הוא קרון של משמעות, ואחריו הפועל בא בצורת בסיס, בלי to: I can swim. ל־can אין s גם עם he: He can swim. can to הוא תרגום של ״יכול ל־״ מעברית, והוא שגוי."},
+  {lv:"A1", p:"frame", s:"This is ___. (הרכב של אחי)", o:["my brother's car","the car of my brother","car my brother"], y:"התשובה: my brother's car. באנגלית בעלות של אדם מסמנים בדרך כלל ב־'s: my brother's car (הרכב של אחי). the car of my brother מובן, אבל נשמע מתורגם מעברית. car my brother הוא סדר המילים העברי, והוא שגוי."},
+  /* ---------- A2 ---------- */
+  {lv:"A2", p:"train", s:"I ___ to the beach yesterday.", o:["went","go","have gone","was go"], y:"התשובה: went. yesterday הוא זמן מוגדר בעבר, ולכן עבר פשוט, כלומר הצורה השנייה של go: went. have gone לא בא עם זמן מוגדר, ו־was go שגוי כי לא מחברים was לפועל רגיל."},
+  {lv:"A2", p:"q", s:"___ you see the game last night?", o:["Did","Do","Have","Were"], y:"התשובה: Did. last night נגמר, ולכן עבר פשוט. בשאלה בעבר פשוט נכנס did, והפועל חוזר לבסיס (see). Have you see שגוי בצורה, ו־Were you see שגוי כי were שייך ל־be."},
+  {lv:"A2", p:"train", s:"Look! It ___.", o:["is raining","rains","rain","raining"], y:"התשובה: is raining. Look! מצביע על משהו שקורה ממש עכשיו, ולכן הווה מתמשך: be + ing. rains הוא הרגל (״בחורף יורד גשם״), ו־raining לבד חסר את הקרון is."},
+  {lv:"A2", p:"train", s:"We ___ visit my parents this weekend. (כבר תכננו)", o:["are going to","go to","will to"], y:"התשובה: are going to. כשמדובר בתוכנית שכבר החלטנו עליה, משתמשים ב־be going to + צורת בסיס. go to visit אומר ״הולכים לבקר״ כהרגל או בתנועה, לא כתוכנית. will to שגוי, כי אחרי will לא בא to."},
+  {lv:"A2", p:"noun", s:"This phone is ___ than my old one.", o:["better","more good","gooder","best"], y:"התשובה: better. good הוא חריג: good, better, best. בהשוואה בין שניים משתמשים ב־better than. more good ו־gooder לא קיימים, ו־best הוא ״הכי טוב״ ולא בא עם than."},
+  {lv:"A2", p:"noun", s:"There isn't ___ milk in the fridge.", o:["much","many","a"], y:"התשובה: much. milk הוא דבר שלא סופרים (אין ״שני חלבים״), ועם דברים כאלה בשלילה ובשאלה אומרים much. many הוא לדברים שסופרים (many eggs), ו־a לא בא לפני דבר שלא סופרים. אפשר גם There isn't any milk."},
+  {lv:"A2", p:"modal", s:"I ___ wake up early tomorrow. (חובה, אין ברירה)", o:["have to","must to","has to"], y:"התשובה: have to. חובה שנובעת מהנסיבות (עבודה, טיסה) היא בדרך כלל have to, ועם I אומרים have ולא has. must to שגוי, כי אחרי must לא בא to: I must wake up."},
+  {lv:"A2", p:"frame", s:"בחר את המשפט הנכון:", o:["I go to work every day.","I go every day to work.","Every day I go work."], y:"התשובה: I go to work every day. סדר המילים באנגלית קשיח: מי, הפועל, מה או לאן, ובסוף מתי. בעברית אפשר ״אני הולך כל יום לעבודה״, ולכן ישראלים מכניסים את every day באמצע. ב־Every day I go work חסר to לפני work."},
+  /* ---------- B1 ---------- */
+  {lv:"B1", p:"train", s:"Have you ever ___ to Japan?", o:["been","went","go"], y:"התשובה: been. שאלה על ניסיון בחיים: Have you ever + הצורה השלישית. been to פירושו ״ביקרת שם וחזרת״. went היא הצורה השנייה, ו־go היא צורת הבסיס, ואף אחת מהן לא באה אחרי have."},
+  {lv:"B1", p:"train", s:"I ___ him last year.", o:["met","have met","have been meeting"], y:"התשובה: met. last year הוא זמן מוגדר שנגמר, ולכן עבר פשוט. have met לא יכול לבוא עם זמן מוגדר בעבר, כי have אומר ״עד עכשיו, לא משנה מתי״."},
+  {lv:"B1", p:"train", s:"I've lived here ___ 2020.", o:["since","for","from"], y:"התשובה: since. 2020 היא נקודת ההתחלה, והמגורים נמשכים עד עכשיו, ולכן since. for מקבל משך (for six years), ו־from בא בזוג עם to."},
+  {lv:"B1", p:"modal", s:"If I ___ more time, I would learn the guitar.", o:["had","have","would have"], y:"התשובה: had. כשמדמיינים מצב שלא קיים עכשיו (אין לי זמן), החלק של if בא בעבר (had), והתוצאה עם would. אחרי if לא שמים would. If I have more time הוא אפשרות אמיתית לעתיד, ולא דמיון."},
+  {lv:"B1", p:"train", s:"I ___ play football every day when I was a kid.", o:["used to","use to","was used to"], y:"התשובה: used to. used to + צורת בסיס מתאר הרגל בעבר שכבר לא קיים: ״הייתי משחק״. use to בלי d שגוי במשפט חיובי, ו־was used to פירושו ״הייתי רגיל ל־״, משמעות אחרת."},
+  {lv:"B1", p:"pattern", s:"My boss wants ___ the report today.", o:["me to finish","that I finish","me finish"], y:"התשובה: me to finish. אחרי want, כשמישהו רוצה שמישהו אחר יעשה משהו, באים: האדם, ואחריו to + הפועל: wants me to finish. בעברית אומרים ״רוצה שאסיים״, ולכן ישראלים אומרים wants that I finish, וזה שגוי באנגלית."},
+  {lv:"B1", p:"train", s:"This app ___ by a small team.", o:["was built","built","is build"], y:"התשובה: was built. האפליקציה לא בנתה, אלא נבנתה, ולכן סביל: be + הצורה השלישית (built). built לבד אומר שהאפליקציה בנתה משהו, ו־is build שגוי כי אחרי be בסביל באה הצורה השלישית."},
+  {lv:"B1", p:"connect", s:"The woman ___ helped me was very kind.", o:["who","which","what"], y:"התשובה: who. כשמחברים משפט שמתאר אדם משתמשים ב־who (או that). which הוא לדברים ולא לאנשים, ו־what לא משמש לחיבור כזה. בעברית אומרים ״ש־״ לכל דבר, ולכן קל להתבלבל."},
+  /* ---------- B2 ---------- */
+  {lv:"B2", p:"modal", s:"If I had known, I ___ you.", o:["would have called","would call","had called"], y:"התשובה: would have called. כשמדמיינים עבר אחר (לא ידעתי, ולכן לא התקשרתי), החלק של if בא ב־had + צורה שלישית, והתוצאה ב־would have + צורה שלישית. would call מתאים לדמיון על ההווה, לא על העבר."},
+  {lv:"B2", p:"modal", s:"The ground is wet. It ___ rained last night.", o:["must have","should have","must"], y:"התשובה: must have. כשמסיקים בביטחון משהו על העבר מתוך ראיה (האדמה רטובה), אומרים must have + צורה שלישית. should have מבטא ציפייה או ביקורת (״היה צריך״), ו־must rained שגוי בצורה."},
+  {lv:"B2", p:"train", s:"He told me he ___ the job the week before.", o:["had started","has started","starts"], y:"התשובה: had started. כשמספרים מה מישהו אמר, ומשהו קרה לפני רגע הדיבור בעבר, משתמשים ב־had + צורה שלישית: עבר של העבר. has started מחובר להווה, וזה לא מתאים ל־the week before."},
+  {lv:"B2", p:"modal", s:"I wish I ___ more free time. (עכשיו אין לי)", o:["had","have","will have"], y:"התשובה: had. אחרי I wish על המצב עכשיו, הפועל בא בעבר: I wish I had (הלוואי שהיה לי). זה כמו דמיון: הצורה הולכת צעד אחד אחורה. I wish I have שגוי, ו־will have לא מתאים ל־wish."},
+  {lv:"B2", p:"connect", s:"___ the rain, we went out.", o:["Despite","Although","However"], y:"התשובה: Despite. despite (למרות) בא לפני שם עצם או ביטוי (the rain). although בא לפני משפט שלם (Although it was raining), ו־however מחבר בין שני משפטים נפרדים ובא בדרך כלל אחרי נקודה."},
+  {lv:"B2", p:"train", s:"When we arrived, the movie ___.", o:["had already started","has already started","is already starting"], y:"התשובה: had already started. הסרט התחיל לפני שהגענו, ושני הדברים בעבר, ולכן הדבר המוקדם יותר בא ב־had + צורה שלישית. has already started מחובר להווה ולא מתאים לסיפור בעבר."},
+  {lv:"B2", p:"train", s:"This time tomorrow, I ___ on the beach.", o:["will be lying","will lie","am lying"], y:"התשובה: will be lying. כשמתארים מה יהיה באמצע בנקודה מסוימת בעתיד (מחר בשעה הזאת), משתמשים ב־will be + ing. will lie מתאר פעולה שלמה, ו־am lying מתאר עכשיו או תוכנית, לא את האמצע של רגע בעתיד."},
+  {lv:"B2", p:"modal", s:"You ___ told me earlier! (ביקורת על העבר)", o:["should have","must","had better"], y:"התשובה: should have. כשמבקרים משהו שלא נעשה בעבר (״היית צריך להגיד לי״), אומרים should have + צורה שלישית. must told שגוי בצורה, ו־had better הוא אזהרה לגבי עכשיו או העתיד."},
+  /* ---------- C1 ---------- */
+  {lv:"C1", p:"frame", s:"Not only ___ late, but he also forgot the documents.", o:["was he","he was","did he be"], y:"התשובה: was he. אחרי Not only בתחילת משפט, סדר המילים מתהפך כמו בשאלה: הקרון הראשון קופץ לפני הנושא (was he). זה מבנה להדגשה, בעיקר בדיבור רשמי ובכתיבה. he was הוא הסדר הרגיל, ולא מתאים אחרי Not only."},
+  {lv:"C1", p:"frame", s:"___ I need is a short break.", o:["What","That","Which"], y:"התשובה: What. What I need is… (מה שאני צריך זה…) הוא מבנה שמדגיש את החלק שבסוף. That ו־Which לא פותחים משפט כזה. בעברית ״מה שאני צריך״ מתורגם ישירות ל־What, וזה אחד המקרים שבהם התרגום עובד."},
+  {lv:"C1", p:"prag", s:"מה הדרך המנומסת ביותר לחלוק על מישהו בישיבה?", o:["I'm not sure that's the best approach.","That's wrong.","You are mistaken."], y:"התשובה: I'm not sure that's the best approach. באנגלית מקצועית מרככים אי־הסכמה: אומרים שלא בטוחים, במקום להגיד שהשני טועה. That's wrong ו־You are mistaken נכונים דקדוקית, אבל נשמעים חריפים וישירים מדי, במיוחד לאוזן אמריקאית או בריטית."},
+  {lv:"C1", p:"modal", s:"If I had taken that job, I ___ in London now.", o:["would be living","would have lived","will live"], y:"התשובה: would be living. זה תנאי מעורב: הבחירה הייתה בעבר (had taken), והתוצאה שמדמיינים היא בהווה (now), ולכן would be + ing. would have lived מתאים לתוצאה בעבר, לא עכשיו."},
+  {lv:"C1", p:"frame", s:"Hardly ___ the door when the phone rang.", o:["had I opened","I had opened","did I open"], y:"התשובה: had I opened. Hardly בתחילת משפט (״אך פתחתי… וכבר…״) הופך את הסדר: הקרון קופץ לפני הנושא. משתמשים ב־had + צורה שלישית, כי הפתיחה קרתה רגע לפני הצלצול. זה מבנה ספרותי ורשמי."},
+  {lv:"C1", p:"pattern", s:"I'd rather you ___ tell anyone.", o:["didn't","don't","won't"], y:"התשובה: didn't. אחרי I'd rather, כשמדובר במה שמישהו אחר יעשה, הפועל בא בעבר, גם כשהכוונה להווה או לעתיד: I'd rather you didn't (הייתי מעדיף שלא). זה דומה ל־I wish: הצורה זזה צעד אחורה כדי לרכך."},
+  {lv:"C1", p:"pattern", s:"The new policy will ___ effect next month.", o:["take","make","have"], y:"התשובה: take. take effect (נכנס לתוקף) הוא צירוף קבוע. באנגלית יש הרבה צירופים כאלה שלא מתורגמים מילה במילה, ולכן לומדים אותם כגוש שלם. make effect ו־have effect לא אומרים את זה."},
+  {lv:"C1", p:"train", s:"By the time you read this, I ___ the country.", o:["will have left","will leave","have left"], y:"התשובה: will have left. by the time + נקודה בעתיד, ומשהו שיסתיים לפניה: will have + צורה שלישית (future perfect). will leave אומר שאעזוב בעתיד, אבל לא שזה כבר יקרה עד אז, ו־have left מחובר להווה."}
+];
+window.CANDO = [
+  {lv:"A1", h:"אני יכול להציג את עצמי ולשאול שאלות פשוטות: מה השם, מאיפה, מה אתה עושה."},
+  {lv:"A2", h:"אני יכול לספר בכמה משפטים מה עשיתי בסוף השבוע, ולשאול מישהו מה הוא עשה."},
+  {lv:"B1", h:"אני יכול לספר על ניסיון שלי ולתאר תוכניות, גם אם אני עוצר לפעמים לחפש מילה."},
+  {lv:"B2", h:"אני יכול להסביר את הדעה שלי ולחלוק בנימוס בשיחה של כמה דקות, בלי לתרגם בראש כל משפט."},
+  {lv:"C1", h:"אני יכול להציג נושא מקצועי, לענות על שאלות שלא ציפיתי להן, ולשנות טון לפי מי שמולי."}
+];
+
+/* ---- content_map.js ---- */
+/* The world map: 7 worlds from absolute zero to professional. Every unit is something you want to say, and the grammar
+   arrives as the tool for it. u = the unit id when the unit is built; units without u are planned. */
+window.WORLDS = [
+  {n:0, lv:"Pre-A1", t:"יסודות", story:"לפני הטיסה: מתכוננים. הצלילים של אנגלית, המילים הכי שימושיות, והמשפט הראשון.",
+   can:"לקרוא ולהגות מילים בסיסיות, ולבנות משפט קצר של מי + פעולה.",
+   units:[{t:"הצלילים של אנגלית מול עברית", e:"th, w/v, ship/sheep"},{t:"100 המילים הכי שימושיות", e:"the most common words"},{t:"המשפט הראשון שלי", e:"I + verb"}],
+   boss:"להציג את עצמך בשלושה משפטים"},
+  {n:1, lv:"A1", t:"נחיתה", story:"נחתת. ביקורת גבולות, מונית, צ'ק־אין במלון ושיחה ראשונה עם השכנים.",
+   can:"להציג את עצמך, לשאול ולענות על שאלות פשוטות, ולתאר את היום שלך.",
+   units:[{t:"להציג את עצמי", e:"I'm… / I'm from… (be)"},{t:"מה אני עושה בכל יום", e:"present simple"},{t:"לשאול שאלות", e:"Do you…? / Does she…?"},{t:"יש ואין", e:"there is / I have"},{t:"מה אני יכול", e:"can / can't"},{t:"a, an או the", e:"articles"}],
+   boss:"ביקורת הגבולות"},
+  {n:2, lv:"A2", t:"התמקמות", story:"שוכרים דירה, הולכים לרופא, ומספרים לחברים חדשים מה עשיתם בסוף השבוע.",
+   can:"לספר מה עשית, לתאר מה קורה עכשיו, לתכנן ולהשוות.",
+   units:[{t:"לספר מה עשיתי", e:"past simple"},{t:"מה קורה עכשיו", e:"present continuous"},{t:"לתכנן", e:"going to / will"},{t:"להשוות", e:"better than / the best"},{t:"כמה?", e:"some, any, much, many"},{t:"חובות ועצות", e:"have to / should / must"}],
+   boss:"לשכור דירה בטלפון"},
+  {n:3, lv:"B1", t:"יום ראשון בעבודה", story:"ראיון בחברת AI בינלאומית, ישיבת צוות ראשונה, ותקלה שצריך להסביר ללקוח.",
+   can:"לספר על ניסיון, לתאר משך, לדמיין, לבקש מאחרים ולחבר משפטים לסיפור.",
+   units:[{t:"לספר על ניסיון שלי", e:"have + V3 / for, since, ago", u:"u3"},{t:"חדשות ועדכונים", e:"just / already / yet"},{t:"פעם הייתי…", e:"used to"},{t:"לדמיין", e:"If I had…, I would…"},{t:"לבקש מאחרים", e:"want you to / let / make"},{t:"מה נעשה, ולא מי עשה", e:"passive"},{t:"לחבר משפטים", e:"who, which, because, although"}],
+   boss:"הראיון עם אמה"},
+  {n:4, lv:"B2", t:"מוביל פרויקטים", story:"מקבלים פרויקט, מציגים אותו להנהלה, וצריכים לחלוק על מישהו בכיר בלי להעליב.",
+   can:"להתחרט ולדמיין אחורה, לנחש מה קרה, לספר מה אמרו, ולחלוק בנימוס.",
+   units:[{t:"להתחרט", e:"I should have… / If I had…"},{t:"לנחש מה קרה", e:"must have / might have"},{t:"לספר מה אמרו", e:"reported speech"},{t:"לחלוק בנימוס", e:"I see your point, but…"},{t:"מייל מקצועי", e:"professional email"},{t:"להציג פרויקט", e:"presenting"}],
+   boss:"הצגת פרויקט להנהלה"},
+  {n:5, lv:"C1", t:"המקצוען", story:"פיץ' למשקיעים, שאלות קשות מהקהל, וסדנה שאתה מעביר בעצמך.",
+   can:"להדגיש, לרכך, לעבור בין רמות שפה, ולהשתמש בניבים בטבעיות.",
+   units:[{t:"להדגיש", e:"What I need is… / Not only…"},{t:"לרכך", e:"hedging"},{t:"להחליף רמה", e:"formal ↔ casual"},{t:"ניבים וצירופים", e:"idioms & collocations"},{t:"שאלות קשות", e:"handling Q&A"}],
+   boss:"פיץ' למשקיעים"},
+  {n:6, lv:"C2+", t:"הבמה", story:"הרצאה בכנס בינלאומי, דיבייט חי וראיון לתקשורת.",
+   can:"לשכנע, לספר סיפור, להשתמש בהומור ובאירוניה, ולהגיב בספונטניות.",
+   units:[{t:"לשכנע", e:"persuasion"},{t:"לספר סיפור", e:"storytelling"},{t:"הומור ואירוניה", e:"humor & irony"},{t:"דיבייט", e:"debate"},{t:"הרצאה", e:"keynote"}],
+   boss:"ההרצאה בכנס"}
+];
+
 /* ---- core.js ---- */
 const U=window.UNIT,T=window.TOOLS,V3=window.V3,TR=window.TRAPS,CH=window.CHOOSE,ME=window.MEANING,SC=window.SCENE,GL=window.GLOSS;
 const TM={};T.forEach(t=>TM[t.id]=t);
@@ -1105,15 +1235,15 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LAT=/[A-Za-z][A-Za-z0-9'’\-+=\/,.?!… ]*[A-Za-z0-9'’?!…]|[A-Za-z]/g;
 function fmt(t){t=String(t??'');let out='',last=0;t.replace(LAT,(m,off)=>{out+=esc(t.slice(last,off))+'<bdi class="en" dir="ltr">'+esc(m)+'</bdi>';last=off+m.length;return m});return out+esc(t.slice(last))}
 const SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-const IC={home:SV+'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',book:SV+'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>',target:SV+'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',chat:SV+'<path d="M4 5h16v11H9l-5 4z"/></svg>',chart:SV+'<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></svg>',vol:SV+'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>',mic:SV+'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
+const IC={home:SV+'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',map:SV+'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',book:SV+'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>',target:SV+'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',chat:SV+'<path d="M4 5h16v11H9l-5 4z"/></svg>',chart:SV+'<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></svg>',vol:SV+'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>',mic:SV+'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 
 /* ---------- days, streak, deck ---------- */
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const dayNum=s=>{const [y,m,d]=s.split('-').map(Number);return Math.round(new Date(y,m-1,d,12).getTime()/864e5)};
+const dayNum=s=>{const [y,m,d]=String(s).split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
 function markDay(){const t=today();if(!P.days.includes(t)){P.days.push(t);P.days=P.days.slice(-200)}}
-function streak(){const set=new Set(P.days.map(dayNum));let n=dayNum(today());if(!set.has(n))n--;let c=0;while(set.has(n)){c++;n--}return c}
+function streak(){const set=new Set(P.days.concat(P.frozen||[]).map(dayNum));let n=dayNum(today());if(!set.has(n))n--;let c=0;while(set.has(n)){c++;n--}return c}
 const INT=[0,1,3,7,16,35];
 function deckUpdate(key,ok){if(!key)return;const d=P.deck[key],now=dayNum(today());
  if(!ok)P.deck[key]={b:0,d:now+1,u:Date.now(),w:((d&&d.w)||0)+1};
@@ -1121,12 +1251,12 @@ function deckUpdate(key,ok){if(!key)return;const d=P.deck[key],now=dayNum(today(
 const dueKeys=()=>{const now=dayNum(today());return Object.keys(P.deck).filter(k=>P.deck[k].d<=now)};
 const accuracy=()=>{const r=P.recent.slice(-20);return r.length<5?0.75:r.reduce((a,b)=>a+b,0)/r.length};
 const accPct=()=>P.answers?Math.round(100*P.correct/P.answers)+'%':'—';
-function rec(it,ok,o={}){P.answers++;if(ok)P.correct++;P.recent.push(ok?1:0);if(P.recent.length>30)P.recent.shift();markDay();
+function rec(it,ok,o={}){const sb=starSnap();P.answers++;if(ok)P.correct++;P.recent.push(ok?1:0);if(P.recent.length>30)P.recent.shift();markDay();
  const tt=P.tools[it.t];
  if(ok&&tt){if(o.speed)tt.fast=(tt.fast||0)+1;else if(it.type==='tiles')tt.build++;else if(it.type==='speak')tt.say++;else tt.rec++}
  if(!ok){P.err[it.t]=(P.err[it.t]||0)+1;P.err['type_'+it.type]=(P.err['type_'+it.type]||0)+1}
  it._prev=P.deck[it.key]?JSON.parse(JSON.stringify(P.deck[it.key])):null;
- deckUpdate(it.key,ok);save()}
+ deckUpdate(it.key,ok);gameAnswer(it,ok,sb);save()}
 function stars(id){const t=P.tools[id];if(!t)return 0;if(id==='v3')return (t.rec>=20?1:0)+(t.fast>=15?1:0);return (t.rec>=6?1:0)+(t.build>=6?1:0)+(t.say>=6?1:0)+(t.fast>=8?1:0)+(t.indep?1:0)}
 function starsHTML(id){const n=id==='v3'?2:5,s=stars(id);return `<span class="stars" role="img" aria-label="${s} מתוך ${n} כוכבים">${'<i>★</i>'.repeat(s)}${'☆'.repeat(n-s)}</span>`}
 const totalStars=()=>T.reduce((a,t)=>a+stars(t.id),0);
@@ -1203,24 +1333,34 @@ function distract(t,tk){const L=tk.map(w=>w.toLowerCase());const ds=[];
    Every key starts with "fq:" (the address danshef-hash.github.io is shared by several apps). guard.js keeps a second
    copy of these keys in IndexedDB and writes back anything localStorage loses. A change to the shape of a saved value
    bumps SCHEMA and adds a step to migrate(), so progress saved by any older version still loads. */
-const SCHEMA=1;
+const SCHEMA=2;
 const LK='fq:progress',MK='fq:mine',SK='fq:settings';
-const blank=()=>({v:SCHEMA,u:0,days:[],spoken:0,answers:0,correct:0,recent:[],tools:{ever:{rec:0,build:0,say:0,fast:0,indep:0},past:{rec:0,build:0,say:0,fast:0,indep:0},dur:{rec:0,build:0,say:0,fast:0,indep:0},v3:{rec:0,fast:0}},deck:{},scene:{first:null,last:null,ft:0,lt:0},mission:{done:0,fb:null,t:0},read:{},err:{},rate:1});
+const blank=()=>({v:SCHEMA,u:0,days:[],spoken:0,answers:0,correct:0,recent:[],tools:{ever:{rec:0,build:0,say:0,fast:0,indep:0},past:{rec:0,build:0,say:0,fast:0,indep:0},dur:{rec:0,build:0,say:0,fast:0,indep:0},v3:{rec:0,fast:0}},deck:{},scene:{first:null,last:null,ft:0,lt:0},mission:{done:0,fb:null,t:0},read:{},err:{},rate:1,
+ xp:0,ach:{},best:0,freeze:0,fz7:0,fzd:'',frozen:[],daily:null,week:null,place:null,stat:{sessions:0,speedBest:0,reviewClear:0,allQuests:0}});
 function lsGet(k){try{const v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function fix(o){const b=blank();if(!o||typeof o!=='object'||Array.isArray(o))return b;for(const k in b){if(o[k]===undefined||o[k]===null&&b[k]!==null)o[k]=b[k]}
  o.tools=o.tools&&typeof o.tools==='object'?o.tools:{};for(const t in b.tools)o.tools[t]=Object.assign({},b.tools[t],o.tools[t]||{});
  o.scene=Object.assign({},b.scene,o.scene||{});o.mission=Object.assign({},b.mission,o.mission||{});
- if(!Array.isArray(o.days))o.days=[];if(!Array.isArray(o.recent))o.recent=[];
+ if(!Array.isArray(o.days))o.days=[];if(!Array.isArray(o.recent))o.recent=[];if(!Array.isArray(o.frozen))o.frozen=[];
+ o.stat=Object.assign({},b.stat,o.stat&&typeof o.stat==='object'?o.stat:{});if(!o.ach||typeof o.ach!=='object'||Array.isArray(o.ach))o.ach={};
+ ['best','freeze','fz7','xp'].forEach(k=>{o[k]=+o[k]||0});
  ['deck','read','err'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
  ['spoken','answers','correct','u'].forEach(k=>{o[k]=+o[k]||0});return o}
 function migrate(o){if(!o||typeof o!=='object'||Array.isArray(o))return blank();
- /* v1 is the first schema. The next change adds a step here, for example: if((+o.v||1)<2){...;o.v=2} */
- o.v=SCHEMA;return fix(o)}
+ const v=+o.v||1;fix(o);
+ /* v1 → v2 (phase 3): XP, achievements, streak freezes and the placement test. What was already done is counted:
+    every right answer, sentence said aloud, finished mission, passed independence test and star. */
+ if(v<2){let st=0;for(const id of ['ever','past','dur']){const t=o.tools[id];st+=(t.rec>=6)+(t.build>=6)+(t.say>=6)+(t.fast>=8)+(t.indep?1:0)}
+  st+=(o.tools.v3.rec>=20)+(o.tools.v3.fast>=15);
+  const indep=['ever','past','dur'].filter(id=>o.tools[id].indep).length;
+  o.xp=o.correct*10+o.spoken*5+(o.mission.done||0)*100+indep*150+st*50;o._mig=1}
+ /* The next change adds a step here, for example: if(v<3){...} */
+ o.v=SCHEMA;return o}
 let P=migrate(lsGet(LK));
 let MINE=(Array.isArray(lsGet(MK))?lsGet(MK):[]).filter(x=>x&&typeof x==='object'&&x.id);
 const SET=Object.assign({model:'claude-sonnet-5-5'},lsGet(SK)||{});
-function merge(a,b){a=fix(a);b=fix(b);const newer=a.u>=b.u?a:b,o=newer===a?b:a;const n=JSON.parse(JSON.stringify(newer));
+function merge(a,b){a=migrate(a);b=migrate(b);const newer=a.u>=b.u?a:b,o=newer===a?b:a;const n=JSON.parse(JSON.stringify(newer));
  ['spoken','answers','correct'].forEach(k=>n[k]=Math.max(a[k]||0,b[k]||0));
  for(const t in n.tools)for(const k in n.tools[t])n.tools[t][k]=Math.max(((a.tools||{})[t]||{})[k]||0,((b.tools||{})[t]||{})[k]||0);
  n.days=[...new Set([...(a.days||[]),...(b.days||[])])].sort().slice(-200);
@@ -1230,7 +1370,12 @@ function merge(a,b){a=fix(a);b=fix(b);const newer=a.u>=b.u?a:b,o=newer===a?b:a;c
  if(o.scene.last&&(o.scene.lt||0)>(n.scene.lt||0)){n.scene.last=o.scene.last;n.scene.lt=o.scene.lt}
  n.mission.done=Math.max(a.mission.done||0,b.mission.done||0);
  if((o.mission.t||0)>(n.mission.t||0)){n.mission.fb=o.mission.fb;n.mission.t=o.mission.t}
- n.u=Math.max(a.u||0,b.u||0);n.v=SCHEMA;return n}
+ ['xp','best'].forEach(k=>n[k]=Math.max(a[k]||0,b[k]||0));
+ for(const k in n.stat)n.stat[k]=Math.max((a.stat||{})[k]||0,(b.stat||{})[k]||0);
+ n.ach=Object.assign({},a.ach,b.ach);for(const k in a.ach||{})if(b.ach&&b.ach[k])n.ach[k]=Math.min(a.ach[k],b.ach[k]);
+ n.frozen=[...new Set([...(a.frozen||[]),...(b.frozen||[])])].sort();
+ if(o.place&&(!n.place||(o.place.t||0)>(n.place.t||0)))n.place=o.place;
+ delete n._mig;n.u=Math.max(a.u||0,b.u||0);n.v=SCHEMA;return n}
 function save(){P.u=Date.now();if(!lsSet(LK,P))saveFailed()}
 function saveMine(){if(!lsSet(MK,MINE))saveFailed()}
 function saveSet(){lsSet(SK,SET)}
@@ -1318,6 +1463,172 @@ function aiCheckHTML(r){const ch=arr(r.changes).filter(c=>c&&(c.from||c.to));
  ${r.explanation?`<h4>הנקודה החשובה</h4><p>${fmt(r.explanation)}</p>`:''}${r.native?`<h4>מה דובר אנגלית שומע</h4><p>${fmt(r.native)}</p>`:''}
  ${arr(r.more).length?`<h4>עוד דוגמאות לאותו מבנה</h4>${exRows(r.more)}`:''}</div>`}
 
+
+/* ---- game.js ---- */
+/* ---------- game: XP, levels, daily quests, weekly challenge, streak freezes, achievements ----------
+   XP comes only from mastery: a right answer, a sentence said aloud, a new star, a finished quest or mission.
+   Time on screen earns nothing. */
+const XP={answer:10,spoken:5,star:50,quest:30,allQuests:50,week:200,mission:100,indep:150};
+const STAR_NAMES=['מזהה','בונה','אומר','אומר מהר','עצמאי'];
+const lvlNeed=L=>50*L*(L+1);
+function levelOf(xp){let L=1;while(xp>=lvlNeed(L))L++;return L}
+function levelInfo(){const L=levelOf(P.xp),lo=L>1?lvlNeed(L-1):0,hi=lvlNeed(L);return {L,cur:P.xp-lo,need:hi-lo,pct:Math.max(0,Math.min(100,Math.round(100*(P.xp-lo)/(hi-lo))))}}
+function addXP(n){if(!n)return;const before=levelOf(P.xp);P.xp=(P.xp||0)+n;const after=levelOf(P.xp);if(after>before)celebrate({k:'level',t:'עלית לרמה '+after,d:'כל נקודה כאן היא תשובה נכונה, משפט שאמרת בקול או משימה שסיימת. לא זמן מסך.'})}
+function starSnap(){const o={};T.forEach(t=>o[t.id]=stars(t.id));o.v3=stars('v3');return o}
+function starDiff(before){const after=starSnap();for(const id in after){const d=after[id]-(before[id]||0);if(d>0){addXP(XP.star*d);const name=id==='v3'?'הצורה השלישית':(TM[id]?TM[id].name:id);celebrate({k:'star',t:'כוכב חדש: '+name,d:id==='v3'?'הצורה השלישית מתחילה לצאת לבד.':'השלב: '+STAR_NAMES[Math.min(4,after[id]-1)]+'.'})}}}
+
+/* ---------- days and weeks ---------- */
+function weekKey(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day+3);const y=x.getFullYear();const first=new Date(y,0,4);const w=1+Math.round(((x-first)/864e5-3+((first.getDay()+6)%7))/7);return y+'-W'+String(w).padStart(2,'0')}
+function seeded(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return ()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+const QUESTS={
+ correct15:{t:'ענה נכון על 15 שאלות',n:15,v:d=>d.correct},
+ correct25:{t:'ענה נכון על 25 שאלות',n:25,v:d=>d.correct},
+ spoken5:{t:'אמור 5 משפטים בקול',n:5,v:d=>d.spoken},
+ spoken10:{t:'אמור 10 משפטים בקול',n:10,v:d=>d.spoken},
+ speak3:{t:'ענה נכון על 3 תרגילי ״אמור את זה״',n:3,v:d=>d.types.speak||0},
+ trap5:{t:'ענה נכון על 5 מלכודות עברית',n:5,v:d=>d.types.trap||0},
+ tiles4:{t:'בנה נכון 4 משפטים מקוביות',n:4,v:d=>d.types.tiles||0},
+ speed:{t:'סיים סבב מהירות',n:1,v:d=>d.sess.speed||0},
+ mixed:{t:'סיים אימון מעורב',n:1,v:d=>(d.sess.mixed||0)+(d.sess.quick||0)},
+ shadow:{t:'סיים סבב ״הקשב וחזור״',n:1,v:d=>d.sess.shadow||0},
+ tool:{t:'סיים סבב ״תרגל כלי״',n:1,v:d=>d.sess.tool||0},
+ review:{t:'סיים את כל החזרה של היום',n:1,v:d=>d.clear?1:0},
+ mine:{t:'בנה משפט אחד ב״המשפט שלי״',n:1,v:d=>d.mine}
+};
+function pickQuests(day){const r=seeded('fq'+day);const pick=a=>a[Math.floor(r()*a.length)];
+ const c=['speed','mixed','shadow','tool','trap5','tiles4'];if(dueKeys().length)c.push('review','review');if(AIKEY)c.push('mine');
+ return [pick(['correct15','correct15','correct25']),pick(['spoken5','spoken10','speak3']),pick(c)]}
+function blankDaily(d){return {d,correct:0,spoken:0,mine:0,sess:{},types:{},q:pickQuests(d),done:{},all:0,clear:0}}
+function rollDay(){const t=today();if(!P.daily||P.daily.d!==t)P.daily=blankDaily(t);
+ const w=weekKey(new Date());if(!P.week||P.week.w!==w)P.week={w,spoken:0,days:[],done:0};
+ applyFreeze()}
+/* A freeze keeps the streak over a missed day. One is earned for every 7 days in a row (at most 2 kept). */
+function applyFreeze(){if(P.fzd===today())return;P.fzd=today();const n=dayNum(today());const S=new Set(P.days.concat(P.frozen||[]).map(dayNum));if(S.has(n-1)||!S.size)return;
+ let m=-Infinity;S.forEach(x=>{if(x<n&&x>m)m=x});const gap=n-1-m;if(gap>0&&gap<=(P.freeze||0)&&m>-Infinity){for(let i=1;i<=gap;i++)P.frozen.push(dayStr(m+i));P.freeze-=gap;celebrate({k:'freeze',t:gap>1?gap+' הקפאות שמרו על הרצף':'הקפאה שמרה על הרצף',d:'פספסת '+(gap>1?gap+' ימים':'יום')+', והרצף שלך ממשיך.'})}}
+function dayStr(n){const d=new Date(n*864e5);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')}
+function streakTick(){const s=streak();if(s>(P.best||0))P.best=s;if(s>=7&&Math.floor(s/7)>Math.floor((P.fz7||0)/7)){P.fz7=s;if((P.freeze||0)<2){P.freeze=(P.freeze||0)+1;celebrate({k:'freeze',t:'הרווחת הקפאה',d:'7 ימים ברצף. אם תפספס יום, ההקפאה תשמור על הרצף.'})}}}
+
+/* ---------- hooks, called from the rest of the app ---------- */
+function gameAnswer(it,ok,before){rollDay();P.week.days.includes(today())||P.week.days.push(today());
+ if(ok){P.daily.correct++;P.daily.types[it.type]=(P.daily.types[it.type]||0)+1;addXP(XP.answer)}
+ streakTick();starDiff(before);questCheck();achCheck()}
+function addSpoken(){rollDay();markDay();P.spoken++;P.daily.spoken++;P.week.spoken++;P.week.days.includes(today())||P.week.days.push(today());addXP(XP.spoken);streakTick();questCheck();achCheck();save()}
+function gameSession(s){rollDay();P.stat.sessions++;const m=s.mode;P.daily.sess[m]=(P.daily.sess[m]||0)+1;
+ if(m==='speed')P.stat.speedBest=Math.max(P.stat.speedBest||0,s.ok);
+ if(m==='review'&&!dueKeys().length){P.daily.clear=1;P.stat.reviewClear++}
+ questCheck();achCheck();save()}
+function gameMission(){addXP(XP.mission);achCheck();save()}
+function gameMine(){rollDay();P.daily.mine++;questCheck();achCheck();save()}
+function questCheck(){const d=P.daily;if(!d)return;for(const q of d.q){const Q=QUESTS[q];if(Q&&!d.done[q]&&Q.v(d)>=Q.n){d.done[q]=Date.now();addXP(XP.quest);celebrate({k:'quest',t:'משימה הושלמה: '+Q.t,d:'+'+XP.quest+' נקודות'})}}
+ if(!d.all&&d.q.every(q=>d.done[q])){d.all=1;P.stat.allQuests++;addXP(XP.allQuests);celebrate({k:'quest',t:'כל המשימות של היום',d:'+'+XP.allQuests+' נקודות בונוס'})}
+ const w=P.week;if(w&&!w.done&&w.spoken>=WEEK.spoken&&w.days.length>=WEEK.days){w.done=1;addXP(XP.week);celebrate({k:'quest',t:'האתגר השבועי הושלם',d:'+'+XP.week+' נקודות'})}}
+const WEEK={spoken:30,days:4};
+
+/* ---------- achievements: real milestones only ---------- */
+const ACH=[
+ {id:'first',t:'צעד ראשון',d:'סיימת סבב אימון ראשון',ok:()=>P.stat.sessions>=1,ic:'step'},
+ {id:'place',t:'יודע איפה אני',d:'סיימת את מבחן האבחון',ok:()=>!!P.place,ic:'map'},
+ {id:'scene',t:'ניסיון ראשון',d:'ענית לאמה בסצנת הפתיחה',ok:()=>!!P.scene.first,ic:'chat'},
+ {id:'v10',t:'הקול שלי',d:'10 משפטים בקול',ok:()=>P.spoken>=10,ic:'mic'},
+ {id:'v100',t:'מאה משפטים',d:'100 משפטים בקול',ok:()=>P.spoken>=100,ic:'mic'},
+ {id:'v500',t:'דובר',d:'500 משפטים בקול',ok:()=>P.spoken>=500,ic:'mic'},
+ {id:'c100',t:'מאה תשובות נכונות',d:'100 תשובות נכונות',ok:()=>P.correct>=100,ic:'check'},
+ {id:'c1000',t:'אלף תשובות נכונות',d:'1,000 תשובות נכונות',ok:()=>P.correct>=1000,ic:'check'},
+ {id:'s3',t:'שלושה ימים ברצף',d:'התאמנת 3 ימים ברצף',ok:()=>(P.best||0)>=3,ic:'flame'},
+ {id:'s7',t:'שבוע ברצף',d:'התאמנת 7 ימים ברצף',ok:()=>(P.best||0)>=7,ic:'flame'},
+ {id:'s30',t:'חודש ברצף',d:'התאמנת 30 ימים ברצף',ok:()=>(P.best||0)>=30,ic:'flame'},
+ {id:'star3',t:'אומר',d:'3 כוכבים בכלי אחד',ok:()=>T.some(t=>stars(t.id)>=3),ic:'star'},
+ {id:'indep',t:'עצמאי',d:'עברת מבחן עצמאות',ok:()=>T.some(t=>P.tools[t.id].indep),ic:'star'},
+ {id:'all15',t:'שולט ביחידה',d:'כל 15 הכוכבים של ״לספר על ניסיון שלי״',ok:()=>totalStars()>=15,ic:'trophy'},
+ {id:'boss',t:'עברתי ראיון',d:'סיימת את משימת הראיון',ok:()=>P.mission.done>=1,ic:'trophy'},
+ {id:'speed18',t:'ברק',d:'18 ומעלה בסבב מהירות',ok:()=>(P.stat.speedBest||0)>=18,ic:'bolt'},
+ {id:'mine5',t:'המשפטים שלי',d:'5 משפטים שבנית ב״המשפט שלי״',ok:()=>MINE.filter(m=>m.en).length>=5,ic:'chat'},
+ {id:'clear',t:'שולחן נקי',d:'סיימת את כל החזרה של יום אחד',ok:()=>(P.stat.reviewClear||0)>=1,ic:'check'},
+ {id:'q3',t:'יום מלא',d:'כל שלוש המשימות של יום אחד',ok:()=>(P.stat.allQuests||0)>=1,ic:'target'}];
+function achCheck(silent){for(const a of ACH){if(!P.ach[a.id]&&a.ok()){P.ach[a.id]=Date.now();if(!silent)celebrate({k:'ach',t:'הישג חדש: '+a.t,d:a.d})}}}
+const ACH_IC={step:'<path d="M5 19h4v-4h4v-4h4V7h3"/>',map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',check:'<path d="M5 12l5 5 9-10"/>',flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 3 4 1-2 0-5 0-7z"/>',star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/>',bolt:'<path d="M13 3 4 14h7l-1 7 9-11h-7z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',snow:'<path d="M12 2v20M4 7l16 10M20 7 4 17M9 4l3 3 3-3M9 20l3-3 3 3"/>'};
+const achIcon=k=>SV+(ACH_IC[k]||ACH_IC.star)+'</svg>';
+
+/* ---------- celebrations: one at a time, never blocking ---------- */
+let CEL=[],CELON=false;
+function celebrate(o){CEL.push(o);if(CEL.length>6)CEL.splice(1,CEL.length-6);if(!CELON)nextCel()}
+function nextCel(){const o=CEL.shift();if(!o){CELON=false;return}CELON=true;const d=document.createElement('div');d.className='cel cel-'+o.k;d.setAttribute('role','status');
+ const ic=o.k==='level'?'trophy':o.k==='star'?'star':o.k==='freeze'?'snow':o.k==='quest'?'target':'trophy';
+ d.innerHTML=`<span class="celic">${achIcon(ic)}</span><span><b>${esc(o.t)}</b>${o.d?`<br><span class="small">${esc(o.d)}</span>`:''}</span>`;
+ document.body.appendChild(d);d._t=setTimeout(()=>{d.remove();nextCel()},o.k==='level'?4200:3200)}
+
+/* ---------- views ---------- */
+function playerHTML(){const li=levelInfo(),st=streak();
+ return `<div class="card player"><div class="row" style="justify-content:space-between"><div><div class="mut small">רמה</div><b class="big">${li.L}</b></div><div style="flex:1;min-width:120px"><div class="mut small">${li.cur} מתוך ${li.need} נקודות לרמה הבאה</div><div class="bar" role="img" aria-label="${li.pct}% לרמה הבאה"><i style="width:${li.pct}%"></i></div></div></div>
+ <div class="grid2" style="margin-top:10px"><div class="stat"><b><span class="ico flame">${achIcon('flame')}</span> ${st}</b><span>ימים ברצף (שיא: ${Math.max(P.best||0,st)})</span></div><div class="stat"><b><span class="ico snow">${achIcon('snow')}</span> ${P.freeze||0}</b><span>הקפאות לרצף (עד 2)</span></div></div></div>`}
+function questsHTML(){rollDay();const d=P.daily,w=P.week;
+ return `<div class="card"><h2>המשימות של היום</h2>${d.q.map(q=>{const Q=QUESTS[q];if(!Q)return '';const v=Math.min(Q.n,Q.v(d)),done=!!d.done[q];return `<div class="quest ${done?'done':''}"><div class="row" style="justify-content:space-between"><span>${done?'✓ ':''}${esc(Q.t)}</span><span class="mut small">${v}/${Q.n}</span></div><div class="bar"><i style="width:${Math.round(100*v/Q.n)}%"></i></div></div>`}).join('')}
+ <p class="mut small" style="margin:8px 0 0">כל משימה: +${XP.quest} נקודות. כל השלוש: עוד +${XP.allQuests}. משימות חדשות בכל יום.</p></div>
+ <div class="card"><h2>האתגר השבועי</h2><p style="margin:0 0 6px">${WEEK.spoken} משפטים בקול ו־${WEEK.days} ימי אימון השבוע${w.done?' ✓':''}</p>
+ <div class="mut small">משפטים: ${Math.min(w.spoken,WEEK.spoken)}/${WEEK.spoken}</div><div class="bar"><i style="width:${Math.round(100*Math.min(w.spoken,WEEK.spoken)/WEEK.spoken)}%"></i></div>
+ <div class="mut small" style="margin-top:6px">ימים: ${Math.min(w.days.length,WEEK.days)}/${WEEK.days}</div><div class="bar"><i style="width:${Math.round(100*Math.min(w.days.length,WEEK.days)/WEEK.days)}%"></i></div><p class="mut small" style="margin:8px 0 0">+${XP.week} נקודות.</p></div>`}
+function achHTML(){const n=ACH.filter(a=>P.ach[a.id]).length;
+ return `<div class="card"><h2>הישגים (${n} מתוך ${ACH.length})</h2><div class="achs">${ACH.map(a=>{const got=P.ach[a.id];return `<div class="ach ${got?'got':''}"><span class="celic">${achIcon(a.ic)}</span><b>${esc(a.t)}</b><span class="small mut">${esc(a.d)}</span></div>`}).join('')}</div></div>`}
+
+/* ---- place.js ---- */
+/* ---------- placement test ----------
+   Adaptive: blocks of 4 items. It starts at A2. 3 or 4 right moves up a level; 2 or fewer moves down, unless the level
+   next to it was already tested. The level reached is the highest one with 3 or 4 right. No feedback until the end, so
+   the result is not shaped by the test itself. Then 5 statements about speaking, answered honestly. */
+const PL_LV=window.PLACE_LEVELS,PLB=window.PLACE,PARTS=window.PLACE_PARTS,CANDO=window.CANDO;
+let PL=null;
+function placeNew(){PL={stage:'intro',lv:1,scores:{},block:[],bi:0,used:new Set(),ans:[],cando:[]}}
+function placeBlock(){const pool=PLB.map((x,i)=>[x,i]).filter(([x,i])=>x.lv===PL_LV[PL.lv]&&!PL.used.has(i));
+ const byPart={};shuffle(pool).forEach(([x,i])=>{(byPart[x.p]=byPart[x.p]||[]).push(i)});
+ const out=[];while(out.length<4){let added=false;for(const p of Object.keys(byPart)){if(out.length<4&&byPart[p].length){out.push(byPart[p].shift());added=true}}if(!added)break}
+ out.forEach(i=>PL.used.add(i));PL.block=out;PL.bi=0;PL.opts={}}
+function placeNext(){const lv=PL.lv,got=PL.block.filter(i=>PL.ans.find(a=>a.i===i&&a.ok)).length;PL.scores[lv]=got;
+ const pass=got>=3;
+ if(pass){if(lv>=PL_LV.length-1||PL.scores[lv+1]!==undefined)return placeDone();PL.lv=lv+1}
+ else{if(lv<=0||PL.scores[lv-1]!==undefined)return placeDone();PL.lv=lv-1}
+ placeBlock()}
+function placeDone(){PL.stage='cando'}
+function placeLevel(scores){let best=-1;for(const k in scores)if(scores[k]>=3&&+k>best)best=+k;return best}
+function speakLevel(c){let best=-1;for(let i=0;i<CANDO.length;i++){const a=c[i];if(a==null||a===0)break;if(a===2)best=i;else break}return best}
+const lvName=i=>i<0?'מתחת ל־A1':PL_LV[i];
+function placeFinish(){const g=placeLevel(PL.scores),s=speakLevel(PL.cando);const base=Math.min(g,s);const world=Math.max(0,Math.min(6,base+2));
+ const parts={};PL.ans.forEach(a=>{const p=PLB[a.i].p;parts[p]=parts[p]||[0,0];parts[p][1]++;if(a.ok)parts[p][0]++});
+ P.place={t:Date.now(),g,s,world,parts,n:PL.ans.length,scores:PL.scores,wrong:PL.ans.filter(a=>!a.ok).map(a=>({i:a.i,a:a.a}))};
+ PL.stage='res';achCheck();save()}
+function vPlace(){if(!PL)placeNew();const st=PL.stage;
+ if(st==='intro')return `<section class="band"><div class="kicker">מבחן אבחון</div><h1>איפה אתה עומד?</h1>
+ <p>כ־8 עד 10 דקות. השאלות מתאימות את עצמן: כשאתה צודק הן עולות רמה, וכשאתה טועה הן יורדות. בסוף יש חמש שאלות קצרות על הדיבור שלך.</p>
+ <ul style="padding-inline-start:20px"><li>אין משוב באמצע, כדי שהתוצאה תהיה מדויקת. בסוף תראה כל טעות עם הסבר מלא.</li><li>לא יודע? לחץ ״לא יודע״. ניחוש מקלקל את ההערכה.</li><li>התוצאה היא הערכה של הרמה שלך, ולא תעודה רשמית.</li></ul>
+ <button class="btn wide" data-act="plstart">התחל</button>${P.place?'<button class="btn2 wide" style="margin-top:8px" data-act="plres">התוצאה הקודמת</button>':''}</section>`;
+ if(st==='q'){const i=PL.block[PL.bi],x=PLB[i];const opts=PL.opts[i]||(PL.opts[i]=shuffle(x.o.slice()));const heb=/[֐-׿]/.test(x.s)&&!/___/.test(x.s);
+  return `<section class="band"><div class="kicker">מבחן אבחון · שאלה ${PL.ans.length+1}</div><div class="bar" style="margin:8px 0 14px"><i style="width:${Math.min(95,PL.ans.length*5)}%"></i></div>
+  <div class="card"><p class="mut">${heb?'':'השלם את המשפט:'}</p><div class="q ${heb?'':'ltr'}">${heb?esc(x.s):esc(x.s).replace('___','<span style="color:var(--sky)">_____</span>')}</div>
+  <div class="opts">${opts.map(o=>`<button class="${/[֐-׿]/.test(o)?'':'ltr'}" data-act="plans" data-v="${esc(o)}">${esc(o)}</button>`).join('')}<button class="ghost" data-act="plans" data-v="">לא יודע</button></div></div></section>`}
+ if(st==='cando')return `<section class="band"><div class="kicker">מבחן אבחון · הדיבור שלך</div><h1>מה אתה מסוגל להגיד היום?</h1><p class="mut">ענה בכנות, לפי איך שזה מרגיש בשיחה אמיתית ולא בכתב.</p>
+  ${CANDO.map((c,i)=>`<div class="card"><p style="margin:0 0 8px"><b class="en">${c.lv}</b> · ${esc(c.h)}</p><div class="row">${[['כן',2],['חלקית',1],['עוד לא',0]].map(([l,v])=>`<button data-act="plcando" data-i="${i}" data-v="${v}" class="${PL.cando[i]===v?'btn':''}" aria-pressed="${PL.cando[i]===v}">${l}</button>`).join('')}</div></div>`).join('')}
+  <div id="err" class="small" style="color:var(--red)"></div><button class="btn wide" data-act="plfinish">לתוצאות</button></section>`;
+ return placeResHTML(P.place)}
+function placeResHTML(r){if(!r)return '';const W=window.WORLDS[r.world];const gap=r.g-r.s;
+ const parts=Object.keys(r.parts).map(p=>[p,r.parts[p][0],r.parts[p][1]]).sort((a,b)=>a[1]/a[2]-b[1]/b[2]);
+ const where=r.world===3?'בדיוק כאן נמצאת היחידה הפתוחה עכשיו, ״לספר על ניסיון שלי״.':r.world<3?'היחידה הפתוחה עכשיו היא בעולם 3, ואפשר להתחיל בה כבר עכשיו, עם הרמזים וההסברים. היחידות של העולם שלך ייבנו ראשונות בשלב הבא.':'היחידה הפתוחה עכשיו (עולם 3) תהיה לך חזרה וביסוס. היחידות של העולם שלך ייבנו ראשונות בשלב הבא.';
+ return `<section class="band"><div class="kicker">מבחן אבחון · תוצאות</div><h1>העולם שלך: ${W.n} · ${esc(W.t)}</h1><p class="lead">${esc(W.story)}</p>
+ <div class="grid2">${statBox(lvName(r.g),'זיהוי והשלמה')}${statBox(lvName(r.s),'דיבור (ההערכה שלך)')}</div>
+ <div class="card"><h3>איך נקבע העולם</h3><p style="margin:0">העולם נקבע לפי החלש מבין השניים, ומתחיל ברמה שאחריו: שם צריך לעבוד עכשיו. ${where}</p>${gap>0?'<p style="margin:8px 0 0">הזיהוי שלך גבוה מהדיבור. זה בדיוק הפער שהאפליקציה בנויה לסגור: התרגול מעביר מבנים מ״מזהה״ ל״אומר״, עד שהם יוצאים לבד.</p>':''}</div>
+ <div class="card"><h3>לפי חלקי המשפט</h3>${parts.map(([p,ok,n],i)=>`<div style="margin:6px 0"><div class="row" style="justify-content:space-between"><span>${esc(PARTS[p]||p)}${i<2&&ok<n?' · לחזק':''}</span><span class="mut small">${ok}/${n}</span></div><div class="bar"><i style="width:${Math.round(100*ok/n)}%;background:${ok/n<0.6?'var(--coral)':'var(--teal)'}"></i></div></div>`).join('')}</div>
+ ${r.wrong.length?`<h2 style="margin-top:20px">הטעויות, עם ההסבר המלא</h2>${r.wrong.map(w=>{const x=PLB[w.i];if(!x)return '';const full=/___/.test(x.s)?x.s.replace('___',x.o[0]):x.o[0];return `<div class="card"><div class="mut small"><span class="en">${x.lv}</span> · ${esc(PARTS[x.p]||'')}</div><div class="q ${/[֐-׿]/.test(x.s)&&!/___/.test(x.s)?'':'ltr'}" style="font-size:18px">${esc(x.s)}</div><p class="small" style="margin:0">ענית: <bdi dir="ltr" style="color:var(--red)">${esc(w.a||'לא יודע')}</bdi></p><div class="row" style="margin-top:6px">${playBtn(full)}<div class="ltr" style="flex:1;color:var(--teal)">${esc(full)}</div></div><p style="margin-top:8px">${fmt(x.y)}</p></div>`}).join('')}`:'<div class="card"><p style="margin:0">לא טעית באף שאלה.</p></div>'}
+ <p class="mut small">זו הערכה של הרמה שלך, ולא תעודה רשמית. כדאי לחזור על המבחן פעם בחודש ולראות את ההתקדמות.</p>
+ <div class="grid2"><button class="btn" data-act="go" data-h="map">למפה</button><button class="btn2" data-act="start" data-mode="mixed" data-title="אימון של 10 דקות">התחל אימון</button></div>
+ <button class="ghost wide" style="margin-top:8px" data-act="plagain">לעשות את המבחן שוב</button></section>`}
+
+/* ---------- the map ---------- */
+function vMap(){const here=P.place?P.place.world:3;
+ return `<section class="band"><h1>המפה</h1><p class="mut">שבעה עולמות, מאפס ועד במה. כל יחידה היא משהו שרוצים להגיד, והדקדוק מגיע בתור הכלי שחסר לך. ${P.place?'אתה בעולם '+here+', לפי מבחן האבחון.':'עוד לא עשית מבחן אבחון, אז הסימון הוא על היחידה הפתוחה.'}</p>
+ ${P.place?'':'<a href="#place" class="btn" style="display:block;text-align:center;padding:12px;border-radius:12px;text-decoration:none;margin-bottom:12px">מבחן אבחון: איפה אני על המפה?</a>'}
+ <div class="map">${window.WORLDS.map(W=>{const ready=W.units.filter(u=>u.u).length;return `<div class="world ${W.n===here?'here':''}"><div class="wnum">${W.n}</div><div class="wbody">
+ <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(W.t)}</h2><span class="chip en">${esc(W.lv)}</span></div>${W.n===here?'<div class="herechip">אתה כאן</div>':''}
+ <p class="mut small" style="margin:6px 0">${esc(W.story)}</p><p class="small" style="margin:0 0 6px"><b>בסוף העולם:</b> ${esc(W.can)}</p>
+ <details${W.n===here||ready?' open':''}><summary>${W.units.length} יחידות${ready?' · '+ready+' פתוחה':''}</summary>${W.units.map(u=>u.u?`<a class="unit ready" href="#unit"><span>${esc(u.t)}</span><span class="en small">${esc(u.e)}</span></a>`:`<div class="unit"><span>${esc(u.t)}</span><span class="en small mut">${esc(u.e)}</span><span class="small mut">בבנייה</span></div>`).join('')}
+ <div class="unit boss"><span>משימת בוס: ${esc(W.boss)}</span>${W.n===3?'<a href="#mission" class="small" style="color:var(--sky)">למשימה</a>':'<span class="small mut">בבנייה</span>'}</div></details></div></div>`}).join('')}</div></section>`}
 
 /* ---- practice.js ---- */
 /* ---------- items & sessions ---------- */
@@ -1407,7 +1718,7 @@ function speakHTML(it){const s=it.src,ind=S.mode==='indep';it._acc=[s.e].concat(
  <div class="row" style="align-items:flex-start;margin-top:10px;flex-wrap:nowrap"><textarea id="sp" rows="2" dir="ltr" placeholder="Type or dictate your sentence" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>${micBtn('sp')}</div>
  <p class="mut small" style="margin-top:6px">אין כאן כפתור מיקרופון? אפשר ללחוץ על המיקרופון במקלדת של הטלפון ולדבר.</p>
  <div id="err" class="small" style="color:var(--red)"></div><div class="row"><button class="btn" data-act="scheck">בדוק</button><button class="ghost" data-act="spoke" id="spk">אמרתי בקול</button></div><div id="fb"></div>`}
-function markSpoken(it){if(it&&!it._said){it._said=true;P.spoken++;markDay();save()}}
+function markSpoken(it){if(it&&!it._said){it._said=true;addSpoken()}}
 async function scheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp');const val=(f.value||'').trim();if(!val){$('#err').textContent='כתוב או הכתב משפט קודם.';return}$('#err').textContent='';
  if(MICUSED)markSpoken(it);const ok=it._acc.some(a=>same(a,val));it._done=true;f.disabled=true;finish(it,ok);
  const s=it.src,canSelf=S.mode!=='indep';
@@ -1421,13 +1732,13 @@ async function scheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp'
  h+=`<button class="btn2 wide" style="margin-top:12px" data-act="spoke1">אמרתי את המשפט הנכון בקול</button>${nextBtn}</div>`;
  $('#fb').innerHTML=h;
  if(!ok&&hasAI()){try{const r=await aiJSON(checkPrompt(s.h,it._acc,val));if(S&&S.items[S.i]===it){const box=$('#aibox');if(box)box.innerHTML=aiCheckHTML(r);if(r.correct===true&&!it._flipped)flip(it)}}catch(e){const box=$('#aibox');if(box)box.innerHTML=`<p class="mut small">${esc(aiErr(e))}</p>`}}}
-function flip(it){it._flipped=true;P.correct++;if(P.recent.length)P.recent[P.recent.length-1]=1;const tt=P.tools[it.t];if(tt)tt.say++;if(P.err[it.t])P.err[it.t]--;if(P.err['type_'+it.type])P.err['type_'+it.type]--;if(it._prev)P.deck[it.key]=it._prev;else delete P.deck[it.key];S.ok++;const wi=S.wrong.lastIndexOf(it.key);if(wi>=0)S.wrong.splice(wi,1);save();const h=$('#fb h3');if(h)h.textContent='נכון! המשפט שלך נכון.';const fbx=$('#fb .fb');if(fbx){fbx.classList.remove('no');fbx.classList.add('ok')}}
+function flip(it){it._flipped=true;P.correct++;addXP(XP.answer);if(P.daily){P.daily.correct++;P.daily.types.speak=(P.daily.types.speak||0)+1;questCheck()}if(P.recent.length)P.recent[P.recent.length-1]=1;const tt=P.tools[it.t];if(tt)tt.say++;if(P.err[it.t])P.err[it.t]--;if(P.err['type_'+it.type])P.err['type_'+it.type]--;if(it._prev)P.deck[it.key]=it._prev;else delete P.deck[it.key];S.ok++;const wi=S.wrong.lastIndexOf(it.key);if(wi>=0)S.wrong.splice(wi,1);save();const h=$('#fb h3');if(h)h.textContent='נכון! המשפט שלך נכון.';const fbx=$('#fb .fb');if(fbx){fbx.classList.remove('no');fbx.classList.add('ok')}}
 function shadowHTML(it){const s=it.src;return `<p class="mut">הקשב, וחזור בקול מיד אחרי, באותו קצב ובאותה מנגינה. אפשר לחזור כמה פעמים.</p><div class="q">${esc(s.h)}</div>
  <div class="row"><button class="btn" data-say="${esc(s.e)}">השמע</button><button class="btn2" data-act="slow" data-s="${esc(s.e)}">לאט</button></div>
  <div class="q ltr" style="margin-top:14px">${esc(s.e)}</div>${bdHTML(s.e)}<button class="btn wide" style="margin-top:12px" data-act="shdone">חזרתי בקול, הבא</button>`}
 function next(){clearTimer();if(!S)return;S.i++;renderSession()}
-function summary(){clearTimer();const pct=S.done?Math.round(100*S.ok/S.done):0;let extra='';
- if(S.mode==='indep'){const pass=S.ok>=5&&S.done>=5;if(pass&&P.tools[S.tool]){P.tools[S.tool].indep=1;save()}extra=pass?'<div class="card" style="border-color:var(--teal)"><h3>עברת את מבחן העצמאות</h3><p>בנית ואמרת 5 משפטים חדשים בלי רמזים. זה הכוכב החמישי של הכלי הזה.</p></div>':'<div class="card"><h3>עוד לא 5 מתוך 5</h3><p>כדי לקבל את הכוכב החמישי צריך לבנות 5 משפטים חדשים בלי רמזים, כולם נכונים. המשפטים שטעית בהם נכנסו לחזרה המרווחת. תתאמן עוד קצת ונסה שוב.</p></div>'}
+function summary(){clearTimer();const pct=S.done?Math.round(100*S.ok/S.done):0;let extra='';if(!S._fin){S._fin=1;gameSession(S)}
+ if(S.mode==='indep'){const pass=S.ok>=5&&S.done>=5;if(pass&&P.tools[S.tool]&&!P.tools[S.tool].indep){const sb=starSnap();P.tools[S.tool].indep=1;addXP(XP.indep);starDiff(sb);achCheck();save()}extra=pass?'<div class="card" style="border-color:var(--teal)"><h3>עברת את מבחן העצמאות</h3><p>בנית ואמרת 5 משפטים חדשים בלי רמזים. זה הכוכב החמישי של הכלי הזה.</p></div>':'<div class="card"><h3>עוד לא 5 מתוך 5</h3><p>כדי לקבל את הכוכב החמישי צריך לבנות 5 משפטים חדשים בלי רמזים, כולם נכונים. המשפטים שטעית בהם נכנסו לחזרה המרווחת. תתאמן עוד קצת ונסה שוב.</p></div>'}
  view.innerHTML=`<section class="band"><div class="kicker">${esc(S.title)}</div><h1>סיכום הסבב</h1><div class="grid2">${statBox(S.ok+'/'+S.done,S.mode==='shadow'?'משפטים שחזרת עליהם':'תשובות נכונות')}${statBox(S.mode==='shadow'?P.spoken:pct+'%',S.mode==='shadow'?'סך הכול משפטים בקול':'דיוק בסבב')}</div>${extra}
  ${S.wrong.length?`<div class="card"><h3>יחזרו אליך בחזרה המרווחת</h3><p class="mut">${S.wrong.length} פריטים. הם יופיעו שוב מחר, ואחרי כל תשובה נכונה המרווח יגדל: 3 ימים, שבוע, ויותר.</p></div>`:''}
  <div class="card"><h3>כוכבי שליטה</h3>${T.map(t=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${esc(t.name)}</span>${starsHTML(t.id)}</div>`).join('')}<div class="row" style="justify-content:space-between;padding:4px 0"><span>הצורה השלישית</span>${starsHTML('v3')}</div></div>
@@ -1438,7 +1749,7 @@ function summary(){clearTimer();const pct=S.done?Math.round(100*S.ok/S.done):0;l
 /* ---------- views ---------- */
 const cars=tr=>tr.map(([w,k,l])=>`<div class="car ${k}"><b>${esc(w)}</b><small>${esc(l)}</small></div>`).join('');
 const statBox=(v,l)=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
-function vHome(){const st=streak(),due=dueKeys().length;
+function vHome(){const due=dueKeys().length;rollDay();
  const steps=[
   ['#scene','סצנת פתיחה: נסה לפני שלומדים','הראיון עם אמה, בלי ציון',!!P.scene.first,''],
   ...T.map(t=>['#tool-'+t.id,t.name,t.tag,stars(t.id)>=3,starsHTML(t.id)]),
@@ -1446,15 +1757,18 @@ function vHome(){const st=streak(),due=dueKeys().length;
   ['#practice','אימון מעורב וחזרה','כל סוגי המשחקים, מותאם לרמה',P.answers>=40,''],
   ['#mission','משימת בוס: הראיון','שיחה עם אמה ומשוב מפורט',P.mission.done>0,''],
   ['#practice','מבחני עצמאות','5 משפטים חדשים בלי רמזים',T.every(t=>P.tools[t.id].indep),'']];
- return `<section class="hero"><div class="kicker">${esc(U.chapter)}</div><h1>${esc(U.title)}</h1><p class="lead">${fmt(U.story)}</p>
+ const W=window.WORLDS[3];
+ return `${P.place?'':`<section class="band welcome"><h2 style="margin:0 0 6px">בוא נמצא את הרמה שלך</h2><p style="margin:0 0 10px">מבחן אבחון קצר, כ־8 עד 10 דקות, שמראה איפה אתה עומד בזיהוי ובדיבור, ובאיזה עולם במפה כדאי לך לעבוד.</p><a href="#place" class="btn" style="display:block;text-align:center;padding:12px;border-radius:12px;text-decoration:none">למבחן האבחון</a></section>`}
+ <section class="hero"><div class="kicker">עולם ${W.n} · ${esc(W.t)} · ${esc(U.chapter)}</div><h1>${esc(U.title)}</h1><p class="lead">${fmt(U.story)}</p>
  <div class="track"><div class="train big">${cars(TM.ever.train)}</div></div>
  <p class="mut small" style="text-align:center;margin-top:-4px">כל פועל באנגלית הוא רכבת. המשמעות בוחרת אילו קרונות להוסיף.</p>
  <div class="grid2" style="margin-top:12px"><button class="btn" data-act="start" data-mode="mixed" data-title="אימון של 10 דקות">אימון 10 דקות</button><button class="btn2" data-act="start" data-mode="${due?'review':'quick'}" data-title="${due?'חזרה מרווחת':'אימון של 3 דקות'}">${due?'חזרה ('+due+')':'3 דקות מהירות'}</button></div>
  <button class="btn2 wide" style="margin-top:10px" data-act="go" data-h="mission">20 דקות: משימת הראיון</button></section>
- <section class="band"><div class="grid2">${statBox(st,'ימים ברצף')}${statBox(P.spoken,'משפטים שאמרת בקול')}${statBox(accPct(),'דיוק')}${statBox(totalStars()+'/15','כוכבי שליטה')}</div>
+ <section class="band">${playerHTML()}${questsHTML()}
  <h2 style="margin-top:22px">המסלול של היחידה</h2><div class="path">${steps.map((s,i)=>`<a href="${s[0]}" class="${s[3]?'done':''}"><span class="num">${s[3]?'✓':i+1}</span><span style="flex:1"><b style="font-weight:500">${esc(s[1])}</b><br><span class="mut small">${fmt(s[2])}</span></span>${s[4]}</a>`).join('')}</div>
- <div class="card"><h3>בסוף היחידה תוכל</h3><ul style="margin:0;padding-inline-start:20px">${U.goals.map(g=>`<li>${fmt(g)}</li>`).join('')}</ul></div></section>`}
-function vLearn(){return `<section class="band"><h1>למידה</h1><p class="mut">שלושה כלים לשיחה על ניסיון. בכל כלי: גושים מוכנים, הרכבת, הסבר מלא, גשרים מעברית, זוגות השוואה וקיר דוגמאות.</p>
+ <div class="card"><h3>בסוף היחידה תוכל</h3><ul style="margin:0;padding-inline-start:20px">${U.goals.map(g=>`<li>${fmt(g)}</li>`).join('')}</ul></div>
+ <a href="#map" class="card" style="display:block;text-decoration:none;color:var(--ink)"><h3 style="margin:0">המפה</h3><p class="mut small" style="margin:4px 0 0">${P.place?'אתה בעולם '+P.place.world+' מתוך 7 עולמות, מאפס ועד במה.':'7 עולמות, מאפס ועד במה. מבחן האבחון יסמן איפה אתה.'}</p></a></section>`}
+function vLearn(){return `<section class="band"><div class="kicker"><a href="#map" style="color:var(--sky)">המפה</a> · עולם 3 · יום ראשון בעבודה</div><h1>${esc(U.title)}</h1><p class="mut">שלושה כלים לשיחה על ניסיון. בכל כלי: גושים מוכנים, הרכבת, הסבר מלא, גשרים מעברית, זוגות השוואה וקיר דוגמאות.</p>
  ${T.map(t=>`<a href="#tool-${t.id}" class="card" style="display:block;text-decoration:none;color:var(--ink)"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(t.name)}</h2>${starsHTML(t.id)}</div><div class="ltr mut" style="margin:4px 0">${esc(t.tag)}</div><p style="margin:0">${fmt(t.goal)}</p><p class="mut small" style="margin:6px 0 0">${t.examples.length} דוגמאות${P.read[t.id]?' · נקרא':''}</p></a>`).join('')}
  <a href="#forms" class="card" style="display:block;text-decoration:none;color:var(--ink)"><div class="row" style="justify-content:space-between"><h2 style="margin:0">הצורה השלישית</h2>${starsHTML('v3')}</div><p style="margin:4px 0 0">${V3.verbs.length} פעלים נפוצים, מסודרים ב־6 משפחות שחוזרות על עצמן.</p></a>
  <a href="#scene" class="card" style="display:block;text-decoration:none;color:var(--ink)"><h2 style="margin:0">סצנת פתיחה</h2><p style="margin:4px 0 0">נסה לענות לאמה לפני שלומדים. אחר כך נשווה.</p></a>
@@ -1521,7 +1835,7 @@ function missionFbHTML(fb){if(fb.offline){return `<div class="ai"><h3>השווא
 async function mStart(){if(!hasAI()){MS.offline=true;MS.log=[{r:'them',t:SC.q[0].e}];MS.i=0;render();return}
  MS.busy=true;render();try{MS.msgs=[{role:'user',content:'(The candidate has joined the video call. Greet them and ask your first question.)'}];const t=String(await aiChat(MS.msgs,MINSTR)||'').trim()||SC.q[0].e;MS.msgs.push({role:'assistant',content:t});MS.log.push({r:'them',t})}catch(e){MS.offline=true;MS.log=[{r:'them',t:SC.q[0].e}];toast(aiErr(e)+' עוברים למסלול הקבוע.')}MS.busy=false;render()}
 async function mSend(){const f=$('#mA');const v=(f&&f.value||'').trim();if(!v){$('#err').textContent='כתוב או הכתב תשובה קודם.';return}
- if(MICUSED){P.spoken++;markDay();save()}MICUSED=false;MS.log.push({r:'me',t:v});MS.n++;
+ if(MICUSED)addSpoken();MICUSED=false;MS.log.push({r:'me',t:v});MS.n++;
  if(MS.offline){MS.i++;if(MS.n<MTURNS&&SC.q[MS.i])MS.log.push({r:'them',t:SC.q[MS.i].e});else if(MS.n<MTURNS){MS.n=MTURNS}render();return}
  MS.msgs.push({role:'user',content:MS.n>=MTURNS?v+'\n\n(This was the candidate\'s last answer. Reply briefly, thank them, and say goodbye. Do not ask another question.)':v});
  MS.busy=true;render();try{const t=String(await aiChat(MS.msgs,MINSTR)||'').trim();MS.msgs.push({role:'assistant',content:t||'Thank you!'});MS.log.push({r:'them',t:t||'Thank you!'})}catch(e){toast(aiErr(e))}MS.busy=false;render()}
@@ -1530,7 +1844,7 @@ async function mFeedback(){const ans=MS.log.filter(m=>m.r==='me').map(m=>m.t);
  MS.busy=true;render();const tr=MS.log.map(m=>(m.r==='them'?'Emma: ':'Candidate: ')+m.t).join('\n');
  const prompt=COACH+`\n\nTask: Here is a job-interview transcript. Emma is the interviewer; the candidate is the learner.\n${tr}\n\nGive feedback on the candidate's English. Return JSON: {"summary": "Hebrew, 2-3 warm and honest sentences", "good": ["Hebrew: specific things done well, quoting the learner's English"], "fixes": [{"said": "what the learner said", "better": "natural version", "why": "Hebrew, detailed: what changed, why by meaning, why Hebrew speakers do this, how a native speaker hears it", "more": [{"en": "...", "he": "..."}, {"en": "...", "he": "..."}]}], "tools_used": ["ever", "past", "dur"], "next": "Hebrew: one concrete tip for next time"}. Give at most 3 fixes, prioritized: first errors that hurt understanding, then this unit's structures, then anything else. If there are no errors, return an empty fixes list.`;
  try{const fb=await aiJSON(prompt);MS.fb=fb;finishMission(fb,ans)}catch(e){MS.fb={offline:true,ans};finishMission(MS.fb,ans);toast(aiErr(e))}MS.busy=false;render()}
-function finishMission(fb,ans){P.mission.done=(P.mission.done||0)+1;P.mission.fb=fb;P.mission.t=Date.now();P.scene.last=ans;P.scene.lt=Date.now();markDay();save()}
+function finishMission(fb,ans){P.mission.done=(P.mission.done||0)+1;P.mission.fb=fb;P.mission.t=Date.now();P.scene.last=ans;P.scene.lt=Date.now();markDay();gameMission();save()}
 
 /* ---------- my sentence ---------- */
 let MB=null;
@@ -1551,13 +1865,13 @@ function mbHTML(){if(MB.busy)return '<div class="card"><p class="mut">המאמן
 function mAnswerHTML(r){return `<div class="fb ok"><h3>המשפט</h3><div class="row">${playBtn(r.spoken||r.english)}<div class="ltr" style="flex:1;font-size:19px;color:var(--teal)">${esc(r.spoken||r.english)}</div></div>${arr(r.alternatives).length?`<p class="mut small">גם נכון: <bdi dir="ltr">${arr(r.alternatives).map(esc).join(' / ')}</bdi></p>`:''}
  ${arr(r.parts).length?`<h4 style="margin-top:10px">מה כל חלק עושה</h4><ul class="bd">${arr(r.parts).map(p=>`<li><b dir="ltr">${esc(p.part)}</b> · ${fmt(p.why)}</li>`).join('')}</ul>`:''}
  ${r.explanation?`<h4 style="margin-top:10px">ההסבר המלא</h4><p>${fmt(r.explanation)}</p>`:''}${arr(r.more).length?`<h4>עוד דוגמאות לאותו מבנה</h4>${exRows(r.more)}`:''}<p class="mut small">נשמר ברשימה שלך ונכנס לחזרה המרווחת.</p></div>`}
-function storeMine(he,r){const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const x={id,he,en:r.spoken||r.english,alts:[r.english].concat(arr(r.alternatives)).filter(a=>a&&a!==(r.spoken||r.english)),parts:arr(r.parts),explanation:r.explanation||'',more:arr(r.more),tool:r.tool||'other',ts:Date.now()};MINE.unshift(x);saveMine();P.deck['mine:'+id]={b:0,d:dayNum(today())+1,u:Date.now(),w:0};markDay();save();return x}
+function storeMine(he,r){const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const x={id,he,en:r.spoken||r.english,alts:[r.english].concat(arr(r.alternatives)).filter(a=>a&&a!==(r.spoken||r.english)),parts:arr(r.parts),explanation:r.explanation||'',more:arr(r.more),tool:r.tool||'other',ts:Date.now()};MINE.unshift(x);saveMine();P.deck['mine:'+id]={b:0,d:dayNum(today())+1,u:Date.now(),w:0};markDay();save();gameMine();return x}
 async function mBuild(he,pendingId){MB={he,busy:true,hn:0,sk:false,rev:false,r:null,pid:pendingId||null};const box=$('#mbox');if(box)box.innerHTML=mbHTML();
  try{const r=await aiJSON(minePrompt(he));MB.r=r;MB.busy=false}catch(e){MB=null;toast(aiErr(e))}
  if(cur==='mine'){const b=$('#mbox');if(b)b.innerHTML=MB?mbHTML():''}}
 function mReveal(){if(!MB||!MB.r)return;MB.rev=true;if(!MB.saved){MB.saved=true;if(MB.pid){MINE=MINE.filter(m=>m.id!==MB.pid);}storeMine(MB.he,MB.r)}render()}
 async function mTry(){const f=$('#mTry');const v=(f&&f.value||'').trim();if(!v){$('#err2').textContent='כתוב או הכתב ניסיון קודם.';return}
- if(MICUSED){P.spoken++;markDay();save()}const r=MB.r;const acc=[r.english,r.spoken].concat(arr(r.alternatives)).filter(Boolean);
+ if(MICUSED)addSpoken();const r=MB.r;const acc=[r.english,r.spoken].concat(arr(r.alternatives)).filter(Boolean);
  if(acc.some(a=>same(a,v))){$('#mtrybox').innerHTML='<p style="color:var(--teal);margin-top:8px">נכון! בנית את זה בעצמך.</p>';setTimeout(mReveal,900);return}
  $('#mtrybox').innerHTML='<p class="mut small" style="margin-top:8px">המאמן בודק את המשפט שלך…</p>';
  try{const c=await aiJSON(checkPrompt(MB.he,acc,v));$('#mtrybox').innerHTML=(c.correct?'<p style="color:var(--teal)">המשפט שלך נכון!</p>':'')+aiCheckHTML(c)+'<button class="btn2 wide" style="margin-top:8px" data-act="mrev">הצג את התשובה המלאה ושמור</button>'}catch(e){$('#mtrybox').innerHTML=`<p class="mut small">${esc(aiErr(e))}</p>`}}
@@ -1566,12 +1880,14 @@ async function mTry(){const f=$('#mTry');const v=(f&&f.value||'').trim();if(!v){
 function vProgress(){const deckN=Object.keys(P.deck).length,due=dueKeys().length;const errT=T.map(t=>[t.name,P.err[t.id]||0]).concat([['הצורה השלישית',P.err.v3||0]]);const maxE=Math.max(1,...errT.map(x=>x[1]));
  const TYN={meaning:'מה זה אומר',choose:'השלמה',trap:'מלכודת עברית',tiles:'בונה משפטים',speak:'אמור את זה',v3:'הצורה השלישית'};
  const row=(l,v,m)=>`<div style="margin:6px 0"><div class="row" style="justify-content:space-between"><span>${esc(l)}</span><span class="mut small">${v}</span></div><div class="bar"><i style="width:${Math.round(100*v/Math.max(1,m))}%;background:var(--coral)"></i></div></div>`;
- return `<section class="band"><h1>ההתקדמות שלך</h1><div class="grid2">${statBox(streak(),'ימים ברצף')}${statBox(P.spoken,'משפטים שאמרת בקול')}${statBox(P.answers,'תשובות')}${statBox(accPct(),'דיוק כללי')}${statBox(deckN,'פריטים בחזרה')}${statBox(due,'לחזרה היום')}</div>
+ return `<section class="band"><h1>ההתקדמות שלך</h1>${playerHTML()}<div class="grid2">${statBox(streak(),'ימים ברצף')}${statBox(P.spoken,'משפטים שאמרת בקול')}${statBox(P.answers,'תשובות')}${statBox(accPct(),'דיוק כללי')}${statBox(deckN,'פריטים בחזרה')}${statBox(due,'לחזרה היום')}</div>
  <div class="card"><h2>כוכבי שליטה</h2><p class="mut small">1 מזהה · 2 בונה · 3 אומר · 4 אומר מהר · 5 עצמאי</p>${T.map(t=>{const x=P.tools[t.id];return `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b style="font-weight:500">${esc(t.name)}</b>${starsHTML(t.id)}</div><div class="mut small">מזהה ${Math.min(x.rec,6)}/6 · בונה ${Math.min(x.build,6)}/6 · אומר ${Math.min(x.say,6)}/6 · מהר ${Math.min(x.fast,8)}/8 · מבחן עצמאות ${x.indep?'עבר':'עוד לא'}</div></div>`}).join('')}<div style="padding:8px 0"><div class="row" style="justify-content:space-between"><b style="font-weight:500">הצורה השלישית</b>${starsHTML('v3')}</div><div class="mut small">נכונות ${Math.min(P.tools.v3.rec,20)}/20 · במהירות ${Math.min(P.tools.v3.fast,15)}/15</div></div></div>
  <div class="card"><h2>מפת הטעויות</h2><p class="mut small">איפה טעית הכי הרבה. משם כדאי להתחיל את האימון הבא.</p>${errT.map(([l,v])=>row(l,v,maxE)).join('')}<h3 style="margin-top:12px">לפי סוג תרגיל</h3>${Object.keys(TYN).map(k=>row(TYN[k],P.err['type_'+k]||0,Math.max(1,...Object.keys(TYN).map(z=>P.err['type_'+z]||0)))).join('')}</div>
  <div class="card"><h2>לפני ואחרי</h2>${P.scene.first?SC.q.map((q,i)=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="ltr mut small">${esc(q.e)}</div><p class="mut small" style="margin:4px 0 0">בהתחלה:</p><div class="ltr">${esc((P.scene.first||[])[i]||'—')}</div>${P.scene.last?`<p class="mut small" style="margin:4px 0 0">עכשיו:</p><div class="ltr" style="color:var(--teal)">${esc((P.scene.last||[])[i]||'—')}</div>`:''}</div>`).join('')+(P.scene.last?'':'<p class="mut small" style="margin-top:8px">אחרי משימת הראיון יופיעו כאן גם התשובות החדשות שלך.</p>'):'<p class="mut">עוד לא עשית את סצנת הפתיחה.</p><a href="#scene" style="color:var(--sky)">לסצנת הפתיחה</a>'}</div>
  <div class="card"><h2>הגדרות</h2><p class="mut small">מהירות ההשמעה</p><div class="grid2"><button data-act="rate" data-v="1" class="${rate>=1?'btn':''}">רגילה</button><button data-act="rate" data-v="0.8" class="${rate<1?'btn':''}">איטית</button></div></div>
- ${settingsHTML()}</section>`}
+ ${placeCardHTML()}${achHTML()}${settingsHTML()}</section>`}
+function placeCardHTML(){const r=P.place;if(!r)return `<div class="card"><h2>מבחן אבחון</h2><p class="mut">עוד לא עשית מבחן אבחון. הוא מראה איפה אתה עומד בזיהוי ובדיבור, ובאיזה עולם כדאי לך לעבוד.</p><a href="#place" style="color:var(--sky)">למבחן האבחון</a></div>`;const d=new Date(r.t);
+ return `<div class="card"><h2>מבחן אבחון</h2><div class="grid2">${statBox(lvName(r.g),'זיהוי והשלמה')}${statBox(lvName(r.s),'דיבור')}</div><p class="mut small" style="margin:8px 0">עולם ${r.world} · ${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}</p><div class="grid2"><button class="btn2" data-act="go" data-h="place">התוצאות</button><button class="btn2" data-act="plnew">לעשות שוב</button></div></div>`}
 function settingsHTML(){const k=AIKEY?String(AIKEY):'';const m=aiModel();
  return `<div class="card" id="aiset"><h2>מאמן AI</h2><p>${AIKEY?(navigator.onLine===false?'המאמן מוגדר, אבל אין כרגע חיבור לאינטרנט.':'המאמן פעיל בטלפון הזה.'):'המאמן עוד לא מוגדר בטלפון הזה.'}</p>
  <p class="mut">ההסבר האישי על המשפט שלך, הראיון החי עם אמה, ״המשפט שלי״ ו״עוד דוגמאות״ עובדים עם מפתח API של Anthropic. כל השאר עובד בלי מפתח, וגם בלי אינטרנט. הגרסה של האפליקציה בתוך Claude עובדת עם המאמן בלי מפתח, ואפשר להעביר אליה את ההתקדמות בקוד העברה (למטה).</p>
@@ -1588,15 +1904,15 @@ function vGloss(){return `<section class="band"><h1>מילון מונחים</h1>
 /* ---- main.js ---- */
 /* ---------- router & events ---------- */
 let cur='home';
-const NAV=[['home','בית',IC.home],['learn','למידה',IC.book],['practice','אימון',IC.target],['mine','המשפט שלי',IC.chat],['progress','התקדמות',IC.chart]];
-function nav(){const sec={home:'home',learn:'learn',forms:'learn',glossary:'learn',scene:'learn',practice:'practice',session:'practice',mission:'practice',mine:'mine',progress:'progress'}[cur]||(cur.startsWith('tool-')?'learn':'home');
+const NAV=[['home','בית',IC.home],['map','מפה',IC.map],['practice','אימון',IC.target],['mine','המשפט שלי',IC.chat],['progress','התקדמות',IC.chart]];
+function nav(){const sec={home:'home',map:'map',unit:'map',learn:'map',forms:'map',glossary:'map',scene:'map',place:'map',practice:'practice',session:'practice',mission:'practice',mine:'mine',progress:'progress'}[cur]||(cur.startsWith('tool-')?'map':'home');
  $('#nav').innerHTML=NAV.map(([h,l,i])=>`<a href="#${h}" class="${sec===h?'cur':''}" ${sec===h?'aria-current="page"':''}>${i}<span>${l}</span></a>`).join('')}
 function render(){const h=cur;
  if(h==='session'){if(!S){location.hash='#practice';return}nav();renderSession();return}
  let html;
- if(h==='learn')html=vLearn();else if(h.startsWith('tool-')&&TM[h.slice(5)])html=vTool(h.slice(5));else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(h==='scene')html=vScene();else if(h==='mission')html=vMission();else html=vHome();
+ if(h==='learn'||h==='unit')html=vLearn();else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(h.startsWith('tool-')&&TM[h.slice(5)])html=vTool(h.slice(5));else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(h==='scene')html=vScene();else if(h==='mission')html=vMission();else html=vHome();
  view.innerHTML=html;nav();aiChip()}
-function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;cur=h;if(h==='scene'&&changed)SCN={i:0,ans:[]};clearTimer();if(h!=='session'&&S&&changed&&S.i>=S.items.length)S=null;render();if(changed)window.scrollTo(0,0)}
+function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;cur=h;if(h==='scene'&&changed)SCN={i:0,ans:[]};if(h==='place'&&changed&&(!PL||PL.stage==='res')){placeNew();if(P.place)PL.stage='res'}clearTimer();if(h!=='session'&&S&&changed&&S.i>=S.items.length)S=null;render();if(changed)window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 let undo=null;
 function toast(msg,undoFn,label){const old=document.querySelector('.toast');if(old)old.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');const s=document.createElement('span');s.textContent=msg;d.appendChild(s);if(undoFn){const b=document.createElement('button');b.textContent=label||'בטל';b.className='btn2';b.onclick=()=>{undoFn();d.remove()};d.appendChild(b)}document.body.appendChild(d);setTimeout(()=>d.remove(),undoFn?6000:4500)}
@@ -1615,14 +1931,14 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'hint1':{const hb=$('#hint');if(hb)hb.innerHTML=hintHTML(it.t)}break;
  case 'hint2':{const hb=$('#hint');if(hb)hb.innerHTML=`<p class="ltr" style="margin:0;font-size:18px;letter-spacing:1px">${esc(words(it.src.e).map(w=>w[0]+w.slice(1).replace(/[A-Za-z]/g,'_')).join(' '))}</p>`}break;
  case 'spoke':markSpoken(it);el.textContent='נספר ✓';el.disabled=true;break;
- case 'spoke1':P.spoken++;markDay();save();el.textContent='נספר ✓';el.disabled=true;break;
+ case 'spoke1':addSpoken();el.textContent='נספר ✓';el.disabled=true;break;
  case 'selfok':if(it&&!it._flipped){flip(it);el.remove()}break;
  case 'slow':say(el.dataset.s,true);break;
- case 'shdone':if(it){P.spoken++;markDay();save();S.ok++;S.done++}next();break;
+ case 'shdone':if(it){addSpoken();S.ok++;S.done++}next();break;
  case 'bd':{const slot=el.nextElementSibling;if(slot)slot.innerHTML=slot.innerHTML?'':bdHTML(el.dataset.s)}break;
  case 'filter':FIL[el.dataset.id]=el.dataset.c;$('#exlist').innerHTML=exList(el.dataset.id);document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===el?'true':'false'));break;
  case 'more':moreEx(el);break;
- case 'scnext':case 'scskip':{const f=$('#scA');const v=(f&&f.value||'').trim();if(a==='scnext'&&!v){$('#err').textContent='כתוב או הכתב תשובה, או לחץ ״דלג״.';return}if(MICUSED&&v){P.spoken++;save()}MICUSED=false;SCN.ans[SCN.i]=v;SCN.i++;view.innerHTML=vScene();window.scrollTo(0,0)}break;
+ case 'scnext':case 'scskip':{const f=$('#scA');const v=(f&&f.value||'').trim();if(a==='scnext'&&!v){$('#err').textContent='כתוב או הכתב תשובה, או לחץ ״דלג״.';return}if(MICUSED&&v)addSpoken();MICUSED=false;SCN.ans[SCN.i]=v;SCN.i++;view.innerHTML=vScene();window.scrollTo(0,0)}break;
  case 'mstart':mStart();break;
  case 'msend':mSend();break;
  case 'mfb':mFeedback();break;
@@ -1638,6 +1954,13 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'mdet':{const m=MINE.find(x=>x.id===el.dataset.id);const slot=el.closest('.t').querySelector('.detslot');if(m&&slot)slot.innerHTML=slot.innerHTML?'':mAnswerHTML({english:m.en,spoken:m.en,alternatives:m.alts,parts:m.parts,explanation:m.explanation,more:m.more})}break;
  case 'mdel':{const i=MINE.findIndex(x=>x.id===el.dataset.id);if(i<0)break;const [x]=MINE.splice(i,1);const dk=P.deck['mine:'+x.id];delete P.deck['mine:'+x.id];saveMine();save();render();toast('המשפט נמחק.',()=>{MINE.splice(i,0,x);if(dk)P.deck['mine:'+x.id]=dk;saveMine();save();render()})}break;
  case 'rate':rate=+el.dataset.v;P.rate=rate;save();render();break;
+ case 'plstart':PL.stage='q';placeBlock();render();window.scrollTo(0,0);break;
+ case 'plans':{if(!PL||PL.stage!=='q')break;const i=PL.block[PL.bi],v=el.dataset.v;PL.ans.push({i,a:v,ok:v===PLB[i].o[0]});PL.bi++;if(PL.bi>=PL.block.length)placeNext();render();window.scrollTo(0,0)}break;
+ case 'plcando':PL.cando[+el.dataset.i]=+el.dataset.v;el.parentNode.querySelectorAll('button').forEach(b=>{const on=b===el;b.classList.toggle('btn',on);b.setAttribute('aria-pressed',on)});{const er=$('#err');if(er)er.textContent=''}break;
+ case 'plfinish':if(CANDO.some((c,i)=>PL.cando[i]==null)){$('#err').textContent='ענה על כל חמש השאלות קודם.';return}placeFinish();render();window.scrollTo(0,0);break;
+ case 'plres':PL.stage='res';render();break;
+ case 'plnew':placeNew();location.hash='#place';break;
+ case 'plagain':placeNew();render();window.scrollTo(0,0);break;
  case 'tcopy':{const data=transferCode();const box=$('#rst');try{navigator.clipboard.writeText(data).then(()=>toast('קוד ההעברה הועתק. הדבק אותו בגרסה השנייה.'),()=>{if(box)box.value=data;toast('לא הצלחתי להעתיק. הקוד מופיע בתיבה, העתק אותו ידנית.')})}catch(e){if(box)box.value=data}}break;
  case 'tload':{const t=($('#rst').value||'').trim();if(!t){$('#err2').textContent='הדבק קוד העברה קודם.';return}if(!loadTransfer(t)){$('#err2').textContent='זה לא נראה כמו קוד העברה של Fluent Quest.';return}rate=P.rate||1;render();toast('ההתקדמות נטענה ומוזגה.')}break;
  case 'aisave':{const v=($('#akey').value||'').trim().replace(/\s+/g,'');const msg=$('#aimsg');if(!/^sk-ant-[A-Za-z0-9_\-]{20,}$/.test(v)){msg.style.color='var(--red)';msg.textContent='זה לא נראה כמו מפתח API של Anthropic. הוא מתחיל ב־sk-ant-.';return}
@@ -1646,6 +1969,9 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'aidel':if(el.dataset.armed!=='1'){el.dataset.armed='1';el.textContent='לחץ שוב כדי למחוק';setTimeout(()=>{if(el.isConnected){el.dataset.armed='';el.textContent='מחק מפתח'}},5000)}else{secretPut('apikey',null).then(()=>{AIKEY=null;aiChip();render();toast('המפתח נמחק מהטלפון.')})}break;
  case 'model':SET.model=el.dataset.v;saveSet();render();break;
  }}
+function boot(){const mig=!!P._mig;rollDay();const had=Object.keys(P.ach).length;achCheck(true);streakTick();
+ if(mig){const n=Object.keys(P.ach).length-had;celebrate({k:'level',t:'ברוכים הבאים לגרסה החדשה',d:'ההתקדמות שלך נספרה: '+P.xp+' נקודות'+(n?' ו־'+n+' הישגים':'')+'.'});delete P._mig}
+ save()}
 async function testKey(){const msg=$('#aimsg');if(msg){msg.style.color='';msg.textContent='בודק את החיבור…'}
  try{await callClaude([{role:'user',content:'Reply with the single word OK.'}],{max:16});if(cur==='progress')render();const m2=$('#aimsg');if(m2){m2.style.color='var(--teal)';m2.textContent='המפתח עובד. המאמן פעיל.'}}
  catch(e){if(e&&e.code==='auth'){await secretPut('apikey',null);AIKEY=null;aiChip();if(cur==='progress')render()}const m2=$('#aimsg');if(m2){m2.style.color='var(--red)';m2.textContent=aiErr(e)+(e&&e.code==='auth'?' המפתח לא נשמר.':'')}}}
@@ -1657,7 +1983,7 @@ async function moreEx(el){const id=el.dataset.id,t=TM[id],box=$('#morebox');cons
   box.innerHTML='<h3 style="margin-top:12px">דוגמאות חדשות מהמאמן</h3>'+exRows(r.examples)}catch(e){box.innerHTML=`<p class="mut small">${esc(aiErr(e))}</p>`}el.disabled=false}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say);return}const m=e.target.closest('[data-mic]');if(m){toggleDict(m.dataset.mic,m);return}const a=e.target.closest('[data-act]');if(a&&!a.disabled)act(a.dataset.act,a)});
 document.addEventListener('input',e=>{if(e.target&&e.target.id){const er=$('#err');if(er)er.textContent='';const er2=$('#err2');if(er2)er2.textContent=''}});
-route();aiChip();loadKey();regSW();
+boot();route();aiChip();loadKey();regSW();
 
 })();</script>
 </body>
