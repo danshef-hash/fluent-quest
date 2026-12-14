@@ -107,4 +107,28 @@ window.MISSIONS = {
       {e:"Why should we invest in you, and not in the others?", h:"סכם עם ניב: בקיצור, אתם מכירים את הבעיה מבפנים.", m:"In a nutshell, we know the problem from the inside."}
     ]
   }
+  ,
+  w6: {
+    id: "w6", world: 6, title: "ההרצאה בכנס", who: "Prof. Helen Ward · moderator, EdTech World Summit", them: "Helen", me: "Speaker", turns: 8, scene: null,
+    tools: ["prs", "evd", "stry", "hook", "iron", "wit", "arg", "reb", "open", "clos"], label: "משימת בוס: ההרצאה בכנס",
+    intro: "אתה על הבמה המרכזית של כנס חינוך בינלאומי, מול 800 איש. פרופ׳ הלן וורד מנחה: היא מבקשת ממך לפתוח, לספר את הסיפור שלך, להציג ראיות, להתמודד עם טיעון נגדי מהקהל, ולסיים. 8 תורות, בלי תיקונים באמצע, ובסוף משוב מפורט עם עד 3 תיקונים חשובים.",
+    offline: "המאמן AI לא פעיל עכשיו, ולכן ההרצאה תרוץ במסלול קבוע של 8 תורות, ובסוף תשווה לתשובות לדוגמה. עם מפתח API וחיבור לאינטרנט הלן מגיבה לתשובות שלך ונותנת משוב אישי.",
+    start: "עלה לבמה", busy: "הלן חושבת…", again: "הרצאה חדשה", last: "המשוב מההרצאה הקודמת",
+    focus: "a strong keynote opening and closing, persuasion (Imagine…, What if…?, not X but Y, rule of three), evidence (According to…, one in five, That's the equivalent of…), storytelling tenses (was + -ing when…, had + V3) and signposts (And that's when…, It turned out that…), a little self-deprecating humor, and a calm rebuttal (That may be true, but…, Even if that were true…, The evidence suggests otherwise)",
+    instr: "Role-play. You are Prof. Helen Ward, the moderator of a fictional international education conference (EdTech World Summit) with 800 people in the hall. The speaker is an Israeli teacher turned founder (C2+) giving the keynote about an AI tool that helps teachers see what each student really learned. Facts you can use: it started when a sixth-grade student asked why nobody noticed he didn't understand; 40 schools use it; one in five students was falling behind unnoticed; the first public demo crashed; critics say AI in classrooms replaces teachers. Each turn, give ONE short, natural moderator line or question: invite them to open, ask how it began, ask for evidence, mention that something went wrong, relay a skeptical question from the audience, push back once with a critic's argument, give a time check, and finally invite closing words. Be warm but sharp. Do not correct their English. Plain text only, no stage directions.",
+    open: "(The speaker has just walked onto the stage. Welcome them in one sentence and invite them to begin.)",
+    pre: "(After this answer, give a time check: say there are two minutes left and ask for their closing words.)",
+    close: "(This was the speaker's last turn. Thank them warmly, ask the audience for a round of applause, and end the session. Do not ask another question.)",
+    task: "Here is a conference keynote where a speaker (the learner, a C2+ speaker) talks on stage with Helen, the moderator.",
+    q: [
+      {e:"Please welcome our keynote speaker! The stage is yours.", h:"פתח: תודה שהזמנתם אותך, ותמונה: דמיינו כיתה שבה כל ילד מרגיש שרואים אותו.", m:"Thank you for having me. Imagine a classroom where every child feels seen."},
+      {e:"Beautiful. So how did it all begin?", h:"ספר: לימדת כיתה ו׳ כשתלמיד שאל שאלה שלא ידעת לענות עליה.", m:"I was teaching a sixth-grade class when a student asked me a question I couldn't answer."},
+      {e:"And what did you discover?", h:"הבא ראיה: לפי הנתונים שלכם, אחד מכל חמישה תלמידים נשאר מאחור בלי שאף אחד שם לב.", m:"According to our data, one in five students was falling behind without anyone noticing."},
+      {e:"I heard your first demo didn't go perfectly.", h:"צחק על עצמך: בוא נגיד שזה לא היה הרגע הכי גדול שלכם.", m:"Let's just say it wasn't our finest hour."},
+      {e:"A question from the audience: isn't this just replacing teachers?", h:"מסגר בניגוד: זה לא עניין של להחליף מורים, אלא לתת להם זמן.", m:"It's not about replacing teachers, it's about giving them time."},
+      {e:"But some studies say children learn less with screens.", h:"הפרך בנימוס: ייתכן שזה נכון, אבל הראיות שלכם מצביעות על משהו אחר.", m:"That may be true, but our evidence suggests otherwise."},
+      {e:"We have two minutes left. Your closing words?", h:"מסר אחד: אם תזכרו דבר אחד מהיום, שזה יהיה: כל ילד ראוי שיראו אותו.", m:"If you remember one thing from today, let it be this: every child deserves to be seen."},
+      {e:"Thank you! Anything else for the audience?", h:"הודה, והזמן אותם לדבר איתך אחרי ההרצאה.", m:"Thank you so much for listening. I'll be around after the talk if you'd like to chat."}
+    ]
+  }
 };

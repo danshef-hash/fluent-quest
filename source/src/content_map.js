@@ -27,6 +27,6 @@ window.WORLDS = [
    boss:"פיץ' למשקיעים", m:"w5"},
   {n:6, lv:"C2+", t:"הבמה", story:"הרצאה בכנס בינלאומי, דיבייט חי וראיון לתקשורת.",
    can:"לשכנע, לספר סיפור, להשתמש בהומור ובאירוניה, ולהגיב בספונטניות.",
-   units:[{t:"לשכנע", e:"persuasion"},{t:"לספר סיפור", e:"storytelling"},{t:"הומור ואירוניה", e:"humor & irony"},{t:"דיבייט", e:"debate"},{t:"הרצאה", e:"keynote"}],
-   boss:"ההרצאה בכנס"}
+   units:[{t:"לשכנע", e:"Imagine… / one in five…", u:"u6a"},{t:"לספר סיפור", e:"I was… when… / And that's when…", u:"u6b"},{t:"הומור ואירוניה", e:"irony & witty lines", u:"u6c"},{t:"דיבייט", e:"argue & rebut", u:"u6d"},{t:"הרצאה", e:"keynote: open & close", u:"u6e"}],
+   boss:"ההרצאה בכנס", m:"w6"}
 ];
