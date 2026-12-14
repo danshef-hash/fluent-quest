@@ -16,7 +16,7 @@ window.MISSIONS = {
   },
   w2: {
     id: "w2", world: 2, title: "לשכור דירה בטלפון", who: "Tom Collins · landlord", them: "Landlord", me: "Caller", turns: 8, scene: null,
-    tools: ["pst", "pstq", "pc", "pcs"], label: "משימת בוס: לשכור דירה בטלפון",
+    tools: ["pst", "pstq", "pc", "pcs", "gt", "wil", "cmp", "sup", "qty", "mm", "must", "shd"], label: "משימת בוס: לשכור דירה בטלפון",
     intro: "אתה מתקשר לבעל דירה בניו יורק בקשר לדירה להשכרה. הוא שואל עליך, ואתה שואל על הדירה: כמה היא עולה, מה יש בה, ומתי אפשר לראות אותה. 8 תורות, בלי תיקונים באמצע, ובסוף משוב מפורט עם עד 3 תיקונים חשובים.",
     offline: "המאמן AI לא פעיל עכשיו, ולכן השיחה תרוץ במסלול קבוע של 8 תורות, ובסוף תשווה לתשובות לדוגמה. עם מפתח API וחיבור לאינטרנט בעל הדירה מגיב לתשובות שלך ונותן משוב אישי.",
     start: "התקשר", busy: "בעל הדירה מדבר…", again: "שיחה חדשה", last: "המשוב מהשיחה הקודמת",
@@ -28,10 +28,10 @@ window.MISSIONS = {
     task: "Here is a phone call about renting an apartment. The landlord speaks with the caller, who is the learner, an A2 speaker.",
     q: [
       {e:"Hello, this is Tom Collins. How can I help you?", h:"אמור שאתה מתקשר בקשר לדירה.", m:"Hi, I'm calling about the apartment for rent."},
-      {e:"Sure. Are you looking for a place for yourself?", h:"ספר בשביל מי הדירה ומתי אתם עוברים.", m:"For me and my wife. We're moving to New York next month."},
+      {e:"Sure. Are you looking for a place for yourself?", h:"ספר בשביל מי הדירה ומתי אתם עוברים.", m:"For me and my wife. We're going to move to New York next month."},
       {e:"Great. What do you do?", h:"ספר במה אתה עובד.", m:"I'm a teacher, and I'm starting a new job here."},
-      {e:"Did you rent an apartment before?", h:"ענה אם שכרת דירה בעבר, ואיפה.", m:"Yes, I did. We rented an apartment in Tel Aviv for three years."},
-      {e:"Okay. What would you like to know about the apartment?", h:"שאל כמה עולה שכר הדירה.", m:"How much is the rent?"},
+      {e:"Did you rent an apartment before?", h:"ענה אם שכרת דירה בעבר, ואיפה.", m:"Yes, I did. We rented an apartment in Tel Aviv for three years. It was smaller than this one."},
+      {e:"Okay. What would you like to know about the apartment?", h:"שאל כמה עולה שכר הדירה, ואם חייבים לשלם הכול מראש.", m:"How much is the rent? Do I have to pay anything in advance?"},
       {e:"It's 2,400 dollars a month, with water included.", h:"שאל אם יש מעלית או חניה.", m:"Is there an elevator? / Is there any parking?"},
       {e:"No, there isn't, but the apartment is only on the second floor.", h:"שאל מתי אפשר לראות את הדירה.", m:"When can I see it?"},
       {e:"Are you free on Thursday at five?", h:"ענה שכן, ושתגיע.", m:"Yes, I am. I'll be there at five. Thank you!"}

@@ -11,7 +11,7 @@ window.WORLDS = [
    boss:"ביקורת הגבולות", m:"w1"},
   {n:2, lv:"A2", t:"התמקמות", story:"שוכרים דירה, הולכים לרופא, ומספרים לחברים חדשים מה עשיתם בסוף השבוע.",
    can:"לספר מה עשית, לתאר מה קורה עכשיו, לתכנן ולהשוות.",
-   units:[{t:"לספר מה עשיתי", e:"past simple", u:"u2a"},{t:"מה קורה עכשיו", e:"present continuous", u:"u2b"},{t:"לתכנן", e:"going to / will"},{t:"להשוות", e:"better than / the best"},{t:"כמה?", e:"some, any, much, many"},{t:"חובות ועצות", e:"have to / should / must"}],
+   units:[{t:"לספר מה עשיתי", e:"past simple", u:"u2a"},{t:"מה קורה עכשיו", e:"present continuous", u:"u2b"},{t:"לתכנן", e:"going to / will", u:"u2c"},{t:"להשוות", e:"better than / the best", u:"u2d"},{t:"כמה?", e:"some, any, much, many", u:"u2e"},{t:"חובות ועצות", e:"have to / should / must", u:"u2f"}],
    boss:"לשכור דירה בטלפון", m:"w2"},
   {n:3, lv:"B1", t:"יום ראשון בעבודה", story:"ראיון בחברת AI בינלאומית, ישיבת צוות ראשונה, ותקלה שצריך להסביר ללקוח.",
    can:"לספר על ניסיון, לתאר משך, לדמיין, לבקש מאחרים ולחבר משפטים לסיפור.",

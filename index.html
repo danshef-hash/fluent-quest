@@ -578,7 +578,7 @@ details summary{cursor:pointer;color:var(--sky);font-size:14px;padding:8px 0;min
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-14f";
+const APP_VERSION="fq-2026-12-14g";
 /* ---- content_common.js ---- */
 /* Shared by every unit file. Loaded first. */
 window.FQ_CTX = {work:"עבודה",tech:"טכנולוגיה",travel:"טיולים",food:"אוכל",home:"בית ומשפחה",friends:"חברים",fun:"פנאי",feel:"רגשות",learn:"לימודים",daily:"יומיום"};
@@ -3023,6 +3023,1201 @@ window.UNITS.push({
   }
 });
 
+/* ---- content_u2c.js ---- */
+/* World 2, unit 3: plans. going to for plans and evidence; be + -ing for arrangements; will for decisions now, promises, offers and predictions. */
+window.UNITS.push({
+  id: "u2c", world: 2, order: 3,
+  chapter: "עולם 2 · התמקמות",
+  title: "לתכנן",
+  story: "אתה מתכנן עם נועה, חברה מהעבודה, את סוף השבוע הארוך. מה כבר החלטתם, מה תחליטו עכשיו, מה תבטיח להביא, ומה לדעתך יקרה עם מזג האוויר. בסוף היחידה תדבר על העתיד בלי להתלבט בין going to לבין will.",
+  goals: [
+    "לספר על תוכניות שכבר החלטת: I'm going to visit my parents.",
+    "לספר על פגישות שנקבעו: I'm meeting Dana at six.",
+    "להחליט, להבטיח ולהציע ברגע הדיבור: I'll have the pasta. I'll call you.",
+    "לנבא ולהביע דעה על העתיד: I think it'll rain. She's going to love it.",
+    "לבחור בין going to לבין will לפי המשמעות"
+  ],
+  coach: "World 2 (A2), unit 'Plans': be going to + base verb for plans and intentions decided before speaking (I'm going to visit my parents) and for predictions from present evidence (Look at those clouds; it's going to rain), questions and negatives with be, gonna in speech; present continuous for fixed arrangements (I'm meeting Dana at six); will / 'll / won't for decisions made at the moment of speaking (I'll have the pasta; I'll get it), promises, offers (I'll help you; Shall I…?), requests (Will you…?) and predictions or opinions (I think it'll rain; I don't think he'll come; She'll probably be late); time phrases (tomorrow, next week, in two days). Typical Hebrew-speaker errors: 'I going to', 'I'm going to visiting', 'I don't going to', 'I will to call', 'I'll calling', 'I think he won't come' (less natural than I don't think he'll come), 'after two days' for in two days, 'I want the pasta' to a waiter, will for a plan already made.",
+  ctx: window.FQ_CTX,
+  mission: "w2",
+  tools: [
+  {
+    id: "gt",
+    name: "תוכנית: going to",
+    tag: "I'm going to… / Are you going to…?",
+    goal: "לספר על תוכניות שכבר החלטת עליהן, ועל מה שעומד לקרות לפי מה שרואים עכשיו.",
+    time: "future",
+    train: [["I'm","be","אני + am"],["going to","ing","תוכנית"],["visit","v","פועל בבסיס"],["my parents","rest","השאר"],["this weekend","time","זמן"]],
+    hint: ["תוכנית שכבר החלטת עליה לפני הרגע הזה? am, is, are + going to + פועל בבסיס","שאלה: be קופץ (Are you going to…?). שלילה: not אחרי be (I'm not going to…)","פגישה שכבר נקבעה, עם שעה ומקום? be + ing: I'm meeting Dana at six","רואים עכשיו סימן שמשהו יקרה? going to: It's going to rain"],
+    dis: ["will","to","do","going"],
+    chunks: [
+      {e:"I'm going to …", h:"אני הולך ל… / מתכוון ל…"},
+      {e:"Are you going to …?", h:"אתה מתכוון ל…?"},
+      {e:"I'm not going to …", h:"אני לא מתכוון ל…"},
+      {e:"What are you going to do?", h:"מה אתה הולך לעשות?"},
+      {e:"It's going to rain.", h:"עומד לרדת גשם."},
+      {e:"I'm meeting … at …", h:"קבעתי עם … ב…"},
+      {e:"in two days / next week / this weekend", h:"בעוד יומיים / בשבוע הבא / בסוף השבוע הזה"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "going to ואחריו פועל מתאר תוכנית או כוונה שכבר החלטת עליה, לפני הרגע הזה: I'm going to visit my parents this weekend. She's going to start a new job.",
+        "ומתאר גם משהו שעומד לקרות לפי מה שרואים עכשיו: Look at those clouds. It's going to rain."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§Subject + am / is / are + going to + base verb",
+        "be הוא הקרון (I'm, she's, they're), going to אומר ״לקראת״, ואחריו הפועל בבסיס: I'm going to call him.",
+        "כל החלקים חובה: I going to (בלי be) ו־I'm going to calling (עם ing) שבורים."
+      ]},
+      {h:"שאלה ושלילה", p:[
+        "be קופץ קדימה: Are you going to apply? What are you going to do? Is it going to be expensive?",
+        "not אחרי be: I'm not going to buy it. She isn't going to like this.",
+        "בלי do: I don't going to שגוי."
+      ]},
+      {h:"פגישות שנקבעו: be + ing", p:[
+        "כשמשהו כבר קבוע, עם שעה, מקום או אנשים נוספים, באנגלית משתמשים הרבה פעמים ב־be + ing: I'm meeting Dana at six. We're flying to Rome on Friday. What time are you leaving?",
+        "בעברית ״קבעתי עם דנה בשש״ או ״אנחנו טסים ביום שישי״. באנגלית זה נשמע הכי טבעי עם be + ing."
+      ]},
+      {h:"מילות זמן לעתיד", p:[
+        "tomorrow, tonight, this weekend, next week, next month, next year, soon.",
+        "in two days (בעוד יומיים): in ואחריו משך. after two days פירושו ״אחרי שעברו יומיים״ מנקודה אחרת בסיפור, ולא מעכשיו."
+      ]},
+      {h:"איך זה נשמע", p:[
+        "בדיבור going to לפני פועל נשמע gonna: I'm gonna call you later. כותבים going to, ושומעים gonna.",
+        "לפני מקום (I'm going to the gym) זה לא gonna: כאן go הוא ״ללכת״, ו־to הוא ״ל…״."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית יש עתיד אחד (״אבקר״) לכל מצב, ולכן ישראלים בוחרים will לכל דבר. אבל I will visit my parents this weekend, על משהו שכבר תכננת, נשמע כמו החלטה שהתקבלה עכשיו, או כמו הבטחה.",
+        "ובנוסף: I going to (בלי be) ו־I'm going to visiting."
+      ]},
+      {h:"מה דובר אנגלית שומע", p:[
+        "I going to visit: מובן, חסר be, שבור.",
+        "I will visit my parents this weekend (על תוכנית ישנה): מובן, אבל נשמע רשמי או מוזר.",
+        "We're moving after two months: יחשוב שמדובר בחודשיים אחרי משהו אחר."
+      ]}
+    ],
+    bridges: [
+      {h:"אני הולך לבקר את ההורים בסוף השבוע", e:"I'm going to visit my parents this weekend.", n:"תוכנית: going to"},
+      {h:"מה אתה מתכנן לעשות?", e:"What are you going to do?", n:"are קפץ"},
+      {h:"עומד לרדת גשם", e:"It's going to rain.", n:"רואים עננים"},
+      {h:"קבעתי עם דנה בשש", e:"I'm meeting Dana at six.", n:"be + ing לפגישה שנקבעה"},
+      {h:"אני לא מתכוון לקנות את זה", e:"I'm not going to buy it.", n:"not אחרי be"},
+      {h:"בעוד יומיים", e:"in two days", n:"לא after two days"}
+    ],
+    pairs: [
+      {a:["I'm going to call him.","אני הולך להתקשר אליו (תכננתי)."], b:["I'll call him.","אתקשר אליו (החלטתי עכשיו, או מבטיח)."], w:"going to: התוכנית כבר הייתה. will: ההחלטה נולדה ברגע הזה, או שזו הבטחה."},
+      {a:["I'm going to the gym.","אני הולך לחדר כושר (עכשיו, או בתוכנית)."], b:["I go to the gym.","אני הולך לחדר כושר (הרגל)."], w:"be + ing של go מתאר עכשיו או תוכנית. הפועל לבד מתאר הרגל."},
+      {a:["It's going to rain.","עומד לרדת גשם (רואים עננים)."], b:["It'll rain tomorrow.","מחר ירד גשם (תחזית)."], w:"going to: יש סימן עכשיו. will: תחזית או דעה כללית. בשתיהן זה עתיד."},
+      {a:["in two days","בעוד יומיים (מעכשיו)"], b:["two days ago","לפני יומיים (מעכשיו)"], w:"in + משך מסתכל קדימה מעכשיו. משך + ago מסתכל אחורה."}
+    ],
+    examples: [
+      {e:"I'm going to visit my parents this weekend.", h:"אני הולך לבקר את ההורים שלי בסוף השבוע.", c:"home"},
+      {e:"She's going to start a new job next month.", h:"היא מתחילה עבודה חדשה בחודש הבא.", c:"work"},
+      {e:"We're going to buy a new car.", h:"אנחנו הולכים לקנות רכב חדש.", c:"travel"},
+      {e:"What are you going to do tomorrow?", h:"מה אתה הולך לעשות מחר?", c:"fun"},
+      {e:"I'm not going to eat dessert tonight.", h:"אני לא מתכוון לאכול קינוח הערב.", c:"food"},
+      {e:"Are you going to apply for the job?", h:"אתה מתכוון להגיש מועמדות לעבודה?", c:"work"},
+      {e:"It's going to rain. Take an umbrella.", h:"עומד לרדת גשם. קח מטרייה.", c:"daily"},
+      {e:"They're going to get married in June.", h:"הם מתחתנים ביוני.", c:"friends"},
+      {e:"I'm going to learn Python this year.", h:"השנה אני הולך ללמוד פייתון.", c:"tech"},
+      {e:"He's going to call you back in ten minutes.", h:"הוא יחזור אליך בעוד עשר דקות.", c:"work"},
+      {e:"We're going to have a baby!", h:"אנחנו הולכים להיות הורים!", c:"home"},
+      {e:"I'm going to take a short break.", h:"אני הולך לקחת הפסקה קצרה.", c:"work"},
+      {e:"Is it going to be expensive?", h:"זה הולך להיות יקר?", c:"food"},
+      {e:"Look at the traffic! We're going to be late.", h:"תראה את הפקקים! אנחנו הולכים לאחר.", c:"travel", n:"רואים סימן עכשיו: going to."},
+      {e:"I'm meeting Dana at six.", h:"קבעתי עם דנה בשש.", c:"friends", n:"be + ing לפגישה שנקבעה."},
+      {e:"We're flying to Rome on Friday.", h:"אנחנו טסים לרומא ביום שישי.", c:"travel"},
+      {e:"What time are you leaving?", h:"באיזו שעה אתה יוצא?", c:"travel"},
+      {e:"I'm not going to tell anyone.", h:"אני לא מתכוון לספר לאף אחד.", c:"friends"},
+      {e:"She's going to love this gift.", h:"היא הולכת לאהוב את המתנה הזאת.", c:"feel"},
+      {e:"They're going to open a new branch in Haifa.", h:"הם הולכים לפתוח סניף חדש בחיפה.", c:"work"},
+      {e:"How long are you going to stay?", h:"כמה זמן אתה מתכוון להישאר?", c:"travel"},
+      {e:"I'm going to fix it tonight.", h:"אני הולך לתקן את זה הערב.", c:"tech"},
+      {e:"Are you going to watch the game?", h:"אתה מתכוון לראות את המשחק?", c:"fun"},
+      {e:"I'm going to cook pasta for dinner.", h:"אני הולך לבשל פסטה לארוחת ערב.", c:"food"},
+      {e:"We're going to move in two months.", h:"אנחנו עוברים דירה בעוד חודשיים.", c:"home", n:"in two months = בעוד חודשיים."},
+      {e:"He's not going to like this.", h:"הוא לא הולך לאהוב את זה.", c:"feel"},
+      {e:"I'm gonna call you later.", h:"אני אתקשר אליך אחר כך.", c:"friends", n:"gonna = going to, בדיבור."},
+      {e:"Where are you going to stay?", h:"איפה אתם מתכוונים להתארח?", c:"travel"},
+      {e:"I'm going to start studying for the exam.", h:"אני הולך להתחיל ללמוד למבחן.", c:"learn"},
+      {e:"Who's going to drive?", h:"מי הולך לנהוג?", c:"travel"},
+      {e:"The kids are going to sleep at their grandparents' house.", h:"הילדים הולכים לישון אצל סבא וסבתא.", c:"home"}
+    ]
+  },
+  {
+    id: "wil",
+    name: "החלטה, הבטחה, תחזית: will",
+    tag: "I'll… / It'll be… / Will you…?",
+    goal: "להחליט ברגע הדיבור, להבטיח, להציע ולבקש, ולהגיד מה לדעתך יקרה.",
+    time: "future",
+    train: [["I'll","have","אני + will"],["call","v","פועל בבסיס"],["you","rest","השאר"],["tomorrow","time","זמן"]],
+    hint: ["החלטה ברגע הזה, הבטחה או הצעה? will (בקיצור 'll) + פועל בבסיס","will לא משתנה ובלי to: I'll call, she'll call","שלילה: won't. שאלה: Will you…? הצעה: Shall I…?","דעה על העתיד: I think … will / I don't think … will"],
+    dis: ["going","to","do","am"],
+    chunks: [
+      {e:"I'll …", h:"אני …ה (החלטה עכשיו)"},
+      {e:"I'll have the …", h:"אני אקח את ה… (הזמנה)"},
+      {e:"I'll call you.", h:"אתקשר אליך."},
+      {e:"I won't …", h:"לא …ה (מבטיח)"},
+      {e:"Will you …?", h:"תוכל …? / האם …?"},
+      {e:"Don't worry, it'll be fine.", h:"אל תדאג, יהיה בסדר."},
+      {e:"Shall I …?", h:"ש…? (הצעה)"},
+      {e:"I think … will … / I don't think … will …", h:"אני חושב ש… / אני לא חושב ש…"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "will ואחריו פועל מתאר עתיד שלא תוכנן מראש: החלטה ברגע הדיבור (I'll have the pasta), הבטחה (I'll call you tomorrow), הצעה (I'll help you), בקשה (Will you help me?), ותחזית או דעה על העתיד (It'll be fine. I think she'll win)."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§Subject + will ('ll) + base verb",
+        "will הוא קרון שלא משתנה: I'll, she'll, they'll. אחריו הפועל בבסיס, בלי to: I'll call, לא I'll to call ולא I'll calling.",
+        "בדיבור כמעט תמיד מקצרים: I'll, you'll, it'll, we'll."
+      ]},
+      {h:"שלילה ושאלה", p:[
+        "שלילה: won't (will not): I won't tell anyone. It won't take long.",
+        "שאלה: Will קופץ קדימה: Will it be ready by Friday? Will you help me? (בקשה).",
+        "הצעה: Shall I…? או Should I…?: Shall I open the window? (שאפתח את החלון?)."
+      ]},
+      {h:"דעה על העתיד", p:[
+        "I think it'll rain. She'll probably be late. Maybe I'll join you.",
+        "בשלילה מזיזים את ה״לא״ ל־think: I don't think he'll come. I think he won't come אפשרי, אבל פחות טבעי.",
+        "probably בא אחרי will (She'll probably…), ו־maybe בתחילת המשפט."
+      ]},
+      {h:"going to או will", p:[
+        "תוכנית שכבר החלטת עליה: going to. החלטה עכשיו, הבטחה, הצעה: will.",
+        "§already decided  →  I'm going to call him",
+        "§deciding now, promising, offering  →  I'll call him",
+        "בתחזיות שתיהן נכונות. going to מתאים במיוחד כשרואים סימן עכשיו (Look at the clouds!)."
+      ]},
+      {h:"במסעדה ובחנות", p:[
+        "I'll have the pasta, please. I'll take this one. אלה החלטות ברגע הזה, ולכן will.",
+        "I want the pasta נכון דקדוקית, אבל נשמע חד מול מלצר."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית ״אתקשר אליך״ זו מילה אחת. באנגלית יש שני חלקים: 'll ו־call, ולכן יוצא I will to call (כמו ״הולך ל…״) או I'll calling.",
+        "ובנוסף, ״אני לא חושב שהוא יבוא״ מתורגם מילה במילה ל־I think he won't come."
+      ]},
+      {h:"מה דובר אנגלית שומע", p:[
+        "I will to call you: שבור.",
+        "I want the pasta: מובן, נשמע חד.",
+        "I will visit my parents this weekend (על תוכנית ישנה): נשמע כמו החלטה פתאומית."
+      ]}
+    ],
+    bridges: [
+      {h:"אני אקח את הפסטה", e:"I'll have the pasta.", n:"החלטה עכשיו"},
+      {h:"אתקשר אליך מחר", e:"I'll call you tomorrow.", n:"הבטחה"},
+      {h:"יהיה בסדר", e:"It'll be fine.", n:"It + will"},
+      {h:"לא אספר לאף אחד", e:"I won't tell anyone.", n:"won't = will not"},
+      {h:"שאפתח את החלון?", e:"Shall I open the window?", n:"הצעה"},
+      {h:"אני לא חושב שהוא יבוא", e:"I don't think he'll come.", n:"don't think + will"}
+    ],
+    pairs: [
+      {a:["I'll have the fish.","אני אקח את הדג (מזמין עכשיו)."], b:["I'm having fish tonight.","הערב אני אוכל דג (תוכנית)."], w:"will: החלטה ברגע ההזמנה. be + ing: תוכנית שכבר נקבעה."},
+      {a:["Will you help me?","תעזור לי? (בקשה)"], b:["Are you going to help me?","אתה מתכוון לעזור לי? (שאלה על תוכנית)"], w:"Will you…? היא בקשה. Are you going to…? שואלת מה התוכנית שלו."},
+      {a:["I won't go.","לא אלך (החלטה או הבטחה)."], b:["I'm not going to go.","אני לא מתכוון ללכת (תוכנית)."], w:"won't נשמע כמו החלטה נחרצת או הבטחה. not going to מתאר תוכנית."},
+      {a:["I think she'll win.","אני חושב שהיא תנצח."], b:["I don't think she'll win.","אני לא חושב שהיא תנצח."], w:"בשלילה, ה־not עובר ל־think, ו־will נשאר חיובי."}
+    ],
+    examples: [
+      {e:"I'll have the pasta, please.", h:"אני אקח את הפסטה, בבקשה.", c:"food"},
+      {e:"I'll call you tomorrow.", h:"אתקשר אליך מחר.", c:"friends"},
+      {e:"Don't worry, it'll be fine.", h:"אל תדאג, יהיה בסדר.", c:"feel"},
+      {e:"I won't tell anyone.", h:"לא אספר לאף אחד.", c:"friends"},
+      {e:"Will you help me with this?", h:"תעזור לי עם זה?", c:"work"},
+      {e:"I think it'll rain later.", h:"אני חושב שירד גשם אחר כך.", c:"daily"},
+      {e:"She'll probably be late.", h:"היא כנראה תאחר.", c:"work", n:"probably אחרי will."},
+      {e:"The phone's ringing. I'll get it.", h:"הטלפון מצלצל. אני אענה.", c:"home", n:"החלטה ברגע זה."},
+      {e:"I'll send you the file in five minutes.", h:"אשלח לך את הקובץ בעוד חמש דקות.", c:"work"},
+      {e:"Will it be ready by Friday?", h:"זה יהיה מוכן עד יום שישי?", c:"work"},
+      {e:"Shall I open the window?", h:"שאפתח את החלון?", c:"home"},
+      {e:"I don't think he'll come.", h:"אני לא חושב שהוא יבוא.", c:"friends"},
+      {e:"You'll love this place.", h:"אתה תאהב את המקום הזה.", c:"travel"},
+      {e:"I'll be there in ten minutes.", h:"אהיה שם בעוד עשר דקות.", c:"travel"},
+      {e:"It won't take long.", h:"זה לא ייקח הרבה זמן.", c:"daily"},
+      {e:"I'll pay for the coffee.", h:"אני אשלם על הקפה.", c:"food", n:"הצעה."},
+      {e:"Maybe I'll join you later.", h:"אולי אצטרף אליכם אחר כך.", c:"friends"},
+      {e:"The new version will be faster.", h:"הגרסה החדשה תהיה מהירה יותר.", c:"tech"},
+      {e:"I promise I'll be on time.", h:"אני מבטיח שאגיע בזמן.", c:"work"},
+      {e:"What will you do if it rains?", h:"מה תעשה אם ירד גשם?", c:"fun"},
+      {e:"I'll help you carry the bags.", h:"אעזור לך לסחוב את התיקים.", c:"home"},
+      {e:"Robots will do a lot of our jobs.", h:"רובוטים יעשו הרבה מהעבודות שלנו.", c:"tech"},
+      {e:"I'll think about it.", h:"אחשוב על זה.", c:"work"},
+      {e:"Will you marry me?", h:"תתחתני איתי?", c:"feel"},
+      {e:"It'll be cold tonight.", h:"יהיה קר הלילה.", c:"daily"},
+      {e:"I'll try my best.", h:"אעשה כמיטב יכולתי.", c:"learn"},
+      {e:"We'll see.", h:"נראה.", c:"feel", n:"עוד לא החלטתי."},
+      {e:"I'll check and get back to you.", h:"אבדוק ואחזור אליך.", c:"work"},
+      {e:"The store won't be open on Sunday.", h:"החנות לא תהיה פתוחה ביום ראשון.", c:"daily"},
+      {e:"He'll be 40 next year.", h:"הוא יהיה בן 40 בשנה הבאה.", c:"home"},
+      {e:"I'll take this one.", h:"אני אקח את זה.", c:"fun", n:"בחנות: החלטה."}
+    ]
+  }
+  ],
+  traps: [
+    {t:"gt", h:"אני הולך לבקר את ההורים בסוף השבוע (כבר תכננתי).", w:"I going to visit my parents this weekend.", o:["I'm going to visit my parents this weekend.","I going to visit my parents this weekend.","I'm going to visiting my parents this weekend."],
+     y:"going to צריך את be לפניו: I'm going to. בלי be המשפט חסר קרון, ונשמע שבור. אחרי going to בא הפועל בבסיס (visit), לא visiting. בדיבור שומעים I'm gonna visit, וזה אותו דבר."},
+    {t:"gt", h:"עומד לרדת גשם.", w:"Is going to rain.", o:["It's going to rain.","Is going to rain.","It going to rain."],
+     y:"במזג אוויר הנושא באנגלית הוא It: It's going to rain. בעברית ״עומד לרדת גשם״ בלי נושא, ולכן מתפתים לדלג. It going to חסר את is."},
+    {t:"gt", h:"מה אתה הולך לעשות מחר?", w:"What you going to do tomorrow?", o:["What are you going to do tomorrow?","What you going to do tomorrow?","What do you going to do tomorrow?"],
+     y:"בשאלה, be קופץ לפני מי שעושה: What are you going to do? בלי are המשפט חסר קרון. do לא בא עם going to. בדיבור מהיר שומעים Whatcha gonna do, אבל המבנה המלא כולל are."},
+    {t:"gt", h:"אני לא מתכוון לקנות את זה.", w:"I don't going to buy it.", o:["I'm not going to buy it.","I don't going to buy it.","I'm not going to bought it."],
+     y:"השלילה של going to: not אחרי be: I'm not going to buy it. don't לא בא עם going to. אחרי going to בא הפועל בבסיס (buy), לא bought."},
+    {t:"gt", h:"אנחנו עוברים דירה בעוד חודשיים.", w:"We're moving after two months.", o:["We're moving in two months.","We're moving after two months.","We're moving two months later."],
+     y:"״בעוד חודשיים״ מעכשיו: in two months. after two months פירושו ״אחרי שעברו חודשיים מאירוע אחר״, ו־two months later מספר על משהו שקרה חודשיים אחרי משהו אחר בסיפור. בעברית ״אחרי״ ו״בעוד״ קרובים, ובאנגלית ההבדל חשוב."},
+    {t:"gt", h:"קבעתי עם דנה בשש.", w:"I'm meet Dana at six.", o:["I'm meeting Dana at six.","I'm meet Dana at six.","I'm meeting with Dana in six."],
+     y:"לפגישה שנקבעה: be + ing: I'm meeting Dana at six. I'm meet מערבב be עם פועל בבסיס. in six פירושו ״בעוד שש (שעות?)״ ולא ״בשש״: לשעה אומרים at six."},
+    {t:"wil", h:"אני אקח את הפסטה (במסעדה).", w:"I want the pasta.", o:["I'll have the pasta, please.","I want the pasta.","I will to have the pasta."],
+     y:"במסעדה מזמינים עם will: I'll have the pasta, please. זו החלטה ברגע ההזמנה. I want the pasta נכון דקדוקית, אבל נשמע חד מול מלצר. I will to have שגוי כי אחרי will אין to."},
+    {t:"wil", h:"אתקשר אליך מחר.", w:"I will to call you tomorrow.", o:["I'll call you tomorrow.","I will to call you tomorrow.","I'll calling you tomorrow."],
+     y:"אחרי will בא הפועל בבסיס, בלי to ובלי ing: I'll call you. בעברית ״אני אתקשר״ היא מילה אחת, ולכן מתפתים להוסיף to, כמו ב־going to. I'll calling מערבב שני מבנים."},
+    {t:"wil", h:"לא אספר לאף אחד.", w:"I will not to tell anyone.", o:["I won't tell anyone.","I will not to tell anyone.","I don't will tell anyone."],
+     y:"השלילה של will: won't (will not), ואחריו הפועל בבסיס: I won't tell anyone. to לא בא אחרי will. don't לא בא עם will, כי will הוא קרון שמקבל not בעצמו."},
+    {t:"wil", h:"אני לא חושב שהוא יבוא.", w:"I not think he will come.", o:["I don't think he'll come.","I not think he will come.","I don't think he will to come."],
+     y:"באנגלית ה־not עובר ל־think: I don't think he'll come. I not think חסר את do. אחרי will אין to. בעברית ״אני לא חושב ש…״ בנוי באותו אופן, ולכן זה דווקא קל, אם זוכרים את do."},
+    {t:"wil", h:"יהיה בסדר.", w:"Will be okay.", o:["It'll be fine.","Will be okay.","It will fine."],
+     y:"באנגלית חייבים נושא: It'll be fine (או It'll be okay). Will be okay חסר את It. It will fine חסר את be: fine הוא תיאור, ותיאור צריך be."},
+    {t:"wil", h:"שאפתח את החלון?", w:"I open the window?", o:["Shall I open the window?","I open the window?","Will I open the window?"],
+     y:"הצעה לעשות משהו בשביל השני: Shall I…? (או Should I…?). I open the window? עם מנגינה של שאלה נשמע לא ברור. Will I open שואל אם זה יקרה בעתיד, ולא מציע."}
+  ],
+  choose: [
+    {t:"gt", s:"I'm ___ to visit my parents this weekend.", o:["going","go","gonna to"], y:"התשובה: going. המבנה הוא be + going to + פועל: I'm going to visit. go לבד לא מתאים כאן, ו־gonna כבר כולל את to, ולכן gonna to שגוי."},
+    {t:"gt", s:"Look at those clouds! It's going to ___.", o:["rain","raining","rains"], y:"התשובה: rain. אחרי going to בא הפועל בבסיס, בלי ing ובלי s. רואים עננים עכשיו, ולכן going to מתאים לתחזית."},
+    {t:"gt", s:"___ you going to apply for the job?", o:["Are","Do","Will"], y:"התשובה: Are. בשאלה עם going to, be קופץ קדימה. Do לא בא עם going to, ו־Will you going to שגוי."},
+    {t:"gt", s:"She ___ going to start a new job.", o:["is","are","will"], y:"התשובה: is. עם she, be הוא is. are מתאים ל־you, we, they, ו־will going to שגוי. going to תמיד צריך be לפניו, שמשתנה לפי מי שעושה."},
+    {t:"gt", s:"I'm not going ___ buy it.", o:["to","for","(בלי מילה)"], y:"התשובה: to. going to הוא ביטוי אחד, ו־to חלק ממנו. for לא מתאים, ובלי to המבנה חסר. בדיבור מהיר זה נשמע gonna."},
+    {t:"gt", s:"We're moving ___ two months.", o:["in","after","before"], y:"התשובה: in. ״בעוד חודשיים״ מעכשיו: in two months. after מתאר זמן אחרי אירוע אחר, ו־before two months שגוי."},
+    {t:"gt", s:"I'm ___ Dana at six. (כבר קבענו)", o:["meeting","meet","met"], y:"התשובה: meeting. לפגישה שנקבעה: be + ing: I'm meeting Dana at six. I'm meet שגוי, ו־met הוא עבר."},
+    {t:"wil", s:"I'll ___ you tomorrow.", o:["call","to call","calling"], y:"התשובה: call. אחרי will ('ll) בא הפועל בבסיס, בלי to ובלי ing. כמו אחרי can ו־must. בעברית ״אני אתקשר״, ובאנגלית I'll call."},
+    {t:"wil", s:"The phone's ringing. ___ get it!", o:["I'll","I'm going to","I"], y:"התשובה: I'll. ההחלטה נולדה ברגע הזה, כשהטלפון צלצל, ולכן will. going to מתאים לתוכנית מוקדמת, ו־I get it לבד נשמע כמו ״אני מבין״."},
+    {t:"wil", s:"I ___ tell anyone. I promise.", o:["won't","don't will","willn't"], y:"התשובה: won't. הבטחה בשלילה: won't (will not). don't will ו־willn't לא קיימים. won't הוא הקיצור הרגיל בדיבור."},
+    {t:"wil", s:"I don't think he ___ come.", o:["will","won't","is"], y:"התשובה: will. ה־not כבר נמצא ב־don't think, ולכן will נשאר חיובי. won't כאן יוצר שלילה כפולה, ו־is come שגוי."},
+    {t:"wil", s:"___ I open the window?", o:["Shall","Will","Do"], y:"התשובה: Shall. הצעה לעשות משהו בשביל השני: Shall I…? (או Should I…?). Will I שואל על העתיד, ו־Do I open שואל על הרגל."},
+    {t:"wil", s:"Don't worry, it ___ be fine.", o:["will","is","are"], y:"התשובה: will. תחזית והרגעה לגבי העתיד: it'll be fine. it is be ו־it are be שגויים. אחרי will בא be בבסיס."},
+    {t:"wil", s:"She'll ___ be late.", o:["probably","probable","probably to"], y:"התשובה: probably. probably (כנראה) בא אחרי will ולפני הפועל. probable הוא שם תואר, ולא מתאים כאן. probably to שגוי."}
+  ],
+  meaning: [
+    {t:"gt", e:"I'm meeting Dana at six.", o:["קבעתי עם דנה בשש","אני פוגש את דנה כל יום בשש","פגשתי את דנה בשש"], y:"be + ing עם שעה מסוימת מתאר פגישה שכבר נקבעה. ״כל יום״ היה I meet Dana at six every day, ו״פגשתי״ הוא I met Dana."},
+    {t:"gt", e:"It's going to rain.", o:["עומד לרדת גשם (רואים סימנים)","יורד גשם עכשיו","ירד גשם"], y:"going to בתחזית מבוסס על מה שרואים עכשיו, למשל עננים. ״יורד עכשיו״ הוא It's raining, ו״ירד״ הוא It rained."},
+    {t:"gt", e:"I'm not going to tell her.", o:["אני לא מתכוון לספר לה","אני לא הולך אליה","לא סיפרתי לה"], y:"not going to + פועל מתאר כוונה: אני לא מתכוון. ״לא הולך אליה״ הוא I'm not going to her place, ו״לא סיפרתי״ הוא I didn't tell her."},
+    {t:"gt", e:"We're moving in two months.", o:["אנחנו עוברים דירה בעוד חודשיים","עברנו דירה לפני חודשיים","אנחנו זזים במשך חודשיים"], y:"in two months פירושו ״בעוד חודשיים״ מעכשיו, ו־move כאן הוא ״לעבור דירה״. ״לפני חודשיים״ הוא two months ago."},
+    {t:"wil", e:"I'll have the fish.", o:["אני אקח את הדג (מזמין)","יש לי דג","אכלתי דג"], y:"I'll have במסעדה היא הזמנה: החלטה ברגע הזה. ״יש לי דג״ הוא I have fish, ו״אכלתי״ הוא I had fish."},
+    {t:"wil", e:"We'll see.", o:["נראה (עוד לא החלטתי)","אנחנו נראה אותך","ראינו"], y:"We'll see היא תשובה שדוחה החלטה: נראה, עוד לא יודע. ״נראה אותך״ הוא We'll see you. משתמשים בה כשלא רוצים להבטיח."},
+    {t:"wil", e:"It won't take long.", o:["זה לא ייקח הרבה זמן","זה לא לקח הרבה זמן","זה לא ארוך"], y:"won't הוא עתיד בשלילה: לא ייקח. ״לא לקח״ הוא It didn't take long, ו״זה לא ארוך״ הוא It isn't long."},
+    {t:"wil", e:"Shall I call a taxi?", o:["שאזמין מונית? (הצעה)","אני חייב להזמין מונית?","הזמנתי מונית?"], y:"Shall I…? מציע לעשות משהו בשביל השני. ״אני חייב?״ הוא Do I have to…?, ו״הזמנתי?״ הוא Did I call…?"}
+  ],
+  scene: {
+    who: "Noa · planning the long weekend",
+    intro: "ענה לנועה כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תשווה.",
+    after: "שים לב לתשובות לדוגמה: going to למה שכבר תוכנן, will למה שמחליטים, מבטיחים או מציעים עכשיו, ו־I don't think … will לדעה.",
+    q: [
+      {e:"So, what are you going to do this weekend?", h:"ספר מה כבר תכננת.", m:"I'm going to visit my parents on Friday."},
+      {e:"Nice! Are you going to drive?", h:"ענה איך תגיעו.", m:"No, we're going to take the train."},
+      {e:"What about Saturday? Any plans?", h:"ענה שעוד אין לך תוכניות, ואולי תעשה משהו.", m:"Not yet. Maybe I'll go to the beach."},
+      {e:"Do you want to join us for a hike?", h:"החלט עכשיו שתבוא, ושאל מתי יוצאים.", m:"Sure, I'll come! What time are you leaving?"},
+      {e:"At seven. Do you think it'll rain?", h:"תן תחזית.", m:"I don't think it'll rain. It'll be sunny."},
+      {e:"Great. Can you bring something to eat?", h:"הצע להביא משהו.", m:"Of course. I'll bring sandwiches."}
+    ]
+  }
+});
+
+/* ---- content_u2d.js ---- */
+/* World 2, unit 4: comparing. Comparatives (bigger than, more expensive than, as … as) and superlatives (the biggest, the most…). */
+window.UNITS.push({
+  id: "u2d", world: 2, order: 4,
+  chapter: "עולם 2 · התמקמות",
+  title: "להשוות",
+  story: "אתה ומאיה מחפשים דירה, ויש שתי אפשרויות על השולחן. אתם משווים: איזו גדולה יותר, זולה יותר, קרובה יותר לעבודה, ואיזו הכי טובה מכל מה שראיתם. בסוף היחידה תשווה בין כל שני דברים, ותגיד מה הכי טוב, בלי להתבלבל בין more לבין er.",
+  goals: [
+    "להשוות בין שני דברים: This one is bigger than that one.",
+    "להשתמש ב־more עם מילים ארוכות: It's more expensive than…",
+    "להגיד ״כמו״ ו״לא כמו״: It's not as expensive as I thought.",
+    "להגיד ״הכי״: It's the best day of my life. It's the most important thing.",
+    "להגיד ״אחד הכי…״: one of the best restaurants in town"
+  ],
+  coach: "World 2 (A2), unit 'Comparing': comparatives with -er for short adjectives (bigger, cheaper, faster, with spelling: nicer, easier, hotter) and more for longer ones (more expensive, more comfortable), irregulars (better, worse, farther), than (not from / then), much / a bit + comparative, as … as and not as … as, get + comparative for change (getting better); superlatives with the + -est and the most / the least, the best / the worst, in (place) vs of, the … I've ever …, one of the + plural, my best friend. Typical Hebrew-speaker errors: 'more big', 'more bigger', 'expensiver', 'faster from', 'then' for than, 'very better', 'the most big', 'the most good', 'best of the world', 'one of the best restaurant', 'the my best friend'.",
+  ctx: window.FQ_CTX,
+  mission: "w2",
+  tools: [
+  {
+    id: "cmp",
+    name: "יותר: bigger than",
+    tag: "bigger than / more expensive than / as … as",
+    goal: "להשוות בין שני דברים, ולהגיד ״כמו״ או ״לא כמו״.",
+    train: [["This one","subj","מי"],["is","be","be"],["bigger","rest","תיאור + er"],["than that one","rest","מ…"]],
+    hint: ["מילה קצרה (הברה אחת)? מוסיפים er: bigger, cheaper. מילה ארוכה? more: more expensive","״מ…״ בהשוואה = than, לא from","שווים? as … as. לא שווים? not as … as","חריגים: good ← better · bad ← worse"],
+    dis: ["more","from","then","most"],
+    chunks: [
+      {e:"… is bigger than …", h:"… גדול יותר מ…"},
+      {e:"… is more … than …", h:"… יותר … מ…", n:"למילים ארוכות."},
+      {e:"much better / a bit cheaper", h:"הרבה יותר טוב / קצת יותר זול"},
+      {e:"as … as …", h:"… כמו …"},
+      {e:"not as … as …", h:"לא … כמו …"},
+      {e:"better / worse", h:"יותר טוב / יותר גרוע"},
+      {e:"It's getting better.", h:"זה משתפר."}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "השוואה בין שני דברים: This apartment is bigger than that one. The train is faster than the bus. Tel Aviv is more expensive than Haifa."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§A + is + adjective-er + than + B",
+        "§A + is + more + adjective + than + B",
+        "מילה קצרה, בת הברה אחת: מוסיפים er: big ← bigger · cheap ← cheaper · fast ← faster.",
+        "מילה ארוכה, שתי הברות ומעלה: more לפניה: more expensive · more comfortable · more interesting.",
+        "מילים בנות שתי הברות שנגמרות ב־y מקבלות ier: easy ← easier · busy ← busier · happy ← happier."
+      ]},
+      {h:"כתיב", p:[
+        "נגמר ב־e: רק r: nice ← nicer · large ← larger.",
+        "עיצור ואחריו y: ier: easy ← easier.",
+        "קצר, עם תנועה אחת ועיצור אחד בסוף: מכפילים: big ← bigger · hot ← hotter · thin ← thinner."
+      ]},
+      {h:"חריגים", p:[
+        "good ← better · bad ← worse · far ← farther (או further).",
+        "many / much ← more · little ← less.",
+        "אף פעם לא מחברים את שתי הדרכים: more bigger ו־more better שגויים."
+      ]},
+      {h:"than: ״מ…״ בהשוואה", p:[
+        "״גדול מ…״ באנגלית: bigger than. לא from, שהוא תרגום של ״מ…״ העברית, ולא then, שפירושו ״אז״ (והוא נשמע כמעט אותו דבר).",
+        "בדיבור: She's taller than me. בכתב רשמי אפשר than I am."
+      ]},
+      {h:"as … as: שווים", p:[
+        "The bus is as fast as the train (מהיר כמו). It's not as expensive as I thought (לא יקר כמו שחשבתי).",
+        "not as … as היא דרך רכה לומר ״פחות״: He's not as tall as his father."
+      ]},
+      {h:"כמה יותר: much, a bit", p:[
+        "much better (הרבה יותר טוב), a lot cheaper (הרבה יותר זול), a bit faster (קצת יותר מהר), a little bigger.",
+        "very לא בא לפני השוואה: very better שגוי.",
+        "שינוי: get + השוואה: My English is getting better (משתפרת). Prices are getting higher."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית ״יותר״ בא לפני כל תואר (יותר גדול, יותר יקר), ולכן יוצא more big. ו״גדול מ…״ מתורגם ל־bigger from.",
+        "דובר אנגלית יבין את more big, אבל ישמע מיד שזו טעות. faster from מבלבל יותר, כי from נשמע כמו ״מגיע מ…״."
+      ]}
+    ],
+    bridges: [
+      {h:"הדירה הזאת יותר גדולה", e:"This apartment is bigger.", n:"er, לא more big"},
+      {h:"הרכבת מהירה יותר מהאוטובוס", e:"The train is faster than the bus.", n:"than, לא from"},
+      {h:"זה הרבה יותר טוב", e:"It's much better.", n:"much, לא very"},
+      {h:"זה לא יקר כמו שחשבתי", e:"It's not as expensive as I thought.", n:"not as … as"},
+      {h:"האנגלית שלי משתפרת", e:"My English is getting better.", n:"get better"},
+      {h:"היא גבוהה ממני", e:"She's taller than me.", n:"than me בדיבור"}
+    ],
+    pairs: [
+      {a:["It's bigger than ours.","היא גדולה יותר משלנו."], b:["It's as big as ours.","היא גדולה כמו שלנו."], w:"er + than: יש הבדל. as … as: שווים."},
+      {a:["more expensive","יקר יותר (מילה ארוכה)"], b:["cheaper","זול יותר (מילה קצרה)"], w:"מילה ארוכה מקבלת more לפניה. מילה קצרה מקבלת er בסוף."},
+      {a:["much faster","הרבה יותר מהר"], b:["a bit faster","קצת יותר מהר"], w:"much ו־a lot מגדילים את ההבדל, a bit ו־a little מקטינים אותו."},
+      {a:["better","יותר טוב"], b:["worse","יותר גרוע"], w:"שני החריגים הכי נפוצים: good ← better, bad ← worse."}
+    ],
+    examples: [
+      {e:"This apartment is bigger than the other one.", h:"הדירה הזאת גדולה יותר מהשנייה.", c:"home"},
+      {e:"The train is faster than the bus.", h:"הרכבת מהירה יותר מהאוטובוס.", c:"travel"},
+      {e:"Tel Aviv is more expensive than Haifa.", h:"תל אביב יקרה יותר מחיפה.", c:"home", n:"מילה ארוכה: more."},
+      {e:"My new laptop is much lighter.", h:"המחשב הנייד החדש שלי הרבה יותר קל.", c:"tech"},
+      {e:"This one is a bit cheaper.", h:"זה קצת יותר זול.", c:"fun"},
+      {e:"She's taller than me.", h:"היא גבוהה ממני.", c:"friends", n:"בדיבור than me."},
+      {e:"Today is hotter than yesterday.", h:"היום חם יותר מאתמול.", c:"daily", n:"hot ← hotter: מכפילים את t."},
+      {e:"English is easier than I thought.", h:"אנגלית קלה יותר ממה שחשבתי.", c:"learn"},
+      {e:"I feel much better now.", h:"אני מרגיש הרבה יותר טוב עכשיו.", c:"feel"},
+      {e:"The traffic is worse in the morning.", h:"הפקקים גרועים יותר בבוקר.", c:"travel"},
+      {e:"This app is more useful than that one.", h:"האפליקציה הזאת שימושית יותר מההיא.", c:"tech"},
+      {e:"The bus is as fast as the train.", h:"האוטובוס מהיר כמו הרכבת.", c:"travel"},
+      {e:"It's not as expensive as I thought.", h:"זה לא יקר כמו שחשבתי.", c:"food"},
+      {e:"My English is getting better.", h:"האנגלית שלי משתפרת.", c:"learn", n:"get better = להשתפר."},
+      {e:"Is it farther than the station?", h:"זה רחוק יותר מהתחנה?", c:"travel"},
+      {e:"Can you speak a little louder?", h:"אתה יכול לדבר קצת יותר חזק?", c:"learn"},
+      {e:"The new office is more comfortable.", h:"המשרד החדש נוח יותר.", c:"work"},
+      {e:"This year was busier than last year.", h:"השנה הייתה עמוסה יותר מהשנה שעברה.", c:"work"},
+      {e:"Coffee here is cheaper than in Tel Aviv.", h:"הקפה פה זול יותר מבתל אביב.", c:"food"},
+      {e:"My brother is two years older than me.", h:"אחי גדול ממני בשנתיים.", c:"home"},
+      {e:"The second movie was more interesting.", h:"הסרט השני היה מעניין יותר.", c:"fun"},
+      {e:"It's healthier to walk.", h:"בריא יותר ללכת ברגל.", c:"feel"},
+      {e:"Can we meet earlier?", h:"אפשר להיפגש מוקדם יותר?", c:"work"},
+      {e:"The weather is nicer in spring.", h:"מזג האוויר נעים יותר באביב.", c:"daily"},
+      {e:"Life here is slower and calmer.", h:"החיים פה איטיים ורגועים יותר.", c:"home"},
+      {e:"He's not as tall as his father.", h:"הוא לא גבוה כמו אבא שלו.", c:"home"},
+      {e:"This version is more stable than the old one.", h:"הגרסה הזאת יציבה יותר מהישנה.", c:"tech"},
+      {e:"The test was harder than I expected.", h:"המבחן היה קשה יותר ממה שציפיתי.", c:"learn"},
+      {e:"I need a bigger table.", h:"אני צריך שולחן גדול יותר.", c:"home"},
+      {e:"Prices are higher this year.", h:"המחירים גבוהים יותר השנה.", c:"food"},
+      {e:"Your idea is better than mine.", h:"הרעיון שלך טוב יותר משלי.", c:"work"}
+    ]
+  },
+  {
+    id: "sup",
+    name: "הכי: the biggest, the most",
+    tag: "the best / the most expensive / one of the…",
+    goal: "להגיד מה הכי מתוך קבוצה: הכי טוב, הכי גדול, הכי חשוב.",
+    train: [["It's","be","זה"],["the","rest","ה…"],["best","rest","הכי טוב"],["day of my life","rest","השאר"]],
+    hint: ["״הכי״: the + est (the biggest) למילים קצרות, the most למילים ארוכות","the תמיד לפני ״הכי״: the best, לא best","״אחד הכי…״: one of the + רבים: one of the best restaurants","במקום: in (the biggest city in Israel)"],
+    dis: ["more","most","a","than"],
+    chunks: [
+      {e:"the best …", h:"ה… הכי טוב"},
+      {e:"the most …", h:"ה… הכי …", n:"למילים ארוכות."},
+      {e:"one of the best …s", h:"אחד ה… הכי טובים", n:"ברבים."},
+      {e:"the … I've ever …", h:"ה… הכי … שאי פעם …"},
+      {e:"the worst …", h:"ה… הכי גרוע"},
+      {e:"the least …", h:"הכי פחות …"},
+      {e:"my best friend", h:"החבר הכי טוב שלי", n:"עם my, בלי the."}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "״הכי״, מתוך קבוצה: the biggest city, the best day, the most expensive phone."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§the + adjective-est",
+        "§the + most + adjective",
+        "מילה קצרה: est: the cheapest, the fastest, the biggest (עם אותם כללי כתיב של er).",
+        "מילה ארוכה: the most: the most expensive, the most interesting, the most important.",
+        "חריגים: the best, the worst, the farthest. the most גם לבד: ״הכי הרבה״ (She has the most experience)."
+      ]},
+      {h:"the חובה", p:[
+        "לפני ״הכי״ תמיד בא the: the best, ולא best, a best או most best. יש רק אחד שהוא ״הכי״, ולכן הוא מסוים.",
+        "יוצא מן הכלל: עם my, your, his: my best friend (החבר הכי טוב שלי), בלי the."
+      ]},
+      {h:"in, of, ever", p:[
+        "במקום או בקבוצה: in: the biggest city in Israel, the best player on the team, the highest mountain in the world.",
+        "בזמן: of: the best day of my life, the busiest day of the week.",
+        "״הכי … שאי פעם…״: the best movie I've ever seen (have + V3, עולם 3)."
+      ]},
+      {h:"one of the …: ברבים", p:[
+        "״אחד הכי טובים״: one of the best restaurants, עם s. מתוך הרבה מסעדות, זו אחת.",
+        "one of the best restaurant בלי s היא טעות נפוצה מאוד."
+      ]},
+      {h:"the least: הכי פחות", p:[
+        "the least expensive (הכי פחות יקר), the least interesting. ההפך של the most."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית ״הכי״ בא לפני כל תואר, בלי שינוי, ולכן יוצא the most big, the most good.",
+        "״הכי טוב בעולם״ מתורגם ל־best of the world, ו״אחת המסעדות הכי טובות״ ל־one of the best restaurant."
+      ]},
+      {h:"מה דובר אנגלית שומע", p:[
+        "the most big: מובן, טעות בולטת.",
+        "the most good: נשמע כמו ילד שעוד לומד.",
+        "best of the world: מובן, נשמע זר. אומרים the best in the world."
+      ]}
+    ],
+    bridges: [
+      {h:"זה היום הכי טוב", e:"It's the best day.", n:"the best"},
+      {h:"העיר הכי גדולה בישראל", e:"the biggest city in Israel", n:"in למקום"},
+      {h:"אחת המסעדות הכי טובות", e:"one of the best restaurants", n:"one of + רבים"},
+      {h:"הסרט הכי טוב שראיתי", e:"the best movie I've ever seen", n:"I've ever seen"},
+      {h:"הכי חשוב", e:"the most important", n:"מילה ארוכה: most"},
+      {h:"החבר הכי טוב שלי", e:"my best friend", n:"עם my, בלי the"}
+    ],
+    pairs: [
+      {a:["the best restaurant","המסעדה הכי טובה"], b:["a better restaurant","מסעדה טובה יותר"], w:"the best: הכי, מתוך כולן. better: יותר, בהשוואה לאחרת."},
+      {a:["the most expensive","הכי יקר"], b:["the least expensive","הכי פחות יקר (הכי זול)"], w:"most: הכי. least: הכי פחות."},
+      {a:["the biggest city in Israel","העיר הכי גדולה בישראל"], b:["one of the biggest cities in Israel","אחת הערים הכי גדולות בישראל"], w:"one of the מוסיף ״אחת מ…״, והשם עובר לרבים."},
+      {a:["She has the most experience.","יש לה הכי הרבה ניסיון."], b:["Most people like it.","רוב האנשים אוהבים את זה."], w:"the most: הכי הרבה. most בלי the: רוב."}
+    ],
+    examples: [
+      {e:"It's the best day of my life.", h:"זה היום הכי טוב בחיים שלי.", c:"feel"},
+      {e:"Jerusalem is the biggest city in Israel.", h:"ירושלים היא העיר הכי גדולה בישראל.", c:"travel"},
+      {e:"This is the most expensive phone in the store.", h:"זה הטלפון הכי יקר בחנות.", c:"tech"},
+      {e:"She's the smartest person I know.", h:"היא האדם הכי חכם שאני מכיר.", c:"friends"},
+      {e:"It's one of the best restaurants in town.", h:"זו אחת המסעדות הכי טובות בעיר.", c:"food", n:"one of the + רבים."},
+      {e:"That was the worst movie I've ever seen.", h:"זה היה הסרט הכי גרוע שראיתי אי פעם.", c:"fun"},
+      {e:"What's the fastest way to the airport?", h:"מה הדרך הכי מהירה לשדה התעופה?", c:"travel"},
+      {e:"The most important thing is to start.", h:"הדבר הכי חשוב הוא להתחיל.", c:"learn"},
+      {e:"My best friend lives in Haifa.", h:"החבר הכי טוב שלי גר בחיפה.", c:"friends", n:"my best, בלי the."},
+      {e:"This is the cheapest option.", h:"זו האפשרות הכי זולה.", c:"fun"},
+      {e:"Friday is the busiest day of the week.", h:"יום שישי הוא היום הכי עמוס בשבוע.", c:"work"},
+      {e:"Who's the oldest in your family?", h:"מי הכי מבוגר במשפחה שלך?", c:"home"},
+      {e:"It was the hardest year of my career.", h:"זו הייתה השנה הכי קשה בקריירה שלי.", c:"work"},
+      {e:"This is the most comfortable chair.", h:"זה הכיסא הכי נוח.", c:"home"},
+      {e:"He's the best player on the team.", h:"הוא השחקן הכי טוב בקבוצה.", c:"fun"},
+      {e:"What's the best time to call you?", h:"מה הזמן הכי טוב להתקשר אליך?", c:"work"},
+      {e:"Mount Everest is the highest mountain in the world.", h:"האוורסט הוא ההר הכי גבוה בעולם.", c:"learn"},
+      {e:"It's the easiest app to use.", h:"זו האפליקציה הכי קלה לשימוש.", c:"tech"},
+      {e:"That's the funniest thing I've ever heard.", h:"זה הדבר הכי מצחיק ששמעתי אי פעם.", c:"fun"},
+      {e:"Summer is the hottest time of the year.", h:"הקיץ הוא הזמן הכי חם בשנה.", c:"daily"},
+      {e:"She has the most experience on the team.", h:"יש לה הכי הרבה ניסיון בצוות.", c:"work", n:"the most = הכי הרבה."},
+      {e:"This is the least expensive hotel.", h:"זה המלון הכי פחות יקר.", c:"travel"},
+      {e:"It's one of the most popular apps in the world.", h:"זו אחת האפליקציות הכי פופולריות בעולם.", c:"tech"},
+      {e:"You're the kindest person here.", h:"אתה האדם הכי נחמד פה.", c:"feel"},
+      {e:"What's the most interesting place you've visited?", h:"מה המקום הכי מעניין שביקרת בו?", c:"travel"},
+      {e:"The first day is always the hardest.", h:"היום הראשון תמיד הכי קשה.", c:"learn"},
+      {e:"This is the biggest mistake of my life.", h:"זו הטעות הכי גדולה בחיים שלי.", c:"feel"},
+      {e:"He lives the farthest from the office.", h:"הוא גר הכי רחוק מהמשרד.", c:"work"},
+      {e:"It's the best pizza I've ever eaten.", h:"זו הפיצה הכי טובה שאכלתי אי פעם.", c:"food"},
+      {e:"The youngest kid is three.", h:"הילד הכי קטן בן שלוש.", c:"home"},
+      {e:"Which line is the shortest?", h:"איזה תור הכי קצר?", c:"daily"}
+    ]
+  }
+  ],
+  traps: [
+    {t:"cmp", h:"הדירה הזאת יותר גדולה.", w:"This apartment is more big.", o:["This apartment is bigger.","This apartment is more big.","This apartment is more bigger."],
+     y:"big היא מילה קצרה, ולכן מוסיפים er: bigger. more בא רק לפני מילים ארוכות (more expensive). בעברית ״יותר״ בא לפני כל תואר, ולכן מתפתים ל־more big. more bigger מחבר את שתי הדרכים, וזו טעות כפולה."},
+    {t:"cmp", h:"הרכבת מהירה יותר מהאוטובוס.", w:"The train is faster from the bus.", o:["The train is faster than the bus.","The train is faster from the bus.","The train is faster then the bus."],
+     y:"״מ…״ בהשוואה באנגלית הוא than: faster than the bus. from הוא תרגום של ״מ…״ העברית, ונשמע כמו ״מגיע מהאוטובוס״. then פירושו ״אז״, ונשמע כמעט כמו than, אבל נכתב אחרת."},
+    {t:"cmp", h:"זה הרבה יותר טוב.", w:"It's very better.", o:["It's much better.","It's very better.","It's more better."],
+     y:"״הרבה יותר״ לפני השוואה: much (או a lot): much better. very לא בא לפני השוואה. better הוא כבר ״יותר טוב״, ולכן more better שגוי."},
+    {t:"cmp", h:"זה לא יקר כמו שחשבתי.", w:"It's not expensive like I thought.", o:["It's not as expensive as I thought.","It's not expensive like I thought.","It's not more expensive than I thought."],
+     y:"״לא … כמו ש…״ בהשוואה: not as … as: It's not as expensive as I thought. like אחרי תיאור לא בונה השוואה. האפשרות השלישית אומרת ״זה לא יקר יותר ממה שחשבתי״, וזו משמעות קצת אחרת."},
+    {t:"cmp", h:"תל אביב יקרה יותר מחיפה.", w:"Tel Aviv is expensiver than Haifa.", o:["Tel Aviv is more expensive than Haifa.","Tel Aviv is expensiver than Haifa.","Tel Aviv is more expensiver than Haifa."],
+     y:"expensive היא מילה ארוכה (שלוש הברות), ולכן more לפניה: more expensive. er בא רק למילים קצרות. more expensiver מחבר את שתי הדרכים."},
+    {t:"cmp", h:"האנגלית שלי משתפרת.", w:"My English is becoming more good.", o:["My English is getting better.","My English is becoming more good.","My English is improving more good."],
+     y:"״משתפר״ באנגלית יומיומית: getting better (או improving לבד). good הוא חריג: good ← better, ולכן more good שגוי. become אפשרי, אבל get הרבה יותר טבעי בדיבור."},
+    {t:"sup", h:"זו העיר הכי גדולה בישראל.", w:"It's the most big city in Israel.", o:["It's the biggest city in Israel.","It's the most big city in Israel.","It's biggest city in Israel."],
+     y:"big קצרה, ולכן ״הכי״ הוא the + est: the biggest (מכפילים g). the most בא רק לפני מילים ארוכות. בלי the המשפט חסר: לפני ״הכי״ תמיד the."},
+    {t:"sup", h:"זה היום הכי טוב בחיים שלי.", w:"It's the most good day of my life.", o:["It's the best day of my life.","It's the most good day of my life.","It's the better day of my life."],
+     y:"good הוא חריג: the best. the most good שגוי. better הוא ״יותר טוב״ (בין שניים), ולא ״הכי טוב״. בעברית ״הכי״ בא לפני כל תואר, ולכן מתפתים ל־the most good."},
+    {t:"sup", h:"אחת המסעדות הכי טובות בעיר.", w:"one of the best restaurant in town", o:["one of the best restaurants in town","one of the best restaurant in town","one of best restaurants in town"],
+     y:"one of the ואחריו שם ברבים: restaurants. המשמעות היא ״אחת מתוך המסעדות הכי טובות״, ולכן רבים. בלי the המבנה חסר. בעברית ״אחת המסעדות״ גם ברבים."},
+    {t:"sup", h:"הסרט הכי טוב שראיתי אי פעם.", w:"The best movie that I saw ever.", o:["The best movie I've ever seen.","The best movie that I saw ever.","The most good movie I ever saw."],
+     y:"״הכי … שאי פעם…״: the best … I've ever + צורה שלישית: I've ever seen. ever בא לפני הפועל, לא בסוף. באנגלית אמריקאית מדוברת שומעים גם I ever saw, אבל the most good שגוי בכל מקרה."},
+    {t:"sup", h:"הכי טוב בעולם", w:"the best of the world", o:["the best in the world","the best of the world","the most best in the world"],
+     y:"״בעולם״ במובן ״במקום״: in the world: the best in the world. of מתאים לזמן ולקבוצה (the best of all, the best day of my life). most best מחבר שתי דרכים של ״הכי״."},
+    {t:"sup", h:"החבר הכי טוב שלי", w:"the my best friend", o:["my best friend","the my best friend","my the best friend"],
+     y:"עם my, your, his (״שלי״, ״שלך״), אין the: my best friend. the my ו־my the שגויים. בעברית ״החבר הכי טוב שלי״ עם ה׳ הידיעה, ובאנגלית my מחליף את the."}
+  ],
+  choose: [
+    {t:"cmp", s:"This apartment is ___ than ours.", o:["bigger","more big","biggest"], y:"התשובה: bigger. big קצרה, ולכן er (ומכפילים g). more big שגוי, ו־biggest הוא ״הכי״, לא ״יותר״."},
+    {t:"cmp", s:"Tel Aviv is ___ expensive than Haifa.", o:["more","much","most"], y:"התשובה: more. expensive ארוכה, ולכן more לפניה. much expensive שגוי (much בא לפני השוואה מוכנה: much more expensive), ו־most הוא ״הכי״."},
+    {t:"cmp", s:"The train is faster ___ the bus.", o:["than","from","then"], y:"התשובה: than. ״מ…״ בהשוואה הוא than. from הוא ״מ…״ של מקום, ו־then פירושו ״אז״. than ו־then נשמעים כמעט אותו דבר."},
+    {t:"cmp", s:"I feel ___ better now.", o:["much","very","more"], y:"התשובה: much. ״הרבה יותר טוב״ = much better. very לא בא לפני השוואה, ו־more better שגוי כי better כבר כולל ״יותר״."},
+    {t:"cmp", s:"It's not ___ expensive as I thought.", o:["as","than","like"], y:"התשובה: as. ״לא … כמו…״ = not as … as. than בא אחרי השוואה (more expensive than), ו־like לא בונה את המבנה הזה."},
+    {t:"cmp", s:"My English is getting ___.", o:["better","more good","gooder"], y:"התשובה: better. good הוא חריג: good ← better. more good ו־gooder לא קיימים. getting better = משתפר."},
+    {t:"cmp", s:"Today is ___ than yesterday.", o:["hotter","hoter","more hot"], y:"התשובה: hotter. hot קצרה, עם תנועה אחת ועיצור אחד בסוף, ולכן מכפילים: hotter. hoter שגוי בכתיב, ו־more hot שגוי כי המילה קצרה."},
+    {t:"sup", s:"It's ___ best day of my life.", o:["the","a","(בלי מילה)"], y:"התשובה: the. לפני ״הכי״ תמיד the, כי יש רק יום אחד שהוא הכי טוב. a best ובלי מילה שגויים. (רק עם my, your בלי the.)"},
+    {t:"sup", s:"Jerusalem is the ___ city in Israel.", o:["biggest","bigger","most big"], y:"התשובה: biggest. ״הכי״ למילה קצרה: est. bigger הוא ״יותר״, ו־most big שגוי. big ← biggest: מכפילים את g."},
+    {t:"sup", s:"This is the ___ expensive phone.", o:["most","more","much"], y:"התשובה: most. expensive ארוכה, ולכן ״הכי״ הוא the most. more הוא ״יותר״, ו־much לא בונה ״הכי״."},
+    {t:"sup", s:"It's one of the best ___.", o:["restaurants","restaurant","restaurant's"], y:"התשובה: restaurants. one of the ואחריו רבים: אחת מתוך הרבה מסעדות. restaurant ביחיד שגוי, ו־restaurant's הוא ״של המסעדה״."},
+    {t:"sup", s:"That was the worst movie I've ever ___.", o:["seen","saw","see"], y:"התשובה: seen. אחרי I've (I have) באה הצורה השלישית: seen. saw הוא עבר פשוט, ו־see הוא בסיס."},
+    {t:"sup", s:"Mount Everest is the highest mountain ___ the world.", o:["in","of","from"], y:"התשובה: in. במקום: the highest mountain in the world. of מתאים לזמן או לקבוצה (the best day of my life), ו־from לא מתאים."},
+    {t:"sup", s:"She has ___ experience on the team.", o:["the most","the more","most of"], y:"התשובה: the most. ״הכי הרבה״ = the most. the more ו־most of לא מתאימים כאן. most בלי the פירושו ״רוב״."}
+  ],
+  meaning: [
+    {t:"cmp", e:"It's not as big as I thought.", o:["זה קטן ממה שחשבתי","זה גדול כמו שחשבתי","זה גדול ממה שחשבתי"], y:"not as … as אומר שזה פחות ממה שחשבת: לא גדול כמו שחשבתי, כלומר קטן יותר. ״גדול כמו שחשבתי״ הוא It's as big as I thought."},
+    {t:"cmp", e:"My English is getting better.", o:["האנגלית שלי משתפרת","האנגלית שלי הכי טובה","האנגלית שלי טובה מאוד"], y:"get better פירושו להשתפר, תהליך. ״הכי טובה״ הוא the best, ו״טובה מאוד״ הוא very good. getting מראה שזה קורה עכשיו."},
+    {t:"cmp", e:"She's two years older than me.", o:["היא גדולה ממני בשנתיים","היא בת שנתיים","אני גדול ממנה בשנתיים"], y:"older than me: מבוגרת ממני, וההפרש בא לפני: two years older. אם אני הייתי המבוגר: I'm two years older than her."},
+    {t:"cmp", e:"It's a bit cheaper.", o:["זה קצת יותר זול","זה הרבה יותר זול","זה הכי זול"], y:"a bit לפני השוואה: קצת. ״הרבה יותר״ הוא much cheaper, ו״הכי זול״ הוא the cheapest. a little אומר אותו דבר."},
+    {t:"sup", e:"one of the best", o:["אחד הטובים ביותר","הכי טוב, היחיד","אחד טוב"], y:"one of the best פירושו ״אחד מתוך הטובים ביותר״. ״הכי טוב, היחיד״ הוא the best, ו״אחד טוב״ הוא a good one."},
+    {t:"sup", e:"the least expensive", o:["הכי פחות יקר (הכי זול)","הכי יקר","פחות יקר מ…"], y:"the least הוא ההפך של the most: הכי פחות. ״פחות יקר מ…״ הוא less expensive than. בפועל זה ״הכי זול״."},
+    {t:"sup", e:"the best movie I've ever seen", o:["הסרט הכי טוב שראיתי אי פעם","הסרט האחרון שראיתי","סרט טוב שראיתי פעם"], y:"the best … I've ever seen: הכי טוב מכל מה שראיתי בחיים. ״האחרון שראיתי״ הוא the last movie I saw."},
+    {t:"sup", e:"She has the most experience.", o:["יש לה הכי הרבה ניסיון","יש לה רוב הניסיון","יש לה יותר ניסיון ממני"], y:"the most לבד פירושו ״הכי הרבה״. ״יותר ממני״ הוא more experience than me. ו־most בלי the הוא ״רוב״."}
+  ],
+  scene: {
+    who: "Maya · apartment hunting",
+    intro: "השווה עם מאיה בין שתי הדירות, כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תשווה.",
+    after: "שים לב לתשובות לדוגמה: er למילים קצרות (bigger, cheaper, closer), more למילים ארוכות, than ולא from, ו־the … est או the most ל״הכי״.",
+    q: [
+      {e:"So, which apartment do you like more?", h:"אמור איזו דירה אתה מעדיף, ולמה.", m:"I like the first one more. It's bigger."},
+      {e:"But the second one is cheaper, right?", h:"השווה מחיר וגודל.", m:"Yes, it's a bit cheaper, but it's smaller."},
+      {e:"Which one is closer to your work?", h:"השווה מרחק.", m:"The first one is closer. It's only ten minutes by bus."},
+      {e:"What about the neighborhoods?", h:"השווה בין השכונות.", m:"The second neighborhood is quieter, but the first one is more interesting."},
+      {e:"Is it the best apartment you've seen?", h:"ענה בעזרת ״הכי״.", m:"Yes, it's the best apartment I've seen so far."},
+      {e:"So what's the most important thing for you?", h:"אמור מה הכי חשוב לך.", m:"The most important thing is the location."}
+    ]
+  }
+});
+
+/* ---- content_u2e.js ---- */
+/* World 2, unit 5: how much? some / any / no and something, anyone…; much / many / a lot of / a few / a little / too / enough. */
+window.UNITS.push({
+  id: "u2e", world: 2, order: 5,
+  chapter: "עולם 2 · התמקמות",
+  title: "כמה?",
+  story: "אתה ותום, השותף לדירה, מתכננים מסיבה קטנה ביום שישי. צריך לבדוק מה יש במקרר, מה אין בכלל, כמה אנשים באים, וכמה מכל דבר לקנות. בסוף היחידה תגיד ״קצת״, ״הרבה״, ״יותר מדי״ ו״מספיק״ בלי להתלבט בין much לבין many.",
+  goals: [
+    "להגיד ״יש קצת״ ו״אין בכלל״: There's some milk. There's no sugar.",
+    "לשאול אם יש: Do you have any questions? Is there any milk?",
+    "להגיד משהו, מישהו, כלום ואף אחד: something, anyone, nothing, nobody",
+    "לשאול כמה ולענות: How many people? How much time? A lot. A few.",
+    "להגיד ״יותר מדי״ ו״מספיק״: too expensive, too many cars, big enough"
+  ],
+  coach: "World 2 (A2), unit 'How much?': countable vs uncountable nouns (advice, information, news, money, furniture, luggage are uncountable); some in positive sentences, offers and requests (Would you like some…? Can I have some…?), any in questions and negatives, no = not any with a positive verb, any in positive sentences meaning 'whichever'; something / anything / nothing, someone / anyone / nobody, somewhere / anywhere / nowhere; many with plural countables, much with uncountables (mostly in questions and negatives), a lot of in positive sentences, How many / How much (and How much is it? for price), a few / a little vs few / little, too + adjective, too much / too many + noun, enough + noun, adjective + enough. Typical Hebrew-speaker errors: double negatives ('I don't have no time', 'I didn't see nobody', 'Nobody doesn't know'), 'an advice', 'informations', 'much people', 'a lot people', 'How much people', 'too much expensive', 'enough big', 'a few French'.",
+  ctx: window.FQ_CTX,
+  mission: "w2",
+  tools: [
+  {
+    id: "qty",
+    name: "יש קצת? some, any, no",
+    tag: "some / any / no / something, anyone, nothing",
+    goal: "להגיד ״קצת״, ״כמה״, ״אין בכלל״, ״משהו״ ו״מישהו״, בחיוב, בשאלה ובשלילה.",
+    train: [["There's","be","יש"],["some","adv","קצת"],["milk","rest","מה"],["in the fridge","rest","איפה"]],
+    hint: ["משפט חיובי: some (I need some milk). שאלה או שלילה: any (Do you have any…? I don't have any…)","מציעים או מבקשים משהו? some גם בשאלה: Would you like some coffee?","אין בכלל: not … any, או no עם פועל חיובי (There's no milk). אף פעם לא שתי שלילות יחד","משהו, מישהו: something, someone בחיוב · anything, anyone בשאלה ובשלילה · nothing, nobody עם פועל חיובי"],
+    dis: ["any","some","no","a"],
+    chunks: [
+      {e:"Do you have any …?", h:"יש לך …?"},
+      {e:"I don't have any …", h:"אין לי …"},
+      {e:"There's some … / There are some …", h:"יש קצת … / יש כמה …"},
+      {e:"Would you like some …?", h:"תרצה …?", n:"הצעה: some גם בשאלה."},
+      {e:"Can I have some …?", h:"אפשר לקבל …?"},
+      {e:"There's no …", h:"אין בכלל …"},
+      {e:"Is there anything …?", h:"יש משהו …?"},
+      {e:"Nothing. / Nobody.", h:"כלום. / אף אחד."}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "some פירושו ״קצת״ או ״כמה״, כשהכמות המדויקת לא חשובה או לא ידועה: I need some milk (קצת חלב). I have some questions (כמה שאלות).",
+        "any אומר אותו דבר, אבל בשאלה ובשלילה: Do you have any questions? I don't have any money."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§I need + some + שם",
+        "§Do you have + any + שם?",
+        "§I don't have + any + שם",
+        "עם דברים שסופרים, some ו־any באים לפני רבים: some apples, any friends.",
+        "עם דברים שלא סופרים, הם באים לפני יחיד: some water, any time, some help."
+      ]},
+      {h:"סופרים ולא סופרים", p:[
+        "דברים שסופרים (countable): apple, friend, question, chair. אפשר a לפניהם, ויש להם רבים: a chair · two chairs.",
+        "דברים שלא סופרים (uncountable): water, milk, money, time, bread, information, advice, furniture, luggage. אין להם a ואין להם s: some advice, ולא an advice. information, ולא informations.",
+        "רוצים ״אחד״ מדבר שלא סופרים? a piece of advice, a glass of water, a cup of coffee.",
+        "news נגמר ב־s, ובכל זאת הוא יחיד ולא נספר: The news is good."
+      ]},
+      {h:"בקשות והצעות: some גם בשאלה", p:[
+        "כשמציעים או מבקשים, ומצפים לתשובה ״כן״, אומרים some גם בשאלה: Would you like some tea? Can I have some water? Could you give me some advice?",
+        "any בשאלה כזאת נשמע קר, כאילו אתה לא באמת מציע."
+      ]},
+      {h:"no ו־not any: אין בכלל", p:[
+        "There isn't any milk = There's no milk. שתיהן נכונות. no בא עם פועל חיובי, ו־any בא עם not.",
+        "באנגלית אין שלילה כפולה: I don't have no time שגוי. אומרים I don't have any time, או I have no time.",
+        "תשובה קצרה: How many? None (אף אחד, כלום)."
+      ]},
+      {h:"something, anyone, nothing", p:[
+        "some, any, no מתחברים ל־thing (דבר), one או body (אדם), ו־where (מקום).",
+        "בחיוב: something, someone, somewhere. בשאלה ובשלילה: anything, anyone, anywhere. עם פועל חיובי, במשמעות שלילית: nothing, nobody (no one), nowhere.",
+        "I didn't see anyone = I saw nobody (לא ראיתי אף אחד). Nobody knows (אף אחד לא יודע): nobody מתנהג כמו he, ולכן knows עם s.",
+        "גם כאן, בהצעה: Do you want something to drink? (something, כי מצפים ל״כן״)."
+      ]},
+      {h:"any במשפט חיובי: ״כל … שהוא״", p:[
+        "You can call me any time (בכל שעה שתרצה). Take any seat (שב איפה שתרצה). Anyone can learn this (כל אחד יכול)."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית שלילה כפולה רגילה: ״אין לי שום זמן״, ״לא ראיתי אף אחד״. לכן יוצא I don't have no time ו־I didn't see nobody.",
+        "בעברית ״עצה״ ו״מידע״ אפשר לספור (עצה אחת, שתי עצות), ולכן יוצא an advice ו־informations.",
+        "בעברית ״יש לך שאלות?״ בלי מילה נוספת. באנגלית Do you have questions? נכון, אבל Do you have any questions? הרבה יותר נפוץ."
+      ]}
+    ],
+    bridges: [
+      {h:"יש חלב במקרר?", e:"Is there any milk in the fridge?", n:"שאלה: any"},
+      {h:"אין לי זמן", e:"I don't have any time.", n:"don't + any (או I have no time)"},
+      {h:"תרצה קפה?", e:"Would you like some coffee?", n:"הצעה: some"},
+      {h:"אני צריך עצה", e:"I need some advice.", n:"advice בלי a"},
+      {h:"אין אף אחד בבית", e:"There's nobody at home.", n:"nobody + פועל חיובי"},
+      {h:"לא ראיתי כלום", e:"I didn't see anything.", n:"didn't + anything"}
+    ],
+    pairs: [
+      {a:["I have some questions.","יש לי כמה שאלות."], b:["Do you have any questions?","יש לכם שאלות?"], w:"some בחיוב, any בשאלה ובשלילה."},
+      {a:["There isn't any milk.","אין חלב."], b:["There's no milk.","אין בכלל חלב."], w:"אותה משמעות: any עם not, ו־no עם פועל חיובי. no נשמע קצת יותר חזק."},
+      {a:["Would you like some tea?","תרצה תה? (הצעה)"], b:["Do you have any tea?","יש לך תה? (באמת לא יודע)"], w:"הצעה או בקשה, כשמצפים ל״כן״: some. שאלה פתוחה: any."},
+      {a:["some water","קצת מים"], b:["some apples","כמה תפוחים"], w:"some עם יחיד לדברים שלא סופרים, ועם רבים לדברים שסופרים."},
+      {a:["I didn't see anyone.","לא ראיתי אף אחד."], b:["I saw nobody.","לא ראיתי אף אחד."], w:"אותה משמעות: not + anyone, או nobody בלי not. בדיבור הראשונה נפוצה יותר."}
+    ],
+    examples: [
+      {e:"I need some milk.", h:"אני צריך קצת חלב.", c:"food"},
+      {e:"Do you have any questions?", h:"יש לכם שאלות?", c:"learn"},
+      {e:"I don't have any money on me.", h:"אין עליי כסף.", c:"daily"},
+      {e:"There's some pasta in the fridge.", h:"יש קצת פסטה במקרר.", c:"food"},
+      {e:"Are there any good restaurants near here?", h:"יש מסעדות טובות פה בסביבה?", c:"food"},
+      {e:"Would you like some coffee?", h:"תרצה קפה?", c:"friends", n:"הצעה: some גם בשאלה."},
+      {e:"Can I have some water, please?", h:"אפשר לקבל מים, בבקשה?", c:"food"},
+      {e:"There's no sugar left.", h:"לא נשאר סוכר.", c:"food", n:"no + פועל חיובי."},
+      {e:"I didn't buy anything.", h:"לא קניתי כלום.", c:"fun"},
+      {e:"Is there anything I can do?", h:"יש משהו שאני יכול לעשות?", c:"feel"},
+      {e:"Someone is at the door.", h:"מישהו בדלת.", c:"home"},
+      {e:"Nobody knows the answer.", h:"אף אחד לא יודע את התשובה.", c:"learn", n:"nobody + פועל חיובי, עם s."},
+      {e:"Did anyone call?", h:"מישהו התקשר?", c:"work"},
+      {e:"I have some good news.", h:"יש לי חדשות טובות.", c:"feel", n:"news לא נספר, למרות ה־s."},
+      {e:"Can you give me some advice?", h:"אתה יכול לתת לי עצה?", c:"work", n:"advice בלי a."},
+      {e:"We need some information about the flight.", h:"אנחנו צריכים מידע על הטיסה.", c:"travel"},
+      {e:"I don't know anyone here.", h:"אני לא מכיר אף אחד פה.", c:"friends"},
+      {e:"There aren't any seats left.", h:"לא נשארו מקומות.", c:"travel"},
+      {e:"Let's go somewhere quiet.", h:"בוא נלך למקום שקט.", c:"friends"},
+      {e:"I can't find my keys anywhere.", h:"אני לא מוצא את המפתחות שלי בשום מקום.", c:"home"},
+      {e:"Nothing happened.", h:"שום דבר לא קרה.", c:"daily"},
+      {e:"You can call me any time.", h:"אתה יכול להתקשר אליי מתי שתרצה.", c:"work", n:"any בחיוב: כל … שהוא."},
+      {e:"I bought some apples and some bread.", h:"קניתי כמה תפוחים וקצת לחם.", c:"food"},
+      {e:"Is there any problem with the app?", h:"יש בעיה כלשהי עם האפליקציה?", c:"tech"},
+      {e:"I don't need any help, thanks.", h:"אני לא צריך עזרה, תודה.", c:"daily"},
+      {e:"There's no internet in the room.", h:"אין אינטרנט בחדר.", c:"tech"},
+      {e:"Do you want something to drink?", h:"אתה רוצה משהו לשתות?", c:"friends", n:"הצעה: something גם בשאלה."},
+      {e:"I have some free time this afternoon.", h:"יש לי קצת זמן פנוי היום אחר הצהריים.", c:"work"},
+      {e:"We didn't have any problems.", h:"לא היו לנו בעיות.", c:"travel"},
+      {e:"Someone left a bag here.", h:"מישהו השאיר פה תיק.", c:"travel"},
+      {e:"There's something wrong with my phone.", h:"משהו לא בסדר עם הטלפון שלי.", c:"tech"},
+      {e:"Do you have any plans for the weekend?", h:"יש לך תוכניות לסוף השבוע?", c:"fun"}
+    ]
+  },
+  {
+    id: "mm",
+    name: "כמה הרבה? much, many, a few",
+    tag: "much / many / a lot of / a few / a little / too / enough",
+    goal: "להגיד כמה: הרבה, מעט, יותר מדי ומספיק, עם דברים שסופרים ושלא סופרים.",
+    train: [["We","subj","מי"],["don't have","do","שלילה"],["much","adv","הרבה"],["time","rest","מה"]],
+    hint: ["סופרים (people, apples)? many, a few, How many. לא סופרים (time, money, water)? much, a little, How much","במשפט חיובי: a lot of לשני הסוגים (a lot of people, a lot of time). much ו־many בעיקר בשאלה ובשלילה","יותר מדי: too much או too many לפני שם, too לבד לפני תיאור (too expensive)","מספיק: enough לפני שם (enough money), ואחרי תיאור (big enough)"],
+    dis: ["much","many","a","too"],
+    chunks: [
+      {e:"How much …?", h:"כמה …? (לא סופרים, או מחיר)"},
+      {e:"How many …?", h:"כמה …? (סופרים)"},
+      {e:"a lot of …", h:"הרבה …"},
+      {e:"a few …", h:"כמה …, מעט (סופרים)"},
+      {e:"a little …", h:"קצת … (לא סופרים)"},
+      {e:"too much / too many", h:"יותר מדי"},
+      {e:"not enough …", h:"לא מספיק …"},
+      {e:"… enough", h:"מספיק … (אחרי תיאור)"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "המילים האלה אומרות כמה: הרבה, מעט, יותר מדי, מספיק.",
+        "כדי לבחור את המילה הנכונה שואלים שאלה אחת: אפשר לספור את זה?"
+      ]},
+      {h:"סופרים או לא סופרים", p:[
+        "סופרים (ברבים): many people, many friends, a few minutes, How many chairs?",
+        "לא סופרים (ביחיד): much time, much money, a little water, How much sugar?",
+        "מחיר: How much is it? How much does it cost? (כסף, ולכן much)."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§How many + רבים + do you …?",
+        "§How much + יחיד + do you …?",
+        "§There are + a lot of + רבים",
+        "§There isn't + much + יחיד"
+      ]},
+      {h:"a lot of בחיוב, much ו־many בשאלה ובשלילה", p:[
+        "במשפט חיובי אומרים a lot of, לשני הסוגים: I have a lot of work. There are a lot of people. I have much work נשמע רשמי ומוזר בדיבור.",
+        "בשאלה ובשלילה much ו־many טבעיים: Do you have much work? I don't have many friends here.",
+        "many בחיוב קיים, בעיקר בתחילת משפט (Many people think…), אבל בדיבור a lot of נפוץ יותר.",
+        "a lot לבד, בלי שם, בא בסוף המשפט: I like it a lot. Thanks a lot."
+      ]},
+      {h:"a few ו־a little", p:[
+        "a few + רבים: a few days, a few friends (כמה, מעט, אבל יש).",
+        "a little + יחיד: a little sugar, a little time (קצת, אבל יש).",
+        "בלי a המשמעות שלילית: few people came (באו מעט מדי, כמעט אף אחד). We have little time (כמעט אין לנו זמן)."
+      ]},
+      {h:"too ו־enough", p:[
+        "too much או too many + שם: too much sugar, too many people (יותר מדי).",
+        "too + תיאור: too expensive, too late, too hot. לא too much expensive.",
+        "enough + שם: enough time, enough chairs. תיאור + enough: big enough, old enough. לא enough big.",
+        "בשלילה: It's not warm enough (לא מספיק חם). We don't have enough money."
+      ]},
+      {h:"very או too?", p:[
+        "very expensive = יקר מאוד, ואולי בכל זאת קונים.",
+        "too expensive = יקר מדי: יש בעיה, ולא קונים.",
+        "too בסוף משפט הוא מילה אחרת לגמרי: ״גם״ (Me too)."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "בעברית ״הרבה״ אחד לכל דבר, ולכן יוצא much people, ו־a lot people בלי of.",
+        "״כמה״ אחד לכל דבר, ולכן How much people.",
+        "״יותר מדי יקר״ הופך ל־too much expensive, ו״מספיק גדול״ ל־enough big."
+      ]}
+    ],
+    bridges: [
+      {h:"כמה אנשים באו?", e:"How many people came?", n:"סופרים: many"},
+      {h:"כמה זה עולה?", e:"How much is it?", n:"מחיר: How much"},
+      {h:"יש לי הרבה עבודה", e:"I have a lot of work.", n:"a lot of בחיוב"},
+      {h:"זה יקר מדי", e:"It's too expensive.", n:"too + תיאור"},
+      {h:"אין לנו מספיק זמן", e:"We don't have enough time.", n:"enough לפני שם"},
+      {h:"רק כמה דקות", e:"Just a few minutes.", n:"a few + רבים"}
+    ],
+    pairs: [
+      {a:["How many apples?","כמה תפוחים?"], b:["How much sugar?","כמה סוכר?"], w:"many לדברים שסופרים (ברבים), much לדברים שלא סופרים."},
+      {a:["a few friends","כמה חברים"], b:["a little time","קצת זמן"], w:"a few לסופרים, a little ללא סופרים. בשניהם: מעט, אבל יש."},
+      {a:["It's very expensive.","זה יקר מאוד."], b:["It's too expensive.","זה יקר מדי."], w:"very: הרבה. too: יותר מדי, ולכן בעיה."},
+      {a:["It's big enough.","זה מספיק גדול."], b:["We have enough chairs.","יש לנו מספיק כיסאות."], w:"enough אחרי תיאור, ולפני שם."},
+      {a:["A few people came.","באו כמה אנשים."], b:["Few people came.","באו מעט מדי אנשים."], w:"עם a: מעט, וזה בסדר. בלי a: כמעט אף אחד, עם אכזבה."}
+    ],
+    examples: [
+      {e:"How many people are coming?", h:"כמה אנשים מגיעים?", c:"friends"},
+      {e:"How much is this shirt?", h:"כמה עולה החולצה הזאת?", c:"fun"},
+      {e:"I don't have much time today.", h:"אין לי הרבה זמן היום.", c:"work"},
+      {e:"There are a lot of people here.", h:"יש פה הרבה אנשים.", c:"daily"},
+      {e:"We have a lot of work this week.", h:"יש לנו הרבה עבודה השבוע.", c:"work"},
+      {e:"I only need a few minutes.", h:"אני צריך רק כמה דקות.", c:"work"},
+      {e:"Can I have a little more sugar?", h:"אפשר עוד קצת סוכר?", c:"food"},
+      {e:"It's too expensive for us.", h:"זה יקר מדי בשבילנו.", c:"home"},
+      {e:"There are too many cars in the city.", h:"יש יותר מדי מכוניות בעיר.", c:"travel"},
+      {e:"I ate too much last night.", h:"אכלתי יותר מדי אתמול בלילה.", c:"food"},
+      {e:"We don't have enough chairs.", h:"אין לנו מספיק כיסאות.", c:"home"},
+      {e:"Is the room big enough?", h:"החדר מספיק גדול?", c:"travel"},
+      {e:"How many languages do you speak?", h:"כמה שפות אתה מדבר?", c:"learn"},
+      {e:"How much money do we need?", h:"כמה כסף אנחנו צריכים?", c:"travel"},
+      {e:"I have a few friends in London.", h:"יש לי כמה חברים בלונדון.", c:"friends"},
+      {e:"She doesn't eat much meat.", h:"היא לא אוכלת הרבה בשר.", c:"food"},
+      {e:"Thanks a lot!", h:"תודה רבה!", c:"friends"},
+      {e:"There isn't much milk left.", h:"לא נשאר הרבה חלב.", c:"food"},
+      {e:"Many people work from home now.", h:"הרבה אנשים עובדים מהבית עכשיו.", c:"work", n:"many בחיוב: אפשרי, קצת רשמי יותר מ־a lot of."},
+      {e:"He's not old enough to drive.", h:"הוא לא מספיק גדול כדי לנהוג.", c:"home"},
+      {e:"It's too late to call him.", h:"מאוחר מדי להתקשר אליו.", c:"daily"},
+      {e:"I spend too much time on my phone.", h:"אני מבלה יותר מדי זמן בטלפון.", c:"tech"},
+      {e:"Just a little, please.", h:"רק קצת, בבקשה.", c:"food"},
+      {e:"How many times did you call?", h:"כמה פעמים התקשרת?", c:"work"},
+      {e:"I don't have many friends here yet.", h:"עוד אין לי הרבה חברים פה.", c:"friends"},
+      {e:"My phone doesn't have enough memory.", h:"אין לטלפון שלי מספיק זיכרון.", c:"tech"},
+      {e:"Few people know about it.", h:"מעט מאוד אנשים יודעים על זה.", c:"learn", n:"בלי a: כמעט אף אחד."},
+      {e:"I speak a little French.", h:"אני מדבר קצת צרפתית.", c:"learn"},
+      {e:"It was a lot of fun.", h:"היה ממש כיף.", c:"fun"},
+      {e:"There are a few problems with the plan.", h:"יש כמה בעיות בתוכנית.", c:"work"},
+      {e:"I don't have enough energy today.", h:"אין לי מספיק אנרגיה היום.", c:"feel"},
+      {e:"It's not warm enough for the beach.", h:"לא מספיק חם בשביל ים.", c:"fun"},
+      {e:"How much does the app cost?", h:"כמה עולה האפליקציה?", c:"tech"}
+    ]
+  }
+  ],
+  traps: [
+    {t:"qty", h:"אין לי זמן.", w:"I don't have no time.", o:["I don't have any time.","I don't have no time.","I don't have some time."],
+     y:"באנגלית אין שלילה כפולה: don't כבר שולל, ולכן אחריו any: I don't have any time. אפשר גם I have no time (no עם פועל חיובי). בעברית ״אין לי שום זמן״ רגיל לגמרי, ולכן מתפתים ל־don't + no. some לא בא בשלילה."},
+    {t:"qty", h:"תן לי עצה.", w:"Give me an advice.", o:["Give me some advice.","Give me an advice.","Give me some advices."],
+     y:"advice (עצה) לא נספר באנגלית: אין לו a ואין לו רבים. אומרים some advice, או a piece of advice. בעברית ״עצה״ ו״עצות״ נספרות, ולכן מתפתים ל־an advice. אותו דבר עם information, furniture ו־luggage."},
+    {t:"qty", h:"לא ראיתי אף אחד.", w:"I didn't see nobody.", o:["I didn't see anyone.","I didn't see nobody.","I didn't see someone."],
+     y:"didn't כבר שולל, ולכן אחריו anyone: I didn't see anyone. nobody שלילי בעצמו, ובא עם פועל חיובי: I saw nobody. שתי שלילות יחד (didn't + nobody) נשמעות כמו אנגלית לא תקנית. someone בא במשפט חיובי."},
+    {t:"qty", h:"תרצה קצת עוגה?", w:"Would you like any cake?", o:["Would you like some cake?","Would you like any cake?","Would you like a cake?"],
+     y:"בהצעה ובבקשה מצפים לתשובה ״כן״, ולכן some גם בשאלה: Would you like some cake? any נשמע כאן קר, כאילו אתה לא באמת מציע. a cake היא עוגה שלמה, לא פרוסה."},
+    {t:"qty", h:"אין חלב במקרר.", w:"There isn't no milk in the fridge.", o:["There's no milk in the fridge.","There isn't no milk in the fridge.","There's not milk in the fridge."],
+     y:"שתי דרכים נכונות: There's no milk (no עם פועל חיובי) או There isn't any milk (not עם any). isn't + no היא שלילה כפולה. There's not milk לא טבעי: לפני שם בלי a באים no או not any."},
+    {t:"qty", h:"אני צריך מידע על הטיסה.", w:"I need informations about the flight.", o:["I need some information about the flight.","I need informations about the flight.","I need an information about the flight."],
+     y:"information לא נספר באנגלית: אין לו s ואין לו a. אומרים some information, או a piece of information. דוברי עברית רבים מוסיפים s בגלל ״נתונים״ ו״פרטים״, שהם ברבים. news הפוך: נגמר ב־s, ובכל זאת יחיד (The news is good)."},
+    {t:"qty", h:"אף אחד לא יודע.", w:"Nobody doesn't know.", o:["Nobody knows.","Nobody doesn't know.","Nobody know."],
+     y:"nobody כבר שלילי, ולכן הפועל חיובי: Nobody knows. ו־nobody מתנהג כמו he או she, ולכן know מקבל s. Nobody doesn't know היא שלילה כפולה, ובעצם אומרת ״כולם יודעים״."},
+    {t:"mm", h:"יש פה הרבה אנשים.", w:"There are much people here.", o:["There are a lot of people here.","There are much people here.","There are a lot people here."],
+     y:"people אפשר לספור (אנשים), ולכן much לא מתאים: much בא רק לדברים שלא סופרים (time, money). במשפט חיובי a lot of מתאים לשני הסוגים: a lot of people. בלי of (a lot people) זו טעות נפוצה מאוד של דוברי עברית."},
+    {t:"mm", h:"כמה אנשים באו?", w:"How much people came?", o:["How many people came?","How much people came?","How many people did come?"],
+     y:"people אפשר לספור, ולכן How many. How much בא לדברים שלא סופרים (How much time? How much money?) ולמחיר. כאן מילת השאלה היא מי שעשה, ולכן בלי did: How many people came? עם did זה נשמע כמו הדגשה מיוחדת."},
+    {t:"mm", h:"זה יקר מדי.", w:"It's too much expensive.", o:["It's too expensive.","It's too much expensive.","It's very much expensive."],
+     y:"לפני תיאור (expensive, late, big) בא too לבד: too expensive. too much בא לפני שם שלא סופרים (too much sugar), או לבד בסוף המשפט (I ate too much). בעברית ״יותר מדי יקר״, ולכן מתפתים להוסיף much."},
+    {t:"mm", h:"החדר מספיק גדול.", w:"The room is enough big.", o:["The room is big enough.","The room is enough big.","The room is enough bigger."],
+     y:"enough בא אחרי תיאור: big enough, old enough, warm enough. לפני שם הוא בא לפניו: enough time, enough chairs. בעברית ״מספיק גדול״, ולכן מתפתים לשים enough קודם. enough bigger מחבר השוואה, וזה לא קשור כאן."},
+    {t:"mm", h:"אני מדבר קצת צרפתית.", w:"I speak a few French.", o:["I speak a little French.","I speak a few French.","I speak few French."],
+     y:"שפה (French) לא סופרים, ולכן a little. a few בא לפני רבים שסופרים: a few words, a few friends. few בלי a (וגם little בלי a) פירושו ״כמעט אין״, ונותן למשפט טעם שלילי."},
+    {t:"mm", h:"אין לי הרבה חברים פה.", w:"I don't have much friends here.", o:["I don't have many friends here.","I don't have much friends here.","I don't have a lot friends here."],
+     y:"friends אפשר לספור (ברבים), ולכן many: I don't have many friends. much בא לדברים שלא סופרים (much time). a lot friends חסר of: a lot of friends (גם נכון כאן, אבל בלי of זו טעות)."}
+  ],
+  choose: [
+    {t:"qty", s:"I don't have ___ money on me.", o:["any","some","no"], y:"התשובה: any. אחרי don't (שלילה) בא any. no עם don't היא שלילה כפולה, ו־some בא במשפט חיובי (I have some money)."},
+    {t:"qty", s:"Would you like ___ tea?", o:["some","any","a"], y:"התשובה: some. זו הצעה, ומצפים ל״כן״, ולכן some גם בשאלה. any נשמע קר, ו־a tea הוא ״כוס תה״ שמזמינים בבית קפה, לא הצעה בבית."},
+    {t:"qty", s:"Is there ___ milk in the fridge?", o:["any","a","many"], y:"התשובה: any. שאלה פתוחה, באמת לא יודעים אם יש: any. milk לא נספר, ולכן a milk שגוי, ו־many מתאים רק לדברים שסופרים."},
+    {t:"qty", s:"There's ___ sugar left.", o:["no","any","not"], y:"התשובה: no. There's (פועל חיובי) + no = אין בכלל. any בא אחרי not (There isn't any sugar), ו־There's not sugar לא טבעי."},
+    {t:"qty", s:"I didn't see ___ at the office.", o:["anyone","nobody","someone"], y:"התשובה: anyone. didn't שולל, ולכן anyone. nobody עם didn't היא שלילה כפולה, ו־someone בא במשפט חיובי (I saw someone)."},
+    {t:"qty", s:"Can you give me some ___?", o:["advice","advices","an advice"], y:"התשובה: advice. advice לא נספר באנגלית: בלי s ובלי a. רוצים ״עצה אחת״? a piece of advice. אותו דבר עם information."},
+    {t:"qty", s:"___ knows the answer.", o:["Nobody","Anybody not","No"], y:"התשובה: Nobody. nobody כבר שלילי, ואחריו פועל חיובי עם s (knows). Anybody not לא בא בתחילת משפט, ו־No לבד צריך שם אחריו."},
+    {t:"qty", s:"I'm hungry. Is there ___ to eat?", o:["anything","anyone","nothing"], y:"התשובה: anything. שואלים על דבר (לאכול), ולכן ‑thing: anything. anyone הוא אדם, ו־nothing שלילי ולא בא בשאלה כזאת."},
+    {t:"mm", s:"How ___ people are coming?", o:["many","much","lot"], y:"התשובה: many. people אפשר לספור, ולכן How many. How much לדברים שלא סופרים ולמחיר, ו־How lot לא קיים."},
+    {t:"mm", s:"How ___ is this jacket?", o:["much","many","cost"], y:"התשובה: much. שאלה על מחיר: How much is it? כסף לא סופרים בשאלה הזאת. How many לדברים שסופרים, ו־How cost לא קיים."},
+    {t:"mm", s:"There are a lot ___ cars in the city.", o:["of","(בלי מילה)","much"], y:"התשובה: of. a lot of + שם: a lot of cars. בלי of זו טעות נפוצה. a lot לבד בא רק בסוף משפט (I like it a lot)."},
+    {t:"mm", s:"It's ___ expensive. I can't buy it.", o:["too","too much","very much"], y:"התשובה: too. לפני תיאור (expensive) בא too לבד: too expensive = יקר מדי, ולכן לא קונים. too much בא לפני שם (too much sugar)."},
+    {t:"mm", s:"We don't have ___ chairs for everyone.", o:["enough","too","much"], y:"התשובה: enough. ״מספיק כיסאות״ = enough chairs, ו־enough בא לפני שם. too לבד לא בא לפני שם, ו־much לא מתאים לדברים שסופרים."},
+    {t:"mm", s:"I only need a ___ minutes.", o:["few","little","lot"], y:"התשובה: few. minutes אפשר לספור (ברבים), ולכן a few. a little לדברים שלא סופרים (a little time), ו־a lot minutes חסר of."},
+    {t:"mm", s:"I don't have ___ time today.", o:["much","many","a few"], y:"התשובה: much. time לא סופרים, ובשלילה much: I don't have much time. many ו־a few מתאימים לדברים שסופרים."},
+    {t:"mm", s:"Is the room big ___?", o:["enough","too much","much"], y:"התשובה: enough. ״מספיק גדול״ = big enough, ו־enough בא אחרי התיאור. big too much ו־big much לא קיימים."}
+  ],
+  meaning: [
+    {t:"qty", e:"There's no milk.", o:["אין בכלל חלב","יש מעט חלב","אין חלב טוב"], y:"no עם פועל חיובי פירושו ״אין בכלל״, כמו There isn't any milk. ״יש מעט חלב״ הוא There's a little milk."},
+    {t:"qty", e:"Nobody called.", o:["אף אחד לא התקשר","מישהו התקשר","כולם התקשרו"], y:"nobody = אף אחד, והוא כבר שלילי, ולכן הפועל חיובי (called). ״מישהו התקשר״ הוא Someone called."},
+    {t:"qty", e:"You can sit anywhere.", o:["אתה יכול לשבת איפה שתרצה","אתה לא יכול לשבת בשום מקום","אתה יכול לשבת במקום מסוים"], y:"any במשפט חיובי פירושו ״כל … שהוא״: anywhere = בכל מקום שתבחר. בשלילה (You can't sit anywhere) המשמעות הפוכה: בשום מקום."},
+    {t:"qty", e:"Would you like some water?", o:["תרצה מים?","יש לך מים?","אין מים?"], y:"Would you like some…? היא הצעה, ולכן some. ״יש לך מים?״ הוא Do you have any water?, ו״אין מים?״ הוא Isn't there any water?"},
+    {t:"mm", e:"It's too expensive.", o:["זה יקר מדי, לא נקנה","זה יקר מאוד, אבל נקנה","זה גם יקר"], y:"too לפני תיאור פירושו ״יותר מדי״, ולכן יש בעיה. ״יקר מאוד״ הוא very expensive, ו״גם יקר״ הוא It's expensive too (too בסוף)."},
+    {t:"mm", e:"Few people came.", o:["באו מעט מדי אנשים","באו כמה אנשים, וזה בסדר","באו הרבה אנשים"], y:"few בלי a פירושו ״כמעט אף אחד״, עם אכזבה. A few people came פירושו ״באו כמה אנשים״, בלי אכזבה."},
+    {t:"mm", e:"He's not old enough.", o:["הוא עוד לא מספיק גדול (בגיל)","הוא זקן מדי","הוא לא זקן"], y:"not … enough פירושו ״לא מספיק״: עוד לא בגיל המתאים. ״זקן מדי״ הוא too old, ו״לא זקן״ הוא He's not old."},
+    {t:"mm", e:"I speak a little Spanish.", o:["אני מדבר קצת ספרדית","אני לא מדבר ספרדית בכלל","אני מדבר ספרדית של ילדים"], y:"a little לפני דבר שלא סופרים פירושו ״קצת״: כמות קטנה, אבל יש. ״לא מדבר בכלל״ הוא I don't speak any Spanish."}
+  ],
+  scene: {
+    who: "Tom · before the party",
+    intro: "אתה ותום, השותף לדירה, מכינים רשימת קניות למסיבה ביום שישי. ענה כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תעשה את זה שוב.",
+    after: "שים לב לתשובות לדוגמה: any בשאלה ובשלילה, some בחיוב, many לדברים שסופרים ו־much לדברים שלא, a lot of במשפט חיובי, ו־enough לפני שם.",
+    q: [
+      {e:"How many people are coming on Friday?", h:"אמור כמה אנשים מגיעים.", m:"About ten people are coming."},
+      {e:"Do we have any drinks?", h:"אמור שאין, ושצריך לקנות.", m:"No, we don't have any drinks. We need some."},
+      {e:"How much bread do we need?", h:"אמור שצריך הרבה.", m:"We need a lot of bread for ten people."},
+      {e:"Is there any cheese in the fridge?", h:"אמור שיש קצת, אבל לא הרבה.", m:"Yes, there's some cheese, but not much."},
+      {e:"Do we have enough chairs?", h:"אמור שאין מספיק, וכמה חסרים.", m:"No, we don't have enough chairs. We need a few more."},
+      {e:"Anything else?", h:"הוסף עוד דבר אחד לרשימה.", m:"Yes, we need some ice. That's it."}
+    ]
+  }
+});
+
+/* ---- content_u2f.js ---- */
+/* World 2, unit 6: rules and advice. have to / has to / had to, must, don't have to vs mustn't / can't; should, shouldn't, Should I…?, had better, Why don't you…? */
+window.UNITS.push({
+  id: "u2f", world: 2, order: 6,
+  chapter: "עולם 2 · התמקמות",
+  title: "חובות ועצות",
+  story: "השבוע הראשון שלך בעבודה חדשה. סאם, עובד ותיק, מסביר לך מה חייבים לעשות, מה לא חייבים, מה אסור, ונותן עצות. בסוף היחידה תשאל ״אני חייב…?״ ו״כדאי ש…?״, ותיתן עצה בעצמך, בלי להתבלבל בין ״לא חייב״ לבין ״אסור״.",
+  goals: [
+    "להגיד מה חייבים: I have to work on Sunday. She has to wake up early.",
+    "להגיד מה לא חייבים ומה אסור: You don't have to pay. You can't smoke here.",
+    "לשאול אם זו חובה: Do I have to bring anything?",
+    "לתת עצה ולבקש עצה: You should rest. Should I call him? What should I do?",
+    "להזהיר: You'd better hurry."
+  ],
+  coach: "World 2 (A2), unit 'Rules and advice': have to / has to + base verb for obligation (external rules, schedules), questions and negatives with do (Do I have to…? She doesn't have to…), had to for the past (must has no past), will have to; must + base verb for strong personal obligation, signs and written rules, and for confident conclusions (You must be tired); don't have to (not necessary) vs mustn't / can't (not allowed); should / shouldn't + base verb for advice, Should I…? and What should I…? for asking advice, I think you should… / I don't think you should…, Maybe you should…, Why don't you…? for suggestions, had better ('d better) + base verb for warnings, 'd better not. Typical Hebrew-speaker errors: 'I must to go', 'She have to', 'I have to going', 'Do I must…?', 'I don't must', mustn't used for 'not necessary', 'I musted', 'You should to rest', 'He shoulds', 'Do I should…?', 'What I should do?', 'You better to hurry'.",
+  ctx: window.FQ_CTX,
+  mission: "w2",
+  tools: [
+  {
+    id: "must",
+    name: "חובה: have to, must",
+    tag: "I have to… / You must… / You don't have to…",
+    goal: "להגיד מה חייבים, מה לא חייבים, ומה אסור.",
+    train: [["I","subj","מי"],["have to","have","חובה"],["work","v","פועל בבסיס"],["on Sunday","time","מתי"]],
+    hint: ["חובה מבחוץ (כלל, בוס, לוח זמנים)? have to + פועל בבסיס (has to עם he, she, it)","חובה חזקה, הרגשה אישית, או שלט והוראות? must + פועל בבסיס, בלי to","לא חייבים, אין צורך (אבל מותר)? don't have to","אסור? mustn't, ובדיבור can't. בעבר: had to (ל־must אין עבר)"],
+    dis: ["to","must","has","don't"],
+    chunks: [
+      {e:"I have to …", h:"אני חייב ל…"},
+      {e:"She has to …", h:"היא חייבת ל…"},
+      {e:"Do I have to …?", h:"אני חייב ל…?"},
+      {e:"You don't have to …", h:"אתה לא חייב ל… (אין צורך)"},
+      {e:"You mustn't …", h:"אסור לך ל…"},
+      {e:"I had to …", h:"הייתי חייב ל…"},
+      {e:"You can't … here.", h:"אסור … פה."}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "חובה: משהו שאין ברירה אלא לעשות. I have to work on Sunday (אני חייב לעבוד ביום ראשון). You must wear a seatbelt (חובה לחגור)."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§I / you / we / they + have to + פועל בבסיס",
+        "§he / she / it + has to + פועל בבסיס",
+        "§must + פועל בבסיס (בלי to, אותו דבר לכולם)",
+        "have to מתנהג כמו פועל רגיל: שאלה עם do (Do I have to…? Does she have to…?) ושלילה עם don't (I don't have to…).",
+        "must מתנהג כמו can: בלי do, בלי s, ובלי to אחריו."
+      ]},
+      {h:"have to או must?", p:[
+        "have to: חובה שבאה מבחוץ: כלל, בוס, לוח זמנים, מצב. זו הצורה הכי נפוצה בדיבור: I have to leave at seven.",
+        "must: חובה חזקה שאתה מרגיש בעצמך (I must call my mom), ובשלטים, בהוראות ובחוקים כתובים (Passengers must show their tickets).",
+        "בספק? have to. היא תמיד נשמעת טבעית."
+      ]},
+      {h:"don't have to מול mustn't", p:[
+        "זה ההבדל הכי חשוב ביחידה, כי המשמעות כמעט הפוכה.",
+        "You don't have to come = אתה לא חייב לבוא. אין צורך, אבל אם תרצה, מותר.",
+        "You mustn't come = אסור לך לבוא.",
+        "בדיבור אומרים הרבה can't במקום mustn't: You can't park here (אסור לחנות פה)."
+      ]},
+      {h:"עבר ועתיד", p:[
+        "ל־must אין צורת עבר, ולכן בעבר תמיד had to: I had to work yesterday. ואחריו בסיס (had to work, לא had to worked).",
+        "שאלה בעבר: Did you have to wait? שלילה: I didn't have to pay.",
+        "עתיד: will have to: You'll have to wait (תצטרך לחכות)."
+      ]},
+      {h:"must כמסקנה: ״בטח״", p:[
+        "must be + תיאור הוא לרוב ניחוש בטוח, לא חובה: You must be tired (אתה בטח עייף). She must be at home (היא בטח בבית).",
+        "מבינים לפי ההקשר: אף אחד לא מחייב אותך להיות עייף."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "״חייב ל…״ עם ל׳, ולכן יוצא must to go.",
+        "״לא חייב״ מתורגם ל־don't must או ל־mustn't, ו־mustn't פירושו בעצם ״אסור״. זו טעות שמשנה את המשמעות לגמרי.",
+        "בשאלה יוצא Do I must…? במקום Do I have to…?",
+        "ובעברית ״חייב״ לא משתנה לפי הגוף, ולכן She have to במקום She has to."
+      ]}
+    ],
+    bridges: [
+      {h:"אני חייב ללכת", e:"I have to go.", n:"have to + בסיס"},
+      {h:"היא חייבת לעבוד מחר", e:"She has to work tomorrow.", n:"has to עם she"},
+      {h:"אתה לא חייב לשלם", e:"You don't have to pay.", n:"אין צורך: don't have to"},
+      {h:"אסור לעשן פה", e:"You can't smoke here.", n:"אסור: can't או mustn't"},
+      {h:"הייתי חייב לחכות", e:"I had to wait.", n:"עבר: had to"},
+      {h:"אני חייב להביא משהו?", e:"Do I have to bring anything?", n:"שאלה עם do"}
+    ],
+    pairs: [
+      {a:["You don't have to come.","אתה לא חייב לבוא (אבל מותר)."], b:["You mustn't come.","אסור לך לבוא."], w:"don't have to: אין צורך. mustn't: אסור. משמעות כמעט הפוכה."},
+      {a:["I have to work.","אני חייב לעבוד (הבוס, לוח הזמנים)."], b:["I must call my mom.","אני חייב להתקשר לאמא (אני מרגיש שצריך)."], w:"have to: חובה מבחוץ. must: חובה שאתה מרגיש בעצמך."},
+      {a:["I have to go.","אני חייב ללכת."], b:["I had to go.","הייתי חייב ללכת."], w:"בעבר: had to, גם במקום must."},
+      {a:["You must wear a helmet.","חובה לחבוש קסדה."], b:["You must be tired.","אתה בטח עייף."], w:"must הוא גם חובה וגם מסקנה בטוחה. מבינים לפי ההקשר."}
+    ],
+    examples: [
+      {e:"I have to work on Sunday.", h:"אני חייב לעבוד ביום ראשון.", c:"work"},
+      {e:"She has to wake up early tomorrow.", h:"היא חייבת לקום מוקדם מחר.", c:"daily"},
+      {e:"Do I have to bring anything?", h:"אני חייב להביא משהו?", c:"friends"},
+      {e:"You don't have to pay now.", h:"אתה לא חייב לשלם עכשיו.", c:"fun"},
+      {e:"We had to wait two hours.", h:"היינו חייבים לחכות שעתיים.", c:"travel"},
+      {e:"You must wear a seatbelt.", h:"חובה לחגור חגורת בטיחות.", c:"travel"},
+      {e:"You can't smoke here.", h:"אסור לעשן פה.", c:"daily"},
+      {e:"I must call my mom tonight.", h:"אני חייב להתקשר לאמא שלי הערב.", c:"home"},
+      {e:"Does he have to work late?", h:"הוא חייב לעבוד עד מאוחר?", c:"work"},
+      {e:"You mustn't touch that.", h:"אסור לך לגעת בזה.", c:"home"},
+      {e:"I don't have to go to work today.", h:"אני לא חייב ללכת לעבודה היום.", c:"work"},
+      {e:"Students must register by Friday.", h:"סטודנטים חייבים להירשם עד יום שישי.", c:"learn"},
+      {e:"Did you have to show your passport?", h:"היית חייב להראות דרכון?", c:"travel"},
+      {e:"You'll have to wait a few minutes.", h:"תצטרך לחכות כמה דקות.", c:"daily"},
+      {e:"I have to finish this report today.", h:"אני חייב לסיים את הדוח הזה היום.", c:"work"},
+      {e:"You must be tired after the flight.", h:"אתה בטח עייף אחרי הטיסה.", c:"travel", n:"must כמסקנה: בטח."},
+      {e:"We don't have to decide now.", h:"אנחנו לא חייבים להחליט עכשיו.", c:"work"},
+      {e:"The kids have to go to bed at eight.", h:"הילדים חייבים ללכת לישון בשמונה.", c:"home"},
+      {e:"You have to try this cake.", h:"אתה חייב לטעום את העוגה הזאת.", c:"food", n:"have to גם המלצה נלהבת."},
+      {e:"I had to change my password.", h:"הייתי חייב להחליף סיסמה.", c:"tech"},
+      {e:"Do we have to book a table?", h:"אנחנו חייבים להזמין שולחן?", c:"food"},
+      {e:"You mustn't share your password.", h:"אסור לשתף את הסיסמה שלך.", c:"tech"},
+      {e:"She doesn't have to wear a uniform.", h:"היא לא חייבת ללבוש מדים.", c:"work"},
+      {e:"I have to study for the test.", h:"אני חייב ללמוד למבחן.", c:"learn"},
+      {e:"You can't use your phone during the exam.", h:"אסור להשתמש בטלפון בזמן המבחן.", c:"learn"},
+      {e:"We have to leave at seven.", h:"אנחנו חייבים לצאת בשבע.", c:"travel"},
+      {e:"I must remember to buy milk.", h:"אני חייב לזכור לקנות חלב.", c:"food"},
+      {e:"He had to take a taxi.", h:"הוא היה חייב לקחת מונית.", c:"travel"},
+      {e:"You don't have to say sorry.", h:"אתה לא חייב להתנצל.", c:"feel"},
+      {e:"I have to tell you something.", h:"אני חייב לספר לך משהו.", c:"friends"},
+      {e:"The app has to update first.", h:"האפליקציה חייבת להתעדכן קודם.", c:"tech"}
+    ]
+  },
+  {
+    id: "shd",
+    name: "עצה: should, had better",
+    tag: "You should… / You shouldn't… / Should I…?",
+    goal: "לתת עצה, לבקש עצה, ולהזהיר, בעדינות או בתקיפות.",
+    train: [["You","subj","מי"],["should","have","עצה"],["see","v","פועל בבסיס"],["a doctor","rest","השאר"]],
+    hint: ["עצה או המלצה? should + פועל בבסיס, בלי to (You should rest)","עצה שלילית: shouldn't. בעדינות: I don't think you should…","מבקשים עצה? Should I…? (should קופץ, בלי do)","אזהרה, ״כדאי לך, אחרת…״? You'd better + בסיס (had better, לא would)"],
+    dis: ["to","must","do","would"],
+    chunks: [
+      {e:"You should …", h:"כדאי לך ל…"},
+      {e:"You shouldn't …", h:"לא כדאי לך ל…"},
+      {e:"Should I …?", h:"כדאי שאני …?"},
+      {e:"I think you should …", h:"אני חושב שכדאי לך …"},
+      {e:"I don't think you should …", h:"אני לא חושב שכדאי לך …"},
+      {e:"You'd better …", h:"כדאי לך (אחרת תהיה בעיה)"},
+      {e:"Maybe you should …", h:"אולי כדאי לך …"},
+      {e:"Why don't you …?", h:"למה שלא …?", n:"הצעה ידידותית."}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "should = עצה, המלצה, מה נכון או חכם לעשות: You should see a doctor. You shouldn't work so much.",
+        "זו לא חובה: מי ששומע מחליט בעצמו."
+      ]},
+      {h:"איך בונים את זה", p:[
+        "§You + should + פועל בבסיס",
+        "§You + shouldn't + פועל בבסיס",
+        "§Should + I + פועל בבסיס?",
+        "should אותו דבר לכולם (he should, לא he shoulds), ואחריו הפועל בבסיס, בלי to ובלי s."
+      ]},
+      {h:"לבקש עצה", p:[
+        "should קופץ לפני מי שעושה, בלי do: Should I call him? Should we wait?",
+        "עם מילת שאלה: What should I do? Where should we go? Which one should I buy?"
+      ]},
+      {h:"לרכך עצה", p:[
+        "I think you should… · Maybe you should… · You could… (רך עוד יותר).",
+        "בשלילה אומרים I don't think you should… השלילה עוברת ל־think. I think you shouldn't… מובן, אבל פחות טבעי.",
+        "Why don't you…? היא הצעה ידידותית: Why don't you ask her? (למה שלא תשאל אותה?)."
+      ]},
+      {h:"had better: אזהרה", p:[
+        "You'd better hurry = כדאי לך למהר, אחרת תאחר. חזק יותר מ־should, ויש בו אזהרה.",
+        "'d כאן הוא קיצור של had, לא של would. בשלילה: You'd better not be late. אחריו בסיס, בלי to.",
+        "בדיבור מהיר שומעים You better hurry, אבל כשמדברים או כותבים בצורה מסודרת ה־'d נשאר."
+      ]},
+      {h:"should, have to, must", p:[
+        "should: עצה. אפשר לא לעשות: You should wear a jacket (כדאי, קר).",
+        "have to ו־must: חובה, אין ברירה: You must wear a helmet (חובה)."
+      ]},
+      {h:"הצצה קדימה: should have", p:[
+        "You should have called = היית צריך להתקשר (ולא התקשרת). זה ביקורת או חרטה על העבר, ותלמד אותו לעומק בעולם 4."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "״כדאי לך לנוח״ עם ל׳, ולכן יוצא should to rest.",
+        "בשאלה בעברית הסדר לא משתנה (״מה אני צריך לעשות?״), ולכן יוצא What I should do?",
+        "״אתה צריך ל…״ מתורגם הרבה ל־you need to, שנשמע כמו חובה. לעצה עדיף you should."
+      ]}
+    ],
+    bridges: [
+      {h:"כדאי לך לנוח", e:"You should rest.", n:"should + בסיס"},
+      {h:"לא כדאי לך לאכול את זה", e:"You shouldn't eat that.", n:"shouldn't"},
+      {h:"כדאי שאתקשר אליו?", e:"Should I call him?", n:"should קופץ"},
+      {h:"מה כדאי לי לעשות?", e:"What should I do?", n:"מילת שאלה + should"},
+      {h:"כדאי לך למהר", e:"You'd better hurry.", n:"had better: אזהרה"},
+      {h:"אני לא חושב שכדאי לך ללכת", e:"I don't think you should go.", n:"השלילה עוברת ל־think"}
+    ],
+    pairs: [
+      {a:["You should wear a jacket.","כדאי לך ללבוש מעיל."], b:["You must wear a helmet.","חובה לחבוש קסדה."], w:"should: עצה, אפשר לא לעשות. must: חובה."},
+      {a:["You should leave now.","כדאי לך לצאת עכשיו."], b:["You'd better leave now.","כדאי לך לצאת עכשיו, אחרת תפספס."], w:"had better חזק יותר, עם אזהרה: אם לא, תהיה בעיה."},
+      {a:["I don't think you should go.","אני לא חושב שכדאי לך ללכת."], b:["I think you shouldn't go.","אני חושב שלא כדאי לך ללכת."], w:"שתיהן מובנות, אבל באנגלית השלילה בדרך כלל עוברת ל־think."},
+      {a:["Should I call him?","כדאי שאתקשר אליו?"], b:["Do I have to call him?","אני חייב להתקשר אליו?"], w:"Should I…? מבקש עצה. Do I have to…? שואל אם זו חובה."}
+    ],
+    examples: [
+      {e:"You should see a doctor.", h:"כדאי לך ללכת לרופא.", c:"feel"},
+      {e:"You shouldn't work so much.", h:"לא כדאי לך לעבוד כל כך הרבה.", c:"work"},
+      {e:"Should I call him?", h:"כדאי שאתקשר אליו?", c:"friends"},
+      {e:"What should I do?", h:"מה כדאי לי לעשות?", c:"feel"},
+      {e:"You'd better hurry.", h:"כדאי לך למהר.", c:"daily", n:"had better: אזהרה."},
+      {e:"I think you should take the job.", h:"אני חושב שכדאי לך לקחת את העבודה.", c:"work"},
+      {e:"I don't think you should buy it.", h:"אני לא חושב שכדאי לך לקנות את זה.", c:"fun"},
+      {e:"Maybe you should talk to her.", h:"אולי כדאי לך לדבר איתה.", c:"friends"},
+      {e:"Why don't you try the soup?", h:"למה שלא תטעם את המרק?", c:"food", n:"הצעה ידידותית."},
+      {e:"You should drink more water.", h:"כדאי לך לשתות יותר מים.", c:"feel"},
+      {e:"We should leave early.", h:"כדאי שנצא מוקדם.", c:"travel"},
+      {e:"You'd better not be late.", h:"כדאי לך לא לאחר.", c:"work"},
+      {e:"Where should we go for dinner?", h:"לאן כדאי שנלך לארוחת ערב?", c:"food"},
+      {e:"You should visit Jerusalem.", h:"כדאי לך לבקר בירושלים.", c:"travel"},
+      {e:"Should I bring something?", h:"כדאי שאביא משהו?", c:"friends"},
+      {e:"You shouldn't eat so late.", h:"לא כדאי לך לאכול כל כך מאוחר.", c:"food"},
+      {e:"He should study more.", h:"כדאי לו ללמוד יותר.", c:"learn"},
+      {e:"You should update the app.", h:"כדאי לך לעדכן את האפליקציה.", c:"tech"},
+      {e:"We'd better take an umbrella.", h:"כדאי שניקח מטרייה.", c:"daily"},
+      {e:"You should practice every day.", h:"כדאי לך לתרגל כל יום.", c:"learn"},
+      {e:"What time should I come?", h:"באיזו שעה כדאי שאבוא?", c:"work"},
+      {e:"You shouldn't worry so much.", h:"לא כדאי לך לדאוג כל כך.", c:"feel"},
+      {e:"Should we book the tickets now?", h:"כדאי שנזמין את הכרטיסים עכשיו?", c:"travel"},
+      {e:"You should save your files.", h:"כדאי לך לשמור את הקבצים.", c:"tech"},
+      {e:"Which one should I buy?", h:"איזה מהם כדאי לי לקנות?", c:"tech"},
+      {e:"I'd better go now.", h:"כדאי שאלך עכשיו.", c:"friends"},
+      {e:"You should get some rest.", h:"כדאי לך לנוח קצת.", c:"feel"},
+      {e:"Kids shouldn't watch TV all day.", h:"לא כדאי שילדים יצפו בטלוויזיה כל היום.", c:"home"},
+      {e:"You should ask your teacher.", h:"כדאי לך לשאול את המורה.", c:"learn"},
+      {e:"Maybe we should start again.", h:"אולי כדאי שנתחיל מחדש.", c:"work"},
+      {e:"You'd better check the address.", h:"כדאי לך לבדוק את הכתובת.", c:"travel"},
+      {e:"Should I take a jacket?", h:"כדאי שאקח מעיל?", c:"daily"}
+    ]
+  }
+  ],
+  traps: [
+    {t:"must", h:"אני חייב ללכת.", w:"I must to go.", o:["I have to go.","I must to go.","I have to going."],
+     y:"אחרי must בא הפועל בבסיס, בלי to: I must go. have to כבר כולל to: I have to go. אחרי to תמיד בא בסיס, ולכן have to going שגוי. בעברית ״חייב ל…״ עם ל׳, ולכן מתפתים להוסיף to אחרי must."},
+    {t:"must", h:"היא חייבת לעבוד מחר.", w:"She have to work tomorrow.", o:["She has to work tomorrow.","She have to work tomorrow.","She must to work tomorrow."],
+     y:"have to מתנהג כמו פועל רגיל, ולכן עם she, he, it הוא has to: She has to work. must לא משתנה (She must work), אבל בלי to. She have to היא הטעות הנפוצה ביותר כאן, כי בעברית ״חייב״ לא משתנה לפי הגוף."},
+    {t:"must", h:"אתה לא חייב לשלם עכשיו.", w:"You mustn't pay now.", o:["You don't have to pay now.","You mustn't pay now.","You don't must pay now."],
+     y:"״לא חייב״, אין צורך: don't have to. mustn't פירושו ״אסור״, ולכן You mustn't pay now אומר שאסור לך לשלם, וזו משמעות אחרת לגמרי. don't must לא קיים: must לא מקבל do."},
+    {t:"must", h:"אני חייב להביא משהו?", w:"Do I must bring something?", o:["Do I have to bring anything?","Do I must bring something?","Must I to bring anything?"],
+     y:"שאלה עם have to נבנית עם do: Do I have to…? must לא מקבל do, ולכן Do I must שגוי. Must I bring…? נכון, אבל רשמי וישן, ובלי to. ובשאלה פתוחה anything טבעי יותר מ־something."},
+    {t:"must", h:"הייתי חייב לחכות שעתיים.", w:"I must waited two hours.", o:["I had to wait two hours.","I must waited two hours.","I musted wait two hours."],
+     y:"ל־must אין צורת עבר, ולכן בעבר משתמשים ב־had to: I had to wait. אחרי had to הפועל בבסיס (wait), לא בעבר, כי had כבר אומר ״עבר״. musted לא קיים באנגלית."},
+    {t:"must", h:"אסור לעשן פה.", w:"You don't have to smoke here.", o:["You can't smoke here.","You don't have to smoke here.","It's not must to smoke here."],
+     y:"״אסור״ בדיבור: can't (או mustn't). You don't have to smoke here פירושו ״אתה לא חייב לעשן פה״, כאילו מותר ופשוט אין צורך. It's not must לא קיים באנגלית: must לא בא אחרי is."},
+    {t:"shd", h:"כדאי לך לנוח.", w:"You should to rest.", o:["You should rest.","You should to rest.","You should resting."],
+     y:"אחרי should בא הפועל בבסיס, בלי to: You should rest. כך גם אחרי can, must ו־will. בעברית ״כדאי לך לנוח״ עם ל׳, ולכן מתפתים להוסיף to. resting שגוי: אחרי should אין ing."},
+    {t:"shd", h:"כדאי שאתקשר אליו?", w:"Do I should call him?", o:["Should I call him?","Do I should call him?","I should call him?"],
+     y:"should קופץ בעצמו לתחילת השאלה: Should I call him? הוא לא צריך do, ולכן Do I should שגוי. I should call him? עם סימן שאלה בלבד נשמע כמו הפתעה (״אני צריך להתקשר?!״), ולא כמו בקשת עצה."},
+    {t:"shd", h:"הוא צריך ללמוד יותר.", w:"He shoulds study more.", o:["He should study more.","He shoulds study more.","He should studies more."],
+     y:"should נשאר אותו דבר לכל מי שעושה: he should, she should, בלי s. גם הפועל שאחריו בבסיס: study, לא studies. עם he מתפתים להוסיף s כמו בהווה פשוט, אבל אחרי should אין s בשום מקום."},
+    {t:"shd", h:"אני לא חושב שכדאי לך ללכת.", w:"I think you shouldn't go.", o:["I don't think you should go.","I think you shouldn't go.","I don't think you shouldn't go."],
+     y:"באנגלית השלילה בדרך כלל עוברת ל־think: I don't think you should go. I think you shouldn't go מובן ונכון דקדוקית, אבל פחות טבעי בדיבור. שתי שלילות (don't think + shouldn't) הופכות את המשמעות: ״כדאי לך ללכת״."},
+    {t:"shd", h:"כדאי לך למהר (אחרת תאחר).", w:"You better to hurry.", o:["You'd better hurry.","You better to hurry.","You'd better to hurry."],
+     y:"had better (בקיצור 'd better) ואחריו בסיס, בלי to: You'd better hurry. בדיבור מהיר שומעים You better, אבל בצורה המסודרת ה־'d נשאר. 'd כאן הוא had, לא would, ואחריו אף פעם לא בא to."},
+    {t:"shd", h:"מה כדאי לי לעשות?", w:"What I should do?", o:["What should I do?","What I should do?","What should I to do?"],
+     y:"בשאלה עם מילת שאלה, should קופץ לפני מי שעושה: What should I do? בעברית הסדר לא משתנה (״מה אני צריך לעשות?״), ולכן יוצא What I should do. ואחרי should אין to."}
+  ],
+  choose: [
+    {t:"must", s:"She ___ to work on Sunday.", o:["has","have","must"], y:"התשובה: has. have to עם she הוא has to. have to עם she שגוי, ו־must to שגוי, כי אחרי must אין to."},
+    {t:"must", s:"It's free. You ___ have to pay.", o:["don't","mustn't","not"], y:"התשובה: don't. זה בחינם, ולכן ״לא חייב״: don't have to. mustn't have to לא קיים, ו־not לבד צריך do לפניו."},
+    {t:"must", s:"I must ___ my mom tonight.", o:["call","to call","calling"], y:"התשובה: call. אחרי must בא הפועל בבסיס, בלי to ובלי ing. בעברית ״חייב להתקשר״ עם ל׳, אבל באנגלית must בא ישר לפני הפועל."},
+    {t:"must", s:"We ___ to wait two hours yesterday.", o:["had","must","have"], y:"התשובה: had. yesterday הוא עבר, ול־must אין עבר, ולכן had to. have to הוא הווה, ו־must to שגוי בכל מקרה."},
+    {t:"must", s:"___ I have to bring anything?", o:["Do","Must","Am"], y:"התשובה: Do. have to מתנהג כמו פועל רגיל, ולכן השאלה עם do: Do I have to…? Must I have to מכפיל את החובה, ו־Am לא מתאים כי אין be במשפט."},
+    {t:"must", s:"You ___ smoke here. It's not allowed.", o:["can't","don't have to","not must"], y:"התשובה: can't. ״אסור״ בדיבור: can't (או mustn't). don't have to פירושו ״לא חייב״, כאילו מותר, ו־not must לא קיים."},
+    {t:"must", s:"You look pale. You ___ be tired.", o:["must","have to","has to"], y:"התשובה: must. כאן must הוא מסקנה בטוחה (אתה בטח עייף), לא חובה. have to לא משמש לניחוש כזה, ו־has to לא מתאים ל־you."},
+    {t:"shd", s:"You should ___ a doctor.", o:["see","to see","seeing"], y:"התשובה: see. אחרי should בא הפועל בבסיס, בלי to ובלי ing, בדיוק כמו אחרי can ו־must. בעברית ״ללכת לרופא״, ובאנגלית see a doctor."},
+    {t:"shd", s:"___ I call him?", o:["Should","Do","Am"], y:"התשובה: Should. מבקשים עצה, ו־should קופץ לבד לתחילת השאלה, בלי do. Am לא מתאים, כי יש פועל (call) ואין be."},
+    {t:"shd", s:"What ___ I do?", o:["should","does","am"], y:"התשובה: should. מבקשים עצה: What should I do? does לא מתאים ל־I, ו־am לא מתאים כי יש פועל (do) ואין be."},
+    {t:"shd", s:"You'd better ___ late.", o:["not be","don't be","not to be"], y:"התשובה: not be. השלילה של had better היא You'd better not + בסיס. don't לא בא אחרי had better, ו־to לא בא אחריו בכלל."},
+    {t:"shd", s:"I don't think you ___ buy it.", o:["should","shouldn't","should to"], y:"התשובה: should. השלילה כבר נמצאת ב־don't think, ולכן should חיובי. shouldn't יוצר שלילה כפולה והופך את המשמעות. should to שגוי."},
+    {t:"shd", s:"He ___ study more.", o:["should","shoulds","should to"], y:"התשובה: should. should אותו דבר עם he, בלי s, ואחריו הפועל בבסיס, בלי to. גם study נשאר בבסיס, ולא studies."},
+    {t:"shd", s:"It's going to rain. We'd ___ take an umbrella.", o:["better","rather","should"], y:"התשובה: better. We'd better = כדאי שנעשה, אחרת נירטב. We'd rather = היינו מעדיפים (משמעות אחרת), ו־We'd should לא קיים."},
+    {t:"shd", s:"It's cold. You ___ wear a jacket.", o:["should","must to","have"], y:"התשובה: should. זו עצה (כדאי), לא חובה. must to שגוי (אחרי must אין to), ו־You have wear חסר to."}
+  ],
+  meaning: [
+    {t:"must", e:"You don't have to come.", o:["אתה לא חייב לבוא (אבל מותר)","אסור לך לבוא","אתה חייב לבוא"], y:"don't have to פירושו ״אין צורך״: תחליט בעצמך. ״אסור לך לבוא״ הוא You mustn't come, או You can't come."},
+    {t:"must", e:"I had to leave early.", o:["הייתי חייב לצאת מוקדם","אני חייב לצאת מוקדם","היה לי כיף לצאת מוקדם"], y:"had to הוא העבר של have to ושל must: הייתי חייב. ״אני חייב״, בהווה, הוא I have to leave early."},
+    {t:"must", e:"You must be hungry.", o:["אתה בטח רעב","אתה חייב להיות רעב","אסור לך להיות רעב"], y:"must be + תיאור הוא בדרך כלל מסקנה בטוחה: אני בטוח שאתה רעב. אף אחד לא מחייב אותך להיות רעב."},
+    {t:"must", e:"You mustn't tell anyone.", o:["אסור לך לספר לאף אחד","אתה לא חייב לספר לאף אחד","אתה חייב לספר לכולם"], y:"mustn't פירושו ״אסור״. ״לא חייב לספר״ הוא You don't have to tell anyone, ושם מותר לספר אם תרצה."},
+    {t:"shd", e:"You'd better hurry.", o:["כדאי לך למהר, אחרת תאחר","היה עדיף שמיהרת","אתה ממהר יותר טוב"], y:"'d better הוא had better: עצה חזקה עם אזהרה. ״היה עדיף שמיהרת״ מדבר על העבר: You should have hurried."},
+    {t:"shd", e:"Should I call him?", o:["כדאי שאתקשר אליו?","אני חייב להתקשר אליו?","התקשרתי אליו?"], y:"Should I…? מבקש עצה: מה דעתך, כדאי? ״אני חייב?״ הוא Do I have to call him?, ו״התקשרתי?״ הוא Did I call him?"},
+    {t:"shd", e:"Why don't you ask her?", o:["למה שלא תשאל אותה?","למה לא שאלת אותה?","למה אתה אף פעם לא שואל אותה?"], y:"Why don't you…? היא בדרך כלל הצעה ידידותית: למה שלא? ״למה לא שאלת?״, בעבר, הוא Why didn't you ask her?"},
+    {t:"shd", e:"I don't think you should go.", o:["לא כדאי לך ללכת, לדעתי","כדאי לך ללכת, לדעתי","אני לא יודע אם תלך"], y:"באנגלית השלילה עוברת ל־think, אבל המשמעות היא ״לא כדאי לך ללכת״, בעדינות. ״אני לא יודע אם תלך״ הוא I don't know if you'll go."}
+  ],
+  scene: {
+    who: "Sam · your first week at work",
+    intro: "סאם, עובד ותיק, עוזר לך בשבוע הראשון בעבודה החדשה. ענה כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תעשה את זה שוב.",
+    after: "שים לב לתשובות לדוגמה: Do I have to…? עם do, Can I…? לרשות, Should I…? ו־Who should I…? בלי do, have to + בסיס, ו־must בלי to.",
+    q: [
+      {e:"So, do you have any questions about the office?", h:"שאל אם אתה חייב להגיע בשמונה.", m:"Yes. Do I have to come in at eight?"},
+      {e:"No, you don't have to. Nine is fine. Anything else?", h:"שאל אם מותר לאכול ליד המחשב.", m:"Can I eat at my desk?"},
+      {e:"Sorry, you can't eat here. There's a kitchen. What else?", h:"בקש עצה: עם מי כדאי לדבר על המחשב הנייד שלך.", m:"Who should I talk to about my laptop?"},
+      {e:"You should talk to Dana in IT. What are you working on this week?", h:"ספר מה אתה חייב לסיים השבוע.", m:"I have to finish the training this week."},
+      {e:"Do you need help with anything?", h:"אמור שכרגע לא, ובקש עצה: כדאי לשלוח לבוס עדכון כל יום?", m:"Not now, thanks. Should I send my boss an update every day?"},
+      {e:"Yes, you'd better do that. She likes updates. Anything else?", h:"הודה, ואמור מה אתה חייב לזכור.", m:"No, thanks. I must remember to send it."}
+    ]
+  }
+});
+
 /* ---- content_u3.js ---- */
 window.UNIT = {
   id: "u3",
@@ -3617,7 +4812,7 @@ window.MISSIONS = {
   },
   w2: {
     id: "w2", world: 2, title: "לשכור דירה בטלפון", who: "Tom Collins · landlord", them: "Landlord", me: "Caller", turns: 8, scene: null,
-    tools: ["pst", "pstq", "pc", "pcs"], label: "משימת בוס: לשכור דירה בטלפון",
+    tools: ["pst", "pstq", "pc", "pcs", "gt", "wil", "cmp", "sup", "qty", "mm", "must", "shd"], label: "משימת בוס: לשכור דירה בטלפון",
     intro: "אתה מתקשר לבעל דירה בניו יורק בקשר לדירה להשכרה. הוא שואל עליך, ואתה שואל על הדירה: כמה היא עולה, מה יש בה, ומתי אפשר לראות אותה. 8 תורות, בלי תיקונים באמצע, ובסוף משוב מפורט עם עד 3 תיקונים חשובים.",
     offline: "המאמן AI לא פעיל עכשיו, ולכן השיחה תרוץ במסלול קבוע של 8 תורות, ובסוף תשווה לתשובות לדוגמה. עם מפתח API וחיבור לאינטרנט בעל הדירה מגיב לתשובות שלך ונותן משוב אישי.",
     start: "התקשר", busy: "בעל הדירה מדבר…", again: "שיחה חדשה", last: "המשוב מהשיחה הקודמת",
@@ -3629,10 +4824,10 @@ window.MISSIONS = {
     task: "Here is a phone call about renting an apartment. The landlord speaks with the caller, who is the learner, an A2 speaker.",
     q: [
       {e:"Hello, this is Tom Collins. How can I help you?", h:"אמור שאתה מתקשר בקשר לדירה.", m:"Hi, I'm calling about the apartment for rent."},
-      {e:"Sure. Are you looking for a place for yourself?", h:"ספר בשביל מי הדירה ומתי אתם עוברים.", m:"For me and my wife. We're moving to New York next month."},
+      {e:"Sure. Are you looking for a place for yourself?", h:"ספר בשביל מי הדירה ומתי אתם עוברים.", m:"For me and my wife. We're going to move to New York next month."},
       {e:"Great. What do you do?", h:"ספר במה אתה עובד.", m:"I'm a teacher, and I'm starting a new job here."},
-      {e:"Did you rent an apartment before?", h:"ענה אם שכרת דירה בעבר, ואיפה.", m:"Yes, I did. We rented an apartment in Tel Aviv for three years."},
-      {e:"Okay. What would you like to know about the apartment?", h:"שאל כמה עולה שכר הדירה.", m:"How much is the rent?"},
+      {e:"Did you rent an apartment before?", h:"ענה אם שכרת דירה בעבר, ואיפה.", m:"Yes, I did. We rented an apartment in Tel Aviv for three years. It was smaller than this one."},
+      {e:"Okay. What would you like to know about the apartment?", h:"שאל כמה עולה שכר הדירה, ואם חייבים לשלם הכול מראש.", m:"How much is the rent? Do I have to pay anything in advance?"},
       {e:"It's 2,400 dollars a month, with water included.", h:"שאל אם יש מעלית או חניה.", m:"Is there an elevator? / Is there any parking?"},
       {e:"No, there isn't, but the apartment is only on the second floor.", h:"שאל מתי אפשר לראות את הדירה.", m:"When can I see it?"},
       {e:"Are you free on Thursday at five?", h:"ענה שכן, ושתגיע.", m:"Yes, I am. I'll be there at five. Thank you!"}
@@ -4038,7 +5233,7 @@ window.WORLDS = [
    boss:"ביקורת הגבולות", m:"w1"},
   {n:2, lv:"A2", t:"התמקמות", story:"שוכרים דירה, הולכים לרופא, ומספרים לחברים חדשים מה עשיתם בסוף השבוע.",
    can:"לספר מה עשית, לתאר מה קורה עכשיו, לתכנן ולהשוות.",
-   units:[{t:"לספר מה עשיתי", e:"past simple", u:"u2a"},{t:"מה קורה עכשיו", e:"present continuous", u:"u2b"},{t:"לתכנן", e:"going to / will"},{t:"להשוות", e:"better than / the best"},{t:"כמה?", e:"some, any, much, many"},{t:"חובות ועצות", e:"have to / should / must"}],
+   units:[{t:"לספר מה עשיתי", e:"past simple", u:"u2a"},{t:"מה קורה עכשיו", e:"present continuous", u:"u2b"},{t:"לתכנן", e:"going to / will", u:"u2c"},{t:"להשוות", e:"better than / the best", u:"u2d"},{t:"כמה?", e:"some, any, much, many", u:"u2e"},{t:"חובות ועצות", e:"have to / should / must", u:"u2f"}],
    boss:"לשכור דירה בטלפון", m:"w2"},
   {n:3, lv:"B1", t:"יום ראשון בעבודה", story:"ראיון בחברת AI בינלאומית, ישיבת צוות ראשונה, ותקלה שצריך להסביר ללקוח.",
    can:"לספר על ניסיון, לתאר משך, לדמיין, לבקש מאחרים ולחבר משפטים לסיפור.",
@@ -4134,7 +5329,7 @@ const ADJ=new Set(['tired','married','interested','bored','excited','worried','s
 const isV3=w=>w==='been'||PP[w]!==undefined||(/ed$/.test(w)&&w.length>3&&!ADJ.has(w));
 const BEC={"i'm":"I am","you're":"you are","we're":"we are","they're":"they are"};
 /* modal wagons: one form for every subject, then the base verb without to */
-const MODALS={can:'יכול: יכולת, אפשרות או רשות',"can't":'לא יכול, או אסור',cannot:'לא יכול, או אסור',could:'could: can בעבר (יכולתי), או בקשה מנומסת',"couldn't":'לא יכולתי (can בעבר)',should:'כדאי: עצה',"shouldn't":'לא כדאי',must:'חייב (חובה חזקה, או מסקנה בטוחה)',"mustn't":'אסור',will:'עתיד: החלטה, הבטחה או תחזית',"won't":'will not: לא, בעתיד',would:'היה …: דמיון, או נימוס',"wouldn't":'לא היה …',might:'אולי, יכול להיות',may:'אולי, או רשות רשמית'};
+const MODALS={shall:'הצעה: Shall I…? Shall we…? (ש…?)',can:'יכול: יכולת, אפשרות או רשות',"can't":'לא יכול, או אסור',cannot:'לא יכול, או אסור',could:'could: can בעבר (יכולתי), או בקשה מנומסת',"couldn't":'לא יכולתי (can בעבר)',should:'כדאי: עצה',"shouldn't":'לא כדאי',must:'חייב (חובה חזקה, או מסקנה בטוחה)',"mustn't":'אסור',will:'עתיד: החלטה, הבטחה או תחזית',"won't":'will not: לא, בעתיד',would:'היה …: דמיון, או נימוס',"wouldn't":'לא היה …',might:'אולי, יכול להיות',may:'אולי, או רשות רשמית'};
 const MODC={"i'll":'I will',"you'll":'you will',"he'll":'he will',"she'll":'she will',"we'll":'we will',"they'll":'they will',"it'll":'it will',"that'll":'that will',"i'd":'I would',"you'd":'you would',"he'd":'he would',"she'd":'she would',"we'd":'we would',"they'd":'they would'};
 const STATEV={know:'לדעת, להכיר',need:'להיות צריך',want:'לרצות',understand:'להבין',believe:'להאמין',remember:'לזכור',belong:'להיות שייך',seem:'להיראות כאילו',prefer:'להעדיף',mean:'להתכוון, פירושו',taste:'יש לו טעם',own:'להיות בעלים'};
 const QW=new Set(['where','what','when','why','how','who','which']);
@@ -4146,30 +5341,52 @@ function chunkIndex(){if(CHUNKX)return CHUNKX;const nz=x=>String(x).toLowerCase(
  T.forEach(t=>(t.chunks||[]).forEach(c=>{const segs=String(c.e).split(/…|\.\.\./).map(nz).filter(Boolean);const n=segs.join(' ').split(' ').length;if(n>=2&&!/\//.test(c.e))CHUNKX.push({segs,e:c.e,h:c.h})}));
  return CHUNKX}
 const FREQ={always:'תמיד',usually:'בדרך כלל',often:'לעיתים קרובות',sometimes:'לפעמים'};
+/* comparisons: short adjectives and their -er / -est forms, so the breakdown can name them */
+const CADJ='big small cheap fast slow old young tall short hot cold easy hard busy nice high low loud quiet close far early late healthy calm light heavy happy long warm large new strong safe clean quick smart funny kind thin bright dark rich poor great near deep wide cool fresh sad wet fat good bad'.split(' ');
+const CIRR={good:['better','best'],bad:['worse','worst'],far:['farther','farthest']},CDBL=new Set(['big','hot','thin','sad','wet','fat']);
+const CMPR={},SUPR={};CADJ.forEach(b=>{let c,u;if(CIRR[b]){[c,u]=CIRR[b]}else if(CDBL.has(b)){c=b+b.slice(-1)+'er';u=b+b.slice(-1)+'est'}else if(/[^aeiou]y$/.test(b)){c=b.slice(0,-1)+'ier';u=b.slice(0,-1)+'iest'}else if(/e$/.test(b)){c=b+'r';u=b+'st'}else{c=b+'er';u=b+'est'}CMPR[c]=b;SUPR[u]=b});
+CMPR.further='far';SUPR.furthest='far';
+const cmpHow=(b,f)=>CIRR[b]?'הצורה החריגה של '+b+'.':CDBL.has(b)?'מילה קצרה ('+b+'), ולכן '+f+', ומכפילים את '+b.slice(-1)+'.':/[^aeiou]y$/.test(b)?'מילה שנגמרת ב־y ('+b+'): ה־y הופך ל־i, ואז '+f+'.':'מילה קצרה ('+b+'), ולכן '+f+'.';
+const LONGADJ=/(ive|ful|ous|able|ible|ant|ent|ing|ed|al|ic|ar|ary|ish|less)$/;
+const SOMEW={something:'משהו',someone:'מישהו',somebody:'מישהו',somewhere:'איפשהו, למקום כלשהו',anything:'משהו, כלום',anyone:'מישהו, אף אחד',anybody:'מישהו, אף אחד',anywhere:'בשום מקום, או בכל מקום',nothing:'שום דבר, כלום',nobody:'אף אחד',nowhere:'לשום מקום'};
+const POSS=new Set(['my','your','his','her','our','their','its']);
 function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'"));const out=[],seen=new Set();let perf=false;
  const add=(k,t)=>{const kk=k.toLowerCase();if(!seen.has(kk)){seen.add(kk);out.push([k,t])}};
  const ahead=i=>{for(let j=i+1;j<Math.min(L.length,i+5);j++){if(isV3(L[j]))return true;if(!SKIP.has(L[j]))return false}return false};
  const sinceBefore=i=>L[i-1]==='since';
  const isQ=/\?\s*$/.test(String(s));
+  /* going to + verb (a plan), not going to + a place */
+  const VTO=j=>{const x=L[j]||'',r=raw[j]||'';return !!x&&(BASEV.includes(x)||x==='be'||!(/^(the|a|an|my|your|his|her|our|their|this|that|these|those|school|work|bed|church|class|town|hospital|university|college|prison|court|sea|it|him|them|me|us|there|here)$/.test(x)||/^[A-Z]/.test(r)))};
+  const GT=j=>L[j]==='going'&&L[j+1]==='to'&&VTO(j+2);
+  const gtAhead=i=>{for(let j=i+1;j<Math.min(L.length,i+4);j++){if(GT(j)||L[j]==='gonna')return true;if(!(SKIP.has(L[j])||L[j]==='not'))return false}return false};
+  /* a future time word turns be + -ing into a fixed plan */
+  const FUTT=/ (tomorrow|tonight|next|soon) | this (weekend|evening|afternoon) | on (monday|tuesday|wednesday|thursday|friday|saturday|sunday) | at (one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|\d+) | what time /.test(' '+L.join(' ')+' ');
+  const ALSOV=new Set(['meeting','feeling']);
  /* PERF: the sentence has the have wagon (have + V3). Time words like today or the first time mean something else without it. */
  const PERF=L.some((x,j)=>AUXC[x]||x==="haven't"||x==="hasn't"||((x==='have'||x==='has'||/^(he|she|it|that|there|what|who)'s$/.test(x))&&ahead(j)));
  const DOQ=L.some(x=>/^(do|does|don't|doesn't)$/.test(x));
  const qAux=i=>isQ&&i<=4&&SUBJ.has(L[i+1]||'');
  const short=/^(yes|no)$/.test(L[0]||'')&&L.length<=4;
- const ingAhead=i=>{for(let j=i+1;j<Math.min(L.length,i+4);j++){const x=L[j];if(x==='going'&&L[j+1]==='to'&&BASEV.includes(L[j+2]||''))return false;if(/ing$/.test(x)&&x.length>4&&!NOTING.has(x))return true;if(!(SKIP.has(x)||x==='not'||x==='still'||x==='also'))return false}return false};
+ const ingAhead=i=>{for(let j=i+1;j<Math.min(L.length,i+4);j++){const x=L[j];if(GT(j))return false;if(/ing$/.test(x)&&x.length>4&&(!NOTING.has(x)||(j===i+1&&ALSOV.has(x))))return true;if(!(SKIP.has(x)||x==='not'||x==='still'||x==='also'))return false}return false};
  const ingBefore=i=>{for(let j=i-1;j>=Math.max(0,i-4);j--){const x=L[j];if(BEW.test(x))return x;if(!(SKIP.has(x)||x==='not'||x==='still'||x==='also'||(j===i-1&&false)))return null}return null};
  for(let i=0;i<L.length;i++){const w=L[i],W=raw[i];
   if(short&&i===L.length-1&&/^(do|does|don't|doesn't|am|is|are|isn't|aren't|not)$/.test(w)){add(W,'תשובה קצרה: חוזרים על הקרון מהשאלה ('+(/^do|^does|^don|^doesn/.test(w)?'do':'be')+'), בלי לחזור על הפועל.'+(/^(am|is|are)$/.test(w)?' בתשובה חיובית לא מקצרים: לא Yes, I\'m.':''));continue}
   if(short&&i===L.length-1&&MODALS[w]){add(W,'תשובה קצרה: חוזרים על הקרון מהשאלה ('+W+'), בלי לחזור על הפועל.');continue}
+  if((/^[a-z]+'d$/.test(w)||w==='had')&&L[i+1]==='better'){add(W+' better',(w==='had'?'':'קיצור של '+W.replace(/['’]d$/i,'')+' had better. ')+'had better: כדאי מאוד, אחרת תהיה בעיה (אזהרה). ה־\'d כאן הוא had, לא would. אחריו הפועל בבסיס, בלי to'+(L[i+2]==='not'?', ובשלילה not בא מיד אחרי better.':'.'));i++;continue}
+  if(BASEV.includes(w)&&(L[i-1]==='better'||(L[i-1]==='not'&&L[i-2]==='better'))){add(W,'צורת בסיס: אחרי had better הפועל בבסיס, בלי to.');continue}
+  if(/^(don't|doesn't|didn't)$/.test(w)&&L[i+1]==='have'&&L[i+2]==='to'){add(W+' have to',(w==="didn't"?'לא הייתי חייב (בעבר)':'לא חייב')+': אין צורך, אבל מותר. זה לא mustn\'t, שפירושו ״אסור״.'+(w==="doesn't"?' עם he, she, it: doesn\'t, ו־have נשאר בבסיס.':''));i+=2;continue}
+  if(w==='had'&&L[i+1]==='to'&&VTO(i+2)){add('had to','הייתי חייב: העבר של have to, וגם של must (ל־must אין עבר). אחריו הפועל בבסיס.');i++;continue}
   if(MODALS[w]){add(W,(qAux(i)?W+' קפץ לפני מי שעושה, וכך נוצרת שאלה. ':'')+MODALS[w]+'. קרון: אותו דבר לכל מי שעושה, ואחריו הפועל בבסיס, בלי to.');continue}
   if(MODC[w]&&!(/'d$/.test(w)&&ahead(i))){add(W,'קיצור של '+MODC[w]+'. '+(/'ll$/.test(w)?'will: עתיד, החלטה או הבטחה.':'would: דמיון, או נימוס.')+' אחריו הפועל בבסיס.');continue}
   if((w==='have'||w==='has')&&L[i+1]==='to'){add(W+' to','חייב (חובה). אחריו הפועל בבסיס.'+(w==='has'?' has to עם he, she, it.':''));i++;continue}
-  if(w==='going'&&L[i+1]==='to'&&BASEV.includes(L[i+2]||'')){add('going to','תוכנית או כוונה שכבר החלטת עליה. אחריו הפועל בבסיס.');i++;continue}
+  if(GT(i)){add('going to','תוכנית או כוונה שכבר החלטת עליה (או תחזית לפי מה שרואים עכשיו). אחריו הפועל בבסיס.');i++;continue}
+  if(w==='gonna'){add(W,'gonna: going to בדיבור מהיר. כותבים going to. אחריו הפועל בבסיס.');continue}
   if(w==='used'&&L[i+1]==='to'){add('used to','פעם: הרגל או מצב בעבר שכבר לא קיים. אחריו הפועל בבסיס.');i++;continue}
   if(w==='use'&&L[i+1]==='to'&&L.slice(0,i).some(x=>x==='did'||x==="didn't")){add('use to','used to בשאלה ובשלילה: did לוקח את העבר, ולכן use בלי d.');i++;continue}
   if(AUXC[w]){add(W,'קיצור של '+AUXC[w]+'. קרון have: מסתכלים על הזמן עד עכשיו, בלי רגע מסוים.');perf=true;continue}
-  if(BEC[w]){add(W,'קיצור של '+BEC[w]+'. '+(ingAhead(i)?'be כקרון: אחריו פועל עם ing, ויחד הם אומרים ״עכשיו, בתהליך״.':'be בהווה: '+(w==="i'm"?'am עם I.':'are עם you, we, they.')));continue}
-  if(/^(he|she|it|that|who|what)'s$/.test(w)&&ingAhead(i)){add(W,'קיצור של '+W.replace(/['’]s$/i,'')+' is. be כקרון: אחריו פועל עם ing, ויחד הם אומרים ״עכשיו, בתהליך״.');continue}
+  if(BEC[w]){add(W,'קיצור של '+BEC[w]+'. '+(ingAhead(i)?(FUTT?'be כקרון לפני ing, עם זמן בעתיד: תוכנית שכבר נקבעה (פגישה, טיסה).':'be כקרון: אחריו פועל עם ing, ויחד הם אומרים ״עכשיו, בתהליך״.'):gtAhead(i)?'be + going to: '+(w==="i'm"?'am עם I':'are עם you, we, they')+', ואחריו going to.':'be בהווה: '+(w==="i'm"?'am עם I.':'are עם you, we, they.')));continue}
+  if(/^(he|she|it|that|who|what)'s$/.test(w)&&ingAhead(i)){add(W,'קיצור של '+W.replace(/['’]s$/i,'')+' is. '+(FUTT?'be כקרון לפני ing, עם זמן בעתיד: תוכנית שכבר נקבעה (פגישה, טיסה).':'be כקרון: אחריו פועל עם ing, ויחד הם אומרים ״עכשיו, בתהליך״.'));continue}
+  if(/^(he|she|it|that|who|what)'s$/.test(w)&&gtAhead(i)){add(W,'קיצור של '+W.replace(/['’]s$/i,'')+' is. be + going to: is עם he, she, it, ואחריו going to.');continue}
   if(w==="there's"||(w==='there'&&/^(is|are|was|were|isn't|aren't|wasn't|weren't)$/.test(L[i+1]||''))||(/^(is|are|was|were)$/.test(w)&&L[i+1]==='there'&&isQ)){const k=w==='there'?'there '+raw[i+1]:/^(is|are|was|were)$/.test(w)?W+' there':W;add(k,/^(is|are|was|were)$/.test(w)?'שאלה: ״יש …?״. be קפץ לפני there.':'״יש״ (משהו קיים, נמצא במקום). there is לאחד, there are לרבים, ובעבר there was / there were.');if(w==='there')i++;else if(/^(is|are|was|were)$/.test(w))i++;continue}
   if(w==="it's"&&i===0&&!ahead(i)&&!/^(a|an|my|the|your|his|her|not)$/.test(L[i+1]||'')){add(W,'קיצור של It is. באנגלית משפט חייב נושא, גם כשבעברית אין (״קר״, ״מאוחר״, ״השעה חמש״).');continue}
   if(/^(he|she|it|that|there|what|who|where|how)'s$/.test(w)){const base=W.replace(/['’]s$/i,'');if(ahead(i)){add(W,'קיצור של '+base+' has. קרון have (עם he, she, it משתמשים ב־has).');perf=true}else add(W,'קיצור של '+base+' is.');continue}
@@ -4177,7 +5394,7 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if(w==="haven't"||w==="hasn't"){add(W,'קיצור של '+(w==="haven't"?'have':'has')+' not. בשלילה not נכנס מיד אחרי קרון have.');perf=true;continue}
   if(w==='never'){add(W,ahead(i)?'אף פעם. כבר שלילית, ולכן בלי not. נכנסת בין have לבין הצורה השלישית.':'אף פעם. כבר שלילית, ולכן בלי don\'t. באה לפני הפועל, ועם he או she הפועל שומר על ה־s.');continue}
   if(FREQ[w]){add(W,FREQ[w]+'. נכנס לפני הפועל הרגיל, אבל אחרי be: I usually drink / I\'m usually tired.');continue}
-  if(w==='ever'){add(W,'אי פעם, מתישהו. באה בשאלות על ניסיון, לפני הצורה השלישית.');continue}
+  if(w==='ever'){add(W,isQ?'אי פעם, מתישהו. באה בשאלות על ניסיון, לפני הצורה השלישית.':L.slice(0,i).some(x=>SUPR[x]||x==='most'||x==='least')?'אי פעם: אחרי ״הכי״ (the best … I\'ve ever …), מכל מה שקרה עד עכשיו. באה לפני הצורה השלישית.':'אי פעם, מתישהו. באה לפני הצורה השלישית.');continue}
   if(w==='already'){add(W,'כבר: משהו שקרה לפני עכשיו.');continue}
   if(w==='been'&&perf){const nx=L[i+1]||'';if(nx==='to')add('been to','הצורה השלישית של be. been to פירושו ״ביקרת שם וחזרת״.');else if(/ing$/.test(nx)&&nx.length>4){add(W,'הצורה השלישית של be. אחרי have חייבת לבוא צורה שלישית.');add(raw[i+1],'הסיומת ing אומרת שהפעולה עדיין בתהליך ונמשכת עד עכשיו.');i++}else if(ADJ.has(nx)){add(W,'הצורה השלישית של be. אחרי have חייבת לבוא צורה שלישית.');add(raw[i+1],'תואר שמתאר מצב. מצב לא בא עם ing, ולכן been ואחריו המצב.');i++}else add(W,'הצורה השלישית של be. אחרי have חייבת לבוא צורה שלישית.');perf=false;continue}
   if(perf&&isV3(w)){add(W,(PP[w]?'הצורה השלישית של '+PP[w]+'.':'הצורה השלישית של פועל רגיל (מוסיפים ed).')+' אחרי have תמיד באה הצורה השלישית.'+(w==='gone'?' gone to פירושו שנסע ועדיין שם.':'')+(w==='had'?' had היא הצורה השלישית של have, ולכן have had.':''));perf=false;continue}
@@ -4185,12 +5402,14 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if(w==='was'||w==='were'){add(W,ingAhead(i)?'be בעבר, כקרון לפני ing: באמצע, בתהליך, ברגע מסוים בעבר.':L[i+1]==='born'?'be בעבר, כי ״להיוולד״ באנגלית הוא be born.':qAux(i)?W+' קפץ לפני מי שעושה: שאלה בעבר עם be, בלי did.':'be בעבר פשוט: '+(w==='was'?'was עם I, he, she, it.':'were עם you, we, they.'));continue}
   if(w==="wasn't"||w==="weren't"){add(W,'קיצור של '+(w==="wasn't"?'was':'were')+' not. שלילה עם be בעבר: not אחרי be, בלי did.');continue}
   if(w==='born'){add(W,'נולד. באנגלית be born, ולכן I was born ולא I born.');continue}
-  if(/ing$/.test(w)&&w.length>4&&!NOTING.has(w)&&ingBefore(i)){add(W,'הסיומת ing אחרי be: הפעולה בתהליך'+(/^(was|were|wasn't|weren't)$/.test(ingBefore(i))?' באותו רגע בעבר.':', עכשיו או בתקופה הזאת.'));continue}
+  if(/ing$/.test(w)&&w.length>4&&(!NOTING.has(w)||(ALSOV.has(w)&&BEW.test(L[i-1]||'')))&&ingBefore(i)){const pb=/^(was|were|wasn't|weren't)$/.test(ingBefore(i));add(W,!pb&&FUTT?'הסיומת ing אחרי be, עם זמן בעתיד: תוכנית שכבר נקבעה.':'הסיומת ing אחרי be: הפעולה בתהליך'+(pb?' באותו רגע בעבר.':', עכשיו או בתקופה הזאת.'));continue}
   /* questions and negatives with do and be */
   if((w==='do'||w==='does')&&qAux(i)){add(W,w==='do'?'do קפץ לפני מי שעושה, וכך נוצרת שאלה. אין be במשפט, ולכן קוראים ל־do. אחריו הפועל בצורת בסיס.':'does: do עם he, she, it. הוא קפץ לשאלה ולקח איתו את ה־s, ולכן הפועל אחריו בלי s.');continue}
   if(w==='do'&&DOQ&&i>0&&L.slice(0,i).some(x=>x==='do'||x==='does')){add(raw[i-1]+' '+W,'כאן do הוא הפועל ״לעשות״ עצמו, בצורת בסיס. ה־do הראשון הוא הקרון.');continue}
+  if(w==="don't"&&L[i+1]==='think'&&L[i-1]==='i'){add("I don't think","I don't think + משפט: ״אני לא חושב ש…״. השלילה עוברת ל־think, והמשפט שאחריו חיובי (I don't think he'll come).");i++;continue}
   if(w==="don't"||w==="doesn't"){if(w==="don't"&&L[i-1]==='why'&&isQ)add("Why don't you","״למה שלא…״: הצעה, או שאלה למה משהו לא קורה.");else add(W,w==="don't"?'קיצור של do not. שלילה עם פועל רגיל: אחריו הפועל בצורת בסיס.':'קיצור של does not, עם he, she, it. ה־s עברה ל־does, ולכן הפועל אחריו בלי s.');continue}
-  if(/^(am|is|are)$/.test(w)&&ingAhead(i)){add(W,qAux(i)?'be קפץ לפני מי שעושה, וכך נוצרת שאלה. אחריו פועל עם ing: בתהליך, עכשיו.':'be כקרון: אחריו פועל עם ing, ויחד הם אומרים ״עכשיו, בתהליך״.');continue}
+  if(/^(am|is|are)$/.test(w)&&ingAhead(i)){add(W,qAux(i)?'be קפץ לפני מי שעושה, וכך נוצרת שאלה. אחריו פועל עם ing: '+(FUTT?'תוכנית שכבר נקבעה.':'בתהליך, עכשיו.'):(FUTT?'be כקרון לפני ing, עם זמן בעתיד: תוכנית שכבר נקבעה (פגישה, טיסה).':'be כקרון: אחריו פועל עם ing, ויחד הם אומרים ״עכשיו, בתהליך״.'));continue}
+  if(/^(am|is|are)$/.test(w)&&gtAhead(i)){add(W,(qAux(i)?'be קפץ לפני מי שעושה, וכך נוצרת שאלה. ':'')+'be + going to: am, is, are לפי מי שעושה.');continue}
   if(/^(am|is|are)$/.test(w)){add(W,qAux(i)?'be קפץ לפני מי שעושה, וכך נוצרת שאלה. אין פועל אחר במשפט, ולכן be ולא do.':w==='am'?'be עם I. אין פועל אחר במשפט, ולכן be.':w==='is'?'be עם he, she, it, או עם אדם אחד או דבר אחד.':'be עם you, we, they, או עם כמה.');continue}
   if(w==="isn't"||w==="aren't"){add(W,'קיצור של '+(w==="isn't"?'is':'are')+' not. שלילה עם be: not בא מיד אחרי be, בלי do.');continue}
   if(w==='not'&&/^(am|is|are|i'm|you're|we're|they're|he's|she's|it's)$/.test(L[i-1]||'')){add('not','שלילה עם be: not בא מיד אחרי be, בלי do.');continue}
@@ -4203,14 +5422,44 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
    if((w==='who'||w==='what')&&/ed$/.test(nx)||((w==='who'||w==='what')&&PS[nx])){add(W,(w==='who'?'מי':'מה')+'. כאן מילת השאלה היא מי שעושה, ולכן בלי did, והפועל בעבר.');continue}
    if((w==='who'||w==='what')&&S3B[nx]&&nx!=='does'&&nx!=='has'){add(W,(w==='who'?'מי':'מה')+'. כאן מילת השאלה היא מי שעושה, ולכן בלי do, והפועל עם s.');continue}
    add(W,{where:'איפה, וגם לאן.',what:'מה.',when:'מתי.',why:'למה.',how:'איך.',who:'מי.',which:'איזה, מתוך כמה אפשרויות.'}[w]+' מילת השאלה באה ראשונה, ואחריה הקרון שקופץ (be או do).');continue}
-  if(S3B[w]&&w!=='does'&&!['the','a','my','your','his','her','our'].includes(L[i-1]||'')){add(W,w==='has'?'has: הצורה של have עם he, she, it (״יש לו״, ״יש לה״).':S3B[w]+' עם s: עם he, she, it (או אדם אחד, או דבר אחד) מוסיפים s לפועל בהווה.');continue}
+  /* quantities: some, any, no, much, many, a lot of, a few, a little, too, enough */
+  if(w==='how'&&/^(much|many)$/.test(L[i+1]||'')){add('how '+raw[i+1],L[i+1]==='much'?'כמה: לדברים שלא סופרים (כסף, זמן), וגם מחיר.':'כמה: לדברים שסופרים, ואחריו רבים.');i++;continue}
+  if(w==='some'){add(W,isQ?'some בשאלה: הצעה או בקשה, כשמצפים לתשובה ״כן״ (Would you like some…?).':'some: קצת, כמה, בלי מספר מדויק. במשפט חיובי. לפני רבים (some apples) או לפני דבר שלא סופרים (some water).');continue}
+  if(w==='any'){const neg=L.some(x=>/n't$/.test(x)||x==='not'||x==='never'||x==='cannot');add(W,neg?'any בשלילה, במקום some: not + any = אין.':isQ?'any בשאלה, במקום some: שואלים אם יש בכלל.':'any במשפט חיובי: כל … שהוא, מה שתרצה (any time).');continue}
+  if(SOMEW[w]){const neg=L.some(x=>/n't$/.test(x)||x==='not'||x==='never'||x==='cannot');const k=w.slice(0,2);add(W,SOMEW[w]+'. '+(k==='so'?'some + thing, one, where: במשפט חיובי, ובהצעה או בבקשה.':k==='an'?(neg?'any + …: בשלילה, במקום some.':isQ?'any + …: בשאלה, במקום some.':'any + …: במשפט חיובי, ״כל … שהוא״.'):'כבר שלילי, ולכן הפועל חיובי, בלי not.'+(S3B[L[i+1]||'']?' ומתנהג כמו he: הפועל אחריו עם s.':'')));continue}
+  if(w==='no'&&i>0&&L[i+1]&&!/^(one|longer|problem|idea)$/.test(L[i+1])){add('no','no + שם: אין בכלל (כמו not any). הפועל נשאר חיובי, בלי not.');continue}
+  if(w==='none'){add(W,'אף אחד, כלום: תשובה לבד, בלי שם אחריה.');continue}
+  if(w==='a'&&L[i+1]==='lot'){if(L[i+2]==='of'){add('a lot of','הרבה, לשני הסוגים (a lot of people, a lot of time). הכי טבעי במשפט חיובי, ובלי of אי אפשר לפני שם.');i+=2}else{add('a lot',CMPR[L[i+2]||'']||L[i+2]==='more'?'a lot לפני השוואה: הרבה יותר.':'a lot לבד, בסוף המשפט: הרבה, מאוד (Thanks a lot).');i++}continue}
+  if(w==='lots'&&L[i+1]==='of'){add('lots of','הרבה (כמו a lot of, יומיומי).');i++;continue}
+  if(w==='a'&&L[i+1]==='few'){if(L[i+2]==='more'){add('a few more','עוד כמה (לדברים שסופרים).');i+=2}else{add('a few','כמה, מעט אבל יש. לפני רבים שסופרים (a few minutes).');i++}continue}
+  if(w==='a'&&L[i+1]==='little'){if(L[i+2]==='more'){add('a little more','עוד קצת (לדברים שלא סופרים).');i+=2}else if(CMPR[L[i+2]||'']){add('a little','a little לפני השוואה: קצת יותר (a little louder).');i++}else{add('a little','קצת, מעט אבל יש. לדברים שלא סופרים (a little sugar, a little French).');i++}continue}
+  if(w==='a'&&L[i+1]==='bit'){add('a bit',CMPR[L[i+2]||'']||L[i+2]==='more'?'a bit לפני השוואה: קצת יותר (a bit cheaper).':'קצת.');i++;continue}
+  if(w==='few'){add(W,'few בלי a: מעט מדי, כמעט אין (נשמע שלילי). עם a (a few) המשמעות חיובית: כמה.');continue}
+  if(w==='too'){if(/^(much|many)$/.test(L[i+1]||'')){add('too '+raw[i+1],'יותר מדי: too much לדברים שלא סופרים, too many לדברים שסופרים.'+(i+1===L.length-1?' כאן לבד, בסוף המשפט.':''));i++}else if(i===L.length-1)add(W,'too בסוף המשפט: גם (Me too).');else add(W,'too + תיאור: יותר מדי, ולכן יש בעיה (too expensive). לא too much expensive.');continue}
+  if(w==='enough'){const pv=L[i-1]||'',nx=L[i+1];const verbish=/^(have|has|had|got|need|needs|not|is|are|was|were|there's|isn't|aren't|eat|sleep|know|do|don't|doesn't|get|enough)$/.test(pv);if(i>0&&!verbish&&(!nx||nx==='to'||nx==='for'))add(W,'enough אחרי תיאור: מספיק (big enough). בא אחרי התיאור, לא לפניו.');else if(!nx)add(W,'מספיק (לבד, בלי שם).');else add(W,'enough + שם: מספיק (enough time, enough chairs).');continue}
+  if(w==='much'){if(L[i-1]==='very'||L[i-1]==='so')add(L[i-1]+' much',L[i-1]+' much: מאוד (בסוף משפט, או אחרי פועל).');else if(CMPR[L[i+1]||'']||/^(more|less)$/.test(L[i+1]||''))add(W,'much לפני השוואה: הרבה יותר (much better). לא very.');else add(W,'much: הרבה, לדברים שלא סופרים (time, money). בעיקר בשאלה ובשלילה; במשפט חיובי a lot of.');continue}
+  if(w==='many'){add(W,i===0?'Many בתחילת משפט: הרבה, לדברים שסופרים. קצת רשמי; בדיבור גם A lot of.':'many: הרבה, לדברים שסופרים (ברבים). בעיקר בשאלה ובשלילה; במשפט חיובי גם a lot of.');continue}
+  /* comparisons: than, -er, more, as … as, the -est, the most */
+  if(w==='than'){add(W,'than: ״מ…״ בהשוואה (bigger than). לא from ולא then.');continue}
+  if(w==='as'&&L[i+1]!=='soon'&&(L[i+2]==='as'||L[i+3]==='as')){add('as … as',(L[i-1]==='not'?'not as … as: פחות מ… (לא … כמו).':'as … as: כמו, שני הדברים שווים.')+' באמצע בא התיאור בצורה הרגילה, בלי er.');continue}
+  if(w==='one'&&L[i+1]==='of'&&L[i+2]==='the'){add('one of the …','אחד מתוך כמה: אחריו בא שם ברבים (one of the best restaurants).');i+=2;continue}
+  if(w==='later'&&L[i+1]!=='than'){add(W,'אחר כך, מאוחר יותר.');continue}
+  if(w==="let's"){add("Let's","Let's = let us: בוא נ…, הצעה לעשות משהו יחד. אחריו הפועל בבסיס.");continue}
+  if(CMPR[w]&&L[i-1]!=='the'){const b=CMPR[w];add(W,'יותר: צורת ההשוואה של '+b+'. '+cmpHow(b,'er'));continue}
+  if(SUPR[w]&&(L[i-1]==='the'||POSS.has(L[i-1]||''))){const b=SUPR[w];add((L[i-1]==='the'?'the ':'')+W,'הכי: צורת ״הכי״ של '+b+'. '+cmpHow(b,'est')+(L[i-1]==='the'?' לפני ״הכי״ תמיד the.':' עם '+L[i-1]+' (״שלי״, ״שלך״) בלי the.'));continue}
+  if(w==='more'){add(W,LONGADJ.test(L[i+1]||'')?'more + מילה ארוכה: יותר (more expensive). מילה קצרה מקבלת er במקום more.':'more: יותר, עוד (more water, more time), או לבד אחרי פועל (I like it more).');continue}
+  if((w==='most'||w==='least')&&L[i-1]==='the'){add('the '+W,w==='least'?'the least: הכי פחות (ההפך של the most).':LONGADJ.test(L[i+1]||'')?'the most + מילה ארוכה: הכי (the most expensive). מילה קצרה מקבלת est.':'the most: הכי הרבה.');continue}
+  if(w==='most'){add(W,'most בלי the: רוב (most people).');continue}
+  if(w==='less'){add(W,'less: פחות (לדברים שלא סופרים, או לפני תיאור).');continue}
+  if(S3B[w]&&w!=='does'&&!['the','a','my','your','his','her','our','their','any','some','no','many','few','more','enough','of','these','those','two','three'].includes(L[i-1]||'')){add(W,w==='has'?'has: הצורה של have עם he, she, it (״יש לו״, ״יש לה״).':S3B[w]+' עם s: עם he, she, it (או אדם אחד, או דבר אחד) מוסיפים s לפועל בהווה.');continue}
   if(BASEV.includes(w)&&DOQ&&L.slice(Math.max(0,i-3),i).some(x=>x==='does'||x==="doesn't")){add(W,'צורת בסיס, בלי s: אחרי does ו־doesn\'t הפועל חוזר לבסיס.');continue}
-  if(BASEV.includes(w)&&L.slice(Math.max(0,i-3),i).some(x=>MODALS[x]||MODC[x])){const m=L.slice(Math.max(0,i-3),i).reverse().find(x=>MODALS[x]||MODC[x]);add(W,'צורת בסיס: אחרי '+(MODC[m]?MODC[m].split(' ')[1]:m)+' הפועל בבסיס, בלי to ובלי s.');continue}
+  if(BASEV.includes(w)&&L[i-1]!=='to'&&L.slice(Math.max(0,i-3),i).some(x=>MODALS[x]||MODC[x])){const m=L.slice(Math.max(0,i-3),i).reverse().find(x=>MODALS[x]||MODC[x]);add(W,'צורת בסיס: אחרי '+(MODC[m]?MODC[m].split(' ')[1]:m)+' הפועל בבסיס, בלי to ובלי s.');continue}
   if(BASEV.includes(w)&&L.slice(Math.max(0,i-3),i).some(x=>x==='did'||x==="didn't")){add(W,'צורת בסיס: did כבר אומר ״עבר״, ולכן הפועל חוזר לבסיס.');continue}
   if(STATEV[w]||(S3B[w]&&STATEV[S3B[w]])){const b=STATEV[w]?w:S3B[w];add(W,b+' ('+STATEV[b]+'): פועל של מצב, ולא של פעולה. בא בלי ing, גם כשמדברים על עכשיו'+(b!==w?', ועם he, she, it מקבל s.':'.'));continue}
   if(w==='have'&&!ahead(i)){add(W,'״יש לי״, להחזיק. עם he, she, it: has.');continue}
   if(BASEV.includes(w)&&/^(i|you|we|they)$/.test(L[i-1]||'')&&!DOQ){add(W,'הפועל בצורת בסיס, כמו במילון: עם I, you, we, they אין s.');continue}
-  if(BASEV.includes(w)&&i>0&&/[^s]s$/.test(L[i-1])&&!S3B[L[i-1]]&&!DOQ){add(W,'הפועל בצורת בסיס: מי שעושה הוא כמה (כמו they), ולכן בלי s.');continue}
+  if(BASEV.includes(w)&&i>0&&/[^s']s$/.test(L[i-1])&&!S3B[L[i-1]]&&!DOQ){add(W,'הפועל בצורת בסיס: מי שעושה הוא כמה (כמו they), ולכן בלי s.');continue}
+  if(w==='left'&&L.slice(0,i).some(x=>/^(there|there's|no|any|much|many|nothing|some|little|few|anything)$/.test(x))){add(W,'left כאן: נשאר (There\'s no milk left = לא נשאר חלב).');continue}
   if(!perf&&!DOQ&&PS[w]&&!['read','put','cut','let','hit','set','shut','cost','hurt'].includes(w)&&!['to','did',"didn't",'will','can'].includes(L[i-1]||'')){add(W,'הצורה השנייה של '+PS[w]+'. עבר פשוט: אירוע מסוים שקרה ונגמר.');continue}
   if(!perf&&/ed$/.test(w)&&w.length>4&&!PS[w]&&!ADJ.has(w)&&!['need','feed','speed'].includes(w)&&i>0&&!['to','the','a','so','very','really','felt','feel','am','is','are','was','were','get','got'].includes(L[i-1])){add(W,'עבר פשוט (הצורה השנייה) של פועל רגיל: מוסיפים ed.');continue}
   if(w==='for'){const nx=L.slice(i+1,i+4).join(' ');if(L[i+1]!=='the'&&/\b(years?|hours?|minutes?|days?|weeks?|months?|ages|while|time|decades?)\b/.test(nx))add('for','משך: כמה זמן זה נמשך.');continue}
@@ -4218,9 +5467,11 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if(w==='ago'){add('ago','״לפני״, נמדד מעכשיו. בא אחרי משך הזמן, ותמיד עם עבר פשוט.');continue}
   if(w==='how'&&L[i+1]==='long'){add('How long','כמה זמן (משך). בתשובה באים for או since.');i++;continue}
   if(w==='when'){add(W,i===0?'שאלה על נקודה בזמן, ולכן תמיד עבר פשוט.':'״כאשר״. מסמן זמן מוגדר בעבר, ולכן עבר פשוט.');continue}
+  if(w==='yesterday'&&L[i-1]==='than'){add(W,'בהשוואה: than yesterday = מאשר אתמול.');continue}
   if(w==='yesterday'){add(W,sinceBefore(i)?'נקודת ההתחלה של since.':'זמן מוגדר שנגמר, ולכן עבר פשוט.');continue}
   if(w==='last'&&/^(week|year|month|summer|winter|night|weekend|saturday|sunday|friday|time)$/.test(L[i+1]||'')){const k='last '+raw[i+1];add(k,sinceBefore(i)?'נקודת ההתחלה של since: מאז ועד עכשיו.':'זמן מוגדר שנגמר, ולכן עבר פשוט.');i++;continue}
   if(w==='in'&&/^(19|20)\d\d$/.test(L[i+1]||'')){add('in '+raw[i+1],'שנה מוגדרת בעבר, ולכן עבר פשוט.');i++;continue}
+  if(w==='times'&&L[i-1]==='many'&&!PERF)continue;
   if(w==='once'||w==='twice'||w==='times'){const hab=L[i+1]==='a'&&/^(day|week|month|year)$/.test(L[i+2]||'');add(w==='times'?'… times':W,hab?'כמה פעמים בתקופה (a week = בשבוע): הרגל, ולכן הפועל לבד. בסוף המשפט.':'כמה פעמים בחיים. המילים האלה באות בסוף המשפט.');continue}
   if(w==='every'&&/^(day|morning|evening|night|week|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday|summer|winter)$/.test(L[i+1]||'')){add('every '+raw[i+1],'הרגל, משהו שחוזר. בא בסוף המשפט.');i++;continue}
   if(w==='on'&&/^(mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays)$/.test(L[i+1]||'')){add('on '+raw[i+1],'יום ברבים: בכל שבוע. הרגל, ולכן הפועל לבד.');i++;continue}
