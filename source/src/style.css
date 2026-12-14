@@ -130,3 +130,11 @@ details summary{cursor:pointer;color:var(--sky);font-size:14px;padding:8px 0;min
 .unit.on{border-width:2px;border-color:var(--sky)}
 .card.nextu{border-color:var(--teal)}
 .unit.boss{border-style:dashed}
+
+/* lab */
+.labg{display:grid;gap:8px}.labg .card{margin:0}
+.labc{border-color:var(--line)}
+.pair2{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
+.sxclock{font-size:56px;font-weight:700;text-align:center;color:var(--sky);font-family:Rubik,Arial,sans-serif;margin:6px 0}
+.rung-done{border-color:#2b6f63}
+.fastrev{margin-top:6px}

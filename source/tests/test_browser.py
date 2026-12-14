@@ -17,7 +17,8 @@ DIST = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 
 FIX = os.path.join(HERE, "fixtures")
 VIEWS = ["home", "map", "unit", "place", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "progress", "glossary", "scene", "mission",
          "unit-u1a", "unit-u1b", "unit-u1c", "unit-u3", "tool-be1", "tool-beq", "tool-ps", "tool-psn", "tool-doq", "tool-whq",
-         "scene-u1a", "scene-u1b", "scene-u1c", "scene-u3", "mission-w1", "mission-u3"]
+         "scene-u1a", "scene-u1b", "scene-u1c", "scene-u3", "mission-w1", "mission-u3",
+         "lab", "compass", "sounds", "sound-th", "sound-ed", "listen", "listen-0", "words", "sixty", "record", "debate", "ladder"]
 FAILS = []
 
 
@@ -50,7 +51,7 @@ def fake_api(route):
         p = body["messages"][-1]["content"]
         if "single word OK" in p:
             text = "OK"
-        elif "job-interview transcript" in p or "border-control conversation" in p:
+        elif "job-interview transcript" in p or "border-control conversation" in p or "Here is a debate" in p or "spoke for about a minute" in p:
             text = json.dumps({"summary": "עבודה טובה.", "good": ["פתחת עם I've"], "fixes": [{"said": "I work in education three years", "better": "I've been working in education for three years", "why": "זה התחיל בעבר ועדיין נמשך.", "more": [{"en": "I've been teaching for two years.", "he": "אני מלמד כבר שנתיים."}]}], "tools_used": ["dur"], "next": "פתח עם have."})
         elif "wants to say this in English" in p:
             text = json.dumps({"tool": "dur", "hints": ["זה עדיין נמשך?", "יש משך?"], "skeleton": "I've ___ ___ on this project for a month.", "english": "I've been working on this project for a month.", "spoken": "I've been working on this project for a month.", "alternatives": [], "parts": [{"part": "I've", "why": "קרון have"}], "explanation": "הסבר.", "more": [{"en": "She's been studying for an hour.", "he": "היא לומדת כבר שעה."}]})
@@ -62,8 +63,8 @@ def fake_api(route):
                   body=json.dumps({"content": [{"type": "text", "text": text}]}))
 
 
-def run_session(pg, mode, steps=45):
-    pg.evaluate("location.hash='#practice'")
+def run_session(pg, mode, steps=45, page="practice"):
+    pg.evaluate(f"location.hash='#{page}'")
     pg.wait_for_timeout(150)
     pg.locator(f"[data-act=start][data-mode={mode}]").first.click()
     pg.wait_for_timeout(150)
@@ -80,7 +81,10 @@ def run_session(pg, mode, steps=45):
             pg.click("[data-act=tcheck]")
         elif pg.locator("#sp").count():
             pg.fill("#sp", "I work here three years")
-            pg.click("[data-act=scheck]")
+            for act in ("scheck", "trcheck", "dcheck"):
+                if pg.locator(f"[data-act={act}]").count():
+                    pg.click(f"[data-act={act}]")
+                    break
             pg.wait_for_timeout(250)
         elif pg.locator("[data-act=shdone]").count():
             pg.click("[data-act=shdone]")
@@ -102,7 +106,7 @@ def idb_copy(pg):
 def main():
     srv, url = serve()
     with sync_playwright() as p:
-        kw = {"args": ["--no-sandbox"]}
+        kw = {"args": ["--no-sandbox", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"]}
         if os.environ.get("CHROME"):
             kw["executable_path"] = os.environ["CHROME"]
         b = p.chromium.launch(**kw)
@@ -295,6 +299,81 @@ def main():
         pg.evaluate("location.hash='#progress'")
         pg.wait_for_timeout(150)
         check(pg.locator(".ach.got").count() >= 3, "progress: achievements not shown")
+
+        # phase 5 lab: game modes, compass, sounds, listening, 60 seconds, recording, debate, ladder
+        for m in ["trans", "timeline", "chunks", "real", "dict"]:
+            check(run_session(pg, m, page="lab"), f"lab mode {m} did not reach the summary")
+        pg.evaluate("location.hash='#practice'")
+        pg.wait_for_timeout(150)
+        check(run_session(pg, "words", page="words"), "words did not reach the summary")
+        pg.evaluate("location.hash='#compass'")
+        pg.wait_for_timeout(150)
+        pg.click("[data-act=cmp][data-k=st][data-v=past]")
+        pg.click("[data-act=cmp][data-k=f][data-v='?']")
+        pg.click("[data-act=cmp][data-k=si][data-v='2']")
+        pg.wait_for_timeout(100)
+        check(pg.locator("#view .card .ltr", has_text="Did he work from home yesterday?").count() == 1, "compass did not build the question")
+        pg.evaluate("location.hash='#sound-th'")
+        pg.wait_for_timeout(150)
+        pg.click("[data-act=sdrill]")
+        for _ in range(10):
+            pg.locator("#opts button").first.click()
+            pg.click("[data-act=snext]")
+            pg.wait_for_timeout(40)
+        check(pg.locator("[data-act=sdrill]", has_text="סבב חדש").count() == 1, "sound drill did not end")
+        pg.evaluate("location.hash='#listen-0'")
+        pg.wait_for_timeout(150)
+        pg.locator("[data-act=lans]").first.click()
+        pg.wait_for_timeout(100)
+        check(pg.locator(".bubble").count() >= 2, "listening: transcript not shown after the answer")
+        pg.evaluate("location.hash='#sixty'")
+        pg.wait_for_timeout(150)
+        pg.click("[data-act=sxstart]")
+        pg.fill("#sxt", "I work from home and I usually start at eight")
+        pg.click("[data-act=sxstop]")
+        pg.wait_for_timeout(150)
+        check(pg.locator("text=מילים בדקה").count() >= 1, "60 seconds: no fluency numbers")
+        pg.evaluate("location.hash='#record'")
+        pg.wait_for_timeout(150)
+        pg.click("[data-act=rcstart]")
+        pg.wait_for_timeout(1200)
+        pg.fill("#rct", "I'm a teacher and this week I worked a lot")
+        pg.click("[data-act=rcstop]")
+        pg.wait_for_timeout(700)
+        pg.fill("#rct", "I'm a teacher and this week I worked a lot")
+        pg.click("[data-act=rcsave]")
+        pg.wait_for_timeout(500)
+        pg.evaluate("location.hash='#debate'")
+        pg.wait_for_timeout(150)
+        pg.locator("[data-act=dbpick]").first.click()
+        pg.click("[data-act=dbside][data-v=pro]")
+        pg.wait_for_timeout(500)
+        if pg.locator("#db0").count():
+            pg.fill("#db0", "In my opinion, it saves time.")
+            pg.click("[data-act=dbsave]")
+        else:
+            for _ in range(3):
+                pg.fill("#dbA", "In my opinion, it saves time on the road.")
+                pg.click("[data-act=dbsend]")
+                pg.wait_for_timeout(400)
+            pg.click("[data-act=dbfb]")
+            pg.wait_for_timeout(600)
+            check(pg.locator("text=המשוב של המאמן").count() == 1, "debate: no coach feedback")
+        pg.evaluate("location.hash='#ladder'")
+        pg.wait_for_timeout(150)
+        pg.locator("[data-act=ldopen]").first.click()
+        pg.locator("[data-act=ldfeel]").nth(2).click()
+        pg.locator("[data-act=ldsave]").click()
+        pg.wait_for_timeout(200)
+        lab = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress'))")
+        check(len(lab.get("flu", [])) >= 1, "60 seconds not saved")
+        check(len(lab.get("recs", [])) == 1 and lab["recs"][0]["w"] >= 5, "monthly recording not saved: " + str(lab.get("recs")))
+        check(len(lab.get("ladder", {})) == 1, "ladder step not saved")
+        check(lab.get("snd", {}).get("th") is not None and len(lab.get("lst", {})) + 1 >= 1, "sound drill score not saved")
+        check(lab.get("deb", 0) >= 1, "debate not counted")
+        has_audio = pg.evaluate("""() => new Promise(res => { const r = indexedDB.open('fluent-quest-audio', 1); r.onupgradeneeded = () => r.result.createObjectStore('rec');
+            r.onsuccess = () => { try { const q = r.result.transaction('rec').objectStore('rec').count(); q.onsuccess = () => res(q.result); q.onerror = () => res(-1); } catch (e) { res(-2); } }; r.onerror = () => res(-3); })""")
+        check(has_audio == 1, "the monthly recording's audio was not kept on the device: " + str(has_audio))
 
         real = [e for e in errors if "401" not in e and "Failed to load resource" not in e]
         check(not real, "script errors: " + " | ".join(real[:5]))

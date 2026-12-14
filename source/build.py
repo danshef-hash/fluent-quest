@@ -12,9 +12,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ROOT)
 SRC = os.path.join(ROOT, "src")
 DIST = os.path.join(ROOT, "dist")
-VERSION = "fq-2026-12-14d"
-JS_ORDER = ["content_common.js", "content_u1a.js", "content_u1b.js", "content_u1c.js", "content_u2a.js", "content_u2b.js", "content_u3.js", "content_missions.js", "content_place.js", "content_map.js", "core.js", "store.js", "speech.js", "ai.js", "game.js", "place.js",
-            "practice.js", "views.js", "main.js"]
+VERSION = "fq-2026-12-14e"
+JS_ORDER = ["content_common.js", "content_u1a.js", "content_u1b.js", "content_u1c.js", "content_u2a.js", "content_u2b.js", "content_u3.js", "content_missions.js", "content_games.js", "content_sounds.js", "content_listen.js", "content_words.js", "content_place.js", "content_map.js", "core.js", "engine.js", "store.js", "speech.js", "ai.js", "game.js", "place.js",
+            "practice.js", "lab.js", "views.js", "main.js"]
 ICONS = ["icon-192.png", "icon-512.png", "icon-maskable.png"]
 PUBLISHED = ["index.html", "sw.js", "manifest.webmanifest"] + ICONS
 BG = "#0a1324"

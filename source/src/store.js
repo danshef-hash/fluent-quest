@@ -11,7 +11,8 @@ const blankTools=()=>{const o={};T.forEach(t=>o[t.id]={rec:0,build:0,say:0,fast:
 const blankScene=()=>({first:null,last:null,ft:0,lt:0}),blankMission=()=>({done:0,fb:null,t:0});
 const blank=()=>({v:SCHEMA,u:0,days:[],spoken:0,answers:0,correct:0,recent:[],tools:blankTools(),deck:{},scene:blankScene(),mission:blankMission(),read:{},err:{},rate:1,
  xp:0,ach:{},best:0,freeze:0,fz7:0,fzd:'',frozen:[],daily:null,week:null,place:null,stat:{sessions:0,speedBest:0,reviewClear:0,allQuests:0},
- scenes:{},missions:{},cu:''});
+ scenes:{},missions:{},cu:'',
+ flu:[],recs:[],ladder:{},snd:{},lst:{},deb:0});
 function lsGet(k){try{const v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function fix(o){const b=blank();if(!o||typeof o!=='object'||Array.isArray(o))return b;for(const k in b){if(o[k]===undefined||o[k]===null&&b[k]!==null)o[k]=b[k]}
@@ -20,6 +21,7 @@ function fix(o){const b=blank();if(!o||typeof o!=='object'||Array.isArray(o))ret
  ['scenes','missions'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
  for(const k in o.scenes)o.scenes[k]=Object.assign(blankScene(),o.scenes[k]||{});for(const k in o.missions)o.missions[k]=Object.assign(blankMission(),o.missions[k]||{});
  if(typeof o.cu!=='string')o.cu='';
+ ['flu','recs'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});['ladder','snd','lst'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});o.deb=+o.deb||0;
  if(!Array.isArray(o.days))o.days=[];if(!Array.isArray(o.recent))o.recent=[];if(!Array.isArray(o.frozen))o.frozen=[];
  o.stat=Object.assign({},b.stat,o.stat&&typeof o.stat==='object'?o.stat:{});if(!o.ach||typeof o.ach!=='object'||Array.isArray(o.ach))o.ach={};
  ['best','freeze','fz7','xp'].forEach(k=>{o[k]=+o[k]||0});
@@ -59,6 +61,12 @@ function merge(a,b){a=migrate(a);b=migrate(b);const newer=a.u>=b.u?a:b,o=newer==
  for(const k in n.stat)n.stat[k]=Math.max((a.stat||{})[k]||0,(b.stat||{})[k]||0);
  n.ach=Object.assign({},a.ach,b.ach);for(const k in a.ach||{})if(b.ach&&b.ach[k])n.ach[k]=Math.min(a.ach[k],b.ach[k]);
  n.frozen=[...new Set([...(a.frozen||[]),...(b.frozen||[])])].sort();
+ /* lab: minutes spoken, monthly recordings, ladder steps, drill and listening scores */
+ {const seen=new Set(),fl=[];a.flu.concat(b.flu).forEach(r=>{if(r&&!seen.has(r.t)){seen.add(r.t);fl.push(r)}});n.flu=fl.sort((x,y)=>x.t-y.t).slice(-100)}
+ {const by={};a.recs.concat(b.recs).forEach(r=>{if(r&&r.m&&(!by[r.m]||(r.t||0)>(by[r.m].t||0)))by[r.m]=r});n.recs=Object.values(by)}
+ n.ladder=Object.assign({},b.ladder,a.ladder);for(const k in b.ladder)if(a.ladder[k]&&b.ladder[k].t<a.ladder[k].t)n.ladder[k]=b.ladder[k];
+ ['snd','lst'].forEach(f=>{n[f]={};for(const k of new Set(Object.keys(a[f]).concat(Object.keys(b[f]))))n[f][k]=Math.max(a[f][k]||0,b[f][k]||0)});
+ n.deb=Math.max(a.deb||0,b.deb||0);
  if(o.place&&(!n.place||(o.place.t||0)>(n.place.t||0)))n.place=o.place;
  delete n._mig;n.u=Math.max(a.u||0,b.u||0);n.v=SCHEMA;return n}
 function save(){P.u=Date.now();if(!lsSet(LK,P))saveFailed()}

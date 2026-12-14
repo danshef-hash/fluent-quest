@@ -26,10 +26,13 @@ const QUESTS={
  shadow:{t:'סיים סבב ״הקשב וחזור״',n:1,v:d=>d.sess.shadow||0},
  tool:{t:'סיים סבב ״תרגל כלי״',n:1,v:d=>d.sess.tool||0},
  review:{t:'סיים את כל החזרה של היום',n:1,v:d=>d.clear?1:0},
- mine:{t:'בנה משפט אחד ב״המשפט שלי״',n:1,v:d=>d.mine}
+ mine:{t:'בנה משפט אחד ב״המשפט שלי״',n:1,v:d=>d.mine},
+ trans:{t:'סיים סבב במכונת ההמרה',n:1,v:d=>d.sess.trans||0},
+ sixty:{t:'דבר 60 שניות על נושא',n:1,v:d=>d.sess.sixty||0},
+ listen:{t:'האזן לשיחה וענה נכון',n:1,v:d=>d.sess.listen||0}
 };
 function pickQuests(day){const r=seeded('fq'+day);const pick=a=>a[Math.floor(r()*a.length)];
- const c=['speed','mixed','shadow','tool','trap5','tiles4'];if(dueKeys().length)c.push('review','review');if(AIKEY)c.push('mine');
+ const c=['speed','mixed','shadow','tool','trap5','tiles4','trans','sixty','listen'];if(dueKeys().length)c.push('review','review');if(AIKEY)c.push('mine');
  return [pick(['correct15','correct15','correct25']),pick(['spoken5','spoken10','speak3']),pick(c)]}
 function blankDaily(d){return {d,correct:0,spoken:0,mine:0,sess:{},types:{},q:pickQuests(d),done:{},all:0,clear:0}}
 function rollDay(){const t=today();if(!P.daily||P.daily.d!==t)P.daily=blankDaily(t);
@@ -51,6 +54,8 @@ function gameSession(s){rollDay();P.stat.sessions++;const m=s.mode;P.daily.sess[
  if(m==='review'&&!dueKeys().length){P.daily.clear=1;P.stat.reviewClear++}
  questCheck();achCheck();save()}
 function gameMission(){addXP(XP.mission);achCheck();save()}
+/* an activity outside the practice sessions (60 seconds, listening, the ladder…) counts toward today's quests */
+function gameAct(kind){rollDay();P.daily.sess[kind]=(P.daily.sess[kind]||0)+1;questCheck();achCheck();save()}
 function gameMine(){rollDay();P.daily.mine++;questCheck();achCheck();save()}
 function questCheck(){const d=P.daily;if(!d)return;for(const q of d.q){const Q=QUESTS[q];if(Q&&!d.done[q]&&Q.v(d)>=Q.n){d.done[q]=Date.now();addXP(XP.quest);celebrate({k:'quest',t:'משימה הושלמה: '+Q.t,d:'+'+XP.quest+' נקודות'})}}
  if(!d.all&&d.q.every(q=>d.done[q])){d.all=1;P.stat.allQuests++;addXP(XP.allQuests);celebrate({k:'quest',t:'כל המשימות של היום',d:'+'+XP.allQuests+' נקודות בונוס'})}
@@ -79,7 +84,13 @@ const ACH=[
  {id:'speed18',t:'ברק',d:'18 ומעלה בסבב מהירות',ok:()=>(P.stat.speedBest||0)>=18,ic:'bolt'},
  {id:'mine5',t:'המשפטים שלי',d:'5 משפטים שבנית ב״המשפט שלי״',ok:()=>MINE.filter(m=>m.en).length>=5,ic:'chat'},
  {id:'clear',t:'שולחן נקי',d:'סיימת את כל החזרה של יום אחד',ok:()=>(P.stat.reviewClear||0)>=1,ic:'check'},
- {id:'q3',t:'יום מלא',d:'כל שלוש המשימות של יום אחד',ok:()=>(P.stat.allQuests||0)>=1,ic:'target'}];
+ {id:'q3',t:'יום מלא',d:'כל שלוש המשימות של יום אחד',ok:()=>(P.stat.allQuests||0)>=1,ic:'target'},
+ {id:'sixty',t:'דקה שלמה',d:'דיברת 60 שניות על נושא',ok:()=>(P.flu||[]).length>=1,ic:'mic'},
+ {id:'sixty10',t:'עשר דקות',d:'עשר פעמים 60 שניות',ok:()=>(P.flu||[]).length>=10,ic:'mic'},
+ {id:'rec1',t:'ההקלטה הראשונה',d:'ההקלטה החודשית הראשונה שלך',ok:()=>(P.recs||[]).length>=1,ic:'mic'},
+ {id:'debate1',t:'מתווכח',d:'סיימת דיבייט',ok:()=>(P.deb||0)>=1,ic:'chat'},
+ {id:'ladder3',t:'שלוש מדרגות',d:'3 שלבים בסולם הביטחון',ok:()=>Object.keys(P.ladder||{}).length>=3,ic:'step'},
+ {id:'ladder12',t:'בראש הסולם',d:'כל 12 השלבים בסולם הביטחון',ok:()=>Object.keys(P.ladder||{}).length>=12,ic:'trophy'}];
 function achCheck(silent){for(const a of ACH){if(!P.ach[a.id]&&a.ok()){P.ach[a.id]=Date.now();if(!silent)celebrate({k:'ach',t:'הישג חדש: '+a.t,d:a.d})}}}
 const ACH_IC={step:'<path d="M5 19h4v-4h4v-4h4V7h3"/>',map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',check:'<path d="M5 12l5 5 9-10"/>',flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 3 4 1-2 0-5 0-7z"/>',star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/>',bolt:'<path d="M13 3 4 14h7l-1 7 9-11h-7z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',snow:'<path d="M12 2v20M4 7l16 10M20 7 4 17M9 4l3 3 3-3M9 20l3-3 3 3"/>'};
 const achIcon=k=>SV+(ACH_IC[k]||ACH_IC.star)+'</svg>';

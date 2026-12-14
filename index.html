@@ -147,6 +147,14 @@ details summary{cursor:pointer;color:var(--sky);font-size:14px;padding:8px 0;min
 .unit.on{border-width:2px;border-color:var(--sky)}
 .card.nextu{border-color:var(--teal)}
 .unit.boss{border-style:dashed}
+
+/* lab */
+.labg{display:grid;gap:8px}.labg .card{margin:0}
+.labc{border-color:var(--line)}
+.pair2{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
+.sxclock{font-size:56px;font-weight:700;text-align:center;color:var(--sky);font-family:Rubik,Arial,sans-serif;margin:6px 0}
+.rung-done{border-color:#2b6f63}
+.fastrev{margin-top:6px}
 </style>
 <script>/* Fluent Quest storage guard. Runs before every other script on the page.
    1. All of the app's keys start with "fq:". The address danshef-hash.github.io is shared by several apps, so the prefix
@@ -570,7 +578,7 @@ details summary{cursor:pointer;color:var(--sky);font-size:14px;padding:8px 0;min
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-14d";
+const APP_VERSION="fq-2026-12-14e";
 /* ---- content_common.js ---- */
 /* Shared by every unit file. Loaded first. */
 window.FQ_CTX = {work:"עבודה",tech:"טכנולוגיה",travel:"טיולים",food:"אוכל",home:"בית ומשפחה",friends:"חברים",fun:"פנאי",feel:"רגשות",learn:"לימודים",daily:"יומיום"};
@@ -2787,6 +2795,296 @@ window.MISSIONS = {
   }
 };
 
+/* ---- content_games.js ---- */
+/* Content of the games and the free-speaking tools. lv / w = the world it suits (it is shown from that world on). */
+
+/* "What he really meant": what a common English phrase means in real life, beyond its words. o[0] is right. */
+window.REAL = [
+  {lv:1, e:"Not bad.", c:"שאלת חבר איך היה הסרט.", o:["די טוב, בעצם טוב","רע מאוד","הוא לא יודע"], y:"Not bad היא לשון המעטה: באנגלית, במיוחד בבריטית, מעדיפים לומר ״לא רע״ במקום ״טוב מאוד״. בדרך כלל זה אומר שזה היה טוב, ולפעמים ממש טוב. אם משהו רע, אומרים It wasn't great או It was bad."},
+  {lv:1, e:"I'm good, thanks.", c:"המלצרית שואלת אם אתה רוצה עוד קפה.", o:["לא, תודה, לא צריך","כן, בבקשה","אני אדם טוב"], y:"כשמציעים לך משהו, I'm good פירושו ״אני בסדר, לא צריך״, כלומר סירוב מנומס. ישראלים לפעמים מבינים את זה כ״כן״. אם רוצים, אומרים Yes, please."},
+  {lv:1, e:"Sure.", c:"ביקשת מקולגה להעביר לך מסמך.", o:["כן, בשמחה","אני בטוח","אולי, נראה"], y:"Sure כתשובה לבקשה פירושו ״כן, בטח״. זו הסכמה, לא ״אני בטוח״. ״אני בטוח״ הוא I'm sure. בטון יבש מאוד, Sure יכול להישמע קצת חסר התלהבות, אבל ברוב המקרים זו פשוט הסכמה."},
+  {lv:1, e:"How are you doing?", c:"הקופאי בסופר אומר לך את זה כשאתה מגיע לקופה.", o:["שלום, מה שלומך (ברכה, לא שאלה אמיתית)","מה אתה עושה עכשיו?","איך אתה עושה את זה?"], y:"How are you doing? ו־How's it going? הן ברכות. לא מצפים לתשובה מפורטת: עונים Good, thanks. And you? ישראלים לפעמים עונים בפירוט, וזה מפתיע את השומע."},
+  {lv:1, e:"Excuse me.", c:"אישה רוצה לעבור במעבר צר ליד הכיסא שלך.", o:["סליחה, אפשר לעבור?","אני מצטערת מאוד","תוציא אותי מכאן"], y:"Excuse me משמש כדי לפנות למישהו או לבקש לעבור. Sorry משמש להתנצלות על משהו שעשית. ״אני מצטערת מאוד״ הוא I'm so sorry."},
+  {lv:2, e:"Let's grab a coffee sometime.", c:"מכר שפגשת ברחוב אומר את זה בסוף השיחה.", o:["נשמח להיפגש מתישהו (הזמנה כללית, לא בהכרח תוכנית)","בוא נשתה קפה עכשיו","תביא לי קפה"], y:"Let's grab a coffee sometime היא דרך נעימה לסיים שיחה. sometime (מתישהו) אומר שאין תאריך. אם באמת רוצים להיפגש, מציעים זמן: How about Tuesday? בלי זה, זו בעיקר נימוס."},
+  {lv:2, e:"I'll think about it.", c:"הצעת למנהל רעיון, וזו התשובה.", o:["כנראה לא, בנימוס","כן, בטוח","אני כבר יודע את התשובה"], y:"I'll think about it לפעמים באמת אומר ״אחשוב״, אבל הרבה פעמים זו דרך מנומסת להגיד לא, או לדחות. אם אחרי כמה ימים אין תשובה, זה כנראה היה ״לא״."},
+  {lv:2, e:"No worries.", c:"התנצלת על איחור של חמש דקות.", o:["אין בעיה, הכול בסדר","אל תדאג, יהיה גרוע","אין לי דאגות בחיים"], y:"No worries היא תשובה נפוצה לתודה או להתנצלות: ״אין בעיה, הכול טוב״. קרובות אליה: No problem ו־That's okay."},
+  {lv:2, e:"I'm on my way.", c:"חבר כותב לך את זה בהודעה, כשאתם אמורים להיפגש עכשיו.", o:["אני בדרך (לפעמים: עוד רגע יוצא)","אני בדרך שלי בחיים","כבר הגעתי"], y:"I'm on my way פירושו ״אני בדרך אליך״. בפועל זה לפעמים נאמר רגע לפני שיוצאים. ״הגעתי״ הוא I'm here."},
+  {lv:2, e:"Sorry?", c:"מישהו אמר לך משהו בשקט, והוא נשמע כך, עם מנגינה עולה.", o:["סליחה, לא שמעתי, אפשר לחזור?","אני מצטער","סליחה על הטעות"], y:"Sorry? עם מנגינה עולה פירושו ״לא שמעתי, אפשר לחזור?״. זו דרך מנומסת יותר מ־What? כשמתנצלים באמת, המנגינה יורדת: I'm sorry."},
+  {lv:3, e:"With all due respect…", c:"קולגה בישיבה פותח את המשפט שלו כך, אחרי שהמנהל דיבר.", o:["עוד רגע הוא לא יסכים","הוא מכבד מאוד את המנהל","הוא מסכים לגמרי"], y:"With all due respect (עם כל הכבוד) הוא כמעט תמיד הקדמה לאי־הסכמה. כמו בעברית, ״עם כל הכבוד״ מבשר שעומד לבוא ״אבל״."},
+  {lv:3, e:"I hear you.", c:"התלוננת לחבר על עומס בעבודה.", o:["אני מבין את מה שאתה מרגיש (לא בהכרח מסכים)","אני שומע אותך טוב, הקליטה טובה","אני מסכים איתך לגמרי"], y:"I hear you פירושו ״אני מבין אותך, אני איתך ברגש״. לפעמים זה גם מקדים אי־הסכמה: I hear you, but… זה לא קשור לאיכות השמע."},
+  {lv:3, e:"Let's take this offline.", c:"בישיבה של עשרה אנשים, שניים מתחילים להתווכח על פרט קטן.", o:["נדבר על זה אחר כך, לא בישיבה הזאת","בוא נכבה את האינטרנט","בוא נוותר על הנושא"], y:"take this offline בעבודה פירושו ״נמשיך את זה בשיחה נפרדת, לא בפורום הזה״. זו דרך מנומסת להחזיר את הישיבה למסלול."},
+  {lv:3, e:"Quick question…", c:"קולגה ניגש לשולחן שלך ופותח כך.", o:["יש לי שאלה (לא בהכרח קצרה)","שאלה של כן או לא בלבד","אני ממהר"], y:"Quick question היא פתיחה נפוצה כדי לא להישמע מפריע. השאלה עצמה יכולה להיות ארוכה. זו בעיקר נימוס: ״סליחה שאני מפריע״."},
+  {lv:3, e:"Per my last email…", c:"כך מתחיל מייל מלקוח, אחרי ששאלת אותו משהו שהוא כבר כתב.", o:["כמו שכבר כתבתי לך (בעצבנות קלה)","לפי המייל הבא שאשלח","המייל האחרון שלי בחיים"], y:"Per my last email נשמע פורמלי, אבל בפועל הוא אומר ״כבר כתבתי לך את זה, תקרא״. בעבודה זה נחשב קצת חד. ניסוח רך יותר: As I mentioned in my last email."},
+  {lv:3, e:"I was wondering if you could help me.", c:"כך פונה אליך תייר ברחוב.", o:["בקשה מנומסת: אפשר עזרה?","הוא תוהה ומבולבל","הוא שאל את עצמו בעבר"], y:"I was wondering if… היא דרך מנומסת מאוד לבקש משהו. למרות הצורה (עבר + ing), הבקשה היא עכשיו. ככל שהמשפט ״רחוק״ יותר מהעבר וההווה, הוא נשמע מנומס יותר."},
+  {lv:3, e:"I'll keep that in mind.", c:"נתת לקולגה הערה על המצגת שלו.", o:["אזכור את זה (לפעמים: לא אעשה עם זה כלום)","אני כבר זוכר הכול","אכתוב את זה עכשיו"], y:"I'll keep that in mind פירושו ״אקח את זה בחשבון״. לפעמים זה באמת כך, ולפעמים זו דרך נימוסית לסגור את הנושא בלי להתחייב."},
+  {lv:4, e:"That's an interesting idea.", c:"המנהלת אומרת את זה בטון ניטרלי, אחרי ששמעה את ההצעה שלך.", o:["היא לא בטוחה שזה רעיון טוב","היא מתלהבת, נעשה את זה מחר","היא לא הבינה את הרעיון"], y:"בעבודה, That's interesting בטון ניטרלי הוא הרבה פעמים דרך מנומסת להביע ספק. כשמישהו מתלהב באמת, הוא אומר I love it או Let's do it. שים לב לטון ולמה שבא אחרי."},
+  {lv:4, e:"Can we circle back to this?", c:"בישיבה, אחרי שעלה נושא חשוב שאין זמן עבורו.", o:["נחזור לזה בהמשך","בוא נעשה סיבוב","נסגור את זה עכשיו"], y:"circle back פירושו לחזור לנושא מאוחר יותר. זה ביטוי נפוץ מאוד בישיבות, ולפעמים משמש גם לדחייה עדינה."},
+  {lv:4, e:"It's not ideal.", c:"המנהל מגיב כך לבאג שהגיע ללקוחות.", o:["זה רע, יש פה בעיה","זה כמעט מושלם","זה רעיון טוב"], y:"It's not ideal היא לשון המעטה: בפועל ״זה רע״. באנגלית מקצועית מרככים ביקורת, ולכן צריך לשמוע מעבר למילים."},
+  {lv:4, e:"I'm not sure that's the best approach.", c:"מישהו מגיב להצעה שלך בישיבה.", o:["הוא לא מסכים","הוא לא יודע מה הגישה","הוא בטוח שזה מעולה"], y:"I'm not sure that's the best approach היא אי־הסכמה מנומסת. דובר אנגלית כמעט לא יגיד ״זה לא נכון״ ישירות בישיבה. אם רוצים לענות, אפשר לשאול: What would you suggest instead?"},
+  {lv:4, e:"Let me get back to you on that.", c:"שאלת ספק שאלה טכנית בשיחה.", o:["אבדוק ואחזור אליך (אין לי תשובה עכשיו)","תחזור אליי מחר","אני חוזר מיד"], y:"Let me get back to you פירושו ״אבדוק ואחזור אליך״. זו דרך מקצועית לומר ״אני לא יודע כרגע״. כדאי לשאול מתי: When can I expect an answer?"},
+  {lv:4, e:"Just to play devil's advocate…", c:"קולגה פותח כך אחרי שכולם הסכימו.", o:["הוא יציג את הצד השני, גם אם הוא לא בהכרח חושב כך","הוא חושב שאתה טועה","הוא מסכים עם כולם"], y:"play devil's advocate פירושו להציג בכוונה את העמדה הנגדית, כדי לבדוק את הרעיון. זה לא אומר שהוא באמת חושב כך."},
+  {lv:4, e:"Thanks for your patience.", c:"כך נפתח מייל מחברה, אחרי שבוע שלא ענו לך.", o:["סליחה שזה לקח הרבה זמן","אתה צריך להיות סבלני","אנחנו סבלניים איתך"], y:"Thanks for your patience הוא דרך חיובית לומר ״סליחה על העיכוב״. באנגלית עסקית מעדיפים להודות במקום להתנצל."},
+  {lv:5, e:"I see where you're coming from.", c:"התווכחת עם שותף לעבודה, והוא עונה כך.", o:["אני מבין את נקודת המבט שלך","אני רואה מאיפה הגעת","אני מסכים איתך לגמרי"], y:"I see where you're coming from פירושו ״אני מבין למה אתה חושב כך״. זה לא בהכרח הסכמה, ולרוב אחריו בא but."},
+  {lv:5, e:"That's one way to look at it.", c:"הצגת פרשנות שלך לנתונים.", o:["אני רואה את זה אחרת","זו הדרך היחידה לראות את זה","נכון מאוד, בדיוק"], y:"That's one way to look at it (״זו דרך אחת להסתכל על זה״) רומז שיש דרך אחרת, ושהדובר לא משוכנע. זו אי־הסכמה רכה."},
+  {lv:5, e:"We should touch base next week.", c:"כך מסתיימת שיחת זום עם שותף.", o:["ניצור קשר קצר בשבוע הבא","ניפגש בבסיס","ניגע בזה בשבוע הבא"], y:"touch base פירושו ליצור קשר קצר, להתעדכן. זה ביטוי עסקי נפוץ מאוד."},
+  {lv:5, e:"It's on my radar.", c:"שאלת את המנהל אם הוא זוכר את הבקשה שלך.", o:["אני מודע לזה ואטפל בזה בהמשך","אני רואה את זה עכשיו על המסך","זו בעיה גדולה"], y:"on my radar פירושו ״אני מודע לזה, זה ברשימה שלי״. זה לא אומר שזה יקרה מיד."},
+  {lv:5, e:"Let's not reinvent the wheel.", c:"התחלת לבנות מערכת חדשה מאפס בישיבת תכנון.", o:["בוא נשתמש במה שכבר קיים","בוא נמציא משהו חדש לגמרי","בוא נתקן את הגלגל"], y:"reinvent the wheel פירושו להמציא מחדש משהו שכבר קיים. Let's not… אומר ״יש כבר פתרון, נשתמש בו״."},
+  {lv:5, e:"I'll take that as a compliment.", c:"אמרו לך, בחיוך, שאתה עקשן מאוד.", o:["לא בטוח שזו מחמאה, אבל אקבל אותה בחיוך","תודה רבה על המחמאה הגדולה","זה עלבון, ואני נעלב"], y:"I'll take that as a compliment הוא תגובה הומוריסטית למשפט שאפשר להבין גם כביקורת. הדובר בוחר, בחיוך, לראות בו מחמאה."},
+  {lv:6, e:"Well, that went well.", c:"מישהו אומר את זה מיד אחרי מצגת שבה הכול קרס.", o:["זה הלך רע מאוד (אירוניה)","זה הלך מצוין","זה עבר"], y:"אירוניה: אומרים את ההפך ממה שקרה, בטון יבש. בהקשר של כישלון ברור, that went well פירושו ״זה היה אסון״."},
+  {lv:6, e:"Oh, great.", c:"המדפסת נתקעה שוב, ממש לפני ישיבה. הטון שטוח.", o:["נו באמת, רק זה היה חסר (אירוניה)","מעולה, אני שמח","בסדר גמור"], y:"Oh, great בטון שטוח, כשקורה משהו רע, הוא אירוניה: ״בדיוק מה שהיה חסר לי״. כשמשהו באמת מעולה, הטון עולה ומתלהב."},
+  {lv:6, e:"Famous last words.", c:"קולגה אמר ״מה כבר יכול להשתבש?״, ומישהו עונה כך.", o:["(בהומור) מה שאמרת כנראה יתברר כטעות","אלה מילים מפורסמות של מישהו","זה ציטוט מספר"], y:"Famous last words נאמר בהומור אחרי משפט בטוח מדי, כמו ״זה לא יתקלקל״, ורומז שבדיוק זה מה שיקרה."},
+  {lv:6, e:"No pressure.", c:"המנהל ביקש ממך להציג מול כל ההנהלה מחר, וסיים כך, בחיוך.", o:["(בהומור) יש פה לא מעט לחץ","אין שום לחץ, באמת","בלי לחץ אוויר"], y:"No pressure, אחרי בקשה גדולה, הוא בדיחה: ברור שיש לחץ. זו דרך להכיר בזה בחיוך."},
+  {lv:6, e:"I'm not saying it's a bad idea, but…", c:"חבר מגיב לתוכנית שלך לקנות סירה.", o:["הוא חושב שזה רעיון לא טוב","הוא חושב שזה רעיון מצוין","הוא לא אומר כלום"], y:"I'm not saying it's a bad idea, but… אומר בדיוק את מה שהוא ״לא אומר״: הוא חושב שזה לא רעיון טוב. מה שבא אחרי but הוא העיקר."}
+];
+
+/* 60 seconds: a topic to talk about for one minute without stopping. */
+window.SIXTY = [
+  {w:0, e:"Say three sentences about yourself.", h:"אמור שלושה משפטים על עצמך.", tip:"I'm… I like… I have…"},
+  {w:0, e:"What do you like, and what don't you like?", h:"מה אתה אוהב, ומה לא?", tip:"I like… I don't like…"},
+  {w:0, e:"Describe your room.", h:"תאר את החדר שלך.", tip:"There's a… It's big / small…"},
+  {w:1, e:"Introduce yourself: who you are, where you're from, and what you do.", h:"הצג את עצמך: מי אתה, מאיפה, ובמה אתה עובד.", tip:"I'm… I'm from… I work…"},
+  {w:1, e:"Describe a normal day for you.", h:"תאר יום רגיל שלך.", tip:"I usually… Then I… In the evening I…"},
+  {w:1, e:"Describe your family.", h:"תאר את המשפחה שלך.", tip:"I have… My … is… She works…"},
+  {w:1, e:"Describe your home and your neighborhood.", h:"תאר את הבית והשכונה שלך.", tip:"I live in… There's a… It's…"},
+  {w:1, e:"What do you do on the weekend?", h:"מה אתה עושה בסוף השבוע?", tip:"On Saturday I usually… I don't…"},
+  {w:2, e:"Tell me about your last weekend.", h:"ספר על סוף השבוע האחרון שלך.", tip:"First, I… Then we… It was…"},
+  {w:2, e:"What are you doing these days?", h:"מה אתה עושה בתקופה הזאת?", tip:"These days I'm… I'm also…"},
+  {w:2, e:"What are your plans for next month?", h:"מה התוכניות שלך לחודש הבא?", tip:"I'm going to… I'll probably…"},
+  {w:2, e:"Compare your city with another city you know.", h:"השווה בין העיר שלך לעיר אחרת שאתה מכיר.", tip:"… is bigger than… The best thing about…"},
+  {w:2, e:"Describe your last vacation.", h:"תאר את החופשה האחרונה שלך.", tip:"We went to… We stayed… The food was…"},
+  {w:3, e:"Tell me about your experience at work.", h:"ספר על הניסיון שלך בעבודה.", tip:"I've worked… I started… I've been…"},
+  {w:3, e:"Talk about something you used to do as a kid.", h:"דבר על משהו שהיית עושה בתור ילד.", tip:"When I was a kid, I used to…"},
+  {w:3, e:"What would you do if you had a free year?", h:"מה היית עושה אם הייתה לך שנה חופשית?", tip:"If I had a free year, I would…"},
+  {w:3, e:"Tell me about a project you're proud of.", h:"ספר על פרויקט שאתה גאה בו.", tip:"I built… It was used by… What I learned was…"},
+  {w:3, e:"Describe a place you've been to that surprised you.", h:"תאר מקום שהיית בו והפתיע אותך.", tip:"I've been to… When I got there, I…"},
+  {w:4, e:"Talk about a decision you regret, and what you learned.", h:"דבר על החלטה שאתה מתחרט עליה, ומה למדת.", tip:"I should have… If I had…, I would have…"},
+  {w:4, e:"Explain a problem at work and how you solved it.", h:"הסבר בעיה בעבודה ואיך פתרת אותה.", tip:"The problem was that… So we… In the end…"},
+  {w:4, e:"Disagree politely: remote work is always better.", h:"חלוק בנימוס: עבודה מהבית תמיד עדיפה.", tip:"I see your point, but… I'm not sure that…"},
+  {w:4, e:"Present a small project in one minute.", h:"הצג פרויקט קטן בדקה אחת.", tip:"Let me start by… Moving on to… To sum up…"},
+  {w:4, e:"Tell me what someone told you recently.", h:"ספר מה מישהו אמר לך לאחרונה.", tip:"She told me that… He asked me if…"},
+  {w:5, e:"Pitch an app idea in one minute.", h:"הצג רעיון לאפליקציה בדקה אחת.", tip:"Imagine… What we're building is… The reason it works is…"},
+  {w:5, e:"Answer a hard question: why should we choose you?", h:"ענה על שאלה קשה: למה שנבחר בך?", tip:"That's a fair question. What I bring is…"},
+  {w:5, e:"Explain a complex topic simply.", h:"הסבר נושא מורכב בפשטות.", tip:"In simple terms… Think of it as…"},
+  {w:5, e:"Give soft feedback on an idea you don't love.", h:"תן משוב רך על רעיון שאתה לא אוהב.", tip:"I like the direction, but I wonder if…"},
+  {w:5, e:"Describe a trend in your field.", h:"תאר מגמה בתחום שלך.", tip:"Over the last few years… It seems that… This tends to…"},
+  {w:6, e:"Tell a short story with a twist.", h:"ספר סיפור קצר עם תפנית.", tip:"So there I was… Little did I know… Long story short…"},
+  {w:6, e:"Persuade me to learn something new this year.", h:"שכנע אותי ללמוד משהו חדש השנה.", tip:"Imagine… The real question is… Admittedly…, but…"},
+  {w:6, e:"Open a talk in a way that grabs attention.", h:"פתח הרצאה בדרך שתופסת את תשומת הלב.", tip:"Picture this… Raise your hand if…"},
+  {w:6, e:"Argue both sides of a question you care about.", h:"טען בעד ונגד בשאלה שחשובה לך.", tip:"On the one hand… That said… Ultimately…"},
+  {w:6, e:"Say something serious with a touch of humor.", h:"אמור משהו רציני עם קצת הומור.", tip:"I'm no expert, but… Not my finest moment…"}
+];
+
+/* Debate: a motion, arguments for and against, and phrases to use. */
+window.DEBATE_PHRASES = [
+  {e:"In my opinion, …", h:"לדעתי, …"},
+  {e:"The main reason is that …", h:"הסיבה העיקרית היא ש…"},
+  {e:"For example, …", h:"לדוגמה, …"},
+  {e:"I see your point, but …", h:"אני מבין את הטענה שלך, אבל …"},
+  {e:"That's true, but on the other hand, …", h:"זה נכון, אבל מצד שני, …"},
+  {e:"I'm not sure I agree. …", h:"אני לא בטוח שאני מסכים. …"},
+  {e:"What about …?", h:"ומה לגבי …?"},
+  {e:"At the end of the day, …", h:"בסופו של דבר, …"}
+];
+window.DEBATE = [
+  {w:2, e:"Working from home is better than working in an office.", h:"עבודה מהבית עדיפה על עבודה במשרד.",
+   pro:["You don't waste time on the road, so you have more time for work and family.","It's quieter, so many people focus better.","Companies save money on offices."],
+   con:["It's harder to learn from colleagues when you don't see them.","Some people feel lonely at home.","It's harder to separate work and home life."]},
+  {w:2, e:"Kids should have smartphones.", h:"לילדים צריך להיות סמארטפון.",
+   pro:["Parents can call them and know where they are.","They can learn a lot from good apps.","All their friends talk on the phone, so they won't feel left out."],
+   con:["They spend too much time on screens.","They can see things that aren't good for kids.","They sleep less and play outside less."]},
+  {w:2, e:"It's better to live in a big city than in a small town.", h:"עדיף לגור בעיר גדולה מאשר בעיירה קטנה.",
+   pro:["There are more jobs and more things to do.","Public transport is better, so you don't need a car.","You meet more different people."],
+   con:["It's more expensive and more crowded.","It's noisier and more stressful.","In a small town, people know each other and help each other."]},
+  {w:3, e:"AI will create more jobs than it destroys.", h:"AI ייצור יותר משרות ממה שהוא יבטל.",
+   pro:["Every big technology created new kinds of jobs that nobody imagined before.","Someone has to build, check and manage AI systems.","When work gets cheaper, companies grow and hire more people."],
+   con:["AI can do many office jobs faster and cheaper than people.","New jobs need new skills, and not everyone can learn them quickly.","The change may be faster this time than ever before."]},
+  {w:3, e:"Schools should stop giving homework.", h:"בתי הספר צריכים להפסיק לתת שיעורי בית.",
+   pro:["Kids need time to play, rest and be with their families.","Homework often creates stress at home.","Good practice can happen in class, with a teacher who can help."],
+   con:["Homework teaches kids to work on their own.","Some skills need practice every day.","It shows parents what their kids are learning."]},
+  {w:3, e:"Learning English with an app is better than learning with a teacher.", h:"ללמוד אנגלית עם אפליקציה עדיף על ללמוד עם מורה.",
+   pro:["You can practice anytime, for five minutes or for an hour.","An app never gets tired of your mistakes.","It's much cheaper."],
+   con:["A teacher can understand exactly what you need.","Real conversation is different from exercises.","It's easy to stop using an app, but harder to cancel a lesson."]},
+  {w:4, e:"Social media does more harm than good.", h:"הרשתות החברתיות מזיקות יותר משהן מועילות.",
+   pro:["It's designed to keep us scrolling, and it steals our attention.","Fake news spreads faster than true news.","Many people feel worse after comparing themselves to others."],
+   con:["It helps people stay in touch with family and friends far away.","Small businesses can reach customers for free.","It gives a voice to people who never had one."]},
+  {w:4, e:"A four-day work week is a good idea.", h:"שבוע עבודה של ארבעה ימים הוא רעיון טוב.",
+   pro:["Several trials have suggested that people get the same work done in less time.","Rested workers make fewer mistakes.","It could help companies keep good employees."],
+   con:["Some jobs, like hospitals and shops, need people every day.","People might have to work longer days.","It might not work for small companies with few workers."]},
+  {w:4, e:"Everyone should learn to code.", h:"כל אחד צריך ללמוד לתכנת.",
+   pro:["Coding teaches you to break big problems into small steps.","Almost every job uses software today.","Even basic automation can save hours every week."],
+   con:["AI is already writing a lot of code.","Not everyone enjoys it, and time is limited.","Other skills, like communication, may be more useful for most people."]},
+  {w:5, e:"Companies should be allowed to use AI to choose employees.", h:"צריך לאפשר לחברות להשתמש ב־AI כדי לבחור עובדים.",
+   pro:["AI can read thousands of applications quickly and consistently.","It can reduce some human biases, like first impressions.","It saves recruiters time for the human part of the job."],
+   con:["AI can learn the biases that are hidden in old data.","Candidates deserve to know why they were rejected.","Some of the best people don't look good on paper."]},
+  {w:5, e:"Tourism does more harm than good to popular cities.", h:"התיירות מזיקה לערים פופולריות יותר משהיא מועילה.",
+   pro:["Rents go up, and local people are pushed out.","Old neighborhoods turn into hotels and souvenir shops.","Crowds damage historic places."],
+   con:["Tourism creates jobs and brings money to the city.","It helps keep museums and historic places open.","Meeting visitors makes a city more open to the world."]},
+  {w:6, e:"Failure is the best teacher.", h:"כישלון הוא המורה הטוב ביותר.",
+   pro:["We remember our mistakes much longer than our successes.","Failing shows you exactly what doesn't work.","Most successful people failed many times first."],
+   con:["Some failures are too expensive to learn from.","Repeated failure can destroy confidence.","Good teachers and examples can save us from many mistakes."]}
+];
+
+/* The confidence ladder: real-world challenges, from alone at home to the stage. */
+window.LADDER = [
+  {id:"aloud", s:1, t:"לדבר בקול, לבד", d:"במשך דקה, תאר בקול, באנגלית, מה אתה עושה. למשל בזמן שאתה מכין קפה, נוהג או מסדר.", why:"הפה והאוזן צריכים להתרגל לקול שלך באנגלית, בלי קהל ובלי ציון.", prep:[{e:"I'm making coffee.",h:"אני מכין קפה."},{e:"Now I'm …",h:"עכשיו אני …"},{e:"Next, I'm going to …",h:"עכשיו אני הולך ל…"}], tip:"מותר לטעות ומותר לחזור. העיקר לא לעצור."},
+  {id:"self", s:1, t:"להקליט את עצמך", d:"הקלט את עצמך מדבר דקה על היום שלך, והקשב להקלטה פעם אחת.", why:"רוב האנשים נבהלים מהקול שלהם בפעם הראשונה, ונרגעים בפעם השלישית.", prep:[{e:"Today I …",h:"היום אני …"},{e:"Then I …",h:"אחר כך אני …"}], tip:"ההקלטה החודשית באפליקציה עושה בדיוק את זה."},
+  {id:"think", s:1, t:"לחשוב באנגלית", d:"עשר דקות ביום, ספר לעצמך בראש, באנגלית, מה קורה סביבך ומה אתה מתכנן.", why:"כשהמשפטים מוכנים בראש, הם יוצאים מהפה מהר יותר.", prep:[{e:"I need to …",h:"אני צריך …"},{e:"I think I'll …",h:"אני חושב ש…"}], tip:"כשחסרה מילה, אל תעצור: תאר אותה במילים אחרות."},
+  {id:"ai", s:2, t:"שיחה קולית עם AI", d:"חמש דקות של שיחה קולית באנגלית עם Claude או עם מאמן ה־AI, על נושא אמיתי מהחיים שלך.", why:"שיחה אמיתית, בלי פחד ממבט של אדם.", prep:[{e:"Can you talk to me about …?",h:"אתה יכול לדבר איתי על …?"},{e:"Sorry, can you say that again?",h:"סליחה, אתה יכול לחזור על זה?"}], tip:"בקש מ־Claude לא לתקן באמצע, ולתת משוב רק בסוף."},
+  {id:"boss", s:2, t:"משימת בוס בקול", d:"סיים משימת בוס באפליקציה כשאתה מדבר בקול ומכתיב, בלי להקליד.", why:"מתרגלים לחשוב ולדבר באותו זמן, תחת לחץ קל.", prep:[{e:"Let me think…",h:"רגע, אני חושב…"},{e:"What I mean is …",h:"מה שאני מתכוון הוא …"}], tip:"Let me think קונה לך שתי שניות של שקט בלי להיראות תקוע."},
+  {id:"voice", s:2, t:"הודעה קולית", d:"שלח הודעה קולית של חצי דקה באנגלית לחבר או לקולגה שמדבר אנגלית.", why:"צעד ראשון מול אדם אמיתי, אבל בלי לחץ של שיחה חיה. אפשר להקליט שוב.", prep:[{e:"Hi! Just a quick message …",h:"היי! רק הודעה קצרה …"},{e:"Talk soon!",h:"נדבר בקרוב!"}], tip:"אל תקליט עשר פעמים. פעמיים מספיק."},
+  {id:"order", s:3, t:"לבקש משהו באנגלית", d:"הזמן משהו באנגלית, או עזור לתייר ברחוב, או שאל שאלה בחנות מקוונת בצ'אט קולי.", why:"שיחה קצרה וצפויה מראש, עם אדם אמיתי.", prep:[{e:"Can I get a …, please?",h:"אפשר לקבל …, בבקשה?"},{e:"Do you need any help?",h:"אתה צריך עזרה?"}], tip:"תכין מראש שני משפטים. השאר יבוא."},
+  {id:"ask", s:3, t:"לשאול שאלה בשיחה", d:"בשיחת וידאו, בוובינר או בישיבה באנגלית, שאל שאלה אחת בקול.", why:"שאלה היא הדרך הכי קלה להיכנס לשיחה: אתה קובע את הנושא.", prep:[{e:"Quick question: …",h:"שאלה קצרה: …"},{e:"Could you explain what you mean by …?",h:"אתה יכול להסביר למה אתה מתכוון ב…?"}], tip:"כתוב את השאלה לפני, ותגיד אותה כמו שהיא."},
+  {id:"partner", s:3, t:"שיחה עם דובר אנגלית", d:"רבע שעה של שיחה עם דובר אנגלית: חבר בחו״ל, קולגה, או שותף שפה מאפליקציה כמו Tandem.", why:"כאן נבנה הביטחון האמיתי: שיחה לא צפויה, ואתה מצליח.", prep:[{e:"Where are you from?",h:"מאיפה אתה?"},{e:"What do you do?",h:"במה אתה עובד?"},{e:"That's interesting! Tell me more.",h:"מעניין! ספר עוד."}], tip:"שאלות פתוחות שומרות על השיחה, ונותנות לך להקשיב."},
+  {id:"meeting", s:4, t:"לדבר בישיבה", d:"בישיבה באנגלית, דבר לפחות דקה: עדכון, רעיון או שאלה.", why:"הקול שלך נשמע בעבודה, וזה משנה איך רואים אותך.", prep:[{e:"Just a quick update: …",h:"רק עדכון קצר: …"},{e:"I'd like to add something.",h:"אני רוצה להוסיף משהו."}], tip:"משפט פתיחה מוכן מראש עושה את רוב העבודה."},
+  {id:"present", s:4, t:"להציג", d:"הצג משהו באנגלית במשך שלוש עד חמש דקות: לצוות, בוובינר או מול חברים.", why:"מצגת היא דיבור מתוכנן, ולכן היא צעד בטוח לפני דיבור חופשי מול קהל.", prep:[{e:"Let me start by …",h:"אתחיל ב…"},{e:"Moving on to …",h:"עוברים ל…"},{e:"To sum up, …",h:"לסיכום, …"}], tip:"תרגל פעמיים בקול, לא בראש."},
+  {id:"interview", s:4, t:"ראיון באנגלית", d:"ראיון עבודה באנגלית, אמיתי או ראיון תרגול עם חבר או עם מאמן ה־AI.", why:"המבחן של כל הכלים יחד: ניסיון, תוכניות, שאלות קשות.", prep:[{e:"I've been working in … for …",h:"אני עובד ב… כבר …"},{e:"That's a great question.",h:"זו שאלה מצוינת."}], tip:"הכן שלושה סיפורים קצרים מהניסיון שלך, ותשתמש בהם בכל שאלה."}
+];
+window.LADDER_STAGES = {1:"לבד", 2:"עם מכונה", 3:"עם אנשים, בקטן", 4:"בעבודה ועל הבמה"};
+
+/* ---- content_sounds.js ---- */
+/* Pronunciation track: the sounds and patterns that are hardest for Hebrew speakers.
+   pairs = minimal pairs for "which one did you hear?"; groups = sort words by the sound of an ending; say = words to say aloud. */
+window.SOUNDS = [
+  {id:"th", t:"th: think, that", s:"θ ð",
+   d:["בעברית אין את הצליל th, ולכן ישראלים מחליפים אותו בצליל הכי קרוב: think נשמע sink או tink, ו־that נשמע dat או zat.",
+      "יש שני צלילים של th: אטום, בלי קול, כמו ב־think, three, thank. וקולי, עם רטט בגרון, כמו ב־this, that, they, mother.",
+      "דובר אנגלית יבין כמעט תמיד מההקשר. אבל three ו־tree, או thank ו־tank, הן מילים שונות, וההחלפה נשמעת מיד כמבטא כבד."],
+   tip:"שים את קצה הלשון בין השיניים, ממש מעט בחוץ, ונשוף אוויר: זה th של think. עכשיו אותו דבר עם קול (שים יד על הגרון ותרגיש רטט): זה th של this.",
+   pairs:[["think","sink"],["thank","tank"],["three","tree"],["thin","tin"],["both","boat"],["they","day"],["then","den"],["though","dough"]],
+   say:["think","three","thank you","this","that","mother","together","birthday"], tw:"I think there are three things to think about."},
+  {id:"wv", t:"w או v: west, vest", s:"w v",
+   d:["בעברית ו׳ נשמעת בדרך כלל כמו v. באנגלית w ו־v הם שני צלילים שונים, ובלבול ביניהם משנה מילים: west (מערב) ו־vest (אפוד), wine (יין) ו־vine (גפן).",
+      "w נעשה רק בשפתיים, בלי שיניים. v נעשה עם השיניים העליונות על השפה התחתונה."],
+   tip:"w: עגל את השפתיים כמו לפני ״אוּ״, ופתח אותן תוך כדי הצליל. אל תיגע בשיניים. v: השיניים העליונות נוגעות בשפה התחתונה, ומשמיעים קול.",
+   pairs:[["west","vest"],["wine","vine"],["wet","vet"],["while","vile"],["worse","verse"],["wheel","veal"]],
+   say:["water","work","we","would","very","video","welcome","Wednesday"], tw:"We went west to visit a very wet village."},
+  {id:"ii", t:"ship או sheep", s:"ɪ iː",
+   d:["בעברית יש ״אי״ אחד. באנגלית יש שניים: קצר ורפוי, כמו ב־ship, live, sit, ובין ״אִי״ ל״אֶ״ בעברית. וארוך ומתוח, כמו ב־sheep, leave, seat.",
+      "הבלבול משנה משמעות: live (לגור) ו־leave (לעזוב), fill (למלא) ו־feel (להרגיש). ויש זוגות שעדיף לא להחליף בכלל, ולכן כדאי לתרגל אותם."],
+   tip:"הקצר: פה רפוי, כמעט ״אֶ״, קצר מאוד: ship. הארוך: מתח את השפתיים לצדדים כמו בחיוך, והאריך: sheep.",
+   pairs:[["ship","sheep"],["live","leave"],["fill","feel"],["sit","seat"],["bit","beat"],["hit","heat"],["chip","cheap"],["still","steal"]],
+   say:["it","is","this","big","busy","we","see","need"], tw:"Is this seat free? I need to sit."},
+  {id:"ae", t:"bad או bed", s:"æ ɛ",
+   d:["הצליל של a ב־bad, man, cat לא קיים בעברית. הוא בין ״אֶ״ ל״אַ״, עם פה פתוח לרוחב. ישראלים אומרים אותו כ״אֶ״, ואז bad נשמע bed, ו־man נשמע men."],
+   tip:"פתח את הפה יותר מאשר ל״אֶ״, ומתח את השפתיים קצת לצדדים, כמעט כמו ״אַ״ שטוח: bad, cat, happy.",
+   pairs:[["bad","bed"],["man","men"],["sad","said"],["bag","beg"],["pan","pen"],["had","head"]],
+   say:["happy","cat","black","family","thanks","app","answer","back"], tw:"The man had a bad bag."},
+  {id:"uh", t:"cup או cop", s:"ʌ ɑ",
+   d:["ה־u ב־cup, but, love הוא צליל קצר, דומה ל״אַ״ רפוי. ישראלים אומרים לפעמים ״אוֹ״ או ״אוּ״, ואז cup נשמע cop, ו־luck נשמע lock.",
+      "באנגלית אמריקאית o ב־cop, hot, stop נשמע כמו ״אָא״ פתוח וארוך."],
+   tip:"cup: פה פתוח מעט, לשון במרכז, קצר וחסר מתח, כמו ״אַ״ של מישהו עייף. cop: פה פתוח יותר, ״אָא״.",
+   pairs:[["cup","cop"],["luck","lock"],["hut","hot"],["duck","dock"],["shut","shot"],["cut","cot"]],
+   say:["but","love","money","Monday","come","much","bus","fun"], tw:"I love my cup of coffee on Monday."},
+  {id:"ow", t:"go: ״אוֹ״ שמתגלגל", s:"oʊ ɔ",
+   d:["בעברית ״אוֹ״ הוא צליל אחד יציב. באנגלית אמריקאית o ב־go, no, phone מתגלגל לכיוון ״אוּ״: ״גוֹאוּ״. בלי הגלגול, low נשמע כמו law, ו־coat כמו caught."],
+   tip:"התחל ב״אוֹ״, ובסוף עגל את השפתיים עוד קצת, לכיוון ״אוּ״: go, no, home, phone.",
+   pairs:[["low","law"],["coat","caught"],["boat","bought"],["woke","walk"],["so","saw"]],
+   say:["go","no","home","phone","know","road","old","only"], tw:"I know the old road home."},
+  {id:"uu", t:"full או fool", s:"ʊ uː",
+   d:["גם ב״אוּ״ יש באנגלית שניים: קצר ורפוי, כמו ב־full, look, book, ו־ארוך ומתוח, כמו ב־fool, pool, food. הקצר דומה ל״אוּ״ חטוף, כמעט בלי לעגל את השפתיים."],
+   tip:"הקצר: שפתיים רפויות, קצר: full, good. הארוך: עגל את השפתיים קדימה והאריך: fool, food.",
+   pairs:[["full","fool"],["pull","pool"],["look","Luke"],["would","wooed"]],
+   say:["good","book","could","should","food","school","two","new"], tw:"Could you look at the good book about food?"},
+  {id:"stress", t:"הדגשה במילה", s:"ˈ",
+   d:["בעברית ההטעמה כמעט תמיד בסוף המילה. באנגלית היא יכולה להיות בכל מקום, והיא משנה את כל המילה: ההברה המוטעמת חזקה וארוכה, ושאר ההברות נבלעות, לרוב בצליל חלש ״אְ״ (schwa).",
+      "יש מילים שההטעמה בהן משנה את המשמעות: a REcord (תקליט, שיא) ו־to reCORD (להקליט), a PREsent (מתנה) ו־to preSENT (להציג).",
+      "ישראלים נוטים להטעים בסוף ולבטא כל הברה במלואה: comfortable נשמע ״קומפורטייבל״ במקום ״קַמְפְטְבְּל״."],
+   tip:"מצא את ההברה החזקה, אמור אותה חזק וארוך, ותבליע את השאר: PHOtograph, phoTOgraphy, COMfortable, VEgetable, deVElop.",
+   pairs:[["a record","to record"],["a present","to present"],["an object","to object"],["a desert","to desert"],["a project","to project"]],
+   say:["comfortable","vegetable","develop","photography","interesting","hotel","Internet","eleven"], tw:"I want to record a record and present a present."},
+  {id:"ed", t:"הסיומת ed: שלושה צלילים", s:"t d ɪd",
+   d:["ed בסוף פועל בעבר נשמע בשלוש דרכים, לפי הצליל שלפניו. ישראלים נוטים לבטא אותו תמיד כ״אֶד״, ואז worked נשמע ״וורקֶד״, בשתי הברות במקום אחת.",
+      "t: אחרי צליל בלי קול (k, p, s, sh, ch, f): worked, stopped, watched, helped.",
+      "d: אחרי צליל עם קול ואחרי תנועות: played, lived, called, cleaned.",
+      "״איד״, הברה נוספת, רק אחרי t ו־d: wanted, needed, visited, started."],
+   tip:"ברוב המילים ed לא מוסיף הברה: worked היא הברה אחת. הברה נוספת רק אחרי t או d.",
+   groups:{t:["worked","stopped","watched","helped","asked","finished","liked","laughed"], d:["played","lived","called","cleaned","opened","tried","moved","loved"], id:["wanted","needed","visited","started","decided","waited","ended","added"]},
+   say:["worked","played","wanted","asked","lived","needed"], tw:"I worked, played, and visited my parents."},
+  {id:"s", t:"הסיומת s: שלושה צלילים", s:"s z ɪz",
+   d:["אותו רעיון כמו ed: הסיומת s (של he works, ושל רבים כמו cats) נשמעת בשלוש דרכים.",
+      "s: אחרי צליל בלי קול: works, cats, books, stops.",
+      "z: אחרי צליל עם קול ואחרי תנועות: lives, dogs, plays, calls. הרבה ישראלים אומרים s, וזה נשמע קשה.",
+      "״איז״, הברה נוספת, אחרי s, z, sh, ch, j: watches, buses, finishes, changes."],
+   tip:"הקשב לצליל שלפני הסיומת. עם קול? z. ״שׁ״, ״צ׳״ או ״ס״? הברה נוספת.",
+   groups:{s:["works","cats","books","stops","helps","likes","months","laughs"], z:["lives","dogs","plays","calls","goes","friends","days","needs"], iz:["watches","buses","finishes","changes","pages","boxes","uses","houses"]},
+   say:["works","lives","watches","plays","buses","needs"], tw:"She lives with two dogs and watches the buses."},
+  {id:"can", t:"can או can't", s:"kən kænt",
+   d:["בדיבור רגיל, can במשפט חיובי נבלע ונשמע ״קְן״ חלש, בלי הדגשה. can't נשמע חזק ומודגש, ״קֶנְט״, ולפעמים ה־t כמעט לא נשמע.",
+      "לכן ההבדל הוא בעיקר בהדגשה: I can GO (can חלש) מול I CAN'T go (can't חזק). מי שמחכה לשמוע t יכול לפספס.",
+      "אותו דבר עם מילים קטנות אחרות: to נשמע ״טְ״, and נשמע ״אְן״, for נשמע ״פְר״, of נשמע ״אְב״."],
+   tip:"כשאתה אומר can בחיוב, אל תדגיש אותו: הדגש את הפועל. כשאתה אומר can't, הדגש אותו.",
+   pairs:[["I can come.","I can't come."],["He can swim.","He can't swim."],["We can help.","We can't help."],["You can park here.","You can't park here."],["She can drive.","She can't drive."]],
+   say:["I can do it.","I can't do it.","a cup of tea","bread and butter","for you"], tw:"I can come, but I can't stay long."},
+  {id:"tune", t:"המנגינה של שאלה", s:"↗ ↘",
+   d:["בשאלת כן/לא, המנגינה עולה בסוף: Are you coming? בשאלת מידע (Where, What, How), המנגינה בדרך כלל יורדת בסוף: Where are you going?",
+      "משפט רגיל עם מנגינה עולה נשמע כמו שאלה של הפתעה: You're coming? (״רגע, אתה בא?״).",
+      "ישראלים נוטים לסיים כל משפט במנגינה שטוחה, ואז שאלה נשמעת כמו פקודה."],
+   tip:"שאלת כן/לא: הרם את הקול במילה האחרונה. שאלה עם Where או What: הורד אותו.",
+   pairs:[["You're coming.","You're coming?"],["It's ready.","It's ready?"],["She's here.","She's here?"],["They know.","They know?"]],
+   say:["Are you ready?","Where are you from?","Do you like it?","What do you do?"], tw:"Are you coming? Where are we going?"},
+  {id:"final", t:"סוף המילה: לא לבלוע", s:"-k -t -d",
+   d:["באנגלית העיצור בסוף המילה חשוב: card ו־cart, bag ו־back, prize ו־price הן מילים שונות.",
+      "ישראלים לפעמים מוסיפים תנועה בסוף או בין עיצורים (״דֶסְקֶס״ במקום desks), או בולעים את האחרון."],
+   tip:"סיים את המילה בבירור, בלי להוסיף ״אֶ״. בצירופים כמו desks ו־texts, אמור את כל העיצורים ברצף.",
+   pairs:[["card","cart"],["bag","back"],["bed","bet"],["prize","price"],["eyes","ice"],["leave","leaf"]],
+   say:["desks","texts","months","asked","world","clothes"], tw:"I asked for the texts from last month."}
+];
+
+/* ---- content_listen.js ---- */
+/* Listening track. LISTEN: short dialogues heard at natural speed, text hidden, then a question (o[0] is right).
+   FAST: how words melt together in natural speech (r = how it sounds, e = said naturally, f = full form). */
+window.LISTEN = [
+  {lv:1, t:"בקופה", lines:[{w:"A",e:"Hi, how are you doing?",h:"היי, מה שלומך?"},{w:"B",e:"Good, thanks. Can I pay by card?",h:"טוב, תודה. אפשר לשלם בכרטיס?"},{w:"A",e:"Sure. That's twelve fifty.",h:"בטח. זה שתים עשרה וחמישים."}], q:"כמה הוא צריך לשלם?", o:["12.50","15.20","2.50"], y:"twelve fifty בכסף פירושו 12.50 (twelve dollars fifty cents). כך אומרים מחירים בדיבור: המספר הראשון הוא הדולרים, והשני הסנטים."},
+  {lv:1, t:"בביקורת הגבולות", lines:[{w:"A",e:"Where are you from?",h:"מאיפה אתה?"},{w:"B",e:"I'm from Israel.",h:"אני מישראל."},{w:"A",e:"And how long are you staying?",h:"וכמה זמן אתה נשאר?"},{w:"B",e:"Two weeks. I'm visiting my sister.",h:"שבועיים. אני מבקר את אחותי."}], q:"למה הוא בא?", o:["לבקר את אחותו","לעבוד","ללמוד"], y:"I'm visiting my sister: הוא מבקר את אחותו. הוא נשאר two weeks, שבועיים."},
+  {lv:1, t:"שכנים חדשים", lines:[{w:"A",e:"Hi! I'm Sarah. I live upstairs.",h:"היי! אני שרה. אני גרה למעלה."},{w:"B",e:"Nice to meet you. I'm Dan. Do you work from home?",h:"נעים מאוד. אני דן. את עובדת מהבית?"},{w:"A",e:"No, I don't. I work at a hospital. I'm a nurse.",h:"לא. אני עובדת בבית חולים. אני אחות."}], q:"במה שרה עובדת?", o:["אחות בבית חולים","עובדת מהבית","רופאה"], y:"I'm a nurse: היא אחות. No, I don't: היא לא עובדת מהבית. nurse היא אחות, doctor היא רופאה."},
+  {lv:1, t:"בבית קפה", lines:[{w:"A",e:"What can I get you?",h:"מה אפשר להביא לך?"},{w:"B",e:"A small latte, please. And do you have anything without sugar?",h:"לאטה קטן, בבקשה. ויש לכם משהו בלי סוכר?"},{w:"A",e:"We have a banana muffin with no sugar added.",h:"יש לנו מאפין בננה בלי תוספת סוכר."}], q:"מה הוא שאל?", o:["אם יש משהו בלי סוכר","אם יש לאטה גדול","כמה עולה מאפין"], y:"do you have anything without sugar? פירושו ״יש לכם משהו בלי סוכר?״. What can I get you? היא הדרך הרגילה של מוכר לשאול מה תרצה."},
+  {lv:2, t:"איך היה סוף השבוע", lines:[{w:"A",e:"How was your weekend?",h:"איך היה סוף השבוע?"},{w:"B",e:"Pretty good. We went hiking on Saturday, but it rained all afternoon.",h:"די טוב. יצאנו לטייל בשבת, אבל ירד גשם כל אחר הצהריים."},{w:"A",e:"Oh no! Did you get wet?",h:"אוי לא! נרטבתם?"},{w:"B",e:"Completely. But we had a great time.",h:"לגמרי. אבל נהנינו מאוד."}], q:"מה קרה בטיול?", o:["ירד גשם, אבל הם נהנו","הם לא יצאו בגלל הגשם","היה חם מאוד"], y:"it rained all afternoon (ירד גשם כל אחר הצהריים), Completely (נרטבנו לגמרי), But we had a great time (אבל נהנינו). pretty good פירושו ״די טוב״."},
+  {lv:2, t:"בטלפון", lines:[{w:"A",e:"Hey, where are you? We're all waiting for you.",h:"היי, איפה אתה? כולנו מחכים לך."},{w:"B",e:"Sorry! I'm stuck in traffic. I'll be there in twenty minutes.",h:"סליחה! אני תקוע בפקק. אהיה שם בעוד עשרים דקות."},{w:"A",e:"No worries. We'll order without you.",h:"אין בעיה. נזמין בלעדיך."}], q:"למה הוא מאחר?", o:["הוא תקוע בפקק","הוא שכח","הוא עדיין בעבודה"], y:"I'm stuck in traffic: אני תקוע בפקק. in twenty minutes פירושו ״בעוד עשרים דקות״, לא ״לפני״."},
+  {lv:2, t:"בחנות בגדים", lines:[{w:"A",e:"Can I help you?",h:"אפשר לעזור?"},{w:"B",e:"I'm just looking, thanks. Actually, do you have this in a bigger size?",h:"אני רק מסתכל, תודה. בעצם, יש לכם את זה במידה גדולה יותר?"},{w:"A",e:"Let me check. We only have a medium, but it's cheaper online.",h:"אבדוק. יש לנו רק מידיום, אבל באתר זה זול יותר."}], q:"מה המוכרת אמרה?", o:["יש רק מידיום, ובאתר זה זול יותר","אין את זה בכלל","יש מידה גדולה בחנות"], y:"We only have a medium (יש רק מידיום), it's cheaper online (באתר זה זול יותר). bigger ו־cheaper הם השוואות: גדול יותר, זול יותר."},
+  {lv:2, t:"תוכניות", lines:[{w:"A",e:"Are you doing anything on Friday?",h:"אתה עושה משהו ביום שישי?"},{w:"B",e:"I'm meeting some friends for dinner. Why?",h:"אני נפגש עם חברים לארוחת ערב. למה?"},{w:"A",e:"I'm going to have a small party on Saturday. You should come!",h:"אני עומד לעשות מסיבה קטנה בשבת. כדאי שתבוא!"}], q:"מתי המסיבה?", o:["בשבת","ביום שישי","הערב"], y:"I'm going to have a small party on Saturday: המסיבה בשבת. ביום שישי הוא נפגש עם חברים (I'm meeting… on Friday). be + ing ו־going to מתארים כאן תוכניות."},
+  {lv:3, t:"ראיון", lines:[{w:"A",e:"So, how long have you been working in marketing?",h:"אז כמה זמן אתה עובד בשיווק?"},{w:"B",e:"About six years. I started at a small agency, and I moved to a tech company in 2022.",h:"בערך שש שנים. התחלתי בסוכנות קטנה, ועברתי לחברת טכנולוגיה ב־2022."},{w:"A",e:"Have you ever managed a team?",h:"ניהלת פעם צוות?"},{w:"B",e:"Not officially, but I've trained a lot of new people.",h:"לא באופן רשמי, אבל הכשרתי הרבה אנשים חדשים."}], q:"האם הוא ניהל צוות?", o:["לא רשמית, אבל הוא הכשיר אנשים חדשים","כן, צוות גדול","הוא ניהל את הסוכנות"], y:"Not officially (לא באופן רשמי), but I've trained a lot of new people (אבל הכשרתי הרבה אנשים חדשים). שים לב למעבר: I started… in (עבר עם זמן) מול I've trained (ניסיון, בלי זמן)."},
+  {lv:3, t:"עדכון בעבודה", lines:[{w:"A",e:"Have you sent the report yet?",h:"שלחת כבר את הדוח?"},{w:"B",e:"Not yet. I've just finished the numbers, but Tom still hasn't checked the design.",h:"עוד לא. בדיוק סיימתי את המספרים, אבל טום עדיין לא בדק את העיצוב."},{w:"A",e:"Okay, let's send it by five.",h:"בסדר, בוא נשלח אותו עד חמש."}], q:"למה הדוח עוד לא נשלח?", o:["טום עדיין לא בדק את העיצוב","המספרים לא מוכנים","הוא שכח"], y:"Tom still hasn't checked the design: טום עדיין לא בדק. I've just finished the numbers: המספרים בדיוק הסתיימו. by five פירושו ״עד חמש, לא אחרי״."},
+  {lv:3, t:"פעם", lines:[{w:"A",e:"Did you always live in the city?",h:"תמיד גרת בעיר?"},{w:"B",e:"No. I used to live on a farm when I was a kid. We used to wake up at five every day.",h:"לא. בתור ילד גרתי בחווה. היינו קמים בחמש כל יום."},{w:"A",e:"Wow. I'm not used to waking up early at all.",h:"וואו. אני בכלל לא רגיל לקום מוקדם."}], q:"מה נכון לגבי הדובר השני?", o:["בילדות הוא גר בחווה","הוא גר היום בחווה","הוא אף פעם לא קם מוקדם"], y:"I used to live on a farm when I was a kid: בילדות גר בחווה, והיום כבר לא. used to מתאר הרגל או מצב בעבר שכבר נגמר. I'm not used to (של הדובר הראשון) פירושו ״אני לא רגיל ל…״."},
+  {lv:3, t:"אם", lines:[{w:"A",e:"Would you move abroad for a job?",h:"היית עובר לחו״ל בשביל עבודה?"},{w:"B",e:"If my family came with me, I would. But I wouldn't go alone.",h:"אם המשפחה שלי הייתה באה איתי, כן. אבל לא הייתי נוסע לבד."}], q:"מה התנאי שלו?", o:["שהמשפחה תבוא איתו","שישלמו לו יותר","שהעבודה תהיה מעניינת"], y:"If my family came with me, I would: רק אם המשפחה תבוא. I wouldn't go alone: לבד הוא לא ייסע. If + עבר, would + פועל: מצב דמיוני."},
+  {lv:4, t:"בישיבה", lines:[{w:"A",e:"I think we should launch next month.",h:"אני חושב שצריך להשיק בחודש הבא."},{w:"B",e:"I see your point, but I'm not sure we're ready. The app still crashes on older phones.",h:"אני מבין את הטענה שלך, אבל אני לא בטוח שאנחנו מוכנים. האפליקציה עדיין קורסת בטלפונים ישנים."},{w:"A",e:"Fair enough. Let's look at the numbers on Thursday.",h:"הוגן. בוא נסתכל על המספרים ביום חמישי."}], q:"מה עמדת הדובר השני?", o:["הוא לא בטוח שהם מוכנים להשקה","הוא רוצה להשיק מחר","הוא מסכים לגמרי"], y:"I see your point, but I'm not sure we're ready היא אי־הסכמה מנומסת. הסיבה: the app still crashes (האפליקציה עדיין קורסת). Fair enough פירושו ״הוגן, מקבל״."},
+  {lv:4, t:"מה אמרו", lines:[{w:"A",e:"What did the client say?",h:"מה הלקוח אמר?"},{w:"B",e:"She said she was happy with the design, but she asked if we could finish a week earlier.",h:"היא אמרה שהיא מרוצה מהעיצוב, אבל שאלה אם נוכל לסיים שבוע מוקדם יותר."}], q:"מה הלקוחה ביקשה?", o:["לסיים שבוע מוקדם יותר","לשנות את העיצוב","לדחות בשבוע"], y:"she asked if we could finish a week earlier: היא שאלה אם אפשר לסיים שבוע לפני. בדיבור עקיף, הזמן זז אחורה: she said she was happy (היא אמרה שהיא מרוצה)."},
+  {lv:4, t:"מה קרה", lines:[{w:"A",e:"The server went down last night. Any idea why?",h:"השרת נפל אתמול בלילה. יש לך מושג למה?"},{w:"B",e:"It must have been the update. We should have tested it on Friday.",h:"זה בטח היה העדכון. היינו צריכים לבדוק אותו ביום שישי."}], q:"מה הוא חושב?", o:["כנראה העדכון גרם לזה, והיה צריך לבדוק קודם","הוא בטוח שזה לא העדכון","הם בדקו ביום שישי"], y:"It must have been the update: ״זה בטח היה העדכון״, ניחוש בטוח. We should have tested it: ״היינו צריכים לבדוק״, כלומר לא בדקו."},
+  {lv:4, t:"מייל קולי", lines:[{w:"A",e:"Hi Daniel, it's Rachel from the design team. Just following up on the files I sent on Monday. Could you take a look before our call tomorrow? Thanks!",h:"היי דניאל, זו רייצ'ל מצוות העיצוב. רק מזכירה לגבי הקבצים ששלחתי ביום שני. תוכל להסתכל עליהם לפני השיחה שלנו מחר? תודה!"}], q:"מה רייצ'ל מבקשת?", o:["שיסתכל על הקבצים לפני השיחה מחר","שישלח לה קבצים","שיבטל את השיחה"], y:"Just following up on… היא תזכורת מנומסת. Could you take a look before our call tomorrow? היא הבקשה: להסתכל על הקבצים לפני השיחה של מחר."},
+  {lv:5, t:"שאלה קשה", lines:[{w:"A",e:"Why should investors trust a team with no experience in finance?",h:"למה שמשקיעים יסמכו על צוות בלי ניסיון בפיננסים?"},{w:"B",e:"That's a fair question. What we lack in finance, we make up for with deep knowledge of our users. And we've just hired an advisor who ran a bank for ten years.",h:"שאלה הוגנת. מה שחסר לנו בפיננסים, אנחנו משלימים בהיכרות עמוקה עם המשתמשים. ובדיוק גייסנו יועץ שניהל בנק עשר שנים."}], q:"איך הוא עונה לחולשה?", o:["מודה בה, ומציג חוזקה ויועץ מנוסה","מכחיש שיש חולשה","משנה נושא"], y:"That's a fair question מכיר בשאלה. What we lack in…, we make up for with… (מה שחסר לנו ב…, אנחנו משלימים ב…) הופך חולשה לחוזקה. ואז עובדה: יועץ שניהל בנק."},
+  {lv:5, t:"לרכך", lines:[{w:"A",e:"So, what do you think of the new logo?",h:"אז מה אתה חושב על הלוגו החדש?"},{w:"B",e:"I like the colors. I wonder if the font might be a little hard to read on small screens, though.",h:"אני אוהב את הצבעים. אני תוהה אם הגופן לא יהיה קצת קשה לקריאה במסכים קטנים."}], q:"מה הוא באמת חושב על הגופן?", o:["הגופן כנראה בעייתי במסכים קטנים","הגופן מושלם","הוא לא שם לב לגופן"], y:"I wonder if… might be a little… היא ביקורת רכה מאוד. מאחורי המילים: הגופן קשה לקריאה במסכים קטנים. though בסוף מרכך עוד יותר."},
+  {lv:5, t:"מגמה", lines:[{w:"A",e:"Sales rose sharply in the first quarter, then leveled off. We expect a slight dip over the summer.",h:"המכירות עלו בחדות ברבעון הראשון, ואז התייצבו. אנחנו צופים ירידה קלה במהלך הקיץ."}], q:"מה צפוי בקיץ?", o:["ירידה קלה","עלייה חדה","יציבות מלאה"], y:"rose sharply (עלו בחדות), leveled off (התייצבו), a slight dip (ירידה קלה). מילים לתיאור נתונים: rise, fall, dip, level off, sharply, slightly."},
+  {lv:5, t:"להחליף רמה", lines:[{w:"A",e:"We regret to inform you that your application was not successful.",h:"אנו מצטערים להודיע לך שהמועמדות שלך לא התקבלה."},{w:"B",e:"So basically they said no.",h:"אז בעצם הם אמרו לא."}], q:"מה ההבדל בין שני המשפטים?", o:["אותו תוכן: הראשון רשמי, השני יומיומי","הם אומרים דברים הפוכים","השני רשמי יותר"], y:"We regret to inform you… היא שפה רשמית מאוד, של מכתב. So basically they said no היא אותה הודעה בשפה יומיומית. אותו תוכן, רמה אחרת."},
+  {lv:6, t:"סיפור", lines:[{w:"A",e:"So there I was, giving a talk to two hundred people, when I realized I'd left my notes on the train. Long story short, I made it up as I went along, and it was the best talk I've ever given.",h:"אז הנה אני, מרצה מול מאתיים איש, כשאני קולט ששכחתי את הדפים ברכבת. בקיצור, אלתרתי תוך כדי, וזו הייתה ההרצאה הכי טובה שנתתי אי פעם."}], q:"איך נגמר הסיפור?", o:["הוא אלתר, וזו הייתה ההרצאה הכי טובה שלו","הוא ביטל את ההרצאה","הוא חזר לרכבת"], y:"Long story short (בקיצור) מקפיץ לסוף. I made it up as I went along: אלתרתי תוך כדי. I'd left (had + V3): קרה עוד לפני הרגע שבסיפור."},
+  {lv:6, t:"אירוניה", lines:[{w:"A",e:"The client cancelled the project, the printer's broken, and it's raining.",h:"הלקוח ביטל את הפרויקט, המדפסת שבורה, ויורד גשם."},{w:"B",e:"Well, at least it can't get any worse.",h:"נו, לפחות זה לא יכול להיות גרוע יותר."},{w:"A",e:"Famous last words.",h:"מילים מפורסמות (שתכף יתבררו כטעות)."}], q:"מה הדובר הראשון רומז בסוף?", o:["שזה עוד עלול להחמיר","שהכול יסתדר","שהוא מצטט מישהו מפורסם"], y:"Famous last words נאמר בהומור אחרי משפט בטוח מדי: ״רק תגיד את זה, ותראה שיהיה גרוע יותר״."},
+  {lv:6, t:"דיבייט", lines:[{w:"A",e:"Remote work kills creativity.",h:"עבודה מרחוק הורגת יצירתיות."},{w:"B",e:"With all due respect, that's a false choice. The question isn't office or home; it's how we design the time we spend together.",h:"עם כל הכבוד, זו בחירה מדומה. השאלה היא לא משרד או בית, אלא איך אנחנו מתכננים את הזמן שאנחנו מבלים יחד."}], q:"מה הטענה של הדובר השני?", o:["השאלה האמיתית היא איך מתכננים את הזמן המשותף","עבודה מהמשרד תמיד עדיפה","עבודה מרחוק הורגת יצירתיות"], y:"that's a false choice פירושו ״אתה מציג שתי אפשרויות, אבל זו לא הבחירה האמיתית״. The question isn't X; it's Y מגדיר מחדש את הוויכוח."},
+  {lv:6, t:"פתיחת הרצאה", lines:[{w:"A",e:"Raise your hand if you've ever said yes to something you didn't want to do. Keep it up if you did it this week. Right. That's what we're talking about today.",h:"הרימו יד אם אי פעם אמרתם כן למשהו שלא רציתם לעשות. תשאירו אותה למעלה אם זה קרה השבוע. בדיוק. על זה נדבר היום."}], q:"על מה ההרצאה?", o:["על להגיד כן כשלא רוצים","על הרמת ידיים","על תכנון השבוע"], y:"Raise your hand if… היא פתיחה שמכניסה את הקהל לנושא. That's what we're talking about today מכריז על הנושא: לומר כן לדברים שלא רוצים לעשות."}
+];
+
+window.FAST = [
+  {r:"gonna", e:"I'm gonna call you later.", f:"I'm going to call you later.", h:"אני אתקשר אליך אחר כך.", n:"going to לפני פועל נשמע gonna. כותבים going to, ובשיחה שומעים gonna."},
+  {r:"wanna", e:"Do you wanna come with us?", f:"Do you want to come with us?", h:"אתה רוצה לבוא איתנו?", n:"want to נשמע wanna. בעיקר בשאלות ובדיבור חברי."},
+  {r:"gotta", e:"I gotta go.", f:"I've got to go.", h:"אני חייב ללכת.", n:"I've got to (אני חייב) נשמע I gotta. ה־have כמעט נעלם."},
+  {r:"dunno", e:"I dunno. Maybe next week?", f:"I don't know. Maybe next week?", h:"לא יודע. אולי בשבוע הבא?", n:"I don't know נבלע ל״איי דנוֹ״."},
+  {r:"lemme", e:"Lemme check.", f:"Let me check.", h:"רגע, אבדוק.", n:"let me נשמע lemme."},
+  {r:"gimme", e:"Gimme a second.", f:"Give me a second.", h:"תן לי שנייה.", n:"give me נשמע gimme."},
+  {r:"whaddaya", e:"Whaddaya think?", f:"What do you think?", h:"מה אתה חושב?", n:"What do you נבלע לגמרי: ״וואדאיה״."},
+  {r:"didja", e:"Didja see that?", f:"Did you see that?", h:"ראית את זה?", n:"did you נשמע didja, כי d ו־y מתחברים לצליל ״ג׳״."},
+  {r:"wouldja", e:"Wouldja mind closing the door?", f:"Would you mind closing the door?", h:"אכפת לך לסגור את הדלת?", n:"would you נשמע wouldja."},
+  {r:"kinda", e:"It's kinda late.", f:"It's kind of late.", h:"זה די מאוחר.", n:"kind of (די, קצת) נשמע kinda."},
+  {r:"sorta", e:"I sorta get it.", f:"I sort of understand it.", h:"אני בערך מבין.", n:"sort of (בערך) נשמע sorta, ו־get it פירושו ״להבין״."},
+  {r:"shoulda", e:"I shoulda told you.", f:"I should have told you.", h:"הייתי צריך לספר לך.", n:"should have נשמע shoulda, ולא should of. כותבים תמיד should have."},
+  {r:"coulda", e:"It coulda been worse.", f:"It could have been worse.", h:"זה יכול היה להיות גרוע יותר.", n:"could have נשמע coulda."},
+  {r:"hafta", e:"You don't hafta come.", f:"You don't have to come.", h:"אתה לא חייב לבוא.", n:"have to נשמע hafta: ה־v הופך ל־f."},
+  {r:"ya", e:"See ya tomorrow.", f:"See you tomorrow.", h:"נתראה מחר.", n:"you נשמע ya בפרידות ובשיחה מהירה."},
+  {r:"'em", e:"Tell 'em I'm on my way.", f:"Tell them I'm on my way.", h:"תגיד להם שאני בדרך.", n:"them נבלע ל־em."},
+  {r:"'cause", e:"I left early 'cause I was tired.", f:"I left early because I was tired.", h:"יצאתי מוקדם כי הייתי עייף.", n:"because נשמע cause או cuz."},
+  {r:"innit / isn't it", e:"It's cold today, isn't it?", f:"It's cold today, isn't it?", h:"קר היום, נכון?", n:"שאלת ״נכון?״ בסוף המשפט. בבריטניה שומעים לפעמים innit. המנגינה יורדת כשרק מבקשים הסכמה."}
+];
+
+/* ---- content_words.js ---- */
+/* World 0: the 100 most useful words, in groups. */
+window.WORDS = [{"g": "אנשים","e": "I","h": "אני","n": "תמיד באות גדולה"},{"g": "אנשים","e": "you","h": "אתה, את, אתם","n": "אותה מילה ליחיד ולרבים"},{"g": "אנשים","e": "he","h": "הוא"},{"g": "אנשים","e": "she","h": "היא"},{"g": "אנשים","e": "we","h": "אנחנו"},{"g": "אנשים","e": "they","h": "הם, הן"},{"g": "אנשים","e": "people","h": "אנשים","n": "רבים של person"},{"g": "אנשים","e": "man","h": "איש, גבר","n": "ברבים: men"},{"g": "אנשים","e": "woman","h": "אישה","n": "ברבים: women"},{"g": "אנשים","e": "child","h": "ילד","n": "ברבים: children. בדיבור גם kid"},{"g": "אנשים","e": "friend","h": "חבר, חברה"},{"g": "אנשים","e": "family","h": "משפחה"},{"g": "פעלים","e": "be","h": "להיות","n": "am, is, are"},{"g": "פעלים","e": "have","h": "יש ל…, להחזיק","n": "I have = יש לי"},{"g": "פעלים","e": "do","h": "לעשות","n": "גם קרון עזר בשאלות"},{"g": "פעלים","e": "go","h": "ללכת, לנסוע"},{"g": "פעלים","e": "get","h": "לקבל, להשיג, להגיע","n": "מילה עם הרבה משמעויות: get home = להגיע הביתה"},{"g": "פעלים","e": "make","h": "להכין, לעשות","n": "make dinner, make a mistake"},{"g": "פעלים","e": "know","h": "לדעת, להכיר"},{"g": "פעלים","e": "think","h": "לחשוב"},{"g": "פעלים","e": "take","h": "לקחת","n": "take the bus = לנסוע באוטובוס"},{"g": "פעלים","e": "see","h": "לראות"},{"g": "פעלים","e": "come","h": "לבוא"},{"g": "פעלים","e": "want","h": "לרצות"},{"g": "פעלים","e": "look","h": "להסתכל, להיראות","n": "look at = להסתכל על"},{"g": "פעלים","e": "use","h": "להשתמש"},{"g": "פעלים","e": "find","h": "למצוא"},{"g": "פעלים","e": "give","h": "לתת"},{"g": "פעלים","e": "tell","h": "לספר, להגיד ל…","n": "tell me = תגיד לי"},{"g": "פעלים","e": "work","h": "לעבוד, לפעול"},{"g": "פעלים","e": "call","h": "להתקשר, לקרוא ל…"},{"g": "פעלים","e": "try","h": "לנסות"},{"g": "פעלים","e": "ask","h": "לשאול, לבקש"},{"g": "פעלים","e": "need","h": "להיות צריך","n": "I need = אני צריך"},{"g": "פעלים","e": "feel","h": "להרגיש"},{"g": "פעלים","e": "like","h": "לאהוב, לחבב","n": "גם ״כמו״"},{"g": "פעלים","e": "say","h": "להגיד"},{"g": "פעלים","e": "eat","h": "לאכול"},{"g": "פעלים","e": "live","h": "לגור, לחיות"},{"g": "פעלים","e": "help","h": "לעזור"},{"g": "פעלים","e": "talk","h": "לדבר","n": "talk to = לדבר עם"},{"g": "פעלים","e": "start","h": "להתחיל"},{"g": "מילות שאלה","e": "what","h": "מה"},{"g": "מילות שאלה","e": "where","h": "איפה, לאן"},{"g": "מילות שאלה","e": "when","h": "מתי"},{"g": "מילות שאלה","e": "why","h": "למה"},{"g": "מילות שאלה","e": "how","h": "איך","n": "how much = כמה"},{"g": "מילות שאלה","e": "who","h": "מי"},{"g": "מילות שאלה","e": "which","h": "איזה","n": "מתוך כמה אפשרויות"},{"g": "זמן","e": "today","h": "היום"},{"g": "זמן","e": "tomorrow","h": "מחר"},{"g": "זמן","e": "yesterday","h": "אתמול"},{"g": "זמן","e": "now","h": "עכשיו"},{"g": "זמן","e": "day","h": "יום"},{"g": "זמן","e": "week","h": "שבוע"},{"g": "זמן","e": "year","h": "שנה"},{"g": "זמן","e": "time","h": "זמן, פעם","n": "What time is it? = מה השעה?"},{"g": "זמן","e": "morning","h": "בוקר"},{"g": "זמן","e": "night","h": "לילה"},{"g": "מקומות","e": "home","h": "בית (הבית שלי)","n": "go home, בלי to"},{"g": "מקומות","e": "house","h": "בית (הבניין)"},{"g": "מקומות","e": "city","h": "עיר"},{"g": "מקומות","e": "school","h": "בית ספר"},{"g": "מקומות","e": "here","h": "כאן, פה"},{"g": "מקומות","e": "there","h": "שם","n": "there is = יש"},{"g": "תיאורים","e": "good","h": "טוב"},{"g": "תיאורים","e": "bad","h": "רע"},{"g": "תיאורים","e": "big","h": "גדול"},{"g": "תיאורים","e": "small","h": "קטן"},{"g": "תיאורים","e": "new","h": "חדש"},{"g": "תיאורים","e": "old","h": "ישן, זקן","n": "How old are you? = בן כמה אתה?"},{"g": "תיאורים","e": "happy","h": "שמח"},{"g": "תיאורים","e": "tired","h": "עייף"},{"g": "תיאורים","e": "easy","h": "קל"},{"g": "תיאורים","e": "hard","h": "קשה"},{"g": "תיאורים","e": "hot","h": "חם"},{"g": "תיאורים","e": "cold","h": "קר","n": "I'm cold = קר לי"},{"g": "מילים קטנות","e": "and","h": "ו…"},{"g": "מילים קטנות","e": "but","h": "אבל"},{"g": "מילים קטנות","e": "or","h": "או"},{"g": "מילים קטנות","e": "because","h": "כי, בגלל ש…"},{"g": "מילים קטנות","e": "so","h": "אז, לכן; כל כך"},{"g": "מילים קטנות","e": "with","h": "עם"},{"g": "מילים קטנות","e": "from","h": "מ…"},{"g": "מילים קטנות","e": "to","h": "ל…, אל"},{"g": "מילים קטנות","e": "in","h": "ב… (בתוך)","n": "in Israel, in the box"},{"g": "מילים קטנות","e": "on","h": "על, ב… (יום)","n": "on the table, on Monday"},{"g": "מילים קטנות","e": "at","h": "ב… (מקום מדויק, שעה)","n": "at home, at five"},{"g": "מילים קטנות","e": "for","h": "בשביל, במשך","n": "for you, for two hours"},{"g": "מילים קטנות","e": "about","h": "על (נושא), בערך","n": "a book about AI"},{"g": "מילים קטנות","e": "not","h": "לא","n": "אחרי be או אחרי do"},{"g": "יומיום","e": "yes","h": "כן"},{"g": "יומיום","e": "no","h": "לא"},{"g": "יומיום","e": "please","h": "בבקשה"},{"g": "יומיום","e": "thank you","h": "תודה"},{"g": "יומיום","e": "sorry","h": "סליחה, מצטער"},{"g": "יומיום","e": "very","h": "מאוד"},{"g": "יומיום","e": "all","h": "כל, כולם"},{"g": "יומיום","e": "more","h": "עוד, יותר"},{"g": "יומיום","e": "money","h": "כסף"}];
+
 /* ---- content_place.js ---- */
 /* Placement test: 8 items per level, A1 to C1. p = the part of the sentence engine the item checks.
    o[0] is the right answer; the options are shuffled on screen. y = the full explanation shown in the results. */
@@ -2927,7 +3225,7 @@ const accuracy=()=>{const r=P.recent.slice(-20);return r.length<5?0.75:r.reduce(
 const accPct=()=>P.answers?Math.round(100*P.correct/P.answers)+'%':'—';
 function rec(it,ok,o={}){const sb=starSnap();P.answers++;if(ok)P.correct++;P.recent.push(ok?1:0);if(P.recent.length>30)P.recent.shift();markDay();
  const tt=P.tools[it.t];
- if(ok&&tt){if(o.speed)tt.fast=(tt.fast||0)+1;else if(it.type==='tiles')tt.build++;else if(it.type==='speak')tt.say++;else tt.rec++}
+ if(ok&&tt){if(o.speed)tt.fast=(tt.fast||0)+1;else if(it.type==='tiles')tt.build++;else if(it.type==='speak'||it.type==='trans')tt.say++;else tt.rec++}
  if(!ok){P.err[it.t]=(P.err[it.t]||0)+1;P.err['type_'+it.type]=(P.err['type_'+it.type]||0)+1}
  it._prev=P.deck[it.key]?JSON.parse(JSON.stringify(P.deck[it.key])):null;
  deckUpdate(it.key,ok);gameAnswer(it,ok,sb);save()}
@@ -3097,6 +3395,95 @@ function distract(t,tk){const L=tk.map(w=>w.toLowerCase().replace(/[’]/g,"'"))
  if(!out.length&&TM[t]&&TM[t].dis)out=TM[t].dis.filter(d=>!L.includes(d)).slice(0,1);
  return out}
 
+/* ---- engine.js ---- */
+/* ---------- the verb engine ----------
+   Builds the train of a structure (present simple, now, past, have + V3, will, can…) for a subject, a verb and a form
+   (+ statement, - negative, ? question). Used by the grammar compass and by the transformation game. */
+const ESUBJ=[{w:'I',k:'i'},{w:'you',k:'you'},{w:'he',k:'he3'},{w:'she',k:'he3'},{w:'we',k:'pl'},{w:'they',k:'pl'}];
+const EVERB=[
+ {b:'work',p:'worked',pp:'worked',r:'from home',h:'לעבוד'},{b:'drink',p:'drank',pp:'drunk',r:'coffee',h:'לשתות'},
+ {b:'go',p:'went',pp:'been',r:'to the gym',h:'ללכת'},{b:'watch',p:'watched',pp:'watched',r:'the news',h:'לצפות'},
+ {b:'cook',p:'cooked',pp:'cooked',r:'dinner',h:'לבשל'},{b:'study',p:'studied',pp:'studied',r:'English',h:'ללמוד'},
+ {b:'play',p:'played',pp:'played',r:'basketball',h:'לשחק'},{b:'call',p:'called',pp:'called',r:'the office',h:'להתקשר'},
+ {b:'take',p:'took',pp:'taken',r:'the bus',h:'לנסוע (לקחת)'},{b:'eat',p:'ate',pp:'eaten',r:'breakfast',h:'לאכול'},
+ {b:'read',p:'read',pp:'read',r:'a book',h:'לקרוא'},{b:'write',p:'wrote',pp:'written',r:'emails',h:'לכתוב'},
+ {b:'drive',p:'drove',pp:'driven',r:'to work',h:'לנהוג'},{b:'meet',p:'met',pp:'met',r:'friends',h:'לפגוש'},
+ {b:'buy',p:'bought',pp:'bought',r:'groceries',h:'לקנות'},{b:'make',p:'made',pp:'made',r:'lunch',h:'להכין'}];
+/* n = what you want to say; t = the time words that go with it; u = the unit that teaches it; tl = its place on the timeline */
+const ESTR={
+ ps:{n:'משהו שחוזר, או נכון תמיד',s:'present simple',t:{'+':'every day','-':'every day','?':'every day'},u:'u1b',tl:'habit'},
+ pc:{n:'קורה עכשיו, או בתקופה הזאת',s:'present continuous',t:{'+':'right now','-':'right now','?':'right now'},u:'u2b',tl:'now'},
+ past:{n:'קרה ונגמר, בזמן מסוים',s:'past simple',t:{'+':'yesterday','-':'yesterday','?':'yesterday'},u:'u2a',tl:'past'},
+ pastc:{n:'היה באמצע, ברגע מסוים בעבר',s:'past continuous',t:{'+':"at eight o'clock",'-':"at eight o'clock",'?':"at eight o'clock"},u:'u6b',tl:'pastint'},
+ pp:{n:'מתישהו בחיים, עד עכשיו',s:'present perfect',t:{'+':'before','-':'','?':''},u:'u3',tl:'life'},
+ ppc:{n:'התחיל בעבר ועדיין נמשך',s:'present perfect continuous',t:{'+':'for two hours','-':'for long','?':'for long'},u:'u3',tl:'dur'},
+ going:{n:'תוכנית שכבר החלטתי עליה',s:'going to',t:{'+':'tomorrow','-':'tomorrow','?':'tomorrow'},u:'u2c',tl:'future'},
+ will:{n:'החלטה עכשיו, הבטחה או תחזית',s:'will',t:{'+':'tomorrow','-':'tomorrow','?':'tomorrow'},u:'u2c',tl:'future'},
+ can:{n:'יכולת או אפשרות',s:'can',t:{'+':'','-':'','?':''},u:'u1e'},
+ should:{n:'עצה',s:'should',t:{'+':'','-':'','?':''},u:'u2f'},
+ must:{n:'חובה',s:'have to',t:{'+':'','-':'','?':''},u:'u2f'},
+ would:{n:'דמיון: לא באמת, או לא עכשיו',s:'would',t:{'+':'','-':'','?':''},u:'u3d',tl:'unreal'},
+ used:{n:'הרגל בעבר, שכבר לא קיים',s:'used to',t:{'+':'','-':'','?':''},u:'u3c',tl:'pasthabit'}};
+const ESTR_ORDER=['ps','pc','past','pastc','pp','ppc','going','will','can','should','must','would','used'];
+const EFORM={'+':'חיוב','-':'שלילה','?':'שאלה'};
+const ERULE={
+ ps:{'+':'הפועל לבד, בלי קרונות. עם he, she, it מוסיפים s.','-':"don't או doesn't, ואחריו הפועל בבסיס. ה־s עוברת ל־does.",'?':'Do או Does קופץ קדימה, והפועל בבסיס.'},
+ pc:{'+':'am, is או are, ואחריו הפועל עם ing.','-':'not מיד אחרי be.','?':'be קופץ לפני מי שעושה.'},
+ past:{'+':'הפועל בצורת עבר: ed, או צורה חריגה.','-':"didn't ואחריו הפועל בבסיס: did כבר אומר ״עבר״.",'?':'Did קופץ קדימה, והפועל בבסיס.'},
+ pastc:{'+':'was או were, ואחריו הפועל עם ing: באמצע, ברגע בעבר.','-':'not אחרי was או were.','?':'was או were קופץ קדימה.'},
+ pp:{'+':'have או has, ואחריו הצורה השלישית. בלי זמן מוגדר.','-':'never בין have לבין הצורה השלישית, בלי not.','?':'Have או Has קופץ קדימה, ו־ever לפני הצורה השלישית.'},
+ ppc:{'+':'have been ואחריו ing, ומשך הזמן עם for או since.','-':"haven't או hasn't been, ואחריו ing.",'?':'Have או Has קופץ קדימה, ואחריו been ו־ing.'},
+ going:{'+':'be + going to, ואחריו הפועל בבסיס.','-':'not אחרי be, לפני going to.','?':'be קופץ קדימה, ואחריו going to.'},
+ will:{'+':'will ואחריו הפועל בבסיס. אותו will לכל מי שעושה.',"-":"won't (will not) ואחריו הפועל בבסיס.",'?':'Will קופץ קדימה.'},
+ can:{'+':'can ואחריו הפועל בבסיס, בלי to ובלי s.','-':"can't ואחריו הפועל בבסיס.",'?':'Can קופץ קדימה.'},
+ should:{'+':'should ואחריו הפועל בבסיס, בלי to.','-':"shouldn't ואחריו הפועל בבסיס.",'?':'Should קופץ קדימה.'},
+ must:{'+':'have to (או has to) ואחריו הפועל בבסיס.','-':"don't או doesn't have to: אין חובה, לא איסור.",'?':'Do או Does קופץ קדימה, ואחריו have to.'},
+ would:{'+':'would ואחריו הפועל בבסיס: מצב דמיוני (בדרך כלל עם If + עבר).','-':"wouldn't ואחריו הפועל בבסיס.",'?':'Would קופץ קדימה.'},
+ used:{'+':'used to ואחריו הפועל בבסיס: פעם, וכבר לא.','-':"didn't use to: did לוקח את העבר, ולכן use בלי d.",'?':'Did קופץ קדימה, ואחריו use to.'}};
+const ESHIFT={ps:['past','pc','going'],pc:['ps','pastc'],past:['ps','pp'],pastc:['past'],pp:['past'],ppc:['pp'],going:['will'],will:['going'],can:['should'],should:['must'],must:['should'],would:['will'],used:['ps']};
+const ESHIFTH={ps:'כהרגל, שחוזר (every day)',pc:'כמשהו שקורה עכשיו (right now)',past:'כמשהו שקרה אתמול (yesterday)',pastc:"כמשהו שהיה באמצע, ברגע בעבר (at eight o'clock)",pp:'כניסיון בחיים, עד עכשיו (before)',ppc:'כמשהו שעדיין נמשך כבר שעתיים (for two hours)',going:'כתוכנית למחר שכבר החלטת עליה (going to)',will:'כהבטחה או החלטה למחר (tomorrow)',can:'כיכולת (can)',should:'כעצה (should)',must:'כחובה (have to)',would:'כדמיון (would)',used:'כהרגל בעבר שכבר נגמר (used to)'};
+/* which tool practices which structure, so the transformation game can join that tool's practice */
+const TOOL_ENG={ps:'ps',psn:'ps',doq:'ps',whq:'ps',pst:'past',pstq:'past',pc:'pc',pcs:'pc',ever:'pp',past:'past',dur:'ppc',gt:'going',wil:'will',can:'can',canr:'can',must:'must',shd:'should',if2:'would',usd:'used',stry:'pastc'};
+const TIME_DEFAULT={ps:'habit',psn:'habit',ever:'life',dur:'dur',past:'past'};
+const TL={habit:'הרגל או עובדה: חוזר, או נכון תמיד',now:'עכשיו, בתהליך (או בתקופה הזאת)',past:'קרה ונגמר, בזמן מסוים בעבר',pastint:'היה באמצע, ברגע מסוים בעבר',life:'מתישהו בחיים, עד עכשיו (בלי זמן)',dur:'התחיל בעבר ועדיין נמשך',future:'בעתיד: תוכנית, החלטה או תחזית',unreal:'דמיון: לא אמיתי, או לא עכשיו',pasthabit:'הרגל בעבר שכבר לא קיים',regret:'חרטה על משהו שלא קרה בעבר'};
+
+function conj(st,form,si,vi){const S=ESUBJ[si],V=EVERB[vi];const he=S.k==='he3',I=S.k==='i';
+ const be=I?'am':he?'is':'are',bec=I?"I'm":S.w+(he?"'s":"'re"),was=(I||he)?'was':'were',have=he?'has':'have';
+ const cap=w=>w.charAt(0).toUpperCase()+w.slice(1),sub=[S.w,'subj','מי'];
+ const vb=[V.b,'v','פועל בבסיס'],vi_=[ing(V.b),'ing','בתהליך'];
+ const beNeg=I?"I'm not":S.w+(he?" isn't":" aren't");
+ let c;
+ switch(st){
+  case 'ps':c=form==='+'?[sub,[he?s3(V.b):V.b,'v',he?'פועל + s':'הפועל לבד']]:form==='-'?[sub,[he?"doesn't":"don't",'do',he?'does + not':'do + not'],vb]:[[he?'Does':'Do','do','קפץ קדימה'],sub,vb];break;
+  case 'pc':c=form==='+'?[[bec,'be','מי + be'],vi_]:form==='-'?[[beNeg,'be','מי + be + not'],vi_]:[[cap(be),'be','be קפץ'],sub,vi_];break;
+  case 'past':c=form==='+'?[sub,[V.p,'v2','צורת עבר']]:form==='-'?[sub,["didn't",'do','did + not'],vb]:[['Did','do','did קפץ'],sub,vb];break;
+  case 'pastc':c=form==='+'?[sub,[was,'be','be בעבר'],vi_]:form==='-'?[sub,[was+"n't",'be','be בעבר + not'],vi_]:[[cap(was),'be','be בעבר קפץ'],sub,vi_];break;
+  case 'pp':{const hv=he?[sub,['has','have','has']]:[[S.w+"'ve",'have','מי + have']];const pp=[V.pp,'v3','צורה שלישית'];
+   c=form==='+'?hv.concat([pp]):form==='-'?hv.concat([['never','adv','אף פעם'],pp]):[[cap(have),'have','have קפץ'],sub,['ever','adv','אי פעם'],pp];break}
+  case 'ppc':{const hv=he?[sub,['has','have','has']]:[[S.w+"'ve",'have','מי + have']];
+   c=form==='+'?hv.concat([['been','v3','been'],vi_]):form==='-'?[sub,[have+"n't",'have','have + not'],['been','v3','been'],vi_]:[[cap(have),'have','have קפץ'],sub,['been','v3','been'],vi_];break}
+  case 'going':c=form==='+'?[[bec,'be','מי + be'],['going to','ing','תוכנית'],vb]:form==='-'?[[beNeg,'be','מי + be + not'],['going to','ing','תוכנית'],vb]:[[cap(be),'be','be קפץ'],sub,['going to','ing','תוכנית'],vb];break;
+  case 'will':c=form==='+'?[[S.w+"'ll",'have','מי + will'],vb]:form==='-'?[sub,["won't",'have','will + not'],vb]:[['Will','have','will קפץ'],sub,vb];break;
+  case 'can':case 'should':case 'would':{const m=st,neg={can:"can't",should:"shouldn't",would:"wouldn't"}[st];c=form==='+'?[sub,[m,'have',st==='can'?'יכול':st==='should'?'כדאי':'דמיון'],vb]:form==='-'?[sub,[neg,'have',m+' + not'],vb]:[[cap(m),'have',m+' קפץ'],sub,vb];break}
+  case 'must':c=form==='+'?[sub,[he?'has to':'have to','have','חובה'],vb]:form==='-'?[sub,[he?"doesn't":"don't",'do','do + not'],['have to','have','חובה'],vb]:[[he?'Does':'Do','do','קפץ קדימה'],sub,['have to','have','חובה'],vb];break;
+  case 'used':c=form==='+'?[sub,['used to','v2','פעם'],vb]:form==='-'?[sub,["didn't",'do','did + not'],['use to','v2','פעם (בלי d)'],vb]:[['Did','do','did קפץ'],sub,['use to','v2','פעם (בלי d)'],vb];break;
+ }
+ const tm=ESTR[st].t[form];c=c.concat([[V.r,'rest','השאר']]).concat(tm?[[tm,'time','זמן']]:[]);
+ c[0]=[c[0][0]==='I'||/^I'/.test(c[0][0])?c[0][0]:cap(c[0][0]),c[0][1],c[0][2]];
+ const text=c.map(x=>x[0]).join(' ')+(form==='?'?'?':'.');
+ return {cars:c,text,rule:ERULE[st][form]}}
+/* A transformation task from its key: trans:<structure>:<neg|q|target structure>:<subject>:<verb> */
+function transTask(key){const [,st,task,si,vi]=String(key).split(':');if(!ESTR[st]||!ESUBJ[+si]||!EVERB[+vi])return null;
+ if(task!=='neg'&&task!=='q'&&!ESTR[task])return null;
+ const from=conj(st,'+',+si,+vi),to=task==='neg'?conj(st,'-',+si,+vi):task==='q'?conj(st,'?',+si,+vi):conj(task,'+',+si,+vi);
+ const how=task==='neg'?'הפוך לשלילה':task==='q'?'הפוך לשאלת כן או לא':'אמור את אותו משפט '+ESHIFTH[task];
+ return {from,to,how,st,task,target:task==='neg'||task==='q'?st:task}}
+/* verbs that make sense with "for two hours" */
+const DURV=[0,5,6,3,10,11,12,4];
+function transKeys(tool){const st=TOOL_ENG[tool];if(!st)return [];const tasks=['neg','q'].concat(ESHIFT[st]||[]);const k=[];
+ tasks.forEach((tk,ti)=>{for(let j=0;j<6;j++){const n=j*5+ti*3+st.length;const vi=(st==='ppc'||tk==='ppc')?DURV[n%DURV.length]:n%EVERB.length;k.push('trans:'+st+':'+tk+':'+j+':'+vi)}});return k}
+function carsHTML(c){return `<div class="track"><div class="train">${cars(c)}</div></div>`}
+
 /* ---- store.js ---- */
 /* ---------- storage ----------
    Every key starts with "fq:" (the address danshef-hash.github.io is shared by several apps). guard.js keeps a second
@@ -3111,7 +3498,8 @@ const blankTools=()=>{const o={};T.forEach(t=>o[t.id]={rec:0,build:0,say:0,fast:
 const blankScene=()=>({first:null,last:null,ft:0,lt:0}),blankMission=()=>({done:0,fb:null,t:0});
 const blank=()=>({v:SCHEMA,u:0,days:[],spoken:0,answers:0,correct:0,recent:[],tools:blankTools(),deck:{},scene:blankScene(),mission:blankMission(),read:{},err:{},rate:1,
  xp:0,ach:{},best:0,freeze:0,fz7:0,fzd:'',frozen:[],daily:null,week:null,place:null,stat:{sessions:0,speedBest:0,reviewClear:0,allQuests:0},
- scenes:{},missions:{},cu:''});
+ scenes:{},missions:{},cu:'',
+ flu:[],recs:[],ladder:{},snd:{},lst:{},deb:0});
 function lsGet(k){try{const v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function fix(o){const b=blank();if(!o||typeof o!=='object'||Array.isArray(o))return b;for(const k in b){if(o[k]===undefined||o[k]===null&&b[k]!==null)o[k]=b[k]}
@@ -3120,6 +3508,7 @@ function fix(o){const b=blank();if(!o||typeof o!=='object'||Array.isArray(o))ret
  ['scenes','missions'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
  for(const k in o.scenes)o.scenes[k]=Object.assign(blankScene(),o.scenes[k]||{});for(const k in o.missions)o.missions[k]=Object.assign(blankMission(),o.missions[k]||{});
  if(typeof o.cu!=='string')o.cu='';
+ ['flu','recs'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});['ladder','snd','lst'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});o.deb=+o.deb||0;
  if(!Array.isArray(o.days))o.days=[];if(!Array.isArray(o.recent))o.recent=[];if(!Array.isArray(o.frozen))o.frozen=[];
  o.stat=Object.assign({},b.stat,o.stat&&typeof o.stat==='object'?o.stat:{});if(!o.ach||typeof o.ach!=='object'||Array.isArray(o.ach))o.ach={};
  ['best','freeze','fz7','xp'].forEach(k=>{o[k]=+o[k]||0});
@@ -3159,6 +3548,12 @@ function merge(a,b){a=migrate(a);b=migrate(b);const newer=a.u>=b.u?a:b,o=newer==
  for(const k in n.stat)n.stat[k]=Math.max((a.stat||{})[k]||0,(b.stat||{})[k]||0);
  n.ach=Object.assign({},a.ach,b.ach);for(const k in a.ach||{})if(b.ach&&b.ach[k])n.ach[k]=Math.min(a.ach[k],b.ach[k]);
  n.frozen=[...new Set([...(a.frozen||[]),...(b.frozen||[])])].sort();
+ /* lab: minutes spoken, monthly recordings, ladder steps, drill and listening scores */
+ {const seen=new Set(),fl=[];a.flu.concat(b.flu).forEach(r=>{if(r&&!seen.has(r.t)){seen.add(r.t);fl.push(r)}});n.flu=fl.sort((x,y)=>x.t-y.t).slice(-100)}
+ {const by={};a.recs.concat(b.recs).forEach(r=>{if(r&&r.m&&(!by[r.m]||(r.t||0)>(by[r.m].t||0)))by[r.m]=r});n.recs=Object.values(by)}
+ n.ladder=Object.assign({},b.ladder,a.ladder);for(const k in b.ladder)if(a.ladder[k]&&b.ladder[k].t<a.ladder[k].t)n.ladder[k]=b.ladder[k];
+ ['snd','lst'].forEach(f=>{n[f]={};for(const k of new Set(Object.keys(a[f]).concat(Object.keys(b[f]))))n[f][k]=Math.max(a[f][k]||0,b[f][k]||0)});
+ n.deb=Math.max(a.deb||0,b.deb||0);
  if(o.place&&(!n.place||(o.place.t||0)>(n.place.t||0)))n.place=o.place;
  delete n._mig;n.u=Math.max(a.u||0,b.u||0);n.v=SCHEMA;return n}
 function save(){P.u=Date.now();if(!lsSet(LK,P))saveFailed()}
@@ -3280,10 +3675,13 @@ const QUESTS={
  shadow:{t:'סיים סבב ״הקשב וחזור״',n:1,v:d=>d.sess.shadow||0},
  tool:{t:'סיים סבב ״תרגל כלי״',n:1,v:d=>d.sess.tool||0},
  review:{t:'סיים את כל החזרה של היום',n:1,v:d=>d.clear?1:0},
- mine:{t:'בנה משפט אחד ב״המשפט שלי״',n:1,v:d=>d.mine}
+ mine:{t:'בנה משפט אחד ב״המשפט שלי״',n:1,v:d=>d.mine},
+ trans:{t:'סיים סבב במכונת ההמרה',n:1,v:d=>d.sess.trans||0},
+ sixty:{t:'דבר 60 שניות על נושא',n:1,v:d=>d.sess.sixty||0},
+ listen:{t:'האזן לשיחה וענה נכון',n:1,v:d=>d.sess.listen||0}
 };
 function pickQuests(day){const r=seeded('fq'+day);const pick=a=>a[Math.floor(r()*a.length)];
- const c=['speed','mixed','shadow','tool','trap5','tiles4'];if(dueKeys().length)c.push('review','review');if(AIKEY)c.push('mine');
+ const c=['speed','mixed','shadow','tool','trap5','tiles4','trans','sixty','listen'];if(dueKeys().length)c.push('review','review');if(AIKEY)c.push('mine');
  return [pick(['correct15','correct15','correct25']),pick(['spoken5','spoken10','speak3']),pick(c)]}
 function blankDaily(d){return {d,correct:0,spoken:0,mine:0,sess:{},types:{},q:pickQuests(d),done:{},all:0,clear:0}}
 function rollDay(){const t=today();if(!P.daily||P.daily.d!==t)P.daily=blankDaily(t);
@@ -3305,6 +3703,8 @@ function gameSession(s){rollDay();P.stat.sessions++;const m=s.mode;P.daily.sess[
  if(m==='review'&&!dueKeys().length){P.daily.clear=1;P.stat.reviewClear++}
  questCheck();achCheck();save()}
 function gameMission(){addXP(XP.mission);achCheck();save()}
+/* an activity outside the practice sessions (60 seconds, listening, the ladder…) counts toward today's quests */
+function gameAct(kind){rollDay();P.daily.sess[kind]=(P.daily.sess[kind]||0)+1;questCheck();achCheck();save()}
 function gameMine(){rollDay();P.daily.mine++;questCheck();achCheck();save()}
 function questCheck(){const d=P.daily;if(!d)return;for(const q of d.q){const Q=QUESTS[q];if(Q&&!d.done[q]&&Q.v(d)>=Q.n){d.done[q]=Date.now();addXP(XP.quest);celebrate({k:'quest',t:'משימה הושלמה: '+Q.t,d:'+'+XP.quest+' נקודות'})}}
  if(!d.all&&d.q.every(q=>d.done[q])){d.all=1;P.stat.allQuests++;addXP(XP.allQuests);celebrate({k:'quest',t:'כל המשימות של היום',d:'+'+XP.allQuests+' נקודות בונוס'})}
@@ -3333,7 +3733,13 @@ const ACH=[
  {id:'speed18',t:'ברק',d:'18 ומעלה בסבב מהירות',ok:()=>(P.stat.speedBest||0)>=18,ic:'bolt'},
  {id:'mine5',t:'המשפטים שלי',d:'5 משפטים שבנית ב״המשפט שלי״',ok:()=>MINE.filter(m=>m.en).length>=5,ic:'chat'},
  {id:'clear',t:'שולחן נקי',d:'סיימת את כל החזרה של יום אחד',ok:()=>(P.stat.reviewClear||0)>=1,ic:'check'},
- {id:'q3',t:'יום מלא',d:'כל שלוש המשימות של יום אחד',ok:()=>(P.stat.allQuests||0)>=1,ic:'target'}];
+ {id:'q3',t:'יום מלא',d:'כל שלוש המשימות של יום אחד',ok:()=>(P.stat.allQuests||0)>=1,ic:'target'},
+ {id:'sixty',t:'דקה שלמה',d:'דיברת 60 שניות על נושא',ok:()=>(P.flu||[]).length>=1,ic:'mic'},
+ {id:'sixty10',t:'עשר דקות',d:'עשר פעמים 60 שניות',ok:()=>(P.flu||[]).length>=10,ic:'mic'},
+ {id:'rec1',t:'ההקלטה הראשונה',d:'ההקלטה החודשית הראשונה שלך',ok:()=>(P.recs||[]).length>=1,ic:'mic'},
+ {id:'debate1',t:'מתווכח',d:'סיימת דיבייט',ok:()=>(P.deb||0)>=1,ic:'chat'},
+ {id:'ladder3',t:'שלוש מדרגות',d:'3 שלבים בסולם הביטחון',ok:()=>Object.keys(P.ladder||{}).length>=3,ic:'step'},
+ {id:'ladder12',t:'בראש הסולם',d:'כל 12 השלבים בסולם הביטחון',ok:()=>Object.keys(P.ladder||{}).length>=12,ic:'trophy'}];
 function achCheck(silent){for(const a of ACH){if(!P.ach[a.id]&&a.ok()){P.ach[a.id]=Date.now();if(!silent)celebrate({k:'ach',t:'הישג חדש: '+a.t,d:a.d})}}}
 const ACH_IC={step:'<path d="M5 19h4v-4h4v-4h4V7h3"/>',map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',check:'<path d="M5 12l5 5 9-10"/>',flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 3 4 1-2 0-5 0-7z"/>',star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/>',bolt:'<path d="M13 3 4 14h7l-1 7 9-11h-7z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',snow:'<path d="M12 2v20M4 7l16 10M20 7 4 17M9 4l3 3 3-3M9 20l3-3 3 3"/>'};
 const achIcon=k=>SV+(ACH_IC[k]||ACH_IC.star)+'</svg>';
@@ -3432,9 +3838,10 @@ function mk(key){const p=String(key).split(':'),ty=p[0];
  if((ty==='tiles'||ty==='speak'||ty==='shadow')&&TM[a]&&TM[a].examples[+b])return {type:ty,key,t:a,src:TM[a].examples[+b]};
  if(ty==='v3'&&V3.verbs[+a])return {type:ty,key,t:'v3',src:V3.verbs[+a]};
  if(ty==='mine'){const m=MINE.find(x=>x.id===a);if(m&&m.en)return {type:'speak',key,t:TM[m.tool]?m.tool:'other',src:{e:m.en,h:m.he,a:arr(m.alts),c:''}}}
- return null}
+ return mkX(key)}
 /* tool: null (every unit), one tool id, or a Set of tool ids. */
 function pool(type,tool){const k=[];const ok=id=>!tool||(typeof tool==='string'?id===tool:tool.has(id));
+ if(['time','chunk','dict','trans','real','word'].includes(type))return poolX(type,ok);
  if(MCQ[type])UNITS.forEach(u=>u[MCQ[type]].forEach((m,i)=>{if(ok(m.t))k.push(mcqKey(type,u.id,i))}));
  if(type==='tiles'||type==='speak'||type==='shadow')T.forEach(t=>{if(!ok(t.id))return;t.examples.forEach((e,i)=>{if(e.x)return;const n=words(e.e).length;if(type==='tiles'&&(n<3||n>11||/[.?!]\s+\S/.test(e.e)))return;k.push(type+':'+t.id+':'+i)})});
  if(type==='v3')V3.verbs.forEach((v,i)=>k.push('v3:'+i));
@@ -3451,15 +3858,22 @@ function build(mode,tool){let keys=[];const act=activeTools(),AS=new Set(Object.
  else if(mode==='v3'){keys=pick(pool('v3'),15)}
  else if(mode==='indep'){keys=pick(pool('speak',tool||AS),5)}
  else if(mode==='shadow'){keys=pick(pool('shadow',tool||AS),8)}
+ else if(XMODE[mode]){const [ty,n]=XMODE[mode];keys=pick(pool(ty,tool||AS),n);
+  /* not enough in the current unit (a unit without that game): take from the units up to the next world */
+  if(keys.length<n&&!tool){const lim=curUnit().world+1;const more=pool(ty,null).filter(k=>{const it=mk(k);if(!it)return false;const u=unitOf(it.t);return !keys.includes(k)&&(!u||u.world<=lim)});keys=keys.concat(pick(more,n-keys.length))}}
  else{const n=mode==='quick'?6:15;if(!tool)keys=pick(dueKeys(),mode==='quick'?2:4);
   const acc=accuracy();const W=acc>=.85?{meaning:1,choose:2,tiles:2,trap:3,speak:4,v3:1}:(acc<=.6&&P.answers>=10)?{meaning:3,choose:3,tiles:3,trap:2,speak:1,v3:2}:{meaning:2,choose:3,tiles:3,trap:3,speak:3,v3:1};
+  Object.assign(W,{time:1,chunk:1,dict:HAS_TTS?1:0,trans:2,real:tool?0:1});
   if(!v3on)W.v3=0;
   const tw=tool?{[tool]:1}:act;
   const used=new Set(keys);let g=0;
   while(keys.length<n&&g++<600){const ty=wpick(W);const tl=wpick(tw);const pl=pool(ty,ty==='v3'?null:tl).filter(k=>!used.has(k)&&(g>300||!RECENT.includes(k)));if(!pl.length)continue;const k=pl[Math.floor(Math.random()*pl.length)];used.add(k);keys.push(k)}}
  let items=keys.map(mk).filter(Boolean);
  if(mode==='shadow')items.forEach(it=>it.type='shadow');
+ if(tool)items.forEach(it=>{if(it.type==='trans')it.t=tool});
  return mode==='review'||mode==='mixed'||mode==='quick'||mode==='tool'?spread(items):items}
+/* the lab's game modes: mode → [item type, items in a round] */
+const XMODE={timeline:['time',12],chunks:['chunk',12],dict:['dict',8],trans:['trans',10],real:['real',10],words:['word',15]};
 let S=null;
 function startSession(mode,tool,title){const items=build(mode,tool);if(!items.length){toast(mode==='review'?'אין כרגע פריטים לחזרה. מה שתטעה בו יחזור לכאן מחר.':'אין פריטים זמינים כרגע.');return}
  S={mode,tool,title:title||'אימון',items,i:0,ok:0,done:0,re:new Set(),wrong:[]};items.forEach(it=>RECENT.push(it.key));while(RECENT.length>45)RECENT.shift();
@@ -3471,29 +3885,29 @@ function renderSession(){clearTimer();if(!S){location.hash='#practice';return}
  const it=S.items[S.i];MICUSED=false;
  const pct=Math.round(100*S.i/S.items.length);
  let body='';
- if(['meaning','choose','trap','v3'].includes(it.type))body=mcqHTML(it);else if(it.type==='tiles')body=tilesHTML(it);else if(it.type==='speak')body=speakHTML(it);else if(it.type==='shadow')body=shadowHTML(it);
- const label={meaning:'מה זה אומר?',choose:'השלמה',trap:'מלכודת עברית',v3:'הצורה השלישית',tiles:'בונה משפטים',speak:'אמור את זה',shadow:'הקשב וחזור'}[it.type];
- view.innerHTML=`<section class="band"><div class="row" style="justify-content:space-between"><div><div class="kicker">${fmt(S.title)}</div><div class="mut small">${esc(label)}${it.t&&TM[it.t]?' · '+fmt(TM[it.t].name):''}${it._re?' · חוזר אחרי טעות':''}</div></div><button class="ghost" data-act="quit">סיום</button></div>
+ if(['meaning','choose','trap','v3','time','chunk','real','word'].includes(it.type))body=mcqHTML(it);else if(it.type==='dict')body=dictHTML(it);else if(it.type==='trans')body=transHTML(it);else if(it.type==='tiles')body=tilesHTML(it);else if(it.type==='speak')body=speakHTML(it);else if(it.type==='shadow')body=shadowHTML(it);
+ const label={meaning:'מה זה אומר?',choose:'השלמה',trap:'מלכודת עברית',v3:'הצורה השלישית',tiles:'בונה משפטים',speak:'אמור את זה',shadow:'הקשב וחזור',time:'ציר הזמן',chunk:'צייד הגושים',dict:'הכתבה',trans:'מכונת ההמרה',real:'מה הוא באמת התכוון',word:'מילים'}[it.type];
+ view.innerHTML=`<section class="band"><div class="row" style="justify-content:space-between"><div><div class="kicker">${fmt(S.title)}</div><div class="mut small">${esc(label)}${it.t&&TM[it.t]&&it.type!=='time'?' · '+fmt(TM[it.t].name):''}${it._re?' · חוזר אחרי טעות':''}</div></div><button class="ghost" data-act="quit">סיום</button></div>
  <div class="bar" style="margin:10px 0 4px"><i style="width:${pct}%"></i></div><div class="mut small">${S.i+1} מתוך ${S.items.length}</div>
  ${S.mode==='speed'?'<div style="margin-top:8px" class="bar"><i id="tm" class="timer" style="width:100%"></i></div>':''}
  <div class="card">${body}</div></section>`;
  if(it.type==='tiles')drawTiles(it);
  window.scrollTo(0,0);
  if(S.mode==='speed'&&['meaning','choose','trap','v3'].includes(it.type)){const t0=Date.now(),D=10000;TIMER=setInterval(()=>{const left=Math.max(0,D-(Date.now()-t0));const el=$('#tm');if(el)el.style.width=(100*left/D)+'%';if(left<=0){clearTimer();timeUp(it)}},100)}}
-function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';
+function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=mcqX(it);if(X){q=X.q;opts=X.opts;ans=X.ans}
  if(it.type==='meaning'){q=`<div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div><p class="mut" style="margin-top:10px">מה המשפט הזה אומר?</p>`;opts=s.o;ans=s.o[0]}
  if(it.type==='choose'){q=`<p class="mut">השלם את המשפט:</p><div class="q ltr">${esc(s.s).replace('___','<span style="color:var(--sky)">_____</span>')}</div>`;opts=s.o;ans=s.o[0]}
  if(it.type==='trap'){q=`<p class="mut">רצית להגיד:</p><div class="q">${esc(s.h)}</div><p class="mut">ומה שיצא:</p><div class="q ltr" style="color:var(--red)">${esc(s.w)}</div><p class="mut">איזה תיקון נכון?</p>`;opts=s.o;ans=s.o[0]}
  if(it.type==='v3'){q=`<p class="mut">איזו צורה באה אחרי have? (${esc(s.h)})</p><div class="q ltr">I've <span style="color:var(--sky)">_____</span> &nbsp;<span class="mut">(${esc(s.b)})</span></div>`;opts=v3opts(s);ans=s.pp}
  it._ans=ans;it._done=false;
- return q+`<div class="opts" id="opts">${shuffle(opts.slice()).map(o=>`<button data-act="opt" data-v="${esc(o)}" class="${it.type==='meaning'?'':'ltr'}">${esc(o)}</button>`).join('')}</div><div id="fb"></div>`}
+ return q+`<div class="opts" id="opts">${shuffle(opts.slice()).map(o=>{const v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;return `<button data-act="opt" data-v="${esc(v)}" class="${X?(X.ltr?'ltr':''):it.type==='meaning'?'':'ltr'}">${esc(l)}</button>`}).join('')}</div><div id="fb"></div>`}
 function finish(it,ok){rec(it,ok,{speed:S.mode==='speed'});S.done++;if(ok)S.ok++;else{S.wrong.push(it.key);if(!['speed','indep'].includes(S.mode)&&!S.re.has(it.key)){S.re.add(it.key);const c=mk(it.key);if(c){c._re=true;if(it.type==='shadow')c.type='shadow';S.items.splice(Math.min(S.items.length,S.i+4),0,c)}}}}
 function answerMCQ(btn){const it=S.items[S.i];if(it._done)return;it._done=true;clearTimer();const ok=btn.dataset.v===it._ans;
  document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok');else if(b===btn)b.classList.add('no')});
  finish(it,ok);$('#fb').innerHTML=fbHTML(it,ok);if(S.mode==='speed'&&ok)S._auto=setTimeout(next,1200)}
 function timeUp(it){if(it._done)return;it._done=true;document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok')});finish(it,false);$('#fb').innerHTML='<p style="color:var(--coral);margin-top:10px">נגמר הזמן.</p>'+fbHTML(it,false)}
 const nextBtn='<button class="btn wide" style="margin-top:12px" data-act="next">הבא</button>';
-function fbHTML(it,ok){const s=it.src;let b='';
+function fbHTML(it,ok){const s=it.src;let b='';if(['time','chunk','real','word'].includes(it.type))b=fbX(it);
  if(it.type==='meaning')b=`<p>${fmt(s.y)}</p><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1">${esc(s.e)}</div></div>${bdHTML(s.e)}`;
  if(it.type==='choose'){const full=s.s.replace('___',s.o[0]);b=`<div class="row">${playBtn(full)}<div class="ltr" style="flex:1;font-size:18px">${esc(full)}</div></div><p style="margin-top:8px">${fmt(s.y)}</p>${bdHTML(full)}`}
  if(it.type==='trap')b=`<p class="mut small">המשפט הנכון:</p><div class="row">${playBtn(s.o[0])}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(s.o[0])}</div></div><h3 style="margin-top:12px">למה</h3><p>${fmt(s.y)}</p>${bdHTML(s.o[0])}<button class="btn2 wide" data-act="spoke1">אמרתי את המשפט הנכון בקול</button>`;
@@ -3539,6 +3953,240 @@ function summary(){clearTimer();const pct=S.done?Math.round(100*S.ok/S.done):0;l
  <div class="grid2"><button class="btn" data-act="again">עוד סבב</button><button class="btn2" data-act="go" data-h="home">לבית</button></div></section>`;window.scrollTo(0,0)}
 
 
+/* ---- lab.js ---- */
+/* ---------- extra game types inside practice sessions ----------
+   time: where is this sentence on the timeline? · chunk: which ready-made chunk says this? · dict: write what you heard ·
+   trans: the transformation machine (negative, question, another time) · real: what he really meant · word: the 100 words */
+const toolTime=t=>t&&(t.time||TIME_DEFAULT[t.id])||null;
+const isIngAfterBe=s=>{const L=words(s).map(w=>w.toLowerCase().replace(/[’]/g,"'"));return L.some((w,i)=>/ing$/.test(w)&&w.length>4&&!NOTING.has(w)&&L.slice(Math.max(0,i-3),i).some(x=>BEW.test(x)))};
+const PERFRX=/(\bhave\b|\bhas\b|'ve\b|haven't|hasn't|'s (been|never|ever|just|already))/i;
+/* a sentence joins the timeline game only when it clearly shows its tool's time */
+const TLRX={habit:s=>!PERFRX.test(s)&&!isIngAfterBe(s)&&!/\b(will|did|didn't|was|were|ago|yesterday|last)\b|'ll\b|going to/i.test(s),
+ now:s=>isIngAfterBe(s)&&!PERFRX.test(s),
+ past:s=>!PERFRX.test(s)&&!/\bwill\b|'ll\b|going to/i.test(s)&&!isIngAfterBe(s),
+ life:s=>PERFRX.test(s)&&!/\b(for|since|ago)\b/i.test(s),
+ dur:s=>PERFRX.test(s)&&/\b(for|since)\b/i.test(s)};
+function poolX(type,ok){const k=[];const single=e=>!e.x&&!/[.?!]\s+\S/.test(e.e);
+ if(type==='time')T.forEach(t=>{const c=toolTime(t);if(!c||!ok(t.id))return;const f=TLRX[c]||(()=>true);t.examples.forEach((e,i)=>{if(single(e)&&words(e.e).length>=3&&!/^(yes|no)\b/i.test(e.e)&&f(e.e))k.push('time:'+t.id+':'+i)})});
+ if(type==='chunk')T.forEach(t=>{if(ok(t.id))t.chunks.forEach((c,i)=>k.push('chunk:'+t.id+':'+i))});
+ if(type==='dict'&&HAS_TTS)T.forEach(t=>{if(ok(t.id))t.examples.forEach((e,i)=>{const n=words(e.e).length;if(single(e)&&n>=3&&n<=14)k.push('dict:'+t.id+':'+i)})});
+ if(type==='trans')T.forEach(t=>{if(ok(t.id))transKeys(t.id).forEach(x=>{if(!k.includes(x))k.push(x)})});
+ if(type==='real'){const w=Math.max(1,curUnit().world);window.REAL.forEach((r,i)=>{if(r.lv<=w+1)k.push('real:'+i)})}
+ if(type==='word')window.WORDS.forEach((x,i)=>k.push('word:'+i));
+ return k}
+const ENG_TOOL=st=>Object.keys(TOOL_ENG).find(id=>TM[id]&&TOOL_ENG[id]===st)||null;
+function mkX(key){const p=String(key).split(':'),ty=p[0];
+ if(ty==='time'||ty==='chunk'||ty==='dict'){const t=TM[p[1]];if(!t)return null;const src=ty==='chunk'?t.chunks[+p[2]]:t.examples[+p[2]];if(!src||(ty==='time'&&!toolTime(t)))return null;return {type:ty,key,t:p[1],src}}
+ if(ty==='trans'){const x=transTask(key);if(!x)return null;return {type:'trans',key,t:ENG_TOOL(x.target)||ENG_TOOL(x.st)||'trans',src:x}}
+ if(ty==='real'&&window.REAL[+p[1]])return {type:'real',key,t:'real',src:window.REAL[+p[1]]};
+ if(ty==='word'&&window.WORDS[+p[1]])return {type:'word',key,t:'word',src:window.WORDS[+p[1]]};
+ return null}
+const hashS=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)};
+/* question, options ([value, label] or text) and right value of the new multiple-choice types */
+function mcqX(it){const s=it.src;
+ if(it.type==='time'){const c=toolTime(TM[it.t]);const pool=['habit','now','past','life','dur','future','pasthabit','unreal'].filter(x=>x!==c);const r=seeded(it.key);const o=[c];while(o.length<3){const x=pool[Math.floor(r()*pool.length)];if(!o.includes(x))o.push(x)}
+  return {q:`<div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div><p class="mut" style="margin-top:10px">איפה המשפט הזה על ציר הזמן?</p>`,opts:o.map(x=>[x,TL[x]]),ans:c,ltr:false}}
+ if(it.type==='chunk'){const u=unitOf(it.t);const all=(u?u.tools:T).reduce((a,t)=>a.concat(t.chunks),[]).filter(c=>c.e!==s.e);const r=seeded(it.key);const o=[s.e];let g=0;while(o.length<3&&g++<50){const x=all[Math.floor(r()*all.length)];if(x&&!o.includes(x.e))o.push(x.e)}
+  return {q:`<p class="mut">איך אומרים את זה באנגלית?</p><div class="q">${esc(s.h)}</div>`,opts:o,ans:s.e,ltr:true}}
+ if(it.type==='real')return {q:`<p class="mut">${esc(s.c)}</p><div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div><p class="mut" style="margin-top:10px">מה הוא באמת התכוון?</p>`,opts:s.o,ans:s.o[0],ltr:false};
+ if(it.type==='word'){const W=window.WORDS,en=hashS(it.key+(S?S.i:''))%2===0;const same=W.filter(x=>x!==s&&x.g===s.g),other=W.filter(x=>x!==s);const r=seeded(it.key+'x');const o=[s];let g=0;while(o.length<3&&g++<50){const src=o.length===1&&same.length?same:other;const x=src[Math.floor(r()*src.length)];if(!o.includes(x))o.push(x)}
+  return en?{q:`<div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div><p class="mut">מה המילה אומרת?</p>`,opts:o.map(x=>x.h),ans:s.h,ltr:false}:{q:`<p class="mut">איך אומרים באנגלית?</p><div class="q">${esc(s.h)}</div>`,opts:o.map(x=>x.e),ans:s.e,ltr:true}}
+ return null}
+function fbX(it){const s=it.src;
+ if(it.type==='time'){const c=toolTime(TM[it.t]);return `<p><b>${esc(TL[c])}</b></p><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1">${esc(s.e)}</div></div><p class="mut small">${esc(s.h)}</p><p>${fmt(TM[it.t].name+': '+TM[it.t].goal)}</p>${bdHTML(s.e)}`}
+ if(it.type==='chunk'){const t=TM[it.t];const ex=t.examples.find(e=>bd(e.e).some(([k])=>k===s.e));return `<div class="row">${playBtn(s.e.replace(/…/g,''))}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(s.e)}</div></div><p>${esc(s.h)}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}${ex?`<p class="mut small">בתוך משפט:</p><div class="row">${playBtn(ex.e)}<div class="ltr" style="flex:1">${esc(ex.e)}</div></div><p class="mut small">${esc(ex.h)}</p>`:''}`}
+ if(it.type==='real')return `<p>${fmt(s.y)}</p>`;
+ if(it.type==='word')return `<div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:18px">${esc(s.e)}</div></div><p>${esc(s.h)}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}`;
+ return ''}
+function dictHTML(it){const s=it.src;it._done=false;setTimeout(()=>{if(S&&S.items[S.i]===it)say(s.e)},350);
+ return `<p class="mut">הקשב, וכתוב בדיוק מה שמעת:</p><div class="row"><button class="btn" data-say="${esc(s.e)}">השמע שוב</button><button class="btn2" data-act="slow" data-s="${esc(s.e)}">לאט</button></div>
+ <textarea id="sp" rows="2" dir="ltr" placeholder="Type what you heard" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="margin-top:10px"></textarea><div id="err" class="small" style="color:var(--red)"></div><button class="btn" data-act="dcheck">בדוק</button><div id="fb"></div>`}
+function dcheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp'),v=(f.value||'').trim();if(!v){$('#err').textContent='כתוב מה שמעת קודם.';return}
+ const acc=[it.src.e].concat(arr(it.src.a));const ok=acc.some(a=>same(a,v));it._done=true;f.disabled=true;finish(it,ok);
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?'נכון! שמעת כל מילה.':'כמעט. הנה מה שנאמר:'}</h3>${ok?'':diffHTML(v,acc)}<div class="row" style="margin-top:10px">${playBtn(it.src.e)}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(it.src.e)}</div></div><p class="mut">${esc(it.src.h)}</p>${bdHTML(it.src.e)}${nextBtn}</div>`}
+function transHTML(it){const x=it.src;it._done=false;
+ return `<p class="mut">${esc(x.how)}:</p><div class="row">${playBtn(x.from.text)}<div class="q ltr" style="flex:1;margin:0">${esc(x.from.text)}</div></div>${carsHTML(x.from.cars)}
+ <div class="row" style="align-items:flex-start;margin-top:10px;flex-wrap:nowrap"><textarea id="sp" rows="2" dir="ltr" placeholder="Your sentence" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>${micBtn('sp')}</div><div id="err" class="small" style="color:var(--red)"></div><button class="btn" data-act="trcheck">בדוק</button><div id="fb"></div>`}
+function trcheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp'),v=(f.value||'').trim();if(!v){$('#err').textContent='כתוב או הכתב את המשפט קודם.';return}
+ if(MICUSED)markSpoken(it);const x=it.src,ok=same(x.to.text,v);it._done=true;f.disabled=true;finish(it,ok);const E=ESTR[x.target];
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?'נכון!':'כמעט. הנה המשפט וההסבר:'}</h3>${ok?'':diffHTML(v,[x.to.text])}<div class="row" style="margin-top:10px">${playBtn(x.to.text)}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(x.to.text)}</div></div>${carsHTML(x.to.cars)}
+ <h3 style="margin-top:10px">מה השתנה</h3><p>${fmt((x.task==='neg'||x.task==='q'?'':'המבנה: '+E.n+' ('+E.s+'). ')+x.to.rule)}</p>${bdHTML(x.to.text)}<button class="btn2 wide" data-act="spoke1">אמרתי את המשפט הנכון בקול</button>${nextBtn}</div>`}
+
+/* ---------- the lab: a hub for the tools and games ---------- */
+const labCard=(h,t,d)=>`<a href="#${h}" class="card labc" style="display:block;text-decoration:none;color:var(--ink)"><h3 style="margin:0">${t}</h3><p class="mut small" style="margin:4px 0 0">${d}</p></a>`;
+const labMode=(m,t,d)=>`<button class="card labc" style="text-align:right;width:100%" data-act="start" data-mode="${m}" data-title="${esc(t)}"><b>${esc(t)}</b><br><span class="mut small">${esc(d)}</span></button>`;
+function vLab(){return `<section class="band"><h1>המעבדה</h1><p class="mut">משחקים וכלים שמשלימים את היחידות: לבנות משפטים בעצמך, לשמוע אנגלית אמיתית, ולדבר בחופשיות. הכול מותאם ליחידות שאתה עובד עליהן.</p>
+ <h2>לחשוב ולבנות</h2><div class="labg">${labCard('compass','מצפן הדקדוק','מה רוצים להגיד? המצפן בונה את הרכבת, ומסביר כל קרון.')}${labMode('trans','מכונת ההמרה','הפוך משפט לשלילה, לשאלה או לזמן אחר.')}${labMode('timeline','ציר הזמן','איפה המשפט על ציר הזמן? הבנה של זמנים בלי מונחים.')}${labMode('chunks','צייד הגושים','איזה גוש מוכן אומר את מה שרצית?')}</div>
+ <h2 style="margin-top:18px">לשמוע</h2><div class="labg">${labCard('listen','האזנה','שיחות קצרות בקצב טבעי, ודיבור מהיר: gonna, wanna, didja.')}${HAS_TTS?labMode('dict','הכתבה','שומעים משפט וכותבים אותו בדיוק.'):''}${labCard('sounds','צלילים והגייה','th, w, ship מול sheep, הדגשה, can מול can\'t.')}${labMode('real','מה הוא באמת התכוון','ביטויים שהמשמעות שלהם שונה מהמילים.')}</div>
+ <h2 style="margin-top:18px">לדבר חופשי</h2><div class="labg">${labCard('sixty','60 שניות','נושא אחד, דקה אחת, בלי לעצור. ובסוף מדדים של שטף.')}${labCard('debate','דיבייט','טוענים בעד או נגד, והמאמן טוען הפוך.')}${labCard('record','ההקלטה החודשית','דקה אחת בחודש, כדי לשמוע איך הדיבור שלך משתנה.')}${labCard('ladder','סולם הביטחון','12 אתגרים אמיתיים, מדיבור לבד ועד ראיון באנגלית.')}</div>
+ <h2 style="margin-top:18px">מילים</h2><div class="labg">${labCard('words','100 המילים','המילים הכי שימושיות באנגלית, עם תרגול.')}</div></section>`}
+
+/* ---------- the grammar compass ---------- */
+let CMP={st:'ps',f:'+',si:1,vi:0};
+function vCompass(){if(CMP.st==='ppc'&&!DURV.includes(CMP.vi))CMP.vi=0;const r=conj(CMP.st,CMP.f,CMP.si,CMP.vi),E=ESTR[CMP.st],u=UM[E.u];const tl=ENG_TOOL(CMP.st);
+ const chips=(k,list)=>`<div class="filters" role="group" style="flex-wrap:wrap">${list.map(([v,l])=>`<button data-act="cmp" data-k="${k}" data-v="${v}" aria-pressed="${String(CMP[k])===String(v)}">${fmt(l)}</button>`).join('')}</div>`;
+ return `<section class="band"><div class="kicker"><a href="#lab" style="color:var(--sky)">המעבדה</a></div><h1>מצפן הדקדוק</h1><p class="mut">לא מתחילים מהדקדוק. מתחילים ממה שרוצים להגיד, והמצפן אומר אילו קרונות צריך ולמה.</p>
+ <h3>1. מה אתה רוצה להגיד?</h3>${chips('st',ESTR_ORDER.map(k=>[k,ESTR[k].n]))}
+ <h3>2. איך?</h3>${chips('f',[['+','חיוב'],['-','שלילה'],['?','שאלה']])}
+ <h3>3. מי?</h3>${chips('si',ESUBJ.map((s,i)=>[i,s.w]))}
+ <h3>4. איזה פועל?</h3>${chips('vi',EVERB.map((v,i)=>[i,v.b+' · '+v.h]).filter(([i])=>CMP.st!=='ppc'||DURV.includes(i)))}
+ <div class="card" style="border-color:var(--teal)"><div class="mut small"><bdi dir="ltr">${esc(E.s)}</bdi> · ${esc(EFORM[CMP.f])}</div>${carsHTML(r.cars)}
+ <div class="row">${playBtn(r.text)}<div class="ltr" style="flex:1;font-size:20px;color:var(--teal)">${esc(r.text)}</div></div>
+ <p style="margin-top:10px">${fmt(r.rule)}</p>${bdHTML(r.text)}
+ ${u?`<a href="#unit-${u.id}" style="color:var(--sky)">היחידה שמלמדת את זה: ${esc(u.title)}</a>`:'<p class="mut small">היחידה שמלמדת את זה עוד בבנייה.</p>'}
+ ${tl?`<button class="btn2 wide" style="margin-top:10px" data-act="start" data-mode="trans" data-tool="${tl}" data-title="מכונת ההמרה">תרגל את המבנה הזה במכונת ההמרה</button>`:''}</div></section>`}
+
+/* ---------- pronunciation ---------- */
+let SND=null;
+function vSounds(){return `<section class="band"><div class="kicker"><a href="#lab" style="color:var(--sky)">המעבדה</a></div><h1>צלילים והגייה</h1><p class="mut">הצלילים והדפוסים שהכי קשים לדוברי עברית. בכל נושא: מה קורה, איך עושים את זה עם הפה, זוגות מילים להשוואה, ותרגיל ״איזו מילה שמעת?״.</p>
+ ${window.SOUNDS.map(s=>`<a href="#sound-${s.id}" class="card" style="display:block;text-decoration:none;color:var(--ink)"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${fmt(s.t)}</h2><span class="chip en">${esc(s.s)}</span></div>${P.snd[s.id]!=null?`<p class="mut small" style="margin:4px 0 0">השיא שלך בתרגיל: ${P.snd[s.id]}/10</p>`:''}</a>`).join('')}</section>`}
+function soundRound(s){const r=Math.random;if(s.pairs){const p=s.pairs[Math.floor(r()*s.pairs.length)];const w=p[Math.floor(r()*2)];return {w,opts:p.slice(),ans:w}}
+ const ks=Object.keys(s.groups);const k=ks[Math.floor(r()*ks.length)];const g=s.groups[k];const w=g[Math.floor(r()*g.length)];return {w,opts:ks,ans:k}}
+function vSound(id){const s=window.SOUNDS.find(x=>x.id===id);if(!s)return vSounds();if(!SND||SND.id!==id)SND={id,n:0,ok:0,cur:null,done:false};
+ const GL={t:'t',d:'d',id:'״איד״',s:'s',z:'z',iz:'״איז״'};
+ let drill='';
+ if(SND.done)drill=`<div class="card"><h3>${SND.ok}/10</h3><p>${SND.ok>=9?'מצוין: האוזן שלך כבר מבחינה בין הצלילים.':SND.ok>=7?'טוב מאוד. עוד סבב או שניים, והאוזן תתרגל לגמרי.':'זה בדיוק הצליל שכדאי לתרגל. הקשב שוב לזוגות למעלה, ונסה סבב נוסף.'}</p><button class="btn wide" data-act="sdrill">סבב חדש</button></div>`;
+ else if(SND.cur){const c=SND.cur;drill=`<div class="card"><p class="mut">שאלה ${SND.n+1} מתוך 10 · ${s.pairs?'איזו מילה שמעת?':'איך נשמעת הסיומת?'}</p><button class="btn" data-act="splay">השמע שוב</button><div class="opts" id="opts">${c.opts.map(o=>`<button class="${s.pairs?'ltr':''}" data-act="sans" data-v="${esc(o)}">${s.pairs?esc(o):esc(GL[o]||o)}</button>`).join('')}</div><div id="fb"></div></div>`}
+ else drill=`<button class="btn wide" data-act="sdrill">התחל תרגיל: 10 שאלות</button>`;
+ return `<section class="band"><div class="kicker"><a href="#sounds" style="color:var(--sky)">צלילים והגייה</a></div><h1>${fmt(s.t)}</h1>
+ ${s.d.map(p=>`<p>${fmt(p)}</p>`).join('')}<div class="card"><h3>איך עושים את זה</h3><p style="margin:0">${fmt(s.tip)}</p></div>
+ ${s.pairs?`<h2>זוגות להשוואה</h2>${s.pairs.map(p=>`<div class="pair2"><div class="row">${playBtn(p[0])}<span class="ltr">${esc(p[0])}</span></div><div class="row">${playBtn(p[1])}<span class="ltr">${esc(p[1])}</span></div></div>`).join('')}`:`<h2>לפי הצליל</h2>${Object.keys(s.groups).map(k=>`<div class="card"><h3 style="margin:0 0 6px">${esc(GL[k]||k)}</h3><div class="row" style="flex-wrap:wrap">${s.groups[k].map(w=>`<button class="chip" data-say="${esc(w)}"><bdi dir="ltr">${esc(w)}</bdi></button>`).join('')}</div></div>`).join('')}`}
+ <h2 style="margin-top:18px">תרגיל: איזו מילה שמעת?</h2>${drill}
+ <h2 style="margin-top:18px">אמור בקול</h2><p class="mut small">הקשב, ואמור אחרי. עם מיקרופון וחיבור לאינטרנט, המכשיר כותב מה הוא שמע.</p>
+ ${s.say.map((w,i)=>`<div class="ex">${playBtn(w)}<div class="t"><div class="e">${esc(w)}</div><div class="row" style="flex-wrap:nowrap;margin-top:4px"><input id="sy${i}" dir="ltr" placeholder="…" style="flex:1" autocomplete="off">${micBtn('sy'+i)}<button class="ghost small" data-act="scheck2" data-i="${i}" data-w="${esc(w)}">בדוק</button></div><div class="small" id="syr${i}"></div></div></div>`).join('')}
+ <div class="card"><h3>משפט לתרגול</h3><div class="row">${playBtn(s.tw)}<button class="btn2" data-act="slow" data-s="${esc(s.tw)}">לאט</button><div class="ltr" style="flex:1">${esc(s.tw)}</div></div></div></section>`}
+function soundAns(v){const c=SND&&SND.cur;if(!c||c.done)return;c.done=true;const ok=v===c.ans;if(ok)SND.ok++;SND.n++;
+ document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===c.ans)b.classList.add('ok');else if(b.dataset.v===v)b.classList.add('no')});
+ const s=window.SOUNDS.find(x=>x.id===SND.id);
+ $('#fb').innerHTML=`<p style="margin-top:8px">${ok?'נכון!':'לא בדיוק.'} נאמר: <bdi dir="ltr"><b>${esc(c.w)}</b></bdi> ${playBtn(c.w)}</p><button class="btn wide" data-act="snext">${SND.n>=10?'לתוצאה':'הבא'}</button>`;
+ if(SND.n>=10){P.snd[s.id]=Math.max(P.snd[s.id]||0,SND.ok);markDay();addXP(SND.ok*3);gameAct('sounds')}}
+
+/* ---------- listening ---------- */
+let LST=null;
+function vListen(){const w=Math.max(1,curUnit().world);const L=window.LISTEN;
+ return `<section class="band"><div class="kicker"><a href="#lab" style="color:var(--sky)">המעבדה</a></div><h1>האזנה</h1><p class="mut">אנגלית בקצב טבעי. קודם מקשיבים בלי טקסט, עונים, ורק אז רואים מה נאמר. ההקראה של המכשיר לא מושלמת, אבל היא מתרגלת את האוזן לקצב ולחיבורים בין מילים.</p>
+ <h2>שיחות קצרות</h2>${[1,2,3,4,5,6].map(lv=>{const items=L.map((x,i)=>[x,i]).filter(([x])=>x.lv===lv);return `<h3 style="margin:14px 0 4px">עולם ${lv}${lv>w+1?' <span class="mut small">· מתקדם בשבילך כרגע</span>':''}</h3>`+items.map(([x,i])=>`<a href="#listen-${i}" class="unit${P.lst[i]?' ready':''}" style="text-decoration:none"><span>${esc(x.t)}</span><span class="small mut">${P.lst[i]?'✓':''}</span></a>`).join('')}).join('')}
+ <h2 style="margin-top:20px">דיבור מהיר</h2><p class="mut">ככה מילים נדבקות זו לזו בשיחה אמיתית. הקשב, נסה לזהות מה נאמר, ואז לחץ ״מה נאמר?״.</p>
+ ${window.FAST.map((x,i)=>`<div class="ex">${playBtn(x.e)}<div class="t"><div class="e">${esc(x.r)}</div><div class="fastrev" id="fr${i}" hidden><div class="ltr">${esc(x.e)}</div><div class="ltr mut small">= ${esc(x.f)}</div><div class="h">${esc(x.h)}</div><div class="n">${fmt(x.n)}</div></div><button class="ghost small" style="min-height:36px;padding:2px 10px;margin-top:4px" data-act="frev" data-i="${i}">מה נאמר?</button></div></div>`).join('')}</section>`}
+function engVoices(){if(!HAS_TTS)return [];let v=[];try{v=speechSynthesis.getVoices()||[]}catch(e){}const on=navigator.onLine!==false;const en=v.filter(x=>/^en/i.test(x.lang)&&(on||x.localService));const us=en.filter(x=>/^en[-_]US/i.test(x.lang));const o=us.concat(en.filter(x=>!us.includes(x)));return o}
+function sayLines(lines,slow){if(!HAS_TTS){toast('ההקראה לא זמינה בדפדפן הזה.');return}try{speechSynthesis.cancel();const vs=engVoices();lines.forEach(l=>{const u=new SpeechSynthesisUtterance(l.e);u.lang='en-US';const v=vs.length?vs[l.w==='A'?0:Math.min(1,vs.length-1)]:null;if(v)u.voice=v;u.rate=slow||rate<1?0.75:1;if(l.w!=='A'&&vs.length<2)u.pitch=0.75;speechSynthesis.speak(u)})}catch(e){toast('ההקראה לא זמינה כאן.')}}
+function vListenItem(i){const x=window.LISTEN[i];if(!x)return vListen();if(!LST||LST.i!==i)LST={i,ans:null,opts:shuffle(x.o.slice())};const done=LST.ans!=null;
+ return `<section class="band"><div class="kicker"><a href="#listen" style="color:var(--sky)">האזנה</a> · עולם ${x.lv}</div><h1>${esc(x.t)}</h1>
+ <div class="row"><button class="btn" data-act="lplay">השמע את השיחה</button><button class="btn2" data-act="lslow">לאט</button></div>
+ <div class="card"><p><b>${esc(x.q)}</b></p><div class="opts" id="opts">${LST.opts.map(o=>`<button data-act="lans" data-v="${esc(o)}" ${done?'disabled':''} class="${done&&o===x.o[0]?'ok':done&&o===LST.ans?'no':''}">${esc(o)}</button>`).join('')}</div>
+ ${done?`<div class="fb ${LST.ans===x.o[0]?'ok':'no'}"><h3>${LST.ans===x.o[0]?'נכון!':'לא בדיוק. הנה מה שנאמר:'}</h3><p>${fmt(x.y)}</p></div><h3 style="margin-top:12px">מה נאמר</h3>${x.lines.map(l=>`<div class="bubble ${l.w==='A'?'them':'me'}"><div class="ltr">${esc(l.e)}</div><div class="small mut">${esc(l.h)}</div><div style="margin-top:4px">${playBtn(l.e)}</div></div>`).join('')}
+ ${(()=>{const n=window.LISTEN[i+1];return n?`<a href="#listen-${i+1}" class="btn" style="display:block;text-align:center;padding:12px;border-radius:12px;text-decoration:none;margin-top:12px">לשיחה הבאה</a>`:''})()}`:'<p class="mut small">אפשר להשמיע כמה פעמים שצריך. הטקסט יופיע אחרי שתענה.</p>'}</div></section>`}
+
+/* ---------- 100 words ---------- */
+function vWords(){const G=[...new Set(window.WORDS.map(w=>w.g))];
+ return `<section class="band"><div class="kicker"><a href="#lab" style="color:var(--sky)">המעבדה</a></div><h1>100 המילים</h1><p class="mut">המילים שמופיעות הכי הרבה בשיחה. עם המילים האלה, ועם הרכבת, כבר אפשר להגיד הרבה מאוד.</p>
+ <button class="btn wide" data-act="start" data-mode="words" data-title="100 המילים">תרגל 15 מילים</button>
+ ${G.map(g=>`<h2 style="margin-top:18px">${esc(g)}</h2>${window.WORDS.filter(w=>w.g===g).map(w=>`<div class="ex">${playBtn(w.e)}<div class="t"><div class="e">${esc(w.e)}</div><div class="h">${esc(w.h)}</div>${w.n?`<div class="n">${fmt(w.n)}</div>`:''}</div></div>`).join('')}`).join('')}</section>`}
+
+/* ---------- continuous speech recognition, for 60 seconds and the monthly recording ---------- */
+let CSR=null;
+function srStart(onText){if(!HAS_SR||navigator.onLine===false)return false;try{const r=new SR();r.lang='en-US';r.continuous=true;r.interimResults=true;let fin='';
+ r.onresult=e=>{let inter='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript.trim()+' ';else inter+=x[0].transcript}onText((fin+inter).trim())};
+ r.onend=()=>{if(CSR&&CSR.r===r&&CSR.on){try{r.start()}catch(e){}}};r.onerror=()=>{};r.start();CSR={r,on:true};return true}catch(e){return false}}
+function srStop(){if(CSR){CSR.on=false;try{CSR.r.stop()}catch(e){}CSR=null}}
+/* fluency numbers from a transcript and the time spoken */
+function fluency(text,secs){const w=words(String(text||'').replace(/[,;:]/g,' ')).map(x=>x.toLowerCase().replace(/[’]/g,"'"));const n=w.length;const f=w.filter(x=>/^(um+|uh+|er+|erm|hmm+|ah+)$/.test(x)).length;
+ const u=n?Math.round(100*new Set(w).size/n):0;return {w:n,wpm:secs>0?Math.round(n/(secs/60)):0,u,f,secs:Math.round(secs)}}
+function fluHTML(m){return `<div class="grid2">${statBox(m.w,'מילים')}${statBox(m.wpm,'מילים בדקה')}${statBox(m.u+'%','מילים שונות')}${statBox(m.f,'״אממ״ ו״אה״')}</div><p class="mut small">דוברים שוטפים מדברים בשיחה רגילה בערך 120 עד 150 מילים בדקה. המטרה היא לא מהירות, אלא לא לעצור: מספר המילים בדקה עולה מעצמו כשהמבנים יוצאים לבד.</p>`}
+const fluPrompt=(topic,text,lv)=>coachFor({world:lv,coach:'Free speaking for one minute on the topic: '+topic})+`\n\nTask: The learner spoke for about a minute. Here is the transcript (from speech recognition, so punctuation may be missing): ${JSON.stringify(text)}.\nGive feedback on fluency and grammar. Return JSON: {"summary": "Hebrew, 2-3 warm and honest sentences about how it went", "good": ["Hebrew: specific things done well, quoting the learner's English"], "fixes": [{"said": "what the learner said", "better": "natural version", "why": "Hebrew, detailed: what changed and why", "more": [{"en": "...", "he": "..."}]}], "next": "Hebrew: one concrete tip for the next minute"}. At most 3 fixes, the ones that matter most.`;
+
+/* ---------- 60 seconds ---------- */
+let SX=null,SXT=null;
+function sixtyPool(){const w=curUnit().world;return window.SIXTY.map((x,i)=>[x,i]).filter(([x])=>x.w>=Math.max(0,w-1)&&x.w<=w+1).map(([,i])=>i)}
+function vSixty(){if(!SX){const p=sixtyPool();SX={i:p[Math.floor(Math.random()*p.length)]||0,stage:'pick',txt:'',t0:0,secs:0,fb:null,busy:false}}const x=window.SIXTY[SX.i];
+ let h=`<section class="band"><div class="kicker"><a href="#lab" style="color:var(--sky)">המעבדה</a></div><h1>60 שניות</h1><p class="mut">נושא אחד, דקה אחת. המטרה: לא לעצור. אם חסרה מילה, אמור את זה במילים אחרות והמשך. בסוף רואים כמה מילים אמרת, ועם המאמן AI גם משוב.</p>
+ <div class="card"><div class="ltr" style="font-size:19px">${esc(x.e)}</div><p class="mut" style="margin:6px 0">${esc(x.h)}</p><p class="small" style="margin:0">רמז לפתיחה: <bdi dir="ltr">${esc(x.tip)}</bdi></p></div>`;
+ if(SX.stage==='pick')h+=`<div class="grid2"><button class="btn" data-act="sxstart">התחל דקה</button><button class="btn2" data-act="sxnew">נושא אחר</button></div><p class="mut small" style="margin-top:8px">${HAS_SR?'המכשיר יכתוב את מה שאתה אומר (צריך אינטרנט). אפשר גם להקליד.':'אין כאן זיהוי דיבור: דבר בקול, והקלד בקצרה מה אמרת, או השתמש במיקרופון של המקלדת.'}</p>`;
+ if(SX.stage==='run')h+=`<div class="sxclock" id="sxc">60</div><div class="bar"><i id="sxb" style="width:100%"></i></div><textarea id="sxt" rows="6" dir="ltr" placeholder="Speak, or type here" style="margin-top:10px">${esc(SX.txt)}</textarea><button class="btn wide" style="margin-top:8px" data-act="sxstop">סיימתי</button>`;
+ if(SX.stage==='done'){const m=fluency(SX.txt,SX.secs);h+=`<h2>התוצאה</h2>${fluHTML(m)}<div class="card"><h3>מה אמרת</h3><div class="ltr">${esc(SX.txt||'—')}</div></div>
+  ${SX.fb?missionFbHTML(SX.fb,null):SX.busy?'<p class="mut">המאמן קורא…</p>':`<button class="btn wide needai" data-act="sxfb">קבל משוב מהמאמן</button><p class="mut small noai">עם מאמן AI פעיל תקבל כאן משוב על השטף והדקדוק.</p>`}
+  <div class="grid2" style="margin-top:10px"><button class="btn" data-act="sxagain">עוד דקה</button><button class="btn2" data-act="sxnew">נושא אחר</button></div>`}
+ const hist=(P.flu||[]).filter(r=>r.k==='60').slice(-5);
+ if(hist.length)h+=`<h2 style="margin-top:20px">הדקות האחרונות שלך</h2>${hist.map(r=>{const d=new Date(r.t);return `<div class="row" style="justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)"><span class="small">${d.getDate()}.${d.getMonth()+1}</span><span class="small">${r.w} מילים · ${r.wpm} בדקה</span></div>`}).join('')}`;
+ return h+'</section>'}
+function sxStart(){SX.stage='run';SX.txt='';SX.t0=Date.now();SX.fb=null;render();const f=$('#sxt');
+ srStart(t=>{SX.txt=t;const g=$('#sxt');if(g)g.value=t});
+ if(f)f.addEventListener('input',()=>{SX.txt=f.value});
+ clearInterval(SXT);SXT=setInterval(()=>{const left=Math.max(0,60-(Date.now()-SX.t0)/1000);const c=$('#sxc'),b=$('#sxb');if(c)c.textContent=Math.ceil(left);if(b)b.style.width=(100*left/60)+'%';if(left<=0)sxStop()},250)}
+function sxStop(){if(!SX||SX.stage!=='run')return;clearInterval(SXT);SXT=null;srStop();const f=$('#sxt');if(f)SX.txt=f.value.trim();SX.secs=Math.min(60,(Date.now()-SX.t0)/1000);SX.stage='done';
+ const m=fluency(SX.txt,SX.secs);if(m.w>0){P.flu=(P.flu||[]).concat([{t:Date.now(),k:'60',w:m.w,wpm:m.wpm,u:m.u,f:m.f}]).slice(-100);markDay();addXP(30);gameAct('sixty')}render()}
+async function sxFeedback(){const x=window.SIXTY[SX.i];SX.busy=true;render();try{SX.fb=await aiJSON(fluPrompt(x.e,SX.txt,curUnit().world))}catch(e){toast(aiErr(e))}SX.busy=false;render()}
+function labStop(){if(SX&&SX.stage==='run')SX.stage='pick';if(RC&&RC.stage==='run')RC.stage='idle';if(SXT){clearInterval(SXT);SXT=null}srStop();if(RC&&RC.mr&&RC.mr.state==='recording'){try{RC.mr.stop()}catch(e){}}if(RC&&RC.tm){clearInterval(RC.tm);RC.tm=null}}
+
+/* ---------- the monthly recording ---------- */
+const RECP={e:"Talk for one minute about yourself: who you are, what you do, what you did this week, and what you're planning next.",h:"דבר דקה על עצמך: מי אתה, במה אתה עוסק, מה עשית השבוע, ומה אתה מתכנן להמשך."};
+const AUD_DB='fluent-quest-audio';
+function audDB(){return new Promise(res=>{try{const r=indexedDB.open(AUD_DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('rec');r.onsuccess=()=>res(r.result);r.onerror=r.onblocked=()=>res(null)}catch(e){res(null)}})}
+async function audPut(k,v){const d=await audDB();if(!d)return false;return new Promise(res=>{try{const tx=d.transaction('rec','readwrite');tx.objectStore('rec').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=tx.onabort=()=>res(false)}catch(e){res(false)}})}
+async function audGet(k){const d=await audDB();if(!d)return null;return new Promise(res=>{try{const q=d.transaction('rec').objectStore('rec').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})}
+const monthKey=()=>today().slice(0,7);
+const MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const monthName=m=>MONTHS[(+m.slice(5,7))-1]+' '+m.slice(0,4);
+let RC=null;
+const CAN_REC=!!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+function vRecord(){if(!RC)RC={stage:'idle',txt:'',secs:0,url:null,blob:null,type:'',t0:0};const m=monthKey(),has=(P.recs||[]).find(r=>r.m===m);
+ let h=`<section class="band"><div class="kicker"><a href="#lab" style="color:var(--sky)">המעבדה</a></div><h1>ההקלטה החודשית</h1><p class="mut">פעם בחודש, דקה אחת, על אותו נושא. כך שומעים ורואים איך הדיבור שלך משתנה: יותר מילים, פחות עצירות, יותר מבנים.</p>
+ <div class="card"><div class="ltr" style="font-size:18px">${esc(RECP.e)}</div><p class="mut" style="margin:6px 0 0">${esc(RECP.h)}</p></div>`;
+ if(RC.stage==='idle')h+=`<p>${has?'כבר הקלטת החודש. אפשר להקליט שוב, וההקלטה החדשה תחליף את הקודמת.':'ההקלטה של '+monthName(m)+' עוד לא נעשתה.'}</p><button class="btn wide" data-act="rcstart">${has?'הקלט שוב':'התחל להקליט'}</button>${CAN_REC?'':'<p class="mut small" style="margin-top:8px">הדפדפן הזה לא מקליט קול. אפשר לדבר ולהקליד את מה שאמרת, והמדדים יישמרו.</p>'}`;
+ if(RC.stage==='run')h+=`<div class="sxclock" id="rcc">60</div><div class="bar"><i id="rcb" style="width:100%"></i></div><p class="mut small">${CAN_REC?'מקליט…':''} ${HAS_SR?'המכשיר כותב את מה שאתה אומר.':''}</p><textarea id="rct" rows="5" dir="ltr" placeholder="Transcript (you can type)">${esc(RC.txt)}</textarea><button class="btn wide" style="margin-top:8px" data-act="rcstop">סיימתי</button>`;
+ if(RC.stage==='review'){const mm=fluency(RC.txt,RC.secs);h+=`${RC.url?`<audio controls src="${RC.url}" style="width:100%;margin:8px 0"></audio>`:''}<label for="rct" class="mut small">מה אמרת (אפשר לתקן את מה שהמכשיר כתב, כדי שהמדדים יהיו מדויקים)</label><textarea id="rct" rows="5" dir="ltr">${esc(RC.txt)}</textarea>${fluHTML(mm)}<div class="grid2"><button class="btn" data-act="rcsave">שמור את ההקלטה</button><button class="btn2" data-act="rcdrop">בטל</button></div>`}
+ const list=(P.recs||[]).slice().sort((a,b)=>a.m<b.m?-1:1);
+ if(list.length){const mx=Math.max(1,...list.map(r=>r.wpm));h+=`<h2 style="margin-top:20px">לאורך החודשים</h2>${list.map(r=>`<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(monthName(r.m))}</b><button class="ghost small" data-act="rcplay" data-m="${r.m}">השמע</button></div><div class="mut small">${r.w} מילים · ${r.wpm} בדקה · ${r.u}% מילים שונות · ${r.f} ״אממ״</div><div class="bar" style="margin-top:6px"><i style="width:${Math.round(100*r.wpm/mx)}%"></i></div><div id="rca-${r.m}"></div></div>`).join('')}
+  ${list.length>1?`<p>מהחודש הראשון לאחרון: ${list[list.length-1].wpm-list[0].wpm>=0?'+':''}${list[list.length-1].wpm-list[0].wpm} מילים בדקה.</p>`:''}<p class="mut small">ההקלטות נשמרות רק בטלפון הזה, ולא נכנסות לקובץ הגיבוי. המדדים כן נשמרים בהתקדמות.</p>`}
+ return h+'</section>'}
+async function rcStart(){RC={stage:'run',txt:'',secs:0,url:null,blob:null,type:'',t0:Date.now(),chunks:[]};
+ if(CAN_REC){try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(st);RC.mr=mr;RC.st=st;mr.ondataavailable=e=>{if(e.data&&e.data.size)RC.chunks.push(e.data)};mr.onstop=()=>{try{st.getTracks().forEach(t=>t.stop())}catch(e){}if(RC.chunks.length){RC.blob=new Blob(RC.chunks,{type:mr.mimeType||'audio/webm'});RC.type=RC.blob.type;RC.url=URL.createObjectURL(RC.blob)}if(RC.stage==='review')render()};mr.start()}catch(e){toast('לא הצלחתי להקליט. אפשר לאשר את המיקרופון בהגדרות האתר, או להקליד.')}}
+ render();srStart(t=>{RC.txt=t;const g=$('#rct');if(g)g.value=t});const f=$('#rct');if(f)f.addEventListener('input',()=>{RC.txt=f.value});
+ RC.tm=setInterval(()=>{const left=Math.max(0,60-(Date.now()-RC.t0)/1000);const c=$('#rcc'),b=$('#rcb');if(c)c.textContent=Math.ceil(left);if(b)b.style.width=(100*left/60)+'%';if(left<=0)rcStop()},250)}
+function rcStop(){if(!RC||RC.stage!=='run')return;clearInterval(RC.tm);RC.tm=null;srStop();const f=$('#rct');if(f)RC.txt=f.value.trim();RC.secs=Math.min(60,(Date.now()-RC.t0)/1000);RC.stage='review';if(RC.mr&&RC.mr.state==='recording'){try{RC.mr.stop()}catch(e){}}render()}
+async function rcSave(){const f=$('#rct');if(f)RC.txt=f.value.trim();const m=monthKey(),mm=fluency(RC.txt,RC.secs);if(!mm.w&&!RC.blob){$('#rct').focus();toast('אין מה לשמור: לא נקלט דיבור ולא נכתב טקסט.');return}
+ const first=!(P.recs||[]).some(r=>r.m===m);if(RC.blob)await audPut(m,{blob:RC.blob,type:RC.type,t:Date.now()});
+ P.recs=(P.recs||[]).filter(r=>r.m!==m).concat([{m,t:Date.now(),w:mm.w,wpm:mm.wpm,u:mm.u,f:mm.f,txt:RC.txt.slice(0,2000)}]);markDay();if(first)addXP(100);gameAct('record');RC={stage:'idle',txt:''};render();toast('ההקלטה של '+monthName(m)+' נשמרה.')}
+async function rcPlay(m,el){const box=document.getElementById('rca-'+m);const a=await audGet(m);if(!box)return;if(!a||!a.blob){box.innerHTML='<p class="mut small">אין הקלטת קול לחודש הזה בטלפון הזה (נשמרו רק המדדים).</p>';return}box.innerHTML=`<audio controls autoplay src="${URL.createObjectURL(a.blob)}" style="width:100%;margin-top:6px"></audio>`}
+
+/* ---------- debate ---------- */
+let DB=null;
+function vDebate(){const w=curUnit().world;const D=window.DEBATE;
+ if(!DB||DB.stage==='pick')return `<section class="band"><div class="kicker"><a href="#lab" style="color:var(--sky)">המעבדה</a></div><h1>דיבייט</h1><p class="mut">בוחרים נושא וצד. עם המאמן AI הוא טוען את הצד השני, שלושה סבבים, ובסוף משוב. בלי המאמן: בונים טיעון בעצמך ומשווים לטיעונים לדוגמה.</p>
+  ${D.map((d,i)=>[d,i]).filter(([d])=>d.w<=w+2).map(([d,i])=>`<button class="card" style="width:100%;text-align:right" data-act="dbpick" data-i="${i}"><div class="ltr">${esc(d.e)}</div><div class="mut small">${esc(d.h)}</div></button>`).join('')}
+  <h2 style="margin-top:18px">ביטויים לדיבייט</h2>${window.DEBATE_PHRASES.map(p=>`<div class="ex">${playBtn(p.e.replace(/…/g,''))}<div class="t"><div class="e">${esc(p.e)}</div><div class="h">${esc(p.h)}</div></div></div>`).join('')}</section>`;
+ const d=D[DB.i];let h=`<section class="band"><div class="kicker"><a href="#debate" data-act="dbback" style="color:var(--sky)">דיבייט</a></div><h1 class="ltr" style="font-size:22px">${esc(d.e)}</h1><p class="mut">${esc(d.h)}</p>`;
+ if(DB.stage==='side')return h+`<p>באיזה צד אתה?</p><div class="grid2"><button class="btn" data-act="dbside" data-v="pro">בעד</button><button class="btn2" data-act="dbside" data-v="con">נגד</button></div></section>`;
+ const mine=DB.side==='pro'?d.pro:d.con,theirs=DB.side==='pro'?d.con:d.pro;
+ if(DB.offline){h+=`<p>אתה <b>${DB.side==='pro'?'בעד':'נגד'}</b>. בנה טיעון בשלושה חלקים, בקול או בכתב:</p>
+  ${[['טענה וסיבה','In my opinion, … The main reason is that …'],['דוגמה','For example, …'],['תשובה לצד השני','I see your point, but …']].map(([l,ph],k)=>`<label class="mut small" for="db${k}">${esc(l)}</label><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><textarea id="db${k}" rows="2" dir="ltr" placeholder="${esc(ph)}">${esc(DB.mine[k]||'')}</textarea>${micBtn('db'+k)}</div>`).join('')}
+  ${DB.shown?`<div class="card"><h3>טיעונים לדוגמה בעד הצד שלך</h3>${mine.map(a=>`<div class="row">${playBtn(a)}<div class="ltr" style="flex:1">${esc(a)}</div></div>`).join('')}<h3 style="margin-top:10px">מה הצד השני יגיד</h3>${theirs.map(a=>`<div class="row">${playBtn(a)}<div class="ltr" style="flex:1">${esc(a)}</div></div>`).join('')}<p class="mut small">נסה לענות בקול על כל טיעון של הצד השני עם I see your point, but…</p></div><button class="btn2 wide" data-act="dbback">נושא אחר</button>`:`<button class="btn wide" style="margin-top:8px" data-act="dbsave">סיימתי, הראה טיעונים לדוגמה</button>`}</section>`;return h}
+ h+=`<div id="chat">${DB.log.map(m=>`<div class="bubble ${m.r==='them'?'them':'me'}">${esc(m.t)}${m.r==='them'?`<div style="margin-top:4px">${playBtn(m.t)}</div>`:''}</div>`).join('')}${DB.busy?'<p class="mut small">המאמן מנסח תשובה…</p>':''}</div>`;
+ if(DB.n<3&&!DB.busy&&DB.log.length)h+=`<div class="row" style="align-items:flex-start;flex-wrap:nowrap"><textarea id="dbA" rows="3" dir="ltr" placeholder="Your argument"></textarea>${micBtn('dbA')}</div><div id="err" class="small" style="color:var(--red)"></div><button class="btn wide" style="margin-top:8px" data-act="dbsend">שלח</button><p class="mut small">סבב ${DB.n+1} מתוך 3. ${esc(window.DEBATE_PHRASES[DB.n%8].e)}</p>`;
+ if(DB.n>=3&&!DB.fb&&!DB.busy)h+=`<button class="btn wide" data-act="dbfb">קבל משוב מפורט</button>`;
+ if(DB.fb)h+=missionFbHTML(DB.fb,null)+`<button class="btn2 wide" style="margin-top:10px" data-act="dbback">נושא אחר</button>`;
+ return h+'</section>'}
+function dbInstr(){const d=window.DEBATE[DB.i];const lv=worldOf(Math.max(1,curUnit().world)).lv||'B1';return `Debate practice. Motion: "${d.e}". The learner argues ${DB.side==='pro'?'FOR':'AGAINST'} the motion, and you argue ${DB.side==='pro'?'AGAINST':'FOR'} it. The learner is an Israeli English learner at about ${lv} level. Keep each turn to two or three short sentences in clear, natural English at that level. Respond to the learner's last point, make one counter-point, and ask one challenging question. Be friendly. Do not correct their English. Plain text only.`}
+async function dbStartAI(){DB.busy=true;render();try{DB.msgs=[{role:'user',content:'(Start the debate: state your position in two sentences, then ask for mine.)'}];const t=String(await aiChat(DB.msgs,dbInstr())||'').trim();DB.msgs.push({role:'assistant',content:t});DB.log.push({r:'them',t})}catch(e){toast(aiErr(e)+' עוברים לתרגול בלי המאמן.');DB.offline=true}DB.busy=false;render()}
+async function dbSend(){const f=$('#dbA');const v=(f&&f.value||'').trim();if(!v){$('#err').textContent='כתוב או הכתב טיעון קודם.';return}if(MICUSED)addSpoken();MICUSED=false;DB.log.push({r:'me',t:v});DB.n++;
+ DB.msgs.push({role:'user',content:DB.n>=3?v+"\n\n(This was the learner's last turn. Respond briefly and end the debate politely. Do not ask a question.)":v});DB.busy=true;render();
+ try{const t=String(await aiChat(DB.msgs,dbInstr())||'').trim();DB.msgs.push({role:'assistant',content:t});DB.log.push({r:'them',t})}catch(e){toast(aiErr(e))}DB.busy=false;render()}
+async function dbFeedback(){const d=window.DEBATE[DB.i];DB.busy=true;render();const tr=DB.log.map(m=>(m.r==='them'?'Coach: ':'Learner: ')+m.t).join('\n');
+ const prompt=coachFor({world:curUnit().world,coach:'Debate practice: arguing a position, giving reasons and examples, and answering the other side politely'})+`\n\nTask: Here is a debate. Motion: ${JSON.stringify(d.e)}. The learner argued ${DB.side==='pro'?'for':'against'} it.\n${tr}\n\nGive feedback on the learner's English and on how they argued (claim, reason, example, answer to the other side). Return JSON: {"summary": "Hebrew, 2-3 warm and honest sentences, including one sentence about the argument structure", "good": ["Hebrew: specific things done well, quoting the learner"], "fixes": [{"said": "...", "better": "...", "why": "Hebrew, detailed", "more": [{"en": "...", "he": "..."}]}], "next": "Hebrew: one concrete tip for the next debate"}. At most 3 fixes.`;
+ try{DB.fb=await aiJSON(prompt);P.deb=(P.deb||0)+1;addXP(100);markDay();gameAct('debate')}catch(e){toast(aiErr(e))}DB.busy=false;render()}
+
+/* ---------- the confidence ladder ---------- */
+let LD=null;
+const FEEL=['קשה מאוד','קשה','בסדר','די קל','קל'];
+function vLadder(){const L=window.LADDER,n=L.filter(r=>P.ladder[r.id]).length;
+ return `<section class="band"><div class="kicker"><a href="#lab" style="color:var(--sky)">המעבדה</a></div><h1>סולם הביטחון</h1><p class="mut">ביטחון בדיבור נבנה בצעדים קטנים, מהבטוח לפחות בטוח. כל שלב הוא אתגר אמיתי מחוץ לאפליקציה. עשית אותו? סמן, ורשום איך הרגשת.</p>
+ <div class="bar" role="img" aria-label="${n} מתוך ${L.length}"><i style="width:${Math.round(100*n/L.length)}%"></i></div><p class="mut small">${n} מתוך ${L.length} שלבים</p>
+ ${[1,2,3,4].map(s=>`<h2 style="margin-top:18px">${s}. ${esc(window.LADDER_STAGES[s])}</h2>${L.filter(r=>r.s===s).map(r=>{const d=P.ladder[r.id],open=LD===r.id;return `<div class="card${d?' rung-done':''}"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${d?'✓ ':''}${esc(r.t)}</h3></div><p style="margin:6px 0">${esc(r.d)}</p><p class="mut small" style="margin:0 0 6px">${esc(r.why)}</p>
+  ${r.prep.map(p=>`<div class="row" style="flex-wrap:nowrap">${playBtn(p.e.replace(/…/g,''))}<span class="ltr" style="flex:1">${esc(p.e)}</span><span class="mut small">${esc(p.h)}</span></div>`).join('')}<p class="small" style="margin:6px 0 0"><b>טיפ:</b> ${fmt(r.tip)}</p>
+  ${d?`<p class="mut small" style="margin:8px 0 0">עשית ב־${new Date(d.t).toLocaleDateString('he-IL')} · הרגשת: ${esc(FEEL[(d.f||3)-1])}${d.n?' · '+esc(d.n):''}</p>`:open?`<p style="margin:10px 0 4px">איך זה הרגיש?</p><div class="row" style="flex-wrap:wrap">${FEEL.map((f,i)=>`<button class="chip${LDF===i+1?' on':''}" data-act="ldfeel" data-v="${i+1}">${esc(f)}</button>`).join('')}</div><textarea id="ldn" rows="2" placeholder="מה למדת? (לא חובה)" style="margin-top:8px"></textarea><button class="btn wide" style="margin-top:8px" data-act="ldsave" data-id="${r.id}">שמור</button>`:`<button class="btn2 wide" style="margin-top:8px" data-act="ldopen" data-id="${r.id}">עשיתי את זה</button>`}</div>`}).join('')}`).join('')}</section>`}
+let LDF=0;
+function ldSave(id){const n=($('#ldn')&&$('#ldn').value||'').trim().slice(0,300);P.ladder[id]={t:Date.now(),f:LDF||3,n};LD=null;LDF=0;addXP(150);markDay();gameAct('ladder');render();celebrate({k:'quest',t:'עלית שלב בסולם',d:'+150 נקודות. כל שלב כזה שווה יותר מעשרות תרגילים.'})}
+
 /* ---- views.js ---- */
 /* ---------- views ---------- */
 const cars=tr=>tr.map(([w,k,l])=>`<div class="car ${k}"><b>${esc(w)}</b><small>${esc(l)}</small></div>`).join('');
@@ -3563,6 +4211,8 @@ function vHome(){const due=dueKeys().length;rollDay();const u=curUnit(),M=MIS[u.
  <section class="band">${playerHTML()}${questsHTML()}
  <h2 style="margin-top:22px">המסלול של היחידה</h2>${pathHTML(unitPath(u))}
  ${nx?`<a href="#unit-${nx.id}" class="card${ready?' nextu':''}" style="display:block;text-decoration:none;color:var(--ink)"><div class="mut small">${ready?'מוכן להמשיך':'היחידה הבאה'} · ${esc(unitKicker(nx))}</div><h3 style="margin:4px 0">${esc(nx.title)}</h3><p class="mut small" style="margin:0">${ready?'כל הכלים כאן כבר בשלושה כוכבים ומעלה. היחידה הזו ממשיכה לעבוד ברקע באימון המעורב.':'אפשר לעבור בכל רגע. מומלץ אחרי שלושה כוכבים בכל כלי כאן.'}</p></a>`:''}
+ ${(P.recs||[]).some(r=>r.m===monthKey())?'':`<a href="#record" class="card" style="display:block;text-decoration:none;color:var(--ink);border-color:var(--violet)"><h3 style="margin:0">ההקלטה החודשית של ${esc(monthName(monthKey()))}</h3><p class="mut small" style="margin:4px 0 0">דקה אחת. כך תשמע בעוד חודש כמה השתפרת.</p></a>`}
+ <a href="#lab" class="card" style="display:block;text-decoration:none;color:var(--ink)"><h3 style="margin:0">המעבדה</h3><p class="mut small" style="margin:4px 0 0">משחקים וכלים: מצפן הדקדוק, האזנה, הגייה, 60 שניות, דיבייט וסולם הביטחון.</p></a>
  <div class="card"><h3>בסוף היחידה תוכל</h3><ul style="margin:0;padding-inline-start:20px">${u.goals.map(g=>`<li>${fmt(g)}</li>`).join('')}</ul></div>
  <a href="#map" class="card" style="display:block;text-decoration:none;color:var(--ink)"><h3 style="margin:0">המפה</h3><p class="mut small" style="margin:4px 0 0">${'אתה בעולם '+u.world+' מתוך 7 עולמות, מאפס ועד במה. '+UNITS.length+' יחידות פתוחות.'}</p></a></section>`}
 function vUnit(id){const u=UM[id]||curUnit();const M=MIS[u.mission];
@@ -3599,9 +4249,10 @@ function vForms(){if(!P.read.v3){P.read.v3=1;save()}
  <div class="grid2"><button class="btn" data-act="start" data-mode="v3" data-title="הצורה השלישית">תרגל צורות</button><button class="btn2" data-act="start" data-mode="speed" data-tool="ever" data-title="סבב מהירות">סבב מהירות</button></div></section>`}
 function practiceTools(){const act=activeTools();return UNITS.filter(u=>u.tools.some(t=>act[t.id]))}
 function vPractice(){const due=dueKeys().length;const card=(h,p,btns)=>`<div class="card"><h2>${h}</h2><p class="mut">${p}</p>${btns}</div>`;const us=practiceTools(),u=curUnit(),M=MIS[u.mission];
+ const lab=`<a href="#lab" class="card" style="display:block;text-decoration:none;color:var(--ink);border-color:var(--violet)"><h2 style="margin:0">המעבדה</h2><p class="mut small" style="margin:4px 0 8px">מצפן הדקדוק, מכונת ההמרה, ציר הזמן, האזנה, הגייה, 60 שניות, דיבייט, ההקלטה החודשית וסולם הביטחון.</p></a>`;
  const group=fn=>us.map(x=>`<p class="mut small" style="margin:10px 0 4px">${esc(x.title)}</p><div class="opts" style="margin-top:0">${x.tools.map(fn).join('')}${x.forms&&fn===toolBtn?`<button data-act="start" data-mode="v3" data-title="הצורה השלישית">הצורה השלישית ${starsHTML('v3')}</button>`:''}</div>`).join('');
  return `<section class="band"><h1>אימון</h1><p class="mut">כ־80% מהזמן הולך לעשייה. הקושי מותאם לתוצאות שלך, ומה שטעית בו חוזר אליך. האימון המעורב מתמקד ביחידה ״${esc(u.title)}״, ומשלב גם יחידות שכבר התחלת.</p>
- ${card('אימון מעורב','15 פריטים מכל סוגי המשחקים, מסודרים כך שסוג לא חוזר פעמיים ברצף. כולל פריטים מהחזרה.','<div class="grid2"><button class="btn" data-act="start" data-mode="mixed" data-title="אימון מעורב">15 פריטים</button><button class="btn2" data-act="start" data-mode="quick" data-title="אימון קצר">6 פריטים</button></div>')}
+ ${lab}${card('אימון מעורב','15 פריטים מכל סוגי המשחקים, מסודרים כך שסוג לא חוזר פעמיים ברצף. כולל פריטים מהחזרה.','<div class="grid2"><button class="btn" data-act="start" data-mode="mixed" data-title="אימון מעורב">15 פריטים</button><button class="btn2" data-act="start" data-mode="quick" data-title="אימון קצר">6 פריטים</button></div>')}
  ${card('חזרה מרווחת',due?`${due} פריטים מחכים לך היום.`:'אין כרגע פריטים לחזרה. מה שתטעה בו יחזור לכאן מחר.',`<button class="btn wide" data-act="start" data-mode="review" data-title="חזרה מרווחת">התחל חזרה</button>`)}
  ${card('תרגל כלי אחד','כל סוגי המשחקים, רק על כלי אחד.',group(toolBtn))}
  ${card('סבב מהירות','20 שאלות, 10 שניות לכל אחת. כאן נבנית האוטומטיות: התשובה צריכה לצאת בלי לחשוב.','<button class="btn wide" data-act="start" data-mode="speed" data-title="סבב מהירות">התחל</button>')}
@@ -3713,15 +4364,15 @@ function vGloss(){return `<section class="band"><h1>מילון מונחים</h1>
 /* ---------- router & events ---------- */
 let cur='home';
 const NAV=[['home','בית',IC.home],['map','מפה',IC.map],['practice','אימון',IC.target],['mine','המשפט שלי',IC.chat],['progress','התקדמות',IC.chart]];
-function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'map',unit:'map',learn:'map',forms:'map',glossary:'map',scene:'map',place:'map',tool:'map',practice:'practice',session:'practice',mission:'practice',mine:'mine',progress:'progress'}[base]||'home';
+function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'map',unit:'map',learn:'map',forms:'map',glossary:'map',scene:'map',place:'map',tool:'map',practice:'practice',session:'practice',mission:'practice',lab:'practice',compass:'practice',sounds:'practice',sound:'practice',listen:'practice',words:'practice',sixty:'practice',record:'practice',debate:'practice',ladder:'practice',mine:'mine',progress:'progress'}[base]||'home';
  $('#nav').innerHTML=NAV.map(([h,l,i])=>`<a href="#${h}" class="${sec===h?'cur':''}" ${sec===h?'aria-current="page"':''}>${i}<span>${l}</span></a>`).join('')}
 /* Routes: unit-<id>, tool-<id>, scene-<unit id>, mission-<mission id>. unit, learn, scene and mission alone mean the current unit. */
 function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')+1)],has=h.includes('-');
  if(h==='session'){if(!S){location.hash='#practice';return}nav();renderSession();return}
  let html;
- if(base==='learn'||base==='unit')html=vUnit(has?arg:curUnit().id);else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else html=vHome();
+ if(base==='learn'||base==='unit')html=vUnit(has?arg:curUnit().id);else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='lab')html=vLab();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='words')html=vWords();else if(h==='sixty')html=vSixty();else if(h==='record')html=vRecord();else if(h==='debate')html=vDebate();else if(h==='ladder')html=vLadder();else html=vHome();
  view.innerHTML=html;nav();aiChip()}
-function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;cur=h;const base=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);
+function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;if(changed)labStop();cur=h;const base=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);
  if(base==='scene'&&changed)SCN={uid:h.includes('-')?arg:curUnit().id,i:0,ans:[]};
  /* opening a unit makes it the one on the home screen */
  if(base==='unit'&&h.includes('-')&&UM[arg]&&P.cu!==arg){P.cu=arg;save()}
@@ -3781,6 +4432,36 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'aitest':testKey();break;
  case 'aidel':if(el.dataset.armed!=='1'){el.dataset.armed='1';el.textContent='לחץ שוב כדי למחוק';setTimeout(()=>{if(el.isConnected){el.dataset.armed='';el.textContent='מחק מפתח'}},5000)}else{secretPut('apikey',null).then(()=>{AIKEY=null;aiChip();render();toast('המפתח נמחק מהטלפון.')})}break;
  case 'model':SET.model=el.dataset.v;saveSet();render();break;
+ case 'dcheck':dcheck();break;
+ case 'trcheck':trcheck();break;
+ case 'cmp':{const k=el.dataset.k;CMP[k]=k==='st'||k==='f'?el.dataset.v:+el.dataset.v;render()}break;
+ case 'sdrill':{const s=window.SOUNDS.find(x=>x.id===SND.id);SND={id:s.id,n:0,ok:0,cur:soundRound(s),done:false};render();say(SND.cur.w)}break;
+ case 'splay':if(SND&&SND.cur)say(SND.cur.w);break;
+ case 'sans':soundAns(el.dataset.v);break;
+ case 'snext':{const s=window.SOUNDS.find(x=>x.id===SND.id);if(SND.n>=10){SND.done=true;SND.cur=null;render()}else{SND.cur=soundRound(s);render();say(SND.cur.w)}}break;
+ case 'scheck2':{const i=el.dataset.i,w=el.dataset.w,v=(($('#sy'+i)||{}).value||'').trim(),box=$('#syr'+i);if(!box)break;if(!v){box.textContent='אמור את המילה (עם המיקרופון) או כתוב מה שמעת.';break}const ok=same(w,v)||words(v).map(x=>x.toLowerCase()).includes(w.toLowerCase());box.style.color=ok?'var(--teal)':'var(--coral)';box.textContent=ok?'המכשיר שמע בדיוק את המילה. מצוין!':'המכשיר שמע: '+v+'. הקשב שוב ונסה עוד פעם.';if(ok){addSpoken()}}break;
+ case 'lplay':case 'lslow':if(LST)sayLines(window.LISTEN[LST.i].lines,a==='lslow');break;
+ case 'lans':if(LST&&LST.ans==null){const x=window.LISTEN[LST.i];LST.ans=el.dataset.v;if(LST.ans===x.o[0]){P.lst[LST.i]=1;addXP(10)}markDay();gameAct('listen');render()}break;
+ case 'frev':{const b=$('#fr'+el.dataset.i);if(b){b.hidden=!b.hidden;el.textContent=b.hidden?'מה נאמר?':'הסתר'}}break;
+ case 'sxstart':sxStart();break;
+ case 'sxstop':sxStop();break;
+ case 'sxnew':SX=null;render();break;
+ case 'sxagain':SX.stage='pick';SX.fb=null;render();break;
+ case 'sxfb':sxFeedback();break;
+ case 'rcstart':rcStart();break;
+ case 'rcstop':rcStop();break;
+ case 'rcsave':rcSave();break;
+ case 'rcdrop':RC={stage:'idle',txt:''};render();break;
+ case 'rcplay':rcPlay(el.dataset.m,el);break;
+ case 'dbpick':DB={i:+el.dataset.i,stage:'side',log:[],msgs:[],n:0,mine:[],shown:false,offline:false,busy:false,fb:null};render();window.scrollTo(0,0);break;
+ case 'dbside':DB.side=el.dataset.v;DB.stage='run';if(hasAI())dbStartAI();else{DB.offline=true;render()}break;
+ case 'dbback':DB=null;render();break;
+ case 'dbsend':dbSend();break;
+ case 'dbfb':dbFeedback();break;
+ case 'dbsave':DB.mine=[0,1,2].map(k=>(($('#db'+k)||{}).value||'').trim());if(!DB.mine.some(Boolean)){toast('כתוב או אמור לפחות חלק אחד של הטיעון.');break}DB.shown=true;P.deb=(P.deb||0)+1;addXP(60);markDay();gameAct('debate');render();break;
+ case 'ldopen':LD=el.dataset.id;LDF=0;render();break;
+ case 'ldfeel':LDF=+el.dataset.v;document.querySelectorAll('[data-act=ldfeel]').forEach(b=>b.classList.toggle('on',b===el));break;
+ case 'ldsave':if(!LDF){toast('בחר איך זה הרגיש.');break}ldSave(el.dataset.id);break;
  }}
 function boot(){const mig=!!P._mig;rollDay();const had=Object.keys(P.ach).length;achCheck(true);streakTick();
  if(mig){const n=Object.keys(P.ach).length-had;celebrate({k:'level',t:'ברוכים הבאים לגרסה החדשה',d:'ההתקדמות שלך נספרה: '+P.xp+' נקודות'+(n?' ו־'+n+' הישגים':'')+'.'});delete P._mig}

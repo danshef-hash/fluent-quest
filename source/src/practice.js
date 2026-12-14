@@ -7,9 +7,10 @@ function mk(key){const p=String(key).split(':'),ty=p[0];
  if((ty==='tiles'||ty==='speak'||ty==='shadow')&&TM[a]&&TM[a].examples[+b])return {type:ty,key,t:a,src:TM[a].examples[+b]};
  if(ty==='v3'&&V3.verbs[+a])return {type:ty,key,t:'v3',src:V3.verbs[+a]};
  if(ty==='mine'){const m=MINE.find(x=>x.id===a);if(m&&m.en)return {type:'speak',key,t:TM[m.tool]?m.tool:'other',src:{e:m.en,h:m.he,a:arr(m.alts),c:''}}}
- return null}
+ return mkX(key)}
 /* tool: null (every unit), one tool id, or a Set of tool ids. */
 function pool(type,tool){const k=[];const ok=id=>!tool||(typeof tool==='string'?id===tool:tool.has(id));
+ if(['time','chunk','dict','trans','real','word'].includes(type))return poolX(type,ok);
  if(MCQ[type])UNITS.forEach(u=>u[MCQ[type]].forEach((m,i)=>{if(ok(m.t))k.push(mcqKey(type,u.id,i))}));
  if(type==='tiles'||type==='speak'||type==='shadow')T.forEach(t=>{if(!ok(t.id))return;t.examples.forEach((e,i)=>{if(e.x)return;const n=words(e.e).length;if(type==='tiles'&&(n<3||n>11||/[.?!]\s+\S/.test(e.e)))return;k.push(type+':'+t.id+':'+i)})});
  if(type==='v3')V3.verbs.forEach((v,i)=>k.push('v3:'+i));
@@ -26,15 +27,22 @@ function build(mode,tool){let keys=[];const act=activeTools(),AS=new Set(Object.
  else if(mode==='v3'){keys=pick(pool('v3'),15)}
  else if(mode==='indep'){keys=pick(pool('speak',tool||AS),5)}
  else if(mode==='shadow'){keys=pick(pool('shadow',tool||AS),8)}
+ else if(XMODE[mode]){const [ty,n]=XMODE[mode];keys=pick(pool(ty,tool||AS),n);
+  /* not enough in the current unit (a unit without that game): take from the units up to the next world */
+  if(keys.length<n&&!tool){const lim=curUnit().world+1;const more=pool(ty,null).filter(k=>{const it=mk(k);if(!it)return false;const u=unitOf(it.t);return !keys.includes(k)&&(!u||u.world<=lim)});keys=keys.concat(pick(more,n-keys.length))}}
  else{const n=mode==='quick'?6:15;if(!tool)keys=pick(dueKeys(),mode==='quick'?2:4);
   const acc=accuracy();const W=acc>=.85?{meaning:1,choose:2,tiles:2,trap:3,speak:4,v3:1}:(acc<=.6&&P.answers>=10)?{meaning:3,choose:3,tiles:3,trap:2,speak:1,v3:2}:{meaning:2,choose:3,tiles:3,trap:3,speak:3,v3:1};
+  Object.assign(W,{time:1,chunk:1,dict:HAS_TTS?1:0,trans:2,real:tool?0:1});
   if(!v3on)W.v3=0;
   const tw=tool?{[tool]:1}:act;
   const used=new Set(keys);let g=0;
   while(keys.length<n&&g++<600){const ty=wpick(W);const tl=wpick(tw);const pl=pool(ty,ty==='v3'?null:tl).filter(k=>!used.has(k)&&(g>300||!RECENT.includes(k)));if(!pl.length)continue;const k=pl[Math.floor(Math.random()*pl.length)];used.add(k);keys.push(k)}}
  let items=keys.map(mk).filter(Boolean);
  if(mode==='shadow')items.forEach(it=>it.type='shadow');
+ if(tool)items.forEach(it=>{if(it.type==='trans')it.t=tool});
  return mode==='review'||mode==='mixed'||mode==='quick'||mode==='tool'?spread(items):items}
+/* the lab's game modes: mode → [item type, items in a round] */
+const XMODE={timeline:['time',12],chunks:['chunk',12],dict:['dict',8],trans:['trans',10],real:['real',10],words:['word',15]};
 let S=null;
 function startSession(mode,tool,title){const items=build(mode,tool);if(!items.length){toast(mode==='review'?'אין כרגע פריטים לחזרה. מה שתטעה בו יחזור לכאן מחר.':'אין פריטים זמינים כרגע.');return}
  S={mode,tool,title:title||'אימון',items,i:0,ok:0,done:0,re:new Set(),wrong:[]};items.forEach(it=>RECENT.push(it.key));while(RECENT.length>45)RECENT.shift();
@@ -46,29 +54,29 @@ function renderSession(){clearTimer();if(!S){location.hash='#practice';return}
  const it=S.items[S.i];MICUSED=false;
  const pct=Math.round(100*S.i/S.items.length);
  let body='';
- if(['meaning','choose','trap','v3'].includes(it.type))body=mcqHTML(it);else if(it.type==='tiles')body=tilesHTML(it);else if(it.type==='speak')body=speakHTML(it);else if(it.type==='shadow')body=shadowHTML(it);
- const label={meaning:'מה זה אומר?',choose:'השלמה',trap:'מלכודת עברית',v3:'הצורה השלישית',tiles:'בונה משפטים',speak:'אמור את זה',shadow:'הקשב וחזור'}[it.type];
- view.innerHTML=`<section class="band"><div class="row" style="justify-content:space-between"><div><div class="kicker">${fmt(S.title)}</div><div class="mut small">${esc(label)}${it.t&&TM[it.t]?' · '+fmt(TM[it.t].name):''}${it._re?' · חוזר אחרי טעות':''}</div></div><button class="ghost" data-act="quit">סיום</button></div>
+ if(['meaning','choose','trap','v3','time','chunk','real','word'].includes(it.type))body=mcqHTML(it);else if(it.type==='dict')body=dictHTML(it);else if(it.type==='trans')body=transHTML(it);else if(it.type==='tiles')body=tilesHTML(it);else if(it.type==='speak')body=speakHTML(it);else if(it.type==='shadow')body=shadowHTML(it);
+ const label={meaning:'מה זה אומר?',choose:'השלמה',trap:'מלכודת עברית',v3:'הצורה השלישית',tiles:'בונה משפטים',speak:'אמור את זה',shadow:'הקשב וחזור',time:'ציר הזמן',chunk:'צייד הגושים',dict:'הכתבה',trans:'מכונת ההמרה',real:'מה הוא באמת התכוון',word:'מילים'}[it.type];
+ view.innerHTML=`<section class="band"><div class="row" style="justify-content:space-between"><div><div class="kicker">${fmt(S.title)}</div><div class="mut small">${esc(label)}${it.t&&TM[it.t]&&it.type!=='time'?' · '+fmt(TM[it.t].name):''}${it._re?' · חוזר אחרי טעות':''}</div></div><button class="ghost" data-act="quit">סיום</button></div>
  <div class="bar" style="margin:10px 0 4px"><i style="width:${pct}%"></i></div><div class="mut small">${S.i+1} מתוך ${S.items.length}</div>
  ${S.mode==='speed'?'<div style="margin-top:8px" class="bar"><i id="tm" class="timer" style="width:100%"></i></div>':''}
  <div class="card">${body}</div></section>`;
  if(it.type==='tiles')drawTiles(it);
  window.scrollTo(0,0);
  if(S.mode==='speed'&&['meaning','choose','trap','v3'].includes(it.type)){const t0=Date.now(),D=10000;TIMER=setInterval(()=>{const left=Math.max(0,D-(Date.now()-t0));const el=$('#tm');if(el)el.style.width=(100*left/D)+'%';if(left<=0){clearTimer();timeUp(it)}},100)}}
-function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';
+function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=mcqX(it);if(X){q=X.q;opts=X.opts;ans=X.ans}
  if(it.type==='meaning'){q=`<div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div><p class="mut" style="margin-top:10px">מה המשפט הזה אומר?</p>`;opts=s.o;ans=s.o[0]}
  if(it.type==='choose'){q=`<p class="mut">השלם את המשפט:</p><div class="q ltr">${esc(s.s).replace('___','<span style="color:var(--sky)">_____</span>')}</div>`;opts=s.o;ans=s.o[0]}
  if(it.type==='trap'){q=`<p class="mut">רצית להגיד:</p><div class="q">${esc(s.h)}</div><p class="mut">ומה שיצא:</p><div class="q ltr" style="color:var(--red)">${esc(s.w)}</div><p class="mut">איזה תיקון נכון?</p>`;opts=s.o;ans=s.o[0]}
  if(it.type==='v3'){q=`<p class="mut">איזו צורה באה אחרי have? (${esc(s.h)})</p><div class="q ltr">I've <span style="color:var(--sky)">_____</span> &nbsp;<span class="mut">(${esc(s.b)})</span></div>`;opts=v3opts(s);ans=s.pp}
  it._ans=ans;it._done=false;
- return q+`<div class="opts" id="opts">${shuffle(opts.slice()).map(o=>`<button data-act="opt" data-v="${esc(o)}" class="${it.type==='meaning'?'':'ltr'}">${esc(o)}</button>`).join('')}</div><div id="fb"></div>`}
+ return q+`<div class="opts" id="opts">${shuffle(opts.slice()).map(o=>{const v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;return `<button data-act="opt" data-v="${esc(v)}" class="${X?(X.ltr?'ltr':''):it.type==='meaning'?'':'ltr'}">${esc(l)}</button>`}).join('')}</div><div id="fb"></div>`}
 function finish(it,ok){rec(it,ok,{speed:S.mode==='speed'});S.done++;if(ok)S.ok++;else{S.wrong.push(it.key);if(!['speed','indep'].includes(S.mode)&&!S.re.has(it.key)){S.re.add(it.key);const c=mk(it.key);if(c){c._re=true;if(it.type==='shadow')c.type='shadow';S.items.splice(Math.min(S.items.length,S.i+4),0,c)}}}}
 function answerMCQ(btn){const it=S.items[S.i];if(it._done)return;it._done=true;clearTimer();const ok=btn.dataset.v===it._ans;
  document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok');else if(b===btn)b.classList.add('no')});
  finish(it,ok);$('#fb').innerHTML=fbHTML(it,ok);if(S.mode==='speed'&&ok)S._auto=setTimeout(next,1200)}
 function timeUp(it){if(it._done)return;it._done=true;document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok')});finish(it,false);$('#fb').innerHTML='<p style="color:var(--coral);margin-top:10px">נגמר הזמן.</p>'+fbHTML(it,false)}
 const nextBtn='<button class="btn wide" style="margin-top:12px" data-act="next">הבא</button>';
-function fbHTML(it,ok){const s=it.src;let b='';
+function fbHTML(it,ok){const s=it.src;let b='';if(['time','chunk','real','word'].includes(it.type))b=fbX(it);
  if(it.type==='meaning')b=`<p>${fmt(s.y)}</p><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1">${esc(s.e)}</div></div>${bdHTML(s.e)}`;
  if(it.type==='choose'){const full=s.s.replace('___',s.o[0]);b=`<div class="row">${playBtn(full)}<div class="ltr" style="flex:1;font-size:18px">${esc(full)}</div></div><p style="margin-top:8px">${fmt(s.y)}</p>${bdHTML(full)}`}
  if(it.type==='trap')b=`<p class="mut small">המשפט הנכון:</p><div class="row">${playBtn(s.o[0])}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(s.o[0])}</div></div><h3 style="margin-top:12px">למה</h3><p>${fmt(s.y)}</p>${bdHTML(s.o[0])}<button class="btn2 wide" data-act="spoke1">אמרתי את המשפט הנכון בקול</button>`;
