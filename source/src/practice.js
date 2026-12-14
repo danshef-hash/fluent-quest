@@ -1,0 +1,113 @@
+/* ---------- items & sessions ---------- */
+function mk(key){const [ty,a,b]=key.split(':');
+ if(ty==='meaning'&&ME[+a])return {type:ty,key,t:ME[+a].t,src:ME[+a]};
+ if(ty==='choose'&&CH[+a])return {type:ty,key,t:CH[+a].t,src:CH[+a]};
+ if(ty==='trap'&&TR[+a])return {type:ty,key,t:TR[+a].t,src:TR[+a]};
+ if((ty==='tiles'||ty==='speak'||ty==='shadow')&&TM[a]&&TM[a].examples[+b])return {type:ty,key,t:a,src:TM[a].examples[+b]};
+ if(ty==='v3'&&V3.verbs[+a])return {type:ty,key,t:'v3',src:V3.verbs[+a]};
+ if(ty==='mine'){const m=MINE.find(x=>x.id===a);if(m&&m.en)return {type:'speak',key,t:TM[m.tool]?m.tool:'other',src:{e:m.en,h:m.he,a:arr(m.alts),c:''}}}
+ return null}
+function pool(type,tool){const k=[];
+ if(type==='meaning')ME.forEach((m,i)=>{if(!tool||m.t===tool)k.push('meaning:'+i)});
+ if(type==='choose')CH.forEach((m,i)=>{if(!tool||m.t===tool)k.push('choose:'+i)});
+ if(type==='trap')TR.forEach((m,i)=>{if(!tool||m.t===tool)k.push('trap:'+i)});
+ if(type==='tiles'||type==='speak'||type==='shadow')T.forEach(t=>{if(tool&&t.id!==tool)return;t.examples.forEach((e,i)=>{if(e.x)return;const n=words(e.e).length;if(type==='tiles'&&(n<3||n>11||/[.?!]\s+\S/.test(e.e)))return;k.push(type+':'+t.id+':'+i)})});
+ if(type==='v3')V3.verbs.forEach((v,i)=>k.push('v3:'+i));
+ return k}
+const RECENT=[];
+const pick=(a,n)=>shuffle(a.slice()).slice(0,n);
+function wpick(W){const ks=Object.keys(W).filter(k=>W[k]>0);const tot=ks.reduce((a,k)=>a+W[k],0);let r=Math.random()*tot;for(const k of ks){r-=W[k];if(r<=0)return k}return ks[0]}
+function spread(items){const out=[],rest=items.slice();while(rest.length){let i=rest.findIndex(x=>!out.length||x.type!==out[out.length-1].type);if(i<0)i=0;out.push(rest.splice(i,1)[0])}return out}
+function build(mode,tool){let keys=[];const now=dayNum(today());
+ if(mode==='review'){keys=shuffle(dueKeys()).slice(0,15)}
+ else if(mode==='speed'){keys=pick([...pool('meaning',tool),...pool('choose',tool),...(tool&&tool!=='ever'?[]:pick(pool('v3'),12))],20)}
+ else if(mode==='v3'){keys=pick(pool('v3'),15)}
+ else if(mode==='indep'){keys=pick(pool('speak',tool),5)}
+ else if(mode==='shadow'){keys=pick(pool('shadow',tool),8)}
+ else{const n=mode==='quick'?6:15;if(!tool)keys=pick(dueKeys(),mode==='quick'?2:4);
+  const acc=accuracy();const W=acc>=.85?{meaning:1,choose:2,tiles:2,trap:3,speak:4,v3:1}:(acc<=.6&&P.answers>=10)?{meaning:3,choose:3,tiles:3,trap:2,speak:1,v3:2}:{meaning:2,choose:3,tiles:3,trap:3,speak:3,v3:1};
+  if(tool&&tool!=='ever')W.v3=0;
+  const tw={};T.forEach(t=>tw[t.id]=6-stars(t.id));
+  const used=new Set(keys);let g=0;
+  while(keys.length<n&&g++<600){const ty=wpick(W);const tl=tool||wpick(tw);const pl=pool(ty,ty==='v3'?null:tl).filter(k=>!used.has(k)&&(g>300||!RECENT.includes(k)));if(!pl.length)continue;const k=pl[Math.floor(Math.random()*pl.length)];used.add(k);keys.push(k)}}
+ let items=keys.map(mk).filter(Boolean);
+ if(mode==='shadow')items.forEach(it=>it.type='shadow');
+ return mode==='review'||mode==='mixed'||mode==='quick'||mode==='tool'?spread(items):items}
+let S=null;
+function startSession(mode,tool,title){const items=build(mode,tool);if(!items.length){toast(mode==='review'?'אין כרגע פריטים לחזרה. מה שתטעה בו יחזור לכאן מחר.':'אין פריטים זמינים כרגע.');return}
+ S={mode,tool,title:title||'אימון',items,i:0,ok:0,done:0,re:new Set(),wrong:[]};items.forEach(it=>RECENT.push(it.key));while(RECENT.length>45)RECENT.shift();
+ if(location.hash==='#session')renderSession();else location.hash='#session'}
+let TIMER=null;
+function clearTimer(){if(TIMER){clearInterval(TIMER);TIMER=null}if(S&&S._auto){clearTimeout(S._auto);S._auto=null}}
+function renderSession(){clearTimer();if(!S){location.hash='#practice';return}
+ if(S.i>=S.items.length){summary();return}
+ const it=S.items[S.i];MICUSED=false;
+ const pct=Math.round(100*S.i/S.items.length);
+ let body='';
+ if(['meaning','choose','trap','v3'].includes(it.type))body=mcqHTML(it);else if(it.type==='tiles')body=tilesHTML(it);else if(it.type==='speak')body=speakHTML(it);else if(it.type==='shadow')body=shadowHTML(it);
+ const label={meaning:'מה זה אומר?',choose:'השלמה',trap:'מלכודת עברית',v3:'הצורה השלישית',tiles:'בונה משפטים',speak:'אמור את זה',shadow:'הקשב וחזור'}[it.type];
+ view.innerHTML=`<section class="band"><div class="row" style="justify-content:space-between"><div><div class="kicker">${esc(S.title)}</div><div class="mut small">${esc(label)}${it.t&&TM[it.t]?' · '+esc(TM[it.t].name):''}${it._re?' · חוזר אחרי טעות':''}</div></div><button class="ghost" data-act="quit">סיום</button></div>
+ <div class="bar" style="margin:10px 0 4px"><i style="width:${pct}%"></i></div><div class="mut small">${S.i+1} מתוך ${S.items.length}</div>
+ ${S.mode==='speed'?'<div style="margin-top:8px" class="bar"><i id="tm" class="timer" style="width:100%"></i></div>':''}
+ <div class="card">${body}</div></section>`;
+ if(it.type==='tiles')drawTiles(it);
+ window.scrollTo(0,0);
+ if(S.mode==='speed'&&['meaning','choose','trap','v3'].includes(it.type)){const t0=Date.now(),D=10000;TIMER=setInterval(()=>{const left=Math.max(0,D-(Date.now()-t0));const el=$('#tm');if(el)el.style.width=(100*left/D)+'%';if(left<=0){clearTimer();timeUp(it)}},100)}}
+function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';
+ if(it.type==='meaning'){q=`<div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div><p class="mut" style="margin-top:10px">מה המשפט הזה אומר?</p>`;opts=s.o;ans=s.o[0]}
+ if(it.type==='choose'){q=`<p class="mut">השלם את המשפט:</p><div class="q ltr">${esc(s.s).replace('___','<span style="color:var(--sky)">_____</span>')}</div>`;opts=s.o;ans=s.o[0]}
+ if(it.type==='trap'){q=`<p class="mut">רצית להגיד:</p><div class="q">${esc(s.h)}</div><p class="mut">ומה שיצא:</p><div class="q ltr" style="color:var(--red)">${esc(s.w)}</div><p class="mut">איזה תיקון נכון?</p>`;opts=s.o;ans=s.o[0]}
+ if(it.type==='v3'){q=`<p class="mut">איזו צורה באה אחרי have? (${esc(s.h)})</p><div class="q ltr">I've <span style="color:var(--sky)">_____</span> &nbsp;<span class="mut">(${esc(s.b)})</span></div>`;opts=v3opts(s);ans=s.pp}
+ it._ans=ans;it._done=false;
+ return q+`<div class="opts" id="opts">${shuffle(opts.slice()).map(o=>`<button data-act="opt" data-v="${esc(o)}" class="${it.type==='meaning'?'':'ltr'}">${esc(o)}</button>`).join('')}</div><div id="fb"></div>`}
+function finish(it,ok){rec(it,ok,{speed:S.mode==='speed'});S.done++;if(ok)S.ok++;else{S.wrong.push(it.key);if(!['speed','indep'].includes(S.mode)&&!S.re.has(it.key)){S.re.add(it.key);const c=mk(it.key);if(c){c._re=true;if(it.type==='shadow')c.type='shadow';S.items.splice(Math.min(S.items.length,S.i+4),0,c)}}}}
+function answerMCQ(btn){const it=S.items[S.i];if(it._done)return;it._done=true;clearTimer();const ok=btn.dataset.v===it._ans;
+ document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok');else if(b===btn)b.classList.add('no')});
+ finish(it,ok);$('#fb').innerHTML=fbHTML(it,ok);if(S.mode==='speed'&&ok)S._auto=setTimeout(next,1200)}
+function timeUp(it){if(it._done)return;it._done=true;document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok')});finish(it,false);$('#fb').innerHTML='<p style="color:var(--coral);margin-top:10px">נגמר הזמן.</p>'+fbHTML(it,false)}
+const nextBtn='<button class="btn wide" style="margin-top:12px" data-act="next">הבא</button>';
+function fbHTML(it,ok){const s=it.src;let b='';
+ if(it.type==='meaning')b=`<p>${fmt(s.y)}</p><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1">${esc(s.e)}</div></div>${bdHTML(s.e)}`;
+ if(it.type==='choose'){const full=s.s.replace('___',s.o[0]);b=`<div class="row">${playBtn(full)}<div class="ltr" style="flex:1;font-size:18px">${esc(full)}</div></div><p style="margin-top:8px">${fmt(s.y)}</p>${bdHTML(full)}`}
+ if(it.type==='trap')b=`<p class="mut small">המשפט הנכון:</p><div class="row">${playBtn(s.o[0])}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(s.o[0])}</div></div><h3 style="margin-top:12px">למה</h3><p>${fmt(s.y)}</p>${bdHTML(s.o[0])}<button class="btn2 wide" data-act="spoke1">אמרתי את המשפט הנכון בקול</button>`;
+ if(it.type==='v3'){const f=V3.families.find(x=>x.id===s.f)||{};const p0=s.p;b=`<div class="row">${playBtn(s.b+', '+p0.replace(' / ',', ')+', '+s.pp)}<div class="ltr" style="flex:1;font-size:18px">${esc(s.b)} · ${esc(p0)} · <b style="color:var(--sky)">${esc(s.pp)}</b></div></div><p style="margin-top:8px"><b>${esc(f.t||'')}</b>: ${fmt(f.d||'')}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}<p class="mut small">הצורה השלישית באה אחרי have: I've ${esc(s.pp)}…</p>`}
+ return `<div class="fb ${ok?'ok':'no'}"><h3>${ok?'נכון!':'לא בדיוק. הנה ההסבר המלא:'}</h3>${b}${nextBtn}</div>`}
+function tilesHTML(it){const s=it.src;const tk=tileToks(s.e);const ds=distract(it.t,tk);const bank=shuffle(tk.concat(ds).map((w,i)=>({w,i})));it._bank=bank;it._sel=[];it._ans=tk;it._done=false;
+ return `<p class="mut">בנה את המשפט באנגלית מהמילים (יש מילה מיותרת אחת):</p><div class="q">${esc(s.h)}</div><div class="tiles" id="ansrow" aria-label="המשפט שלך"></div><div class="tiles" id="bank" style="border-style:solid"></div><div id="err" class="small" style="color:var(--red)"></div><div class="row"><button class="btn" data-act="tcheck">בדוק</button><button class="ghost" data-act="treset">נקה</button></div><div id="fb"></div>`}
+function drawTiles(it){const a=$('#ansrow'),b=$('#bank');if(!a||!b)return;a.innerHTML=it._sel.map(i=>{const t=it._bank.find(x=>x.i===i);return `<button data-act="tile" data-i="${i}">${esc(t.w)}</button>`}).join('');b.innerHTML=it._bank.filter(x=>!it._sel.includes(x.i)).map(x=>`<button data-act="tile" data-i="${x.i}">${esc(x.w)}</button>`).join('')}
+function tcheck(){const it=S.items[S.i];if(it._done)return;if(!it._sel.length){$('#err').textContent='בחר מילים קודם.';return}
+ const user=it._sel.map(i=>it._bank.find(x=>x.i===i).w).join(' ');const acc=[it.src.e].concat(arr(it.src.a));const ok=acc.some(a=>words(a).join(' ').toLowerCase()===user.toLowerCase());it._done=true;
+ document.querySelectorAll('#ansrow button,#bank button').forEach(b=>b.disabled=true);finish(it,ok);
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?'נכון!':'הסדר לא מדויק. הנה המשפט וההסבר:'}</h3>${ok?'':diffHTML(user,[it.src.e],true)}<div class="row" style="margin-top:10px">${playBtn(it.src.e)}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(it.src.e)}</div></div>${it.src.n?`<p class="n" style="color:var(--teal);margin-top:6px">${fmt(it.src.n)}</p>`:''}<h3 style="margin-top:12px">פירוק המשפט</h3>${bdHTML(it.src.e)}${ok?'':`<h3 style="margin-top:12px">איך בוחרים את המבנה</h3>${hintHTML(it.t)}`}${nextBtn}</div>`}
+function speakHTML(it){const s=it.src,ind=S.mode==='indep';it._acc=[s.e].concat(arr(s.a));it._done=false;it._said=false;
+ return `<p class="mut">אמור את זה באנגלית בקול, ואז כתוב או הכתב:</p><div class="q">${esc(s.h)}</div>${s.c&&U.ctx[s.c]?`<span class="chip">${esc(U.ctx[s.c])}</span>`:''}
+ ${ind?'<p class="mut small" style="margin-top:8px">מבחן עצמאות: בלי רמזים.</p>':`<div class="row" style="margin:10px 0 0"><button class="ghost small" data-act="hint1">רמז: איזה מבנה?</button><button class="ghost small" data-act="hint2">רמז: אותיות ראשונות</button></div><div id="hint" class="small" style="margin:6px 0"></div>`}
+ <div class="row" style="align-items:flex-start;margin-top:10px;flex-wrap:nowrap"><textarea id="sp" rows="2" dir="ltr" placeholder="Type or dictate your sentence" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>${micBtn('sp')}</div>
+ <p class="mut small" style="margin-top:6px">אין כאן כפתור מיקרופון? אפשר ללחוץ על המיקרופון במקלדת של הטלפון ולדבר.</p>
+ <div id="err" class="small" style="color:var(--red)"></div><div class="row"><button class="btn" data-act="scheck">בדוק</button><button class="ghost" data-act="spoke" id="spk">אמרתי בקול</button></div><div id="fb"></div>`}
+function markSpoken(it){if(it&&!it._said){it._said=true;P.spoken++;markDay();save()}}
+async function scheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp');const val=(f.value||'').trim();if(!val){$('#err').textContent='כתוב או הכתב משפט קודם.';return}$('#err').textContent='';
+ if(MICUSED)markSpoken(it);const ok=it._acc.some(a=>same(a,val));it._done=true;f.disabled=true;finish(it,ok);
+ const s=it.src,canSelf=S.mode!=='indep';
+ let h=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?'נכון!':'כמעט. הנה ההבדלים וההסבר המלא:'}</h3>`;
+ if(!ok)h+=diffHTML(val,it._acc);
+ h+=`<p class="mut small" style="margin-top:10px">${ok?'ככה זה נשמע בדיבור:':'משפט נכון לדוגמה:'}</p><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(s.e)}</div></div>`;
+ if(arr(s.a).length)h+=`<p class="mut small">גם נכון: <bdi dir="ltr">${arr(s.a).map(esc).join(' / ')}</bdi></p>`;
+ if(s.n)h+=`<p style="color:var(--teal)">${fmt(s.n)}</p>`;
+ h+=`<h3 style="margin-top:12px">פירוק המשפט</h3>${bdHTML(s.e)}`;
+ if(!ok){h+=`<h3 style="margin-top:12px">איך בוחרים את המבנה</h3>${hintHTML(it.t)}<div id="aibox"><p class="mut small needai">המאמן כותב לך הסבר אישי על המשפט שלך…</p><p class="mut small noai">כשמאמן ה־AI פעיל (מפתח API במסך ההתקדמות וחיבור לאינטרנט), יופיע כאן הסבר אישי מפורט על המשפט שכתבת.</p></div>`;if(canSelf)h+=`<button class="ghost small noai" data-act="selfok" style="margin-top:8px">אני בטוח שגם המשפט שלי נכון (סמן כנכון)</button>`}
+ h+=`<button class="btn2 wide" style="margin-top:12px" data-act="spoke1">אמרתי את המשפט הנכון בקול</button>${nextBtn}</div>`;
+ $('#fb').innerHTML=h;
+ if(!ok&&hasAI()){try{const r=await aiJSON(checkPrompt(s.h,it._acc,val));if(S&&S.items[S.i]===it){const box=$('#aibox');if(box)box.innerHTML=aiCheckHTML(r);if(r.correct===true&&!it._flipped)flip(it)}}catch(e){const box=$('#aibox');if(box)box.innerHTML=`<p class="mut small">${esc(aiErr(e))}</p>`}}}
+function flip(it){it._flipped=true;P.correct++;if(P.recent.length)P.recent[P.recent.length-1]=1;const tt=P.tools[it.t];if(tt)tt.say++;if(P.err[it.t])P.err[it.t]--;if(P.err['type_'+it.type])P.err['type_'+it.type]--;if(it._prev)P.deck[it.key]=it._prev;else delete P.deck[it.key];S.ok++;const wi=S.wrong.lastIndexOf(it.key);if(wi>=0)S.wrong.splice(wi,1);save();const h=$('#fb h3');if(h)h.textContent='נכון! המשפט שלך נכון.';const fbx=$('#fb .fb');if(fbx){fbx.classList.remove('no');fbx.classList.add('ok')}}
+function shadowHTML(it){const s=it.src;return `<p class="mut">הקשב, וחזור בקול מיד אחרי, באותו קצב ובאותה מנגינה. אפשר לחזור כמה פעמים.</p><div class="q">${esc(s.h)}</div>
+ <div class="row"><button class="btn" data-say="${esc(s.e)}">השמע</button><button class="btn2" data-act="slow" data-s="${esc(s.e)}">לאט</button></div>
+ <div class="q ltr" style="margin-top:14px">${esc(s.e)}</div>${bdHTML(s.e)}<button class="btn wide" style="margin-top:12px" data-act="shdone">חזרתי בקול, הבא</button>`}
+function next(){clearTimer();if(!S)return;S.i++;renderSession()}
+function summary(){clearTimer();const pct=S.done?Math.round(100*S.ok/S.done):0;let extra='';
+ if(S.mode==='indep'){const pass=S.ok>=5&&S.done>=5;if(pass&&P.tools[S.tool]){P.tools[S.tool].indep=1;save()}extra=pass?'<div class="card" style="border-color:var(--teal)"><h3>עברת את מבחן העצמאות</h3><p>בנית ואמרת 5 משפטים חדשים בלי רמזים. זה הכוכב החמישי של הכלי הזה.</p></div>':'<div class="card"><h3>עוד לא 5 מתוך 5</h3><p>כדי לקבל את הכוכב החמישי צריך לבנות 5 משפטים חדשים בלי רמזים, כולם נכונים. המשפטים שטעית בהם נכנסו לחזרה המרווחת. תתאמן עוד קצת ונסה שוב.</p></div>'}
+ view.innerHTML=`<section class="band"><div class="kicker">${esc(S.title)}</div><h1>סיכום הסבב</h1><div class="grid2">${statBox(S.ok+'/'+S.done,S.mode==='shadow'?'משפטים שחזרת עליהם':'תשובות נכונות')}${statBox(S.mode==='shadow'?P.spoken:pct+'%',S.mode==='shadow'?'סך הכול משפטים בקול':'דיוק בסבב')}</div>${extra}
+ ${S.wrong.length?`<div class="card"><h3>יחזרו אליך בחזרה המרווחת</h3><p class="mut">${S.wrong.length} פריטים. הם יופיעו שוב מחר, ואחרי כל תשובה נכונה המרווח יגדל: 3 ימים, שבוע, ויותר.</p></div>`:''}
+ <div class="card"><h3>כוכבי שליטה</h3>${T.map(t=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${esc(t.name)}</span>${starsHTML(t.id)}</div>`).join('')}<div class="row" style="justify-content:space-between;padding:4px 0"><span>הצורה השלישית</span>${starsHTML('v3')}</div></div>
+ <div class="grid2"><button class="btn" data-act="again">עוד סבב</button><button class="btn2" data-act="go" data-h="home">לבית</button></div></section>`;window.scrollTo(0,0)}
+

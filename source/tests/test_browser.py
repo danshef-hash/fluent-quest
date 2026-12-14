@@ -1,0 +1,233 @@
+#!/usr/bin/env python3
+"""Plays through Fluent Quest in a headless Chromium, the way it runs on the phone.
+
+    python source/tests/test_browser.py [dist folder]      (default: source/dist)
+
+Serves the build on localhost (a secure context, so the service worker runs) and checks: every screen opens with no
+script error and no sideways scroll at 360px; a practice session runs to its summary; progress is saved in both copies
+and comes back after localStorage is wiped; the app opens and works offline; the transfer code from the version inside
+Claude loads; and the AI coach (with a fake Claude API) shows its explanations, runs the interview, builds "my sentence",
+and drops a key the API refuses. Set CHROME=/path/to/chrome to use a local browser instead of Playwright's.
+"""
+import functools, http.server, json, os, socketserver, sys, threading
+from playwright.sync_api import sync_playwright
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DIST = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "dist"))
+FIX = os.path.join(HERE, "fixtures")
+VIEWS = ["home", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "progress", "glossary", "scene", "mission"]
+FAILS = []
+
+
+def check(cond, msg):
+    if not cond:
+        FAILS.append(msg)
+        print("FAIL", msg)
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+def serve():
+    srv = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=DIST))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}/"
+
+
+def fake_api(route):
+    """A stand-in for api.anthropic.com: answers by what the prompt asks for."""
+    req = route.request
+    if req.method == "OPTIONS":
+        return route.fulfill(status=204, headers={"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "POST"})
+    body = json.loads(req.post_data or "{}")
+    if body.get("system"):
+        text = "Hi! Nice to meet you. Have you ever worked with AI tools?"
+    else:
+        p = body["messages"][-1]["content"]
+        if "single word OK" in p:
+            text = "OK"
+        elif "job-interview transcript" in p:
+            text = json.dumps({"summary": "עבודה טובה.", "good": ["פתחת עם I've"], "fixes": [{"said": "I work in education three years", "better": "I've been working in education for three years", "why": "זה התחיל בעבר ועדיין נמשך.", "more": [{"en": "I've been teaching for two years.", "he": "אני מלמד כבר שנתיים."}]}], "tools_used": ["dur"], "next": "פתח עם have."})
+        elif "wants to say this in English" in p:
+            text = json.dumps({"tool": "dur", "hints": ["זה עדיין נמשך?", "יש משך?"], "skeleton": "I've ___ ___ on this project for a month.", "english": "I've been working on this project for a month.", "spoken": "I've been working on this project for a month.", "alternatives": [], "parts": [{"part": "I've", "why": "קרון have"}], "explanation": "הסבר.", "more": [{"en": "She's been studying for an hour.", "he": "היא לומדת כבר שעה."}]})
+        elif "Write 5 new" in p:
+            text = json.dumps({"examples": [{"en": "Have you ever seen a whale?", "he": "ראית פעם לוויתן?", "note": "have + seen"}]})
+        else:
+            text = json.dumps({"correct": False, "natural": "I've been working here for three years.", "spoken": "I've been working here for three years.", "changes": [{"from": "work", "to": "have been working", "why": "הסבר."}], "explanation": "הסבר מפורט.", "native": "נשמע שבור.", "more": [{"en": "I've been living here since 2020.", "he": "אני גר פה מאז 2020."}]})
+    route.fulfill(status=200, headers={"content-type": "application/json", "access-control-allow-origin": "*"},
+                  body=json.dumps({"content": [{"type": "text", "text": text}]}))
+
+
+def run_session(pg, mode, steps=45):
+    pg.evaluate("location.hash='#practice'")
+    pg.wait_for_timeout(150)
+    pg.locator(f"[data-act=start][data-mode={mode}]").first.click()
+    pg.wait_for_timeout(150)
+    for step in range(steps):
+        if pg.locator("text=סיכום הסבב").count():
+            return True
+        if pg.locator("#opts").count():
+            b = pg.locator("#opts button")
+            b.nth(step % b.count()).click()
+        elif pg.locator("#bank").count():
+            n = pg.locator("#bank button").count()
+            for _ in range(max(0, n - 1)):
+                pg.locator("#bank button").first.click()
+            pg.click("[data-act=tcheck]")
+        elif pg.locator("#sp").count():
+            pg.fill("#sp", "I work here three years")
+            pg.click("[data-act=scheck]")
+            pg.wait_for_timeout(250)
+        elif pg.locator("[data-act=shdone]").count():
+            pg.click("[data-act=shdone]")
+            continue
+        pg.wait_for_timeout(80)
+        if pg.locator("[data-act=next]").count():
+            pg.click("[data-act=next]")
+        pg.wait_for_timeout(80)
+    return pg.locator("text=סיכום הסבב").count() > 0
+
+
+def idb_copy(pg):
+    return pg.evaluate("""() => new Promise(res => { const r = indexedDB.open('fluent-quest', 1);
+        r.onsuccess = () => { try { const q = r.result.transaction('copy').objectStore('copy').get('snap');
+          q.onsuccess = () => res(q.result ? Object.keys(q.result.keys) : null); q.onerror = () => res(null); } catch (e) { res(null); } };
+        r.onerror = () => res(null); })""")
+
+
+def main():
+    srv, url = serve()
+    with sync_playwright() as p:
+        kw = {"args": ["--no-sandbox"]}
+        if os.environ.get("CHROME"):
+            kw["executable_path"] = os.environ["CHROME"]
+        b = p.chromium.launch(**kw)
+        ctx = b.new_context(viewport={"width": 360, "height": 780})
+        # a wipe from outside the app (before any of its scripts run), like the browser clearing site data
+        ctx.add_init_script("if(sessionStorage.getItem('__wipe')){sessionStorage.removeItem('__wipe');localStorage.removeItem('fq:progress')}")
+        pg = ctx.new_page()
+        errors = []
+        pg.on("pageerror", lambda e: errors.append(str(e)))
+        pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+        pg.route("https://api.anthropic.com/**", lambda r: r.fulfill(status=401, body='{"error":{"type":"authentication_error"}}', headers={"access-control-allow-origin": "*"}))
+        pg.goto(url)
+        pg.wait_for_function("navigator.serviceWorker && navigator.serviceWorker.controller !== null || document.readyState === 'complete'")
+        pg.wait_for_timeout(800)
+
+        # every screen, no sideways scroll
+        for v in VIEWS:
+            pg.evaluate(f"location.hash='#{v}'")
+            pg.wait_for_timeout(150)
+            check(pg.locator("#view h1, #view .hero h1").count() > 0, f"{v}: no heading")
+            check(pg.evaluate("document.documentElement.scrollWidth") <= 361, f"{v}: wider than the screen")
+        check(pg.inner_text("#aiChip") == "מאמן AI: לא מוגדר", "AI chip without a key")
+        check(pg.locator("body.has-ai").count() == 0, "AI features shown without a key")
+
+        # practice to the summary, progress saved in both copies
+        check(run_session(pg, "mixed"), "mixed session did not reach the summary")
+        check(run_session(pg, "speed"), "speed session did not reach the summary")
+        pg.wait_for_timeout(700)
+        saved = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress'))")
+        check(saved and saved["answers"] >= 20, "progress not saved")
+        copy = idb_copy(pg) or []
+        check("fq:progress" in copy, "no second copy in IndexedDB")
+
+        # localStorage wiped: the copy brings it back
+        answers = saved["answers"]
+        pg.evaluate("sessionStorage.setItem('__wipe','1')")
+        pg.reload()
+        pg.wait_for_timeout(1500)
+        back = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress'))")
+        check(back and back["answers"] == answers, "progress did not come back from the second copy")
+        check(pg.locator("#fqOk").count() == 1, "no message after the restore")
+
+        # offline: the app opens from the service worker and practice works
+        ctx.set_offline(True)
+        pg.reload()
+        pg.wait_for_timeout(800)
+        check(pg.locator("#nav a").count() == 5, "app did not open offline")
+        check(run_session(pg, "quick"), "practice offline did not reach the summary")
+        ctx.set_offline(False)
+
+        # transfer code from the version inside Claude
+        code = open(os.path.join(FIX, "transfer_claude.json"), encoding="utf8").read()
+        pg.evaluate("location.hash='#progress'")
+        pg.wait_for_timeout(200)
+        pg.fill("#rst", code)
+        pg.click("[data-act=tload]")
+        pg.wait_for_timeout(300)
+        mine = pg.evaluate("JSON.parse(localStorage.getItem('fq:mine'))")
+        check(mine and len(mine) == 2, "transfer code: sentences not loaded")
+        check("sk-ant" not in pg.evaluate("localStorage.getItem('fq:progress')+localStorage.getItem('fq:mine')"), "key leaked into storage")
+
+        # the backup dialog opens
+        pg.click("[data-dgopen]")
+        pg.wait_for_timeout(200)
+        check(pg.locator(".dg-pn").count() == 1, "backup dialog did not open")
+        pg.keyboard.press("Escape")
+
+        # a refused key is not kept
+        pg.evaluate("location.hash='#progress'")
+        pg.wait_for_timeout(150)
+        pg.fill("#akey", "sk-ant-api03-" + "x" * 40)
+        pg.click("[data-act=aisave]")
+        pg.wait_for_timeout(800)
+        check(pg.inner_text("#aiChip") == "מאמן AI: לא מוגדר", "a refused key was kept")
+
+        # a working key (fake API): coach explanation, interview, my sentence, more examples
+        pg.unroute("https://api.anthropic.com/**")
+        pg.route("https://api.anthropic.com/**", fake_api)
+        pg.fill("#akey", "sk-ant-api03-" + "y" * 40)
+        pg.click("[data-act=aisave]")
+        pg.wait_for_timeout(800)
+        check(pg.inner_text("#aiChip") == "מאמן AI: פעיל", "AI chip with a working key")
+        check("sk-ant" not in pg.evaluate("JSON.stringify(localStorage)"), "the key is in localStorage (it would go into backups)")
+        pg.evaluate("location.hash='#practice'")
+        pg.locator("[data-act=start][data-mode=indep]").first.click()
+        pg.fill("#sp", "I work here three years")
+        pg.click("[data-act=scheck]")
+        pg.wait_for_timeout(600)
+        check(pg.locator(".ai h3").count() == 1, "no coach explanation after a wrong sentence")
+        pg.click("[data-act=quit]")
+        pg.evaluate("location.hash='#mission'")
+        pg.wait_for_timeout(150)
+        pg.click("[data-act=mstart]")
+        pg.wait_for_timeout(500)
+        for _ in range(6):
+            if not pg.locator("#mA").count():
+                break
+            pg.fill("#mA", "I work in education three years")
+            pg.click("[data-act=msend]")
+            pg.wait_for_timeout(400)
+        pg.click("[data-act=mfb]")
+        pg.wait_for_timeout(600)
+        check(pg.locator("text=המשוב של המאמן").count() == 1, "no interview feedback")
+        pg.evaluate("location.hash='#mine'")
+        pg.wait_for_timeout(150)
+        pg.fill("#mHe", "אני עובד על הפרויקט הזה כבר חודש")
+        pg.click("[data-act=mbuild]")
+        pg.wait_for_timeout(600)
+        pg.fill("#mTry", "I've been working on this project for a month")
+        pg.click("[data-act=mtry]")
+        pg.wait_for_timeout(1500)
+        check(pg.locator("text=המשפטים שלך (3)").count() == 1, "my sentence was not saved")
+        pg.evaluate("location.hash='#tool-dur'")
+        pg.wait_for_timeout(150)
+        pg.click("[data-act=more]")
+        pg.wait_for_timeout(800)
+        check(pg.locator("#morebox .ex").count() >= 1, "no new examples from the coach")
+
+        real = [e for e in errors if "401" not in e and "Failed to load resource" not in e]
+        check(not real, "script errors: " + " | ".join(real[:5]))
+        b.close()
+    srv.shutdown()
+    if FAILS:
+        print(f"{len(FAILS)} browser check(s) failed")
+        sys.exit(1)
+    print("browser checks passed")
+
+
+if __name__ == "__main__":
+    main()
