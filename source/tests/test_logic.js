@@ -22,7 +22,7 @@ function sandbox(stored) {
     "\nglobalThis.__t={canon,same,bd,distract,v3opts,merge,migrate,blank,fix,deckUpdate,build,pool,mk,transferCode,loadTransfer," +
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
-    "curUnit,activeTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,unitStars,unitMax," +
+    "curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,unitStars,unitMax," +
     "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
@@ -38,6 +38,20 @@ const toolIds = TOOLS.map(x => x.id);
 const firstModel = m => m.split(" / ")[0];
 
 /* ---------- content ---------- */
+test("the glossary: no term hides another, every term is in a group, and every entry explains with an example", () => {
+  const parts = [win.GLOSS_W1, win.GLOSS, win.GLOSS_MORE], seen = {};
+  parts.forEach((g, n) => Object.keys(g).forEach(k => { assert.ok(!(k in seen), "glossary key " + k + " appears twice (" + seen[k] + ", " + n + ")"); seen[k] = n; }));
+  const grouped = new Set();
+  win.GLOSS_GROUPS.forEach(([g, keys]) => keys.forEach(k => { assert.ok(k in seen, "group " + g + ": no term " + k); assert.ok(!grouped.has(k), "term " + k + " in two groups"); grouped.add(k); }));
+  Object.keys(seen).forEach(k => assert.ok(grouped.has(k), "term " + k + " is in no group"));
+  parts.forEach(g => Object.keys(g).forEach(k => {
+    const [title, d] = g[k];
+    const app = win.GLOSS_GROUPS[0][1].includes(k);
+    assert.ok(title && d.length > 60 && (app || /[A-Za-z]/.test(d)), "term " + k + ": too short or no English example");
+    assert.ok(!/"/.test(title + d), "term " + k + ": ASCII quote");
+  }));
+  assert.ok(Object.keys(seen).length >= 50, "terms: " + Object.keys(seen).length);
+});
 test("units: unique ids, each with a world, an order, a story, goals, a coach brief and a mission that exists", () => {
   assert.strictEqual(new Set(UNITS.map(u => u.id)).size, UNITS.length);
   assert.strictEqual(new Set(toolIds).size, toolIds.length, "tool ids must be unique across units");
@@ -352,8 +366,37 @@ test("finishing the placement test moves the home screen to the first unit of th
   t.placeNew(); const PL = t.getPL(); PL.scores = { 0: 4, 1: 1 }; PL.cando = [2, 0, 0, 0, 0];
   t.placeFinish();
   assert.strictEqual(P.place.world, 2); assert.strictEqual(P.cu, UNITS.find(u => u.world >= 2).id);
-  t.placeNew(); const PL2 = t.getPL(); PL2.scores = { 0: 1 }; PL2.cando = [1, 0, 0, 0, 0];
+  t.placeNew(); const PL2 = t.getPL(); PL2.scores = { 0: 2 }; PL2.cando = [1, 0, 0, 0, 0];
   t.placeFinish(); assert.strictEqual(P.place.world, 1); assert.strictEqual(P.cu, "u1a");
+  t.placeNew(); const PL3 = t.getPL(); PL3.scores = { 1: 0, 0: 1 }; PL3.cando = [0, 0, 0, 0, 0];
+  t.placeFinish(); assert.strictEqual(P.place.world, 0, "0 or 1 right at A1: World 0 first"); assert.strictEqual(P.cu, UNITS.find(u => u.world === 0).id);
+});
+test("weak-spot practice: the tools with the most mistakes relative to the right answers, then the placement's weak parts", () => {
+  const P = t.blank(); t.setP(P); P.cu = "u1c";
+  let w = t.weakTools();
+  assert.strictEqual(w.src, "stars", "no data: the tools with the fewest stars");
+  assert.deepStrictEqual(Array.from(w.ids).sort(), ["doq", "whq"], "the current unit's tools");
+  P.place = { world: 1, parts: { q: [1, 4], train: [2, 4], be: [4, 4] } };
+  w = t.weakTools();
+  assert.strictEqual(w.src, "place");
+  assert.ok(w.ids.every(id => t.unitOf(id).world <= 1), "only tools in worlds reached: " + w.ids);
+  assert.ok(["beq", "psn", "doq", "whq"].includes(w.ids[0]), "the weakest part first: " + w.ids);
+  assert.ok(w.ids.includes("ps"), "then the next weak part: " + w.ids);
+  assert.ok(!w.ids.includes("be1"), "a part with no mistakes stays out");
+  P.err = { doq: 6, ps: 2, type_choose: 9 }; P.tools.ps.rec = 40; P.tools.doq.rec = 3;
+  w = t.weakTools();
+  assert.deepStrictEqual(Array.from(w.ids).slice(0, 2), ["doq", "ps"], "6 mistakes of 9 before 2 of 42");
+  assert.strictEqual(w.src, "err");
+  P.err.pst = 9; assert.ok(!t.weakTools().ids.includes("pst"), "a world not reached yet stays out");
+  const WS = new Set(w.ids);
+  for (let k = 0; k < 4; k++) {
+    const items = t.build("weak", null);
+    assert.ok(items.length >= 10 && items.length <= 12, "size " + items.length);
+    for (const it of items) assert.ok(WS.has(it.t) || it.type === "trans", "weak drew " + it.t + " " + it.key);
+  }
+  const dk = t.pool("choose", "doq")[0]; assert.ok(dk);
+  P.deck[dk] = { b: 0, d: 0, u: 1, w: 1 };
+  assert.ok(t.build("weak", null).some(it => it.key === dk), "its mistakes from the review come back");
 });
 test("practice: a new learner practices only the current unit; a started unit joins with a smaller weight", () => {
   const P = t.blank(); t.setP(P);

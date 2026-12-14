@@ -254,8 +254,8 @@ window.UNITS.push({
   choose: [
     {t:"gt", s:"I'm ___ to visit my parents this weekend.", o:["going","go","gonna to"], y:"התשובה: going. המבנה הוא be + going to + פועל: I'm going to visit. go לבד לא מתאים כאן, ו־gonna כבר כולל את to, ולכן gonna to שגוי."},
     {t:"gt", s:"Look at those clouds! It's going to ___.", o:["rain","raining","rains"], y:"התשובה: rain. אחרי going to בא הפועל בבסיס, בלי ing ובלי s. רואים עננים עכשיו, ולכן going to מתאים לתחזית."},
-    {t:"gt", s:"___ you going to apply for the job?", o:["Are","Do","Will"], y:"התשובה: Are. בשאלה עם going to, be קופץ קדימה. Do לא בא עם going to, ו־Will you going to שגוי."},
-    {t:"gt", s:"She ___ going to start a new job.", o:["is","are","will"], y:"התשובה: is. עם she, be הוא is. are מתאים ל־you, we, they, ו־will going to שגוי. going to תמיד צריך be לפניו, שמשתנה לפי מי שעושה."},
+    {t:"gt", s:"___ you going to apply for the job?", o:["Are","Do","Will"], y:"התשובה: Are. בשאלה עם going to,\u200F be קופץ קדימה. Do לא בא עם going to, ו־Will you going to שגוי."},
+    {t:"gt", s:"She ___ going to start a new job.", o:["is","are","will"], y:"התשובה: is. עם she,\u200F be הוא is. are מתאים ל־you, we, they, ו־will going to שגוי. going to תמיד צריך be לפניו, שמשתנה לפי מי שעושה."},
     {t:"gt", s:"I'm not going ___ buy it.", o:["to","for","(בלי מילה)"], y:"התשובה: to. going to הוא ביטוי אחד, ו־to חלק ממנו. for לא מתאים, ובלי to המבנה חסר. בדיבור מהיר זה נשמע gonna."},
     {t:"gt", s:"We're moving ___ two months.", o:["in","after","before"], y:"התשובה: in. ״בעוד חודשיים״ מעכשיו: in two months. after מתאר זמן אחרי אירוע אחר, ו־before two months שגוי."},
     {t:"gt", s:"I'm ___ Dana at six. (כבר קבענו)", o:["meeting","meet","met"], y:"התשובה: meeting. לפגישה שנקבעה: be + ing: I'm meeting Dana at six. I'm meet שגוי, ו־met הוא עבר."},

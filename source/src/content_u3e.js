@@ -160,7 +160,7 @@ window.UNITS.push({
       ]},
       {h:"allow: להרשות, עם to", p:[
         "allow + מי + to + פועל: They don't allow us to park here. רשמי יותר מ־let.",
-        "let בלי to, allow עם to. כל אחד עם הכלל שלו."
+        "let בלי to,\u200F allow עם to. כל אחד עם הכלל שלו."
       ]},
       {h:"Let me או Let's", p:[
         "Let me = תן לי, אני אעשה: Let me pay.",
@@ -182,7 +182,7 @@ window.UNITS.push({
     pairs: [
       {a:["My parents let me go.","ההורים שלי הרשו לי ללכת."], b:["My parents made me go.","ההורים שלי הכריחו אותי ללכת."], w:"let: מרשה (אני רציתי). make: מכריח (לא רציתי)."},
       {a:["Let me help.","תן לי לעזור (אני)."], b:["Let's help.","בוא נעזור (ביחד)."], w:"Let me: אני. Let's: אנחנו."},
-      {a:["They let us park here.","הם מרשים לנו לחנות פה."], b:["They allow us to park here.","מותר לנו לחנות פה (רשמי)."], w:"let בלי to, allow עם to."},
+      {a:["They let us park here.","הם מרשים לנו לחנות פה."], b:["They allow us to park here.","מותר לנו לחנות פה (רשמי)."], w:"let בלי to,\u200F allow עם to."},
       {a:["It makes me happy.","זה משמח אותי."], b:["It makes me laugh.","זה מצחיק אותי."], w:"make + מי + תיאור, או + פועל בבסיס."}
     ],
     examples: [
@@ -276,7 +276,7 @@ window.UNITS.push({
   scene: {
     who: "Lior · before his vacation",
     intro: "ליאור, קולגה, יוצא מחר לחופשה ומעביר אליך את הלקוח שלו. ענה כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תעשה את זה שוב.",
-    after: "שים לב לתשובות לדוגמה: want + מי + to, ask או tell + מי + to, Let me + בסיס בלי to, ו־make + מי + בסיס.",
+    after: "שים לב לתשובות לדוגמה: want + מי + to,\u200F ask או tell + מי + to,\u200F Let me + בסיס בלי to, ו־make + מי + בסיס.",
     q: [
       {e:"I'm leaving tomorrow. Can you take care of my client while I'm away?", h:"הסכם, ושאל מה הוא רוצה שתעשה.", m:"Sure. What do you want me to do?"},
       {e:"Just answer his emails. And the design team will send you a file.", h:"שאל אם לבקש מהם לשלוח אותו גם אליו.", m:"Should I ask them to send it to you too?"},

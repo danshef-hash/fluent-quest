@@ -249,7 +249,7 @@ window.UNITS.push({
     {t:"pcs", h:"אני עובד בהייטק (זו העבודה הקבועה שלי).", w:"I'm working in high-tech.", o:["I work in high-tech.","I'm working in high-tech.","I am work in high-tech."],
      y:"עבודה קבועה היא עובדה על החיים שלך, ולכן הפועל לבד: I work in high-tech. I'm working in high-tech אינו שגוי, אבל הוא נשמע זמני, כאילו זו עבודה לתקופה. I am work חסר ing ושבור."},
     {t:"pcs", h:"אני חושב שזה רעיון טוב.", w:"I'm thinking it's a good idea.", o:["I think it's a good idea.","I'm thinking it's a good idea.","I am think it's a good idea."],
-     y:"think במובן ״זו הדעה שלי״ הוא מצב, ולכן בלי ing: I think it's a good idea. עם ing, think פירושו ״שוקל, באמצע תהליך״: I'm thinking about it. I'm thinking it's a good idea שומעים לפעמים, אבל הוא נשמע מהסס ולא כמו דעה. I am think שבור."},
+     y:"think במובן ״זו הדעה שלי״ הוא מצב, ולכן בלי ing: I think it's a good idea. עם ing,\u200F think פירושו ״שוקל, באמצע תהליך״: I'm thinking about it. I'm thinking it's a good idea שומעים לפעמים, אבל הוא נשמע מהסס ולא כמו דעה. I am think שבור."},
     {t:"pcs", h:"הוא משחק כדורסל בימי שישי.", w:"He's playing basketball on Fridays.", o:["He plays basketball on Fridays.","He's playing basketball on Fridays.","He play basketball on Fridays."],
      y:"on Fridays (בכל יום שישי) מתאר הרגל, ולכן הפועל לבד, עם s: He plays. He's playing on Fridays נשמע זמני ומוזר, כאילו רק בתקופה הזאת. He play חסר את ה־s של he."},
     {t:"pcs", h:"התיק הזה שלי.", w:"This bag is belonging to me.", o:["This bag belongs to me.","This bag is belonging to me.","This bag belong to me."],
@@ -258,7 +258,7 @@ window.UNITS.push({
   choose: [
     {t:"pc", s:"Shh! The baby ___.", o:["is sleeping","sleeps","sleeping"], y:"התשובה: is sleeping. Shh! אומר שזה קורה עכשיו, ולכן be + ing. sleeps מתאר הרגל, ו־sleeping לבד חסר be."},
     {t:"pc", s:"Look! It ___.", o:["is snowing","snows","snowing"], y:"התשובה: is snowing. Look! מסמן שזה קורה עכשיו, ולכן be + ing. snows מתאר משהו שחוזר (It snows in winter), ו־snowing לבד חסר be."},
-    {t:"pc", s:"What ___ you doing?", o:["are","do","is"], y:"התשובה: are. doing עם ing דורש be לפניו, ועם you, be הוא are. do לא בא עם ing, ו־is מתאים ל־he, she, it."},
+    {t:"pc", s:"What ___ you doing?", o:["are","do","is"], y:"התשובה: are. doing עם ing דורש be לפניו, ועם you,\u200F be הוא are. do לא בא עם ing, ו־is מתאים ל־he, she, it."},
     {t:"pc", s:"I'm ___ for my keys.", o:["looking","look","looks"], y:"התשובה: looking. אחרי I'm (be) בא פועל עם ing: I'm looking for. look ו־looks אחרי be שגויים. look for פירושו ״לחפש״."},
     {t:"pc", s:"She ___ coming tonight.", o:["isn't","doesn't","not"], y:"התשובה: isn't. coming עם ing, ולכן השלילה היא not אחרי be: She isn't coming. doesn't לא בא עם ing, ו־not לבד חסר את be."},
     {t:"pc", s:"We ___ for the bus right now.", o:["are waiting","wait","waiting"], y:"התשובה: are waiting. right now מסמן את הרגע הזה, ולכן be + ing. wait לבד מתאר הרגל, ו־waiting לבד חסר be."},

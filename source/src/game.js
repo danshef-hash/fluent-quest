@@ -25,6 +25,7 @@ const QUESTS={
  mixed:{t:'סיים אימון מעורב',n:1,v:d=>(d.sess.mixed||0)+(d.sess.quick||0)},
  shadow:{t:'סיים סבב ״הקשב וחזור״',n:1,v:d=>d.sess.shadow||0},
  tool:{t:'סיים סבב ״תרגל כלי״',n:1,v:d=>d.sess.tool||0},
+ weak:{t:'סיים אימון נקודות חולשה',n:1,v:d=>d.sess.weak||0},
  review:{t:'סיים את כל החזרה של היום',n:1,v:d=>d.clear?1:0},
  mine:{t:'בנה משפט אחד ב״המשפט שלי״',n:1,v:d=>d.mine},
  trans:{t:'סיים סבב במכונת ההמרה',n:1,v:d=>d.sess.trans||0},
@@ -32,7 +33,7 @@ const QUESTS={
  listen:{t:'האזן לשיחה וענה נכון',n:1,v:d=>d.sess.listen||0}
 };
 function pickQuests(day){const r=seeded('fq'+day);const pick=a=>a[Math.floor(r()*a.length)];
- const c=['speed','mixed','shadow','tool','trap5','tiles4','trans','sixty','listen'];if(dueKeys().length)c.push('review','review');if(AIKEY)c.push('mine');
+ const c=['speed','mixed','shadow','tool','trap5','tiles4','trans','sixty','listen'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
  return [pick(['correct15','correct15','correct25']),pick(['spoken5','spoken10','speak3']),pick(c)]}
 function blankDaily(d){return {d,correct:0,spoken:0,mine:0,sess:{},types:{},q:pickQuests(d),done:{},all:0,clear:0}}
 function rollDay(){const t=today();if(!P.daily||P.daily.d!==t)P.daily=blankDaily(t);

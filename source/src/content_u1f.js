@@ -243,7 +243,7 @@ window.UNITS.push({
     {t:"the", h:"אני גר בישראל.", w:"I live in the Israel.", o:["I live in Israel.","I live in the Israel.","I live at Israel."],
      y:"רוב שמות המדינות והערים באים בלי the: in Israel, in London. רק מעטים עם the, כמו the US ו־the UK. at Israel שגוי, כי לפני מדינה או עיר באה in."},
     {t:"the", h:"זה המקום הכי טוב.", w:"It's best place.", o:["It's the best place.","It's best place.","It's a best place."],
-     y:"לפני ״הכי״ (best, biggest, most…) באה the: the best place. יש רק מקום אחד שהוא הכי טוב, ולכן הוא מסוים. a best שגוי. בלי the, It's best place נשמע שבור."}
+     y:"לפני ״הכי״ (best, biggest, most…) באה the: the best place. יש רק מקום אחד שהוא הכי טוב, ולכן הוא מסוים. a best שגוי. בלי the,\u200F It's best place נשמע שבור."}
   ],
   choose: [
     {t:"art", s:"He's ___ doctor.", o:["a","an","the"], y:"התשובה: a. לפני מקצוע באה a, ו־doctor מתחיל בצליל של עיצור. an בא לפני צליל של תנועה, ו־the הייתה אומרת ״הרופא המסוים״."},

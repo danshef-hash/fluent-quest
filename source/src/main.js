@@ -39,6 +39,7 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'bd':{const slot=el.nextElementSibling;if(slot)slot.innerHTML=slot.innerHTML?'':bdHTML(el.dataset.s)}break;
  case 'filter':FIL[el.dataset.id]=el.dataset.c;$('#exlist').innerHTML=exList(el.dataset.id);document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===el?'true':'false'));break;
  case 'more':moreEx(el);break;
+ case 'gjump':{const g=document.getElementById('gl'+el.dataset.i);if(g)g.scrollIntoView({behavior:'smooth',block:'start'})}break;
  case 'scnext':case 'scskip':{const f=$('#scA');const v=(f&&f.value||'').trim();if(a==='scnext'&&!v){$('#err').textContent='כתוב או הכתב תשובה, או לחץ ״דלג״.';return}if(MICUSED&&v)addSpoken();MICUSED=false;SCN.ans[SCN.i]=v;SCN.i++;view.innerHTML=vScene(SCN.uid);window.scrollTo(0,0)}break;
  case 'mstart':mStart();break;
  case 'msend':mSend();break;

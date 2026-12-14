@@ -280,7 +280,7 @@ window.UNITS.push({
   scene: {
     who: "Sam · your first week at work",
     intro: "סאם, עובד ותיק, עוזר לך בשבוע הראשון בעבודה החדשה. ענה כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תעשה את זה שוב.",
-    after: "שים לב לתשובות לדוגמה: Do I have to…? עם do, Can I…? לרשות, Should I…? ו־Who should I…? בלי do, have to + בסיס, ו־must בלי to.",
+    after: "שים לב לתשובות לדוגמה: Do I have to…? עם do,\u200F Can I…? לרשות, Should I…? ו־Who should I…? בלי do,\u200F have to + בסיס, ו־must בלי to.",
     q: [
       {e:"So, do you have any questions about the office?", h:"שאל אם אתה חייב להגיע בשמונה.", m:"Yes. Do I have to come in at eight?"},
       {e:"No, you don't have to. Nine is fine. Anything else?", h:"שאל אם מותר לאכול ליד המחשב.", m:"Can I eat at my desk?"},

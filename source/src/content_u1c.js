@@ -197,7 +197,7 @@ window.UNITS.push({
       {h:"לאן הרכבת הזאת נוסעת?", e:"Where does this train go?", n:"״לאן״ = Where"}
     ],
     pairs: [
-      {a:["Who do you know?","את מי אתה מכיר?"], b:["Who knows you?","מי מכיר אותך?"], w:"עם do, מי שעושה הוא you, ו־who הוא מי שמכירים. בלי do, who עצמו הוא מי שעושה, והפועל מקבל s."},
+      {a:["Who do you know?","את מי אתה מכיר?"], b:["Who knows you?","מי מכיר אותך?"], w:"עם do, מי שעושה הוא you, ו־who הוא מי שמכירים. בלי do,\u200F who עצמו הוא מי שעושה, והפועל מקבל s."},
       {a:["What do you do?","במה אתה עובד?"], b:["What are you doing?","מה אתה עושה עכשיו?"], w:"הפועל לבד שואל על משהו קבוע, ולכן זו שאלה על עבודה. be + ing שואל על הרגע הזה."},
       {a:["How much time?","כמה זמן?"], b:["How many hours?","כמה שעות?"], w:"much עם דברים שלא סופרים (time, money, water). many עם דברים שסופרים (hours, kids, languages)."},
       {a:["Where are you from?","מאיפה אתה (במקור)?"], b:["Where do you live?","איפה אתה גר?"], w:"from בלי פועל, ולכן be. live הוא פועל, ולכן do. שתי שאלות שונות: מאיפה באת, ואיפה הבית שלך עכשיו."}

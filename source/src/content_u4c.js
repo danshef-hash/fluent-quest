@@ -228,7 +228,7 @@ window.UNITS.push({
     {t:"rep", h:"הוא אמר שהוא יתקשר.", w:"He said that he will call.", o:["He said he would call.","He said that he will call.","He said he calls."],
      y:"כשמוסרים בעבר (said), will זז אחורה ל־would: He said he would call. בדיבור שומעים לפעמים will כשהשיחה עוד לא התקיימה, אבל would הוא הבחירה הנכונה והבטוחה. he calls הופך את זה להרגל."},
     {t:"rep", h:"הלקוח אמר שהוא כבר שילם.", w:"The client said he has already paid.", o:["The client said he had already paid.","The client said he has already paid.","The client said he already pays."],
-     y:"משהו שקרה לפני שהוא דיבר: had + צורה שלישית: he had already paid. אחרי said, has paid זז אחורה ל־had paid. already pays הופך את זה להרגל בהווה."},
+     y:"משהו שקרה לפני שהוא דיבר: had + צורה שלישית: he had already paid. אחרי said,\u200F has paid זז אחורה ל־had paid. already pays הופך את זה להרגל בהווה."},
     {t:"rep", h:"היא אמרה שהיא לא יכולה לבוא.", w:"She said she can't to come.", o:["She said she couldn't come.","She said she can't to come.","She said she doesn't can come."],
      y:"can זז אחורה ל־could: She said she couldn't come. אחרי can ו־could אין to. doesn't can לא קיים: can לא מקבל do. כך מוסרים דברים בלי לצטט מילה במילה."},
     {t:"rep", h:"הם אמרו לנו שהטיסה מתעכבת.", w:"They told to us the flight was delayed.", o:["They told us the flight was delayed.","They told to us the flight was delayed.","They said us the flight was delayed."],
@@ -250,7 +250,7 @@ window.UNITS.push({
   ],
   choose: [
     {t:"rep", s:"She ___ me she was busy.", o:["told","said","say"], y:"התשובה: told. עם מי (me) אחרי הפועל: tell. said me שגוי, ו־say בהווה לא מתאים לסיפור בעבר. בעברית ״אמר״ ו״אמר לי״ הם אותו פועל."},
-    {t:"rep", s:"He said he ___ call me later.", o:["would","will to","is"], y:"התשובה: would. אחרי said, will זז ל־would. will to ו־is call שגויים. כך מוסרים דברים בלי לצטט מילה במילה."},
+    {t:"rep", s:"He said he ___ call me later.", o:["would","will to","is"], y:"התשובה: would. אחרי said,\u200F will זז ל־would. will to ו־is call שגויים. כך מוסרים דברים בלי לצטט מילה במילה."},
     {t:"rep", s:"They said they ___ come.", o:["couldn't","can't to","don't can"], y:"התשובה: couldn't. can זז אחורה ל־could. can't to ו־don't can שגויים. כך מוסרים דברים בלי לצטט מילה במילה."},
     {t:"rep", s:"The client said he had already ___.", o:["paid","pay","pays"], y:"התשובה: paid. had + צורה שלישית: משהו שקרה לפני שהוא דיבר. כך מוסרים דברים בלי לצטט מילה במילה. אחרי said הזמן זז צעד אחורה."},
     {t:"rep", s:"She ___ that the server was down.", o:["explained","explained me","told"], y:"התשובה: explained. explain + that. explained to me that אפשר, אבל explained me שגוי. told צריך מי אחריו."},

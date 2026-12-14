@@ -119,7 +119,7 @@ function vListenItem(i){const x=window.LISTEN[i];if(!x)return vListen();if(!LST|
  <div class="row"><button class="btn" data-act="lplay">השמע את השיחה</button><button class="btn2" data-act="lslow">לאט</button></div>
  <div class="card"><p><b>${esc(x.q)}</b></p><div class="opts" id="opts">${LST.opts.map(o=>`<button data-act="lans" data-v="${esc(o)}" ${done?'disabled':''} class="${done&&o===x.o[0]?'ok':done&&o===LST.ans?'no':''}">${esc(o)}</button>`).join('')}</div>
  ${done?`<div class="fb ${LST.ans===x.o[0]?'ok':'no'}"><h3>${LST.ans===x.o[0]?'נכון!':'לא בדיוק. הנה מה שנאמר:'}</h3><p>${fmt(x.y)}</p></div><h3 style="margin-top:12px">מה נאמר</h3>${x.lines.map(l=>`<div class="bubble ${l.w==='A'?'them':'me'}"><div class="ltr">${esc(l.e)}</div><div class="small mut">${esc(l.h)}</div><div style="margin-top:4px">${playBtn(l.e)}</div></div>`).join('')}
- ${(()=>{const n=window.LISTEN[i+1];return n?`<a href="#listen-${i+1}" class="btn" style="display:block;text-align:center;padding:12px;border-radius:12px;text-decoration:none;margin-top:12px">לשיחה הבאה</a>`:''})()}`:'<p class="mut small">אפשר להשמיע כמה פעמים שצריך. הטקסט יופיע אחרי שתענה.</p>'}</div></section>`}
+ ${(()=>{const L=window.LISTEN,ord=L.map((x,j)=>j).sort((a,b)=>L[a].lv-L[b].lv||a-b),nx=ord[ord.indexOf(i)+1];return nx!=null?`<a href="#listen-${nx}" class="btn" style="display:block;text-align:center;padding:12px;border-radius:12px;text-decoration:none;margin-top:12px">לשיחה הבאה</a>`:''})()}`:'<p class="mut small">אפשר להשמיע כמה פעמים שצריך. הטקסט יופיע אחרי שתענה.</p>'}</div></section>`}
 
 /* ---------- 100 words ---------- */
 function vWords(){const G=[...new Set(window.WORDS.map(w=>w.g))];

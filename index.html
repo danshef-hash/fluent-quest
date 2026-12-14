@@ -578,7 +578,7 @@ details summary{cursor:pointer;color:var(--sky);font-size:14px;padding:8px 0;min
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-14l";
+const APP_VERSION="fq-2026-12-14m";
 /* ---- content_common.js ---- */
 /* Shared by every unit file. Loaded first. */
 window.FQ_CTX = {work:"עבודה",tech:"טכנולוגיה",travel:"טיולים",food:"אוכל",home:"בית ומשפחה",friends:"חברים",fun:"פנאי",feel:"רגשות",learn:"לימודים",daily:"יומיום"};
@@ -1128,7 +1128,7 @@ window.UNITS.push({
     {t:"beq", h:"מה השעה?", w:"What the time?", o:["What time is it?","What the time is?","What is the hour?"],
      y:"״מה השעה?״ באנגלית: What time is it? בלי the, ועם It כנושא, כי בעברית אין נושא והאנגלית צריכה אחד. What is the hour? הוא תרגום מילה במילה, ודובר אנגלית יבין אותו בקושי."},
     {t:"beq", h:"הוא לא בבית.", w:"He not at home.", o:["He isn't at home.","He not at home.","He doesn't at home."],
-     y:"חסר be. בשלילה עם be, not נכנס אחרי be: He is not, או בקיצור He isn't (או He's not). He not at home חסר פועל, ו־He doesn't at home שגוי כי do לא בא עם be."},
+     y:"חסר be. בשלילה עם be,\u200F not נכנס אחרי be: He is not, או בקיצור He isn't (או He's not). He not at home חסר פועל, ו־He doesn't at home שגוי כי do לא בא עם be."},
     {t:"be1", h:"זה רעיון טוב.", w:"Is a good idea.", o:["It's a good idea.","Is a good idea.","Good idea is."],
      y:"באנגלית משפט חייב נושא. בעברית ״זה רעיון טוב״ או אפילו ״רעיון טוב!״, אבל באנגלית מלאה אומרים It's a good idea (או That's a good idea). Is a good idea חסר נושא ונשמע שבור. כקריאה קצרה אפשר לומר Good idea! לבד."},
     {t:"be1", h:"אני מתעניין ב־AI.", w:"I interesting in AI.", o:["I'm interested in AI.","I interesting in AI.","I'm interesting in AI."],
@@ -1144,12 +1144,12 @@ window.UNITS.push({
     {t:"be1", s:"We ___ late. Sorry!", o:["are","is","am"], y:"התשובה: are. we תמיד עם are. ״איחרנו״ באנגלית אומרים We're late: be ואחריו late. is לאחד, ו־am רק עם I."},
     {t:"be1", s:"The kids ___ at school.", o:["are","is","be"], y:"התשובה: are. the kids הם כמה ילדים, כמו they, ולכן are. בעברית ״הילדים בבית הספר״ בלי פועל, ובאנגלית חייבים be."},
     {t:"be1", s:"I ___ 34 years old.", o:["am","have","is"], y:"התשובה: am. גיל באנגלית אומרים עם be: I am 34, או I'm 34 years old. have הוא תרגום משפות אחרות (I have 34 years) ושגוי באנגלית. is לא בא עם I."},
-    {t:"beq", s:"___ your sister a doctor?", o:["Is","Are","Does"], y:"התשובה: Is. בשאלה עם be, be קופץ לפני מי שעושה. your sister היא אחת, כמו she, ולכן Is. Does לא בא עם be: Does your sister a doctor? שגוי."},
+    {t:"beq", s:"___ your sister a doctor?", o:["Is","Are","Does"], y:"התשובה: Is. בשאלה עם be,\u200F be קופץ לפני מי שעושה. your sister היא אחת, כמו she, ולכן Is. Does לא בא עם be: Does your sister a doctor? שגוי."},
     {t:"beq", s:"Where ___ you from?", o:["are","is","do"], y:"התשובה: are. מילת השאלה Where באה ראשונה, ואחריה be ואז מי שעושה: Where are you from? עם you משתמשים ב־are. do לא בא עם be."},
     {t:"beq", s:"___ old are you?", o:["How","What","Who"], y:"התשובה: How. בן כמה אתה? באנגלית: How old are you? How old שואל על גיל. What old ו־Who old לא קיימים."},
     {t:"beq", s:"What ___ your phone number?", o:["is","are","does"], y:"התשובה: is. ״מה מספר הטלפון שלך?״ בנוי עם be: What is (What's) your phone number? המספר הוא אחד, ולכן is. does לא בא עם be."},
     {t:"beq", s:"Are you tired? No, I'm ___.", o:["not","no","don't"], y:"התשובה: not. בתשובה קצרה שלילית עם be אומרים No, I'm not: not אחרי be. no לבד לא בא אחרי I'm, ו־don't שייך לפעלים אחרים, לא ל־be."},
-    {t:"beq", s:"She ___ at work today.", o:["isn't","doesn't","not"], y:"התשובה: isn't. בשלילה עם be, not נכנס אחרי be: She is not, או בקיצור She isn't. doesn't לא בא עם be, ו־not לבד חסר את be."}
+    {t:"beq", s:"She ___ at work today.", o:["isn't","doesn't","not"], y:"התשובה: isn't. בשלילה עם be,\u200F not נכנס אחרי be: She is not, או בקיצור She isn't. doesn't לא בא עם be, ו־not לבד חסר את be."}
   ],
   meaning: [
     {t:"be1", e:"I'm cold.", o:["קר לי","קר בחוץ","אני מצונן"], y:"I'm cold מדבר על מה שאתה מרגיש: קר לך. על מזג האוויר אומרים It's cold. ״אני מצונן״ הוא I have a cold, ביטוי אחר לגמרי."},
@@ -1177,8 +1177,8 @@ window.UNITS.push({
 
 /* Glossary terms of World 1. They are shown before the terms of unit 3. */
 window.GLOSS_W1 = {
-  be: ["be (am, is, are)","הפועל ״להיות״. בעברית בהווה אין לו מילה, ובאנגלית חייבים אותו כשאין פועל אחר במשפט: I'm tired. She's a teacher. am בא עם I, is עם he, she, it, ו־are עם you, we, they."],
-  aux: ["קרון עזר (do, does)","קרון שבא לעזור כשאין be במשפט: הוא נושא את not בשלילה (I don't know) וקופץ קדימה בשאלה (Do you know?). אין לו כאן משמעות של ״לעשות״."],
+  be: ["be (am, is, are)","הפועל ״להיות״. בעברית בהווה אין לו מילה, ובאנגלית חייבים אותו כשאין פועל אחר במשפט: I'm tired. She's a teacher. am בא עם I,\u200F is עם he, she, it, ו־are עם you, we, they."],
+  aux: ["קרון עזר (do, does, did, have, will…)","מילה שבאה לפני הפועל הראשי כדי לבנות זמן, שאלה ושלילה. בעולם 1 זה do ו־does, כשאין be במשפט: הקרון נושא את not בשלילה (I don't know) וקופץ קדימה בשאלה (Do you know?), ואין לו כאן משמעות של ״לעשות״. אחר כך מצטרפים did, have, will ו־be, ועובדים בדיוק אותו דבר: Did you go? I haven't seen it. She won't come."],
   ps: ["present simple (הווה פשוט)","הפועל לבד, בלי קרונות לפניו: I work, she works. בא להרגלים, לשגרה ולעובדות שנכונות באופן קבוע."],
   s3: ["ה־s של he, she, it","בהווה פשוט, עם he, she, it, או עם אדם אחד או דבר אחד, מוסיפים s לפועל: she works, he goes, it costs. בשאלה ובשלילה ה־s עוברת ל־does, והפועל חוזר לבסיס."],
   short: ["תשובה קצרה","תשובה לשאלת כן או לא, עם הקרון מהשאלה ובלי לחזור על הפועל: Yes, I do. No, she isn't. Yes, I am."],
@@ -1503,7 +1503,7 @@ window.UNITS.push({
   scene: {
     who: "Sarah · your new neighbor",
     intro: "ענה לשרה, השכנה החדשה, כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תשווה.",
-    after: "שים לב לבחירות בתשובות לדוגמה: הפועל לבד לשגרה (I work, I usually start), s עם he ו־she, don't לפני פועל, ו־not אחרי be.",
+    after: "שים לב לבחירות בתשובות לדוגמה: הפועל לבד לשגרה (I work, I usually start), s עם he ו־she,\u200F don't לפני פועל, ו־not אחרי be.",
     q: [
       {e:"Hi! I'm Sarah, I live upstairs. What do you do?", h:"ספר במה אתה עובד.", m:"Nice to meet you, Sarah. I'm a teacher. / I work in education."},
       {e:"Oh, nice! Where do you work?", h:"ספר איפה אתה עובד.", m:"I work at a school near Tel Aviv."},
@@ -1715,7 +1715,7 @@ window.UNITS.push({
       {h:"לאן הרכבת הזאת נוסעת?", e:"Where does this train go?", n:"״לאן״ = Where"}
     ],
     pairs: [
-      {a:["Who do you know?","את מי אתה מכיר?"], b:["Who knows you?","מי מכיר אותך?"], w:"עם do, מי שעושה הוא you, ו־who הוא מי שמכירים. בלי do, who עצמו הוא מי שעושה, והפועל מקבל s."},
+      {a:["Who do you know?","את מי אתה מכיר?"], b:["Who knows you?","מי מכיר אותך?"], w:"עם do, מי שעושה הוא you, ו־who הוא מי שמכירים. בלי do,\u200F who עצמו הוא מי שעושה, והפועל מקבל s."},
       {a:["What do you do?","במה אתה עובד?"], b:["What are you doing?","מה אתה עושה עכשיו?"], w:"הפועל לבד שואל על משהו קבוע, ולכן זו שאלה על עבודה. be + ing שואל על הרגע הזה."},
       {a:["How much time?","כמה זמן?"], b:["How many hours?","כמה שעות?"], w:"much עם דברים שלא סופרים (time, money, water). many עם דברים שסופרים (hours, kids, languages)."},
       {a:["Where are you from?","מאיפה אתה (במקור)?"], b:["Where do you live?","איפה אתה גר?"], w:"from בלי פועל, ולכן be. live הוא פועל, ולכן do. שתי שאלות שונות: מאיפה באת, ואיפה הבית שלך עכשיו."}
@@ -2658,7 +2658,7 @@ window.UNITS.push({
     {t:"the", h:"אני גר בישראל.", w:"I live in the Israel.", o:["I live in Israel.","I live in the Israel.","I live at Israel."],
      y:"רוב שמות המדינות והערים באים בלי the: in Israel, in London. רק מעטים עם the, כמו the US ו־the UK. at Israel שגוי, כי לפני מדינה או עיר באה in."},
     {t:"the", h:"זה המקום הכי טוב.", w:"It's best place.", o:["It's the best place.","It's best place.","It's a best place."],
-     y:"לפני ״הכי״ (best, biggest, most…) באה the: the best place. יש רק מקום אחד שהוא הכי טוב, ולכן הוא מסוים. a best שגוי. בלי the, It's best place נשמע שבור."}
+     y:"לפני ״הכי״ (best, biggest, most…) באה the: the best place. יש רק מקום אחד שהוא הכי טוב, ולכן הוא מסוים. a best שגוי. בלי the,\u200F It's best place נשמע שבור."}
   ],
   choose: [
     {t:"art", s:"He's ___ doctor.", o:["a","an","the"], y:"התשובה: a. לפני מקצוע באה a, ו־doctor מתחיל בצליל של עיצור. an בא לפני צליל של תנועה, ו־the הייתה אומרת ״הרופא המסוים״."},
@@ -2900,7 +2900,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["Did you like it?","אהבת את זה? (אז, בפעם ההיא)"], b:["Do you like it?","אתה אוהב את זה? (עכשיו, באופן כללי)"], w:"did שואל על חוויה שהייתה ונגמרה. do שואל על טעם קבוע."},
-      {a:["What happened?","מה קרה?"], b:["What did you do?","מה עשית?"], w:"בלי did, what הוא מי שעושה: מה קרה. עם did, you הוא מי שעושה: מה אתה עשית."},
+      {a:["What happened?","מה קרה?"], b:["What did you do?","מה עשית?"], w:"בלי did,\u200F what הוא מי שעושה: מה קרה. עם did,\u200F you הוא מי שעושה: מה אתה עשית."},
       {a:["Was it good?","זה היה טוב?"], b:["Did it go well?","זה עבר טוב?"], w:"good הוא תיאור, ולכן was. go הוא פועל, ולכן did. שתי השאלות שואלות בערך אותו דבר."},
       {a:["I didn't see him.","לא ראיתי אותו (בפעם מסוימת)."], b:["I haven't seen him.","לא ראיתי אותו (עד עכשיו)."], w:"didn't מדבר על זמן מסוים שנגמר. haven't מסתכל על כל הזמן עד הרגע הזה, ונלמד אותו בעולם 3."}
     ],
@@ -2977,14 +2977,14 @@ window.UNITS.push({
     {t:"pst", s:"She ___ me an hour ago.", o:["called","calls","was call"], y:"התשובה: called. an hour ago (לפני שעה) מסמן עבר, ו־call הוא פועל רגיל, ולכן מוסיפים ed. calls הוא הווה, ו־was call שגוי כי was לא בא לפני פועל רגיל."},
     {t:"pst", s:"They ___ to Haifa in 2020.", o:["moved","move","moving"], y:"התשובה: moved. in 2020 היא שנה בעבר, ו־move פועל רגיל: מוסיפים d (כי הוא נגמר ב־e). move הוא הווה, ו־moving לבד חסר be ולא מתאים לאירוע שנגמר."},
     {t:"pst", s:"I ___ my keys this morning.", o:["lost","losed","lose"], y:"התשובה: lost. הבוקר כבר נגמר, ולכן עבר. lose הוא פועל חריג: lose ← lost. losed לא קיים, ו־lose הוא הווה."},
-    {t:"pst", s:"We ___ at home all day.", o:["were","was","did"], y:"התשובה: were. at home הוא מקום ולא פעולה, ולכן be. עם we, be בעבר הוא were. was מתאים ל־I, he, she, it, ו־did לא בא לפני מקום."},
+    {t:"pst", s:"We ___ at home all day.", o:["were","was","did"], y:"התשובה: were. at home הוא מקום ולא פעולה, ולכן be. עם we,\u200F be בעבר הוא were. was מתאים ל־I, he, she, it, ו־did לא בא לפני מקום."},
     {t:"pstq", s:"___ you see the game last night?", o:["Did","Do","Were"], y:"התשובה: Did. השאלה על אתמול בלילה, ולכן עבר, ו־see הוא פועל, ולכן did קופץ קדימה. Do הוא הווה, ו־Were לא בא לפני פועל רגיל."},
     {t:"pstq", s:"I didn't ___ well last night.", o:["sleep","slept","sleeping"], y:"התשובה: sleep. אחרי didn't הפועל בבסיס, כי did כבר נושא את העבר. slept אחרי didn't זה עבר כפול, ו־sleeping לא בא אחרי didn't."},
     {t:"pstq", s:"Where ___ you go last night?", o:["did","were","do"], y:"התשובה: did. go הוא פועל, last night מסמן עבר, ולכן did אחרי מילת השאלה. were לא בא לפני פועל רגיל, ו־do הוא הווה."},
-    {t:"pstq", s:"___ it expensive?", o:["Was","Did","Were"], y:"התשובה: Was. expensive הוא תיאור, ולכן be, ועם it, be בעבר הוא was. Did לא בא עם תיאור, ו־Were מתאים ל־you, we, they."},
+    {t:"pstq", s:"___ it expensive?", o:["Was","Did","Were"], y:"התשובה: Was. expensive הוא תיאור, ולכן be, ועם it,\u200F be בעבר הוא was. Did לא בא עם תיאור, ו־Were מתאים ל־you, we, they."},
     {t:"pstq", s:"What ___ at the meeting?", o:["happened","did happen","was happen"], y:"התשובה: happened. what הוא מי שעושה (מה קרה), ולכן אין did, והפועל בעבר. did happen נשמע כמו הדגשה מוזרה, ו־was happen שגוי כי was לא בא לפני פועל רגיל."},
     {t:"pstq", s:"She ___ come to the party.", o:["didn't","wasn't","don't"], y:"התשובה: didn't. come הוא פועל, ולכן השלילה בעבר היא didn't, והפועל בבסיס. wasn't בא עם תיאור או מקום, ו־don't הוא הווה ולא מתאים ל־she."},
-    {t:"pstq", s:"___ you at home last night?", o:["Were","Did","Was"], y:"התשובה: Were. at home הוא מקום, ולכן be, ועם you, be בעבר הוא were. Did לא בא לפני מקום, ו־Was מתאים ל־I, he, she, it."}
+    {t:"pstq", s:"___ you at home last night?", o:["Were","Did","Was"], y:"התשובה: Were. at home הוא מקום, ולכן be, ועם you,\u200F be בעבר הוא were. Did לא בא לפני מקום, ו־Was מתאים ל־I, he, she, it."}
   ],
   meaning: [
     {t:"pst", e:"I had a great time.", o:["נהניתי מאוד","הייתה לי שעה טובה","היה לי זמן פנוי"], y:"I had a great time הוא הביטוי הרגיל ל״נהניתי מאוד״. time כאן פירושו ״חוויה״, לא ״שעה״. ״היה לי זמן פנוי״ הוא I had free time."},
@@ -3263,7 +3263,7 @@ window.UNITS.push({
     {t:"pcs", h:"אני עובד בהייטק (זו העבודה הקבועה שלי).", w:"I'm working in high-tech.", o:["I work in high-tech.","I'm working in high-tech.","I am work in high-tech."],
      y:"עבודה קבועה היא עובדה על החיים שלך, ולכן הפועל לבד: I work in high-tech. I'm working in high-tech אינו שגוי, אבל הוא נשמע זמני, כאילו זו עבודה לתקופה. I am work חסר ing ושבור."},
     {t:"pcs", h:"אני חושב שזה רעיון טוב.", w:"I'm thinking it's a good idea.", o:["I think it's a good idea.","I'm thinking it's a good idea.","I am think it's a good idea."],
-     y:"think במובן ״זו הדעה שלי״ הוא מצב, ולכן בלי ing: I think it's a good idea. עם ing, think פירושו ״שוקל, באמצע תהליך״: I'm thinking about it. I'm thinking it's a good idea שומעים לפעמים, אבל הוא נשמע מהסס ולא כמו דעה. I am think שבור."},
+     y:"think במובן ״זו הדעה שלי״ הוא מצב, ולכן בלי ing: I think it's a good idea. עם ing,\u200F think פירושו ״שוקל, באמצע תהליך״: I'm thinking about it. I'm thinking it's a good idea שומעים לפעמים, אבל הוא נשמע מהסס ולא כמו דעה. I am think שבור."},
     {t:"pcs", h:"הוא משחק כדורסל בימי שישי.", w:"He's playing basketball on Fridays.", o:["He plays basketball on Fridays.","He's playing basketball on Fridays.","He play basketball on Fridays."],
      y:"on Fridays (בכל יום שישי) מתאר הרגל, ולכן הפועל לבד, עם s: He plays. He's playing on Fridays נשמע זמני ומוזר, כאילו רק בתקופה הזאת. He play חסר את ה־s של he."},
     {t:"pcs", h:"התיק הזה שלי.", w:"This bag is belonging to me.", o:["This bag belongs to me.","This bag is belonging to me.","This bag belong to me."],
@@ -3272,7 +3272,7 @@ window.UNITS.push({
   choose: [
     {t:"pc", s:"Shh! The baby ___.", o:["is sleeping","sleeps","sleeping"], y:"התשובה: is sleeping. Shh! אומר שזה קורה עכשיו, ולכן be + ing. sleeps מתאר הרגל, ו־sleeping לבד חסר be."},
     {t:"pc", s:"Look! It ___.", o:["is snowing","snows","snowing"], y:"התשובה: is snowing. Look! מסמן שזה קורה עכשיו, ולכן be + ing. snows מתאר משהו שחוזר (It snows in winter), ו־snowing לבד חסר be."},
-    {t:"pc", s:"What ___ you doing?", o:["are","do","is"], y:"התשובה: are. doing עם ing דורש be לפניו, ועם you, be הוא are. do לא בא עם ing, ו־is מתאים ל־he, she, it."},
+    {t:"pc", s:"What ___ you doing?", o:["are","do","is"], y:"התשובה: are. doing עם ing דורש be לפניו, ועם you,\u200F be הוא are. do לא בא עם ing, ו־is מתאים ל־he, she, it."},
     {t:"pc", s:"I'm ___ for my keys.", o:["looking","look","looks"], y:"התשובה: looking. אחרי I'm (be) בא פועל עם ing: I'm looking for. look ו־looks אחרי be שגויים. look for פירושו ״לחפש״."},
     {t:"pc", s:"She ___ coming tonight.", o:["isn't","doesn't","not"], y:"התשובה: isn't. coming עם ing, ולכן השלילה היא not אחרי be: She isn't coming. doesn't לא בא עם ing, ו־not לבד חסר את be."},
     {t:"pc", s:"We ___ for the bus right now.", o:["are waiting","wait","waiting"], y:"התשובה: are waiting. right now מסמן את הרגע הזה, ולכן be + ing. wait לבד מתאר הרגל, ו־waiting לבד חסר be."},
@@ -3567,8 +3567,8 @@ window.UNITS.push({
   choose: [
     {t:"gt", s:"I'm ___ to visit my parents this weekend.", o:["going","go","gonna to"], y:"התשובה: going. המבנה הוא be + going to + פועל: I'm going to visit. go לבד לא מתאים כאן, ו־gonna כבר כולל את to, ולכן gonna to שגוי."},
     {t:"gt", s:"Look at those clouds! It's going to ___.", o:["rain","raining","rains"], y:"התשובה: rain. אחרי going to בא הפועל בבסיס, בלי ing ובלי s. רואים עננים עכשיו, ולכן going to מתאים לתחזית."},
-    {t:"gt", s:"___ you going to apply for the job?", o:["Are","Do","Will"], y:"התשובה: Are. בשאלה עם going to, be קופץ קדימה. Do לא בא עם going to, ו־Will you going to שגוי."},
-    {t:"gt", s:"She ___ going to start a new job.", o:["is","are","will"], y:"התשובה: is. עם she, be הוא is. are מתאים ל־you, we, they, ו־will going to שגוי. going to תמיד צריך be לפניו, שמשתנה לפי מי שעושה."},
+    {t:"gt", s:"___ you going to apply for the job?", o:["Are","Do","Will"], y:"התשובה: Are. בשאלה עם going to,\u200F be קופץ קדימה. Do לא בא עם going to, ו־Will you going to שגוי."},
+    {t:"gt", s:"She ___ going to start a new job.", o:["is","are","will"], y:"התשובה: is. עם she,\u200F be הוא is. are מתאים ל־you, we, they, ו־will going to שגוי. going to תמיד צריך be לפניו, שמשתנה לפי מי שעושה."},
     {t:"gt", s:"I'm not going ___ buy it.", o:["to","for","(בלי מילה)"], y:"התשובה: to. going to הוא ביטוי אחד, ו־to חלק ממנו. for לא מתאים, ובלי to המבנה חסר. בדיבור מהיר זה נשמע gonna."},
     {t:"gt", s:"We're moving ___ two months.", o:["in","after","before"], y:"התשובה: in. ״בעוד חודשיים״ מעכשיו: in two months. after מתאר זמן אחרי אירוע אחר, ו־before two months שגוי."},
     {t:"gt", s:"I'm ___ Dana at six. (כבר קבענו)", o:["meeting","meet","met"], y:"התשובה: meeting. לפגישה שנקבעה: be + ing: I'm meeting Dana at six. I'm meet שגוי, ו־met הוא עבר."},
@@ -4493,7 +4493,7 @@ window.UNITS.push({
   scene: {
     who: "Sam · your first week at work",
     intro: "סאם, עובד ותיק, עוזר לך בשבוע הראשון בעבודה החדשה. ענה כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תעשה את זה שוב.",
-    after: "שים לב לתשובות לדוגמה: Do I have to…? עם do, Can I…? לרשות, Should I…? ו־Who should I…? בלי do, have to + בסיס, ו־must בלי to.",
+    after: "שים לב לתשובות לדוגמה: Do I have to…? עם do,\u200F Can I…? לרשות, Should I…? ו־Who should I…? בלי do,\u200F have to + בסיס, ו־must בלי to.",
     q: [
       {e:"So, do you have any questions about the office?", h:"שאל אם אתה חייב להגיע בשמונה.", m:"Yes. Do I have to come in at eight?"},
       {e:"No, you don't have to. Nine is fine. Anything else?", h:"שאל אם מותר לאכול ליד המחשב.", m:"Can I eat at my desk?"},
@@ -5047,16 +5047,15 @@ window.SCENE = {
 
 window.GLOSS = {
   v3: ["הצורה השלישית (V3)","הצורה של הפועל שבאה אחרי have. בפעלים רגילים היא מסתיימת ב־ed (worked), ולפעלים חריגים יש צורה משלהם (been, seen, written). בספרי דקדוק קוראים לה past participle."],
-  v2: ["הצורה השנייה (V2)","צורת העבר הפשוט: went, saw, worked. היא באה לבד, בלי have."],
+  v2: ["הצורה השנייה (V2)","צורת העבר הפשוט: went, saw, worked. היא באה לבד, בלי have ובלי did: I saw her yesterday. בשאלה ובשלילה did לוקח את העבר, והפועל חוזר לבסיס: Did you see her? I didn't see her."],
   base: ["צורת בסיס","הפועל כמו שהוא מופיע במילון, בלי תוספות: go, eat, work. היא באה אחרי do, does, did, will, can ו־to."],
   pp: ["present perfect","השם בספרים למבנה have + V3, כמו I've been. אצלנו זה ״קרון have״: מתישהו, או מאז, ועד עכשיו."],
-  ppc: ["present perfect continuous","have + been + ing, כמו I've been working. התחיל בעבר ועדיין בתהליך."],
-  ps: ["past simple (עבר פשוט)","I went, I worked, I was. לאירוע שקרה ונגמר בזמן מסוים."],
-  aux: ["קרון עוזר","מילה שעוזרת לפועל הראשי לבטא זמן ומשמעות: have, be, will, do. בשאלה הוא קופץ קדימה, ובשלילה not נכנס מיד אחריו."],
+  ppc: ["present perfect continuous","have + been + ing, כמו I've been working here for three years. משהו שהתחיל בעבר, נמשך עד עכשיו ועדיין בתהליך. מתאים במיוחד עם for ו־since, ולשאלה How long have you been…?"],
+  pst: ["past simple (עבר פשוט)","I went, I worked, I was. לאירוע שקרה ונגמר בזמן מסוים בעבר (yesterday, last week, in 2019, two days ago). שאלה ושלילה בעזרת did: Did you go? I didn't go."],
   chunk: ["גוש","צירוף מילים שדוברי אנגלית אומרים כיחידה אחת, כמו Have you ever…? לומדים אותו שלם, משתמשים בו מיד, ורק אחר כך מבינים איך הוא בנוי."],
   contr: ["קיצור","חיבור של שתי מילים למילה אחת בדיבור: I have ← I've, has not ← hasn't. נשמע טבעי ושוטף יותר, וקל יותר להגות."],
   state: ["פועל מצב","פועל שמתאר מצב ולא פעולה: know, have (במובן יש לי), like, want, be. לא בא עם ing."],
-  shadow: ["Shadowing","שומעים משפט וחוזרים עליו מיד, באותו קצב ובאותה מנגינה. בונה הגייה ושטף."],
+  shadow: ["Shadowing","שומעים משפט וחוזרים עליו בקול מיד, באותו קצב ובאותה מנגינה, כמו צל. לא מתרגמים בראש, רק מחקים. כך בונים הגייה, מנגינה של משפט ושטף, והפה מתרגל לצורות לפני שצריך אותן בשיחה."],
   srs: ["חזרה מרווחת","מה שטעית בו חוזר אליך אחרי יום, ואז אחרי 3 ימים, שבוע ויותר. כל פעם שאתה צודק המרווח גדל. כך הזיכרון נבנה בלי שינון."]
 };
 
@@ -5616,7 +5615,7 @@ window.UNITS.push({
     {t:"beus", h:"אני רגיל לעבוד עד מאוחר.", w:"I'm used to work late.", o:["I'm used to working late.","I'm used to work late.","I used to working late."],
      y:"אחרי be used to בא שם, או פועל עם ing: I'm used to working late. to כאן היא מילת יחס, כמו ״ל…״ לפני שם, ולא חלק מהפועל. I used to working מחבר שני מבנים: בלי am זה ״פעם״."},
     {t:"beus", h:"אני רגיל לחום.", w:"I used to the heat.", o:["I'm used to the heat.","I used to the heat.","I use to the heat."],
-     y:"״רגיל ל…״ צריך be: I'm used to the heat. בלי am, used to פירושו ״פעם הייתי…״, ואז חסר פועל. use to לבד לא קיים במשמעות הזאת."},
+     y:"״רגיל ל…״ צריך be: I'm used to the heat. בלי am,\u200F used to פירושו ״פעם הייתי…״, ואז חסר פועל. use to לבד לא קיים במשמעות הזאת."},
     {t:"beus", h:"אני מתרגל לעבודה החדשה.", w:"I'm using to the new job.", o:["I'm getting used to the new job.","I'm using to the new job.","I'm used to getting the new job."],
      y:"״מתרגל״ הוא get used to, וכאן בתהליך: I'm getting used to the new job. using to לא קיים. האפשרות השלישית אומרת ״אני רגיל לקבל את העבודה״, משמעות אחרת."},
     {t:"beus", h:"תתרגל.", w:"You will used to it.", o:["You'll get used to it.","You will used to it.","You'll use to it."],
@@ -6122,7 +6121,7 @@ window.UNITS.push({
       ]},
       {h:"allow: להרשות, עם to", p:[
         "allow + מי + to + פועל: They don't allow us to park here. רשמי יותר מ־let.",
-        "let בלי to, allow עם to. כל אחד עם הכלל שלו."
+        "let בלי to,\u200F allow עם to. כל אחד עם הכלל שלו."
       ]},
       {h:"Let me או Let's", p:[
         "Let me = תן לי, אני אעשה: Let me pay.",
@@ -6144,7 +6143,7 @@ window.UNITS.push({
     pairs: [
       {a:["My parents let me go.","ההורים שלי הרשו לי ללכת."], b:["My parents made me go.","ההורים שלי הכריחו אותי ללכת."], w:"let: מרשה (אני רציתי). make: מכריח (לא רציתי)."},
       {a:["Let me help.","תן לי לעזור (אני)."], b:["Let's help.","בוא נעזור (ביחד)."], w:"Let me: אני. Let's: אנחנו."},
-      {a:["They let us park here.","הם מרשים לנו לחנות פה."], b:["They allow us to park here.","מותר לנו לחנות פה (רשמי)."], w:"let בלי to, allow עם to."},
+      {a:["They let us park here.","הם מרשים לנו לחנות פה."], b:["They allow us to park here.","מותר לנו לחנות פה (רשמי)."], w:"let בלי to,\u200F allow עם to."},
       {a:["It makes me happy.","זה משמח אותי."], b:["It makes me laugh.","זה מצחיק אותי."], w:"make + מי + תיאור, או + פועל בבסיס."}
     ],
     examples: [
@@ -6238,7 +6237,7 @@ window.UNITS.push({
   scene: {
     who: "Lior · before his vacation",
     intro: "ליאור, קולגה, יוצא מחר לחופשה ומעביר אליך את הלקוח שלו. ענה כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תעשה את זה שוב.",
-    after: "שים לב לתשובות לדוגמה: want + מי + to, ask או tell + מי + to, Let me + בסיס בלי to, ו־make + מי + בסיס.",
+    after: "שים לב לתשובות לדוגמה: want + מי + to,\u200F ask או tell + מי + to,\u200F Let me + בסיס בלי to, ו־make + מי + בסיס.",
     q: [
       {e:"I'm leaving tomorrow. Can you take care of my client while I'm away?", h:"הסכם, ושאל מה הוא רוצה שתעשה.", m:"Sure. What do you want me to do?"},
       {e:"Just answer his emails. And the design team will send you a file.", h:"שאל אם לבקש מהם לשלוח אותו גם אליו.", m:"Should I ask them to send it to you too?"},
@@ -6835,6 +6834,66 @@ window.UNITS.push({
     ]
   }
 });
+
+/* ---- content_gloss.js ---- */
+/* The glossary: the terms of World 0 and of Worlds 2 to 6, and the app's own terms, next to the terms of World 1
+   (GLOSS_W1) and of unit 3 (GLOSS). GLOSS_GROUPS orders the glossary page: the app's terms, then world by world. */
+window.GLOSS_MORE = {
+  train: ["רכבת הפועל","הדימוי של האפליקציה לפועל באנגלית: הפועל הוא הקטר, ולפניו מחברים קרונות (do, have, will, be, can) לפי מה שרוצים להגיד. כל קרון קובע את הצורה של מה שבא אחריו: אחרי do בא בסיס (do you know), אחרי have באה צורה שלישית (have seen), ואחרי be בא ing (is working)."],
+  stars: ["כוכבי שליטה","חמישה שלבים לכל כלי: 1 מזהה, 2 בונה משפט מקוביות, 3 אומר בעצמו, 4 אומר מהר, 5 עצמאי (מבחן בלי רמזים). המטרה היא חמישה כוכבים, כי אז המבנה יוצא בלי לחשוב."],
+  weak: ["נקודות החולשה","הכלים שבהם טעית הכי הרבה ביחס לתשובות הנכונות. אם עוד אין מספיק טעויות, האפליקציה נשענת על החלקים שמבחן האבחון מצא חלשים. אימון נקודות החולשה מתרגל רק אותם, עם יותר תיקון ודיבור."],
+
+  svo: ["סדר המילים: מי + פעולה + מה","באנגלית הסדר קבוע: קודם מי עושה, אחר כך הפעולה, ואז מה או את מי: I like coffee. She needs help. We live in Haifa. בעברית אפשר לשחק עם הסדר (קפה אני אוהב), ובאנגלית כמעט אף פעם. גם כשאין ״מי״ בעברית (״אוהב קפה״), באנגלית חייבים אותו."],
+  adjn: ["תיאור לפני השם","באנגלית התיאור בא לפני השם, הפוך מעברית: a big house (בית גדול), a new phone. התיאור לא משתנה ברבים: two big houses, ולא two bigs houses."],
+  aan: ["a או an","שתיהן ״אחד״, ובעברית אין להן מילה. a באה לפני צליל של עיצור: a car, a university (נשמע ״יוּ״). an באה לפני צליל של תנועה: an apple, an hour (ה־h לא נשמעת). קובע הצליל, לא האות."],
+
+  there: ["there is / there are","״יש״ במובן ״נמצא במקום״: There's a problem. There are two rooms. ״יש לי״ (שלי) הוא I have. לכן There is to me שגוי, ו־I have a park near my house נשמע לא טבעי: There's a park near my house."],
+  article: ["the","the הוא ה״ה״ המיידעת: משהו מסוים שגם השומע יודע על מה מדובר (the car outside, the manager). a הוא אחד, לא מסוים (a car). כשמדברים על דברים באופן כללי, ברבים, לא שמים כלום: I like dogs. Coffee is expensive."],
+  modal: ["קרון משמעות (can, should, must…)","מילה שבאה לפני הפועל ומוסיפה לו משמעות: יכולת (can), עצה (should), חובה (must), אפשרות (might). יש לה צורה אחת לכל מי שעושה (בלי s), ואחריה בא בסיס בלי to: She can swim. You should rest. בשאלה היא קופצת קדימה: Can you help me?"],
+
+  cont: ["ing (הווה מתמשך)","be + פועל עם ing: I'm working. She's talking on the phone. בא למה שקורה עכשיו, למצב זמני, ולתוכנית קרובה (I'm meeting her tomorrow). בלי be זה שבור: I working."],
+  future: ["עתיד: will ו־going to","will: החלטה של הרגע, הבטחה או תחזית: I'll call you back. It'll be fine. going to: תוכנית שכבר קיימת, או משהו שרואים שעומד לקרות: I'm going to visit my parents on Friday. Look at the sky, it's going to rain."],
+  comp: ["השוואה והכי","מילה קצרה מקבלת er ו־the …est: bigger, the biggest. מילה ארוכה מקבלת more ו־the most: more expensive, the most expensive. אחרי השוואה בא than: bigger than my car. חריגים: good, better, the best. bad, worse, the worst."],
+  count: ["סופרים ולא סופרים","שם שאפשר לספור (a car, two cars) מקבל a, רבים, many ו־a few. שם שלא סופרים (water, money, advice, information, furniture) לא מקבל a ולא s, ומקבל much ו־a little. לכן an advice ו־informations שגויים: some advice, a piece of advice."],
+  oblig: ["חובה ועצה: have to, must, should","have to: חובה שבאה מבחוץ, חוק או לו״ז (I have to work on Friday). must: חובה חזקה, לרוב מבפנים או כלל כתוב. should: עצה (You should rest). השלילה הפוכה: don't have to = לא חייב, mustn't = אסור."],
+
+  usedto: ["used to","used to + בסיס: הרגל או מצב בעבר שכבר לא קיים: I used to smoke (פעם עישנתי). be used to + שם או ing: רגיל ל־: I'm used to the heat. get used to: מתרגל ל־. זה שלושה מבנים שונים, למרות שהמילים דומות."],
+  pattern: ["תבנית פועל (want you to, let me…)","יש פעלים שאחריהם בא מי + to + בסיס: I want you to come. She asked me to wait. ויש פעלים שאחריהם בא מי + בסיס בלי to: Let me go. It made me laugh. התבנית שייכת לפועל, ולכן לומדים אותה יחד איתו. אחרי want לא בא that: I want that you come שגוי."],
+  cond: ["משפט תנאי (if)","if + הווה, ואז will: אפשרות אמיתית: If it rains, we'll stay home. if + עבר, ואז would: דמיון, משהו לא סביר עכשיו: If I had more time, I'd travel. בחלק של if בדרך כלל לא שמים will ולא would."],
+  passive: ["סביל (passive)","be + צורה שלישית. משתמשים בו כשמה שקרה לדבר חשוב יותר ממי שעשה: The car was stolen. English is spoken here. The report will be sent tomorrow. אם חשוב גם מי עשה, מוסיפים by: It was built by my grandfather."],
+  relcl: ["משפט זיקה (who, which, that)","מחבר תיאור לשם, כמו ״ש…״ בעברית: the man who lives here, the app that I use, the city where I was born. who לאנשים, which לדברים, that לשניהם. אחרי who או that לא חוזרים על he או it: the man who he lives here שגוי."],
+  connect: ["מילות קישור","מחברות שני רעיונות ומראות את הקשר ביניהם: סיבה (because), תוצאה (so), ניגוד (but, although, however). although מחבר בתוך משפט אחד, ו־However פותח משפט חדש: It was late. However, we stayed."],
+
+  pastperf: ["had + צורה שלישית (past perfect)","העבר של העבר: מה שקרה לפני רגע אחר בעבר. When I arrived, the meeting had already started (הפגישה התחילה לפני שהגעתי). בא גם בדיבור עקיף: She said she had paid."],
+  cond3: ["תנאי על העבר","if + had + צורה שלישית, ואז would have + צורה שלישית: דמיון על עבר שלא קרה. If I had known, I would have called. משמש לחרטה (״אילו ידעתי…״) ולהסבר מה היה קורה. בדיבור: I'd have called."],
+  modalpast: ["ניחוש על העבר: must have, might have","must have + צורה שלישית: כמעט בטוח שקרה (She must have forgotten). might, may או could have: אולי קרה. can't have: בטוח שלא קרה. should have: היה צריך, ולא קרה (I should have called)."],
+  reported: ["דיבור עקיף (reported speech)","מספרים מה מישהו אמר, בלי ציטוט: She said (that) she was tired. אחרי said הזמן בדרך כלל זז צעד אחד אחורה: is ← was, will ← would, has done ← had done. בשאלה: He asked if I was ready, בלי do ובלי סימן שאלה."],
+  indirq: ["שאלה עקיפה","שאלה בתוך משפט מנומס: Can you tell me where the station is? Do you know what time it starts? אחרי הפתיחה הסדר חוזר להיות כמו במשפט רגיל: where the station is, ולא where is the station, ובלי do: what time it starts."],
+  soften: ["ריכוך","מילים שמורידות את הלחץ מבקשה, מביקורת או מאי הסכמה: I was wondering if…, Would you mind…?, maybe, a bit, I'm not sure that… בעברית ישירות היא עניין רגיל, ובאנגלית אותו משפט בלי ריכוך נשמע לא פעם גס."],
+  signpost: ["תמרורים (signposting)","משפטים שמראים לשומע איפה הוא נמצא בדיבור או במצגת: First of all…, Let's move on to…, That brings me to…, To sum up… הם מחזיקים את הקהל איתך, במיוחד כשהאנגלית שלו (או שלך) לא מושלמת."],
+
+  cleft: ["משפט הדגשה (cleft)","בונים את המשפט כך שהחלק החשוב יבלוט בסוף: What I need is time (ולא I need time). It was Dana who fixed it (דווקא דנה). The reason I called is… שימושי במצגת, בוויכוח ובכל פעם שרוצים שמשהו אחד ייזכר."],
+  inversion: ["היפוך (inversion)","מילה שלילית או מגבילה בהתחלה, ואחריה הקרון קופץ קדימה כמו בשאלה: Never have I seen… Not only did we finish early, we… Rarely do we… נשמע רשמי ודרמטי, ולכן מתאים לנאום ולכתיבה. בשיחה רגילה כמעט לא משתמשים בו."],
+  hedging: ["גידור (hedging)","ניסוח זהיר שלא טוען יותר ממה שידוע: It seems that…, This may suggest…, It's likely to…, In my view… זה לא חולשה: באנגלית מקצועית ואקדמית ככה נשמע מי שיודע על מה הוא מדבר."],
+  register: ["רמת שפה (register)","כמה רשמית השפה. ללקוח או במייל רשמי: I would be grateful if you could…, ולחבר: Can you…? בדיבור יומיומי: figure out, put off, ובכתיבה רשמית: determine, postpone. טעות ברמה נשמעת קרה או חצופה, גם כשהדקדוק נכון."],
+  phrasal: ["פועל + מילת כיוון (phrasal verb)","פועל עם מילה כמו up, out, off, on שיחד יוצרים משמעות חדשה: give up (לוותר), find out (לגלות), put off (לדחות), figure out (להבין, לפתור). בדיבור זו הדרך הטבעית לומר הרבה דברים, ולכן לומדים כל אחד כמילה אחת."],
+  colloc: ["צירוף קבוע (collocation)","מילים שפשוט הולכות יחד: make a decision (ולא do a decision), heavy rain (ולא strong rain), highly likely, take a break. אין בזה היגיון שאפשר לנחש: זה מה שדוברי אנגלית אומרים, ולכן לומדים את הצירוף שלם."],
+  idiom: ["ניב (idiom)","ביטוי שהמשמעות שלו לא יוצאת מהמילים: It's a piece of cake (זה קל מאוד), on the same page (מתואמים), break the ice (לשבור את הקרח). בעבודה הם נפוצים מאוד, ובדרך כלל אין להם תרגום מילולי לעברית."],
+
+  hook: ["פתיח (hook)","המשפט הראשון בדיבור, שתופס את תשומת הלב: שאלה (Imagine…, What if…?), מספר מפתיע (One in five…) או סיפור קצר. אחריו אומרים במשפט אחד על מה הדיבור ומה השומע ירוויח."],
+  irony: ["אירוניה והקטנה","אומרים הפוך ממה שמתכוונים, או הרבה פחות: Well, that went well (אחרי כישלון). It's not ideal (כשזה ממש רע). נפוץ מאוד באנגלית, במיוחד הבריטית, ומי שלא מזהה את זה מבין את ההפך."],
+  rebuttal: ["להפריך טיעון (rebuttal)","קודם מכירים בטיעון של הצד השני, ואז עונים עליו: That may be true, but…, I see your point. However… זה נשמע בטוח ומקצועי, בלי תוקפנות, והשומע מוכן יותר להקשיב."]
+};
+window.GLOSS_GROUPS = [
+  ["מונחי האפליקציה", ["train", "stars", "chunk", "srs", "shadow", "weak"]],
+  [0, ["svo", "adjn", "aan"]],
+  [1, ["be", "aux", "base", "s3", "ps", "short", "freq", "wh", "subjq", "contr", "there", "article", "modal"]],
+  [2, ["pst", "v2", "cont", "state", "future", "comp", "count", "oblig"]],
+  [3, ["v3", "pp", "ppc", "usedto", "cond", "pattern", "passive", "relcl", "connect"]],
+  [4, ["modalpast", "cond3", "pastperf", "reported", "indirq", "soften", "signpost"]],
+  [5, ["cleft", "inversion", "hedging", "register", "phrasal", "colloc", "idiom"]],
+  [6, ["hook", "irony", "rebuttal"]]
+];
 
 /* ---- content_u4a.js ---- */
 /* World 4, unit 1: regrets. should have / shouldn't have / could have + V3; the third conditional (If I had known, I would have…), I wish I had…, If only… */
@@ -7648,7 +7707,7 @@ window.UNITS.push({
     {t:"rep", h:"הוא אמר שהוא יתקשר.", w:"He said that he will call.", o:["He said he would call.","He said that he will call.","He said he calls."],
      y:"כשמוסרים בעבר (said), will זז אחורה ל־would: He said he would call. בדיבור שומעים לפעמים will כשהשיחה עוד לא התקיימה, אבל would הוא הבחירה הנכונה והבטוחה. he calls הופך את זה להרגל."},
     {t:"rep", h:"הלקוח אמר שהוא כבר שילם.", w:"The client said he has already paid.", o:["The client said he had already paid.","The client said he has already paid.","The client said he already pays."],
-     y:"משהו שקרה לפני שהוא דיבר: had + צורה שלישית: he had already paid. אחרי said, has paid זז אחורה ל־had paid. already pays הופך את זה להרגל בהווה."},
+     y:"משהו שקרה לפני שהוא דיבר: had + צורה שלישית: he had already paid. אחרי said,\u200F has paid זז אחורה ל־had paid. already pays הופך את זה להרגל בהווה."},
     {t:"rep", h:"היא אמרה שהיא לא יכולה לבוא.", w:"She said she can't to come.", o:["She said she couldn't come.","She said she can't to come.","She said she doesn't can come."],
      y:"can זז אחורה ל־could: She said she couldn't come. אחרי can ו־could אין to. doesn't can לא קיים: can לא מקבל do. כך מוסרים דברים בלי לצטט מילה במילה."},
     {t:"rep", h:"הם אמרו לנו שהטיסה מתעכבת.", w:"They told to us the flight was delayed.", o:["They told us the flight was delayed.","They told to us the flight was delayed.","They said us the flight was delayed."],
@@ -7670,7 +7729,7 @@ window.UNITS.push({
   ],
   choose: [
     {t:"rep", s:"She ___ me she was busy.", o:["told","said","say"], y:"התשובה: told. עם מי (me) אחרי הפועל: tell. said me שגוי, ו־say בהווה לא מתאים לסיפור בעבר. בעברית ״אמר״ ו״אמר לי״ הם אותו פועל."},
-    {t:"rep", s:"He said he ___ call me later.", o:["would","will to","is"], y:"התשובה: would. אחרי said, will זז ל־would. will to ו־is call שגויים. כך מוסרים דברים בלי לצטט מילה במילה."},
+    {t:"rep", s:"He said he ___ call me later.", o:["would","will to","is"], y:"התשובה: would. אחרי said,\u200F will זז ל־would. will to ו־is call שגויים. כך מוסרים דברים בלי לצטט מילה במילה."},
     {t:"rep", s:"They said they ___ come.", o:["couldn't","can't to","don't can"], y:"התשובה: couldn't. can זז אחורה ל־could. can't to ו־don't can שגויים. כך מוסרים דברים בלי לצטט מילה במילה."},
     {t:"rep", s:"The client said he had already ___.", o:["paid","pay","pays"], y:"התשובה: paid. had + צורה שלישית: משהו שקרה לפני שהוא דיבר. כך מוסרים דברים בלי לצטט מילה במילה. אחרי said הזמן זז צעד אחורה."},
     {t:"rep", s:"She ___ that the server was down.", o:["explained","explained me","told"], y:"התשובה: explained. explain + that. explained to me that אפשר, אבל explained me שגוי. told צריך מי אחריו."},
@@ -11851,7 +11910,16 @@ window.LISTEN = [
   {lv:6, t:"סיפור", lines:[{w:"A",e:"So there I was, giving a talk to two hundred people, when I realized I'd left my notes on the train. Long story short, I made it up as I went along, and it was the best talk I've ever given.",h:"אז הנה אני, מרצה מול מאתיים איש, כשאני קולט ששכחתי את הדפים ברכבת. בקיצור, אלתרתי תוך כדי, וזו הייתה ההרצאה הכי טובה שנתתי אי פעם."}], q:"איך נגמר הסיפור?", o:["הוא אלתר, וזו הייתה ההרצאה הכי טובה שלו","הוא ביטל את ההרצאה","הוא חזר לרכבת"], y:"Long story short (בקיצור) מקפיץ לסוף. I made it up as I went along: אלתרתי תוך כדי. I'd left (had + V3): קרה עוד לפני הרגע שבסיפור."},
   {lv:6, t:"אירוניה", lines:[{w:"A",e:"The client cancelled the project, the printer's broken, and it's raining.",h:"הלקוח ביטל את הפרויקט, המדפסת שבורה, ויורד גשם."},{w:"B",e:"Well, at least it can't get any worse.",h:"נו, לפחות זה לא יכול להיות גרוע יותר."},{w:"A",e:"Famous last words.",h:"מילים מפורסמות (שתכף יתבררו כטעות)."}], q:"מה הדובר הראשון רומז בסוף?", o:["שזה עוד עלול להחמיר","שהכול יסתדר","שהוא מצטט מישהו מפורסם"], y:"Famous last words נאמר בהומור אחרי משפט בטוח מדי: ״רק תגיד את זה, ותראה שיהיה גרוע יותר״."},
   {lv:6, t:"דיבייט", lines:[{w:"A",e:"Remote work kills creativity.",h:"עבודה מרחוק הורגת יצירתיות."},{w:"B",e:"With all due respect, that's a false choice. The question isn't office or home; it's how we design the time we spend together.",h:"עם כל הכבוד, זו בחירה מדומה. השאלה היא לא משרד או בית, אלא איך אנחנו מתכננים את הזמן שאנחנו מבלים יחד."}], q:"מה הטענה של הדובר השני?", o:["השאלה האמיתית היא איך מתכננים את הזמן המשותף","עבודה מהמשרד תמיד עדיפה","עבודה מרחוק הורגת יצירתיות"], y:"that's a false choice פירושו ״אתה מציג שתי אפשרויות, אבל זו לא הבחירה האמיתית״. The question isn't X; it's Y מגדיר מחדש את הוויכוח."},
-  {lv:6, t:"פתיחת הרצאה", lines:[{w:"A",e:"Raise your hand if you've ever said yes to something you didn't want to do. Keep it up if you did it this week. Right. That's what we're talking about today.",h:"הרימו יד אם אי פעם אמרתם כן למשהו שלא רציתם לעשות. תשאירו אותה למעלה אם זה קרה השבוע. בדיוק. על זה נדבר היום."}], q:"על מה ההרצאה?", o:["על להגיד כן כשלא רוצים","על הרמת ידיים","על תכנון השבוע"], y:"Raise your hand if… היא פתיחה שמכניסה את הקהל לנושא. That's what we're talking about today מכריז על הנושא: לומר כן לדברים שלא רוצים לעשות."}
+  {lv:6, t:"פתיחת הרצאה", lines:[{w:"A",e:"Raise your hand if you've ever said yes to something you didn't want to do. Keep it up if you did it this week. Right. That's what we're talking about today.",h:"הרימו יד אם אי פעם אמרתם כן למשהו שלא רציתם לעשות. תשאירו אותה למעלה אם זה קרה השבוע. בדיוק. על זה נדבר היום."}], q:"על מה ההרצאה?", o:["על להגיד כן כשלא רוצים","על הרמת ידיים","על תכנון השבוע"], y:"Raise your hand if… היא פתיחה שמכניסה את הקהל לנושא. That's what we're talking about today מכריז על הנושא: לומר כן לדברים שלא רוצים לעשות."},
+  /* added later: kept at the end, because listening progress is saved by position */
+  {lv:1, t:"במלון", lines:[{w:"A",e:"Good evening. Do you have a reservation?",h:"ערב טוב. יש לך הזמנה?"},{w:"B",e:"Yes, I do. The name is Cohen.",h:"כן. השם הוא כהן."},{w:"A",e:"Thank you, Mr. Cohen. You're in room 214. Breakfast is from seven to ten.",h:"תודה, מר כהן. אתה בחדר 214. ארוחת הבוקר משבע עד עשר."}], q:"מתי ארוחת הבוקר?", o:["משבע עד עשר","משמונה עד עשר","משבע עד אחת עשרה"], y:"Breakfast is from seven to ten: ארוחת הבוקר משבע עד עשר. from… to… פירושו ״מ… עד…״. את מספר החדר 214 אומרים בדרך כלל two fourteen."},
+  {lv:1, t:"במונית", lines:[{w:"A",e:"Where to?",h:"לאן?"},{w:"B",e:"To the Hilton hotel, please. How long does it take?",h:"למלון הילטון, בבקשה. כמה זמן זה לוקח?"},{w:"A",e:"About fifteen minutes. There's no traffic today.",h:"בערך רבע שעה. אין היום פקקים."}], q:"כמה זמן הנסיעה?", o:["בערך רבע שעה","בערך חמישים דקות","שעה"], y:"About fifteen minutes: בערך חמש עשרה דקות. fifteen (15) ו־fifty (50) נשמעים דומים, וההבדל בהטעמה: ב־fifteen היא בסוף (fif־TEEN), וב־fifty בהתחלה (FIF־ty)."},
+  {lv:1, t:"במסעדה", lines:[{w:"A",e:"Are you ready to order?",h:"אתה מוכן להזמין?"},{w:"B",e:"Yes. I'll have the chicken salad, please. And a glass of water.",h:"כן. אני אקח את סלט העוף, בבקשה. וכוס מים."},{w:"A",e:"Anything else?",h:"עוד משהו?"},{w:"B",e:"No, that's all, thanks.",h:"לא, זה הכול, תודה."}], q:"מה הוא הזמין?", o:["סלט עוף וכוס מים","סלט עוף וכוס יין","מרק עוף ומים"], y:"I'll have the chicken salad: אני אקח את סלט העוף. a glass of water: כוס מים. I'll have… היא הדרך הרגילה להזמין במסעדה, ו־That's all פירושו ״זה הכול״."},
+  {lv:1, t:"לשאול דרך", lines:[{w:"A",e:"Excuse me, where's the train station?",h:"סליחה, איפה תחנת הרכבת?"},{w:"B",e:"Go straight and turn left at the bank. It's next to the supermarket.",h:"לך ישר ופנה שמאלה ליד הבנק. היא ליד הסופרמרקט."},{w:"A",e:"Is it far?",h:"זה רחוק?"},{w:"B",e:"No, it's about five minutes on foot.",h:"לא, בערך חמש דקות ברגל."}], q:"איפה התחנה?", o:["ליד הסופרמרקט, אחרי פנייה שמאלה בבנק","מול הבנק, אחרי פנייה ימינה","רחוק, וצריך מונית"], y:"turn left at the bank: לפנות שמאלה ליד הבנק. next to the supermarket: ליד הסופרמרקט. on foot פירושו ״ברגל״: חמש דקות הליכה, לא רחוק."},
+  {lv:2, t:"אצל הרופא", lines:[{w:"A",e:"So, what's the problem?",h:"אז מה הבעיה?"},{w:"B",e:"I have a bad headache. It started yesterday, and I couldn't sleep.",h:"יש לי כאב ראש חזק. זה התחיל אתמול, ולא הצלחתי לישון."},{w:"A",e:"Okay. Take this twice a day, after meals, and drink a lot of water.",h:"בסדר. קח את זה פעמיים ביום, אחרי הארוחות, ותשתה הרבה מים."}], q:"איך לוקחים את התרופה?", o:["פעמיים ביום, אחרי האוכל","פעם ביום, לפני האוכל","שלוש פעמים ביום"], y:"twice a day: פעמיים ביום. after meals: אחרי הארוחות. I couldn't sleep: לא הצלחתי לישון, כי couldn't הוא can בעבר."},
+  {lv:2, t:"דירה להשכרה", lines:[{w:"A",e:"Hi, I'm calling about the apartment. Is it still available?",h:"היי, אני מתקשר בקשר לדירה. היא עדיין פנויה?"},{w:"B",e:"Yes, it is. It has two bedrooms and a small balcony.",h:"כן. יש בה שני חדרי שינה ומרפסת קטנה."},{w:"A",e:"Great. How much is the rent?",h:"מעולה. כמה שכר הדירה?"},{w:"B",e:"Four thousand a month, and it's available from March.",h:"ארבעת אלפים לחודש, והיא פנויה ממרץ."}], q:"ממתי הדירה פנויה?", o:["ממרץ","ממאי","מעכשיו"], y:"it's available from March: היא פנויה ממרץ. Is it still available? פירושו ״היא עדיין פנויה?״. a month פירושו ״לחודש״: ארבעת אלפים לחודש."},
+  {lv:2, t:"בשדה התעופה", lines:[{w:"A",e:"Attention, please. Flight 315 to London is now boarding at gate 12. Passengers in rows 20 to 35, please go to the gate now.",h:"תשומת לבכם, בבקשה. טיסה 315 ללונדון עולה עכשיו למטוס בשער 12. נוסעים בשורות 20 עד 35, נא לגשת לשער עכשיו."}], q:"לאיזה שער צריך ללכת?", o:["שער 12","שער 20","שער 35"], y:"is now boarding at gate 12: העלייה למטוס עכשיו, בשער 12. rows 20 to 35 הן השורות במטוס, לא שערים. את מספר הטיסה 315 אומרים three fifteen."},
+  {lv:2, t:"חבר מתקשר", lines:[{w:"A",e:"Hey, what are you doing?",h:"היי, מה אתה עושה?"},{w:"B",e:"I'm cooking dinner. Why?",h:"אני מבשל ארוחת ערב. למה?"},{w:"A",e:"Do you want to watch the game with us later?",h:"אתה רוצה לראות איתנו את המשחק אחר כך?"},{w:"B",e:"Sure, but I can't come before nine. I have to put the kids to bed.",h:"בטח, אבל אני לא יכול לבוא לפני תשע. אני חייב להשכיב את הילדים לישון."}], q:"למה הוא לא יכול לבוא לפני תשע?", o:["הוא צריך להשכיב את הילדים לישון","הוא מבשל ארוחת ערב","הוא עובד עד תשע"], y:"I have to put the kids to bed: אני חייב להשכיב את הילדים לישון, וזו הסיבה. I'm cooking dinner מתאר מה הוא עושה עכשיו, לא למה הוא יגיע מאוחר."}
 ];
 
 window.FAST = [
@@ -11990,7 +12058,7 @@ window.WORLDS = [
 const UNITS=window.UNITS.slice().sort((a,b)=>a.world-b.world||a.order-b.order);
 const UM={},TM={},TU={};UNITS.forEach(u=>{UM[u.id]=u;u.tools.forEach(t=>{TM[t.id]=t;TU[t.id]=u.id})});
 const T=UNITS.reduce((a,u)=>a.concat(u.tools),[]);
-const V3=window.V3,GL=Object.assign({},window.GLOSS_W1||{},window.GLOSS||{}),MIS=window.MISSIONS||{};
+const V3=window.V3,GL=Object.assign({},window.GLOSS_W1||{},window.GLOSS||{},window.GLOSS_MORE||{}),MIS=window.MISSIONS||{};
 const LEGACY=(UNITS.find(u=>u.legacy)||{}).id;
 const CTX=Object.assign({},...UNITS.map(u=>u.ctx||{}));
 const unitOf=id=>UM[TU[id]]||null;
@@ -11999,7 +12067,26 @@ const $=s=>document.querySelector(s);
 const view=$('#view');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LAT=/[A-Za-z][A-Za-z0-9'’\-+=\/,.?!… ]*[A-Za-z0-9'’?!…]|[A-Za-z]/g;
-function fmt(t){t=String(t??'');let out='',last=0;t.replace(LAT,(m,off)=>{out+=esc(t.slice(last,off))+'<bdi class="en" dir="ltr">'+esc(m)+'</bdi>';last=off+m.length;return m});return out+esc(t.slice(last))}
+/* Hebrew text with English inside: every English run becomes a left-to-right island. A run of a few English sentences
+   stays one island (a list of examples reads best that way), but it is cut where a period really closes a Hebrew
+   sentence: the next word starts small ("התשובה: went. yesterday הוא…"), the run starts right after a Hebrew word or
+   its first sentence is one word ("ולכן Is. Does לא בא…", "התשובה: are. The kids…"), or the run goes straight on into
+   Hebrew ("She's. She are שגוי…"). As one island, the words would show up next to the wrong Hebrew sentence. A period
+   goes outside the island (the end of the Hebrew sentence); ? ! and … stay inside. A comma that ends a Hebrew clause
+   carries U+200F in the content. */
+const enI=m=>'<bdi class="en" dir="ltr">'+esc(m)+'</bdi>';
+const ABBR=/(?:^|[\s(])(?:Mr|Mrs|Ms|Dr|St|vs|etc|e\.g|i\.e|a\.m|p\.m)$/i;
+const SOLO=/^(?:Yes|No|Sure|OK|Okay|Well|Oh|Hi|Hello|Hey|Thanks|Sorry|Right|Great|Really|Wow|Please|Exactly|Absolutely|Maybe|Fine|Perfect|Seriously|Congratulations)$/;
+const HEB=/[\u0590-\u05FF]/;
+function enSplit(m,pre,post){const re=/([.?!…]+) +(?=[A-Za-z])/g,bs=[];let x;
+ while((x=re.exec(m)))if(!ABBR.test(m.slice(0,x.index)))bs.push([x.index,x[0],x[1]]);
+ if(!bs.length)return enI(m);
+ const heB=/[\u0590-\u05FF]\s*$/.test(pre),heA=/^\s*[\u0590-\u05FF]/.test(post);
+ let out='',a=0;bs.forEach((b,i)=>{const nx=m[b[0]+b[1].length],w=m.slice(0,b[0]);
+  const cut=/[a-z]/.test(nx)||(i===0&&(heB||(!/ /.test(w)&&!SOLO.test(w))))||(i===bs.length-1&&heA);if(!cut)return;
+  const left=m.slice(a,b[0]);out+=/^\.+$/.test(b[2])?enI(left)+esc(b[1]):enI(left+b[2])+' ';a=b[0]+b[1].length});
+ return out+enI(m.slice(a))}
+function fmt(t){t=String(t??'');const he=HEB.test(t);let out='',last=0;t.replace(LAT,(m,off)=>{out+=esc(t.slice(last,off))+(he?enSplit(m,t.slice(Math.max(0,off-3),off),t.slice(off+m.length,off+m.length+3)):enI(m));last=off+m.length;return m});return out+esc(t.slice(last))}
 const SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
 const IC={home:SV+'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',map:SV+'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',book:SV+'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>',target:SV+'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',chat:SV+'<path d="M4 5h16v11H9l-5 4z"/></svg>',chart:SV+'<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></svg>',vol:SV+'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>',mic:SV+'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -12037,6 +12124,21 @@ function activeTools(){const c=curUnit(),w={};
  UNITS.forEach(u=>{const on=u!==c&&started(u);u.tools.forEach(t=>{const s=stars(t.id);
   if(u===c)w[t.id]=Math.max(2,(6-s)*3);else if(on)w[t.id]=Math.max(1,6-s)})});
  return w}
+/* Weak spots, for the weak-spot practice. First: the tools with the most mistakes relative to the correct answers
+   (a tool with 3 mistakes out of 5 answers is weaker than one with 10 mistakes out of 120). Then, when there are
+   not enough mistakes yet: the parts of the sentence the placement test found weak, mapped to the tools that teach
+   them, only in worlds the learner has reached. Last: the tools with the fewest stars in the units in play. */
+const PLACE_TOOLS={be:['be1','beq'],train:['ps','pst','pc','pcs','gt','wil','ever','past','dur','just','yet'],q:['beq','psn','doq','whq','pstq','repq'],frame:['svo','adjn'],starter:['thr'],noun:['art','the','qty','mm'],modal:['can','canr','must','shd','mh','mgh'],pattern:['wantto','letmake'],connect:['rel','conn'],prag:['canr','pol','sft','polite']};
+function weakTools(n=3){const c=curUnit(),act=activeTools(),out=[],why={};
+ const okAns=id=>{const t=P.tools[id]||{};return (t.rec||0)+(t.build||0)+(t.say||0)+(t.fast||0)};
+ const reach=id=>{const u=unitOf(id);return !!u&&(act[id]||u.world<=c.world)};
+ Object.keys(TM).filter(id=>reach(id)&&(P.err[id]||0)>0).map(id=>{const e=P.err[id];return [id,e*(e+1)/(e+okAns(id)+4)]}).sort((a,b)=>b[1]-a[1]).slice(0,n).forEach(([id])=>{out.push(id);why[id]='err'});
+ const pa=P.place&&P.place.parts;
+ if(out.length<n&&pa){const parts=Object.keys(pa).filter(p=>pa[p][0]<pa[p][1]&&PLACE_TOOLS[p]).sort((a,b)=>pa[a][0]/pa[a][1]-pa[b][0]/pa[b][1]);
+  const lists=parts.map(p=>PLACE_TOOLS[p].filter(id=>TM[id]&&reach(id)&&!out.includes(id)).sort((a,b)=>stars(a)-stars(b)||unitOf(a).world-unitOf(b).world));
+  for(let r=0;out.length<n&&r<12;r++)lists.forEach(l=>{const id=l.find(x=>!out.includes(x));if(id&&out.length<n){out.push(id);why[id]='place'}})}
+ if(out.length<n)Object.keys(act).filter(id=>TM[id]&&!out.includes(id)).sort((a,b)=>stars(a)-stars(b)||act[b]-act[a]).slice(0,n-out.length).forEach(id=>{out.push(id);why[id]='stars'});
+ return {ids:out,why,src:out.length?why[out[0]]:'stars'}}
 
 
 /* ---------- language helpers ---------- */
@@ -12903,6 +13005,7 @@ const QUESTS={
  mixed:{t:'סיים אימון מעורב',n:1,v:d=>(d.sess.mixed||0)+(d.sess.quick||0)},
  shadow:{t:'סיים סבב ״הקשב וחזור״',n:1,v:d=>d.sess.shadow||0},
  tool:{t:'סיים סבב ״תרגל כלי״',n:1,v:d=>d.sess.tool||0},
+ weak:{t:'סיים אימון נקודות חולשה',n:1,v:d=>d.sess.weak||0},
  review:{t:'סיים את כל החזרה של היום',n:1,v:d=>d.clear?1:0},
  mine:{t:'בנה משפט אחד ב״המשפט שלי״',n:1,v:d=>d.mine},
  trans:{t:'סיים סבב במכונת ההמרה',n:1,v:d=>d.sess.trans||0},
@@ -12910,7 +13013,7 @@ const QUESTS={
  listen:{t:'האזן לשיחה וענה נכון',n:1,v:d=>d.sess.listen||0}
 };
 function pickQuests(day){const r=seeded('fq'+day);const pick=a=>a[Math.floor(r()*a.length)];
- const c=['speed','mixed','shadow','tool','trap5','tiles4','trans','sixty','listen'];if(dueKeys().length)c.push('review','review');if(AIKEY)c.push('mine');
+ const c=['speed','mixed','shadow','tool','trap5','tiles4','trans','sixty','listen'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
  return [pick(['correct15','correct15','correct25']),pick(['spoken5','spoken10','speak3']),pick(c)]}
 function blankDaily(d){return {d,correct:0,spoken:0,mine:0,sess:{},types:{},q:pickQuests(d),done:{},all:0,clear:0}}
 function rollDay(){const t=today();if(!P.daily||P.daily.d!==t)P.daily=blankDaily(t);
@@ -13015,7 +13118,8 @@ function placeDone(){PL.stage='cando'}
 function placeLevel(scores){let best=-1;for(const k in scores)if(scores[k]>=3&&+k>best)best=+k;return best}
 function speakLevel(c){let best=-1;for(let i=0;i<CANDO.length;i++){const a=c[i];if(a==null||a===0)break;if(a===2)best=i;else break}return best}
 const lvName=i=>i<0?'מתחת ל־A1':PL_LV[i];
-function placeFinish(){const g=placeLevel(PL.scores),s=speakLevel(PL.cando);const base=Math.min(g,s);const world=Math.max(0,Math.min(6,base+2));
+/* 0 or 1 right out of 4 at A1 means the basics are not there yet: World 0 (sounds, the 100 words, the first sentence) comes first. */
+function placeFinish(){const g=placeLevel(PL.scores),s=speakLevel(PL.cando);const base=Math.min(g,s);const zero=PL.scores[0]!==undefined&&PL.scores[0]<=1;const world=zero?0:Math.max(0,Math.min(6,base+2));
  const parts={};PL.ans.forEach(a=>{const p=PLB[a.i].p;parts[p]=parts[p]||[0,0];parts[p][1]++;if(a.ok)parts[p][0]++});
  P.place={t:Date.now(),g,s,world,parts,n:PL.ans.length,scores:PL.scores,wrong:PL.ans.filter(a=>!a.ok).map(a=>({i:a.i,a:a.a}))};
  const fu=UNITS.find(u=>u.world>=world);if(fu)P.cu=fu.id;
@@ -13039,7 +13143,7 @@ function placeResHTML(r){if(!r)return '';const W=window.WORLDS[r.world];const ga
  const where=here.length?(here.length===1?'בעולם הזה כבר פתוחה יחידה, ״'+here[0].title+'״, והיא מחכה לך במסך הבית.':'בעולם הזה כבר פתוחות '+here.length+' יחידות, והראשונה, ״'+here[0].title+'״, מחכה לך במסך הבית.'):near?'היחידות של העולם שלך עוד בבנייה. בינתיים היחידה הקרובה, ״'+near.title+'״ (עולם '+near.world+'), מחכה לך במסך הבית.':'היחידות של העולם שלך עוד בבנייה. בינתיים היחידות הפתוחות יהיו לך חזרה וביסוס.';
  return `<section class="band"><div class="kicker">מבחן אבחון · תוצאות</div><h1>העולם שלך: ${W.n} · ${esc(W.t)}</h1><p class="lead">${esc(W.story)}</p>
  <div class="grid2">${statBox(lvName(r.g),'זיהוי והשלמה')}${statBox(lvName(r.s),'דיבור (ההערכה שלך)')}</div>
- <div class="card"><h3>איך נקבע העולם</h3><p style="margin:0">העולם נקבע לפי החלש מבין השניים, ומתחיל ברמה שאחריו: שם צריך לעבוד עכשיו. ${where}</p>${gap>0?'<p style="margin:8px 0 0">הזיהוי שלך גבוה מהדיבור. זה בדיוק הפער שהאפליקציה בנויה לסגור: התרגול מעביר מבנים מ״מזהה״ ל״אומר״, עד שהם יוצאים לבד.</p>':''}</div>
+ <div class="card"><h3>איך נקבע העולם</h3><p style="margin:0">${r.world===0?'ברמת A1 ענית נכון על '+((r.scores||{})[0]||0)+' מתוך 4. לכן כדאי להתחיל מעולם 0: הצלילים של האנגלית, 100 המילים הכי שימושיות, והמשפט הראשון שלך. זה בסיס קצר, ואחריו עולם 1 כבר ירגיש טבעי. אפשר לעבור לעולם 1 בכל רגע מהמפה.':'העולם נקבע לפי החלש מבין השניים, ומתחיל ברמה שאחריו: שם צריך לעבוד עכשיו. '+where}</p>${gap>0?'<p style="margin:8px 0 0">הזיהוי שלך גבוה מהדיבור. זה בדיוק הפער שהאפליקציה בנויה לסגור: התרגול מעביר מבנים מ״מזהה״ ל״אומר״, עד שהם יוצאים לבד.</p>':''}</div>
  <div class="card"><h3>לפי חלקי המשפט</h3>${parts.map(([p,ok,n],i)=>`<div style="margin:6px 0"><div class="row" style="justify-content:space-between"><span>${esc(PARTS[p]||p)}${i<2&&ok<n?' · לחזק':''}</span><span class="mut small">${ok}/${n}</span></div><div class="bar"><i style="width:${Math.round(100*ok/n)}%;background:${ok/n<0.6?'var(--coral)':'var(--teal)'}"></i></div></div>`).join('')}</div>
  ${r.wrong.length?`<h2 style="margin-top:20px">הטעויות, עם ההסבר המלא</h2>${r.wrong.map(w=>{const x=PLB[w.i];if(!x)return '';const full=/___/.test(x.s)?x.s.replace('___',x.o[0]):x.o[0];return `<div class="card"><div class="mut small"><span class="en">${x.lv}</span> · ${esc(PARTS[x.p]||'')}</div><div class="q ${/[֐-׿]/.test(x.s)&&!/___/.test(x.s)?'':'ltr'}" style="font-size:18px">${esc(x.s)}</div><p class="small" style="margin:0">ענית: <bdi dir="ltr" style="color:var(--red)">${esc(w.a||'לא יודע')}</bdi></p><div class="row" style="margin-top:6px">${playBtn(full)}<div class="ltr" style="flex:1;color:var(--teal)">${esc(full)}</div></div><p style="margin-top:8px">${fmt(x.y)}</p></div>`}).join('')}`:'<div class="card"><p style="margin:0">לא טעית באף שאלה.</p></div>'}
  <p class="mut small">זו הערכה של הרמה שלך, ולא תעודה רשמית. כדאי לחזור על המבחן פעם בחודש ולראות את ההתקדמות.</p>
@@ -13090,17 +13194,23 @@ function build(mode,tool){let keys=[];const act=activeTools(),AS=new Set(Object.
  else if(XMODE[mode]){const [ty,n]=XMODE[mode];keys=pick(pool(ty,tool||AS),n);
   /* not enough in the current unit (a unit without that game): take from the units up to the next world */
   if(keys.length<n&&!tool){const lim=curUnit().world+1;const more=pool(ty,null).filter(k=>{const it=mk(k);if(!it)return false;const u=unitOf(it.t);return !keys.includes(k)&&(!u||u.world<=lim)});keys=keys.concat(pick(more,n-keys.length))}}
+ else if(mode==='weak'){/* the weak spots: their mistakes from the review first, then new items, weighted toward the weakest tool and toward producing (fix, build, say) */
+  const wk=weakTools().ids,WS=new Set(wk);keys=pick(dueKeys().filter(k=>{const it=mk(k);return it&&WS.has(it.t)}),4);
+  const tw={};wk.forEach((id,i)=>tw[id]=wk.length-i+1);
+  fill(keys,12,{meaning:1,choose:3,trap:3,tiles:3,speak:3,trans:1},tw)}
  else{const n=mode==='quick'?6:15;if(!tool)keys=pick(dueKeys(),mode==='quick'?2:4);
   const acc=accuracy();const W=acc>=.85?{meaning:1,choose:2,tiles:2,trap:3,speak:4,v3:1}:(acc<=.6&&P.answers>=10)?{meaning:3,choose:3,tiles:3,trap:2,speak:1,v3:2}:{meaning:2,choose:3,tiles:3,trap:3,speak:3,v3:1};
   Object.assign(W,{time:1,chunk:1,dict:HAS_TTS?1:0,trans:2,real:tool?0:1});
   if(!v3on)W.v3=0;
-  const tw=tool?{[tool]:1}:act;
-  const used=new Set(keys);let g=0;
-  while(keys.length<n&&g++<600){const ty=wpick(W);const tl=wpick(tw);const pl=pool(ty,ty==='v3'?null:tl).filter(k=>!used.has(k)&&(g>300||!RECENT.includes(k)));if(!pl.length)continue;const k=pl[Math.floor(Math.random()*pl.length)];used.add(k);keys.push(k)}}
+  fill(keys,n,W,tool?{[tool]:1}:act)}
  let items=keys.map(mk).filter(Boolean);
  if(mode==='shadow')items.forEach(it=>it.type='shadow');
  if(tool)items.forEach(it=>{if(it.type==='trans')it.t=tool});
- return mode==='review'||mode==='mixed'||mode==='quick'||mode==='tool'?spread(items):items}
+ return ['review','mixed','quick','tool','weak'].includes(mode)?spread(items):items}
+/* adds n-keys.length new keys: an item type by the weights W, a tool by the weights tw, avoiding the last sessions' items when it can */
+function fill(keys,n,W,tw){const used=new Set(keys);let g=0;
+ while(keys.length<n&&g++<600){const ty=wpick(W);const tl=wpick(tw);const pl=pool(ty,ty==='v3'?null:tl).filter(k=>!used.has(k)&&(g>300||!RECENT.includes(k)));if(!pl.length)continue;const k=pl[Math.floor(Math.random()*pl.length)];used.add(k);keys.push(k)}
+ return keys}
 /* the lab's game modes: mode → [item type, items in a round] */
 const XMODE={timeline:['time',12],chunks:['chunk',12],dict:['dict',8],trans:['trans',10],real:['real',10],words:['word',15]};
 let S=null;
@@ -13304,7 +13414,7 @@ function vListenItem(i){const x=window.LISTEN[i];if(!x)return vListen();if(!LST|
  <div class="row"><button class="btn" data-act="lplay">השמע את השיחה</button><button class="btn2" data-act="lslow">לאט</button></div>
  <div class="card"><p><b>${esc(x.q)}</b></p><div class="opts" id="opts">${LST.opts.map(o=>`<button data-act="lans" data-v="${esc(o)}" ${done?'disabled':''} class="${done&&o===x.o[0]?'ok':done&&o===LST.ans?'no':''}">${esc(o)}</button>`).join('')}</div>
  ${done?`<div class="fb ${LST.ans===x.o[0]?'ok':'no'}"><h3>${LST.ans===x.o[0]?'נכון!':'לא בדיוק. הנה מה שנאמר:'}</h3><p>${fmt(x.y)}</p></div><h3 style="margin-top:12px">מה נאמר</h3>${x.lines.map(l=>`<div class="bubble ${l.w==='A'?'them':'me'}"><div class="ltr">${esc(l.e)}</div><div class="small mut">${esc(l.h)}</div><div style="margin-top:4px">${playBtn(l.e)}</div></div>`).join('')}
- ${(()=>{const n=window.LISTEN[i+1];return n?`<a href="#listen-${i+1}" class="btn" style="display:block;text-align:center;padding:12px;border-radius:12px;text-decoration:none;margin-top:12px">לשיחה הבאה</a>`:''})()}`:'<p class="mut small">אפשר להשמיע כמה פעמים שצריך. הטקסט יופיע אחרי שתענה.</p>'}</div></section>`}
+ ${(()=>{const L=window.LISTEN,ord=L.map((x,j)=>j).sort((a,b)=>L[a].lv-L[b].lv||a-b),nx=ord[ord.indexOf(i)+1];return nx!=null?`<a href="#listen-${nx}" class="btn" style="display:block;text-align:center;padding:12px;border-radius:12px;text-decoration:none;margin-top:12px">לשיחה הבאה</a>`:''})()}`:'<p class="mut small">אפשר להשמיע כמה פעמים שצריך. הטקסט יופיע אחרי שתענה.</p>'}</div></section>`}
 
 /* ---------- 100 words ---------- */
 function vWords(){const G=[...new Set(window.WORDS.map(w=>w.g))];
@@ -13437,7 +13547,7 @@ function vHome(){const due=dueKeys().length;rollDay();const u=curUnit(),M=MIS[u.
  <p class="mut small" style="text-align:center;margin-top:-4px">כל פועל באנגלית הוא רכבת. המשמעות בוחרת אילו קרונות להוסיף.</p>
  <div class="grid2" style="margin-top:12px"><button class="btn" data-act="start" data-mode="mixed" data-title="אימון של 10 דקות">אימון 10 דקות</button><button class="btn2" data-act="start" data-mode="${due?'review':'quick'}" data-title="${due?'חזרה מרווחת':'אימון של 3 דקות'}">${due?'חזרה ('+due+')':'3 דקות מהירות'}</button></div>
  ${M?`<button class="btn2 wide" style="margin-top:10px" data-act="go" data-h="mission-${M.id}">${esc(M.label)}</button>`:''}</section>
- <section class="band">${playerHTML()}${questsHTML()}
+ <section class="band">${playerHTML()}${questsHTML()}${weakHTML(true)}
  <h2 style="margin-top:22px">המסלול של היחידה</h2>${pathHTML(unitPath(u))}
  ${nx?`<a href="#unit-${nx.id}" class="card${ready?' nextu':''}" style="display:block;text-decoration:none;color:var(--ink)"><div class="mut small">${ready?'מוכן להמשיך':'היחידה הבאה'} · ${esc(unitKicker(nx))}</div><h3 style="margin:4px 0">${esc(nx.title)}</h3><p class="mut small" style="margin:0">${ready?'כל הכלים כאן כבר בשלושה כוכבים ומעלה. היחידה הזו ממשיכה לעבוד ברקע באימון המעורב.':'אפשר לעבור בכל רגע. מומלץ אחרי שלושה כוכבים בכל כלי כאן.'}</p></a>`:''}
  ${(P.recs||[]).some(r=>r.m===monthKey())?'':`<a href="#record" class="card" style="display:block;text-decoration:none;color:var(--ink);border-color:var(--violet)"><h3 style="margin:0">ההקלטה החודשית של ${esc(monthName(monthKey()))}</h3><p class="mut small" style="margin:4px 0 0">דקה אחת. כך תשמע בעוד חודש כמה השתפרת.</p></a>`}
@@ -13482,12 +13592,17 @@ function vPractice(){const due=dueKeys().length;const card=(h,p,btns)=>`<div cla
  const group=fn=>us.map(x=>`<p class="mut small" style="margin:10px 0 4px">${esc(x.title)}</p><div class="opts" style="margin-top:0">${x.tools.map(fn).join('')}${x.forms&&fn===toolBtn?`<button data-act="start" data-mode="v3" data-title="הצורה השלישית">הצורה השלישית ${starsHTML('v3')}</button>`:''}</div>`).join('');
  return `<section class="band"><h1>אימון</h1><p class="mut">כ־80% מהזמן הולך לעשייה. הקושי מותאם לתוצאות שלך, ומה שטעית בו חוזר אליך. האימון המעורב מתמקד ביחידה ״${esc(u.title)}״, ומשלב גם יחידות שכבר התחלת.</p>
  ${lab}${card('אימון מעורב','15 פריטים מכל סוגי המשחקים, מסודרים כך שסוג לא חוזר פעמיים ברצף. כולל פריטים מהחזרה.','<div class="grid2"><button class="btn" data-act="start" data-mode="mixed" data-title="אימון מעורב">15 פריטים</button><button class="btn2" data-act="start" data-mode="quick" data-title="אימון קצר">6 פריטים</button></div>')}
+ ${weakHTML(false)}
  ${card('חזרה מרווחת',due?`${due} פריטים מחכים לך היום.`:'אין כרגע פריטים לחזרה. מה שתטעה בו יחזור לכאן מחר.',`<button class="btn wide" data-act="start" data-mode="review" data-title="חזרה מרווחת">התחל חזרה</button>`)}
  ${card('תרגל כלי אחד','כל סוגי המשחקים, רק על כלי אחד.',group(toolBtn))}
  ${card('סבב מהירות','20 שאלות, 10 שניות לכל אחת. כאן נבנית האוטומטיות: התשובה צריכה לצאת בלי לחשוב.','<button class="btn wide" data-act="start" data-mode="speed" data-title="סבב מהירות">התחל</button>')}
  ${card('הקשב וחזור (Shadowing)','8 משפטים. שומעים וחוזרים בקול מיד אחרי, באותו קצב. בונה הגייה ושטף.','<button class="btn wide" data-act="start" data-mode="shadow" data-title="הקשב וחזור">התחל</button>')}
  ${card('מבחני עצמאות','5 משפטים חדשים בלי רמזים. 5 מתוך 5 נותנים את הכוכב החמישי של הכלי.',group(t=>`<button data-act="start" data-mode="indep" data-tool="${t.id}" data-title="מבחן עצמאות: ${esc(t.name)}">${fmt(t.name)}${P.tools[t.id].indep?' · עברת':''}</button>`))}
  ${M?card('משימת בוס: '+esc(M.title),esc(M.intro),`<button class="btn wide" data-act="go" data-h="mission-${M.id}">למשימה</button>`):''}</section>`}
+/* the weak-spot card: the three tools, why each one, and a button. On the home screen only when it rests on real data (mistakes or the placement test). */
+function weakHTML(home){const w=weakTools();if(home&&w.src==='stars')return '';
+ const why=id=>w.why[id]==='err'?`${P.err[id]} ${P.err[id]===1?'טעות':'טעויות'}`:w.why[id]==='place'?'חלש במבחן האבחון':`${stars(id)} כוכבים`;
+ return `<div class="card" style="border-color:var(--coral)"><${home?'h3':'h2'} style="margin:0 0 4px">אימון נקודות החולשה</${home?'h3':'h2'}><p class="mut small" style="margin:0 0 8px">12 פריטים רק על הכלים שהכי קשים לך כרגע. פריטים שטעית בהם בעבר חוזרים ראשונים, ואחריהם פריטים חדשים, עם יותר תיקון מלכודות, בניית משפטים ודיבור, כי שם נבנית השליטה. מה שתטעה בו כאן חוזר שוב באותו סבב.</p><ul style="margin:0 0 10px;padding-inline-start:20px">${w.ids.map(id=>`<li>${fmt(TM[id].name)} <span class="mut small">· ${why(id)}</span></li>`).join('')}</ul><button class="btn wide" data-act="start" data-mode="weak" data-title="אימון נקודות החולשה">התחל אימון חולשות</button></div>`}
 const toolBtn=t=>`<button data-act="start" data-mode="tool" data-tool="${t.id}" data-title="${esc(t.name)}">${fmt(t.name)} ${starsHTML(t.id)}</button>`;
 
 /* ---------- scene & mission ---------- */
@@ -13570,7 +13685,7 @@ function vProgress(){const deckN=Object.keys(P.deck).length,due=dueKeys().length
  const scenes=UNITS.filter(u=>u.scene&&sceneOf(u.id).first);
  return `<section class="band"><h1>ההתקדמות שלך</h1>${playerHTML()}<div class="grid2">${statBox(streak(),'ימים ברצף')}${statBox(P.spoken,'משפטים שאמרת בקול')}${statBox(P.answers,'תשובות')}${statBox(accPct(),'דיוק כללי')}${statBox(deckN,'פריטים בחזרה')}${statBox(due,'לחזרה היום')}</div>
  <div class="card"><h2>כוכבי שליטה</h2><p class="mut small">1 מזהה · 2 בונה · 3 אומר · 4 אומר מהר · 5 עצמאי</p>${UNITS.map(u=>`<h3 style="margin:14px 0 2px">${esc(u.title)} <span class="mut small">· עולם ${u.world} · ${unitStars(u)}/${unitMax(u)}</span></h3>${u.tools.map(toolRow).join('')}${u.forms?`<div style="padding:8px 0"><div class="row" style="justify-content:space-between"><b style="font-weight:500">הצורה השלישית</b>${starsHTML('v3')}</div><div class="mut small">נכונות ${Math.min(P.tools.v3.rec,20)}/20 · במהירות ${Math.min(P.tools.v3.fast,15)}/15</div></div>`:''}`).join('')}</div>
- <div class="card"><h2>מפת הטעויות</h2><p class="mut small">איפה טעית הכי הרבה, ביחידות שאתה עובד עליהן. משם כדאי להתחיל את האימון הבא.</p>${errT.map(([l,v])=>row(l,v,maxE)).join('')}<h3 style="margin-top:12px">לפי סוג תרגיל</h3>${Object.keys(TYN).map(k=>row(TYN[k],P.err['type_'+k]||0,Math.max(1,...Object.keys(TYN).map(z=>P.err['type_'+z]||0)))).join('')}</div>
+ <div class="card"><h2>מפת הטעויות</h2><p class="mut small">איפה טעית הכי הרבה, ביחידות שאתה עובד עליהן. משם כדאי להתחיל את האימון הבא.</p>${errT.map(([l,v])=>row(l,v,maxE)).join('')}${errT.some(x=>x[1]>0)?'<button class="btn wide" style="margin-top:10px" data-act="start" data-mode="weak" data-title="אימון נקודות החולשה">אימון על נקודות החולשה (12 פריטים)</button>':''}<h3 style="margin-top:12px">לפי סוג תרגיל</h3>${Object.keys(TYN).map(k=>row(TYN[k],P.err['type_'+k]||0,Math.max(1,...Object.keys(TYN).map(z=>P.err['type_'+z]||0)))).join('')}</div>
  <div class="card"><h2>לפני ואחרי</h2>${scenes.length?scenes.map(u=>{const sc=sceneOf(u.id);return `<h3 style="margin:12px 0 4px">${esc(u.title)}</h3>`+u.scene.q.map((q,i)=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="ltr mut small">${esc(q.e)}</div><p class="mut small" style="margin:4px 0 0">בהתחלה:</p><div class="ltr">${esc((sc.first||[])[i]||'—')}</div>${sc.last?`<p class="mut small" style="margin:4px 0 0">עכשיו:</p><div class="ltr" style="color:var(--teal)">${esc((sc.last||[])[i]||'—')}</div>`:''}</div>`).join('')+(sc.last?'':`<p class="mut small" style="margin-top:8px">${u.legacy?'אחרי משימת הראיון':'כשתעשה את סצנת הפתיחה שוב, בסוף היחידה,'} יופיעו כאן גם התשובות החדשות שלך.</p>`)}).join(''):`<p class="mut">עוד לא עשית סצנת פתיחה.</p><a href="#scene-${curUnit().id}" style="color:var(--sky)">לסצנת הפתיחה</a>`}</div>
  <div class="card"><h2>הגדרות</h2><p class="mut small">מהירות ההשמעה</p><div class="grid2"><button data-act="rate" data-v="1" class="${rate>=1?'btn':''}">רגילה</button><button data-act="rate" data-v="0.8" class="${rate<1?'btn':''}">איטית</button></div></div>
  ${placeCardHTML()}${achHTML()}${settingsHTML()}</section>`}
@@ -13586,7 +13701,13 @@ function settingsHTML(){const k=AIKEY?String(AIKEY):'';const m=aiModel();
  <div class="card"><h2>העברה בין הגרסאות</h2><p class="mut">קוד ההעברה מעביר את ההתקדמות בין האפליקציה המותקנת לבין הגרסה שבתוך Claude, לשני הכיוונים. מעתיקים כאן ומדביקים שם (בגרסה שבתוך Claude: ״שחזור מהגיבוי״ במסך ההתקדמות), או ההפך.</p>
  <button class="btn2 wide" data-act="tcopy">העתק קוד העברה</button><label for="rst" class="mut small" style="display:block;margin-top:12px">הדבק כאן קוד העברה מהגרסה שבתוך Claude</label><textarea id="rst" rows="3" dir="ltr"></textarea><div id="err2" class="small" style="color:var(--red)"></div><button class="btn2 wide" style="margin-top:8px" data-act="tload">טען קוד העברה</button><p class="mut small" style="margin-top:8px">הטעינה לא מוחקת התקדמות. היא ממזגת, ולוקחת את הגבוה מכל מדד.</p></div>
  <div class="card"><h2>על האפליקציה</h2><p class="mut small">גרסה <bdi dir="ltr">${esc(APP_VERSION)}</bdi>. עובדת גם בלי אינטרנט.</p><p class="mut small">© 2026 Daniel Shefer. כל הזכויות שמורות.</p></div>`}
-function vGloss(){return `<section class="band"><h1>מילון מונחים</h1><p class="mut">כל מונח שמופיע ביחידות, בעברית פשוטה.</p>${Object.keys(GL).map(k=>`<div class="card"><h2>${fmt(GL[k][0])}</h2><p style="margin:0">${fmt(GL[k][1])}</p></div>`).join('')}</section>`}
+/* the glossary, in groups: the app's terms, then world by world. The chips jump to a group. */
+function vGloss(){const G=window.GLOSS_GROUPS||[['',Object.keys(GL)]],seen=new Set();G.forEach(g=>g[1].forEach(k=>seen.add(k)));
+ const rest=Object.keys(GL).filter(k=>!seen.has(k)),groups=G.concat(rest.length?[['עוד מונחים',rest]]:[]);
+ const name=g=>typeof g==='number'?`עולם ${g} · ${worldOf(g).t}`:g;
+ return `<section class="band"><h1>מילון מונחים</h1><p class="mut">כל מונח שמופיע ביחידות, בעברית פשוטה ועם דוגמאות. ${Object.keys(GL).length} מונחים, לפי העולם שבו הם מופיעים לראשונה.</p>
+ <div class="filters" role="group" aria-label="קפיצה לקבוצה" style="flex-wrap:wrap">${groups.map((g,i)=>`<button data-act="gjump" data-i="${i}">${esc(typeof g[0]==='number'?'עולם '+g[0]:g[0])}</button>`).join('')}</div>
+ ${groups.map((g,i)=>`<h2 id="gl${i}" style="margin-top:22px;scroll-margin-top:12px">${esc(name(g[0]))}</h2>${g[1].filter(k=>GL[k]).map(k=>`<div class="card"><h3 style="margin:0 0 6px">${fmt(GL[k][0])}</h3><p style="margin:0">${fmt(GL[k][1])}</p></div>`).join('')}`).join('')}</section>`}
 
 
 /* ---- main.js ---- */
@@ -13631,6 +13752,7 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'bd':{const slot=el.nextElementSibling;if(slot)slot.innerHTML=slot.innerHTML?'':bdHTML(el.dataset.s)}break;
  case 'filter':FIL[el.dataset.id]=el.dataset.c;$('#exlist').innerHTML=exList(el.dataset.id);document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===el?'true':'false'));break;
  case 'more':moreEx(el);break;
+ case 'gjump':{const g=document.getElementById('gl'+el.dataset.i);if(g)g.scrollIntoView({behavior:'smooth',block:'start'})}break;
  case 'scnext':case 'scskip':{const f=$('#scA');const v=(f&&f.value||'').trim();if(a==='scnext'&&!v){$('#err').textContent='כתוב או הכתב תשובה, או לחץ ״דלג״.';return}if(MICUSED&&v)addSpoken();MICUSED=false;SCN.ans[SCN.i]=v;SCN.i++;view.innerHTML=vScene(SCN.uid);window.scrollTo(0,0)}break;
  case 'mstart':mStart();break;
  case 'msend':mSend();break;

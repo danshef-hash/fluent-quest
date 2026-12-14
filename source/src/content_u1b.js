@@ -313,7 +313,7 @@ window.UNITS.push({
   scene: {
     who: "Sarah · your new neighbor",
     intro: "ענה לשרה, השכנה החדשה, כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תשווה.",
-    after: "שים לב לבחירות בתשובות לדוגמה: הפועל לבד לשגרה (I work, I usually start), s עם he ו־she, don't לפני פועל, ו־not אחרי be.",
+    after: "שים לב לבחירות בתשובות לדוגמה: הפועל לבד לשגרה (I work, I usually start), s עם he ו־she,\u200F don't לפני פועל, ו־not אחרי be.",
     q: [
       {e:"Hi! I'm Sarah, I live upstairs. What do you do?", h:"ספר במה אתה עובד.", m:"Nice to meet you, Sarah. I'm a teacher. / I work in education."},
       {e:"Oh, nice! Where do you work?", h:"ספר איפה אתה עובד.", m:"I work at a school near Tel Aviv."},

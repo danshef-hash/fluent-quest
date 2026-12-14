@@ -3,7 +3,7 @@
 const UNITS=window.UNITS.slice().sort((a,b)=>a.world-b.world||a.order-b.order);
 const UM={},TM={},TU={};UNITS.forEach(u=>{UM[u.id]=u;u.tools.forEach(t=>{TM[t.id]=t;TU[t.id]=u.id})});
 const T=UNITS.reduce((a,u)=>a.concat(u.tools),[]);
-const V3=window.V3,GL=Object.assign({},window.GLOSS_W1||{},window.GLOSS||{}),MIS=window.MISSIONS||{};
+const V3=window.V3,GL=Object.assign({},window.GLOSS_W1||{},window.GLOSS||{},window.GLOSS_MORE||{}),MIS=window.MISSIONS||{};
 const LEGACY=(UNITS.find(u=>u.legacy)||{}).id;
 const CTX=Object.assign({},...UNITS.map(u=>u.ctx||{}));
 const unitOf=id=>UM[TU[id]]||null;
@@ -12,7 +12,26 @@ const $=s=>document.querySelector(s);
 const view=$('#view');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LAT=/[A-Za-z][A-Za-z0-9'’\-+=\/,.?!… ]*[A-Za-z0-9'’?!…]|[A-Za-z]/g;
-function fmt(t){t=String(t??'');let out='',last=0;t.replace(LAT,(m,off)=>{out+=esc(t.slice(last,off))+'<bdi class="en" dir="ltr">'+esc(m)+'</bdi>';last=off+m.length;return m});return out+esc(t.slice(last))}
+/* Hebrew text with English inside: every English run becomes a left-to-right island. A run of a few English sentences
+   stays one island (a list of examples reads best that way), but it is cut where a period really closes a Hebrew
+   sentence: the next word starts small ("התשובה: went. yesterday הוא…"), the run starts right after a Hebrew word or
+   its first sentence is one word ("ולכן Is. Does לא בא…", "התשובה: are. The kids…"), or the run goes straight on into
+   Hebrew ("She's. She are שגוי…"). As one island, the words would show up next to the wrong Hebrew sentence. A period
+   goes outside the island (the end of the Hebrew sentence); ? ! and … stay inside. A comma that ends a Hebrew clause
+   carries U+200F in the content. */
+const enI=m=>'<bdi class="en" dir="ltr">'+esc(m)+'</bdi>';
+const ABBR=/(?:^|[\s(])(?:Mr|Mrs|Ms|Dr|St|vs|etc|e\.g|i\.e|a\.m|p\.m)$/i;
+const SOLO=/^(?:Yes|No|Sure|OK|Okay|Well|Oh|Hi|Hello|Hey|Thanks|Sorry|Right|Great|Really|Wow|Please|Exactly|Absolutely|Maybe|Fine|Perfect|Seriously|Congratulations)$/;
+const HEB=/[\u0590-\u05FF]/;
+function enSplit(m,pre,post){const re=/([.?!…]+) +(?=[A-Za-z])/g,bs=[];let x;
+ while((x=re.exec(m)))if(!ABBR.test(m.slice(0,x.index)))bs.push([x.index,x[0],x[1]]);
+ if(!bs.length)return enI(m);
+ const heB=/[\u0590-\u05FF]\s*$/.test(pre),heA=/^\s*[\u0590-\u05FF]/.test(post);
+ let out='',a=0;bs.forEach((b,i)=>{const nx=m[b[0]+b[1].length],w=m.slice(0,b[0]);
+  const cut=/[a-z]/.test(nx)||(i===0&&(heB||(!/ /.test(w)&&!SOLO.test(w))))||(i===bs.length-1&&heA);if(!cut)return;
+  const left=m.slice(a,b[0]);out+=/^\.+$/.test(b[2])?enI(left)+esc(b[1]):enI(left+b[2])+' ';a=b[0]+b[1].length});
+ return out+enI(m.slice(a))}
+function fmt(t){t=String(t??'');const he=HEB.test(t);let out='',last=0;t.replace(LAT,(m,off)=>{out+=esc(t.slice(last,off))+(he?enSplit(m,t.slice(Math.max(0,off-3),off),t.slice(off+m.length,off+m.length+3)):enI(m));last=off+m.length;return m});return out+esc(t.slice(last))}
 const SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
 const IC={home:SV+'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',map:SV+'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',book:SV+'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>',target:SV+'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',chat:SV+'<path d="M4 5h16v11H9l-5 4z"/></svg>',chart:SV+'<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></svg>',vol:SV+'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>',mic:SV+'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -50,6 +69,21 @@ function activeTools(){const c=curUnit(),w={};
  UNITS.forEach(u=>{const on=u!==c&&started(u);u.tools.forEach(t=>{const s=stars(t.id);
   if(u===c)w[t.id]=Math.max(2,(6-s)*3);else if(on)w[t.id]=Math.max(1,6-s)})});
  return w}
+/* Weak spots, for the weak-spot practice. First: the tools with the most mistakes relative to the correct answers
+   (a tool with 3 mistakes out of 5 answers is weaker than one with 10 mistakes out of 120). Then, when there are
+   not enough mistakes yet: the parts of the sentence the placement test found weak, mapped to the tools that teach
+   them, only in worlds the learner has reached. Last: the tools with the fewest stars in the units in play. */
+const PLACE_TOOLS={be:['be1','beq'],train:['ps','pst','pc','pcs','gt','wil','ever','past','dur','just','yet'],q:['beq','psn','doq','whq','pstq','repq'],frame:['svo','adjn'],starter:['thr'],noun:['art','the','qty','mm'],modal:['can','canr','must','shd','mh','mgh'],pattern:['wantto','letmake'],connect:['rel','conn'],prag:['canr','pol','sft','polite']};
+function weakTools(n=3){const c=curUnit(),act=activeTools(),out=[],why={};
+ const okAns=id=>{const t=P.tools[id]||{};return (t.rec||0)+(t.build||0)+(t.say||0)+(t.fast||0)};
+ const reach=id=>{const u=unitOf(id);return !!u&&(act[id]||u.world<=c.world)};
+ Object.keys(TM).filter(id=>reach(id)&&(P.err[id]||0)>0).map(id=>{const e=P.err[id];return [id,e*(e+1)/(e+okAns(id)+4)]}).sort((a,b)=>b[1]-a[1]).slice(0,n).forEach(([id])=>{out.push(id);why[id]='err'});
+ const pa=P.place&&P.place.parts;
+ if(out.length<n&&pa){const parts=Object.keys(pa).filter(p=>pa[p][0]<pa[p][1]&&PLACE_TOOLS[p]).sort((a,b)=>pa[a][0]/pa[a][1]-pa[b][0]/pa[b][1]);
+  const lists=parts.map(p=>PLACE_TOOLS[p].filter(id=>TM[id]&&reach(id)&&!out.includes(id)).sort((a,b)=>stars(a)-stars(b)||unitOf(a).world-unitOf(b).world));
+  for(let r=0;out.length<n&&r<12;r++)lists.forEach(l=>{const id=l.find(x=>!out.includes(x));if(id&&out.length<n){out.push(id);why[id]='place'}})}
+ if(out.length<n)Object.keys(act).filter(id=>TM[id]&&!out.includes(id)).sort((a,b)=>stars(a)-stars(b)||act[b]-act[a]).slice(0,n-out.length).forEach(id=>{out.push(id);why[id]='stars'});
+ return {ids:out,why,src:out.length?why[out[0]]:'stars'}}
 
 
 /* ---------- language helpers ---------- */

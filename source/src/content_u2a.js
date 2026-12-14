@@ -196,7 +196,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["Did you like it?","אהבת את זה? (אז, בפעם ההיא)"], b:["Do you like it?","אתה אוהב את זה? (עכשיו, באופן כללי)"], w:"did שואל על חוויה שהייתה ונגמרה. do שואל על טעם קבוע."},
-      {a:["What happened?","מה קרה?"], b:["What did you do?","מה עשית?"], w:"בלי did, what הוא מי שעושה: מה קרה. עם did, you הוא מי שעושה: מה אתה עשית."},
+      {a:["What happened?","מה קרה?"], b:["What did you do?","מה עשית?"], w:"בלי did,\u200F what הוא מי שעושה: מה קרה. עם did,\u200F you הוא מי שעושה: מה אתה עשית."},
       {a:["Was it good?","זה היה טוב?"], b:["Did it go well?","זה עבר טוב?"], w:"good הוא תיאור, ולכן was. go הוא פועל, ולכן did. שתי השאלות שואלות בערך אותו דבר."},
       {a:["I didn't see him.","לא ראיתי אותו (בפעם מסוימת)."], b:["I haven't seen him.","לא ראיתי אותו (עד עכשיו)."], w:"didn't מדבר על זמן מסוים שנגמר. haven't מסתכל על כל הזמן עד הרגע הזה, ונלמד אותו בעולם 3."}
     ],
@@ -273,14 +273,14 @@ window.UNITS.push({
     {t:"pst", s:"She ___ me an hour ago.", o:["called","calls","was call"], y:"התשובה: called. an hour ago (לפני שעה) מסמן עבר, ו־call הוא פועל רגיל, ולכן מוסיפים ed. calls הוא הווה, ו־was call שגוי כי was לא בא לפני פועל רגיל."},
     {t:"pst", s:"They ___ to Haifa in 2020.", o:["moved","move","moving"], y:"התשובה: moved. in 2020 היא שנה בעבר, ו־move פועל רגיל: מוסיפים d (כי הוא נגמר ב־e). move הוא הווה, ו־moving לבד חסר be ולא מתאים לאירוע שנגמר."},
     {t:"pst", s:"I ___ my keys this morning.", o:["lost","losed","lose"], y:"התשובה: lost. הבוקר כבר נגמר, ולכן עבר. lose הוא פועל חריג: lose ← lost. losed לא קיים, ו־lose הוא הווה."},
-    {t:"pst", s:"We ___ at home all day.", o:["were","was","did"], y:"התשובה: were. at home הוא מקום ולא פעולה, ולכן be. עם we, be בעבר הוא were. was מתאים ל־I, he, she, it, ו־did לא בא לפני מקום."},
+    {t:"pst", s:"We ___ at home all day.", o:["were","was","did"], y:"התשובה: were. at home הוא מקום ולא פעולה, ולכן be. עם we,\u200F be בעבר הוא were. was מתאים ל־I, he, she, it, ו־did לא בא לפני מקום."},
     {t:"pstq", s:"___ you see the game last night?", o:["Did","Do","Were"], y:"התשובה: Did. השאלה על אתמול בלילה, ולכן עבר, ו־see הוא פועל, ולכן did קופץ קדימה. Do הוא הווה, ו־Were לא בא לפני פועל רגיל."},
     {t:"pstq", s:"I didn't ___ well last night.", o:["sleep","slept","sleeping"], y:"התשובה: sleep. אחרי didn't הפועל בבסיס, כי did כבר נושא את העבר. slept אחרי didn't זה עבר כפול, ו־sleeping לא בא אחרי didn't."},
     {t:"pstq", s:"Where ___ you go last night?", o:["did","were","do"], y:"התשובה: did. go הוא פועל, last night מסמן עבר, ולכן did אחרי מילת השאלה. were לא בא לפני פועל רגיל, ו־do הוא הווה."},
-    {t:"pstq", s:"___ it expensive?", o:["Was","Did","Were"], y:"התשובה: Was. expensive הוא תיאור, ולכן be, ועם it, be בעבר הוא was. Did לא בא עם תיאור, ו־Were מתאים ל־you, we, they."},
+    {t:"pstq", s:"___ it expensive?", o:["Was","Did","Were"], y:"התשובה: Was. expensive הוא תיאור, ולכן be, ועם it,\u200F be בעבר הוא was. Did לא בא עם תיאור, ו־Were מתאים ל־you, we, they."},
     {t:"pstq", s:"What ___ at the meeting?", o:["happened","did happen","was happen"], y:"התשובה: happened. what הוא מי שעושה (מה קרה), ולכן אין did, והפועל בעבר. did happen נשמע כמו הדגשה מוזרה, ו־was happen שגוי כי was לא בא לפני פועל רגיל."},
     {t:"pstq", s:"She ___ come to the party.", o:["didn't","wasn't","don't"], y:"התשובה: didn't. come הוא פועל, ולכן השלילה בעבר היא didn't, והפועל בבסיס. wasn't בא עם תיאור או מקום, ו־don't הוא הווה ולא מתאים ל־she."},
-    {t:"pstq", s:"___ you at home last night?", o:["Were","Did","Was"], y:"התשובה: Were. at home הוא מקום, ולכן be, ועם you, be בעבר הוא were. Did לא בא לפני מקום, ו־Was מתאים ל־I, he, she, it."}
+    {t:"pstq", s:"___ you at home last night?", o:["Were","Did","Was"], y:"התשובה: Were. at home הוא מקום, ולכן be, ועם you,\u200F be בעבר הוא were. Did לא בא לפני מקום, ו־Was מתאים ל־I, he, she, it."}
   ],
   meaning: [
     {t:"pst", e:"I had a great time.", o:["נהניתי מאוד","הייתה לי שעה טובה","היה לי זמן פנוי"], y:"I had a great time הוא הביטוי הרגיל ל״נהניתי מאוד״. time כאן פירושו ״חוויה״, לא ״שעה״. ״היה לי זמן פנוי״ הוא I had free time."},

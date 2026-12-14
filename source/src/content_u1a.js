@@ -254,7 +254,7 @@ window.UNITS.push({
     {t:"beq", h:"מה השעה?", w:"What the time?", o:["What time is it?","What the time is?","What is the hour?"],
      y:"״מה השעה?״ באנגלית: What time is it? בלי the, ועם It כנושא, כי בעברית אין נושא והאנגלית צריכה אחד. What is the hour? הוא תרגום מילה במילה, ודובר אנגלית יבין אותו בקושי."},
     {t:"beq", h:"הוא לא בבית.", w:"He not at home.", o:["He isn't at home.","He not at home.","He doesn't at home."],
-     y:"חסר be. בשלילה עם be, not נכנס אחרי be: He is not, או בקיצור He isn't (או He's not). He not at home חסר פועל, ו־He doesn't at home שגוי כי do לא בא עם be."},
+     y:"חסר be. בשלילה עם be,\u200F not נכנס אחרי be: He is not, או בקיצור He isn't (או He's not). He not at home חסר פועל, ו־He doesn't at home שגוי כי do לא בא עם be."},
     {t:"be1", h:"זה רעיון טוב.", w:"Is a good idea.", o:["It's a good idea.","Is a good idea.","Good idea is."],
      y:"באנגלית משפט חייב נושא. בעברית ״זה רעיון טוב״ או אפילו ״רעיון טוב!״, אבל באנגלית מלאה אומרים It's a good idea (או That's a good idea). Is a good idea חסר נושא ונשמע שבור. כקריאה קצרה אפשר לומר Good idea! לבד."},
     {t:"be1", h:"אני מתעניין ב־AI.", w:"I interesting in AI.", o:["I'm interested in AI.","I interesting in AI.","I'm interesting in AI."],
@@ -270,12 +270,12 @@ window.UNITS.push({
     {t:"be1", s:"We ___ late. Sorry!", o:["are","is","am"], y:"התשובה: are. we תמיד עם are. ״איחרנו״ באנגלית אומרים We're late: be ואחריו late. is לאחד, ו־am רק עם I."},
     {t:"be1", s:"The kids ___ at school.", o:["are","is","be"], y:"התשובה: are. the kids הם כמה ילדים, כמו they, ולכן are. בעברית ״הילדים בבית הספר״ בלי פועל, ובאנגלית חייבים be."},
     {t:"be1", s:"I ___ 34 years old.", o:["am","have","is"], y:"התשובה: am. גיל באנגלית אומרים עם be: I am 34, או I'm 34 years old. have הוא תרגום משפות אחרות (I have 34 years) ושגוי באנגלית. is לא בא עם I."},
-    {t:"beq", s:"___ your sister a doctor?", o:["Is","Are","Does"], y:"התשובה: Is. בשאלה עם be, be קופץ לפני מי שעושה. your sister היא אחת, כמו she, ולכן Is. Does לא בא עם be: Does your sister a doctor? שגוי."},
+    {t:"beq", s:"___ your sister a doctor?", o:["Is","Are","Does"], y:"התשובה: Is. בשאלה עם be,\u200F be קופץ לפני מי שעושה. your sister היא אחת, כמו she, ולכן Is. Does לא בא עם be: Does your sister a doctor? שגוי."},
     {t:"beq", s:"Where ___ you from?", o:["are","is","do"], y:"התשובה: are. מילת השאלה Where באה ראשונה, ואחריה be ואז מי שעושה: Where are you from? עם you משתמשים ב־are. do לא בא עם be."},
     {t:"beq", s:"___ old are you?", o:["How","What","Who"], y:"התשובה: How. בן כמה אתה? באנגלית: How old are you? How old שואל על גיל. What old ו־Who old לא קיימים."},
     {t:"beq", s:"What ___ your phone number?", o:["is","are","does"], y:"התשובה: is. ״מה מספר הטלפון שלך?״ בנוי עם be: What is (What's) your phone number? המספר הוא אחד, ולכן is. does לא בא עם be."},
     {t:"beq", s:"Are you tired? No, I'm ___.", o:["not","no","don't"], y:"התשובה: not. בתשובה קצרה שלילית עם be אומרים No, I'm not: not אחרי be. no לבד לא בא אחרי I'm, ו־don't שייך לפעלים אחרים, לא ל־be."},
-    {t:"beq", s:"She ___ at work today.", o:["isn't","doesn't","not"], y:"התשובה: isn't. בשלילה עם be, not נכנס אחרי be: She is not, או בקיצור She isn't. doesn't לא בא עם be, ו־not לבד חסר את be."}
+    {t:"beq", s:"She ___ at work today.", o:["isn't","doesn't","not"], y:"התשובה: isn't. בשלילה עם be,\u200F not נכנס אחרי be: She is not, או בקיצור She isn't. doesn't לא בא עם be, ו־not לבד חסר את be."}
   ],
   meaning: [
     {t:"be1", e:"I'm cold.", o:["קר לי","קר בחוץ","אני מצונן"], y:"I'm cold מדבר על מה שאתה מרגיש: קר לך. על מזג האוויר אומרים It's cold. ״אני מצונן״ הוא I have a cold, ביטוי אחר לגמרי."},
@@ -303,8 +303,8 @@ window.UNITS.push({
 
 /* Glossary terms of World 1. They are shown before the terms of unit 3. */
 window.GLOSS_W1 = {
-  be: ["be (am, is, are)","הפועל ״להיות״. בעברית בהווה אין לו מילה, ובאנגלית חייבים אותו כשאין פועל אחר במשפט: I'm tired. She's a teacher. am בא עם I, is עם he, she, it, ו־are עם you, we, they."],
-  aux: ["קרון עזר (do, does)","קרון שבא לעזור כשאין be במשפט: הוא נושא את not בשלילה (I don't know) וקופץ קדימה בשאלה (Do you know?). אין לו כאן משמעות של ״לעשות״."],
+  be: ["be (am, is, are)","הפועל ״להיות״. בעברית בהווה אין לו מילה, ובאנגלית חייבים אותו כשאין פועל אחר במשפט: I'm tired. She's a teacher. am בא עם I,\u200F is עם he, she, it, ו־are עם you, we, they."],
+  aux: ["קרון עזר (do, does, did, have, will…)","מילה שבאה לפני הפועל הראשי כדי לבנות זמן, שאלה ושלילה. בעולם 1 זה do ו־does, כשאין be במשפט: הקרון נושא את not בשלילה (I don't know) וקופץ קדימה בשאלה (Do you know?), ואין לו כאן משמעות של ״לעשות״. אחר כך מצטרפים did, have, will ו־be, ועובדים בדיוק אותו דבר: Did you go? I haven't seen it. She won't come."],
   ps: ["present simple (הווה פשוט)","הפועל לבד, בלי קרונות לפניו: I work, she works. בא להרגלים, לשגרה ולעובדות שנכונות באופן קבוע."],
   s3: ["ה־s של he, she, it","בהווה פשוט, עם he, she, it, או עם אדם אחד או דבר אחד, מוסיפים s לפועל: she works, he goes, it costs. בשאלה ובשלילה ה־s עוברת ל־does, והפועל חוזר לבסיס."],
   short: ["תשובה קצרה","תשובה לשאלת כן או לא, עם הקרון מהשאלה ובלי לחזור על הפועל: Yes, I do. No, she isn't. Yes, I am."],

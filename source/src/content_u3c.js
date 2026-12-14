@@ -235,7 +235,7 @@ window.UNITS.push({
     {t:"beus", h:"אני רגיל לעבוד עד מאוחר.", w:"I'm used to work late.", o:["I'm used to working late.","I'm used to work late.","I used to working late."],
      y:"אחרי be used to בא שם, או פועל עם ing: I'm used to working late. to כאן היא מילת יחס, כמו ״ל…״ לפני שם, ולא חלק מהפועל. I used to working מחבר שני מבנים: בלי am זה ״פעם״."},
     {t:"beus", h:"אני רגיל לחום.", w:"I used to the heat.", o:["I'm used to the heat.","I used to the heat.","I use to the heat."],
-     y:"״רגיל ל…״ צריך be: I'm used to the heat. בלי am, used to פירושו ״פעם הייתי…״, ואז חסר פועל. use to לבד לא קיים במשמעות הזאת."},
+     y:"״רגיל ל…״ צריך be: I'm used to the heat. בלי am,\u200F used to פירושו ״פעם הייתי…״, ואז חסר פועל. use to לבד לא קיים במשמעות הזאת."},
     {t:"beus", h:"אני מתרגל לעבודה החדשה.", w:"I'm using to the new job.", o:["I'm getting used to the new job.","I'm using to the new job.","I'm used to getting the new job."],
      y:"״מתרגל״ הוא get used to, וכאן בתהליך: I'm getting used to the new job. using to לא קיים. האפשרות השלישית אומרת ״אני רגיל לקבל את העבודה״, משמעות אחרת."},
     {t:"beus", h:"תתרגל.", w:"You will used to it.", o:["You'll get used to it.","You will used to it.","You'll use to it."],
