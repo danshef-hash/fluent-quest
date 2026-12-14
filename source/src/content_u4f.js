@@ -1,0 +1,287 @@
+/* World 4, unit 6: presenting a project. Signposting (opening, moving on, referring to slides, summing up, handling questions) and describing data and trends (rose by / fell to, an increase in, sharply / slightly, remained stable, peaked). */
+window.UNITS.push({
+  id: "u4f", world: 4, order: 6,
+  chapter: "עולם 4 · מוביל פרויקטים",
+  title: "להציג פרויקט",
+  story: "מחר אתה מציג את הפרויקט שלך להנהלה. לינדה, המנהלת שלך, עושה איתך חזרה: איך פותחים, איך עוברים בין חלקים, איך מתארים את הגרף, ומה עונים על שאלה קשה. בסוף היחידה תוביל מצגת קצרה מתחילתה ועד סופה.",
+  goals: [
+    "לפתוח מצגת: Today I'm going to talk about… I'll start with…",
+    "לעבור בין חלקים: Let's move on to… That brings me to…",
+    "לתאר שקף ונתונים: As you can see, sales rose by 20%.",
+    "לתאר מגמה: a sharp increase in…, remained stable, peaked in May",
+    "לסכם ולענות על שאלות: To sum up… Let me get back to you on that."
+  ],
+  coach: "World 4 (B2), unit 'Presenting': signposting for openings (Today I'm going to talk about…, I'll start with…, then…, finally…), transitions (Let's move on to…, Now let's look at…, That brings me to…, Going back to…), referring to visuals (As you can see on this slide…, This chart shows…), emphasis and examples (The key point is…, Let me give you an example, In other words…), closings (To sum up…, To conclude…, Thank you for listening, Are there any questions?), handling questions (That's a good question, Let me get back to you on that, I'll come to that in a minute); describing data: rise / rose / risen, fall / fell / fallen, increase, decrease, go up / down, grow, drop, remain stable, stay the same, peak at, double; by (size of change) vs to (end point), from… to…, noun + in (an increase in sales), adverbs vs adjectives (rose sharply / a sharp rise; slightly / slight), rise vs raise, past simple for finished periods vs present perfect for trends up to now, compared to, twice as many. Typical Hebrew-speaker errors: 'I will speak on', 'Let's move to the budget', 'Like you see in the slide', 'I will check and return you', 'In summary of all', 'rose in 20%', 'increase of sales', 'They rose the prices', 'rised', 'fell slight', 'increase since January' without have, 'went down until 500'.",
+  ctx: window.FQ_CTX,
+  mission: "w4",
+  tools: [
+  {
+    id: "sig",
+    name: "מפת הדרכים: Let's move on to…",
+    tag: "Today I'm going to talk about… / Let's move on to… / To sum up…",
+    goal: "להוביל את הקהל במצגת: להגיד מה יהיה, לעבור בין חלקים, להפנות לשקף ולסכם.",
+    train: [["Let's","rest","בואו"],["move on","v","נעבור"],["to","rest","ל…"],["the budget","rest","החלק הבא"]],
+    hint: ["פתיחה: Today I'm going to talk about… / I'll start with…, then…","מעבר: Let's move on to… / Now let's look at… / That brings me to…","שקף: As you can see on this slide… / This chart shows…","סיום: To sum up… / Are there any questions? ושאלה קשה: Let me get back to you on that"],
+    dis: ["for","with","from","by"],
+    chunks: [
+      {e:"Today I'm going to talk about …", h:"היום אדבר על …"},
+      {e:"I'll start with …", h:"אתחיל ב…"},
+      {e:"Let's move on to …", h:"בואו נעבור ל…"},
+      {e:"As you can see, …", h:"כפי שאפשר לראות, …"},
+      {e:"This brings me to …", h:"וזה מביא אותי ל…"},
+      {e:"To sum up, …", h:"לסיכום, …"},
+      {e:"Are there any questions?", h:"יש שאלות?"},
+      {e:"Let me give you an example.", h:"אתן לכם דוגמה."}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "signposting הם ״שלטי דרכים״ במצגת: משפטים קצרים שאומרים לקהל איפה הוא נמצא, מה היה, מה עכשיו ומה יבוא.",
+        "כך הקהל לא הולך לאיבוד, וגם אתה לא, גם כשאתה לחוץ."
+      ]},
+      {h:"הפתיחה", p:[
+        "Good morning, everyone. Today I'm going to talk about… I'll start with…, then I'll…, and finally…",
+        "It'll take about ten minutes. Feel free to ask questions at the end."
+      ]},
+      {h:"מעברים", p:[
+        "Let's move on to… · Now let's look at… · That brings me to… · Next, … · Going back to…",
+        "move on to פירושו ״להמשיך הלאה ל…״. move to לבד פירושו לעבור דירה או מקום."
+      ]},
+      {h:"להפנות לשקף", p:[
+        "As you can see on this slide… · This chart shows… · If you look at the numbers… · Here we can see…",
+        "על שקף אומרים on: on this slide, כמו on the screen."
+      ]},
+      {h:"הדגשה ודוגמה", p:[
+        "The key point here is… · What's important is… · Let me give you an example. · In other words…"
+      ]},
+      {h:"הסיום", p:[
+        "To sum up… · So, the main points are… · To conclude… · Thank you for listening. · Are there any questions?"
+      ]},
+      {h:"שאלות, גם קשות", p:[
+        "That's a good question. (קונה זמן לחשוב)",
+        "Let me get back to you on that. (אבדוק ואחזור אליך: עדיף על ניחוש)",
+        "I'll come to that in a minute. (זה בשקף הבא)"
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "במצגות בעברית עוברים הרבה פעמים לנושא הבא בלי מעבר מפורש (״ועכשיו, התקציב״). באנגלית חסרים המעברים מורגשים, והמצגת נשמעת כמו רשימה.",
+        "ו״אדבר על״ יוצא I will speak on, במקום I'm going to talk about."
+      ]}
+    ],
+    bridges: [
+      {h:"היום אדבר על הפרויקט החדש", e:"Today I'm going to talk about the new project.", n:"going to: תוכנית"},
+      {h:"אתחיל בבעיה", e:"I'll start with the problem.", n:"start with"},
+      {h:"נעבור לתקציב", e:"Let's move on to the budget.", n:"move on to"},
+      {h:"כפי שאפשר לראות בשקף", e:"As you can see on this slide.", n:"on this slide"},
+      {h:"לסיכום", e:"To sum up.", n:"פתיחת הסיכום"},
+      {h:"יש שאלות?", e:"Are there any questions?", n:"Are there any"}
+    ],
+    pairs: [
+      {a:["And now, the budget.","ועכשיו, התקציב."], b:["Let's move on to the budget.","בואו נעבור לתקציב."], w:"מעבר מפורש עוזר לקהל לעקוב."},
+      {a:["I don't know.","אני לא יודע."], b:["Let me get back to you on that.","אבדוק ואחזור אליך."], w:"בתשובה לשאלה קשה: מקצועי, ומבטיח המשך."},
+      {a:["This chart shows our sales.","הגרף הזה מציג את המכירות."], b:["As you can see, sales went up.","כפי שאפשר לראות, המכירות עלו."], w:"קודם מה מוצג, ואז מה רואים בו."},
+      {a:["To sum up, …","לסיכום, …"], b:["In other words, …","במילים אחרות, …"], w:"To sum up: בסוף. In other words: הסבר מחדש באמצע."}
+    ],
+    examples: [
+      {e:"Today I'm going to talk about our new project.", h:"היום אדבר על הפרויקט החדש שלנו.", c:"work"},
+      {e:"I'll start with the problem.", h:"אתחיל בבעיה.", c:"work"},
+      {e:"Let's move on to the budget.", h:"בואו נעבור לתקציב.", c:"work"},
+      {e:"As you can see on this slide, sales went up.", h:"כפי שאפשר לראות בשקף, המכירות עלו.", c:"work"},
+      {e:"To sum up, we need more time.", h:"לסיכום, אנחנו צריכים יותר זמן.", c:"work"},
+      {e:"Are there any questions?", h:"יש שאלות?", c:"learn"},
+      {e:"This chart shows our users by country.", h:"הגרף הזה מציג את המשתמשים שלנו לפי מדינה.", c:"tech"},
+      {e:"That brings me to my next point.", h:"וזה מביא אותי לנקודה הבאה.", c:"work"},
+      {e:"Let me give you an example.", h:"אתן לכם דוגמה.", c:"learn"},
+      {e:"The key point here is speed.", h:"הנקודה החשובה כאן היא מהירות.", c:"tech"},
+      {e:"First, I'll explain the idea. Then I'll show you a demo.", h:"קודם אסביר את הרעיון. אחר כך אראה לכם הדגמה.", c:"tech"},
+      {e:"Now let's look at the results.", h:"עכשיו בואו נסתכל על התוצאות.", c:"learn"},
+      {e:"In other words, we saved half the time.", h:"במילים אחרות, חסכנו חצי מהזמן.", c:"work"},
+      {e:"That's a good question.", h:"זו שאלה טובה.", c:"work"},
+      {e:"Let me get back to you on that.", h:"אבדוק ואחזור אליך על זה.", c:"work"},
+      {e:"I'll come to that in a minute.", h:"אגיע לזה עוד רגע.", c:"work"},
+      {e:"Let's go back to the first slide.", h:"בואו נחזור לשקף הראשון.", c:"work"},
+      {e:"Thank you for listening.", h:"תודה שהקשבתם.", c:"learn"},
+      {e:"If you look at the numbers, the trend is clear.", h:"אם מסתכלים על המספרים, המגמה ברורה.", c:"work"},
+      {e:"What's important is the customer experience.", h:"מה שחשוב הוא חוויית הלקוח.", c:"work"},
+      {e:"Finally, I'd like to thank the team.", h:"ולבסוף, אני רוצה להודות לצוות.", c:"work"},
+      {e:"Here we can see the plan for next year.", h:"כאן אפשר לראות את התוכנית לשנה הבאה.", c:"work"},
+      {e:"So, what does this mean for us?", h:"אז מה זה אומר לגבינו?", c:"work"},
+      {e:"I'll keep it short, about ten minutes.", h:"אני אהיה קצר, בערך עשר דקות.", c:"work"},
+      {e:"Let me show you how the app works.", h:"תנו לי להראות לכם איך האפליקציה עובדת.", c:"tech"},
+      {e:"Before we start, can everyone see the screen?", h:"לפני שנתחיל, כולם רואים את המסך?", c:"tech"},
+      {e:"On the left, you can see the old design.", h:"משמאל אפשר לראות את העיצוב הישן.", c:"tech"},
+      {e:"Let's take a short break.", h:"בואו ניקח הפסקה קצרה.", c:"learn"},
+      {e:"To conclude, I'd like to share three ideas.", h:"לסיום, אני רוצה לשתף שלושה רעיונות.", c:"learn"},
+      {e:"I'd like to start with a short story.", h:"אני רוצה להתחיל בסיפור קצר.", c:"feel"},
+      {e:"Our main goal this year is to grow in Europe.", h:"המטרה העיקרית שלנו השנה היא לגדול באירופה.", c:"travel"},
+      {e:"Feel free to interrupt me with questions.", h:"אתם מוזמנים לעצור אותי עם שאלות.", c:"friends"}
+    ]
+  },
+  {
+    id: "data",
+    name: "לתאר נתונים: rose by 20%",
+    tag: "Sales rose by 20%. / a sharp increase in… / remained stable",
+    goal: "לתאר מספרים, מגמות וגרפים: עלה, ירד, נשאר יציב, בכמה, עד כמה ובאיזו מהירות.",
+    train: [["Sales","subj","מה"],["rose","v2","עלו"],["by 20%","rest","בכמה"],["last year","time","מתי"]],
+    hint: ["עלה: rose / increased / went up. ירד: fell / decreased / dropped / went down","בכמה? by (rose by 20%). עד איזה מספר? to (rose to 500)","כמה מהר? sharply / dramatically (הרבה), steadily (בהדרגה), slightly (מעט)","בלי שינוי: remained stable / stayed the same. שיא: peaked at…"],
+    dis: ["with","of","until","on"],
+    chunks: [
+      {e:"… went up by …", h:"… עלה ב…"},
+      {e:"… fell to …", h:"… ירד ל…"},
+      {e:"a sharp increase in …", h:"עלייה חדה ב…"},
+      {e:"a slight drop in …", h:"ירידה קלה ב…"},
+      {e:"… remained stable.", h:"… נשאר יציב."},
+      {e:"… peaked at …", h:"… הגיע לשיא של …"},
+      {e:"compared to last year", h:"בהשוואה לשנה שעברה"},
+      {e:"almost doubled", h:"כמעט הוכפל"}
+    ],
+    sections: [
+      {h:"מה זה אומר", p:[
+        "מצגת בעבודה כמעט תמיד כוללת גרף. צריך מילים כדי להגיד לאן הקו הולך, בכמה ובאיזו מהירות."
+      ]},
+      {h:"הפעלים", p:[
+        "עלייה: rise (rose, risen) · increase · go up (went up) · grow (grew).",
+        "ירידה: fall (fell, fallen) · decrease · drop · go down.",
+        "בלי שינוי: remain stable · stay the same · level off. שיא: peak (at)."
+      ]},
+      {h:"by או to", p:[
+        "by = בכמה השתנה: Sales rose by 20% (עלו ב־20 אחוז).",
+        "to = לאן הגיע: Sales rose to 500 (עלו ל־500).",
+        "from … to: Sales rose from 400 to 500."
+      ]},
+      {h:"שמות: an increase in", p:[
+        "an increase in, a rise in, a drop in, a decrease in: There was a sharp increase in sales.",
+        "in אחרי השם, ולא of."
+      ]},
+      {h:"כמה מהר וכמה הרבה", p:[
+        "אחרי פועל, תואר פועל: rose sharply, dramatically, significantly (הרבה) · steadily, gradually (בהדרגה) · slightly (מעט).",
+        "לפני שם, תואר: a sharp rise, a steady increase, a slight drop."
+      ]},
+      {h:"השוואה", p:[
+        "compared to last year · twice as many · almost doubled · half as much · the highest in five years."
+      ]},
+      {h:"איזה זמן", p:[
+        "על תקופה שנגמרה: עבר פשוט: Sales rose in May.",
+        "על מגמה עד עכשיו: have: Sales have increased since January.",
+        "על תחזית: will, או is expected to: Sales are expected to grow."
+      ]},
+      {h:"למה זה קשה לדוברי עברית", p:[
+        "״עלה ב־20 אחוז״ מתורגם ל־rose in 20%, אבל ״ב״ כאן הוא by.",
+        "״עלייה של מכירות״ יוצא increase of sales, במקום increase in sales.",
+        "ו־raise (להעלות משהו) מתבלבל עם rise (לעלות לבד): They raised prices · Prices rose."
+      ]}
+    ],
+    bridges: [
+      {h:"המכירות עלו ב־20 אחוז", e:"Sales rose by 20%.", n:"by: בכמה"},
+      {h:"מספר המשתמשים ירד ל־500", e:"The number of users fell to 500.", n:"to: לאן"},
+      {h:"הייתה עלייה חדה במחירים", e:"There was a sharp increase in prices.", n:"increase in"},
+      {h:"ההכנסות נשארו יציבות", e:"Revenue remained stable.", n:"remained stable"},
+      {h:"ההרשמות הגיעו לשיא במאי", e:"Registrations peaked in May.", n:"peak"},
+      {h:"בהשוואה לשנה שעברה", e:"compared to last year", n:"compared to"}
+    ],
+    pairs: [
+      {a:["Sales rose by 100.","המכירות עלו ב־100 (בכמה)."], b:["Sales rose to 100.","המכירות עלו ל־100 (עד)."], w:"by: גודל השינוי. to: המספר בסוף."},
+      {a:["a sharp increase","עלייה חדה"], b:["a slight increase","עלייה קלה"], w:"sharp: גדולה ומהירה. slight: קטנה."},
+      {a:["Prices rose.","המחירים עלו. (בלי מושא)"], b:["They raised prices.","הם העלו את המחירים. (עם מושא)"], w:"rise: משהו עולה לבד. raise: מישהו מעלה משהו."},
+      {a:["Sales increased in May.","המכירות עלו במאי."], b:["Sales have increased since May.","המכירות עולות מאז מאי."], w:"עבר פשוט: תקופה שנגמרה. have: מגמה עד עכשיו."}
+    ],
+    examples: [
+      {e:"Sales rose by 20% last year.", h:"המכירות עלו ב־20 אחוז בשנה שעברה.", c:"work"},
+      {e:"The number of users fell to 500.", h:"מספר המשתמשים ירד ל־500.", c:"tech"},
+      {e:"There was a sharp increase in prices.", h:"הייתה עלייה חדה במחירים.", c:"daily"},
+      {e:"Revenue remained stable.", h:"ההכנסות נשארו יציבות.", c:"work"},
+      {e:"Registrations peaked in May.", h:"ההרשמות הגיעו לשיא במאי.", c:"learn"},
+      {e:"Our costs went down slightly.", h:"העלויות שלנו ירדו מעט.", c:"work"},
+      {e:"The number of visitors almost doubled.", h:"מספר המבקרים כמעט הוכפל.", c:"travel"},
+      {e:"Compared to last year, we sold more.", h:"בהשוואה לשנה שעברה, מכרנו יותר.", c:"work"},
+      {e:"Prices have increased since January.", h:"המחירים עולים מאז ינואר.", c:"daily"},
+      {e:"There was a slight drop in sales in August.", h:"הייתה ירידה קלה במכירות באוגוסט.", c:"work"},
+      {e:"Downloads grew steadily during the year.", h:"ההורדות גדלו בהדרגה במהלך השנה.", c:"tech"},
+      {e:"The temperature dropped to zero last night.", h:"הטמפרטורה ירדה לאפס בלילה.", c:"daily"},
+      {e:"Our team grew from five to twelve people.", h:"הצוות שלנו גדל מחמישה לשנים עשר אנשים.", c:"work"},
+      {e:"The graph shows a steady rise in users.", h:"הגרף מראה עלייה הדרגתית במשתמשים.", c:"tech"},
+      {e:"Sales are expected to grow next year.", h:"המכירות צפויות לגדול בשנה הבאה.", c:"work"},
+      {e:"The price of coffee went up by ten percent.", h:"מחיר הקפה עלה בעשרה אחוזים.", c:"food"},
+      {e:"The number of students increased dramatically.", h:"מספר הסטודנטים עלה בצורה דרמטית.", c:"learn"},
+      {e:"Traffic to the website fell sharply after the update.", h:"התנועה לאתר ירדה בחדות אחרי העדכון.", c:"tech"},
+      {e:"Rent has gone up a lot in Tel Aviv.", h:"שכר הדירה עלה מאוד בתל אביב.", c:"home"},
+      {e:"Our income stayed the same in the summer.", h:"ההכנסה שלנו נשארה זהה בקיץ.", c:"work"},
+      {e:"The new feature doubled our sales.", h:"הפיצ׳ר החדש הכפיל את המכירות שלנו.", c:"tech"},
+      {e:"Complaints decreased by half.", h:"התלונות ירדו בחצי.", c:"work"},
+      {e:"Flight prices usually peak in August.", h:"מחירי הטיסות בדרך כלל מגיעים לשיא באוגוסט.", c:"travel"},
+      {e:"Most of our users are between 25 and 40.", h:"רוב המשתמשים שלנו בין 25 ל־40.", c:"tech"},
+      {e:"We had twice as many visitors as last month.", h:"היו לנו פי שניים מבקרים מבחודש שעבר.", c:"fun"},
+      {e:"The number of tourists dropped during the winter.", h:"מספר התיירים ירד בחורף.", c:"travel"},
+      {e:"Energy costs have risen significantly.", h:"עלויות האנרגיה עלו באופן משמעותי.", c:"home"},
+      {e:"The chart shows a big difference between the two groups.", h:"הגרף מראה הבדל גדול בין שתי הקבוצות.", c:"learn"},
+      {e:"Profits reached a record high this quarter.", h:"הרווחים הגיעו לשיא של כל הזמנים ברבעון הזה.", c:"work"},
+      {e:"My screen time went down by an hour a day.", h:"זמן המסך שלי ירד בשעה ביום.", c:"feel"},
+      {e:"Orders fell slightly in December.", h:"ההזמנות ירדו מעט בדצמבר.", c:"food"},
+      {e:"About a third of our clients are in Europe.", h:"בערך שליש מהלקוחות שלנו באירופה.", c:"work"}
+    ]
+  }
+  ],
+  traps: [
+    {t:"sig", h:"היום אדבר על הפרויקט החדש.", w:"Today I will speak on the new project.", o:["Today I'm going to talk about the new project.","Today I will speak on the new project.","Today I talk about the new project."],
+     y:"פתיחה טבעית: Today I'm going to talk about… (תוכנית). speak on רשמי מאוד ונשמע מתורגם. I talk about בהווה פשוט נשמע כמו הרגל (אני מדבר על זה תמיד)."},
+    {t:"sig", h:"נעבור לתקציב.", w:"Let's move to the budget.", o:["Let's move on to the budget.","Let's move to the budget.","We move the budget."],
+     y:"המעבר הקבוע במצגות: move on to (ממשיכים הלאה ל…). move to פירושו לעבור דירה או מקום. We move the budget אומר שמזיזים את התקציב."},
+    {t:"sig", h:"כפי שאפשר לראות בשקף…", w:"Like you see in the slide…", o:["As you can see on this slide…","Like you see in the slide…","How you can see the slide…"],
+     y:"הביטוי: As you can see on this slide. as (כפי ש…) ולא like או how. על שקף אומרים on, כמו על מסך, ולא in. במצגת, משפטים כאלה עוזרים לקהל לעקוב."},
+    {t:"sig", h:"אבדוק ואחזור אליך (על שאלה).", w:"I will check and return you.", o:["Let me get back to you on that.","I will check and return you.","I come back to you."],
+     y:"הביטוי המקצועי: Let me get back to you on that. return you פירושו ״להחזיר אותך״, ולא ״לחזור אליך״. I come back to you בהווה לא מבטיח המשך."},
+    {t:"sig", h:"לסיכום, אנחנו צריכים יותר זמן.", w:"In summary of all, we need more time.", o:["To sum up, we need more time.","In summary of all, we need more time.","For summary, we need more time."],
+     y:"פתיחת סיכום: To sum up, או In summary (בלי of all). For summary שגוי. מילת הסיכום מסמנת לקהל שהמצגת מסתיימת, ולכן כדאי להגיד אותה בבירור."},
+    {t:"sig", h:"יש שאלות?", w:"There are questions?", o:["Are there any questions?","There are questions?","Have you questions?"],
+     y:"השאלה הקבועה: Are there any questions? (are קופץ, ו־any בשאלה). There are questions? הוא משפט רגיל עם סימן שאלה. Have you questions? ישן מאוד; היום אומרים Do you have any questions?"},
+    {t:"data", h:"המכירות עלו ב־20 אחוז.", w:"Sales rose in 20%.", o:["Sales rose by 20%.","Sales rose in 20%.","Sales rised by 20%."],
+     y:"גודל השינוי: by: rose by 20%. in אחרי rose מתאים לזמן (rose in May), לא לגודל. העבר של rise הוא rose (חריג), ו־rised לא קיים."},
+    {t:"data", h:"הייתה עלייה חדה במכירות.", w:"There was a sharp increase of sales.", o:["There was a sharp increase in sales.","There was a sharp increase of sales.","There was a sharply increase in sales."],
+     y:"אחרי השם increase (וגם rise, drop, decrease) בא in: an increase in sales. of כאן נשמע מתורגם. לפני שם בא תואר (sharp), לא תואר הפועל (sharply)."},
+    {t:"data", h:"הם העלו את המחירים.", w:"They rose the prices.", o:["They raised the prices.","They rose the prices.","They rised the prices."],
+     y:"raise (raised) = להעלות משהו, עם מושא: They raised prices. rise (rose) = לעלות לבד, בלי מושא: Prices rose. rised לא קיים."},
+    {t:"data", h:"המכירות ירדו מעט.", w:"Sales fell slight.", o:["Sales fell slightly.","Sales fell slight.","Sales felled slightly."],
+     y:"אחרי פועל בא תואר פועל: fell slightly. slight הוא תואר שבא לפני שם (a slight drop). העבר של fall הוא fell, ו־felled הוא פועל אחר (לכרות עצים)."},
+    {t:"data", h:"המחירים עולים מאז ינואר.", w:"Prices increase since January.", o:["Prices have increased since January.","Prices increase since January.","Prices are increased since January."],
+     y:"מגמה שהתחילה בעבר ונמשכת עד עכשיו, עם since: have + צורה שלישית: have increased. הווה פשוט עם since שגוי. are increased הוא סביל, ולא מתאים כאן."},
+    {t:"data", h:"מספר המשתמשים ירד ל־500.", w:"The number of users went down until 500.", o:["The number of users fell to 500.","The number of users went down until 500.","The number of user fell to 500."],
+     y:"המספר בסוף: to: fell to 500. until מתאר זמן, לא מספר. the number of + רבים: users, עם s. בעברית ״עד״ משמש גם לזמן וגם למספר, ובאנגלית לא."}
+  ],
+  choose: [
+    {t:"sig", s:"Today I'm going to ___ about our new project.", o:["talk","speak on","say"], y:"התשובה: talk. talk about = לדבר על. speak on רשמי מדי, ו־say about לא בא בפתיחה כזאת. במצגת, משפטים כאלה עוזרים לקהל לעקוב."},
+    {t:"sig", s:"Let's move ___ to the budget.", o:["on","in","up"], y:"התשובה: on. move on to = לעבור הלאה ל…. move in ו־move up הם ביטויים אחרים. במצגת, משפטים כאלה עוזרים לקהל לעקוב."},
+    {t:"sig", s:"As you can see ___ this slide, sales went up.", o:["on","in","at"], y:"התשובה: on. על שקף, כמו על מסך: on this slide. in ו־at לא מתאימים כאן. במצגת, משפטים כאלה עוזרים לקהל לעקוב."},
+    {t:"sig", s:"That ___ me to my next point.", o:["brings","takes","gives"], y:"התשובה: brings. That brings me to… = וזה מביא אותי ל…, מעבר קבוע במצגות. במצגת, משפטים כאלה עוזרים לקהל לעקוב."},
+    {t:"sig", s:"Let me get ___ to you on that.", o:["back","return","again"], y:"התשובה: back. get back to you = לחזור אליך עם תשובה. return ו־again לא בונים את הביטוי. במצגת, משפטים כאלה עוזרים לקהל לעקוב."},
+    {t:"sig", s:"To ___ up, we need more time.", o:["sum","summary","some"], y:"התשובה: sum. To sum up = לסיכום. summary הוא שם (In summary), ו־some היא מילה אחרת לגמרי. במצגת, משפטים כאלה עוזרים לקהל לעקוב."},
+    {t:"sig", s:"Are there ___ questions?", o:["any","some of","a"], y:"התשובה: any. בשאלה פתוחה: any questions. some of ו־a לא מתאימים כאן. במצגת, משפטים כאלה עוזרים לקהל לעקוב."},
+    {t:"data", s:"Sales rose ___ 20% last year.", o:["by","in","with"], y:"התשובה: by. גודל השינוי: by. in מתאים לזמן או למקום, ו־with לא מתאים. by = בכמה, to = עד איזה מספר."},
+    {t:"data", s:"There was a sharp increase ___ prices.", o:["in","of","on"], y:"התשובה: in. an increase in + מה שעלה. of ו־on נשמעים מתורגמים. זו שפה שחוזרת כמעט בכל מצגת עם גרף."},
+    {t:"data", s:"The number of users fell ___ 500.", o:["to","until","by until"], y:"התשובה: to. המספר שבו נגמר השינוי: to. until מתאר זמן. by = בכמה, to = עד איזה מספר. על גרף שנגמר מדברים בעבר פשוט."},
+    {t:"data", s:"Revenue ___ stable.", o:["remained","remain","was remain"], y:"התשובה: remained. remained stable = נשאר יציב, בעבר. was remain שגוי. זו שפה שחוזרת כמעט בכל מצגת עם גרף."},
+    {t:"data", s:"Our costs went down ___.", o:["slightly","slight","slighter"], y:"התשובה: slightly. אחרי פועל: תואר פועל (slightly). slight בא לפני שם (a slight drop). זו שפה שחוזרת כמעט בכל מצגת עם גרף."},
+    {t:"data", s:"They ___ the price last month.", o:["raised","rose","risen"], y:"התשובה: raised. raise + מושא (the price): הם העלו. rose ו־risen הם של rise, שבא בלי מושא. זו שפה שחוזרת כמעט בכל מצגת עם גרף."},
+    {t:"data", s:"Prices have ___ since January.", o:["increased","increase","increasing"], y:"התשובה: increased. have + צורה שלישית: מגמה שנמשכת עד עכשיו. זו שפה שחוזרת כמעט בכל מצגת עם גרף. עם since תמיד בא have."}
+  ],
+  meaning: [
+    {t:"sig", e:"Let's move on to the budget.", o:["בואו נעבור לתקציב","בואו נזיז את התקציב","בואו נוותר על התקציב"], y:"move on to: מעבר לחלק הבא במצגת. ״להזיז״ הוא move, ו״לוותר״ הוא skip או drop. במצגת, משפטים כאלה עוזרים לקהל לעקוב."},
+    {t:"sig", e:"Let me get back to you on that.", o:["אבדוק ואחזור אליך על זה","תחזור אליי","בוא נחזור אחורה"], y:"get back to you: אחזור אליך עם תשובה. דרך מקצועית לא לנחש כשאתה לא יודע. במצגת, משפטים כאלה עוזרים לקהל לעקוב."},
+    {t:"sig", e:"That brings me to my next point.", o:["וזה מביא אותי לנקודה הבאה","תביא לי את הנקודה הבאה","הנקודה הזאת חשובה"], y:"That brings me to: מעבר בין חלקים שמחבר את מה שנאמר למה שיבוא. במצגת, משפטים כאלה עוזרים לקהל לעקוב."},
+    {t:"sig", e:"To sum up, …", o:["לסיכום, …","לחבר את הכול","בהתחלה, …"], y:"To sum up: מסמן שהמצגת לקראת סוף, ושמגיע הסיכום. במצגת, משפטים כאלה עוזרים לקהל לעקוב. אלה ביטויים קבועים, כדאי ללמוד אותם כגוש."},
+    {t:"data", e:"Sales rose by 20%.", o:["המכירות עלו ב־20 אחוז","המכירות עלו ל־20 אחוז","המכירות ירדו ב־20 אחוז"], y:"by: גודל השינוי. ״עלו ל־20 אחוז״ הוא rose to 20%, ו״ירדו״ הוא fell. by = בכמה, to = עד איזה מספר."},
+    {t:"data", e:"Revenue remained stable.", o:["ההכנסות נשארו יציבות","ההכנסות עלו","ההכנסות קרסו"], y:"remained stable: לא השתנו. ״עלו״ הוא rose, ו״קרסו״ הוא collapsed, או fell sharply. זו שפה שחוזרת כמעט בכל מצגת עם גרף."},
+    {t:"data", e:"Registrations peaked in May.", o:["ההרשמות הגיעו לשיא במאי","ההרשמות התחילו במאי","ההרשמות נעצרו במאי"], y:"peak: להגיע לשיא. בדרך כלל אחר כך יש ירידה. זו שפה שחוזרת כמעט בכל מצגת עם גרף. על גרף שנגמר מדברים בעבר פשוט."},
+    {t:"data", e:"The number of visitors almost doubled.", o:["מספר המבקרים כמעט הוכפל","מספר המבקרים ירד בחצי","יש שני מבקרים"], y:"double: להכפיל. almost doubled: כמעט פי שניים. ״ירד בחצי״ הוא fell by half. זו שפה שחוזרת כמעט בכל מצגת עם גרף."}
+  ],
+  scene: {
+    who: "Linda · the practice run",
+    intro: "מחר אתה מציג את הפרויקט להנהלה. לינדה, המנהלת שלך, עושה איתך חזרה ומבקשת לשמוע משפטים מהמצגת. ענה כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תעשה את זה שוב.",
+    after: "שים לב לתשובות לדוגמה: Today I'm going to talk about…, As you can see…, rose by…, remained stable, Let's move on to…, Let me get back to you on that, ו־To sum up.",
+    q: [
+      {e:"Okay, start. How do you open?", h:"פתח: היום תדבר על אפליקציית הלמידה החדשה.", m:"Good morning. Today I'm going to talk about our new learning app."},
+      {e:"Good. What's on the first slide?", h:"תאר: כפי שאפשר לראות, מספר המשתמשים עלה ב־30 אחוז.", m:"As you can see, the number of users rose by 30%."},
+      {e:"Nice. And the costs?", h:"אמור שהעלויות נשארו יציבות.", m:"Our costs remained stable."},
+      {e:"How do you get to the next part?", h:"עבור לתוכנית לשנה הבאה.", m:"Let's move on to our plan for next year."},
+      {e:"And if someone asks a question you can't answer?", h:"אמור שתבדוק ותחזור אליהם.", m:"That's a good question. Let me get back to you on that."},
+      {e:"Great. How do you finish?", h:"סכם במשפט אחד, ושאל אם יש שאלות.", m:"To sum up, the app is growing fast. Are there any questions?"}
+    ]
+  }
+});

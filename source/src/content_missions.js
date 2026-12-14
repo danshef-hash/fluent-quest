@@ -59,5 +59,28 @@ window.MISSIONS = {
       {e:"Do you have family in the United States?", h:"ענה בתשובה קצרה, ואם כן, מי ואיפה הם גרים.", m:"No, I don't. / Yes, I do. My cousin lives in New Jersey."},
       {e:"Okay. Do you have any questions for me?", h:"שאל את הקצין איפה לוקחים את המזוודות.", m:"Yes. Where do I get my bags?"}
     ]
+  },
+  w4: {
+    id: "w4", world: 4, title: "הצגת פרויקט להנהלה", who: "Linda Park · VP of Product", them: "Linda", me: "Presenter", turns: 8, scene: null,
+    tools: ["shh", "if3", "mh", "mgh", "rep", "repq", "pol", "sft", "eml", "emf", "sig", "data"], label: "משימת בוס: הצגת פרויקט להנהלה",
+    intro: "אתה מציג להנהלה את הפרויקט שלך: מה המצב, מה המספרים, מה השתבש ומה למדתם. לינדה, סגנית הנשיאה, שואלת שאלות, ובאחת מהן היא מציעה משהו שאתה לא מסכים איתו. 8 תורות, בלי תיקונים באמצע, ובסוף משוב מפורט עם עד 3 תיקונים חשובים.",
+    offline: "המאמן AI לא פעיל עכשיו, ולכן הפגישה תרוץ במסלול קבוע של 8 תורות, ובסוף תשווה לתשובות לדוגמה. עם מפתח API וחיבור לאינטרנט לינדה מגיבה לתשובות שלך ונותנת משוב אישי.",
+    start: "התחל להציג", busy: "לינדה חושבת…", again: "מצגת חדשה", last: "המשוב מהמצגת הקודמת",
+    focus: "presenting and signposting, describing data and trends, regret and the third conditional (should have, If we had…, we would have…), deductions about the past (must have, might have), reported speech, polite disagreement and softening",
+    instr: "Role-play. You are Linda Park, VP of Product at a fictional tech company. The presenter is an Israeli project lead (B2) presenting their project, a learning app for schools, to management. Facts you can use: users grew 30% this quarter, costs stayed about the same, the launch in March was two weeks late because of a bug, and one big client complained that the app was slow. Ask ONE short, realistic question per turn: ask for the numbers, what went wrong and what they would have done differently, what the client said, why something might have happened, and at one point suggest launching in a new country next month so they can disagree with you politely. Keep your sentences natural and businesslike. Do not correct their English. Plain text only, no stage directions.",
+    open: "(The presenter has just started the meeting. Greet them briefly and ask them to begin.)",
+    pre: "(After this answer, ask your last question: What's the one thing you need from us?)",
+    close: "(This was the presenter's last turn. Thank them briefly, say what you'll do next, and end the meeting. Do not ask another question.)",
+    task: "Here is a meeting where a project lead (the learner, a B2 speaker) presents to Linda, a VP.",
+    q: [
+      {e:"Thanks for coming. Whenever you're ready.", h:"פתח את המצגת: אמור על מה תדבר.", m:"Thank you. Today I'm going to talk about the progress of our learning app."},
+      {e:"Good. How are the numbers this quarter?", h:"תאר: המשתמשים עלו ב־30 אחוז, והעלויות נשארו יציבות.", m:"The number of users rose by 30%, and our costs remained stable."},
+      {e:"Impressive. But the launch was late, wasn't it?", h:"הודה: הייתם צריכים לבדוק את המערכת מוקדם יותר.", m:"Yes. We should have tested the system earlier."},
+      {e:"What would have happened if you had tested it earlier?", h:"אמור שהייתם משיקים בזמן.", m:"If we had tested it earlier, we would have launched on time."},
+      {e:"One of our clients complained. What did they say?", h:"מסור: הם אמרו שהאפליקציה איטית מדי.", m:"They said the app was too slow."},
+      {e:"Why do you think it was slow?", h:"נחש: אולי השרת היה עמוס מדי.", m:"The server might have been overloaded."},
+      {e:"I think we should launch in Spain next month.", h:"חלוק בנימוס, והצע לחכות שלושה חודשים.", m:"I see your point, but I'm worried it's too early. What if we waited three months?"},
+      {e:"Fair enough. What's the one thing you need from us?", h:"בקש בנימוס עוד מפתח אחד לצוות.", m:"I was wondering if we could get one more developer for the team."}
+    ]
   }
 };
