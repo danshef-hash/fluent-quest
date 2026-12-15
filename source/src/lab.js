@@ -57,33 +57,32 @@ function trcheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp'),v=(
  <h3 style="margin-top:10px">מה השתנה</h3><p>${fmt((x.task==='neg'||x.task==='q'?'':'המבנה: '+E.n+' ('+E.s+'). ')+x.to.rule)}</p>${bdHTML(x.to.text)}<button class="btn2 wide" data-act="spoke1">אמרתי את המשפט הנכון בקול</button>${nextBtn}</div>`}
 
 /* ---------- the lab: a hub for the tools and games ---------- */
-const labCard=(h,t,d)=>`<a href="#${h}" class="card labc" style="display:block;text-decoration:none;color:var(--ink)"><h3 style="margin:0">${t}</h3><p class="mut small" style="margin:4px 0 0">${d}</p></a>`;
-const labMode=(m,t,d)=>`<button class="card labc" style="text-align:right;width:100%" data-act="start" data-mode="${m}" data-title="${esc(t)}"><b>${esc(t)}</b><br><span class="mut small">${esc(d)}</span></button>`;
-function vLab(){return `<section class="band"><h1>המעבדה</h1><p class="mut">משחקים וכלים שמשלימים את היחידות: לבנות משפטים בעצמך, לשמוע אנגלית אמיתית, ולדבר בחופשיות. הכול מותאם ליחידות שאתה עובד עליהן.</p>
- <h2>לחשוב ולבנות</h2><div class="labg">${labCard('compass','מצפן הדקדוק','מה רוצים להגיד? המצפן בונה את הרכבת, ומסביר כל קרון.')}${labMode('trans','מכונת ההמרה','הפוך משפט לשלילה, לשאלה או לזמן אחר.')}${labMode('timeline','ציר הזמן','איפה המשפט על ציר הזמן? הבנה של זמנים בלי מונחים.')}${labMode('chunks','צייד הגושים','איזה גוש מוכן אומר את מה שרצית?')}</div>
- <h2 style="margin-top:18px">לשמוע</h2><div class="labg">${labCard('listen','האזנה','שיחות קצרות בקצב טבעי, ודיבור מהיר: gonna, wanna, didja.')}${HAS_TTS?labMode('dict','הכתבה','שומעים משפט וכותבים אותו בדיוק.'):''}${labCard('sounds','צלילים והגייה','th, w, ship מול sheep, הדגשה, can מול can\'t.')}${labMode('real','מה הוא באמת התכוון','ביטויים שהמשמעות שלהם שונה מהמילים.')}</div>
- <h2 style="margin-top:18px">לדבר חופשי</h2><div class="labg">${labCard('sixty','60 שניות','נושא אחד, דקה אחת, בלי לעצור. ובסוף מדדים של שטף.')}${labCard('debate','דיבייט','טוענים בעד או נגד, והמאמן טוען הפוך.')}${labCard('record','ההקלטה החודשית','דקה אחת בחודש, כדי לשמוע איך הדיבור שלך משתנה.')}${labCard('ladder','סולם הביטחון','12 אתגרים אמיתיים, מדיבור לבד ועד ראיון באנגלית.')}</div>
- <h2 style="margin-top:18px">מילים</h2><div class="labg">${labCard('words','100 המילים','המילים הכי שימושיות באנגלית, עם תרגול.')}</div></section>`}
+const labCard=(h,ic,t,d)=>gTile(ic,t,d,'#'+h);
+const labMode=(m,ic,t,d)=>gTile(ic,esc(t),esc(d),modeAttr(m,t));
+function vLab(){return `<section class="band"><h1>המעבדה</h1><p class="mut">משחקים וכלים שמשלימים את היחידות, ומותאמים ליחידות שאתה עובד עליהן.</p>
+ <h2 style="margin-top:20px">לחשוב ולבנות</h2><div class="labg">${labCard('compass','compass','מצפן הדקדוק','מה רוצים להגיד? המצפן בונה את הרכבת, ומסביר כל קרון.')}${labMode('trans','swap','מכונת ההמרה','הפוך משפט לשלילה, לשאלה או לזמן אחר.')}${labMode('timeline','line','ציר הזמן','איפה המשפט על ציר הזמן? הבנה של זמנים בלי מונחים.')}${labMode('chunks','chunk','צייד הגושים','איזה גוש מוכן אומר את מה שרצית?')}</div>
+ <h2>לשמוע</h2><div class="labg">${labCard('listen','ear','האזנה','שיחות קצרות בקצב טבעי, ודיבור מהיר: gonna, wanna, didja.')}${HAS_TTS?labMode('dict','write','הכתבה','שומעים משפט וכותבים אותו בדיוק.'):''}${labCard('sounds','wave','צלילים והגייה','th, w, ship מול sheep, הדגשה, can מול can\'t.')}${labMode('real','mask','מה הוא באמת התכוון','ביטויים שהמשמעות שלהם שונה מהמילים.')}</div>
+ <h2>לדבר חופשי</h2><div class="labg">${labCard('sixty','clock','60 שניות','נושא אחד, דקה אחת, בלי לעצור. ובסוף מדדים של שטף.')}${labCard('debate','talk','דיבייט','טוענים בעד או נגד, והמאמן טוען הפוך.')}${labCard('record','rec','ההקלטה החודשית','דקה אחת בחודש, כדי לשמוע איך הדיבור שלך משתנה.')}${labCard('ladder','ladder','סולם הביטחון','12 אתגרים אמיתיים, מדיבור לבד ועד ראיון באנגלית.')}</div>
+ <h2>מילים</h2><div class="list">${linkRow('words','words','100 המילים','המילים הכי שימושיות באנגלית, עם תרגול.')}</div></section>`}
 
 /* ---------- the grammar compass ---------- */
 let CMP={st:'ps',f:'+',si:1,vi:0};
 function vCompass(){if(CMP.st==='ppc'&&!DURV.includes(CMP.vi))CMP.vi=0;const r=conj(CMP.st,CMP.f,CMP.si,CMP.vi),E=ESTR[CMP.st],u=UM[E.u];const tl=ENG_TOOL(CMP.st);
  const chips=(k,list)=>`<div class="filters" role="group" style="flex-wrap:wrap">${list.map(([v,l])=>`<button data-act="cmp" data-k="${k}" data-v="${v}" aria-pressed="${String(CMP[k])===String(v)}">${fmt(l)}</button>`).join('')}</div>`;
- return `<section class="band"><div class="kicker"><a href="#lab" style="color:var(--sky)">המעבדה</a></div><h1>מצפן הדקדוק</h1><p class="mut">לא מתחילים מהדקדוק. מתחילים ממה שרוצים להגיד, והמצפן אומר אילו קרונות צריך ולמה.</p>
- <h3>1. מה אתה רוצה להגיד?</h3>${chips('st',ESTR_ORDER.map(k=>[k,ESTR[k].n]))}
- <h3>2. איך?</h3>${chips('f',[['+','חיוב'],['-','שלילה'],['?','שאלה']])}
- <h3>3. מי?</h3>${chips('si',ESUBJ.map((s,i)=>[i,s.w]))}
- <h3>4. איזה פועל?</h3>${chips('vi',EVERB.map((v,i)=>[i,v.b+' · '+v.h]).filter(([i])=>CMP.st!=='ppc'||DURV.includes(i)))}
- <div class="card" style="border-color:var(--teal)"><div class="mut small"><bdi dir="ltr">${esc(E.s)}</bdi> · ${esc(EFORM[CMP.f])}</div>${carsHTML(r.cars)}
- <div class="row">${playBtn(r.text)}<div class="ltr" style="flex:1;font-size:20px;color:var(--teal)">${esc(r.text)}</div></div>
- <p style="margin-top:10px">${fmt(r.rule)}</p>${bdHTML(r.text)}
- ${u?`<a href="#unit-${u.id}" style="color:var(--sky)">היחידה שמלמדת את זה: ${esc(u.title)}</a>`:'<p class="mut small">היחידה שמלמדת את זה עוד בבנייה.</p>'}
- ${tl?`<button class="btn2 wide" style="margin-top:10px" data-act="start" data-mode="trans" data-tool="${tl}" data-title="מכונת ההמרה">תרגל את המבנה הזה במכונת ההמרה</button>`:''}</div></section>`}
+ return `<section class="band"><div class="kicker"><a href="#lab">המעבדה</a></div><h1>מצפן הדקדוק</h1><p class="mut">לא מתחילים מהדקדוק. מתחילים ממה שרוצים להגיד. כל בחירה למטה משנה את הרכבת.</p>
+ <div class="card stage">${carsHTML(r.cars)}<div class="row" style="flex-wrap:nowrap">${playBtn(r.text)}<div class="ltr" style="flex:1;font-size:20px;font-weight:700;line-height:1.3">${esc(r.text)}</div></div></div>
+ <h3 style="margin-top:20px">מה אתה רוצה להגיד?</h3>${chips('st',ESTR_ORDER.map(k=>[k,ESTR[k].n]))}
+ <h3 style="margin-top:14px">איך?</h3>${chips('f',[['+','חיוב'],['-','שלילה'],['?','שאלה']])}
+ <h3 style="margin-top:14px">מי?</h3>${chips('si',ESUBJ.map((s,i)=>[i,s.w]))}
+ <h3 style="margin-top:14px">איזה פועל?</h3>${chips('vi',EVERB.map((v,i)=>[i,v.b+' · '+v.h]).filter(([i])=>CMP.st!=='ppc'||DURV.includes(i)))}
+ <div class="card"><h2>למה ככה?</h2><div class="formula">${esc(E.s)}</div><p>${fmt(r.rule)}</p>${bdHTML(r.text)}
+ ${u?`<p style="margin:14px 0 0"><a href="#unit-${u.id}">היחידה שמלמדת את זה: ${esc(u.title)}</a></p>`:'<p class="mut small">היחידה שמלמדת את זה עוד בבנייה.</p>'}
+ ${tl?`<button class="btn2 wide" style="margin-top:12px" data-act="start" data-mode="trans" data-tool="${tl}" data-title="מכונת ההמרה">תרגל את המבנה הזה במכונת ההמרה</button>`:''}</div></section>`}
 
 /* ---------- pronunciation ---------- */
 let SND=null;
-function vSounds(){return `<section class="band"><div class="kicker"><a href="#lab" style="color:var(--sky)">המעבדה</a></div><h1>צלילים והגייה</h1><p class="mut">הצלילים והדפוסים שהכי קשים לדוברי עברית. בכל נושא: מה קורה, איך עושים את זה עם הפה, זוגות מילים להשוואה, ותרגיל ״איזו מילה שמעת?״.</p>
- ${window.SOUNDS.map(s=>`<a href="#sound-${s.id}" class="card" style="display:block;text-decoration:none;color:var(--ink)"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${fmt(s.t)}</h2><span class="chip en">${esc(s.s)}</span></div>${P.snd[s.id]!=null?`<p class="mut small" style="margin:4px 0 0">השיא שלך בתרגיל: ${P.snd[s.id]}/10</p>`:''}</a>`).join('')}</section>`}
+function vSounds(){return `<section class="band"><div class="kicker"><a href="#lab">המעבדה</a></div><h1>צלילים והגייה</h1><p class="mut">הצלילים והדפוסים שהכי קשים לדוברי עברית. בכל נושא: מה קורה, איך עושים את זה עם הפה, זוגות מילים להשוואה, ותרגיל ״איזו מילה שמעת?״.</p>
+ <div class="list">${window.SOUNDS.map(s=>`<a href="#sound-${s.id}" class="lrow"><span class="lt"><b>${fmt(s.t)}</b>${P.snd[s.id]!=null?`<span class="mut small">השיא שלך בתרגיל: ${P.snd[s.id]}/10</span>`:''}</span><span class="chip en">${esc(s.s)}</span><span class="lgo">${uIcon('go')}</span></a>`).join('')}</div></section>`}
 function soundRound(s){const r=Math.random;if(s.pairs){const p=s.pairs[Math.floor(r()*s.pairs.length)];const w=p[Math.floor(r()*2)];return {w,opts:p.slice(),ans:w}}
  const ks=Object.keys(s.groups);const k=ks[Math.floor(r()*ks.length)];const g=s.groups[k];const w=g[Math.floor(r()*g.length)];return {w,opts:ks,ans:k}}
 function vSound(id){const s=window.SOUNDS.find(x=>x.id===id);if(!s)return vSounds();if(!SND||SND.id!==id)SND={id,n:0,ok:0,cur:null,done:false};
@@ -92,7 +91,7 @@ function vSound(id){const s=window.SOUNDS.find(x=>x.id===id);if(!s)return vSound
  if(SND.done)drill=`<div class="card"><h3>${SND.ok}/10</h3><p>${SND.ok>=9?'מצוין: האוזן שלך כבר מבחינה בין הצלילים.':SND.ok>=7?'טוב מאוד. עוד סבב או שניים, והאוזן תתרגל לגמרי.':'זה בדיוק הצליל שכדאי לתרגל. הקשב שוב לזוגות למעלה, ונסה סבב נוסף.'}</p><button class="btn wide" data-act="sdrill">סבב חדש</button></div>`;
  else if(SND.cur){const c=SND.cur;drill=`<div class="card"><p class="mut">שאלה ${SND.n+1} מתוך 10 · ${s.pairs?'איזו מילה שמעת?':'איך נשמעת הסיומת?'}</p><button class="btn" data-act="splay">השמע שוב</button><div class="opts" id="opts">${c.opts.map(o=>`<button class="${s.pairs?'ltr':''}" data-act="sans" data-v="${esc(o)}">${s.pairs?esc(o):esc(GL[o]||o)}</button>`).join('')}</div><div id="fb"></div></div>`}
  else drill=`<button class="btn wide" data-act="sdrill">התחל תרגיל: 10 שאלות</button>`;
- return `<section class="band"><div class="kicker"><a href="#sounds" style="color:var(--sky)">צלילים והגייה</a></div><h1>${fmt(s.t)}</h1>
+ return `<section class="band"><div class="kicker"><a href="#sounds">צלילים והגייה</a></div><h1>${fmt(s.t)}</h1>
  ${s.d.map(p=>`<p>${fmt(p)}</p>`).join('')}<div class="card"><h3>איך עושים את זה</h3><p style="margin:0">${fmt(s.tip)}</p></div>
  ${s.pairs?`<h2>זוגות להשוואה</h2>${s.pairs.map(p=>`<div class="pair2"><div class="row">${playBtn(p[0])}<span class="ltr">${esc(p[0])}</span></div><div class="row">${playBtn(p[1])}<span class="ltr">${esc(p[1])}</span></div></div>`).join('')}`:`<h2>לפי הצליל</h2>${Object.keys(s.groups).map(k=>`<div class="card"><h3 style="margin:0 0 6px">${esc(GL[k]||k)}</h3><div class="row" style="flex-wrap:wrap">${s.groups[k].map(w=>`<button class="chip" data-say="${esc(w)}"><bdi dir="ltr">${esc(w)}</bdi></button>`).join('')}</div></div>`).join('')}`}
  <h2 style="margin-top:18px">תרגיל: איזו מילה שמעת?</h2>${drill}
@@ -108,22 +107,22 @@ function soundAns(v){const c=SND&&SND.cur;if(!c||c.done)return;c.done=true;const
 /* ---------- listening ---------- */
 let LST=null;
 function vListen(){const w=Math.max(1,curUnit().world);const L=window.LISTEN;
- return `<section class="band"><div class="kicker"><a href="#lab" style="color:var(--sky)">המעבדה</a></div><h1>האזנה</h1><p class="mut">אנגלית בקצב טבעי. קודם מקשיבים בלי טקסט, עונים, ורק אז רואים מה נאמר. ההקראה של המכשיר לא מושלמת, אבל היא מתרגלת את האוזן לקצב ולחיבורים בין מילים.</p>
- <h2>שיחות קצרות</h2>${[1,2,3,4,5,6].map(lv=>{const items=L.map((x,i)=>[x,i]).filter(([x])=>x.lv===lv);return `<h3 style="margin:14px 0 4px">עולם ${lv}${lv>w+1?' <span class="mut small">· מתקדם בשבילך כרגע</span>':''}</h3>`+items.map(([x,i])=>`<a href="#listen-${i}" class="unit${P.lst[i]?' ready':''}" style="text-decoration:none"><span>${esc(x.t)}</span><span class="small mut">${P.lst[i]?'✓':''}</span></a>`).join('')}).join('')}
+ return `<section class="band"><div class="kicker"><a href="#lab">המעבדה</a></div><h1>האזנה</h1><p class="mut">אנגלית בקצב טבעי. קודם מקשיבים בלי טקסט, עונים, ורק אז רואים מה נאמר. ההקראה של המכשיר לא מושלמת, אבל היא מתרגלת את האוזן לקצב ולחיבורים בין מילים.</p>
+ <h2>שיחות קצרות</h2><div class="list">${[1,2,3,4,5,6].map(lv=>{const items=L.map((x,i)=>[x,i]).filter(([x])=>x.lv===lv);return `<details${lv===w?' open':''}><summary class="fold"><b>עולם ${lv}${lv>w+1?' <span class="mut small">(מתקדם בשבילך כרגע)</span>':''}</b><span class="mut small">${items.filter(([,i])=>P.lst[i]).length}/${items.length}</span></summary><div class="dbody plain">${items.map(([x,i])=>`<a href="#listen-${i}" class="unit${P.lst[i]?' ready':''}"><b>${esc(x.t)}</b><span class="us">${P.lst[i]?'✓':''}</span></a>`).join('')}</div></details>`}).join('')}</div>
  <h2 style="margin-top:20px">דיבור מהיר</h2><p class="mut">ככה מילים נדבקות זו לזו בשיחה אמיתית. הקשב, נסה לזהות מה נאמר, ואז לחץ ״מה נאמר?״.</p>
- ${window.FAST.map((x,i)=>`<div class="ex">${playBtn(x.e)}<div class="t"><div class="e">${esc(x.r)}</div><div class="fastrev" id="fr${i}" hidden><div class="ltr">${esc(x.e)}</div><div class="ltr mut small">= ${esc(x.f)}</div><div class="h">${esc(x.h)}</div><div class="n">${fmt(x.n)}</div></div><button class="ghost small" style="min-height:36px;padding:2px 10px;margin-top:4px" data-act="frev" data-i="${i}">מה נאמר?</button></div></div>`).join('')}</section>`}
+ ${window.FAST.map((x,i)=>`<div class="ex">${playBtn(x.e)}<div class="t"><div class="e">${esc(x.r)}</div><div class="fastrev" id="fr${i}" hidden><div class="ltr">${esc(x.e)}</div><div class="ltr mut small">= ${esc(x.f)}</div><div class="h">${esc(x.h)}</div><div class="n">${fmt(x.n)}</div></div><button class="ghost small" style="margin-top:6px" data-act="frev" data-i="${i}">מה נאמר?</button></div></div>`).join('')}</section>`}
 function engVoices(){if(!HAS_TTS)return [];let v=[];try{v=speechSynthesis.getVoices()||[]}catch(e){}const on=navigator.onLine!==false;const en=v.filter(x=>/^en/i.test(x.lang)&&(on||x.localService));const us=en.filter(x=>/^en[-_]US/i.test(x.lang));const o=us.concat(en.filter(x=>!us.includes(x)));return o}
 function sayLines(lines,slow){if(!HAS_TTS){toast('ההקראה לא זמינה בדפדפן הזה.');return}try{speechSynthesis.cancel();const vs=engVoices();lines.forEach(l=>{const u=new SpeechSynthesisUtterance(l.e);u.lang='en-US';const v=vs.length?vs[l.w==='A'?0:Math.min(1,vs.length-1)]:null;if(v)u.voice=v;u.rate=slow||rate<1?0.75:1;if(l.w!=='A'&&vs.length<2)u.pitch=0.75;speechSynthesis.speak(u)})}catch(e){toast('ההקראה לא זמינה כאן.')}}
 function vListenItem(i){const x=window.LISTEN[i];if(!x)return vListen();if(!LST||LST.i!==i)LST={i,ans:null,opts:shuffle(x.o.slice())};const done=LST.ans!=null;
- return `<section class="band"><div class="kicker"><a href="#listen" style="color:var(--sky)">האזנה</a> · עולם ${x.lv}</div><h1>${esc(x.t)}</h1>
+ return `<section class="band"><div class="kicker"><a href="#listen">האזנה</a> · עולם ${x.lv}</div><h1>${esc(x.t)}</h1>
  <div class="row"><button class="btn" data-act="lplay">השמע את השיחה</button><button class="btn2" data-act="lslow">לאט</button></div>
  <div class="card"><p><b>${esc(x.q)}</b></p><div class="opts" id="opts">${LST.opts.map(o=>`<button data-act="lans" data-v="${esc(o)}" ${done?'disabled':''} class="${done&&o===x.o[0]?'ok':done&&o===LST.ans?'no':''}">${esc(o)}</button>`).join('')}</div>
  ${done?`<div class="fb ${LST.ans===x.o[0]?'ok':'no'}"><h3>${LST.ans===x.o[0]?'נכון!':'לא בדיוק. הנה מה שנאמר:'}</h3><p>${fmt(x.y)}</p></div><h3 style="margin-top:12px">מה נאמר</h3>${x.lines.map(l=>`<div class="bubble ${l.w==='A'?'them':'me'}"><div class="ltr">${esc(l.e)}</div><div class="small mut">${esc(l.h)}</div><div style="margin-top:4px">${playBtn(l.e)}</div></div>`).join('')}
- ${(()=>{const L=window.LISTEN,ord=L.map((x,j)=>j).sort((a,b)=>L[a].lv-L[b].lv||a-b),nx=ord[ord.indexOf(i)+1];return nx!=null?`<a href="#listen-${nx}" class="btn" style="display:block;text-align:center;padding:12px;border-radius:12px;text-decoration:none;margin-top:12px">לשיחה הבאה</a>`:''})()}`:'<p class="mut small">אפשר להשמיע כמה פעמים שצריך. הטקסט יופיע אחרי שתענה.</p>'}</div></section>`}
+ ${(()=>{const L=window.LISTEN,ord=L.map((x,j)=>j).sort((a,b)=>L[a].lv-L[b].lv||a-b),nx=ord[ord.indexOf(i)+1];return nx!=null?`<a href="#listen-${nx}" class="btn" style="margin-top:12px">לשיחה הבאה</a>`:''})()}`:'<p class="mut small">אפשר להשמיע כמה פעמים שצריך. הטקסט יופיע אחרי שתענה.</p>'}</div></section>`}
 
 /* ---------- 100 words ---------- */
 function vWords(){const G=[...new Set(window.WORDS.map(w=>w.g))];
- return `<section class="band"><div class="kicker"><a href="#lab" style="color:var(--sky)">המעבדה</a></div><h1>100 המילים</h1><p class="mut">המילים שמופיעות הכי הרבה בשיחה. עם המילים האלה, ועם הרכבת, כבר אפשר להגיד הרבה מאוד.</p>
+ return `<section class="band"><div class="kicker"><a href="#lab">המעבדה</a></div><h1>100 המילים</h1><p class="mut">המילים שמופיעות הכי הרבה בשיחה. עם המילים האלה, ועם הרכבת, כבר אפשר להגיד הרבה מאוד.</p>
  <button class="btn wide" data-act="start" data-mode="words" data-title="100 המילים">תרגל 15 מילים</button>
  ${G.map(g=>`<h2 style="margin-top:18px">${esc(g)}</h2>${window.WORDS.filter(w=>w.g===g).map(w=>`<div class="ex">${playBtn(w.e)}<div class="t"><div class="e">${esc(w.e)}</div><div class="h">${esc(w.h)}</div>${w.n?`<div class="n">${fmt(w.n)}</div>`:''}</div></div>`).join('')}`).join('')}</section>`}
 
@@ -143,7 +142,7 @@ const fluPrompt=(topic,text,lv)=>coachFor({world:lv,coach:'Free speaking for one
 let SX=null,SXT=null;
 function sixtyPool(){const w=curUnit().world;return window.SIXTY.map((x,i)=>[x,i]).filter(([x])=>x.w>=Math.max(0,w-1)&&x.w<=w+1).map(([,i])=>i)}
 function vSixty(){if(!SX){const p=sixtyPool();SX={i:p[Math.floor(Math.random()*p.length)]||0,stage:'pick',txt:'',t0:0,secs:0,fb:null,busy:false}}const x=window.SIXTY[SX.i];
- let h=`<section class="band"><div class="kicker"><a href="#lab" style="color:var(--sky)">המעבדה</a></div><h1>60 שניות</h1><p class="mut">נושא אחד, דקה אחת. המטרה: לא לעצור. אם חסרה מילה, אמור את זה במילים אחרות והמשך. בסוף רואים כמה מילים אמרת, ועם המאמן AI גם משוב.</p>
+ let h=`<section class="band"><div class="kicker"><a href="#lab">המעבדה</a></div><h1>60 שניות</h1><p class="mut">נושא אחד, דקה אחת. המטרה: לא לעצור. אם חסרה מילה, אמור את זה במילים אחרות והמשך. בסוף רואים כמה מילים אמרת, ועם המאמן AI גם משוב.</p>
  <div class="card"><div class="ltr" style="font-size:19px">${esc(x.e)}</div><p class="mut" style="margin:6px 0">${esc(x.h)}</p><p class="small" style="margin:0">רמז לפתיחה: <bdi dir="ltr">${esc(x.tip)}</bdi></p></div>`;
  if(SX.stage==='pick')h+=`<div class="grid2"><button class="btn" data-act="sxstart">התחל דקה</button><button class="btn2" data-act="sxnew">נושא אחר</button></div><p class="mut small" style="margin-top:8px">${HAS_SR?'המכשיר יכתוב את מה שאתה אומר (צריך אינטרנט). אפשר גם להקליד.':'אין כאן זיהוי דיבור: דבר בקול, והקלד בקצרה מה אמרת, או השתמש במיקרופון של המקלדת.'}</p>`;
  if(SX.stage==='run')h+=`<div class="sxclock" id="sxc">60</div><div class="bar"><i id="sxb" style="width:100%"></i></div><textarea id="sxt" rows="6" dir="ltr" placeholder="Speak, or type here" style="margin-top:10px">${esc(SX.txt)}</textarea><button class="btn wide" style="margin-top:8px" data-act="sxstop">סיימתי</button>`;
@@ -174,7 +173,7 @@ const monthName=m=>MONTHS[(+m.slice(5,7))-1]+' '+m.slice(0,4);
 let RC=null;
 const CAN_REC=!!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
 function vRecord(){if(!RC)RC={stage:'idle',txt:'',secs:0,url:null,blob:null,type:'',t0:0};const m=monthKey(),has=(P.recs||[]).find(r=>r.m===m);
- let h=`<section class="band"><div class="kicker"><a href="#lab" style="color:var(--sky)">המעבדה</a></div><h1>ההקלטה החודשית</h1><p class="mut">פעם בחודש, דקה אחת, על אותו נושא. כך שומעים ורואים איך הדיבור שלך משתנה: יותר מילים, פחות עצירות, יותר מבנים.</p>
+ let h=`<section class="band"><div class="kicker"><a href="#lab">המעבדה</a></div><h1>ההקלטה החודשית</h1><p class="mut">פעם בחודש, דקה אחת, על אותו נושא. כך שומעים ורואים איך הדיבור שלך משתנה: יותר מילים, פחות עצירות, יותר מבנים.</p>
  <div class="card"><div class="ltr" style="font-size:18px">${esc(RECP.e)}</div><p class="mut" style="margin:6px 0 0">${esc(RECP.h)}</p></div>`;
  if(RC.stage==='idle')h+=`<p>${has?'כבר הקלטת החודש. אפשר להקליט שוב, וההקלטה החדשה תחליף את הקודמת.':'ההקלטה של '+monthName(m)+' עוד לא נעשתה.'}</p><button class="btn wide" data-act="rcstart">${has?'הקלט שוב':'התחל להקליט'}</button>${CAN_REC?'':'<p class="mut small" style="margin-top:8px">הדפדפן הזה לא מקליט קול. אפשר לדבר ולהקליד את מה שאמרת, והמדדים יישמרו.</p>'}`;
  if(RC.stage==='run')h+=`<div class="sxclock" id="rcc">60</div><div class="bar"><i id="rcb" style="width:100%"></i></div><p class="mut small">${CAN_REC?'מקליט…':''} ${HAS_SR?'המכשיר כותב את מה שאתה אומר.':''}</p><textarea id="rct" rows="5" dir="ltr" placeholder="Transcript (you can type)">${esc(RC.txt)}</textarea><button class="btn wide" style="margin-top:8px" data-act="rcstop">סיימתי</button>`;
@@ -196,8 +195,8 @@ async function rcPlay(m,el){const box=document.getElementById('rca-'+m);const a=
 /* ---------- debate ---------- */
 let DB=null;
 function vDebate(){const w=curUnit().world;const D=window.DEBATE;
- if(!DB||DB.stage==='pick')return `<section class="band"><div class="kicker"><a href="#lab" style="color:var(--sky)">המעבדה</a></div><h1>דיבייט</h1><p class="mut">בוחרים נושא וצד. עם המאמן AI הוא טוען את הצד השני, שלושה סבבים, ובסוף משוב. בלי המאמן: בונים טיעון בעצמך ומשווים לטיעונים לדוגמה.</p>
-  ${D.map((d,i)=>[d,i]).filter(([d])=>d.w<=w+2).map(([d,i])=>`<button class="card" style="width:100%;text-align:right" data-act="dbpick" data-i="${i}"><div class="ltr">${esc(d.e)}</div><div class="mut small">${esc(d.h)}</div></button>`).join('')}
+ if(!DB||DB.stage==='pick')return `<section class="band"><div class="kicker"><a href="#lab">המעבדה</a></div><h1>דיבייט</h1><p class="mut">בוחרים נושא וצד. עם המאמן AI הוא טוען את הצד השני, שלושה סבבים, ובסוף משוב. בלי המאמן: בונים טיעון בעצמך ומשווים לטיעונים לדוגמה.</p>
+  ${D.map((d,i)=>[d,i]).filter(([d])=>d.w<=w+2).map(([d,i])=>`<button class="card" data-act="dbpick" data-i="${i}"><div class="ltr">${esc(d.e)}</div><div class="mut small">${esc(d.h)}</div></button>`).join('')}
   <h2 style="margin-top:18px">ביטויים לדיבייט</h2>${window.DEBATE_PHRASES.map(p=>`<div class="ex">${playBtn(p.e.replace(/…/g,''))}<div class="t"><div class="e">${esc(p.e)}</div><div class="h">${esc(p.h)}</div></div></div>`).join('')}</section>`;
  const d=D[DB.i];let h=`<section class="band"><div class="kicker"><a href="#debate" data-act="dbback" style="color:var(--sky)">דיבייט</a></div><h1 class="ltr" style="font-size:22px">${esc(d.e)}</h1><p class="mut">${esc(d.h)}</p>`;
  if(DB.stage==='side')return h+`<p>באיזה צד אתה?</p><div class="grid2"><button class="btn" data-act="dbside" data-v="pro">בעד</button><button class="btn2" data-act="dbside" data-v="con">נגד</button></div></section>`;
@@ -214,7 +213,7 @@ function dbInstr(){const d=window.DEBATE[DB.i];const lv=worldOf(Math.max(1,curUn
 async function dbStartAI(){DB.busy=true;render();try{DB.msgs=[{role:'user',content:'(Start the debate: state your position in two sentences, then ask for mine.)'}];const t=String(await aiChat(DB.msgs,dbInstr())||'').trim();DB.msgs.push({role:'assistant',content:t});DB.log.push({r:'them',t})}catch(e){toast(aiErr(e)+' עוברים לתרגול בלי המאמן.');DB.offline=true}DB.busy=false;render()}
 async function dbSend(){const f=$('#dbA');const v=(f&&f.value||'').trim();if(!v){$('#err').textContent='כתוב או הכתב טיעון קודם.';return}if(MICUSED)addSpoken();MICUSED=false;DB.log.push({r:'me',t:v});DB.n++;
  DB.msgs.push({role:'user',content:DB.n>=3?v+"\n\n(This was the learner's last turn. Respond briefly and end the debate politely. Do not ask a question.)":v});DB.busy=true;render();
- try{const t=String(await aiChat(DB.msgs,dbInstr())||'').trim();DB.msgs.push({role:'assistant',content:t});DB.log.push({r:'them',t})}catch(e){toast(aiErr(e))}DB.busy=false;render()}
+ try{const t=String(await aiChat(DB.msgs,dbInstr())||'').trim();DB.msgs.push({role:'assistant',content:t});DB.log.push({r:'them',t})}catch(e){toast(aiErr(e))}DB.busy=false;render();chatEnd()}
 async function dbFeedback(){const d=window.DEBATE[DB.i];DB.busy=true;render();const tr=DB.log.map(m=>(m.r==='them'?'Coach: ':'Learner: ')+m.t).join('\n');
  const prompt=coachFor({world:curUnit().world,coach:'Debate practice: arguing a position, giving reasons and examples, and answering the other side politely'})+`\n\nTask: Here is a debate. Motion: ${JSON.stringify(d.e)}. The learner argued ${DB.side==='pro'?'for':'against'} it.\n${tr}\n\nGive feedback on the learner's English and on how they argued (claim, reason, example, answer to the other side). Return JSON: {"summary": "Hebrew, 2-3 warm and honest sentences, including one sentence about the argument structure", "good": ["Hebrew: specific things done well, quoting the learner"], "fixes": [{"said": "...", "better": "...", "why": "Hebrew, detailed", "more": [{"en": "...", "he": "..."}]}], "next": "Hebrew: one concrete tip for the next debate"}. At most 3 fixes.`;
  try{DB.fb=await aiJSON(prompt);P.deb=(P.deb||0)+1;addXP(100);markDay();gameAct('debate')}catch(e){toast(aiErr(e))}DB.busy=false;render()}
@@ -223,7 +222,7 @@ async function dbFeedback(){const d=window.DEBATE[DB.i];DB.busy=true;render();co
 let LD=null;
 const FEEL=['קשה מאוד','קשה','בסדר','די קל','קל'];
 function vLadder(){const L=window.LADDER,n=L.filter(r=>P.ladder[r.id]).length;
- return `<section class="band"><div class="kicker"><a href="#lab" style="color:var(--sky)">המעבדה</a></div><h1>סולם הביטחון</h1><p class="mut">ביטחון בדיבור נבנה בצעדים קטנים, מהבטוח לפחות בטוח. כל שלב הוא אתגר אמיתי מחוץ לאפליקציה. עשית אותו? סמן, ורשום איך הרגשת.</p>
+ return `<section class="band"><div class="kicker"><a href="#lab">המעבדה</a></div><h1>סולם הביטחון</h1><p class="mut">ביטחון בדיבור נבנה בצעדים קטנים, מהבטוח לפחות בטוח. כל שלב הוא אתגר אמיתי מחוץ לאפליקציה. עשית אותו? סמן, ורשום איך הרגשת.</p>
  <div class="bar" role="img" aria-label="${n} מתוך ${L.length}"><i style="width:${Math.round(100*n/L.length)}%"></i></div><p class="mut small">${n} מתוך ${L.length} שלבים</p>
  ${[1,2,3,4].map(s=>`<h2 style="margin-top:18px">${s}. ${esc(window.LADDER_STAGES[s])}</h2>${L.filter(r=>r.s===s).map(r=>{const d=P.ladder[r.id],open=LD===r.id;return `<div class="card${d?' rung-done':''}"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${d?'✓ ':''}${esc(r.t)}</h3></div><p style="margin:6px 0">${esc(r.d)}</p><p class="mut small" style="margin:0 0 6px">${esc(r.why)}</p>
   ${r.prep.map(p=>`<div class="row" style="flex-wrap:nowrap">${playBtn(p.e.replace(/…/g,''))}<span class="ltr" style="flex:1">${esc(p.e)}</span><span class="mut small">${esc(p.h)}</span></div>`).join('')}<p class="small" style="margin:6px 0 0"><b>טיפ:</b> ${fmt(r.tip)}</p>

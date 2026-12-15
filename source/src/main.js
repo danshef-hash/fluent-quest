@@ -5,15 +5,17 @@ function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'map',uni
  $('#nav').innerHTML=NAV.map(([h,l,i])=>`<a href="#${h}" class="${sec===h?'cur':''}" ${sec===h?'aria-current="page"':''}>${i}<span>${l}</span></a>`).join('')}
 /* Routes: unit-<id>, tool-<id>, scene-<unit id>, mission-<mission id>. unit, learn, scene and mission alone mean the current unit. */
 function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')+1)],has=h.includes('-');
- if(h==='session'){if(!S){location.hash='#practice';return}nav();renderSession();return}
+ if(h==='session'){if(!S){location.hash='#practice';return}nav();renderSession();topBar();return}
  let html;
  if(base==='learn'||base==='unit')html=vUnit(has?arg:curUnit().id);else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='lab')html=vLab();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='words')html=vWords();else if(h==='sixty')html=vSixty();else if(h==='record')html=vRecord();else if(h==='debate')html=vDebate();else if(h==='ladder')html=vLadder();else html=vHome();
- view.innerHTML=html;nav();aiChip()}
+ view.innerHTML=html;nav();topBar();aiChip();tabSpy()}
+/* the train rolls in once, when a screen opens, and not when the same screen is drawn again */
+let ENTER=0,ROUTED=false;
 function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;if(changed)labStop();cur=h;const base=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);
  if(base==='scene'&&changed)SCN={uid:h.includes('-')?arg:curUnit().id,i:0,ans:[]};
  /* opening a unit makes it the one on the home screen */
  if(base==='unit'&&h.includes('-')&&UM[arg]&&P.cu!==arg){P.cu=arg;save()}
- if(h==='place'&&changed&&(!PL||PL.stage==='res')){placeNew();if(P.place)PL.stage='res'}clearTimer();if(h!=='session'&&S&&changed&&S.i>=S.items.length)S=null;render();if(changed)window.scrollTo(0,0)}
+ if(h==='place'&&changed&&(!PL||PL.stage==='res')){placeNew();if(P.place)PL.stage='res'}clearTimer();if(h!=='session'&&S&&changed&&S.i>=S.items.length)S=null;if(changed||!ROUTED){view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter');clearTimeout(ENTER);ENTER=setTimeout(()=>view.classList.remove('enter'),1000)}ROUTED=true;render();if(changed)window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 let undo=null;
 function toast(msg,undoFn,label){const old=document.querySelector('.toast');if(old)old.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');const s=document.createElement('span');s.textContent=msg;d.appendChild(s);if(undoFn){const b=document.createElement('button');b.textContent=label||'בטל';b.className='btn2';b.onclick=()=>{undoFn();d.remove()};d.appendChild(b)}document.body.appendChild(d);setTimeout(()=>d.remove(),undoFn?6000:4500)}
@@ -39,7 +41,9 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'bd':{const slot=el.nextElementSibling;if(slot)slot.innerHTML=slot.innerHTML?'':bdHTML(el.dataset.s)}break;
  case 'filter':FIL[el.dataset.id]=el.dataset.c;$('#exlist').innerHTML=exList(el.dataset.id);document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===el?'true':'false'));break;
  case 'more':moreEx(el);break;
- case 'gjump':{const g=document.getElementById('gl'+el.dataset.i);if(g)g.scrollIntoView({behavior:'smooth',block:'start'})}break;
+ case 'jump':{const g=document.getElementById(el.dataset.i);if(g)g.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})}break;
+ case 'goai':{const g=()=>{const s=$('#aiset');if(s)s.scrollIntoView({block:'start'})};if(cur==='progress')g();else{location.hash='#progress';setTimeout(g,80)}}break;
+ case 'theme':SET.theme=el.dataset.v;saveSet();applyTheme();render();break;
  case 'scnext':case 'scskip':{const f=$('#scA');const v=(f&&f.value||'').trim();if(a==='scnext'&&!v){$('#err').textContent='כתוב או הכתב תשובה, או לחץ ״דלג״.';return}if(MICUSED&&v)addSpoken();MICUSED=false;SCN.ans[SCN.i]=v;SCN.i++;view.innerHTML=vScene(SCN.uid);window.scrollTo(0,0)}break;
  case 'mstart':mStart();break;
  case 'msend':mSend();break;
@@ -115,4 +119,4 @@ async function moreEx(el){const id=el.dataset.id,t=TM[id],u=unitOf(id),box=$('#m
   box.innerHTML='<h3 style="margin-top:12px">דוגמאות חדשות מהמאמן</h3>'+exRows(r.examples)}catch(e){box.innerHTML=`<p class="mut small">${esc(aiErr(e))}</p>`}el.disabled=false}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say);return}const m=e.target.closest('[data-mic]');if(m){toggleDict(m.dataset.mic,m);return}const a=e.target.closest('[data-act]');if(a&&!a.disabled)act(a.dataset.act,a)});
 document.addEventListener('input',e=>{if(e.target&&e.target.id){const er=$('#err');if(er)er.textContent='';const er2=$('#err2');if(er2)er2.textContent=''}});
-boot();route();aiChip();loadKey();regSW();
+lookInit();boot();route();aiChip();loadKey();regSW();

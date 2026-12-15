@@ -637,7 +637,7 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if(ok){const last=c.segs[c.segs.length-1],nw=(NS.slice(pos+1).trim().split(' ')[0]||'');if(/(have|has|had)$/.test(last)&&/(יש|היה) ל/.test(c.h)&&(nw==='to'||nw==='got'||isV3(nw)))ok=false;if(/look$/.test(last)&&/נראה/.test(c.h)&&/^(at|for|after|forward|into|up)$/.test(nw))ok=false;if(INVQ&&/\?\s*$/.test(c.e))ok=false;if(/^as … as/.test(c.e)&&/ as (far|good) as /.test(NS))ok=false;if(/^a little/i.test(c.e)&&seen.has('a little + תיאור'))ok=false}
   if(ok&&!seen.has(c.e.toLowerCase())){seen.add(c.e.toLowerCase());out.push([c.e,'גוש מוכן: '+c.h]);ch++}}
  return out}
-function bdHTML(s){const b=bd(s);if(!b.length)return '';return `<ul class="bd" aria-label="פירוק המשפט">${b.map(([k,t])=>`<li><b dir="ltr">${esc(k)}</b> · ${fmt(t)}</li>`).join('')}</ul>`}
+function bdHTML(s){const b=bd(s);if(!b.length)return '';return `<ul class="bd" aria-label="פירוק המשפט">${b.map(([k,t])=>`<li><b dir="ltr">${esc(k)}</b> ${fmt(t)}</li>`).join('')}</ul>`}
 const HINT_OTHER=["חשוב קודם על המשמעות: מתי זה קרה? זה קבוע או עכשיו? זו שאלה או שלילה? יש פועל, או רק תיאור (be)? ואז בחר את הקרונות."];
 const hintHTML=t=>`<ul class="bd" aria-label="איך לבחור מבנה">${((TM[t]&&TM[t].hint)||HINT_OTHER).map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`;
 const DOUBLE=new Set(['stop','swim','run','begin','win','get','sit','put','cut','shop','plan']);

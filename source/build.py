@@ -12,12 +12,16 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ROOT)
 SRC = os.path.join(ROOT, "src")
 DIST = os.path.join(ROOT, "dist")
-VERSION = "fq-2026-12-14m"
-JS_ORDER = ["content_common.js", "content_u0c.js", "content_u1a.js", "content_u1b.js", "content_u1c.js", "content_u1d.js", "content_u1e.js", "content_u1f.js", "content_u2a.js", "content_u2b.js", "content_u2c.js", "content_u2d.js", "content_u2e.js", "content_u2f.js", "content_u3.js", "content_u3b.js", "content_u3c.js", "content_u3d.js", "content_u3e.js", "content_u3f.js", "content_u3g.js", "content_gloss.js", "content_u4a.js", "content_u4b.js", "content_u4c.js", "content_u4d.js", "content_u4e.js", "content_u4f.js", "content_u5a.js", "content_u5b.js", "content_u5c.js", "content_u5d.js", "content_u5e.js", "content_u6a.js", "content_u6b.js", "content_u6c.js", "content_u6d.js", "content_u6e.js", "content_missions.js", "content_games.js", "content_sounds.js", "content_listen.js", "content_words.js", "content_place.js", "content_map.js", "core.js", "engine.js", "store.js", "speech.js", "ai.js", "game.js", "place.js",
+VERSION = "fq-2026-12-15a"
+JS_ORDER = ["content_common.js", "content_u0c.js", "content_u1a.js", "content_u1b.js", "content_u1c.js", "content_u1d.js", "content_u1e.js", "content_u1f.js", "content_u2a.js", "content_u2b.js", "content_u2c.js", "content_u2d.js", "content_u2e.js", "content_u2f.js", "content_u3.js", "content_u3b.js", "content_u3c.js", "content_u3d.js", "content_u3e.js", "content_u3f.js", "content_u3g.js", "content_gloss.js", "content_u4a.js", "content_u4b.js", "content_u4c.js", "content_u4d.js", "content_u4e.js", "content_u4f.js", "content_u5a.js", "content_u5b.js", "content_u5c.js", "content_u5d.js", "content_u5e.js", "content_u6a.js", "content_u6b.js", "content_u6c.js", "content_u6d.js", "content_u6e.js", "content_missions.js", "content_games.js", "content_sounds.js", "content_listen.js", "content_words.js", "content_place.js", "content_map.js", "core.js", "engine.js", "store.js", "speech.js", "ai.js", "game.js", "place.js", "art.js",
             "practice.js", "lab.js", "views.js", "main.js"]
 ICONS = ["icon-192.png", "icon-512.png", "icon-maskable.png"]
 PUBLISHED = ["index.html", "sw.js", "manifest.webmanifest"] + ICONS
 BG = "#0a1324"
+
+# The theme is set before the first paint, from the saved choice or from the phone (art.js keeps it up to date).
+THEME_JS = """(function(){var t="auto";try{t=(JSON.parse(localStorage.getItem("fq:settings"))||{}).theme||t}catch(e){}
+if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})();"""
 
 HEB_RANGE = "U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F"
 LAT_RANGE = ("U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, "
@@ -29,10 +33,10 @@ def read(name):
         return f.read()
 
 
-def font_face(file, rng):
+def font_face(file, rng, family="Rubik", weight="300 900"):
     with open(os.path.join(SRC, "fonts", file), "rb") as f:
         b64 = base64.b64encode(f.read()).decode()
-    return ("@font-face{font-family:'Rubik';font-style:normal;font-display:swap;font-weight:300 900;"
+    return (f"@font-face{{font-family:'{family}';font-style:normal;font-display:swap;font-weight:{weight};"
             f"src:url(data:font/woff2;base64,{b64}) format('woff2');unicode-range:{rng}}}")
 
 
@@ -59,7 +63,8 @@ def build_html():
     dups = duplicate_names()
     if dups:
         raise SystemExit("Duplicate top-level names:\n" + "\n".join(f"  {k}: {', '.join(v)}" for k, v in sorted(dups.items())))
-    css = font_face("rubik-hebrew-wght-normal.woff2", HEB_RANGE) + font_face("rubik-latin-wght-normal.woff2", LAT_RANGE) + read("style.css")
+    css = font_face("rubik-hebrew-wght-normal.woff2", HEB_RANGE) + font_face("rubik-latin-wght-normal.woff2", LAT_RANGE) \
+        + font_face("karantina-hebrew-700-normal.woff2", HEB_RANGE, "Karantina", "700") + font_face("karantina-latin-700-normal.woff2", LAT_RANGE, "Karantina", "700") + read("style.css")
     js = "\n".join(f"/* ---- {n} ---- */\n" + read(n) for n in JS_ORDER)
     bundle = ("/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */\n"
               '(function(){"use strict";\nconst APP_VERSION=' + json.dumps(VERSION) + ";\n" + js + "\n})();")
@@ -76,7 +81,7 @@ def build_html():
 <title>Fluent Quest</title>
 <meta name="description" content="מאמן דיבור באנגלית לישראלים: לבנות ולהגיד כל משפט, בתרגול משחקי עם הסברים מפורטים ודוגמאות רבות. עובד גם בלי אינטרנט.">
 <meta name="theme-color" content="{BG}">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fluent Quest">
@@ -85,9 +90,10 @@ def build_html():
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>{css}</style>
 <script>{read("guard.js")}</script>
+<script>{THEME_JS}</script>
 </head>
 <body>
-<header id="top"><b class="en">Fluent Quest</b><div class="chips"><a class="chip" href="#glossary" style="text-decoration:none">מונחים</a><a class="chip" id="aiChip" href="#progress" style="text-decoration:none">מאמן AI</a></div></header>
+<header id="top"><a class="brand" href="#home">Fluent Quest</a><div class="chips"><a class="tchip" id="stk" href="#progress"></a><a class="tchip" href="#glossary" aria-label="מילון מונחים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6M9 12h4"/></svg></a><button class="tchip" id="aiChip" data-act="goai">מאמן AI</button></div></header>
 <main id="view"><p style="padding:24px 16px">טוען…</p></main>
 <nav id="nav" aria-label="ניווט ראשי"></nav>
 <script>{read("dataguard.js")}</script>

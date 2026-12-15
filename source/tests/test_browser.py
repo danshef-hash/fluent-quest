@@ -140,6 +140,37 @@ def main():
         pg.wait_for_timeout(150)
         check(pg.locator(".hero h1").inner_text() == "לספר על ניסיון שלי", "the unit opened last (unit-u3 in the list above) is the home unit")
 
+        # the look: the world's scene with the train, the next step, the theme choice, and a practice round that takes the whole screen
+        check(pg.locator(".hero.scene[data-w='3'] .car").count() == 4, "home: no scene of World 3 with its train")
+        check(pg.locator(".dock .cta").count() == 1, "home: no next step")
+        check(pg.locator(".path .now").count() == 1, "home: no next station on the path")
+        back0 = pg.evaluate("getComputedStyle(document.body).backgroundColor")
+        pg.evaluate("location.hash='#progress'")
+        pg.wait_for_timeout(150)
+        seen = {}
+        for th in ("light", "dark"):
+            pg.click(f"[data-act=theme][data-v={th}]")
+            seen[th] = pg.evaluate("[document.documentElement.dataset.theme, getComputedStyle(document.body).backgroundColor, document.querySelector('meta[name=theme-color]').content]")
+        check(seen["light"][0] == "light" and seen["dark"][0] == "dark" and seen["light"][1:] != seen["dark"][1:], "theme choice: " + str(seen))
+        pg.reload()
+        pg.wait_for_timeout(600)
+        check(pg.evaluate("document.documentElement.dataset.theme") == "dark", "the chosen theme is not kept")
+        pg.click("[data-act=theme][data-v=auto]")
+        check(pg.evaluate("getComputedStyle(document.body).backgroundColor") == back0, "the automatic theme did not come back")
+        pg.evaluate("location.hash='#practice'")
+        pg.wait_for_timeout(150)
+        pg.click("[data-act=start][data-mode=quick]")
+        pg.wait_for_timeout(150)
+        check(not pg.locator("#nav").is_visible() and pg.locator(".srail .loco").count() == 1, "a practice round does not take the whole screen")
+        pg.click("[data-act=quit]")
+        pg.wait_for_timeout(150)
+        check(pg.locator("#nav").is_visible(), "the bottom bar did not come back after a practice round")
+        # every train fits the screen
+        for v in pg.evaluate("window.UNITS.flatMap(u => u.tools.map(t => t.id))"):
+            pg.evaluate(f"location.hash='#tool-{v}'")
+            pg.wait_for_timeout(30)
+            check(pg.evaluate("(() => { document.getElementById('view').classList.remove('enter'); const c = [...document.querySelectorAll('.car')]; return c.length > 0 && c.every(x => { const r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }); })()"), f"tool-{v}: the train is wider than the screen")
+
         # opening a unit makes it the home unit; its scene runs to the end and is saved
         pg.evaluate("location.hash='#unit-u1c'")
         pg.wait_for_timeout(150)
