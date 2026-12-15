@@ -35,7 +35,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "אירוניה היא לומר משהו, ולהתכוון להפך. Well, that went well אחרי מצגת שקרסה פירושו ״זה היה אסון״. הטון והמצב מגלים את הכוונה.",
+        "אירוניה היא לומר דבר אחד ולהתכוון להפך. Well, that went well (נו, זה הלך טוב), אחרי מצגת שקרסה, פירושו ״זה היה אסון״. המצב והטון מגלים לשומע מה הכוונה.",
         "באנגלית, ובמיוחד באנגלית בריטית, אירוניה והקטנה הן חלק מהשפה היומיומית. מי שלא מזהה אותן עונה ברצינות, ומפספס את הבדיחה."
       ]},
       {h:"אירוניה", p:[
@@ -43,21 +43,21 @@ window.UNITS.push({
         "הטון: שטוח, קצת איטי, לפעמים עם חיוך קטן. בכתב קשה לזהות אירוניה, ולכן בהודעות כדאי להיזהר איתה."
       ]},
       {h:"הקטנה", p:[
-        "It wasn't my finest hour (היה מביך מאוד) · It could have gone better (הלך רע) · a bit of a disaster (אסון של ממש) · not exactly a success story (כישלון)",
-        "ההקטנה מצחיקה כי כולם יודעים כמה גרוע זה היה באמת. וגם: היא מראה שאתה רגוע לגבי זה."
+        "מה אומרים, ומה באמת קרה: It wasn't my finest hour (״זו לא הייתה השעה היפה שלי״) אחרי משהו מביך מאוד. It could have gone better (״זה היה יכול ללכת טוב יותר״) אחרי כישלון. a bit of a disaster (״קצת אסון״) על אסון של ממש. not exactly a success story (״לא בדיוק סיפור הצלחה״) על כישלון גמור.",
+        "זה מצחיק כי כולם יודעים כמה גרוע זה היה באמת. זה גם מראה שאתה מסוגל לחייך על הטעות שלך."
       ]},
       {h:"לרמוז בלי לפרט", p:[
-        "Let's just say it didn't go as planned. Let's just say I won't be singing again.",
-        "My English was, shall we say, creative. shall we say באמצע המשפט: ״איך לומר״, לפני מילה עדינה מדי."
+        "Let's just say… הוא ״בוא נגיד ככה…״: Let's just say it didn't go as planned (בוא נגיד שזה לא הלך לפי התוכנית). Let's just say I won't be singing again (בוא נגיד שאני לא אשיר שוב). השומע משלים לבד את החלק המביך.",
+        "shall we say הוא ״איך לומר״, והוא בא באמצע, לפני מילה עדינה מדי: My English was, shall we say, creative (האנגלית שלי הייתה, איך לומר, יצירתית)."
       ]},
       {h:"מבנים מצחיקים", p:[
-        "Nothing like a fire alarm to wake you up. (אירוניה: אין כמו… כדי ל…)",
-        "Of all the days to forget my laptop, I chose the conference. (דווקא היום)",
-        "Who knew that cooking for twenty people was hard? (כולם ידעו)"
+        "Nothing like a fire alarm to wake you up (אין כמו אזעקת אש כדי להתעורר). התבנית: Nothing like, הדבר המעצבן, to, ומה שהוא ״עוזר״ לעשות.",
+        "Of all the days to forget my laptop, I chose the conference (מכל הימים לשכוח את המחשב, בחרתי ביום של הכנס). כמובן שאף אחד לא בחר, וזו הבדיחה.",
+        "Who knew that cooking for twenty people was hard? (מי היה מאמין שלבשל לעשרים איש זה קשה?) התשובה היא ״כולם ידעו, חוץ ממני״."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ההומור ישיר יותר, ואירוניה נשמעת לפעמים כמו עקיצה. באנגלית, אירוניה עדינה על עצמך נשמעת כמו ביטחון, ולא כמו חולשה.",
-        "וגם: כשמישהו אומר באנגלית Well, that went well, דוברי עברית עונים לפעמים Really? I think it was bad, וכך מפספסים את הבדיחה המשותפת."
+        "כשמישהו אומר Well, that went well, אנחנו עונים לפעמים ברצינות: Really? I think it was bad. כך הבדיחה הולכת לאיבוד. מספיק לחייך, או לענות באותו טון: Could have been worse (היה יכול להיות גרוע יותר)."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "נואם שאומר It wasn't my finest hour על טעות שלו נשמע אנושי, בטוח ונעים. הקהל עובר לצדו.",
@@ -137,27 +137,27 @@ window.UNITS.push({
         "השורות האלה מורידות מתח בפגישה, שוברות קרח על במה, ומראות שאתה מרגיש בבית בשפה."
       ]},
       {h:"שורות של אירוניה", p:[
-        "What could possibly go wrong? (לפני משהו מסוכן, כשברור שהרבה יכול להשתבש)",
-        "Famous last words. (אחרי שמישהו אומר ״זה יהיה קל״, ״אין מצב שזה ייכשל״)",
-        "No pressure. (כשמבקשים ממך משהו קשה מאוד, מול כולם)",
-        "You had one job. (למישהו שפספס את הדבר היחיד שהיה עליו לעשות)"
+        "What could possibly go wrong? (מה כבר יכול להשתבש?) אומרים את זה לפני משהו מסוכן, כשברור לכולם שהרבה יכול להשתבש.",
+        "Famous last words (״מילים אחרונות מפורסמות״). אומרים את זה אחרי שמישהו הבטיח ״זה יהיה קל״. הרמז: עוד מעט תתחרט על המשפט הזה.",
+        "No pressure (בלי לחץ). אומרים את זה דווקא כשהלחץ עצום, למשל כשמבקשים ממך משהו קשה מול כולם.",
+        "You had one job (היה לך תפקיד אחד). אומרים את זה למי שפספס את הדבר היחיד שהיה עליו לעשות. מתאים לחברים, לא למנהל."
       ]},
       {h:"לענות לעקיצה", p:[
-        "I'll take that as a compliment. (כשמישהו עוקץ אותך: אתה בוחר לשמוע מחמאה)",
-        "To be fair, … (מודה בחלק מהעקיצה, בחיוך): To be fair, my first slide was terrible.",
-        "Guilty as charged. (אשם, מודה בהומור)"
+        "I'll take that as a compliment (אני אקח את זה כמחמאה). מישהו עקץ אותך, ואתה בוחר לשמוע מחמאה.",
+        "To be fair, … הוא ״האמת, בהגינות…״. אתה מודה בחלק מהעקיצה: To be fair, my first slide was terrible (האמת, השקף הראשון שלי באמת היה נורא).",
+        "Guilty as charged (אשם כפי שהואשמתי). הודאה מחויכת כשתפסו אותך: ״נכון, זה אני״."
       ]},
       {h:"שורות של חוכמה עממית", p:[
-        "Easier said than done. (קל להגיד, קשה לעשות) · Time flies when you're having fun. (הזמן טס) · Better safe than sorry. (עדיף להיזהר)",
-        "If I had a dollar for every time someone asked me that, I'd be rich. (שאלה שכולם שואלים)"
+        "Easier said than done (קל להגיד, קשה לעשות). Time flies when you're having fun (הזמן עובר מהר כשנהנים). Better safe than sorry (עדיף להיזהר מלהצטער).",
+        "If I had a dollar for every time someone asked me that, I'd be rich (אם הייתי מקבל דולר על כל פעם ששאלו אותי את זה, הייתי עשיר). מתאים לשאלה שכולם שואלים אותך."
       ]},
       {h:"מקדימים הפתעה, וחוזרים לרצינות", p:[
-        "Spoiler alert: it didn't work. · Plot twist: the client was my old teacher.",
-        "Jokes aside, … / But seriously, … : חוזרים לנקודה החשובה, אחרי הבדיחה."
+        "Spoiler alert: it didn't work (אזהרת ספוילר: זה לא עבד). Plot twist: the client was my old teacher (תפנית בעלילה: הלקוחה הייתה המורה שלי לשעבר). שניהם מכינים את הקהל להפתעה.",
+        "Jokes aside, … (בדיחות בצד…) או But seriously, … (אבל ברצינות…). אחרי שהקהל צחק, הם מחזירים אותו לנקודה החשובה."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "שורות כאלה נשמעות לנו לפעמים כמו קלישאות, ולכן אנחנו נמנעים מהן. אבל באנגלית הן חלק נורמלי מהשיחה, גם בעבודה.",
-        "וגם: מתרגמים אותן לא נכון. Jokes on the side במקום Jokes aside, או I take it like a compliment במקום I'll take that as a compliment."
+        "כשמתרגמים אותן מהעברית, הן נשברות: ״בדיחות בצד״ יוצא Jokes on the side, ואומרים Jokes aside. ״אני לוקח את זה כמחמאה״ יוצא I take it like a compliment, ואומרים I'll take that as a compliment."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "שורה מוכרת בזמן הנכון (No pressure!, כשהמנחה מציג אותך כ״המומחה הגדול בעולם״) מצחיקה את כל האולם.",
@@ -234,14 +234,14 @@ window.UNITS.push({
     {t:"wit", h:"אילו היה לי דולר על כל פעם ששאלו אותי, הייתי עשיר.", w:"If I had a dollar for each time they asked me, I was rich.", o:["If I had a dollar for every time someone asked me that, I'd be rich.","If I had a dollar for each time they asked me, I was rich.","If I would have a dollar for every time, I'd be rich."],
      y:"זה תנאי דמיוני: If + עבר (had), ובחלק השני I'd be (would be). I was rich שגוי בחלק השני. would לא בא אחרי if. והביטוי הקבוע הוא for every time, ולא for each time."},
     {t:"wit", h:"מה כבר יכול להשתבש? (באירוניה)", w:"What can maybe go wrong?", o:["What could possibly go wrong?","What can maybe go wrong?","What could possible go wrong?"],
-     y:"השורה המוכרת היא What could possibly go wrong?, עם could ועם possibly. maybe לא בא באמצע כך. possible הוא תיאור, ולפני פועל צריך תואר פועל: possibly. השורה מצחיקה כי ברור לכולם שהרבה יכול להשתבש."},
+     y:"השורה המוכרת היא What could possibly go wrong?, עם could ועם possibly. maybe לא בא באמצע כך. possible מתאר דבר. ליד פועל צריך את הצורה עם ly: possibly. השורה מצחיקה כי ברור לכולם שהרבה יכול להשתבש."},
     {t:"wit", h:"קל להגיד, קשה לעשות.", w:"Easy to say, hard to do it.", o:["Easier said than done.","Easy to say, hard to do it.","More easy said than done."],
      y:"הביטוי הקבוע: Easier said than done: קל יותר להגיד מאשר לעשות. Easy to say, hard to do it הוא תרגום מילולי, ומובן, אבל לא הביטוי. more easy שגוי: easy הופך ל־easier."},
     {t:"wit", h:"כדי להיות הוגן, הוא הזהיר אותנו.", w:"For being fair, he warned us.", o:["To be fair, he did warn us.","For being fair, he warned us.","To be fairly, he warned us."],
-     y:"To be fair, … פותח הודאה הוגנת, לפעמים בחיוך. For being fair הוא תרגום של ״בשביל להיות הוגן״. fairly הוא תואר פועל, ואחרי be בא תיאור: fair. did warn מדגיש: הוא באמת הזהיר."}
+     y:"To be fair, … פותח הודאה הוגנת, לפעמים בחיוך. For being fair הוא תרגום של ״בשביל להיות הוגן״. fairly מתאר איך עושים משהו, ואחרי be בא תיאור רגיל: fair. did warn מדגיש: הוא באמת הזהיר."}
   ],
   choose: [
-    {t:"iron", s:"Well, that went ___.", o:["well","good","nice"], y:"התשובה: well. אחרי פועל (went) בא תואר פועל: well. good ו־nice הם תיאורים. וכאן זו אירוניה: הכוונה שזה הלך רע."},
+    {t:"iron", s:"Well, that went ___.", o:["well","good","nice"], y:"התשובה: well. את הפעולה (went) מתארים עם well. good ו־nice הם תיאורים. וכאן זו אירוניה: הכוונה שזה הלך רע."},
     {t:"iron", s:"Let's ___ say it didn't go as planned.", o:["just","only","say"], y:"התשובה: just. Let's just say = בוא נגיד ש…, רמז בלי לפרט. only לא מתאים כאן, ו־say say לא קיים."},
     {t:"iron", s:"It wasn't my ___ hour.", o:["finest","most fine","fine"], y:"התשובה: finest. It wasn't my finest hour = זה לא היה הרגע הכי גדול שלי. most fine שגוי, ו־fine hour לא קיים כביטוי."},
     {t:"iron", s:"It was a bit ___ a disaster.", o:["of","(בלי מילה)","from"], y:"התשובה: of. a bit of a + שם = קצת…, הקטנה. בלי of המבנה שבור, ו־from לא מתאים. לפני תיאור: a bit (a bit late)."},
@@ -250,9 +250,9 @@ window.UNITS.push({
     {t:"iron", s:"Nothing ___ a fire alarm to wake you up.", o:["like","as","than"], y:"התשובה: like. Nothing like… to… = אין כמו… כדי ל…, לפעמים באירוניה. as ו־than לא יוצרים את המבנה."},
     {t:"wit", s:"I'll take that ___ a compliment.", o:["as","like","for"], y:"התשובה: as. take something as = לקבל משהו כ…. like לא מתאים כאן, ו־take for הוא מבנה אחר. I'll, כי זו החלטה של הרגע."},
     {t:"wit", s:"Jokes ___, this is really important.", o:["aside","on the side","beside"], y:"התשובה: aside. Jokes aside = בלי צחוק. on the side הוא תרגום מילולי, ו־beside פירושו ליד. אפשר גם But seriously."},
-    {t:"wit", s:"What could ___ go wrong?", o:["possibly","possible","maybe"], y:"התשובה: possibly. לפני פועל בא תואר פועל עם ly. possible הוא תיאור, ו־maybe לא בא באמצע כך."},
+    {t:"wit", s:"What could ___ go wrong?", o:["possibly","possible","maybe"], y:"התשובה: possibly. ליד פועל (go) בא תיאור עם ly. possible מתאר דבר (a possible problem), ו־maybe בא בתחילת המשפט, לא באמצע."},
     {t:"wit", s:"___ said than done.", o:["Easier","More easy","Easy"], y:"התשובה: Easier. Easier said than done = קל להגיד, קשה לעשות. more easy שגוי, ו־Easy לבד שובר את ההשוואה."},
-    {t:"wit", s:"To be ___, he did warn us.", o:["fair","fairly","fairness"], y:"התשובה: fair. אחרי be בא תיאור: To be fair. fairly הוא תואר פועל, ו־fairness הוא שם. הביטוי מודה בנקודה, בחיוך."},
+    {t:"wit", s:"To be ___, he did warn us.", o:["fair","fairly","fairness"], y:"התשובה: fair. אחרי be בא תיאור: To be fair. fairly מתאר איך עושים משהו, ו־fairness הוא ״הוגנות״. הביטוי מודה בנקודה, בחיוך."},
     {t:"wit", s:"If I had a dollar for every time, I'___ be rich.", o:["d","ll","m"], y:"התשובה: d. כל המשפט הוא דמיון: If I had (אין לי), ולכן I'd be, הקיצור של I would be. I'll be הוא עתיד אמיתי, כאילו זה באמת יקרה. I'm be מחבר am עם be, וזה לא אפשרי."},
     {t:"wit", s:"___ alert: it didn't work.", o:["Spoiler","Spoil","Spoiling"], y:"התשובה: Spoiler. Spoiler alert = ספוילר, אזהרה לפני שמגלים את הסוף. Spoil ו־Spoiling לא יוצרים את הביטוי."}
   ],

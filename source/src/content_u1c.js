@@ -37,7 +37,7 @@ window.UNITS.push({
     sections: [
       {h:"מה זה אומר", p:[
         "אלה שאלות שהתשובה עליהן היא כן או לא, על הרגלים, עובדות ודברים קבועים: Do you speak English? Does she work here? Do you have a pen?",
-        "זו השאלה של הכלי ״הרגלים ועובדות״ מהיחידה הקודמת."
+        "ביחידה הקודמת אמרת You work here (אתה עובד פה). כאן הופכים את זה לשאלה: Do you work here? (אתה עובד פה?)"
       ]},
       {h:"איך בונים את זה", p:[
         "§Do / Does + מי + פועל בבסיס + השאר?",
@@ -48,7 +48,7 @@ window.UNITS.push({
       {h:"Do או Does", p:[
         "עם I, you, we, they, או כמה אנשים: Do. עם he, she, it, או אדם אחד או דבר אחד: Does.",
         "וה־s עוברת ל־does, בדיוק כמו בשלילה: She works ← Does she work? הפועל חוזר לבסיס. רק מילה אחת מקבלת את ה־s.",
-        "Does she works? הוא כמו להוסיף את ה־s פעמיים."
+        "ב־Does she works? ה־s מופיעה פעמיים: פעם ב־Does ופעם ב־works. מספיקה פעם אחת: Does she work?"
       ]},
       {h:"תשובות קצרות", p:[
         "עונים עם הקרון מהשאלה, בלי לחזור על הפועל: Do you like it? Yes, I do. או No, I don't. Does he know? Yes, he does. או No, he doesn't.",
@@ -64,7 +64,7 @@ window.UNITS.push({
       {h:"״יש לך?״: Do you have", p:[
         "בעברית ״יש לך עט?״. באנגלית זו שאלה עם הפועל have: Do you have a pen? עם he ו־she: Does she have a car?",
         "עונים: Yes, I do. או No, I don't. בבריטניה שומעים גם Have you got a pen?, וגם זה נכון.",
-        "Is there to you…? לא קיים באנגלית."
+        "״יש לך?״ מילה במילה, Is there to you…?, לא קיים באנגלית. אומרים Do you have…?"
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית אין מילה שמסמנת שאלה, וגם לא משנים את הסדר. לכן הראש לא ״מרגיש״ שחסר do, ויוצא You like coffee? עם מנגינה של שאלה.",
@@ -72,7 +72,7 @@ window.UNITS.push({
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "You speak English?: מובן, נשמע כמו הפתעה או כמו אנגלית של תיירים.",
-        "Does she works?: טעות שמזהים מיד.",
+        "Does she works?: טעות שמזהים מיד. אומרים Does she work?",
         "Are you like coffee?: מבלבל, נשמע כמו ״אתה דומה לקפה?״."
       ]}
     ],
@@ -154,7 +154,7 @@ window.UNITS.push({
       {h:"איך בונים את זה", p:[
         "§מילת שאלה + do / does + מי + פועל בבסיס + השאר?",
         "זו בדיוק שאלה של כן או לא, עם מילת שאלה לפניה. כל השאר נשאר במקום: Do you live here? ← Where do you live?",
-        "עם he, she, it: does, והפועל בלי s: Where does she live? What does it mean?",
+        "עם he, she, it אומרים does, והפועל בלי s: Where does she live? (איפה היא גרה?) What does it mean? (מה זה אומר?)",
         "ואם יש be ואין פועל אחר, be קופץ במקום do, כמו ביחידה הראשונה: Where are you from? How old is he?"
       ]},
       {h:"מילות השאלה", p:[
@@ -182,9 +182,9 @@ window.UNITS.push({
         "טעות נוספת: What means this word?, בסדר של עברית (״מה אומרת המילה הזאת?״). באנגלית: What does this word mean?"
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "Where you live?: מובן, נשמע שבור.",
-        "What means this word?: מובן, נשמע זר מאוד.",
-        "Where does she lives?: s כפולה, טעות שמזהים מיד.",
+        "Where you live?: השומע יבין, אבל המשפט נשמע שבור, כי חסר do. אומרים Where do you live?",
+        "What means this word?: השומע יבין, אבל זה נשמע זר מאוד. אומרים What does this word mean?",
+        "Where does she lives?: ה־s מופיעה פעמיים. אומרים Where does she live?",
         "How much languages: מובן, אבל much עם דברים שסופרים צורם."
       ]}
     ],

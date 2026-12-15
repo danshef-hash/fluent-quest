@@ -34,42 +34,42 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "have + צורה שלישית מספר חדשות: משהו קרה, והתוצאה חשובה עכשיו. I've lost my keys (ועכשיו אין לי אותם). She's just left (היא יצאה הרגע, היא לא פה).",
-        "לא אומרים מתי. הזמן הוא ״עד עכשיו״, והחדשות הן העיקר."
+        "have + הצורה השלישית מספר חדשות: משהו קרה, והתוצאה שלו חשובה עכשיו. I've lost my keys אומר ״איבדתי את המפתחות, ועכשיו אין לי אותם״. She's just left אומר ״היא יצאה הרגע, ולכן היא לא פה״.",
+        "בחדשות כאלה לא אומרים מתי זה קרה. מה שחשוב הוא המצב עכשיו: אין מפתחות, היא לא פה."
       ]},
       {h:"איך בונים את זה", p:[
         "§I / you / we / they + have ('ve) + just + V3",
         "§he / she / it + has ('s) + just + V3",
         "§have + already + V3",
-        "just ו־already נכנסים בין have לבין הצורה השלישית: I've just arrived. We've already paid."
+        "הסדר תמיד אותו דבר: קודם have או has, אחריו just או already, ואחריהם הצורה השלישית. למשל: I've just arrived. We've already paid. לא אומרים I just have arrived."
       ]},
       {h:"just: הרגע", p:[
-        "just פירושו ״הרגע, ממש עכשיו״: I've just arrived. The meeting has just started.",
-        "בעברית ״הרגע הגעתי״ בעבר, ובאנגלית have + just + צורה שלישית.",
-        "just בלי have, באמצע משפט רגיל, פירושו בדרך כלל ״רק״ או ״פשוט״: It's just a question."
+        "just פירושו כאן ״הרגע״, לפני דקות ספורות: I've just arrived (הגעתי הרגע). The meeting has just started (הפגישה התחילה ממש עכשיו).",
+        "בעברית ״הרגע הגעתי״ הוא עבר רגיל. באנגלית מוסיפים את have, כי ההגעה חשובה עכשיו: אני כאן.",
+        "ל־just יש עוד משמעות, בלי שום קשר לזמן: ״רק״ או ״פשוט״. It's just a question הוא ״זו רק שאלה״. מבינים לפי ההקשר: אם יש לפניו have ואחריו צורה שלישית, הוא ״הרגע״."
       ]},
       {h:"already: כבר", p:[
-        "already פירושו ״כבר״, לפעמים מוקדם ממה שציפו: I've already paid. She's already left.",
-        "בשאלה already מראה הפתעה: Have you already eaten? (כבר אכלת?! מוקדם ממה שחשבתי).",
-        "אפשר גם בסוף: I've paid already."
+        "already פירושו ״כבר״: זה נעשה, ואין צורך לחכות או להזכיר. I've already paid (כבר שילמתי). She's already left (היא כבר יצאה).",
+        "בשאלה, already מביע הפתעה שזה קרה כל כך מוקדם: Have you already eaten? הוא ״מה, כבר אכלת?!״. שאלה רגילה, בלי הפתעה, נשאלת עם yet בסוף: Have you eaten yet?",
+        "אפשר לשים את already גם בסוף המשפט: I've paid already. המשמעות זהה, וזה נשמע קצת יותר מודגש."
       ]},
       {h:"חדשות מול סיפור", p:[
-        "את הכותרת אומרים עם have, בלי זמן: I've found a new job! The company has opened a new office.",
-        "את הפרטים, ברגע שיש זמן או פרטים של אירוע שנגמר, אומרים בעבר פשוט: I started on Sunday. It was great.",
-        "לכן I've started on Sunday שגוי: on Sunday הוא זמן מוגדר, ואיתו רק עבר פשוט."
+        "חושבים על זה כמו על עיתון. הכותרת באה עם have, בלי זמן: I've found a new job! The company has opened a new office.",
+        "אחרי הכותרת באים הפרטים: מתי, איך, עם מי. אותם מספרים בעבר פשוט, כי הם שייכים לרגע שכבר נגמר: I started on Sunday. It was great.",
+        "לכן I've started on Sunday שגוי. on Sunday אומר בדיוק מתי, וזמן מדויק בעבר לא בא יחד עם have. אומרים I started on Sunday."
       ]},
       {h:"באנגלית אמריקאית", p:[
-        "בדיבור בארה״ב שומעים הרבה just ו־already עם עבר פשוט: I just sent it. I already ate. זה נכון בדיבור אמריקאי.",
-        "בבריטית ובכתיבה מסודרת have נפוץ יותר. אם אתה בספק, have תמיד נכון."
+        "בארה״ב אומרים הרבה פעמים just ו־already עם עבר פשוט, בלי have: I just sent it. I already ate. זו לא טעות, אלא הדרך שבה מדברים שם.",
+        "באנגלית בריטית ובכתיבה מסודרת אומרים I've just sent it. הצורה עם have מתאימה בכל מקום, ולכן היא הבחירה הבטוחה."
       ]},
       {h:"gone ו־been", p:[
-        "He's gone to Paris: נסע, והוא שם עכשיו.",
-        "He's been to Paris: היה שם וחזר (ניסיון).",
-        "השרת נפל: The server has gone down. go down = הפסיק לעבוד."
+        "He's gone to Paris: הוא נסע לפריז, והוא עדיין שם. אם תחפש אותו במשרד, לא תמצא אותו.",
+        "He's been to Paris: הוא היה בפריז מתישהו וחזר. זה ניסיון בחיים, והוא יכול לשבת עכשיו לידך.",
+        "gone מופיע גם בביטוי go down, שפירושו ״ליפול, להפסיק לעבוד״: The server has gone down (השרת נפל, והוא עדיין לא עובד)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית ״הרגע סיימתי״, ״כבר שילמתי״, ״איבדתי מפתחות״ הם עבר רגיל, ואין שום have. לכן קשה לזכור שבאנגלית החדשות בנויות אחרת.",
-        "הטעות הכי נפוצה הפוכה: have יחד עם זמן מוגדר, כמו I've lost my keys yesterday. עם yesterday, last week או at nine, רק עבר פשוט."
+        "בעברית ״הרגע סיימתי״, ״כבר שילמתי״ ו״איבדתי מפתחות״ הם עבר רגיל, ושום דבר לא מסמן שהתוצאה חשובה עכשיו. לכן קל לשכוח שבאנגלית יש לזה קרון מיוחד, have.",
+        "יש גם טעות הפוכה: מי שהתרגל ל־have משאיר אותו גם כשיש זמן מדויק, כמו I've lost my keys yesterday. עם yesterday, last week או at nine אומרים רק עבר פשוט: I lost my keys yesterday."
       ]}
     ],
     bridges: [
@@ -140,42 +140,42 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "yet פירושו ״עד עכשיו״, והוא בא בשאלה ובשלילה. מי שאומר אותו מצפה שהדבר יקרה.",
-        "Have you finished yet? (סיימת כבר?) · I haven't finished yet (עוד לא סיימתי, אבל אסיים)."
+        "yet פירושו ״עד עכשיו״. הוא בא רק בשאלה ובשלילה, ומי שאומר אותו מצפה שהדבר עוד יקרה.",
+        "בשאלה הוא ״כבר״: Have you finished yet? הוא ״סיימת כבר?״. בשלילה הוא ״עוד״: I haven't finished yet הוא ״עוד לא סיימתי״, והשומע מבין שאסיים בהמשך."
       ]},
       {h:"איך בונים את זה", p:[
         "§Have / Has + מי + V3 + yet?",
         "§מי + haven't / hasn't + V3 + yet",
         "§מי + still + haven't / hasn't + V3",
-        "yet בא בסוף המשפט. still בא לפני haven't."
+        "שים לב למקום: yet בא בסוף המשפט (I haven't eaten yet), ו־still בא לפני haven't (I still haven't eaten). אי אפשר להחליף ביניהם."
       ]},
       {h:"already, yet, still", p:[
-        "already: כבר, בחיוב (I've already paid). בשאלה: הפתעה.",
-        "yet: כבר? / עוד לא. רק בשאלה ובשלילה.",
-        "still: עדיין. still haven't = עדיין לא, ויש בזה תסכול או דחיפות: He still hasn't answered."
+        "already הוא ״כבר״ במשפט חיובי: I've already paid (כבר שילמתי). אם הוא מופיע בשאלה, הוא מביע הפתעה.",
+        "yet הוא ״כבר?״ בשאלה ו״עוד לא״ בשלילה: Have you paid yet? I haven't paid yet. במשפט חיובי רגיל הוא לא מופיע.",
+        "still הוא ״עדיין״. still haven't אומר ״עדיין לא״, עם רמז שזה כבר היה צריך לקרות: He still hasn't answered (הוא עדיין לא ענה, וזה מעצבן). He hasn't answered yet רגוע יותר: ״הוא עוד לא ענה״."
       ]},
       {h:"תשובות קצרות", p:[
-        "Not yet (עוד לא) · Yes, I have · No, I haven't · Yes, just now (כן, בדיוק עכשיו).",
-        "התשובה הקצרה חוזרת על הקרון מהשאלה: have."
+        "ארבע תשובות שמתאימות לכל שאלה עם yet: Not yet (עוד לא). Yes, I have (כן). No, I haven't (לא). Yes, just now (כן, ממש עכשיו).",
+        "התשובה הקצרה חוזרת על המילה שפתחה את השאלה. שאלו Have you…? עונים עם have. לא Yes, I did, כי did לא הופיע בשאלה."
       ]},
       {h:"still עם משהו שנמשך", p:[
-        "still גם בלי have: I'm still waiting (אני עדיין מחכה). She still lives there. It still doesn't work.",
-        "still בא לפני הפועל הרגיל, ואחרי be: She still lives / I'm still waiting.",
-        "ההפך: not … anymore (כבר לא): She doesn't live there anymore."
+        "still מתאים גם למשהו שפשוט נמשך, בלי have: I'm still waiting (אני עדיין מחכה). She still lives there (היא עדיין גרה שם). It still doesn't work (זה עדיין לא עובד).",
+        "המקום של still תלוי במילה שלידו. לפני פועל רגיל: She still lives there. אחרי am, is או are: I'm still waiting. לפני שלילה: It still doesn't work.",
+        "ההפך של ״עדיין״ הוא ״כבר לא״: not באמצע ו־anymore בסוף. She doesn't live there anymore (היא כבר לא גרה שם)."
       ]},
       {h:"באנגלית אמריקאית", p:[
-        "בדיבור בארה״ב שומעים Did you eat yet? ו־I didn't finish yet. זה מקובל בדיבור.",
-        "Have you eaten yet? ו־I haven't finished yet נכונים בכל מקום, ובכתיבה עדיפים."
+        "בארה״ב שומעים בדיבור גם Did you eat yet? ו־I didn't finish yet, עם did במקום have. שם זה מקובל.",
+        "Have you eaten yet? ו־I haven't finished yet נכונים בכל מקום, ומתאימים גם לכתיבה. לכן אותם מתרגלים כאן."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "״עוד לא אכלתי״ בעברית בעבר, ולכן יוצא I didn't eat yet.",
-        "״כבר״ ו״עוד לא״ קרובים בעברית, ולכן יוצא already בשלילה (I already didn't). already בא רק בחיוב.",
-        "וגם ״אני עדיין מחכה״ הופך ל־I'm yet waiting. ״עדיין״ במשפט חיובי הוא still."
+        "״עוד לא אכלתי״ הוא בעברית עבר רגיל, ולכן הראש מתרגם I didn't eat yet. באנגלית yet מחבר את העבר לעכשיו, ולכן הוא מבקש את have: I haven't eaten yet.",
+        "המילה ״כבר״ מתורגמת אוטומטית ל־already, גם במקום שבו צריך yet. זכור: already למשפט חיובי, yet לשאלה ולשלילה.",
+        "״אני עדיין מחכה״ יוצא לפעמים I'm yet waiting. ״עדיין״ במשפט חיובי הוא still: I'm still waiting."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "I didn't finish yet: באמריקאית מדוברת, בסדר.",
-        "I don't finished yet: שגוי, מעורבב.",
-        "I already didn't pay: לא ברור. אומרים I haven't paid yet."
+        "I didn't finish yet: אמריקאי לא יניד עפעף. בבריטניה, או בכתיבה, זה יישמע פחות מדויק מ־I haven't finished yet.",
+        "I don't finished yet: טעות ברורה. התערבבו כאן don't של ההווה ו־finished של העבר. מתקנים ל־I haven't finished yet.",
+        "I already didn't pay: השומע לא יבין אם שילמת או לא, כי already אומר ״זה נעשה״ ו־didn't אומר ״זה לא״. אומרים I haven't paid yet."
       ]}
     ],
     bridges: [

@@ -34,34 +34,34 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "סיפור טוב באנגלית בנוי משכבות של זמן. כל זמן עושה עבודה אחרת: עבר פשוט מקדם את העלילה, was + ing מצייר את הרקע, ו־had + V3 מחזיר אחורה.",
+        "סיפור טוב באנגלית בנוי משכבות של זמן, וכל צורה עושה עבודה אחרת. עבר פשוט (opened) מקדם את הסיפור, was + ing מצייר את הרקע, ו־had + הצורה השלישית מחזיר למשהו שקרה עוד קודם.",
         "בעברית יש עבר אחד, וההקשר עושה את השאר. באנגלית הזמן עצמו אומר לשומע: ״זה רקע״, ״זה האירוע״, ״זה קרה עוד קודם״."
       ]},
       {h:"עבר פשוט: האירועים", p:[
-        "I opened the door. The room was empty. Then I saw the note.",
-        "כל פועל בעבר פשוט הוא צעד קדימה בסיפור. שרשרת של אירועים: עבר פשוט, עבר פשוט, עבר פשוט."
+        "I opened the door. The room was empty. Then I saw the note (פתחתי את הדלת. החדר היה ריק. ואז ראיתי את הפתק).",
+        "כל פועל בעבר פשוט הוא צעד אחד קדימה: קודם פתחתי, ואחר כך ראיתי. הסדר במשפט הוא הסדר שבו הדברים קרו."
       ]},
       {h:"was + ing: הרקע והקטיעה", p:[
-        "רקע: It was raining. People were waiting outside. Music was playing.",
-        "קטיעה: I was teaching a class when the phone rang. הפעולה הארוכה (was teaching) נקטעה על ידי אירוע קצר (rang).",
-        "while ו־as באים עם הפעולה הארוכה: While I was cooking, the lights went out."
+        "הרקע הוא מה שכבר היה באמצע כשהסיפור התחיל: It was raining (ירד גשם). People were waiting outside (אנשים חיכו בחוץ). Music was playing (התנגנה מוזיקה).",
+        "פעולה ארוכה שמשהו קצר קוטע: I was teaching a class when the phone rang (הייתי באמצע שיעור כשהטלפון צלצל). השיעור הוא הפעולה הארוכה (was teaching), והצלצול הוא הקצר (rang).",
+        "while ו־as (״בזמן ש…״) באים עם הפעולה הארוכה: While I was cooking, the lights went out (בזמן שבישלתי, האורות כבו)."
       ]},
-      {h:"had + V3: עוד קודם", p:[
-        "I had never spoken in public before. When I arrived, the meeting had already started.",
-        "had מחזיר את השומע אחורה, לפני הרגע שבו הסיפור נמצא. By the time we got there, everyone had left."
+      {h:"had + הצורה השלישית: מה שקרה עוד קודם", p:[
+        "I had never spoken in public before (מעולם לא דיברתי מול קהל לפני כן). When I arrived, the meeting had already started (כשהגעתי, הפגישה כבר התחילה, כלומר פספסתי את ההתחלה).",
+        "had מחזיר את השומע לזמן שלפני הרגע שבו הסיפור נמצא. By the time we got there, everyone had left (עד שהגענו, כולם כבר הלכו): קודם הם הלכו, ורק אחר כך הגענו."
       ]},
       {h:"would ו־used to: הרגל בסיפור", p:[
-        "Every Friday, my grandfather would make soup. We used to play in the street until dark.",
-        "would לפעולה שחזרה (לא למצב). למצב: used to (I used to live in Haifa, ולא I would live).",
+        "Every Friday, my grandfather would make soup (בכל יום שישי סבא שלי היה מכין מרק). We used to play in the street until dark (היינו משחקים ברחוב עד שהחשיך).",
+        "would מתאים רק לפעולה שחזרה, כמו להכין מרק. למצב, כמו לגור או לאהוב, אומרים used to: I used to live in Haifa.",
         "בתחילת הסיפור used to, ואחר כך כמה משפטים עם would: זה נשמע כמו זיכרון חם."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית ״לימדתי כשהטלפון צלצל״ נשמע טבעי, ולכן יוצא When I taught, the phone rang. באנגלית זה נשמע כאילו לימדת בגלל שהטלפון צלצל, או מיד אחריו.",
-        "וגם: ״אף פעם לא ראיתי״ בסיפור על העבר יוצא I never saw. כשמדובר בזמן שלפני רגע בסיפור, צריך I had never seen."
+        "בעברית ״לימדתי כשהטלפון צלצל״ נשמע טבעי, ולכן יוצא I taught when the phone rang. באנגלית זה נשמע כאילו הטלפון צלצל, ואז התחלת ללמד. אומרים I was teaching when the phone rang.",
+        "״אף פעם לא ראיתי דבר כזה״ בתוך סיפור יוצא I never saw. אם הכוונה היא ״עד אותו רגע״, צריך had: I had never seen anything like it."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "סיפור שכולו עבר פשוט נשמע כמו רשימה: I went. I taught. The phone rang. I answered.",
-        "סיפור עם שכבות נשמע כמו סרט: I was teaching my last class of the day when the phone rang. I had never heard my principal sound so nervous."
+        "סיפור שכולו עבר פשוט נשמע כמו רשימה: I went. I taught. The phone rang. I answered. (הלכתי. לימדתי. הטלפון צלצל. עניתי.)",
+        "סיפור עם שכבות נשמע כמו סרט: I was teaching my last class of the day when the phone rang. I had never heard my principal sound so nervous (הייתי באמצע השיעור האחרון של היום כשהטלפון צלצל. מעולם לא שמעתי את המנהלת שלי כל כך לחוצה)."
       ]}
     ],
     bridges: [
@@ -137,30 +137,30 @@ window.UNITS.push({
         "השומע לא צריך לחשוב ״לאן זה הולך?״. הביטויים מובילים אותו, והוא יכול פשוט ליהנות."
       ]},
       {h:"פתיחה", p:[
-        "So there I was, standing in front of 300 people with no slides.",
-        "I'll never forget the day I got that email.",
-        "Picture this: it's three in the morning, and the server is down.",
-        "פתיחה טובה מתחילה באמצע הפעולה, לא ב״נולדתי ב…״."
+        "So there I was, standing in front of 300 people with no slides (אז הנה אני, עומד מול 300 איש בלי שקפים).",
+        "I'll never forget the day I got that email (לעולם לא אשכח את היום שבו קיבלתי את המייל ההוא).",
+        "Picture this: it's three in the morning, and the server is down (תארו לעצמכם: שלוש בלילה, והשרת נפל).",
+        "שלוש הפתיחות מתחילות ברגע אחד מסוים, באמצע מה שקרה. הקהל שואל את עצמו מיד ״ומה קרה אז?״. ״נולדתי ב…״ לא מעורר שאלה כזאת."
       ]},
       {h:"מתח", p:[
-        "Suddenly, the lights went out. Out of nowhere, a dog ran onto the stage.",
-        "Just as I was about to give up, the phone rang.",
-        "And then it hit me: ואז הבנתי פתאום. מתאים לרגע של הבנה."
+        "Suddenly, the lights went out (פתאום האורות כבו). Out of nowhere, a dog ran onto the stage (משום מקום, כלב רץ אל הבמה).",
+        "Just as I was about to give up, the phone rang (בדיוק כשעמדתי להתייאש, הטלפון צלצל). was about to הוא ״עמדתי ל…״.",
+        "And then it hit me (ואז נפל לי האסימון). מתאים לרגע שבו אתה מבין משהו בבת אחת."
       ]},
       {h:"תפנית", p:[
-        "And that's when I realized… / And that's when everything changed.",
-        "It turned out that the 'bug' was a feature. It turned out to be the best decision of my life.",
-        "To my surprise, … / Little did I know that…"
+        "And that's when I realized… (ובדיוק אז הבנתי…). And that's when everything changed (ובדיוק אז הכול השתנה).",
+        "It turned out that הוא ״התברר ש…״: It turned out that the 'bug' was a feature (התברר שה״באג״ היה תכונה). אפשר גם עם to be: It turned out to be the best decision of my life (זו התבררה כהחלטה הכי טובה בחיי).",
+        "To my surprise, … (להפתעתי…). Little did I know that… (לא היה לי מושג ש…). שניהם אומרים לקהל: תתכוננו להפתעה."
       ]},
       {h:"סוף", p:[
-        "In the end, we launched two weeks late, but it worked.",
-        "Long story short, we got the deal. (בסוף, כשרוצים לקצר.)",
-        "Looking back, it was the best thing that ever happened to us.",
-        "The lesson I learned was simple: ask for help early."
+        "In the end, we launched two weeks late, but it worked (בסוף השקנו באיחור של שבועיים, אבל זה הצליח).",
+        "Long story short, we got the deal (בקיצור, סגרנו את העסקה). אומרים אותו כשרוצים לדלג על הפרטים ולהגיע לסוף.",
+        "Looking back, it was the best thing that ever happened to us (במבט לאחור, זה היה הדבר הכי טוב שקרה לנו).",
+        "The lesson I learned was simple: ask for help early (הלקח שלמדתי היה פשוט: לבקש עזרה מוקדם)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית ״בסופו של דבר״ מתורגם ל־In the end of the day. באנגלית: In the end, או At the end of the day (במשמעות של ״בשורה התחתונה״).",
-        "וגם: ״התברר לי ש…״ יוצא It turned out to me that. באנגלית: It turned out that…, בלי to me."
+        "״בסופו של דבר״ יוצא In the end of the day. יש שני ביטויים, ואסור לערבב אותם: In the end (בסוף, מה שקרה לבסוף), ו־At the end of the day (בשורה התחתונה, מה שחשוב באמת).",
+        "״התברר לי ש…״ יוצא It turned out to me that. באנגלית אין ״לי״: It turned out that…"
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "סיפור בלי ביטויי מעבר נשמע כמו דוח: ואז זה, ואז זה.",
@@ -221,9 +221,9 @@ window.UNITS.push({
     {t:"stry", h:"לימדתי שיעור כשהטלפון צלצל.", w:"When I taught a class, the phone rang.", o:["I was teaching a class when the phone rang.","When I taught a class, the phone rang.","I was teaching a class when the phone was ringing."],
      y:"הפעולה הארוכה, שנקטעה, באה ב־was + ing: I was teaching. האירוע הקצר שקטע אותה בא בעבר פשוט: the phone rang. When I taught, the phone rang נשמע כאילו לימדת ומיד אחר כך הטלפון צלצל. was ringing הופך גם את האירוע הקצר לרקע."},
     {t:"stry", h:"מעולם לא דיברתי מול קהל לפני כן (בסיפור על העבר).", w:"I never spoke in public before.", o:["I had never spoken in public before.","I never spoke in public before.","I have never spoken in public before."],
-     y:"בסיפור שכבר נמצא בעבר, מה שקרה (או לא קרה) עוד לפני כן בא ב־had + V3: I had never spoken. I have never spoken מדבר על החיים שלך עד היום, ולא עד הרגע בסיפור. I never spoke מובן, אבל לא מסמן את השכבה של ״עוד קודם״."},
+     y:"בסיפור שכבר נמצא בעבר, מה שקרה (או לא קרה) עוד לפני כן בא עם had + הצורה השלישית: I had never spoken. I have never spoken מדבר על החיים שלך עד היום, ולא עד הרגע בסיפור. I never spoke מובן, אבל לא מסמן את השכבה של ״עוד קודם״."},
     {t:"stry", h:"כשהגעתי, הפגישה כבר התחילה.", w:"When I arrived, the meeting already started.", o:["When I arrived, the meeting had already started.","When I arrived, the meeting already started.","When I was arriving, the meeting has already started."],
-     y:"״כבר״ לפני רגע אחר בעבר: had already + V3. When I arrived, the meeting already started נשמע כאילו הפגישה התחילה בדיוק כשהגעת. has already מחבר להווה, ולא מתאים לסיפור על העבר. ו־was arriving מאריך פעולה קצרה."},
+     y:"״כבר״ לפני רגע אחר בעבר: had already + הצורה השלישית. When I arrived, the meeting already started נשמע כאילו הפגישה התחילה בדיוק כשהגעת. has already מחבר להווה, ולא מתאים לסיפור על העבר. ו־was arriving מאריך פעולה קצרה."},
     {t:"stry", h:"כל יום שישי סבא שלי היה מכין מרק.", w:"Every Friday, my grandfather was making soup.", o:["Every Friday, my grandfather would make soup.","Every Friday, my grandfather was making soup.","Every Friday, my grandfather would made soup."],
      y:"הרגל שחזר בעבר: would + פועל בבסיס (would make), או used to make. was making אומר שהוא היה באמצע, ברגע אחד מסוים, ולא שזה חזר כל שבוע. אחרי would הפועל בבסיס: make, ולא made."},
     {t:"stry", h:"בזמן שבישלתי, החשמל הלך.", w:"While I cooked, the lights were going out.", o:["While I was cooking, the lights went out.","While I cooked, the lights were going out.","While I was cook, the lights went out."],
@@ -241,20 +241,20 @@ window.UNITS.push({
     {t:"hook", h:"לעולם לא אשכח את היום שבו קיבלתי את המייל.", w:"I will never forget the day that in it I got the email.", o:["I'll never forget the day I got that email.","I will never forget the day that in it I got the email.","I never forget the day I got that email."],
      y:"אחרי the day אפשר להמשיך ישר: the day I got the email (או the day when). that in it הוא תרגום של ״שבו״ ולא קיים באנגלית. I never forget הוא הרגל בהווה, ולא הבטחה לעתיד: I'll never forget."},
     {t:"hook", h:"במבט לאחור, זו הייתה ההחלטה הכי טובה.", w:"In a look back, it was the most good decision.", o:["Looking back, it was the best decision.","In a look back, it was the most good decision.","Look back, it was the best decision."],
-     y:"״במבט לאחור״: Looking back, עם ing, בתחילת המשפט. In a look back הוא תרגום מילולי. Look back לבד נשמע כמו ציווי (״תסתכל אחורה״). ו״הכי טוב״ הוא the best, ולא the most good."}
+     y:"״במבט לאחור״: Looking back, עם ing, בתחילת המשפט. In a look back הוא תרגום מילולי. Look back לבדו נשמע כמו פקודה (״תסתכל אחורה״). ו״הכי טוב״ הוא the best, ולא the most good."}
   ],
   choose: [
     {t:"stry", s:"I was teaching a class when the phone ___.", o:["rang","was ringing","rings"], y:"התשובה: rang. האירוע הקצר שקטע את הפעולה הארוכה בא בעבר פשוט. was ringing הופך אותו לרקע, ו־rings הוא הווה."},
     {t:"stry", s:"I had never ___ in public before.", o:["spoken","spoke","speak"], y:"התשובה: spoken. had + צורה שלישית. spoke היא הצורה השנייה (עבר פשוט), ו־speak היא הבסיס. had מחזיר אחורה בסיפור."},
-    {t:"stry", s:"When I arrived, the meeting had ___ started.", o:["already","yet","still"], y:"התשובה: already. had already + V3 = כבר, לפני רגע אחר בעבר. yet בא בשלילה ובשאלה, ו־still פירושו עדיין."},
+    {t:"stry", s:"When I arrived, the meeting had ___ started.", o:["already","yet","still"], y:"התשובה: already. had already + הצורה השלישית הוא ״כבר״, לפני רגע אחר בעבר. yet בא בשלילה ובשאלה, ו־still פירושו עדיין."},
     {t:"stry", s:"Every Friday, my grandfather ___ make soup.", o:["would","was","will"], y:"התשובה: would. would + בסיס = הרגל בעבר, בסיפור. was make שגוי, ו־will מדבר על העתיד. אפשר גם used to make."},
     {t:"stry", s:"While I ___ cooking, the lights went out.", o:["was","am","did"], y:"התשובה: was. while + was + ing לפעולה הארוכה. am הוא הווה, ו־did לא בא לפני ing. האירוע הקצר בעבר פשוט."},
-    {t:"stry", s:"By the time we got there, everyone ___ left.", o:["had","has","was"], y:"התשובה: had. By the time + עבר, ואז had + V3 למה שקרה קודם. has מחבר להווה, ו־was left הוא סביל במשמעות אחרת."},
+    {t:"stry", s:"By the time we got there, everyone ___ left.", o:["had","has","was"], y:"התשובה: had. By the time + עבר, ואז had + הצורה השלישית למה שקרה קודם. has מחבר להווה, ו־was left הוא סביל במשמעות אחרת."},
     {t:"stry", s:"We ___ driving to Eilat when the car broke down.", o:["were","was","are"], y:"התשובה: were. עם we בא were, לפני ing. was מתאים ל־I, he, she ו־it, ו־are הוא הווה. הנסיעה היא הרקע, והתקלה היא האירוע."},
     {t:"hook", s:"It turned ___ that the bug was a feature.", o:["out","to","up"], y:"התשובה: out. It turned out that… = התברר ש…. turned to ו־turned up הם ביטויים אחרים, במשמעויות אחרות."},
     {t:"hook", s:"And that's ___ I realized something.", o:["when","then","what"], y:"התשובה: when. And that's when… = ובדיוק אז. then לא מתחבר כך אחרי that's, ו־what משנה את המשמעות."},
     {t:"hook", s:"___ story short, we got the deal.", o:["Long","Short","In"], y:"התשובה: Long. Long story short = בקיצור, בסוף סיפור. Short story short ו־In story short לא קיימים."},
-    {t:"hook", s:"___ back, it was the best decision.", o:["Looking","Look","Looked"], y:"התשובה: Looking. Looking back, … = במבט לאחור, עם ing. Look back נשמע כמו ציווי, ו־Looked back הוא עבר פשוט."},
+    {t:"hook", s:"___ back, it was the best decision.", o:["Looking","Look","Looked"], y:"התשובה: Looking. Looking back, … = במבט לאחור, עם ing. Look back נשמע כמו פקודה, ו־Looked back הוא עבר פשוט."},
     {t:"hook", s:"Just as I was about to give ___, the phone rang.", o:["up","in","out"], y:"התשובה: up. give up = לוותר. give in פירושו להיכנע, ו־give out פירושו לחלק. about to = עמדתי ל…."},
     {t:"hook", s:"I'll never forget the ___ I got that email.", o:["day","day that in it","day in which that"], y:"התשובה: day. the day I got… = היום שבו קיבלתי. אפשר גם the day when, אבל לא that in it, שהוא תרגום של ״שבו״."},
     {t:"hook", s:"In the ___, we launched two weeks late.", o:["end","end of","finish"], y:"התשובה: end. In the end = בסוף. In the end of לא מתאים בלי המשך, ו־In the finish לא קיים, גם אם בעברית ״בגמר״."}

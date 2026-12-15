@@ -35,40 +35,40 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "used to פירושו ״פעם הייתי…״: הרגל או מצב שהיה, ונגמר. I used to play football (פעם שיחקתי, היום כבר לא). She used to live in London (פעם גרה שם).",
-        "המשפט מרמז שהיום זה כבר לא כך, גם בלי לומר את זה."
+        "used to פירושו ״פעם הייתי…״: הרגל או מצב שהיה ונגמר. I used to play football הוא ״פעם הייתי משחק כדורגל״, והיום כבר לא. She used to live in London הוא ״פעם היא גרה בלונדון״.",
+        "לא צריך להוסיף ״והיום כבר לא״. השומע מבין את זה לבד, כי זה חלק מהמשמעות של used to."
       ]},
       {h:"איך בונים את זה", p:[
         "§מי + used to + פועל בבסיס",
         "§Did + מי + use to + פועל בבסיס?",
         "§מי + didn't use to + פועל בבסיס",
-        "אותו דבר לכל מי שעושה: I used to, she used to, בלי s.",
-        "בשאלה ובשלילה did כבר לוקח את העבר, ולכן כותבים use בלי d."
+        "הצורה זהה לכולם: I used to, she used to, they used to. אין s עם he ו־she, כי זה כבר עבר.",
+        "בשאלה ובשלילה נכנס did, והוא לוקח את סימן העבר. לכן ה־d נעלמת וכותבים use: Did you use to smoke? I didn't use to like coffee."
       ]},
       {h:"used to או עבר פשוט?", p:[
-        "עבר פשוט: אירוע אחד, זמן מוגדר, משך מדויק או ספירת פעמים. I went to Paris in 2019. I lived in Haifa for five years. I went there three times.",
-        "used to: ״פעם, בתור הרגל או מצב, ונגמר״, בלי פרטים: I used to go there a lot.",
-        "לכן I used to go there three times שגוי: כשסופרים, אומרים went."
+        "עבר פשוט מתאים כשנותנים פרט מדויק: אירוע אחד (I went to Paris in 2019), כמה זמן זה נמשך (I lived in Haifa for five years), או כמה פעמים זה קרה (I went there three times).",
+        "used to מתאים כשמספרים על הרגל או מצב באופן כללי, בלי לספור ובלי תאריך: I used to go there a lot (הייתי הולך לשם הרבה).",
+        "לכן I used to go there three times שגוי: ״שלוש פעמים״ הוא מספר, לא הרגל. כשסופרים, אומרים I went there three times."
       ]},
       {h:"הגייה", p:[
-        "used to נשמע ״יוּסְטוּ״, עם s ולא z, ובלי הפסקה באמצע.",
-        "use to (בשאלה ובשלילה) נשמע בדיוק אותו דבר."
+        "used to נשמע ״יוּסטוּ״, במילה אחת. ה־s נשמעת ״ס״, וה־d כמעט נעלמת. כשהפועל use הוא ״להשתמש״, למשל I used a pen, ה־s נשמעת ״ז״: ״יוּזד״.",
+        "use to, בלי d, נשמע בדיוק אותו דבר. ההבדל ביניהם קיים רק בכתיבה."
       ]},
       {h:"There used to be", p:[
-        "״פעם היה פה…״: There used to be a cinema here. There used to be a bakery on the corner.",
-        "בשאלה: Did there use to be…? (נדיר יותר)."
+        "״פעם היה פה…״ הוא There used to be. זה ״יש״ (there is) שעבר לעבר: There used to be a cinema here (פעם היה פה קולנוע). There used to be a bakery on the corner (פעם הייתה מאפייה בפינה).",
+        "אפשר גם לשאול: Did there use to be a school here? שומעים את זה פחות. רוב האנשים ישאלו Was there a school here before?"
       ]},
       {h:"would להרגל בעבר", p:[
-        "בסיפור על ילדות שומעים גם would: When I was a kid, we would go to the beach every Saturday.",
-        "would מתאים רק לפעולות שחזרו, לא למצבים: I would live in Haifa שגוי. used to מתאים לשניהם, ולכן הוא הבחירה הבטוחה."
+        "כשמספרים על הילדות שומעים גם would: When I was a kid, we would go to the beach every Saturday (כשהייתי ילד, היינו הולכים לים כל שבת). כאן would הוא ״היינו…״, בלי קשר לדמיון.",
+        "would מתאים רק לפעולות שחזרו (הלכנו, שיחקנו), ולא למצבים (גרתי, אהבתי). לכן כדי לומר ״פעם גרתי בחיפה״ אומרים I used to live in Haifa, ולא I would live in Haifa. used to מתאים לשניהם, ולכן הוא הבחירה הבטוחה."
       ]},
       {h:"ועכשיו?", p:[
-        "״כבר לא״: not … anymore, בסוף: I don't smoke anymore.",
-        "ניגוד: I used to smoke, but now I run every morning."
+        "״אני כבר לא…״ הוא not … anymore, ו־anymore בא בסוף: I don't smoke anymore (אני כבר לא מעשן).",
+        "אפשר לחבר את שני הצדדים עם but now: I used to smoke, but now I run every morning (פעם עישנתי, ועכשיו אני רץ כל בוקר)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית ״פעם הייתי משחק״ בנוי עם ״הייתי״ ופועל, ולכן יוצא I was play, או I was playing (שפירושו ״הייתי באמצע לשחק״ ברגע מסוים).",
-        "ו״אני רגיל ל…״ מתבלבל עם used to. זה מבנה אחר, עם be, והוא בכלי הבא."
+        "״פעם הייתי משחק״ בנוי בעברית מ״הייתי״ ומפועל, ולכן הראש מתרגם I was play, או I was playing. הראשון שגוי. השני נכון, אבל אומר דבר אחר: ״הייתי באמצע לשחק״, ברגע מסוים.",
+        "״אני רגיל ל…״ נראה כמעט אותו דבר: I'm used to. ההבדל הוא am לפני used. זה משפט אחר לגמרי, והוא הכלי הבא ביחידה."
       ]}
     ],
     bridges: [
@@ -139,34 +139,35 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "be used to פירושו ״רגיל ל…״: זה כבר מוכר, ולא קשה לי. I'm used to the heat.",
-        "get used to פירושו ״להתרגל״: להפוך לרגיל. You'll get used to it."
+        "be used to פירושו ״להיות רגיל ל…״: הדבר כבר מוכר לי, והוא לא מפריע. I'm used to the heat הוא ״אני רגיל לחום״.",
+        "get used to פירושו ״להתרגל ל…״: עוד לא רגילים, אבל זה בדרך. You'll get used to it הוא ״אתה תתרגל לזה״."
       ]},
       {h:"איך בונים את זה", p:[
         "§מי + am / is / are + used to + שם",
         "§מי + am / is / are + used to + verb-ing",
-        "§מי + get / got / am getting + used to + …"
+        "§מי + get / got / am getting + used to + …",
+        "שלוש השורות נבדלות רק במה שבא אחרי used to: דבר (the noise), פעולה עם ing (working late), או התהליך עצמו עם get."
       ]},
       {h:"למה ing", p:[
-        "כאן to היא מילת יחס, כמו ״ל…״ לפני שם (I'm used to the noise), ולא חלק מהפועל. לכן אחריה בא שם, או פועל עם ing שמתפקד כמו שם.",
-        "I'm used to working late, ולא I'm used to work late."
+        "במשפט הזה to הוא ״ל…״, כמו ב״רגיל לרעש״: I'm used to the noise. אחרי ״ל…״ כזה בא שם של דבר. אם רוצים פועל, מוסיפים לו ing, וכך הוא הופך למעין שם: ״רגיל לעבודה עד מאוחר״, I'm used to working late.",
+        "לכן I'm used to work late שגוי. זה to אחר מזה של I want to work, שאחריו בא הפועל כמו במילון."
       ]},
       {h:"שלוש צורות, שלוש משמעויות", p:[
-        "I used to work late: פעם עבדתי עד מאוחר, והיום לא.",
-        "I'm used to working late: אני רגיל, זה לא קשה לי.",
-        "I'm getting used to working late: אני מתרגל, עוד לא לגמרי."
+        "I used to work late: בלי am, ואחריו work. ״פעם עבדתי עד מאוחר״, והיום כבר לא.",
+        "I'm used to working late: עם am, ואחריו working. ״אני רגיל לעבוד עד מאוחר״, וזה לא קשה לי.",
+        "I'm getting used to working late: עם am getting. ״אני מתרגל לעבוד עד מאוחר״. עוד לא לגמרי, אבל זה הולך ומשתפר."
       ]},
       {h:"בכל הזמנים", p:[
-        "I was used to (הייתי רגיל) · I got used to (התרגלתי) · I'll get used to it (אתרגל) · I've got used to it (כבר התרגלתי; באמריקאית I've gotten used to it).",
-        "It took me a month to get used to it (לקח לי חודש להתרגל)."
+        "הזמן משתנה רק ב־be או ב־get, ו־used to נשאר קבוע. I was used to it (הייתי רגיל לזה). I got used to it (התרגלתי לזה). I'll get used to it (אתרגל לזה).",
+        "״לקח לי חודש להתרגל״ הוא It took me a month to get used to it. ״כבר התרגלתי״ הוא I've got used to it, ובאמריקה אומרים I've gotten used to it."
       ]},
       {h:"שלילה ושאלה", p:[
-        "כמו be רגיל: I'm not used to… · Are you used to…? · She isn't used to…",
-        "עם get: Did you get used to…? · I can't get used to… (מנסה, ולא מצליח)."
+        "שאלה ושלילה נבנות כמו בכל משפט עם am, is או are: בשאלה הם קופצים קדימה (Are you used to the weather?), ובשלילה not בא אחריהם (She isn't used to it).",
+        "get הוא פועל רגיל, ולכן בשאלה צריך did: Did you get used to the food? ״אני לא מצליח להתרגל״ הוא I can't get used to it."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "״אני רגיל לעבוד״ בעברית עם ל׳ ופועל בשם הפועל, ולכן יוצא I'm used to work.",
-        "ומתבלבלים עם used to של ״פעם״: I used to the heat (בלי am) חסר את be, ונשמע כמו התחלה של ״פעם…״."
+        "בעברית אומרים ״אני רגיל לעבוד״, ו״לעבוד״ נראה כמו to work. לכן יוצא I'm used to work. באנגלית אחרי used to של ״רגיל״ הפועל מקבל ing: I'm used to working.",
+        "הטעות השנייה היא לשכוח את am: I used to the heat. בלי am השומע שומע ״פעם הייתי…״, ומחכה לפועל שלא מגיע. אומרים I'm used to the heat."
       ]}
     ],
     bridges: [

@@ -47,10 +47,10 @@ window.UNITS.push({
         "מבחן: אם אפשר להחליף את מי שעושה ב־he, she או it, מוסיפים s. את my manager אפשר להחליף ב־he, ולכן My manager sends. את the store אפשר להחליף ב־it, ולכן The store opens."
       ]},
       {h:"איך מוסיפים את ה־s", p:[
-        "ברוב הפעלים מוסיפים s: works, lives, likes, plays.",
+        "ברוב הפעלים פשוט מוסיפים s בסוף: work ← works · live ← lives · like ← likes.",
         "אחרי s, sh, ch, x ו־o מוסיפים es: watches, finishes, teaches, goes, does. בלי ה־e היה קשה להגות את ה־s.",
         "פועל שנגמר ב־y: מסתכלים על האות שלפניה. אם היא עיצור, ה־y מתחלפת ב־ies: study ← studies, try ← tries. אם היא תנועה (a, e, o, u), פשוט מוסיפים s: play ← plays, buy ← buys.",
-        "חריג אחד חשוב: have הופך ל־has: He has two kids.",
+        "חריג אחד חשוב: have הופך ל־has, ולא ל־haves. He has two kids (יש לו שני ילדים).",
         "בהגייה הסיומת נשמעת s (works), z (lives) או ״איז״ אחרי ch, sh ו־s (watches, finishes)."
       ]},
       {h:"בלי am, is, are לפני פועל", p:[
@@ -60,14 +60,14 @@ window.UNITS.push({
       ]},
       {h:"כמה פעמים: always, usually, never", p:[
         "המילים always (תמיד), usually (בדרך כלל), often (לעיתים קרובות), sometimes (לפעמים) ו־never (אף פעם) נכנסות לפני הפועל: I usually drink coffee. She never eats meat.",
-        "אבל עם be הן באות אחרי be: I'm always late. He's usually at home.",
+        "עם am, is ו־are הן באות אחריהם, לא לפניהם: I'm always late (אני תמיד מאחר). He's usually at home (הוא בדרך כלל בבית).",
         "ביטויים ארוכים של זמן באים בסוף המשפט: every day, on Mondays, twice a week. I go to the gym twice a week.",
         "sometimes גמישה, ואפשר גם בתחילת המשפט: Sometimes I cook.",
         "המילה הקטנה לפני הזמן קבועה: in לחלקי היום (in the morning, in the evening), on לימים (on Monday, on Fridays), at לשעות (at seven), וגם at night. לפני every לא בא כלום: every day."
       ]},
       {h:"״יש לי״: I have, he has", p:[
         "בעברית ״יש לי רכב״ זה לא פועל, אבל באנגלית אומרים I have a car, עם הפועל have (להחזיק, להיות בעל). עם he ו־she: has.",
-        "I have a meeting every Monday. He has two kids. The hotel has a pool.",
+        "״יש לי״ הוא I have, ו״יש לו״ הוא he has: I have a meeting every Monday (יש לי פגישה כל יום שני). The hotel has a pool (יש בריכה במלון).",
         "There is to me לא קיים באנגלית. פרטים נוספים ביחידה ״יש ואין״."
       ]},
       {h:"שגרה מול עכשיו", p:[
@@ -159,7 +159,7 @@ window.UNITS.push({
     sections: [
       {h:"מה זה אומר", p:[
         "כך אומרים שמשהו לא קורה בדרך כלל, או לא נכון באופן קבוע: I don't eat meat (זה ההרגל שלי). She doesn't work on Fridays (זו השגרה שלה). It doesn't matter (זה פשוט לא משנה).",
-        "זו השלילה של הכלי הקודם, ״הרגלים ועובדות״."
+        "בכלי הקודם אמרת מה אתה עושה (I work). כאן אומרים מה לא: I don't work."
       ]},
       {h:"איך בונים את זה", p:[
         "§מי + don't / doesn't + פועל בבסיס + השאר",
@@ -197,7 +197,7 @@ window.UNITS.push({
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "She don't know: נשמע כמו סלנג או דיאלקט, לא כמו אנגלית תקנית.",
-        "She doesn't works: טעות שמזהים מיד.",
+        "She doesn't works: טעות שמזהים מיד, כי ה־s מופיעה פעמיים. אומרים She doesn't work.",
         "I'm not understand: מבלבל, נשמע כאילו התחלת משפט אחד וסיימת אחר."
       ]}
     ],

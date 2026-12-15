@@ -33,19 +33,19 @@ window.TOOLS = [
   sections: [
     {h:"מה זה אומר", p:[
       "כשמדברים על ניסיון בחיים, כלומר משהו שקרה או לא קרה מתישהו בחיים שלך עד היום, באנגלית משתמשים ב־have ואחריו הצורה השלישית של הפועל. למשל I've been to London פירושו ״הייתי בלונדון״, מתישהו בחיים, בלי להגיד מתי.",
-      "המילה have היא הקרון שמחבר את העבר להווה. היא אומרת לשומע: ״אני מסתכל על כל החיים שלי עד הרגע הזה, ולא על רגע מסוים״. בגלל זה לא אומרים מתי זה קרה. ברגע שאומרים מתי, זה כבר סיפור על רגע מסוים, ועוברים לעבר פשוט. זה הכלי השני ביחידה.",
+      "המילה have היא הקרון שמחבר את העבר להווה. היא אומרת לשומע: ״אני מסתכל על כל החיים שלי עד הרגע הזה, ולא על רגע מסוים״. לכן לא אומרים כאן מתי זה קרה. ברגע שאומרים מתי, זה כבר סיפור על רגע מסוים, ועוברים לעבר פשוט (went, saw). על המעבר הזה לומדים בכלי הבא, ״מניסיון לסיפור״.",
       "מבחן פשוט: אם אפשר להוסיף בעברית את המילים ״מתישהו בחיים״ או ״אי פעם״ בלי לשנות את המשמעות, זה הכלי הזה."
     ]},
     {h:"איך בונים את זה", p:[
       "§מי + have / has + V3 + השאר",
-      "בעברית: מי שעושה, אחריו have או has, אחריו הצורה השלישית של הפועל (V3), ואחריה שאר המשפט.",
+      "בעברית: מי שעושה, אחריו have או has, אחריו הצורה השלישית של הפועל, ואחריה שאר המשפט. למשל: I + have + seen + that movie.",
       "עם I, you, we, they משתמשים ב־have. בדיבור מקצרים: I've, you've, we've, they've.",
       "עם he, she, it משתמשים ב־has. בדיבור מקצרים: he's, she's, it's. שים לב: she's יכול להיות גם she is וגם she has. מבינים לפי המילה שאחריו. אם אחריו בא פועל בצורה שלישית, כמו been או seen, זה has.",
-      "הצורה השלישית (V3): בפעלים רגילים מוסיפים ed, למשל worked, visited, tried. לפעלים חריגים יש צורה משלהם, למשל been, seen, eaten, done, written. לא צריך לשנן רשימה. יש משפחות של צורות שחוזרות על עצמן, ותרגול ״הצורה השלישית״ מלמד אותן דרך שימוש."
+      "הצורה השלישית: בפעלים רגילים מוסיפים ed, למשל worked, visited, tried, וזו אותה מילה כמו בעבר. לפעלים חריגים יש צורה משלהם, למשל been, seen, eaten, done, written. לא צריך לשנן רשימה. יש משפחות של צורות שחוזרות על עצמן, ותרגול ״הצורה השלישית״ מלמד אותן דרך שימוש."
     ]},
     {h:"שאלות ותשובות קצרות", p:[
       "בשאלה, הקרון הראשון (have או has) קופץ לפני מי שעושה, ו־ever נכנס לפני הפועל: Have you ever tried sushi? Has she ever been to Eilat?",
-      "תשובה קצרה: Yes, I have. או No, I haven't. או No, never. בתשובה קצרה לא חוזרים על הפועל. Yes, I have been זו לא טעות, אבל זה נשמע כבד ולא טבעי.",
+      "תשובה קצרה: Yes, I have. או No, I haven't. או No, never. עוצרים אחרי have, ולא חוזרים על הפועל. Yes, I've אי אפשר לומר, כי במילה האחרונה במשפט לא מקצרים. אם רוצים להוסיף משהו, פותחים משפט חדש: Yes, I have. It was great.",
       "כמה פעמים: once (פעם אחת), twice (פעמיים), three times (שלוש פעמים), a few times (כמה פעמים), many times (הרבה פעמים). המילים האלה באות בסוף המשפט: I've been there twice."
     ]},
     {h:"never: אף פעם", p:[
@@ -56,7 +56,7 @@ window.TOOLS = [
     {h:"been ולא gone", p:[
       "been to פירושו ״ביקרת שם וחזרת״. זו הדרך הרגילה לשאול ולספר על מקומות שהיית בהם: Have you ever been to Paris? I've been to Rome twice.",
       "gone to פירושו ״נסע לשם ועדיין שם״. She's gone to Paris אומר שהיא עכשיו בפריז ולא כאן.",
-      "abroad (חו״ל) בא בלי to: I've never been abroad."
+      "abroad פירושו ״בחו״ל״ או ״לחו״ל״, וה״ב״ או ה״ל״ כבר בתוך המילה. לכן אין to לפניו: I've never been abroad (אף פעם לא הייתי בחו״ל)."
     ]},
     {h:"״זו הפעם הראשונה ש…״", p:[
       "אחרי This is the first time (או the second time) משתמשים ב־have, כי סופרים כמה פעמים זה קרה עד עכשיו: This is the first time I've been here.",
@@ -67,9 +67,9 @@ window.TOOLS = [
       "לכן הראש העברי מתרגם אוטומטית לעבר פשוט: Were you ever in Japan? זה מובן, אבל זו לא הדרך שבה דוברי אנגלית שואלים על ניסיון. התרגול כאן נועד לכך שתזהה את המשמעות ״מתישהו עד היום״, והקרון have יידלק לבד."
     ]},
     {h:"מה דובר אנגלית שומע", p:[
-      "Were you ever in Japan? יבין, אבל יזהה שזה תרגום.",
+      "Were you ever in Japan? השומע יבין, אבל ירגיש שהמשפט תורגם משפה אחרת. Have you ever been to Japan? נשמע טבעי.",
       "I was in Japan בלי לציין מתי נשמע כמו פתיחה של סיפור על נסיעה מסוימת, והשומע יחכה לשמוע מתי ומה קרה.",
-      "I haven't never… נשמע כמו טעות ברורה."
+      "I haven't never been there נשמע כמו טעות ברורה, כי יש בו שתי שלילות. בוחרים אחת: I've never been there."
     ]},
     {h:"שים לב: אנגלית אמריקאית בדיבור", p:[
       "בדיבור אמריקאי יומיומי תשמע לפעמים גם Did you ever…? ו־I never… בעבר פשוט, למשל Did you ever try sushi? זו לא טעות שלהם, זה סגנון דיבורי. Have you ever…? נכון ומקובל בכל מקום ובכל רמה, ולכן אותו מתרגלים כברירת מחדל."
@@ -150,19 +150,19 @@ window.TOOLS = [
     {h:"מה זה אומר", p:[
       "שיחה אמיתית על ניסיון כמעט תמיד הולכת בשני צעדים. בצעד הראשון פותחים בניסיון הכללי, בלי זמן: Have you ever been to London? Yes, I have.",
       "בצעד השני, ברגע שעוברים לפרטים (מתי, איך היה, עם מי, מה קרה), עוברים לעבר פשוט. עכשיו מדברים על אירוע מסוים שקרה ונגמר: I went there in 2019. It was amazing. We stayed near the river.",
-      "זה הכלי שהופך תשובה של מילה אחת לסיפור קטן. ככה נשמע דובר שוטף: משפט פתיחה עם have, ואחריו שניים־שלושה משפטים בעבר פשוט."
+      "זה הכלי שהופך תשובה של מילה אחת לסיפור קטן. ככה מדבר מי שמרגיש נוח באנגלית: משפט פתיחה אחד עם have, ואחריו שניים או שלושה משפטים בעבר פשוט."
     ]},
     {h:"הסימן הבטוח: יש זמן מוגדר?", p:[
       "אם יש במשפט זמן מוגדר בעבר, חייבים עבר פשוט. למשל: yesterday, last week, last year, in 2019, two years ago, when I was a kid, on Friday.",
-      "have וזמן מוגדר בעבר לא יכולים להופיע ביחד, כי have אומר ״לא משנה מתי, עד עכשיו״ והזמן אומר ״ספציפית אז״. זו סתירה, ודוברי אנגלית שומעים אותה מיד.",
+      "have וזמן מוגדר בעבר לא יכולים להופיע יחד. have אומר ״לא משנה מתי, העיקר שזה קרה עד עכשיו״, והזמן אומר ״זה קרה בדיוק אז״. שני הדברים סותרים זה את זה, ולכן דוברי אנגלית שומעים מיד שמשהו לא מסתדר.",
       "גם שאלה שמתחילה ב־When (מתי) היא תמיד בעבר פשוט: When did you go there? ולא When have you been there?",
-      "אם אין זמן, ומדובר על ״מתישהו עד היום״, משתמשים ב־have + הצורה השלישית."
+      "אם אין זמן, ומדובר על ״מתישהו עד היום״, משתמשים ב־have + הצורה השלישית: I've been to London."
     ]},
     {h:"איך בונים עבר פשוט", p:[
       "§מי + V2 + השאר → I went, she saw, we stayed",
-      "בעברית: מי שעושה, ואחריו הצורה השנייה של הפועל (V2), כלומר צורת העבר.",
+      "בעברית: מי שעושה, ואחריו הפועל בעבר, שנקרא גם ״הצורה השנייה״. בפעלים רגילים היא נגמרת ב־ed (stayed), ובחריגים היא מילה אחרת (go ← went).",
       "בשאלה ובשלילה נכנס did, והפועל חוזר לצורת הבסיס: Did you go? I didn't go. לא אומרים Did you went, כי did כבר מסמן שזה עבר ואין צורך לסמן את זה פעמיים.",
-      "be בעבר: I was, you were, he was, we were, they were. כאן אין did: Was it good? It wasn't easy."
+      "ל־be יש שתי צורות בעבר. was עם I, he, she, it, ו־were עם you, we, they. כאן אין did: בשאלה was או were קופצים קדימה (Was it good?), ובשלילה not בא אחריהם (It wasn't easy)."
     ]},
     {h:"זמן שעוד לא נגמר", p:[
       "today, this week, this month, this year הן תקופות שעוד לא נגמרו, ולכן אפשר להשתמש בהן עם have: I've had three coffees today. This year I've read four books.",
@@ -174,21 +174,21 @@ window.TOOLS = [
     ]},
     {h:"ago: ״לפני״", p:[
       "״לפני שנתיים״ באנגלית זה two years ago. קודם בא משך הזמן ואחריו ago. לא אומרים before two years: before משמש לפני אירוע (before the meeting), לא לפני משך זמן מעכשיו.",
-      "ago תמיד בא עם עבר פשוט: I started two years ago."
+      "ago תמיד בא עם עבר פשוט, כי הוא אומר בדיוק מתי: I started two years ago (התחלתי לפני שנתיים). לא I've started two years ago."
     ]},
     {h:"למה זה קשה לדוברי עברית", p:[
-      "בעברית יש עבר אחד לכל המצבים, ולכן אין רגע שבו ״מחליפים הילוך״. ישראלים נופלים כאן בשני כיוונים: או שנשארים כל הזמן בעבר פשוט, וזה עובד רק חלקית, או שאחרי שלמדו את have ממשיכים איתו גם כשמוסיפים זמן: I've been to London in 2019.",
+      "בעברית יש עבר אחד לכל המצבים, ולכן אין רגע שבו ״מחליפים הילוך״. ישראלים טועים כאן בשני כיוונים. יש מי שנשאר כל הזמן בעבר פשוט, גם כשהוא שואל על ניסיון כללי. ויש מי שלמד את have, וממשיך איתו גם אחרי שהוסיף זמן: I've been to London in 2019.",
       "את הטעות השנייה דוברי אנגלית מזהים מיד, כי המשפט סותר את עצמו. התרגול ביחידה הזאת בונה הרגל אחד פשוט: ברגע שמופיע זמן מוגדר, עוברים לעבר פשוט."
     ]},
     {h:"מה דובר אנגלית שומע", p:[
-      "I've been there in 2019 נשמע כמו טעות ברורה.",
-      "When have you been there? נשמע מוזר באותה מידה.",
+      "I've been there in 2019 נשמע כמו טעות ברורה, כי have והשנה סותרים זה את זה. אומרים I went there in 2019, או I was there in 2019.",
+      "When have you been there? נשמע מוזר מאותה סיבה: When מבקש זמן מדויק, ו־have אומר שהזמן לא חשוב. אומרים When did you go there?, או When were you there?",
       "שיחה שכולה בעבר פשוט מובנת, אבל חסר בה משפט הפתיחה הטבעי, ולפעמים לא ברור אם אתה מדבר על ניסיון כללי או על פעם מסוימת."
     ]}
   ],
   bridges: [
     {h:"לפני שנתיים", e:"two years ago", n:"קודם כמה זמן (two years), ואחריו ago. ״לפני״ בעברית בא קודם, ולכן הסדר מתבלבל."},
-    {h:"איך היה ב…?", e:"How was the…?", n:"הטיול עצמו הוא הנושא: How was the trip? ה־ב׳ של ״בטיול״ לא מתורגמת."},
+    {h:"איך היה ב…?", e:"How was the…?", n:"המשפט מדבר על הטיול עצמו: How was the trip? ה־ב׳ של ״בטיול״ לא מתורגמת."},
     {h:"מתי נסעת?", e:"When did you go?", n:"did מסמן את העבר, ולכן go נשאר כמו במילון: When did you go?"},
     {h:"בשבוע שעבר / בשנה שעברה", e:"last week / last year", n:"last לבד כבר אומר ״שעבר״, ולכן בלי the ובלי in."},
     {h:"כשהייתי ילד", e:"when I was a kid", n:"הילדות היא תקופה שנגמרה, ולכן הפועל בעבר: was. לפני kid באה a."},
@@ -256,30 +256,31 @@ window.TOOLS = [
   ],
   sections: [
     {h:"מה זה אומר", p:[
-      "כשמשהו התחיל בעבר ועדיין נמשך עכשיו, ואתה אומר כמה זמן, באנגלית מדליקים שני קרונות: have (״זה מגיע עד עכשיו״) ו־been + ing (״וזה עדיין בתהליך״). למשל: I've been working here for three years.",
+      "כשמשהו התחיל בעבר ועדיין נמשך עכשיו, ואתה אומר כמה זמן, באנגלית יש שני קרונות. הראשון, have, אומר ״זה מגיע עד עכשיו״. השני, been + ing, אומר ״וזה עדיין קורה״. למשל: I've been working here for three years.",
       "בעברית אומרים את זה בהווה: ״אני עובד פה כבר שלוש שנים״. באנגלית ההווה (I work) מתאר רק את הרגע או את ההרגל, ולא את הדרך מהעבר עד עכשיו. ברגע שיש משך שמגיע עד היום, חייבים have."
     ]},
     {h:"איך בונים את זה", p:[
       "§מי + have / has + been + verb-ing + for / since + זמן",
       "בעברית: מי שעושה, אחריו have או has, אחריו been, אחריו הפועל עם ing, ובסוף for או since עם הזמן.",
-      "בדיבור: I've been working, she's been living, we've been waiting.",
+      "בדיבור מקצרים את have ואת has ומחברים אותם למי שעושה: I've been working, she's been living, we've been waiting. ה־s ב־she's היא כאן has, כי אחריה בא been.",
       "שאלה: How long have you been working here? קודם How long (כמה זמן), ואחריו הקרון הראשון (have) קופץ לפני מי שעושה."
     ]},
     {h:"for, since, ago: שלוש מילים, שלושה תפקידים", p:[
-      "for הוא משך, כמה זמן: for three years, for two hours, for a long time, for ages.",
+      "for אומר כמה זמן: for three years (שלוש שנים), for two hours (שעתיים), for a long time (הרבה זמן), for ages (המון זמן).",
       "since היא נקודת ההתחלה, ״מאז״: since 2020, since Monday, since 8 o'clock, since I was a kid.",
       "ago אומר כמה זמן לפני עכשיו משהו התחיל או קרה. ago הולך עם עבר פשוט ולא עם have: I started two years ago.",
-      "אותה מציאות בשלוש דרכים: I started working here three years ago. = I've been working here for three years. = I've been working here since 2023."
+      "אותה מציאות אפשר לומר בשלוש דרכים: ״התחלתי לפני שלוש שנים״ הוא I started working here three years ago. ״אני עובד פה שלוש שנים״ הוא I've been working here for three years. ״אני עובד פה מאז 2023״ הוא I've been working here since 2023."
     ]},
     {h:"פעלי מצב: בלי ing", p:[
-      "יש פעלים שמתארים מצב ולא פעולה: know (להכיר, לדעת), have (במובן ״יש לי״), like, love, want, believe, understand, be. אותם לא שמים ב־ing, ולכן משתמשים רק ב־have + הצורה השלישית: I've known him for years. I've had this phone since 2022. I've been here for an hour.",
-      "בעברית אין הבדל כזה, ולכן הטעות I've been knowing him נפוצה מאוד אצל ישראלים."
+      "יש פעלים שמתארים מצב ולא פעולה שאפשר לראות: know (להכיר, לדעת), have (במובן ״יש לי״), like, love, want, believe, understand, be. אותם לא שמים ב־ing. לכן משתמשים רק ב־have + הצורה השלישית: I've known him for years. I've had this phone since 2022. I've been here for an hour.",
+      "בעברית אין הבדל כזה, ולכן הטעות I've been knowing him נפוצה מאוד אצל ישראלים.",
+        "למה פעמיים have ב־I've had this phone? הראשון (ב־I've) הוא הקרון שאומר ״עד עכשיו״. השני, had, הוא ״יש לי״ בצורה השלישית. שניהם נחוצים."
     ]},
     {h:"live, work, teach, study: שתי הדרכים נכונות", p:[
-      "עם פעלים של מצב מתמשך בחיים, כמו live, work, teach, study, אפשר להגיד גם I've lived here for ten years וגם I've been living here for ten years. ההבדל קטן: עם ing זה נשמע קצת יותר כמו תהליך שעדיין קורה. שתי הצורות טבעיות."
+      "יש ארבעה פעלים שבהם שתי הדרכים נכונות: live, work, teach, study. אפשר לומר I've lived here for ten years, וגם I've been living here for ten years. ההבדל קטן: עם ing זה נשמע קצת יותר כמו משהו שעוד בתנועה, ואולי זמני."
     ]},
     {h:"שלילה: מתי הפעם האחרונה", p:[
-      "כשמשהו לא קרה כבר זמן מה, משתמשים ב־haven't + הצורה השלישית: I haven't seen her for ages. I haven't eaten since breakfast. כאן בדרך כלל לא משתמשים ב־ing."
+      "כשמשהו לא קרה כבר זמן מה, אומרים haven't + הצורה השלישית: I haven't seen her for ages (לא ראיתי אותה המון זמן). I haven't eaten since breakfast (לא אכלתי מאז ארוחת הבוקר). כאן בדרך כלל אין ing, כי לא הייתה פעולה שנמשכה."
     ]},
     {h:"נגמר או נמשך?", p:[
       "for בא גם עם עבר פשוט, כשהתקופה נגמרה: I lived in Haifa for six years (וזה נגמר, עברתי). לעומת זה I've lived here for six years אומר שאני עדיין גר פה. ההבדל הוא לא ב־for, אלא בקרון have."
@@ -290,12 +291,14 @@ window.TOOLS = [
       "בעברית ״כמה זמן אתה פה?״ יכול להיות כל אחת מהן, ולכן ישראלים אומרים How long are you here? לדובר אנגלית זה נשמע כמו שאלה על התוכנית שלך, ולא על כמה זמן עבר."
     ]},
     {h:"למה זה קשה לדוברי עברית", p:[
-      "שלושה דברים מצטברים. ראשון: בעברית זה בהווה, ולכן לא מדליקים have. שני: ״כבר״ מתורגם אוטומטית ל־already, אבל כאן ״כבר שלוש שנים״ זה for three years. שלישי: ״מ־2020״ מתורגם ל־from 2020, אבל כשהמשך מגיע עד עכשיו אומרים since 2020. from בא בזוג עם to: from 2018 to 2020."
+      "שלושה דברים מצטברים כאן. הראשון: בעברית זה בהווה (״אני עובד״), ולכן שוכחים את have.",
+        "השני: ״כבר״ מתורגם אוטומטית ל־already. אבל ב״כבר שלוש שנים״ המילה ״כבר״ לא מתורגמת בכלל, ואומרים פשוט for three years.",
+        "השלישי: ״מ־2020״ מתורגם ל־from 2020. כשהזמן מגיע עד עכשיו אומרים since 2020. from בא בזוג עם to, כשיש התחלה וסוף: from 2018 to 2020."
     ]},
     {h:"מה דובר אנגלית שומע", p:[
-      "I work here three years: יבין את הכוונה, אבל זה נשמע כמו משפט שבור.",
-      "I'm working here for three years: עלול להישמע כמו תוכנית לעתיד, כמו חוזה לשלוש שנים קדימה.",
-      "before two years: לא יבין מיד, כי באנגלית before לא משמש ככה."
+      "I work here three years: השומע יבין את הכוונה, אבל חסרים כאן שני דברים: הקרון have והמילה for.",
+      "I'm working here for three years: השומע עלול להבין שזו תוכנית לעתיד, למשל חוזה לשלוש שנים קדימה, ולא שלוש שנים שכבר עברו.",
+      "I started before two years: השומע יצטרך לנחש. before בא לפני אירוע (before the war), ולמשך זמן מעכשיו אחורה אומרים two years ago."
     ]}
   ],
   bridges: [
@@ -448,7 +451,7 @@ window.TRAPS = [
   {t:"dur", h:"לא ראיתי אותה הרבה זמן.", w:"I didn't see her long time.", o:["I haven't seen her for a long time.","I didn't see her long time.","I haven't saw her for a long time."],
    y:"התקופה שבה לא ראית אותה מתחילה בעבר ומגיעה עד עכשיו, ולכן משתמשים ב־haven't + הצורה השלישית: I haven't seen her. ״הרבה זמן״ כמשך הוא for a long time, עם for ועם a. בעברית אין מילה לפני ״הרבה זמן״, ולכן ישראלים משמיטים את for. דובר אנגלית ששומע I didn't see her long time יבין, אבל המשפט נשמע שבור. I haven't saw שגוי כי saw היא הצורה השנייה, ואחרי have באה השלישית (seen)."},
   {t:"past", h:"איך היה בטיול?", w:"How was in the trip?", o:["How was the trip?","How was in the trip?","How it was the trip?"],
-   y:"באנגלית הטיול הוא הנושא של המשפט: How was the trip? (איך היה הטיול?). בעברית אומרים ״איך היה בטיול״, ולכן נכנסת in מיותרת. בשאלה הפועל was בא לפני הנושא, ולכן How it was the trip שגוי."},
+   y:"באנגלית המשפט מדבר על הטיול עצמו: How was the trip? (איך היה הטיול?). בעברית אומרים ״איך היה בטיול״, ולכן נכנסת in מיותרת. בשאלה was קופץ לפני the trip, ולכן How it was the trip שגוי."},
   {t:"dur", h:"הוא גר בברלין שנתיים (ועכשיו כבר לא).", w:"He has lived in Berlin for two years.", o:["He lived in Berlin for two years.","He has lived in Berlin for two years.","He has live in Berlin two years."],
    y:"התקופה נגמרה, ולכן עבר פשוט: He lived... for two years. for יכול לבוא גם עם עבר פשוט, כשמדובר בתקופה סגורה. He has lived אומר שהוא עדיין גר שם, וזה לא מה שרצית להגיד."},
   {t:"dur", h:"אני רוצה ללמוד גיטרה כבר הרבה זמן.", w:"I want to learn guitar already a lot of time.", o:["I've wanted to learn the guitar for a long time.","I'm wanting to learn guitar for a long time.","I want to learn guitar since a lot of time."],

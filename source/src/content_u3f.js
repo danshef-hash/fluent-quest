@@ -34,38 +34,39 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "סביל (passive): המשפט מתחיל במה שקרה לו משהו, ולא במי שעשה: This house was built in 1920. Coffee is grown in Brazil.",
-        "הדבר החשוב הוא הפעולה והתוצאה, לא מי עשה אותה."
+        "לפעמים לא חשוב מי עשה, אלא מה נעשה. בעברית אומרים ״הבית נבנה״ במקום ״מישהו בנה את הבית״, וגם באנגלית יש לזה צורה: This house was built in 1920 (הבית הזה נבנה ב־1920). Coffee is grown in Brazil (קפה גדל בברזיל, כלומר מגדלים אותו שם).",
+        "המשפט נפתח בדבר עצמו (הבית, הקפה), ולא באדם. לצורה הזאת קוראים ״סביל״, או passive באנגלית."
       ]},
       {h:"איך בונים את זה", p:[
         "§מה + am / is / are + V3 (הווה)",
         "§מה + was / were + V3 (עבר)",
-        "be לוקח את הזמן ואת היחיד או הרבים, והצורה השלישית נשארת קבועה: is made, was made, were made."
+        "be אומר מתי זה קורה, והצורה השלישית אומרת מה נעשה. רק be משתנה: is made (מיוצר), was made (יוצר), were made (יוצרו, רבים). made נשאר אותו דבר."
       ]},
       {h:"מתי משתמשים", p:[
-        "כשמי שעשה לא ידוע: My bike was stolen.",
-        "כשהוא לא חשוב: The room is cleaned every day.",
-        "כשהוא ברור: He was arrested (ברור שעל ידי המשטרה).",
-        "בחדשות, בדיווחים, בהוראות ובמדע, הסביל נפוץ מאוד."
+        "כשלא יודעים מי עשה: My bike was stolen (האופניים שלי נגנבו). אם היינו יודעים מי, היינו אומרים את שמו.",
+        "כשזה לא חשוב: The room is cleaned every day (החדר מנוקה כל יום). לא משנה מי מנקה.",
+        "כשזה ברור מעצמו: He was arrested (הוא נעצר). כולם מבינים שהמשטרה עשתה את זה.",
+        "את הצורה הזאת פוגשים הרבה בחדשות, בהוראות שימוש, במיילים של חברות ובשלטים. לכן כדאי לזהות אותה, גם אם בדיבור משתמשים בה פחות."
       ]},
       {h:"by: מי עשה", p:[
-        "The book was written by a teacher. The photo was taken by my son.",
-        "רק כשזה חשוב או מעניין. ברוב המשפטים בסביל אין by בכלל."
+        "אם בכל זאת רוצים לומר מי עשה, מוסיפים בסוף by: The book was written by a teacher (הספר נכתב על ידי מורה). The photo was taken by my son (הבן שלי צילם את התמונה).",
+        "מוסיפים by רק כשזה מעניין. אין טעם לומר The room is cleaned by someone."
       ]},
       {h:"שאלה ושלילה", p:[
-        "be מתנהג כמו תמיד: קופץ בשאלה (Where was it made? Is breakfast included?), ומקבל not בשלילה (It wasn't sent).",
-        "בלי did ובלי does: did made ו־didn't sent שגויים."
+        "be מתנהג כמו תמיד. בשאלה הוא קופץ קדימה: Where was it made? (איפה זה יוצר?) Is breakfast included? (ארוחת הבוקר כלולה?) בשלילה not בא אחריו: It wasn't sent (זה לא נשלח).",
+        "אין כאן did ואין does, כי be עושה את העבודה לבדו. לכן Where did it made? ו־It didn't sent שגויים."
       ]},
       {h:"ביטויים קבועים בסביל", p:[
-        "I was born in… · It's called… · It's made of wood · It's made in China · I was told… · We were invited… · It's included · It's located in…",
-        "את אלה כדאי ללמוד כגושים מוכנים."
+        "יש ביטויים שכמעט תמיד באים בצורה הזאת: I was born in… (נולדתי ב…). It's called… (קוראים לזה…). It's made of wood (זה עשוי מעץ). It's made in China (זה מיוצר בסין).",
+        "ועוד כמה: I was told… (אמרו לי ש…). We were invited… (הוזמנו…). It's included (זה כלול). It's located in… (זה נמצא ב…). כדאי ללמוד כל אחד מהם כמשפט שלם, בלי לפרק אותו בכל פעם."
       ]},
       {h:"״אומרים״, ״מדברים״", p:[
-        "בעברית ״מדברים פה אנגלית״ בלי נושא. באנגלית חייב נושא: English is spoken here, או They speak English here, או People speak English here."
+        "בעברית אפשר לומר ״מדברים פה אנגלית״ בלי לציין מי. באנגלית משפט חייב להתחיל במישהו או במשהו, ולכן אומרים English is spoken here, או בפשטות They speak English here. They הוא כאן ״אנשים״, לא קבוצה מסוימת."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית יש בניינים שעושים סביל במילה אחת: נבנה, נגנב, נכתב, נולד. באנגלית צריך שתי מילים: be + צורה שלישית.",
-        "לכן יוצא The house built in 1920 (בלי was), או I born in Jerusalem. ולפעמים יוצאת הצורה הלא נכונה: was build במקום was built."
+        "בעברית מספיקה מילה אחת: נבנה, נגנב, נכתב, נולד. באנגלית צריך תמיד שתיים: be והצורה השלישית, למשל was built.",
+        "לכן קל לשכוח את הראשונה, ויוצא The house built in 1920 או I born in Jerusalem. בלי was המשפט שבור.",
+        "טעות נוספת היא לשים את הפועל כמו במילון: was build. אחרי be באה תמיד הצורה השלישית: was built."
       ]}
     ],
     bridges: [
@@ -136,8 +137,8 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "אותו סביל, בכל זמן ועם כל modal: be לוקח את הזמן, והצורה השלישית תמיד בסוף.",
-        "will be sent, has been fixed, can be done, is being repaired."
+        "זה אותו רעיון של הכלי הקודם (״נשלח״, ״תוקן״), אבל גם לעתיד, לדבר שכבר נעשה, ולדבר שאפשר או צריך לעשות.",
+        "הסוף תמיד זהה: צורה כלשהי של be, ואחריה הצורה השלישית. רק ההתחלה משתנה: will be sent (יישלח), has been fixed (תוקן), can be done (אפשר לעשות), is being repaired (נמצא בתיקון)."
       ]},
       {h:"איך בונים את זה", p:[
         "§will be + V3 (עתיד)",
@@ -146,27 +147,27 @@ window.UNITS.push({
         "§is / are being + V3 (בתהליך, עכשיו)"
       ]},
       {h:"will be: עתיד", p:[
-        "It will be sent tomorrow (זה יישלח מחר). You'll be told (יודיעו לך). The winners will be announced on Friday."
+        "לעתיד אומרים will be: It will be sent tomorrow (זה יישלח מחר). You'll be told (יגידו לך). The winners will be announced on Friday (הזוכים יוכרזו ביום שישי)."
       ]},
       {h:"has been: כבר נעשה", p:[
-        "The bug has been fixed (תוקן, ועכשיו זה עובד). Your order has been shipped.",
-        "בדיווחים בעבודה זה נפוץ מאוד: מה כבר נעשה, בלי להגיד מי ובלי להגיד מתי."
+        "למשהו שכבר נעשה, והתוצאה שלו חשובה עכשיו, אומרים has been: The bug has been fixed (הבאג תוקן, ועכשיו זה עובד). Your order has been shipped (ההזמנה שלך נשלחה, והיא בדרך).",
+        "ככה מדווחים בעבודה: מה כבר נעשה, בלי לומר מי עשה ובלי לומר מתי. אם מוסיפים זמן מדויק, חוזרים ל־was: The bug was fixed yesterday."
       ]},
       {h:"can, must, should", p:[
-        "This can be done online (אפשר). The form must be signed (חייבים). It should be checked again (כדאי). It can't be opened (אי אפשר).",
-        "אחרי can, must ו־should בא בסיס, ובסביל הבסיס הוא be."
+        "אחרי can, must ו־should שמים be: This can be done online (אפשר לעשות את זה באינטרנט). The form must be signed (חייבים לחתום על הטופס). It should be checked again (כדאי לבדוק את זה שוב). It can't be opened (אי אפשר לפתוח את זה).",
+        "למה be ולא is? כי אחרי can, must ו־should הפועל תמיד בא כמו במילון, ובמילון is הוא be."
       ]},
       {h:"being: בתהליך", p:[
-        "The road is being repaired (מתקנים את הכביש עכשיו). My car is being fixed.",
-        "בלי being (The road is repaired) זה מצב: הכביש כבר מתוקן."
+        "כשהדבר קורה ממש עכשיו, מוסיפים being: The road is being repaired (הכביש נמצא עכשיו בתיקון). My car is being fixed (מתקנים לי עכשיו את המכונית).",
+        "being הוא מה שאומר ״עכשיו, באמצע״. בלעדיו, The road is repaired every year אומר שמתקנים את הכביש כל שנה, ולאו דווקא עכשיו."
       ]},
       {h:"בעבודה ובשירות לקוחות", p:[
-        "סביל נשמע מקצועי ולא מאשים: The issue has been resolved. Your request will be handled. Mistakes were made.",
-        "כשמשהו השתבש, הוא עוזר להתמקד בפתרון ולא באשמה."
+        "במיילים של עבודה ושל שירות לקוחות הצורה הזאת נשמעת מקצועית ורגועה: The issue has been resolved (הבעיה נפתרה). Your request will be handled (הבקשה שלך תטופל). Mistakes were made (נעשו טעויות).",
+        "כשמשהו השתבש, היא מאפשרת לדבר על הפתרון בלי להצביע על אשם. מצד שני, אם אתה זה שטעה, I made a mistake נשמע ישר יותר."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "״אפשר לעשות את זה אונליין״ בעברית בלי נושא. באנגלית: This can be done online.",
-        "״זה יישלח מחר״ הוא מילה אחת בעברית, ובאנגלית שלוש: will be sent. לכן יוצא It will send, שפירושו ״זה ישלח משהו״."
+        "״אפשר לעשות את זה באינטרנט״ לא אומר מי עושה. באנגלית המשפט מתחיל בדבר עצמו: This can be done online. לא Can to do this online.",
+        "״יישלח״ הוא מילה אחת, ובאנגלית צריך שלוש: will be sent. כשמשמיטים את be יוצא It will send, שפירושו ״זה ישלח משהו״, כאילו החבילה עצמה שולחת."
       ]}
     ],
     bridges: [
@@ -231,13 +232,13 @@ window.UNITS.push({
     {t:"pas", h:"איפה זה צולם?", w:"Where it was taken?", o:["Where was it taken?","Where it was taken?","Where did it taken?"],
      y:"בשאלה be קופץ לפני מה שקרה לו: Where was it taken? בעברית הסדר לא משתנה, ולכן יוצא Where it was taken. did לא בא עם סביל, ו־did + taken שגוי."},
     {t:"pas", h:"מדברים פה אנגלית.", w:"Speak English here.", o:["English is spoken here.","Speak English here.","Is spoken English here."],
-     y:"באנגלית חייב נושא. ״מדברים פה אנגלית״: English is spoken here (סביל), או They speak English here. Speak English here הוא ציווי (תדבר!). Is spoken English שם את be במקום הלא נכון."},
+     y:"באנגלית משפט חייב להתחיל במישהו או במשהו. ״מדברים פה אנגלית״: English is spoken here (סביל), או They speak English here. Speak English here הוא פקודה (תדבר!). Is spoken English שם את be במקום הלא נכון."},
     {t:"pasm", h:"זה יישלח מחר.", w:"It will send tomorrow.", o:["It will be sent tomorrow.","It will send tomorrow.","It will sent tomorrow."],
      y:"סביל בעתיד: will be + צורה שלישית: will be sent. It will send אומר שזה ישלח משהו. אחרי will בא בסיס, ולכן will sent שגוי, וצריך be באמצע."},
     {t:"pasm", h:"הבאג תוקן.", w:"The bug has fixed.", o:["The bug has been fixed.","The bug has fixed.","The bug has be fixed."],
      y:"סביל עם have: has been + צורה שלישית: has been fixed. The bug has fixed אומר שהבאג תיקן משהו. אחרי has באה הצורה השלישית של be, שהיא been, ולא be."},
     {t:"pasm", h:"אפשר לעשות את זה אונליין.", w:"Can do it online.", o:["It can be done online.","Can do it online.","It can done online."],
-     y:"באנגלית חייב נושא, ו״אפשר לעשות את זה״ הוא סביל עם can: It can be done online. Can do it online חסר נושא. can done חסר את be: אחרי can בא בסיס, וכאן הבסיס הוא be."},
+     y:"באנגלית משפט חייב להתחיל במישהו או במשהו, ו״אפשר לעשות את זה״ הוא סביל עם can: It can be done online. ב־Can do it online לא אומרים מי או מה. can done חסר את be: אחרי can בא בסיס, וכאן הבסיס הוא be."},
     {t:"pasm", h:"מתקנים את הכביש עכשיו.", w:"The road is repairing now.", o:["The road is being repaired now.","The road is repairing now.","The road is repaired being now."],
      y:"סביל בתהליך: is being + צורה שלישית: is being repaired. The road is repairing אומר שהכביש מתקן משהו. being בא לפני הצורה השלישית, לא אחריה."},
     {t:"pasm", h:"חייבים לחתום על הטופס.", w:"The form must sign.", o:["The form must be signed.","The form must sign.","The form must signed."],
@@ -263,13 +264,13 @@ window.UNITS.push({
   ],
   meaning: [
     {t:"pas", e:"My bike was stolen.", o:["גנבו לי את האופניים","האופניים שלי גנבו משהו","גנבתי אופניים"], y:"was + צורה שלישית: משהו קרה לאופניים, ולא ידוע מי. ״האופניים גנבו״ הוא My bike stole, וזה לא הגיוני."},
-    {t:"pas", e:"English is spoken here.", o:["מדברים פה אנגלית","אנגלית מדברת פה","תדבר פה אנגלית"], y:"סביל בהווה: is spoken = מדברים, בלי להגיד מי. ״תדבר אנגלית״ הוא ציווי: Speak English. אפשר גם They speak English here. ״אנגלית מדברת פה״ לא הגיוני: שפה לא מדברת, מדברים אותה."},
+    {t:"pas", e:"English is spoken here.", o:["מדברים פה אנגלית","אנגלית מדברת פה","תדבר פה אנגלית"], y:"סביל בהווה: is spoken = מדברים, בלי להגיד מי. ״תדבר אנגלית״ הוא פקודה: Speak English. אפשר גם They speak English here. ״אנגלית מדברת פה״ לא הגיוני: שפה לא מדברת, מדברים אותה."},
     {t:"pas", e:"The book was written by a teacher.", o:["מורה כתב את הספר","הספר כתב על מורה","מורה כותב ספר"], y:"by בסביל מגלה מי עשה: מורה. ״כתב על מורה״ הוא about a teacher, ו״כותב״ הוא בהווה. בלי by, לא יודעים מי כתב."},
     {t:"pas", e:"We were invited to the wedding.", o:["הזמינו אותנו לחתונה","הזמנו אנשים לחתונה","הלכנו לחתונה"], y:"were + צורה שלישית: מישהו הזמין אותנו. ״הזמנו אנשים״ הוא We invited people, בפעיל. בעברית ״הוזמנו״, מילה אחת. ״הלכנו לחתונה״ הוא We went to the wedding."},
     {t:"pasm", e:"The bug has been fixed.", o:["הבאג תוקן (ועכשיו זה עובד)","הבאג תיקן משהו","יתקנו את הבאג"], y:"has been + צורה שלישית: נעשה, והתוצאה חשובה עכשיו. ״יתקנו״ הוא will be fixed, בעתיד. ככה מדווחים בעבודה על מה שכבר נעשה. ״הבאג תיקן משהו״ היה The bug fixed something, בלי been."},
     {t:"pasm", e:"You'll be told.", o:["יודיעו לך","תגיד להם","סיפרו לך"], y:"will be told: מישהו יגיד לך בעתיד. ״תגיד להם״ הוא You'll tell them, ו״סיפרו לך״ הוא You were told."},
-    {t:"pasm", e:"It can be done in two hours.", o:["אפשר לעשות את זה בשעתיים","זה נעשה בשעתיים","הוא יכול לעשות את זה בשעתיים"], y:"can be + צורה שלישית: אפשרות, בלי להגיד מי. ״הוא יכול לעשות״ הוא He can do it, בפעיל. בעברית ״אפשר״ בלי נושא, ובאנגלית It can be done. ״זה נעשה בשעתיים״, על משהו שכבר קרה, הוא It was done in two hours."},
-    {t:"pasm", e:"The road is being repaired.", o:["מתקנים את הכביש עכשיו","הכביש מתוקן כבר","הכביש מתקן משהו"], y:"is being + צורה שלישית: בתהליך, ממש עכשיו. ״מתוקן כבר״ הוא has been repaired. בעברית ״מתקנים״ בלי נושא. ״הכביש מתקן משהו״ היה The road is repairing something, וזה לא הגיוני."}
+    {t:"pasm", e:"It can be done in two hours.", o:["אפשר לעשות את זה בשעתיים","זה נעשה בשעתיים","הוא יכול לעשות את זה בשעתיים"], y:"can be + צורה שלישית: אפשרות, בלי להגיד מי. ״הוא יכול לעשות״ הוא He can do it, בפעיל. בעברית ״אפשר״ לא אומר מי או מה, ובאנגלית פותחים ב־It: It can be done. ״זה נעשה בשעתיים״, על משהו שכבר קרה, הוא It was done in two hours."},
+    {t:"pasm", e:"The road is being repaired.", o:["מתקנים את הכביש עכשיו","הכביש מתוקן כבר","הכביש מתקן משהו"], y:"is being + צורה שלישית: בתהליך, ממש עכשיו. ״מתוקן כבר״ הוא has been repaired. בעברית ״מתקנים״ לא אומר מי מתקן. ״הכביש מתקן משהו״ היה The road is repairing something, וזה לא הגיוני."}
   ],
   scene: {
     who: "Mr. Grant · an angry client",

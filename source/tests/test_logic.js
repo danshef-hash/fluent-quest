@@ -19,7 +19,7 @@ function sandbox(stored) {
   win.window = win; ctx.globalThis = ctx;
   vm.createContext(ctx);
   const code = '"use strict";const APP_VERSION="test";\n' + FILES.map(f => fs.readFileSync(path.join(SRC, f), "utf8")).join("\n") +
-    "\nglobalThis.__t={canon,same,bd,fmt,formulaHTML,distract,v3opts,merge,migrate,blank,fix,deckUpdate,build,pool,mk,transferCode,loadTransfer," +
+    "\nglobalThis.__t={canon,same,bd,fmt,formulaHTML,paraHTML,exRuns,distract,v3opts,merge,migrate,blank,fix,deckUpdate,build,pool,mk,transferCode,loadTransfer," +
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
     "curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,unitStars,unitMax," +
@@ -158,6 +158,10 @@ test("explanations are clear: full-sentence notes, no padding, Hebrew formulas, 
       for (const c of tool.chunks) if (c.n) assert.ok(c.n.length >= 32, tool.id + ": a phrase note that has to be deciphered: " + c.n);
       for (const x of tool.examples) if (x.n) assert.ok(x.n.length >= 35 || /^פועל חריג: [a-z]+ ← [a-z]+\.$/.test(x.n), tool.id + ": an example note that has to be deciphered: " + x.n);
       for (const p of tool.pairs) assert.ok(p.w.length >= 45, tool.id + ": a comparison without an explanation: " + p.w);
+      for (const s of tool.sections) for (const x of s.p) if (x[0] !== "§" && !x.includes(" ← ")) {
+        assert.ok(x.length >= 50 && (x.match(/[\u0590-\u05FF]/g) || []).length >= 18, tool.id + ": a paragraph with English and almost no Hebrew around it: " + x);
+        assert.ok(!/מודאל|מושא|תואר (ה)?פועל|הווה מושלם|הפועל המוסר|לפני הנושא|V[23]/.test(x), tool.id + ": a grammar term instead of plain words: " + x);
+      }
       for (const s of tool.sections) for (const x of s.p) if (x[0] === "§") assert.ok(!/subject|base verb|the rest|adjective/i.test(x), tool.id + ": an English grammar term in a formula: " + x);
     }
     for (const ty of ["traps", "choose", "meaning"]) for (const q of u[ty]) for (const s of q.y.split(/(?<=[.!?])\s+/)) if (s.length > 30) (rep[s] = rep[s] || []).push(u.id);
@@ -168,6 +172,14 @@ test("explanations are clear: full-sentence notes, no padding, Hebrew formulas, 
   assert.equal((f.match(/class="fp"/g) || []).length, 4, f);
   assert.equal((t.fmt("חריג: go ← went, have ← had.").match(/class="pr"/g) || []).length, 2, t.fmt("חריג: go ← went, have ← had."));
   assert.equal((t.formulaHTML("If + had + V3, would have + V3").match(/class="fp"/g) || []).length, 5);
+  const ls = t.paraHTML("בעבר: I was tired (הייתי עייף). It was late (היה מאוחר). זהו.");
+  assert.equal((ls.match(/<li>/g) || []).length, 2, ls);
+  assert.ok(ls.startsWith("<p>בעבר:</p>") && ls.endsWith("<p>זהו.</p>"), ls);
+  assert.ok(!t.paraHTML("אומרים tea (תה) ו־coffee (קפה) בלי a.").includes("<li>"), "words inside a sentence stay in it");
+  for (const u of UNITS) for (const tool of u.tools) for (const s of tool.sections) for (const x of s.p) if (x[0] !== "§") {
+    const bare = y => y.replace(/<[^>]+>/g, "").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/[^A-Za-z0-9\u05D0-\u05EA]/g, "");
+    assert.equal(bare(t.paraHTML(x)), bare(x), tool.id + ": words were lost when the examples became a list");
+  }
   const txt = x => t.fmt(x).replace(/<[^>]+>/g, "");
   for (const u of UNITS) for (const tool of u.tools) for (const s of tool.sections) for (const x of s.p) if (x.includes(" ← ")) {
     assert.equal(txt(x), x.replace(/&/g, "&amp;").replace(/'/g, "&#39;").replace(/"/g, "&quot;"), tool.id + ": the text changed on the way to the screen");

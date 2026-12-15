@@ -3,7 +3,7 @@ window.UNITS.push({
   id: "u4c", world: 4, order: 3,
   chapter: "עולם 4 · מוביל פרויקטים",
   title: "לספר מה אמרו",
-  story: "דיברת עם הלקוח בטלפון. ריטה, ראש הצוות, לא הייתה בשיחה ורוצה לדעת בדיוק מה הוא אמר, מה הוא שאל, ומה הוא ביקש. בסוף היחידה תמסור דברים של אחרים בלי לצטט, בלי לערבב בין say ל־tell, ובלי סדר של שאלה במקום הלא נכון.",
+  story: "דיברת עם הלקוח בטלפון. ריטה, ראש הצוות, לא הייתה בשיחה ורוצה לדעת בדיוק מה הוא אמר, מה הוא שאל, ומה הוא ביקש. בסוף היחידה תמסור דברים של אחרים בלי לצטט, בלי לערבב בין say ל־tell, ובלי סדר של שאלה בתוך סיפור.",
   goals: [
     "למסור מה מישהו אמר: She said she was busy. He told me he would call.",
     "להזיז את הזמן אחורה כשצריך: will ← would, can ← could, paid ← had paid",
@@ -34,40 +34,40 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "מסירת דברים (reported speech): לא מצטטים, אלא מספרים מה נאמר.",
+        "כשמספרים לאדם שלישי מה מישהו אמר, לא חוזרים על המילים שלו בדיוק, אלא מוסרים את התוכן: ״היא אמרה שהיא עסוקה״.",
         "״I'm busy.״ ← She said she was busy. ״I'll call you.״ ← He told me he would call."
       ]},
       {h:"איך בונים את זה", p:[
         "§מי + said (that) + משפט",
         "§מי + told + מי + (that) + משפט",
-        "בדיבור מוותרים הרבה על that: She said she was busy."
+        "that הוא ה״ש״ של ״אמרה ש…״. בדיבור משמיטים אותו הרבה, וזה נכון בשתי הדרכים: She said that she was busy, או She said she was busy."
       ]},
       {h:"say או tell", p:[
-        "say + מה שנאמר: She said she was tired.",
-        "tell + למי: She told me she was tired.",
-        "He said me שגוי, וגם He told that (בלי למי). בעברית ״אמר״ ו״אמר לי״ הם אותו פועל, ולכן מתבלבלים."
+        "אחרי say בא מה שנאמר: She said she was tired (היא אמרה שהיא עייפה). לא אומרים למי.",
+        "אחרי tell בא קודם למי, ורק אז מה נאמר: She told me she was tired (היא אמרה לי שהיא עייפה).",
+        "בעברית ״אמר״ ו״אמר לי״ הם אותו פועל, ולכן מתבלבלים. He said me שגוי, כי אחרי say לא בא אדם. He told that he was busy שגוי, כי אחרי tell חסר למי."
       ]},
       {h:"הזמן זז אחורה", p:[
-        "כשהפועל המוסר בעבר (said, told), הזמן במשפט שאחריו זז צעד אחורה:",
+        "אם פותחים ב־said או ב־told, שהם עבר, גם הזמן בהמשך זז צעד אחד אחורה. אלה ההחלפות:",
         "am / is ← was · are ← were · will ← would · can ← could · works ← worked · worked / has worked ← had worked",
         "״We can't come.״ ← They said they couldn't come. ״I've already paid.״ ← He said he had already paid."
       ]},
       {h:"מתי לא חייבים להזיז", p:[
-        "כשזה עדיין נכון: She said she lives in Haifa (היא עדיין גרה שם).",
-        "כשהפועל המוסר בהווה: He says he's busy (בלי שום שינוי).",
-        "בדיבור מהיר אנשים לא תמיד מזיזים, אבל הזזה תמיד נכונה."
+        "כשמה שנאמר עדיין נכון, אפשר להשאיר את ההווה: She said she lives in Haifa (היא עדיין גרה שם).",
+        "כשפותחים ב־says, בהווה, לא מזיזים כלום: He says he's busy (הוא אומר שהוא עסוק).",
+        "בדיבור מהיר לא כולם מזיזים את הזמן. אם אתה לא בטוח, הזז: אחרי said זה כמעט תמיד מתאים."
       ]},
       {h:"גם המילים מסביב זזות", p:[
         "I ← he / she · my ← his / her · here ← there · today ← that day · tomorrow ← the next day.",
-        "בשיחה רגילה מזיזים רק מה שבאמת השתנה: He said he'd call me tomorrow (אם מחר עוד לא הגיע)."
+        "מזיזים רק את מה שהשתנה מאז. אם הוא אמר ״מחר״ ומחר עוד לא הגיע, משאירים tomorrow: He said he'd call me tomorrow."
       ]},
       {h:"פעלים נוספים", p:[
-        "mention (הזכיר), explain (הסביר), admit (הודה), complain (התלונן), warn (הזהיר): + that + משפט.",
-        "promise, agree: + to + פועל: He promised to send it. They agreed to help."
+        "יש פעלים מדויקים יותר מ־say, והם נבנים אותו דבר, עם that ומשפט: mention (להזכיר), explain (להסביר), admit (להודות), complain (להתלונן). למשל: He admitted that he was wrong (הוא הודה שהוא טעה).",
+        "אחרי promise (להבטיח) ו־agree (להסכים) אפשר להמשיך ישר עם to: He promised to send it (הוא הבטיח לשלוח את זה). They agreed to help (הם הסכימו לעזור)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית ״הוא אמר שהוא עסוק״: הזמן לא זז. לכן יוצא He said he is busy. זה לא תמיד שגוי, אבל He said he was busy טבעי יותר כשמספרים בעבר.",
-        "ו״אמר לי״ יוצא He said me, ו״אמרו לנו״ יוצא They told to us."
+        "בעברית אומרים ״הוא אמר שהוא עסוק״ גם אם זה היה לפני שנה. לכן יוצא He said he is busy. זה מתאים רק אם הוא עדיין עסוק. כשמספרים על אתמול, טבעי יותר לומר He said he was busy.",
+        "״אמר לי״ יוצא He said me, ו״אמרו לנו״ יוצא They told to us. בשניהם הפתרון הוא tell, ומיד אחריו האדם, בלי to: He told me, They told us."
       ]}
     ],
     bridges: [
@@ -144,32 +144,32 @@ window.UNITS.push({
         "§asked + if / whether + משפט (שאלת כן או לא)",
         "§asked + where / what / when… + משפט",
         "§asked / told + מי + to + פועל (בקשה)",
-        "אחרי if או מילת השאלה הסדר רגיל, כמו במשפט חיווי: נושא, ואחריו הפועל."
+        "אחרי if, או אחרי מילת השאלה, הסדר הוא כמו במשפט רגיל: קודם מי, ואחריו מה הוא עושה. למשל: where + I + lived."
       ]},
       {h:"בלי do ובלי היפוך", p:[
-        "He asked where I lived, ולא where did I live.",
-        "She asked what time it was, ולא what time was it.",
-        "זו הטעות הנפוצה ביותר ביחידה: הסדר של שאלה ישירה נשאר בטעות בתוך שאלה מדווחת."
+        "״הוא שאל איפה אני גר״ הוא He asked where I lived. לא He asked where did I live.",
+        "גם עם be שום דבר לא קופץ: She asked what time it was (היא שאלה מה השעה). לא what time was it.",
+        "זו הטעות הנפוצה ביותר ביחידה. הסיבה: אתה כבר לא שואל, אלא מספר על שאלה. המשפט שלך הוא סיפור, ולכן הסדר שלו רגיל, ובסופו נקודה ולא סימן שאלה."
       ]},
       {h:"if ו־whether", p:[
-        "לשאלות כן או לא: She asked if I was free.",
-        "whether רשמי מעט יותר, ובעיקר עם or not: She asked whether or not we had finished."
+        "בשאלה של כן או לא אין מילת שאלה, ולכן שמים if, ״אם״: She asked if I was free (היא שאלה אם אני פנוי).",
+        "whether הוא ״האם״, קצת יותר רשמי. הוא מתאים במיוחד עם or not: She asked whether or not we had finished (היא שאלה האם סיימנו או לא)."
       ]},
       {h:"בקשות והוראות", p:[
         "״Please wait.״ ← She asked me to wait.",
         "״Don't touch it.״ ← He told me not to touch it."
       ]},
       {h:"שאלות עקיפות: מנומס בהווה", p:[
-        "Do you know where the station is? Could you tell me what time it starts? I wonder if she's coming.",
-        "גם כאן החלק השני בסדר רגיל. שאלה עקיפה נשמעת מנומסת יותר משאלה ישירה."
+        "אותו סדר מתאים לשאלה מנומסת, שעוטפים במשפט אחר: Do you know where the station is? (אתה יודע איפה התחנה?) Could you tell me what time it starts? (תוכל לומר לי באיזו שעה זה מתחיל?) I wonder if she's coming (מעניין אם היא באה).",
+        "רק החלק הראשון הוא שאלה (Do you know). החלק השני בסדר רגיל: where the station is, ולא where is the station."
       ]},
       {h:"הזמן זז אחורה", p:[
         "״Can you help?״ ← He asked if I could help.",
         "״Did you finish?״ ← She asked if I had finished."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית שאלה ישירה ושאלה מדווחת נשמעות אותו דבר: ״איפה אתה גר?״ ו״הוא שאל איפה אני גר״. אין שינוי סדר.",
-        "באנגלית השאלה הישירה הופכת סדר (Where do you live?), והמדווחת חוזרת לסדר רגיל. לכן יוצא He asked where do I live."
+        "בעברית הסדר לא משתנה: ״איפה אתה גר?״ ו״הוא שאל איפה אני גר״. לכן אנחנו לא רגילים לשים לב שמשהו צריך להשתנות.",
+        "באנגלית השאלה עצמה נבנית עם do: Where do you live? כשמספרים עליה, do נעלם והסדר חוזר להיות רגיל: He asked where I lived. מי ששוכח את זה אומר He asked where do I live."
       ]}
     ],
     bridges: [
@@ -234,17 +234,17 @@ window.UNITS.push({
     {t:"rep", h:"הם אמרו לנו שהטיסה מתעכבת.", w:"They told to us the flight was delayed.", o:["They told us the flight was delayed.","They told to us the flight was delayed.","They said us the flight was delayed."],
      y:"tell בא ישר עם האדם, בלי to: told us. בעברית ״אמרו לנו״ עם ל׳, ולכן נכנס to. say הוא ההפך: הוא לא יכול לקבל אדם ישר אחריו, ולכן said us שגוי. אפשר said to us, אבל told us טבעי יותר."},
     {t:"rep", h:"הוא אומר שהוא עסוק (עכשיו).", w:"He says he was busy.", o:["He says he's busy.","He says he was busy.","He said he is busy now."],
-     y:"כשהפועל המוסר בהווה (says), הזמן לא זז: He says he's busy. was אחרי says מדבר על העבר. האפשרות השלישית מערבבת said עם now, וזה לא טבעי."},
+     y:"כשפותחים ב־says, בהווה, הזמן לא זז: He says he's busy. was אחרי says מדבר על העבר. האפשרות השלישית מערבבת said עם now, וזה לא טבעי."},
     {t:"repq", h:"הוא שאל איפה אני גר.", w:"He asked where do I live.", o:["He asked where I lived.","He asked where do I live.","He asked where did I live."],
      y:"כשהשאלה נמצאת בתוך משפט אחר, היא כבר לא שאלה, ולכן הסדר רגיל: where I lived. ב־where do I live וב־where did I live נשאר הסדר של שאלה, עם do או did. בעברית שני המצבים נשמעים אותו דבר, ולכן קל להעתיק. גם הזמן זז: live הופך ל־lived."},
     {t:"repq", h:"היא שאלה אם אני פנוי.", w:"She asked am I free.", o:["She asked if I was free.","She asked am I free.","She asked that I was free."],
-     y:"שאלת כן או לא מדווחת: asked if (או whether) + סדר רגיל: if I was free. בלי if זה נשמע כמו ציטוט בלי מרכאות. that לא בא אחרי asked במשמעות של שאלה. ב־She asked that הבעיה אחרת: that פירושו ״ש…״, וכאן צריך ״אם״, כלומר if."},
+     y:"כשמספרים על שאלה של כן או לא: asked if (או whether) + סדר רגיל: if I was free. בלי if זה נשמע כמו ציטוט בלי מרכאות. that לא בא אחרי asked במשמעות של שאלה. ב־She asked that הבעיה אחרת: that פירושו ״ש…״, וכאן צריך ״אם״, כלומר if."},
     {t:"repq", h:"אתה יודע איפה התחנה?", w:"Do you know where is the station?", o:["Do you know where the station is?","Do you know where is the station?","Do you know where does the station?"],
      y:"בשאלה עקיפה (Do you know…?) החלק השני בסדר רגיל: where the station is. is לא קופץ לפני the station. does לא בא בכלל, כי יש is."},
     {t:"repq", h:"היא ביקשה ממני לחכות.", w:"She asked me that I wait.", o:["She asked me to wait.","She asked me that I wait.","She asked me wait."],
      y:"כשמבקשים ממישהו לעשות משהו: asked, אחריו האדם, ואז to ופועל: asked me to wait. ״ביקשה ממני שאחכה״ מושך ל־that I wait, אבל באנגלית זה לא נאמר כך. ב־asked me wait חסר to."},
     {t:"repq", h:"הוא שאל מה השעה.", w:"He asked what time is it.", o:["He asked what time it was.","He asked what time is it.","He asked what time was it."],
-     y:"בשאלה מדווחת: סדר רגיל (it was) וזמן אחורה (is ← was): He asked what time it was. is it ו־was it שומרים על סדר של שאלה ישירה."},
+     y:"כשמספרים על שאלה: סדר רגיל (it was) וזמן אחורה (is ← was): He asked what time it was. is it ו־was it שומרים על סדר של שאלה ישירה."},
     {t:"repq", h:"הוא אמר לי לא לגעת בזה.", w:"He told me don't touch it.", o:["He told me not to touch it.","He told me don't touch it.","He told me to don't touch it."],
      y:"הפקודה המקורית הייתה Don't touch it. כשמספרים עליה, don't הופך ל־not to: told me not to touch it. don't לא יכול להישאר, כי זו כבר לא פקודה ישירה. גם to don't שגוי: אחרי to לא בא don't."}
   ],
@@ -256,9 +256,9 @@ window.UNITS.push({
     {t:"rep", s:"She ___ that the server was down.", o:["explained","explained me","told"], y:"התשובה: explained. explain + that. explained to me that אפשר, אבל explained me שגוי. told צריך מי אחריו."},
     {t:"rep", s:"He promised ___ it today.", o:["to send","sending","that send"], y:"התשובה: to send. promise + to + פועל: He promised to send it. sending ו־that send לא מתאימים."},
     {t:"rep", s:"He ___ he's busy, so let's start without him.", o:["says","said me","tells"], y:"התשובה: says. עכשיו, בהווה: He says he's busy, בלי שינוי זמן. said me שגוי, ו־tells צריך מי אחריו."},
-    {t:"repq", s:"He asked where I ___.", o:["lived","did live","do live"], y:"התשובה: lived. שאלה מדווחת: סדר רגיל, בלי do, והזמן אחורה. did live ו־do live שומרים על מבנה של שאלה."},
+    {t:"repq", s:"He asked where I ___.", o:["lived","did live","do live"], y:"התשובה: lived. כשמספרים על שאלה: סדר רגיל, בלי do, והזמן אחורה. did live ו־do live שומרים על מבנה של שאלה."},
     {t:"repq", s:"She asked ___ I was free.", o:["if","that","do"], y:"התשובה: if. השאלה המקורית הייתה Are you free?, שאלה של כן או לא. כשמספרים עליה אומרים ״אם״: asked if. that פירושו ״ש…״, ומתאים ל־said. do לא מתאים, כי הסדר כאן רגיל: I was free."},
-    {t:"repq", s:"Do you know where the station ___?", o:["is","is it","does"], y:"התשובה: is. Do you know כבר שואל, ולכן החלק השני בסדר רגיל: the station is. is it לא מתאים, כי the station כבר הוא הנושא ולא צריך גם it. does לא מתאים, כי הפועל כאן הוא is."},
+    {t:"repq", s:"Do you know where the station ___?", o:["is","is it","does"], y:"התשובה: is. Do you know כבר שואל, ולכן החלק השני בסדר רגיל: the station is. is it לא מתאים, כי the station כבר כתוב שם, ולא צריך גם it. does לא מתאים, כי הפועל כאן הוא is."},
     {t:"repq", s:"She asked me ___ wait outside.", o:["to","that","for"], y:"התשובה: to. היא ביקשה ממני לעשות משהו: asked me to wait. בעברית אפשר ״ביקשה שאחכה״, אבל that לא בא כאן. for בא לפני דבר (asked for help), ולא לפני פועל."},
     {t:"repq", s:"He asked what time ___.", o:["it was","was it","is it"], y:"התשובה: it was. בתוך משפט הסדר רגיל, קודם it ואחריו הפועל, והזמן זז אחורה ל־was. was it ו־is it שומרים על הסדר של שאלה ישירה, שמתאים רק כשבאמת שואלים: What time is it?"},
     {t:"repq", s:"He told me ___ touch it.", o:["not to","don't","to don't"], y:"התשובה: not to. ההוראה המקורית הייתה Don't touch it. כשמספרים עליה, don't הופך ל־not to. don't נשאר רק בפקודה ישירה, ו־to don't לא קיים."},

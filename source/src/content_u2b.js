@@ -46,35 +46,35 @@ window.UNITS.push({
         "חייבים את שני החלקים. I working חסר את am, ו־I am work חסר את ה־ing. כל אחד מהם הוא חצי מבנה, ונשמע שבור."
       ]},
       {h:"איך מוסיפים ing", p:[
-        "ברוב הפעלים מוסיפים ing: work ← working · eat ← eating · play ← playing.",
+        "ברוב הפעלים מוסיפים ing בסוף: work ← working · eat ← eating · play ← playing.",
         "פועל שנגמר ב־e שלא שומעים אותה: מורידים את ה־e לפני ing: make ← making, write ← writing, come ← coming.",
         "מילה קצרה שנגמרת בתנועה אחת ואחריה עיצור אחד: מכפילים את העיצור: sit ← sitting, run ← running, swim ← swimming, stop ← stopping.",
-        "ie הופך ל־y: lie ← lying · die ← dying.",
+        "בשני פעלים קצרים ie הופך ל־y לפני ing: lie ← lying · die ← dying.",
         "איך זה נשמע: הסיומת היא ״אִינג״ עם ng רך מהאף, בלי ״ג״ חזקה בסוף. working נשמע ״וֶורקִינג״, כשה־g כמעט לא נשמעת."
       ]},
       {h:"שאלה ושלילה: be עושה את העבודה", p:[
         "בשאלה, be קופץ לפני מי שעושה: Are you listening? Is it working? What are you doing?",
-        "בשלילה, not נכנס אחרי be: I'm not watching. She isn't coming. They aren't working today.",
+        "בשלילה, not בא אחרי am, is או are: I'm not watching (אני לא צופה). She isn't coming (היא לא באה). They aren't working today (הם לא עובדים היום).",
         "בלי do: Do you working? ו־I don't working שגויים. יש be במשפט, ולכן הוא הקרון שקופץ ומקבל not."
       ]},
       {h:"עכשיו, או בתקופה הזאת", p:[
         "״עכשיו״ לא חייב להיות השנייה הזאת. I'm reading a great book: אני באמצע הספר בתקופה הזאת, גם אם עכשיו אני לא קורא. He's looking for a new job: הוא בתהליך חיפוש.",
-        "גם מגמה שמתפתחת: Prices are going up. The team is growing fast.",
+        "גם משהו שמשתנה לאט בתקופה הזאת: Prices are going up (המחירים עולים). The team is growing fast (הצוות גדל מהר).",
         "המילים שמסמנות את זה: now, right now, at the moment, today, this week, these days, currently, וגם Look! ו־Listen!"
       ]},
       {h:"פעלים שלא באים עם ing", p:[
         "יש פעלים שמתארים מצב ולא פעולה, והם כמעט תמיד בלי ing, גם כשמדברים על עכשיו: know, like, love, hate, want, need, prefer, understand, believe, remember, forget, mean, belong, seem.",
-        "I know the answer (לא I'm knowing). I need help now (לא I'm needing). Do you understand? (לא Are you understanding).",
+        "אלה מצבים, ולכן הם באים בלי ing גם כשזה נכון ברגע זה: I know the answer (לא I'm knowing). I need help now (לא I'm needing). Do you understand? (לא Are you understanding?)",
         "בכלי הבא נראה פעלים שיש להם שתי משמעויות, כמו think ו־have."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ״אני עובד״ אומר גם ״עכשיו״ וגם ״בדרך כלל״. אין הבחנה, ולכן הראש לא יודע שצריך לבחור. התוצאה: I work now במקום I'm working now, או I am work, חצי מבנה.",
-        "וגם: ״יורד גשם״ בלי נושא. באנגלית חייבים It: It's raining."
+        "בעברית ״יורד גשם״ הוא משפט שלם. באנגלית חייבים It: It's raining."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "I working: חסר be, נשמע שבור.",
+        "I working: השומע יבין, אבל חסר am. אומרים I'm working.",
         "I work now: יבין, אבל זה נשמע כמו ״מעכשיו אני עובד (באופן קבוע)״, ולא כמו ״אני באמצע לעבוד״.",
-        "I'm knowing: צורם מאוד, כמו טעות ברורה."
+        "I'm knowing: צורם מאוד, כי לדעת הוא מצב ולא פעולה. אומרים I know."
       ]}
     ],
     bridges: [
@@ -154,13 +154,13 @@ window.UNITS.push({
         "§right now, today, these days  →  I'm working"
       ]},
       {h:"המילים שעוזרות", p:[
-        "הרגל וקביעות: every day, usually, always, often, sometimes, never, on Mondays, in the morning.",
-        "עכשיו או זמני: now, right now, at the moment, today, this week, these days, currently, Look!, Listen!",
+        "מילים שמרמזות על הרגל: every day (כל יום), usually (בדרך כלל), always (תמיד), often (לעיתים קרובות), sometimes (לפעמים), never (אף פעם), on Mondays (בימי שני).",
+        "מילים שמרמזות על עכשיו: now (עכשיו), right now (ברגע זה), at the moment (כרגע), today (היום), this week (השבוע), these days (בימים אלה), Look! (תראה!), Listen! (תקשיב!)",
         "אפשר לחבר את שניהם במשפט אחד, וזה תרגיל מצוין: I usually drive to work, but today I'm taking the train. החצי הראשון מספר על ההרגל, והשני על היום."
       ]},
       {h:"פעלים של מצב", p:[
         "know, like, love, hate, want, need, prefer, understand, believe, remember, forget, mean, own, belong, seem, cost: הם מתארים מצב ולא פעולה, ולכן כמעט תמיד בלי ing, גם עכשיו.",
-        "I need a break now. Do you understand me? This bag belongs to me. I want a coffee.",
+        "גם כשיש now במשפט, פועל של מצב נשאר בלי ing: I need a break now (אני צריך הפסקה עכשיו). Do you understand me? (אתה מבין אותי?) This bag belongs to me (התיק הזה שייך לי).",
         "איך מזהים פועל של מצב? נסה לדמיין מישהו באמצע הפעולה. אפשר לצלם אדם רץ או אוכל, אבל אי אפשר לצלם אדם ״יודע״ או ״צריך״. מה שאי אפשר לצלם, בדרך כלל בא בלי ing."
       ]},
       {h:"פעלים עם שתי משמעויות", p:[
@@ -178,7 +178,7 @@ window.UNITS.push({
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "I'm working every day: נשמע כאילו זה זמני, לתקופה הזאת בלבד.",
-        "I'm wanting a coffee: יבין, אבל זה נשמע לא טבעי.",
+        "I'm wanting a coffee: השומע יבין, אבל זה נשמע לא טבעי. אומרים I want a coffee, או I'd like a coffee.",
         "I work now (במקום I'm working now): נשמע כמו ״מעכשיו אני עובד״."
       ]}
     ],
@@ -235,7 +235,7 @@ window.UNITS.push({
     {t:"pc", h:"אני עובד עכשיו (באמצע העבודה).", w:"I work now.", o:["I'm working now.","I work now.","I working now."],
      y:"כשמשהו בתהליך ברגע הזה, באנגלית משתמשים ב־be + ing: I'm working now. I work now יובן, אבל לדובר אנגלית הוא נשמע כמו ״מעכשיו אני עובד (באופן קבוע)״, למשל אחרי שמצאת עבודה. I working חסר את be, ונשמע שבור. בעברית ״אני עובד״ משמש לשתי המשמעויות, ולכן קל לפספס את הבחירה."},
     {t:"pc", h:"יורד גשם.", w:"Raining.", o:["It's raining.","Raining.","It rains now."],
-     y:"באנגלית משפט חייב נושא, ובמזג אוויר הנושא הוא It: It's raining. בעברית ״יורד גשם״ בלי נושא, ולכן הראש מדלג עליו. Raining לבד נשמע כמו כותרת ולא כמו משפט. It rains now מערבב: rains לבד מתאר משהו שחוזר, ו־now מתאר את הרגע."},
+     y:"באנגלית משפט חייב להתחיל במישהו או במשהו, ובמזג אוויר זה It: It's raining. בעברית ״יורד גשם״ ולא פותחים בשום מילה נוספת, ולכן הראש מדלג על It. Raining לבד נשמע כמו כותרת ולא כמו משפט. It rains now מערבב: rains לבד מתאר משהו שחוזר, ו־now מתאר את הרגע."},
     {t:"pc", h:"מה אתה עושה (עכשיו)?", w:"What do you doing?", o:["What are you doing?","What do you doing?","What you do now?"],
      y:"שאלה על משהו שבתהליך: be קופץ קדימה, והפועל עם ing: What are you doing? do לא בא עם be + ing, ולכן What do you doing שגוי. What you do now חסר קרון ונשמע שבור. שים לב: What do you do? היא שאלה אחרת, ״במה אתה עובד?״."},
     {t:"pc", h:"היא לא באה (היא לא מגיעה הערב).", w:"She doesn't coming.", o:["She isn't coming.","She doesn't coming.","She not coming."],

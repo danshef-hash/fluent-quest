@@ -35,33 +35,34 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "collocation הוא צירוף של מילים שדוברי השפה תמיד מחברים. אין לזה כלל: פשוט אומרים make a decision, ולא do a decision. heavy traffic, ולא strong traffic.",
-        "דקדוק נכון עם צירוף לא נכון נשמע מיד כמו תרגום. צירוף נכון נשמע טבעי, גם כשיש טעות קטנה בדקדוק."
+        "יש מילים שדוברי השפה תמיד מחברים זו לזו (collocation). אין לזה כלל ואין הסבר: פשוט אומרים make a decision (לקבל החלטה), ולא do a decision. אומרים heavy traffic (פקקים כבדים), ולא strong traffic.",
+        "משפט בלי שום טעות, אבל עם חיבור לא נכון, נשמע מיד כמו תרגום. ולהפך: חיבור נכון נשמע טבעי, גם אם יש במשפט טעות קטנה."
       ]},
       {h:"make או do", p:[
-        "make: יוצרים משהו חדש: a decision, a mistake, progress, money, an effort, a plan, a suggestion, friends.",
-        "do: פעילות או עבודה: research, business, homework, the dishes, a favor, your best.",
-        "בעברית שניהם ״לעשות״, ולכן זו הטעות הכי נפוצה."
+        "make מתאים כשנוצר משהו שלא היה קודם: make a decision (להחליט), make a mistake (לטעות), make progress (להתקדם), make money (להרוויח כסף), make an effort (להתאמץ), make a plan (לתכנן), make a suggestion (להציע), make friends (להכיר חברים).",
+        "do מתאים לפעילות או למשימה: do research (לערוך מחקר), do business (לעשות עסקים), do homework (להכין שיעורי בית), do the dishes (לשטוף כלים), do a favor (לעשות טובה), do your best (לעשות כמיטב יכולתך).",
+        "בעברית לשניהם מתאים לעיתים קרובות ״לעשות״, ולכן זו הטעות הנפוצה ביותר. אם אתה מתלבט, שאל: נוצר משהו חדש? make. אני מבצע משימה? do."
       ]},
       {h:"take, pay, meet ועוד", p:[
-        "take a risk, a break, a photo, time, a seat · pay attention, a visit, a compliment · meet a deadline, a need · reach an agreement, a decision · raise a question, money · set a goal · face a challenge · keep a promise · draw a conclusion · place an order · run a business",
-        "בכל פעם שלומדים שם חדש, לומדים איתו את הפועל שלו."
+        "take a risk (לקחת סיכון), take a break (לעשות הפסקה), take a photo (לצלם), take a seat (לשבת), pay attention (לשים לב), pay a visit (לבקר), pay a compliment (להחמיא), meet a deadline (לעמוד בזמנים), meet a need (לענות על צורך).",
+        "ועוד: reach an agreement (להגיע להסכם), raise a question (להעלות שאלה), raise money (לגייס כסף), set a goal (להציב מטרה), face a challenge (להתמודד עם אתגר), keep a promise (לקיים הבטחה), draw a conclusion (להסיק מסקנה), place an order (לבצע הזמנה), run a business (לנהל עסק).",
+        "לכן, כשאתה לומד שם חדש, למד איתו מיד את הפועל שלו: לא רק goal, אלא set a goal."
       ]},
       {h:"תיאור + שם", p:[
-        "heavy traffic, heavy rain · strong coffee, strong wind · a high price (לא expensive price) · a tough decision · a close friend · a big mistake · a narrow escape",
-        "expensive מתאר את הדבר (an expensive car), ו־high מתאר את המחיר (a high price)."
+        "גם לפני שם יש תיאור קבוע: heavy rain (גשם חזק), strong coffee (קפה חזק), strong wind (רוח חזקה), a tough decision (החלטה קשה), a close friend (חבר קרוב), a big mistake (טעות גדולה), a narrow escape (להינצל בנס).",
+        "על מחיר אומרים high ולא expensive: a high price (מחיר גבוה). expensive מתאר את הדבר שקונים: an expensive car (מכונית יקרה)."
       ]},
       {h:"מחזקים", p:[
-        "highly likely, highly recommended · deeply sorry, deeply concerned · fully aware · completely different · bitterly disappointed · strongly recommend, strongly believe",
-        "very מתאים כמעט לכל דבר, אבל צירוף מדויק (highly likely, fully aware) נשמע מקצועי יותר."
+        "במקום very יש לפעמים מילה מדויקת יותר: highly likely (סביר מאוד), highly recommended (מומלץ מאוד), deeply sorry (מצטער מאוד), fully aware (מודע לגמרי), completely different (שונה לגמרי), bitterly disappointed (מאוכזב מרה), strongly recommend (להמליץ בחום).",
+        "very sorry ו־very different נכונים לגמרי. החיבור המדויק רק נשמע מקצועי יותר, ולכן מספיק להכיר כמה כאלה."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית ״לקבל החלטה״, ״לעשות טעות״, ״לקחת סיכון״: לפעמים אותו פועל כמו באנגלית (take a risk), ולפעמים לא (make a decision, לא receive a decision). אי אפשר לנחש, צריך לשמוע.",
-        "וגם: בעברית ״פקקים כבדים״ דווקא דומה (heavy traffic), אבל ״קפה חזק״ ו״גשם חזק״ באנגלית הם strong coffee ו־heavy rain. כל צירוף לומדים בנפרד."
+        "לפעמים העברית עוזרת: ״לקחת סיכון״ הוא take a risk. לפעמים היא מטעה: ״לקבל החלטה״ הוא make a decision, ולא receive a decision. אי אפשר לנחש, ולכן לומדים כל חיבור בפני עצמו.",
+        "כך גם עם ״חזק״: קפה חזק הוא strong coffee, אבל גשם חזק הוא heavy rain. אותה מילה בעברית, שתי מילים באנגלית."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "We did a big decision and took research: מבינים, אבל שומעים מיד שהאנגלית לא טבעית.",
-        "We made a tough decision after doing a lot of research: נשמע כמו מישהו שחי בשפה."
+        "We did a big decision and took research: השומע יבין, אבל ירגיש מיד שהמשפט תורגם.",
+        "We made a tough decision after doing a lot of research (קיבלנו החלטה קשה אחרי הרבה מחקר): אותו רעיון, עם החיבורים הנכונים, ונשמע כמו מישהו שחי בשפה."
       ]}
     ],
     bridges: [
@@ -119,7 +120,7 @@ window.UNITS.push({
     tag: "on the same page / the ball is in your court / back to square one",
     goal: "להבין ולהשתמש בניבים הנפוצים בעבודה ובחיים, במקום הנכון ובמינון הנכון.",
     train: [["Let's","rest","בוא"],["make sure","rest","נוודא"],["we're","be","ש…"],["on the same page.","rest","הניב"]],
-    hint: ["ניב הוא גוש שלם: לומדים אותו כמו מילה אחת, יחד עם המשמעות","לא מתרגמים מילה במילה: a piece of cake = קל מאוד, לא חתיכת עוגה","ניב אחד או שניים בשיחה נשמעים טבעי. עשרה ברצף נשמעים כמו ספר לימוד.","בכתיבה רשמית, ובמכתב לגוף רשמי, משתמשים בהם מעט"],
+    hint: ["ניב הוא יחידה אחת: לומדים אותו כמו מילה אחת, יחד עם המשמעות","לא מתרגמים מילה במילה: a piece of cake = קל מאוד, לא חתיכת עוגה","ניב אחד או שניים בשיחה נשמעים טבעי. עשרה ברצף נשמעים כמו ספר לימוד.","בכתיבה רשמית, ובמכתב לגוף רשמי, משתמשים בהם מעט"],
     dis: ["in","at","the","of"],
     chunks: [
       {e:"on the same page", h:"מסונכרנים, מסכימים על אותו דבר"},
@@ -138,25 +139,26 @@ window.UNITS.push({
       ]},
       {h:"ניבים בעבודה", p:[
         "on the same page (מסונכרנים) · touch base (ליצור קשר קצר) · keep me in the loop (לעדכן אותי) · the ball is in your court (תורך) · back to square one (חוזרים להתחלה) · up in the air (לא הוחלט) · a ballpark figure (הערכה גסה) · hit the ground running (להתחיל במלוא המרץ) · think outside the box (לחשוב מחוץ לקופסה)",
-        "את רובם תשמע בפגישות, בזום ובמיילים לא רשמיים."
+        "את רובם תשמע בפגישות, בזום ובמיילים לא רשמיים. במסמך רשמי כמעט לא תפגוש אותם."
       ]},
       {h:"ניבים בחיים", p:[
-        "a piece of cake (קל מאוד) · under the weather (קצת חולה) · call it a day (לסיים להיום) · break the ice (לשבור את הקרח) · a long shot (סיכוי קלוש) · get the hang of it (להתרגל, לתפוס את העיקרון) · beat around the bush (לדבר מסביב) · the elephant in the room (הנושא שכולם נמנעים ממנו) · in a nutshell (בקיצור)"
+        "a piece of cake (קל מאוד) · under the weather (קצת חולה) · call it a day (לסיים להיום) · break the ice (לשבור את הקרח) · a long shot (סיכוי קלוש) · get the hang of it (להתרגל, לתפוס את העיקרון) · beat around the bush (לדבר מסביב) · the elephant in the room (הנושא שכולם נמנעים ממנו) · in a nutshell (בקיצור)",
+        "ברוב המקרים אי אפשר לנחש את המשמעות. under the weather לא קשור למזג האוויר, ו־a long shot (״ירייה ארוכה״) הוא משהו שכנראה לא יצליח, כמו לירות למטרה רחוקה."
       ]},
-      {h:"הניב הוא גוש", p:[
-        "לא משנים את המילים: on the same page, ולא on the same paper. back to square one, ולא back to the first square.",
-        "רק הפועל משתנה לפי הזמן: We called it a day. She's getting the hang of it."
+      {h:"ניב לא משנים", p:[
+        "ניב לומדים כמו מילה אחת, ולא מחליפים בו שום חלק: on the same page, ולא on the same paper. back to square one, ולא back to the first square.",
+        "רק הפועל משתנה לפי הזמן: We called it a day (סיימנו להיום). She's getting the hang of it (היא מתחילה לתפוס את העניין)."
       ]},
       {h:"מינון", p:[
         "ניב אחד או שניים בשיחה נשמעים טבעי ובטוח. עשרה ברצף נשמעים כמו מישהו ששינן רשימה.",
         "במכתב רשמי, בדוח או במאמר, כמעט לא משתמשים בניבים. בפגישת צוות ובשיחה עם עמיתים, כן."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "הנטייה היא לתרגם ניב עברי מילה במילה: ״זה לא על הראש שלי״ ← It's not on my head. דובר אנגלית לא יבין. במקום זה: It's not my responsibility.",
-        "וגם: ניב באנגלית נשמע לנו לפעמים מצחיק או ילדותי (a piece of cake), אבל אצלם הוא רגיל לגמרי, גם בפגישה מקצועית."
+        "אנחנו נוטים לתרגם ניב עברי מילה במילה: ״זה לא על הראש שלי״ ← It's not on my head. דובר אנגלית לא יבין. במקום זה אומרים It's not my responsibility (זו לא האחריות שלי).",
+        "ניב כמו a piece of cake נשמע לנו לפעמים ילדותי. אצלם הוא רגיל לגמרי, גם בפגישה מקצועית, ולכן אין סיבה להתבייש בו."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "כשאתה מבין ניב ועונה באותה שפה, השיחה זורמת, והוא מרגיש שאתה ״בפנים״.",
+        "כשאומרים לך The ball is in your court, ואתה עונה OK, I'll send it today, השיחה ממשיכה לזרום. זה הרווח הגדול: קודם כול להבין, ורק אחר כך להשתמש.",
         "כשאתה משתמש בניב לא נכון (on the same paper), הוא מבין, אבל זה בולט. עדיף ניב אחד נכון מחמישה שבורים."
       ]}
     ],
@@ -214,7 +216,7 @@ window.UNITS.push({
     {t:"col", h:"אנחנו צריכים לקבל החלטה.", w:"We need to do a decision.", o:["We need to make a decision.","We need to do a decision.","We need to receive a decision."],
      y:"decision הולך עם make: make a decision. בעברית ״לעשות״ ו״לקבל״ מתחלפים, ולכן יוצא do או receive. receive a decision פירושו לקבל החלטה ממישהו אחר (מכתב מבית משפט), ולא להחליט בעצמך."},
     {t:"col", h:"עשיתי טעות גדולה.", w:"I did a big mistake.", o:["I made a big mistake.","I did a big mistake.","I made a big wrong."],
-     y:"mistake הולך עם make: make a mistake. זו אחת הטעויות הכי נפוצות של דוברי עברית, כי בעברית ״עשיתי טעות״. wrong הוא תיאור או תואר, לא שם, ולכן a big wrong לא קיים במשמעות הזאת. לכן גם I did a big mistake שגוי, גם אם הוא נשמע הגיוני בעברית."},
+     y:"mistake הולך עם make: make a mistake. זו אחת הטעויות הכי נפוצות של דוברי עברית, כי בעברית ״עשיתי טעות״. wrong הוא תיאור (״שגוי״), לא שם של דבר, ולכן a big wrong לא קיים במשמעות הזאת. לכן גם I did a big mistake שגוי, גם אם הוא נשמע הגיוני בעברית."},
     {t:"col", h:"עשינו הרבה מחקר.", w:"We made a lot of researches.", o:["We did a lot of research.","We made a lot of researches.","We did many researches."],
      y:"research הולך עם do: do research. וגם: research היא מילה שלא סופרים, כמו information, ולכן אין לה s: a lot of research, ולא researches או many researches. רוצים לספור? a study, two studies."},
     {t:"col", h:"היו פקקים כבדים.", w:"There were strong traffics.", o:["There was heavy traffic.","There were strong traffics.","There was a heavy traffics."],
@@ -222,11 +224,11 @@ window.UNITS.push({
     {t:"col", h:"המחיר יקר מדי.", w:"The price is too expensive.", o:["The price is too high.","The price is too expensive.","The price is too much expensive."],
      y:"מחיר הוא high או low, והדבר עצמו expensive: The price is too high, או It's too expensive. The price is too expensive נשמע לא טבעי (המחיר עצמו לא עולה כסף). ו־too much expensive שגוי: too בא ישר לפני התיאור."},
     {t:"col", h:"נא לשים לב לפרטים.", w:"Please put attention on the details.", o:["Please pay attention to the details.","Please put attention on the details.","Please take attention to the details."],
-     y:"״לשים לב״ באנגלית הוא pay attention to. בעברית ״לשים״, ולכן מתפתים ל־put. take attention לא קיים. אחרי attention באה to, ולא on. זה צירוף שאי אפשר לנחש, ולכן לומדים אותו כגוש שלם."},
+     y:"״לשים לב״ באנגלית הוא pay attention to. בעברית ״לשים״, ולכן מתפתים ל־put. take attention לא קיים. אחרי attention באה to, ולא on. זה צירוף שאי אפשר לנחש, ולכן לומדים אותו כמילה אחת."},
     {t:"idm", h:"בוא נוודא שאנחנו מסונכרנים.", w:"Let's make sure we're on the same paper.", o:["Let's make sure we're on the same page.","Let's make sure we're on the same paper.","Let's make sure we're in the same page."],
      y:"הניב הוא on the same page, בדיוק במילים האלה. paper במקום page שובר את הניב, ודובר אנגלית יבין, אבל ישים לב. ו־in במקום on: מילות היחס בניב קבועות, ולא משנים אותן לפי ההיגיון של העברית."},
     {t:"idm", h:"המבחן היה קל מאוד.", w:"The test was a piece from cake.", o:["The test was a piece of cake.","The test was a piece from cake.","The test was piece of a cake."],
-     y:"a piece of cake = קל מאוד, ביטוי קבוע. of ולא from. a בא בהתחלה, לפני piece, ולא לפני cake. ניב הוא גוש: לא משנים בו אף מילה, ורק הפועל שלפניו (was, is) משתנה לפי הזמן."},
+     y:"a piece of cake = קל מאוד, ביטוי קבוע. of ולא from. a בא בהתחלה, לפני piece, ולא לפני cake. ניב הוא יחידה אחת: לא משנים בו אף מילה, ורק הפועל שלפניו (was, is) משתנה לפי הזמן."},
     {t:"idm", h:"זה לא באחריות שלי.", w:"It's not on my head.", o:["It's not my responsibility.","It's not on my head.","It's not over my head."],
      y:"״זה לא על הראש שלי״ הוא ניב עברי, ובאנגלית It's not on my head לא אומר כלום. over my head הוא ניב אחר: ״מעבר להבנה שלי״. במקום לתרגם ניב, אומרים את המשמעות במילים פשוטות: It's not my responsibility."},
     {t:"idm", h:"בוא נסיים להיום.", w:"Let's call the day.", o:["Let's call it a day.","Let's call the day.","Let's finish it a day."],

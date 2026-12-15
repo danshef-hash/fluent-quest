@@ -206,6 +206,8 @@ details[open]>.fold::after{transform:rotate(225deg) translate(-3px,-3px)}
 .sec>h2{font-family:var(--disp);font-size:34px;line-height:1;margin-bottom:6px}
 .secs h3{font-size:19px;margin-top:24px}
 .secs p{font-size:17px;line-height:1.7;max-width:66ch}
+.exl{list-style:none;margin:2px 0 14px;padding:0 12px 0 0;border-right:3px solid var(--line);max-width:66ch}
+.exl li{font-size:17px;line-height:1.5;padding:5px 0}.exl .en{font-weight:500;display:inline-block;margin-left:8px}.exl span{color:var(--mut);display:inline-block}.exl span .en{margin-left:0;display:inline}
 .formula{direction:ltr;text-align:left;background:var(--pick);border-radius:12px;padding:12px 14px;font-size:18px;font-weight:700;color:var(--sky);margin:0 0 12px}
 .formula.heb{direction:rtl;text-align:right}
 .fp{display:inline-block;background:var(--card);border-radius:7px;padding:1px 9px;margin:3px 0}.fo{color:var(--mut);font-weight:500}

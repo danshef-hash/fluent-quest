@@ -35,7 +35,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "לכל שפה יש רמות. בעברית ״לברר״ לעומת ״לבדוק מה קורה״, או ״הנני״ לעומת ״אני״. באנגלית ההבדל בולט עוד יותר: הרבה מילים רשמיות באות מלטינית (assist, obtain, require), והמקבילות היומיומיות הן מילים קצרות או פעלים קטנים (help, get, need, find out).",
+        "לכל שפה יש רמות. בעברית ״הנני״ רשמי ו״אני״ רגיל. באנגלית ההבדל הוא לרוב בין מילה ארוכה שבאה מלטינית (assist, obtain, require) לבין מילה קצרה ויומיומית (help, get, need), והמשמעות זהה.",
         "רמה רשמית מתאימה למכתב לבנק, לפנייה לרשות, להצעה לקרן, לתלונה רשמית, ולמייל הראשון לבכיר שאתה לא מכיר."
       ]},
       {h:"מילים רשמיות", p:[
@@ -43,22 +43,22 @@ window.UNITS.push({
         "לא צריך להחליף את כולן. שתיים או שלוש במכתב, ועוד בלי קיצורים, מספיקות כדי להישמע רשמי."
       ]},
       {h:"מסגרות קבועות", p:[
-        "פתיחה: I am writing to inquire about… / Further to our conversation on Monday, …",
-        "בקשה: I would be grateful if you could… / We would appreciate it if you could…",
-        "חדשות רעות: We regret to inform you that… / Unfortunately, we are unable to…",
-        "סיום: Please do not hesitate to contact me. / I look forward to hearing from you."
+        "לפתוח: I am writing to inquire about… (אני כותב כדי לברר לגבי…). Further to our conversation on Monday, … (בהמשך לשיחתנו ביום שני…).",
+        "לבקש: I would be grateful if you could… (אהיה אסיר תודה אם תוכל…). We would appreciate it if you could… (נודה לך אם תוכל…).",
+        "למסור חדשות רעות: We regret to inform you that… (אנו מצטערים להודיע לך ש…). Unfortunately, we are unable to… (לצערנו אין באפשרותנו…).",
+        "לסיים: Please do not hesitate to contact me (אנא אל תהסס לפנות אליי). I look forward to hearing from you (אשמח לשמוע ממך)."
       ]},
       {h:"בלי קיצורים", p:[
-        "בכתיבה רשמית: I am, we are, do not, cannot, would not. לא I'm, don't, can't.",
+        "בכתיבה רשמית כותבים את המילים במלואן: I am, we are, do not, cannot, would not. הקיצורים I'm, don't ו־can't מתאימים לשיחה ולמיילים רגילים.",
         "בדיבור, גם מול בכירים, קיצורים בסדר גמור. הרמה הרשמית מתבטאת שם בעיקר במילים ובנימוס."
       ]},
       {h:"לא לערבב רמות", p:[
-        "Hey Mr. Cohen, I would be grateful if… נשמע מוזר: פתיחה של חבר וגוף של מכתב רשמי.",
-        "בוחרים רמה אחת לכל טקסט: Dear Mr. Cohen, … Kind regards, או Hi Dan, … Thanks!"
+        "Hey Mr. Cohen, I would be grateful if… נשמע מוזר, כי Hey היא פתיחה של חברים, וההמשך הוא של מכתב רשמי.",
+        "בוחרים רמה אחת ונשארים בה עד הסוף. רשמי: פותחים ב־Dear Mr. Cohen, וסוגרים ב־Kind regards. רגיל: פותחים ב־Hi Dan, וסוגרים ב־Thanks!"
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "העברית המדוברת היא כמעט תמיד לא רשמית, וגם מול מנכ״ל אומרים ״היי, רציתי לשאול״. לכן קשה להרגיש מתי באנגלית צריך לעלות רמה.",
-        "וגם: תרגום מילולי של עברית רשמית (״הנני לפנות אליך בבקשה״) נשמע באנגלית מיושן. עדיף להשתמש במסגרות הקבועות של האנגלית."
+        "גם תרגום של עברית רשמית לא עובד. ״הנני לפנות אליך בבקשה״ מילה במילה נשמע באנגלית מיושן ומסורבל. עדיף לבחור את אחת הפתיחות הקבועות שלמעלה."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "מכתב לבנק שכתוב כמו הודעה לחבר נשמע לא רציני, ומקבל פחות תשומת לב.",
@@ -134,40 +134,41 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "phrasal verb הוא פועל קצר עם מילה קטנה (up, out, off, into, on), שביחד יוצרים משמעות חדשה. put = לשים, אבל put off = לדחות. look = להסתכל, אבל look into = לבדוק, לחקור.",
+        "הרבה פעלים באנגלית בנויים מפועל קצר וממילה קטנה (up, out, off, into, on), וביחד יש להם משמעות חדשה. put הוא לשים, אבל put off הוא לדחות. look הוא להסתכל, אבל look into הוא לבדוק לעומק. באנגלית קוראים להם phrasal verbs.",
         "בדיבור יומיומי, בסלאק ובפגישת צוות דוברי אנגלית משתמשים בהם הרבה יותר מאשר במילים הרשמיות. בלעדיהם אנגלית נשמעת כמו מכתב רשמי."
       ]},
       {h:"זוגות: רשמי ויומיומי", p:[
         "postpone ← put off · investigate ← look into · discover ← find out · cancel ← call off · solve ← figure out, sort out · invent, suggest ← come up with · raise (a topic) ← bring up · review ← go over · reject ← turn down · continue ← carry on · tolerate ← put up with",
-        "בפגישה רגילה: Let's put it off. במכתב רשמי: The meeting has been postponed."
+        "בפגישה רגילה: Let's put it off. במכתב רשמי: The meeting has been postponed.",
+        "מה הם אומרים: put off (לדחות), look into (לבדוק לעומק), find out (לגלות), call off (לבטל), figure out (להבין, לפתור), come up with (להמציא, להציע), bring up (להעלות נושא), go over (לעבור על), turn down (לדחות הצעה), carry on (להמשיך), put up with (לסבול, להשלים עם)."
       ]},
       {h:"איפה שמים את it", p:[
         "§פועל + it + המילה הקטנה → put it off, figure it out, call it off, turn it down, bring it up",
-        "לא put off it, ולא figure out it. מילים קצרות כמו it, them, him ו־her תמיד באמצע.",
-        "שם רגיל יכול לבוא בשני המקומות: put off the meeting, או put the meeting off."
+        "it, them, him ו־her תמיד נכנסים באמצע, בין הפועל למילה הקטנה: put it off (לדחות את זה), figure it out (להבין את זה). לא put off it.",
+        "שם רגיל, כמו the meeting, יכול לבוא בשני המקומות: put off the meeting, או put the meeting off. שניהם ״לדחות את הפגישה״."
       ]},
       {h:"פעלים שלא נפרדים", p:[
-        "חלק מהפעלים נשארים צמודים: look into the problem, look into it. run out of milk. come up with an idea. get back to you. deal with it.",
-        "עם שלוש מילים (run out of, come up with, put up with) הן תמיד יחד, והדבר בא בסוף."
+        "יש פעלים שלא נפרדים, וגם it בא אחריהם: look into it (לבדוק את זה), deal with it (לטפל בזה), get back to you (לחזור אליך).",
+        "כך במיוחד כשיש שתי מילים קטנות: run out of milk (נגמר החלב), come up with an idea (להמציא רעיון), put up with it (להשלים עם זה). כל המילים נשארות צמודות, והדבר בא בסוף."
       ]},
       {h:"איך לומדים אותם", p:[
-        "לא בשינון של רשימות, אלא כגושים במשפט שלם: We ran out of coffee. Let me look into it. I'll get back to you.",
-        "כל פעם שאתה שומע אחד בסדרה או בפגישה, תכתוב את כל המשפט. אחרי כמה פעמים הוא יוצא לבד."
+        "לא כדאי לשנן רשימה. כדאי ללמוד כל אחד בתוך משפט שלם: We ran out of coffee (נגמר לנו הקפה). Let me look into it (תן לי לבדוק את זה). I'll get back to you (אחזור אליך).",
+        "כשאתה שומע אחד בסדרה או בפגישה, כתוב את כל המשפט ואמור אותו בקול. אחרי כמה פעמים הוא יוצא לבד."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית אין כמעט פעלים כאלה, ולכן המשמעות של put off או figure out לא ניתנת לניחוש מהמילים. דוברי עברית נוטים לברוח למילה הרשמית (postpone), שנשמעת נוקשה בשיחה.",
-        "וגם: בעברית המושא בא אחרי כל הפועל (״לדחות את זה״), ולכן יוצא put off it. באנגלית it נכנס באמצע."
+        "בעברית כמעט אין פעלים כאלה, ואי אפשר לנחש את המשמעות מהמילים עצמן. לכן נוח לנו לברוח למילה הרשמית (postpone), שנשמעת נוקשה בשיחה.",
+        "בעברית ״את זה״ בא אחרי הפועל: ״לדחות את זה״. לכן יוצא put off it. באנגלית it נכנס באמצע: put it off."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "We need to postpone the meeting because we must investigate the problem נשמע בפגישת צוות כמו הודעה של עורך דין.",
-        "Let's put off the meeting, we need to look into the problem first נשמע כמו עמית רגיל, נינוח ובטוח."
+        "We need to postpone the meeting because we must investigate the problem נכון לגמרי, אבל בפגישת צוות זה נשמע כמו הודעה של עורך דין.",
+        "Let's put off the meeting, we need to look into the problem first (בואו נדחה את הפגישה, צריך קודם לבדוק את הבעיה) אומר אותו דבר, ונשמע כמו עמית רגיל."
       ]}
     ],
     bridges: [
       {h:"בוא נדחה את זה", e:"Let's put it off.", n:"it נכנס לאמצע: put it off. אם אומרים את הדבר במלואו, שתי הדרכים נכונות: put off the meeting, put the meeting off."},
       {h:"נצטרך להבין את זה לבד", e:"We'll have to figure it out ourselves.", n:"figure out הוא ״להבין אחרי שחושבים״. גם כאן it באמצע. ourselves הוא ״לבד, בעצמנו״."},
       {h:"היא העלתה רעיון מעולה", e:"She came up with a great idea.", n:"come up with הוא ״להמציא, להעלות רעיון״. שלוש המילים תמיד ביחד, והרעיון בסוף."},
-      {h:"נגמר לנו הקפה", e:"We've run out of coffee.", n:"באנגלית אנחנו הנושא: We've run out of. בעברית הקפה הוא זה ש״נגמר לנו״."},
+      {h:"נגמר לנו הקפה", e:"We've run out of coffee.", n:"באנגלית המשפט מתחיל בנו: We've run out of. בעברית הקפה הוא זה ש״נגמר לנו״."},
       {h:"אני אבדוק את זה ואחזור אליך", e:"I'll look into it and get back to you.", n:"look into לא מתפרק: it בא בסוף. get back to you הוא ״אחזור אליך״ עם תשובה."},
       {h:"הם ביטלו את המסיבה", e:"They called off the party.", n:"call off הוא ״לבטל״, ואין לו קשר לטלפון. call up, למשל, כן קשור לטלפון."}
     ],
@@ -231,7 +232,7 @@ window.UNITS.push({
     {t:"phr", h:"היא העלתה רעיון מעולה.", w:"She came up a great idea.", o:["She came up with a great idea.","She came up a great idea.","She came with up a great idea."],
      y:"come up with + רעיון: שלוש מילים צמודות, בסדר הזה. בלי with (came up a great idea) המשפט שבור, ו־came with up הופך את הסדר. came up לבד פירושו ״עלה״ (הנושא עלה), משמעות אחרת."},
     {t:"phr", h:"נגמר לנו הקפה.", w:"The coffee is run out from us.", o:["We've run out of coffee.","The coffee is run out from us.","We've run out from coffee."],
-     y:"באנגלית האנשים הם הנושא: We've run out of coffee, כלומר ״אזל לנו״. בעברית ״נגמר לנו הקפה״, והקפה הוא הנושא, ולכן מתפתים להתחיל ב־The coffee. אחרי run out בא of, ולא from."},
+     y:"באנגלית המשפט מתחיל באנשים: We've run out of coffee, כלומר ״אזל לנו״. בעברית ״נגמר לנו הקפה״, והמשפט מדבר על הקפה, ולכן מתפתים להתחיל ב־The coffee. אחרי run out בא of, ולא from."},
     {t:"phr", h:"אבדוק את זה.", w:"I'll look it into.", o:["I'll look into it.","I'll look it into.","I'll look on it."],
      y:"look into לא נפרד: look into it, ו־it בסוף. רוב הפעלים עם into, of ו־with לא נפרדים, בניגוד ל־put it off. look on it לא אומר ״לבדוק״. look at it פירושו להסתכל, ו־look into it פירושו לבדוק לעומק. לכן look it into שגוי: לא מכניסים את it לאמצע."},
     {t:"phr", h:"אנחנו צריכים לדחות את הפגישה (בשיחה עם הצוות).", w:"We must postpone the meeting to a later date.", o:["Let's put off the meeting.","We must postpone the meeting to a later date.","Let's off put the meeting."],

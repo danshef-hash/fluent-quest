@@ -42,11 +42,11 @@ window.UNITS.push({
       ]},
       {h:"איך בונים את זה", p:[
         "§מי + פועל בעבר + השאר",
-        "אין כאן s, ואין am, is או are: I worked, she worked, they worked.",
+        "העבר זהה לכולם: I worked, she worked, they worked. לא מוסיפים s עם she, ולא שמים am, is או are לפני הפועל.",
         "לפועל יש שתי אפשרויות. פועל רגיל: מוסיפים לו ed (work ← worked). פועל חריג: יש לו צורת עבר משלו, שצריך להכיר (go ← went). בפירוק המשפט באפליקציה צורת העבר נקראת גם ״הצורה השנייה״."
       ]},
       {h:"פעלים רגילים: ed", p:[
-        "ברוב הפעלים מוסיפים ed: work ← worked · visit ← visited · call ← called.",
+        "ברוב הפעלים מוסיפים ed בסוף: work ← worked · visit ← visited · call ← called.",
         "פועל שנגמר ב־e: מוסיפים רק d: live ← lived · like ← liked.",
         "פועל שנגמר ב־y: מסתכלים על האות שלפניה. אם היא עיצור, ה־y מתחלפת ב־ied: study ← studied, try ← tried. אם היא תנועה, פשוט מוסיפים ed: play ← played.",
         "מילה קצרה שנגמרת בתנועה אחת ואחריה עיצור אחד: מכפילים את העיצור: stop ← stopped, plan ← planned. ההכפלה שומרת על הצליל הקצר של התנועה.",
@@ -58,14 +58,14 @@ window.UNITS.push({
         "יש פעלים שצורת העבר שלהם זהה לבסיס: cost, put, cut, hit, let. The tickets cost 200 shekels."
       ]},
       {h:"be בעבר: was ו־were", p:[
-        "I, he, she, it: was. you, we, they: were. I was tired. The movie was great. We were at home.",
+        "ל־be יש שתי צורות בעבר. was עם I, he, she, it: I was tired (הייתי עייף). The movie was great (הסרט היה מעולה). were עם you, we, they: We were at home (היינו בבית).",
         "״היה״ בעברית הוא מילה אחת, ובאנגלית יש לו שלושה תרגומים, לפי המשמעות. מתארים (היה קר, היה כיף): It was cold. שייך לי (היה לי יום נהדר): I had a great day. משהו היה קיים (הייתה בעיה): There was a problem.",
-        "It was to me או There was to me לא קיימים באנגלית."
+        "״היה לי״ מילה במילה, It was to me או There was to me, לא קיים באנגלית. אומרים I had."
       ]},
       {h:"מילות זמן בעבר", p:[
         "yesterday (אתמול), last night (אתמול בלילה), last week, last year, last summer: last בלי the ובלי in.",
         "two days ago (לפני יומיים): המשך הזמן, ואחריו ago. ago נמדד מעכשיו. before two days שגוי.",
-        "in 2019, in May, on Monday, at nine, when I was a kid.",
+        "in לפני שנה או חודש: in 2019, in May. on לפני יום: on Monday. at לפני שעה: at nine. when לפני משפט: when I was a kid (כשהייתי ילד).",
         "שים לב להבדל קטן: last week הוא ״בשבוע שעבר״, שבוע שכבר נגמר. in the last week הוא ״בשבוע האחרון, עד עכשיו״, וזה בא עם מבנה אחר (have), שתלמד בעולם 3."
       ]},
       {h:"לספר סיפור לפי הסדר", p:[
@@ -163,25 +163,25 @@ window.UNITS.push({
       ]},
       {h:"was ו־were: בלי did", p:[
         "עם be הכלל לא משתנה בעבר: be קופץ קדימה בשאלה ומקבל not בשלילה, בלי did.",
-        "Was it good? Were you at home? It wasn't expensive. We weren't ready.",
+        "was ו־were קופצים בשאלה ומקבלים not בשלילה, בלי did: Was it good? (זה היה טוב?) Were you at home? (היית בבית?) It wasn't expensive (זה לא היה יקר). We weren't ready (לא היינו מוכנים).",
         "Did it was? ו־Did you were? שגויים. מבחן: יש בחיוב was או were? אז בשאלה הם קופצים. יש פועל אחר? אז did."
       ]},
       {h:"שאלות מידע", p:[
         "מילת שאלה, ואחריה did, מי שעושה והפועל בבסיס: What did you do yesterday? Where did you go? When did it start? Who did you meet?",
-        "עם be: How was the trip? Where were you? (בלי did).",
+        "אם השאלה היא על ״היה״, אין did: How was the trip? (איך היה הטיול?) Where were you? (איפה היית?)",
         "יש שאלות בלי did: כששואלים מי עשה, או מה קרה. What happened? Who called? וגם Who told you? כאן מילת השאלה עצמה היא מי שעושה, ולכן אין את מי להקפיץ, והפועל נשאר בעבר."
       ]},
       {h:"תשובות קצרות", p:[
-        "Did you like it? Yes, I did. או No, I didn't. Was it far? Yes, it was. או No, it wasn't.",
-        "לא חוזרים על הפועל: לא Yes, I liked."
+        "חוזרים על המילה שפתחה את השאלה. Did you like it? Yes, I did, או No, I didn't. Was it far? Yes, it was, או No, it wasn't.",
+        "לא חוזרים על הפועל עצמו: לא Yes, I liked. אם רוצים להוסיף, פותחים משפט חדש: Yes, I did. I loved it."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ״ראית את המשחק?״ זה אותו משפט כמו ״ראית את המשחק״, עם מנגינה של שאלה. לכן הראש לא מחפש did, ויוצא You saw the game? או Did you saw.",
         "עוד טעות: ״נולדתי״ בעברית הוא פועל, ובאנגלית זה be born: I was born, Where were you born? ולא Where did you born?"
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "Did you went?: טעות ברורה, עבר כפול.",
-        "Where you went?: מובן, נשמע כמו אנגלית שבורה.",
+        "Did you went?: טעות ברורה, כי העבר מסומן פעמיים, ב־Did וב־went. אומרים Did you go?",
+        "Where you went?: השומע יבין, אבל חסר did. אומרים Where did you go?",
         "What did happen?: נשמע כמו הדגשה מוזרה (״אז מה כן קרה?״). השאלה הרגילה: What happened?"
       ]}
     ],

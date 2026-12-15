@@ -49,15 +49,15 @@ window.UNITS.push({
         "למה בכלל יש שתי צורות? נסה לומר a apple: הפה נתקע בין שתי תנועות. ה־n מחברת ביניהן, והמילים זורמות: ״אֶנֶאפֶּל״."
       ]},
       {h:"מקצוע ותיאור", p:[
-        "I'm a teacher. He's an engineer. She's a really good cook.",
-        "It's a good idea. It was a great trip. That's an interesting question.",
-        "אבל ברבים, בלי a: They're teachers. These are good ideas."
+        "לפני מקצוע או תפקיד: I'm a teacher (אני מורה). He's an engineer (הוא מהנדס). She's a really good cook (היא מבשלת ממש טובה).",
+        "לפני תיאור ודבר: It's a good idea (זה רעיון טוב). It was a great trip (זה היה טיול נהדר). That's an interesting question (זו שאלה מעניינת).",
+        "a פירושו ״אחד״, ולכן הוא נעלם כשיש הרבה: They're teachers (הם מורים). These are good ideas (אלה רעיונות טובים)."
       ]},
       {h:"ביטויים עם a", p:[
         "a lot of (הרבה), a few (כמה, לדברים שסופרים), a little (קצת, לדברים שלא סופרים).",
-        "תדירות ומחיר: once a week, twice a day, 30 dollars an hour, 100 kilometers an hour.",
-        "התפעלות: What a beautiful day! What a mess!",
-        "Wait a minute. Take a break. Have a look."
+        "a אומר גם ״לכל״ או ״בכל״: once a week (פעם בשבוע), twice a day (פעמיים ביום), 30 dollars an hour (30 דולר לשעה), 100 kilometers an hour (100 קילומטר לשעה).",
+        "בהתפעלות, אחרי What: What a beautiful day! (איזה יום יפה!) What a mess! (איזה בלגן!)",
+        "ביטויים קבועים: Wait a minute (חכה רגע). Take a break (קח הפסקה). Have a look (תסתכל)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית אין מילה ל״אחד, כלשהו״ לפני שם עצם, ולכן הראש משמיט אותה: I have car, It's good idea, She is nurse.",
@@ -66,8 +66,8 @@ window.UNITS.push({
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "It's good idea: מובן לגמרי, אבל מזוהה מיד עם דוברים של שפות בלי a, כמו עברית, רוסית וסינית.",
-        "I have car: מובן, נשמע זר.",
-        "an university: נשמע כמו טעות קטנה, אבל בולטת."
+        "I have car: השומע יבין, אבל זה נשמע זר. לפני דבר אחד שסופרים חייב לבוא a: I have a car.",
+        "an university: טעות קטנה, אבל שומעים אותה. university נפתחת בצליל ״יוּ״, ולכן a university."
       ]}
     ],
     bridges: [
@@ -139,9 +139,9 @@ window.UNITS.push({
         "the היא כמו ה׳ הידיעה: משהו מסוים, שגם אתה וגם השומע יודעים במה מדובר. Close the door (הדלת של החדר הזה). I saw a dog. The dog was huge: בפעם הראשונה a, כי הכלב חדש בסיפור. בפעם השנייה the, כי כבר מכירים אותו."
       ]},
       {h:"מתי the", p:[
-        "כבר הזכרנו: I bought a car. The car is red.",
-        "ברור מהמצב: Pass the salt. Where's the bathroom? Turn off the lights.",
-        "יש רק אחד: the sun, the moon, the internet, the president.",
+        "הדבר כבר הוזכר: I bought a car. The car is red (קניתי מכונית. המכונית אדומה). בפעם השנייה השומע כבר יודע איזו.",
+        "ברור מהמצב: Pass the salt (תעביר את המלח). Where's the bathroom? (איפה השירותים?) Turn off the lights (תכבה את האור). אין צורך להסביר איזה מלח.",
+        "יש רק אחד כזה: the sun (השמש), the moon (הירח), the internet (האינטרנט), the president (הנשיא).",
         "הכי, הראשון, אותו, היחיד: the best, the first, the same, the only, the next."
       ]},
       {h:"בלי שום מילה: באופן כללי", p:[
@@ -149,12 +149,12 @@ window.UNITS.push({
         "בעברית לפעמים אומרים ״אני אוהב את הכלבים״ או ״החיים קצרים״ במובן כללי. באנגלית I like the dogs פירושו ״את הכלבים המסוימים האלה״, ו־The life is short נשמע מוזר."
       ]},
       {h:"שמות ומקומות", p:[
-        "רוב השמות באים בלי the: Israel, London, Tel Aviv, Daniel, Google, English.",
+        "רוב השמות באים בלי the: מדינות וערים (Israel, London, Tel Aviv), אנשים (Daniel), חברות (Google) ושפות (English).",
         "אבל יש יוצאי דופן. מדינות ששמן הוא תיאור או צורת רבים: the US, the UK, the Netherlands. וגם שמות של נהרות ושל ים: the Jordan River, the Dead Sea, the Mediterranean."
       ]},
       {h:"ביטויים קבועים", p:[
-        "בלי the: at home, at work, go to work, go to school, go to bed, by bus, by car, on Monday, next week, last year, at night.",
-        "עם the: in the morning, in the afternoon, in the evening, the day after tomorrow.",
+        "צירופים קבועים בלי the: at home (בבית), at work (בעבודה), go to school (ללכת לבית הספר), go to bed (ללכת לישון), by bus (באוטובוס), on Monday (ביום שני), next week (בשבוע הבא), last year (בשנה שעברה), at night (בלילה).",
+        "צירופים קבועים עם the: in the morning (בבוקר), in the afternoon (אחר הצהריים), in the evening (בערב), the day after tomorrow (מחרתיים).",
         "ההבדל בין בית לבניין: He's at home אומר שהוא אצלו בבית, לא בעבודה ולא בחוץ. He's in the house אומר שהוא בתוך הבניין, למשל לא בחצר."
       ]},
       {h:"איך הוגים", p:[
@@ -168,7 +168,7 @@ window.UNITS.push({
       {h:"מה דובר אנגלית שומע", p:[
         "The life is short: נשמע כמו ״החיים המסוימים האלה״, מוזר.",
         "I like the dogs (כשרצית כלבים בכלל): השומע ישאל ״איזה כלבים?״.",
-        "Close door: מובן, נשמע כמו פקודה של אנגלית שבורה."
+        "Close door: השומע יבין, אבל זה נשמע כמו אנגלית של שלט. אומרים Close the door, כי ברור איזו דלת."
       ]}
     ],
     bridges: [

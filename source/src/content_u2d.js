@@ -34,7 +34,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "השוואה בין שני דברים: This apartment is bigger than that one. The train is faster than the bus. Tel Aviv is more expensive than Haifa."
+        "משווים בין שני דברים: This apartment is bigger than that one (הדירה הזאת גדולה מההיא). The train is faster than the bus (הרכבת מהירה מהאוטובוס). Tel Aviv is more expensive than Haifa (תל אביב יקרה מחיפה)."
       ]},
       {h:"איך בונים את זה", p:[
         "§A + is + תיאור עם er + than + B",
@@ -62,12 +62,12 @@ window.UNITS.push({
         "not as … as היא דרך רכה לומר ״פחות״: He's not as tall as his father."
       ]},
       {h:"כמה יותר: much, a bit", p:[
-        "much better (הרבה יותר טוב), a lot cheaper (הרבה יותר זול), a bit faster (קצת יותר מהר), a little bigger.",
-        "very לא בא לפני השוואה: very better שגוי.",
-        "שינוי: get + השוואה: My English is getting better (משתפרת). Prices are getting higher."
+        "much better (הרבה יותר טוב), a lot cheaper (הרבה יותר זול), a bit faster (קצת יותר מהר), a little bigger (קצת יותר גדול).",
+        "very לא בא לפני השוואה: very better שגוי. ״הרבה יותר טוב״ הוא much better.",
+        "כשמשהו משתנה לאט, אומרים get ואחריו ההשוואה: My English is getting better (האנגלית שלי משתפרת). Prices are getting higher (המחירים הולכים ועולים)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית ״יותר״ בא לפני כל תואר (יותר גדול, יותר יקר), ולכן יוצא more big. ו״גדול מ…״ מתורגם ל־bigger from.",
+        "בעברית ״יותר״ בא לפני כל תיאור (יותר גדול, יותר יקר), ולכן יוצא more big. ו״גדול מ…״ מתורגם ל־bigger from.",
         "דובר אנגלית יבין את more big, אבל ישמע מיד שזו טעות. faster from מבלבל יותר, כי from נשמע כמו ״מגיע מ…״."
       ]}
     ],
@@ -138,13 +138,13 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "״הכי״, מתוך קבוצה: the biggest city, the best day, the most expensive phone."
+        "״הכי״ מתוך קבוצה: the biggest city (העיר הכי גדולה), the best day (היום הכי טוב), the most expensive phone (הטלפון הכי יקר)."
       ]},
       {h:"איך בונים את זה", p:[
         "§the + תיאור עם est",
         "§the + most + תיאור ארוך",
         "מילה קצרה: est: the cheapest, the fastest, the biggest (עם אותם כללי כתיב של er).",
-        "מילה ארוכה: the most: the most expensive, the most interesting, the most important.",
+        "למילה ארוכה לא מוסיפים est, אלא שמים לפניה the most: the most expensive (הכי יקר), the most interesting (הכי מעניין), the most important (הכי חשוב).",
         "חריגים: the best, the worst, the farthest. the most גם לבד: ״הכי הרבה״ (She has the most experience)."
       ]},
       {h:"the חובה", p:[
@@ -153,24 +153,24 @@ window.UNITS.push({
       ]},
       {h:"in, of, ever", p:[
         "״הכי… במקום״ הוא עם in: the biggest city in Israel, the best in the world. בקבוצה של אנשים אומרים on או in: the best player on the team. ה־ב׳ העברית עוזרת כאן.",
-        "״הכי… של תקופה״ הוא עם of: the best day of my life, the busiest day of the week.",
-        "״הכי … שאי פעם…״: the best movie I've ever seen (have + V3, עולם 3)."
+        "כשה״הכי״ הוא מתוך תקופה, אומרים of: the best day of my life (היום הכי טוב בחיי), the busiest day of the week (היום הכי עמוס בשבוע).",
+        "״הכי … שאי פעם…״: the best movie I've ever seen (על המבנה הזה לומדים בעולם 3)."
       ]},
       {h:"one of the …: ברבים", p:[
         "״אחד הכי טובים״: one of the best restaurants, עם s. מתוך הרבה מסעדות, זו אחת.",
         "one of the best restaurant בלי s היא טעות נפוצה מאוד."
       ]},
       {h:"the least: הכי פחות", p:[
-        "the least expensive (הכי פחות יקר), the least interesting. ההפך של the most."
+        "ההפך של the most הוא the least, ״הכי פחות״: the least expensive (הכי פחות יקר), the least interesting (הכי פחות מעניין)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית ״הכי״ בא לפני כל תואר, בלי שינוי, ולכן יוצא the most big, the most good.",
+        "בעברית ״הכי״ בא לפני כל תיאור, בלי שינוי, ולכן יוצא the most big, the most good.",
         "״הכי טוב בעולם״ מתורגם ל־best of the world, ו״אחת המסעדות הכי טובות״ ל־one of the best restaurant."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "the most big: מובן, טעות בולטת.",
-        "the most good: נשמע כמו ילד שעוד לומד.",
-        "best of the world: מובן, נשמע זר. אומרים the best in the world."
+        "the most big: השומע יבין, אבל הטעות בולטת. big היא מילה קצרה, ולכן the biggest.",
+        "the most good: נשמע כמו ילד שעוד לומד לדבר. ל־good יש צורה משלו: the best.",
+        "the best of the world: השומע יבין, אבל זה נשמע זר. עם מקום אומרים in: the best in the world."
       ]}
     ],
     bridges: [
@@ -224,7 +224,7 @@ window.UNITS.push({
   ],
   traps: [
     {t:"cmp", h:"הדירה הזאת יותר גדולה.", w:"This apartment is more big.", o:["This apartment is bigger.","This apartment is more big.","This apartment is more bigger."],
-     y:"big היא מילה קצרה, ולכן מוסיפים er: bigger. more בא רק לפני מילים ארוכות (more expensive). בעברית ״יותר״ בא לפני כל תואר, ולכן מתפתים ל־more big. more bigger מחבר את שתי הדרכים, וזו טעות כפולה."},
+     y:"big היא מילה קצרה, ולכן מוסיפים er: bigger. more בא רק לפני מילים ארוכות (more expensive). בעברית ״יותר״ בא לפני כל תיאור, ולכן מתפתים ל־more big. more bigger מחבר את שתי הדרכים, וזו טעות כפולה."},
     {t:"cmp", h:"הרכבת מהירה יותר מהאוטובוס.", w:"The train is faster from the bus.", o:["The train is faster than the bus.","The train is faster from the bus.","The train is faster then the bus."],
      y:"״מ…״ בהשוואה באנגלית הוא than: faster than the bus. from הוא תרגום של ״מ…״ העברית, ונשמע כמו ״מגיע מהאוטובוס״. then פירושו ״אז״, ונשמע כמעט כמו than, אבל נכתב אחרת."},
     {t:"cmp", h:"זה הרבה יותר טוב.", w:"It's very better.", o:["It's much better.","It's very better.","It's more better."],
@@ -238,7 +238,7 @@ window.UNITS.push({
     {t:"sup", h:"זו העיר הכי גדולה בישראל.", w:"It's the most big city in Israel.", o:["It's the biggest city in Israel.","It's the most big city in Israel.","It's biggest city in Israel."],
      y:"big קצרה, ולכן ״הכי״ הוא the + est: the biggest (מכפילים g). the most בא רק לפני מילים ארוכות. בלי the המשפט חסר: לפני ״הכי״ תמיד the."},
     {t:"sup", h:"זה היום הכי טוב בחיים שלי.", w:"It's the most good day of my life.", o:["It's the best day of my life.","It's the most good day of my life.","It's the better day of my life."],
-     y:"good הוא חריג: the best. the most good שגוי. better הוא ״יותר טוב״ (בין שניים), ולא ״הכי טוב״. בעברית ״הכי״ בא לפני כל תואר, ולכן מתפתים ל־the most good."},
+     y:"good הוא חריג: the best. the most good שגוי. better הוא ״יותר טוב״ (בין שניים), ולא ״הכי טוב״. בעברית ״הכי״ בא לפני כל תיאור, ולכן מתפתים ל־the most good."},
     {t:"sup", h:"אחת המסעדות הכי טובות בעיר.", w:"one of the best restaurant in town", o:["one of the best restaurants in town","one of the best restaurant in town","one of best restaurants in town"],
      y:"אחרי one of the בא תמיד רבים: restaurants. המשמעות היא ״אחת מתוך המסעדות הכי טובות״, כלומר יש כמה. באפשרות השנייה חסר ה־s, ובשלישית חסר ה־the לפני best. גם בעברית אומרים ״אחת המסעדות״, ברבים."},
     {t:"sup", h:"הסרט הכי טוב שראיתי אי פעם.", w:"The best movie that I saw ever.", o:["The best movie I've ever seen.","The best movie that I saw ever.","The most good movie I ever saw."],

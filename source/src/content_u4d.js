@@ -35,39 +35,40 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "באנגלית מקצועית, ובעיקר מול אמריקאים ובריטים, ״אתה טועה״ נשמע תוקפני מאוד.",
-        "מחלוקת נבנית בשלבים: קודם מכירים בדעה השנייה, ואז מציגים דעה אחרת. התוכן לא משתנה, רק הדרך."
+        "באנגלית של עבודה, ובעיקר מול אמריקאים ובריטים, You're wrong (אתה טועה) נשמע תוקפני מאוד, גם כשאתה צודק.",
+        "לכן חולקים בשני צעדים: קודם מראים שהבנת את הצד השני, ורק אז אומרים מה דעתך. הדעה עצמה לא נחלשת, והשני מסוגל להקשיב לה."
       ]},
       {h:"איך בונים את זה", p:[
         "§מכירים: I see your point / That's true / I understand",
         "§מעבירים: but / however",
-        "§מציגים: I think… / I'm worried that… / What if we…?"
+        "§מציגים: I think… / I'm worried that… / What if we…?",
+        "ביחד זה נשמע כך: I see your point, but I'm worried that it's too expensive (אני מבין אותך, אבל אני חושש שזה יקר מדי)."
       ]},
       {h:"מחלוקת בדרגות", p:[
-        "רך: I see it a bit differently. I'm not sure that's the best option.",
-        "בינוני: I don't quite agree. I'm not convinced.",
-        "חזק: I disagree. I really don't think that's right. בעבודה משתמשים בזה מעט מאוד."
+        "רך: I see it a bit differently (אני רואה את זה קצת אחרת). I'm not sure that's the best option (אני לא בטוח שזו האפשרות הכי טובה).",
+        "בינוני: I don't quite agree (אני לא לגמרי מסכים). I'm not convinced (לא השתכנעתי).",
+        "חזק: I disagree (אני לא מסכים). I really don't think that's right (אני ממש לא חושב שזה נכון). שומרים את אלה לדברים חשובים באמת."
       ]},
       {h:"הסכמה חלקית", p:[
-        "I agree up to a point. I partly agree.",
-        "You're right about the price, but the quality matters too.",
-        "That makes sense, but what about the cost?"
+        "אפשר להסכים רק עם חלק: I agree up to a point (אני מסכים עד גבול מסוים). I partly agree (אני מסכים חלקית).",
+        "עדיף לומר במה בדיוק השני צודק: You're right about the price, but the quality matters too (אתה צודק לגבי המחיר, אבל גם האיכות חשובה).",
+        "אפשר גם להסכים ולשאול: That makes sense, but what about the cost? (זה הגיוני, אבל מה עם העלות?)"
       ]},
       {h:"שאלה במקום התנגדות", p:[
-        "What if we tried…? Have we thought about…? Wouldn't it be better to…?",
-        "שאלה נשמעת כמו חשיבה משותפת, והאדם השני יכול להסכים בלי להרגיש שהפסיד."
+        "שאלה במקום התנגדות: What if we tried…? (מה אם ננסה…?) Have we thought about…? (חשבנו על…?) Wouldn't it be better to…? (לא עדיף…?)",
+        "שאלה מזמינה את השני לחשוב איתך. הוא יכול לומר ״רעיון טוב״ בלי להודות שטעה."
       ]},
       {h:"מילים קטנות שמרככות", p:[
-        "quite, a bit, slightly, might: I don't quite agree. It's a bit risky. That might be slightly too ambitious.",
-        "הן לא משנות את הדעה, רק את הטון."
+        "ארבע מילים קטנות שמרככות: quite (לגמרי, אחרי שלילה), a bit (קצת), slightly (במעט), might (אולי). למשל: I don't quite agree. It's a bit risky. That might be slightly too ambitious (זה אולי קצת יותר מדי שאפתני).",
+        "הדעה נשארת אותה דעה. It's risky ו־It's a bit risky מזהירים שניהם, אבל השני נעים יותר לשמוע."
       ]},
       {h:"ישירות ישראלית", p:[
-        "בעברית ״לא, זה לא נכון״ בישיבה זה רגיל לגמרי. באנגלית No, that's wrong נשמע גס, גם כשהכוונה טובה.",
-        "לא צריך להיות פחות כן. מספיק להוסיף שלב אחד של הכרה לפני ה־but."
+        "בישיבה בעברית ״לא, זה לא נכון״ הוא משפט רגיל לגמרי. No, that's wrong באנגלית נשמע גס, גם כשהכוונה טובה.",
+        "לא צריך להיות פחות כן. מספיק להוסיף לפני ה־but משפט קצר אחד שמראה שהקשבת, כמו I see your point."
       ]},
       {h:"זהירות: With all due respect", p:[
-        "With all due respect נשמע מנומס, אבל הרבה פעמים פירושו ״אני עומד לחלוק עליך בחריפות״.",
-        "I see your point עדיף ובטוח יותר."
+        "With all due respect הוא ״עם כל הכבוד״, וכמו בעברית, הוא מכין את השומע לביקורת חריפה. הוא נשמע מנומס, אבל עלול להרגיז.",
+        "I see your point פשוט ובטוח יותר, ומתאים לכל אדם ולכל מצב."
       ]}
     ],
     bridges: [
@@ -138,36 +139,36 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "באנגלית מקצועית רוב הבקשות וההערות ״עטופות״. ככל שהבקשה גדולה יותר, או שהאדם בכיר יותר, העטיפה ארוכה יותר.",
-        "זה לא חוסר כנות. זו הדרך שבה אומרים ״אני מכבד את הזמן שלך״."
+        "באנגלית של עבודה עוטפים בקשות והערות במילים רכות. ככל שהבקשה גדולה יותר, או שהאדם בכיר יותר, העטיפה ארוכה יותר.",
+        "זה לא חוסר כנות. העטיפה אומרת לשני ״אני יודע שזה לוקח לך זמן, ואתה יכול גם לסרב״."
       ]},
       {h:"סולם הבקשות", p:[
-        "Send me the file (ציווי, ישיר מדי) · Can you send me the file? · Could you send me the file? · Could you possibly send…? · Would you mind sending…? · I was wondering if you could send…",
-        "לעמית: could. לבכיר, או לבקשה גדולה: הסוף של הסולם."
+        "אותה בקשה, מהישירה לרכה: Send me the file (פקודה) · Can you send me the file? · Could you send me the file? · Could you possibly send it? · Would you mind sending it? · I was wondering if you could send it.",
+        "לעמית מספיק Could you. למנהל, ללקוח, או כשמבקשים משהו גדול, בוחרים מהסוף של הסולם."
       ]},
       {h:"Would you mind + ing", p:[
-        "Would you mind waiting a moment? Would you mind closing the window?",
-        "mind פירושו ״להתנגד״. לכן כשמסכימים עונים Not at all או Of course not (לא אכפת לי). Yes, I would פירושו סירוב."
+        "אחרי Would you mind הפועל בא עם ing: Would you mind waiting a moment? (אכפת לך לחכות רגע?) Would you mind closing the window? (אכפת לך לסגור את החלון?)",
+        "זהירות עם התשובה. mind הוא ״אכפת לך״, ולכן מי שמסכים עונה בשלילה: Not at all, או Of course not (ממש לא אכפת לי). Yes, I would פירושו ״כן, אכפת לי״, כלומר סירוב."
       ]},
       {h:"I was wondering if", p:[
-        "I was wondering if you could help me: עבר רך, לא עבר אמיתי. הבקשה היא עכשיו.",
-        "קרובים: I wonder if you could… / I'd like to ask if…"
+        "I was wondering if you could help me הוא ״רציתי לשאול אם תוכל לעזור לי״. גם בעברית אומרים ״רציתי״ ומתכוונים לעכשיו. העבר כאן רק מרכך.",
+        "שתי דרכים קרובות: I wonder if you could help me (מעניין אם תוכל לעזור לי), ו־I'd like to ask if you could help me (הייתי רוצה לשאול אם תוכל לעזור לי)."
       ]},
       {h:"הערות וביקורת", p:[
-        "במקום This is wrong: I think there might be a small mistake here.",
-        "במקום Change it: It might be better to… / Maybe we could… / Have you thought about…?"
+        "במקום This is wrong (זה שגוי) אומרים I think there might be a small mistake here (נראה לי שאולי יש כאן טעות קטנה).",
+        "במקום Change it (תשנה את זה) אומרים It might be better to change it (אולי עדיף לשנות), Maybe we could change it (אולי נשנה), או Have you thought about changing it? (חשבת לשנות?)"
       ]},
       {h:"מילים קטנות שמרככות", p:[
-        "just (Just a quick question), a bit / slightly (It's a bit late), possibly, perhaps, I'm afraid (I'm afraid I can't).",
-        "I'm afraid כאן פירושו ״לצערי״, לא פחד."
+        "מילים קטנות שמרככות כל משפט: just (Just a quick question, רק שאלה קצרה), a bit או slightly (It's a bit late, קצת מאוחר), possibly ו־perhaps (אולי).",
+        "I'm afraid הוא ברוב המקרים ״לצערי״, בלי שום פחד: I'm afraid I can't (לצערי אני לא יכול)."
       ]},
       {h:"לסרב בנימוס", p:[
-        "I'm afraid I can't make it. I'd love to, but I'm busy that day. Unfortunately, the room isn't available. Thanks for asking, but I'll pass this time.",
-        "קודם חום (תודה, הייתי שמח), ואחר כך הסירוב."
+        "ארבע דרכים לסרב: I'm afraid I can't make it (לצערי לא אוכל להגיע). I'd love to, but I'm busy that day (הייתי שמח, אבל אני עסוק באותו יום). Unfortunately, the room isn't available (לצערנו החדר לא פנוי). Thanks for asking, but I'll pass this time (תודה ששאלת, אבל הפעם אוותר).",
+        "הסדר חשוב: קודם משהו חם (תודה, הייתי שמח), ואחר כך הסירוב. כך ברור שאתה מסרב לבקשה, לא לאדם."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית ״תשלח לי את הקובץ״ לעמית זה בסדר גמור. באנגלית ציווי בלי could נשמע כמו פקודה.",
-        "ו״אכפת לך לחכות?״ מתורגם ל־Do you mind to wait. אחרי mind בא ing: Would you mind waiting?"
+        "בעברית ״תשלח לי את הקובץ״ לעמית נשמע רגיל לגמרי. Send me the file באנגלית נשמע כמו פקודה. התוספת Could you בתחילת המשפט פותרת את זה.",
+        "״אכפת לך לחכות?״ יוצא Do you mind to wait, כי ל״לחכות״ יש ל׳. אחרי mind בא ing: Would you mind waiting?"
       ]}
     ],
     bridges: [
@@ -240,11 +241,11 @@ window.UNITS.push({
     {t:"sft", h:"תהיתי אם תוכל לעזור לי.", w:"I was wondering if you can to help me.", o:["I was wondering if you could help me.","I was wondering if you can to help me.","I wondering if you could help me."],
      y:"I was wondering if you could + בסיס. could מתאים לעבר הרך של wondering, ואחרי can או could אין to. בלי was (I wondering) המשפט חסר."},
     {t:"sft", h:"שלח לי את הקובץ (לעמית, בנימוס).", w:"Send me the file.", o:["Could you send me the file?","Send me the file.","You will send me the file."],
-     y:"באנגלית ציווי לעמית נשמע כמו פקודה, גם כשבעברית ״שלח לי את הקובץ״ זה רגיל. Could you send me the file? הופך את זה לבקשה. You will send נשמע כמו הוראה מלמעלה."},
+     y:"Send me the file נשמע באנגלית כמו פקודה, גם לעמית, אף שבעברית ״שלח לי את הקובץ״ זה רגיל. Could you send me the file? הופך את זה לבקשה. You will send נשמע כמו הוראה מלמעלה."},
     {t:"sft", h:"לצערי אני לא יכול להגיע.", w:"I'm afraid I can't to come.", o:["I'm afraid I can't make it.","I'm afraid I can't to come.","I'm afraid from coming."],
      y:"I'm afraid כאן פירושו ״לצערי״, ואחריו משפט רגיל: I can't make it (או I can't come). אחרי can't אין to. afraid of coming פירושו ״מפחד לבוא״, משמעות אחרת, ו־afraid from שגוי."},
     {t:"sft", h:"אולי עדיף לחכות.", w:"Maybe better to wait.", o:["It might be better to wait.","Maybe better to wait.","It might better to wait."],
-     y:"המשפט צריך נושא ופועל: It might be better to wait. Maybe better to wait חסר it ו־be (בדיבור מהיר שומעים Better to wait, אבל בישיבה זה קצר מדי). It might better חסר be. שתי האפשרויות השגויות חסרות את be, הפועל שמחבר בין it ל־better."}
+     y:"לפני might צריכה לבוא מילה, וכאן זו It: It might be better to wait. Maybe better to wait חסר it ו־be (בדיבור מהיר שומעים Better to wait, אבל בישיבה זה קצר מדי). It might better חסר be. שתי האפשרויות השגויות חסרות את be, הפועל שמחבר בין it ל־better."}
   ],
   choose: [
     {t:"pol", s:"I see your ___, but I think it's risky.", o:["point","idea that","right"], y:"התשובה: point. I see your point = אני מבין את הנקודה שלך. your idea that חסר המשך, ו־your right לא נכון כאן."},

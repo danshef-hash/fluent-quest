@@ -35,35 +35,35 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "signposting הם ״שלטי דרכים״ במצגת: משפטים קצרים שאומרים לקהל איפה הוא נמצא, מה היה, מה עכשיו ומה יבוא.",
-        "כך הקהל לא הולך לאיבוד, וגם אתה לא, גם כשאתה לחוץ."
+        "״שלטי דרכים״ (signposting) הם משפטים קצרים שאומרים לקהל איפה הוא נמצא במצגת: מה כבר היה, מה עכשיו ומה יבוא.",
+        "הם עוזרים גם לך. כשאתה לחוץ, משפט קבוע כמו Let's move on to the next part נותן לך רגע לנשום ולהיזכר."
       ]},
       {h:"הפתיחה", p:[
-        "Good morning, everyone. Today I'm going to talk about… I'll start with…, then I'll…, and finally…",
-        "It'll take about ten minutes. Feel free to ask questions at the end."
+        "פתיחה שלמה, מוכנה לשימוש: Good morning, everyone. Today I'm going to talk about our new app. I'll start with the problem, then I'll show you a demo, and finally I'll talk about the price (אפתח בבעיה, אחר כך אראה הדגמה, ולבסוף אדבר על המחיר).",
+        "כדאי לומר כמה זמן זה ייקח ומתי שואלים: It'll take about ten minutes (זה ייקח כעשר דקות). Feel free to ask questions at the end (אתם מוזמנים לשאול בסוף)."
       ]},
       {h:"מעברים", p:[
-        "Let's move on to… · Now let's look at… · That brings me to… · Next, … · Going back to…",
-        "move on to פירושו ״להמשיך הלאה ל…״. move to לבד פירושו לעבור דירה או מקום."
+        "לעבור לחלק הבא: Let's move on to… (בואו נמשיך ל…). Now let's look at… (עכשיו נסתכל על…). That brings me to… (וזה מביא אותי ל…). לחזור אחורה: Going back to… (אם נחזור ל…).",
+        "צריך את המילה on: move on to הוא ״להמשיך הלאה ל…״. בלי on,\u200F move to פירושו לעבור למקום אחר, למשל move to Haifa."
       ]},
       {h:"להפנות לשקף", p:[
-        "As you can see on this slide… · This chart shows… · If you look at the numbers… · Here we can see…",
-        "על שקף אומרים on: on this slide, כמו on the screen."
+        "להפנות את העיניים לשקף: As you can see on this slide… (כפי שאפשר לראות בשקף). This chart shows… (הגרף הזה מראה…). If you look at the numbers… (אם תסתכלו על המספרים…).",
+        "בעברית ״בשקף״, ולכן יוצא in this slide. באנגלית אומרים on this slide, כמו on the screen (על המסך)."
       ]},
       {h:"הדגשה ודוגמה", p:[
-        "The key point here is… · What's important is… · Let me give you an example. · In other words…"
+        "לפני הדבר החשוב: The key point here is… (הנקודה המרכזית היא…). What's important is… (מה שחשוב הוא…). לפני דוגמה: Let me give you an example (אתן לכם דוגמה). לפני הסבר פשוט יותר: In other words… (במילים אחרות…)."
       ]},
       {h:"הסיום", p:[
-        "To sum up… · So, the main points are… · To conclude… · Thank you for listening. · Are there any questions?"
+        "לסיכום: To sum up… (לסיכום…). So, the main points are… (אז הנקודות העיקריות הן…). ואז סוגרים: Thank you for listening. Are there any questions? (תודה על ההקשבה. יש שאלות?)"
       ]},
       {h:"שאלות, גם קשות", p:[
-        "That's a good question. (קונה זמן לחשוב)",
-        "Let me get back to you on that. (אבדוק ואחזור אליך: עדיף על ניחוש)",
-        "I'll come to that in a minute. (זה בשקף הבא)"
+        "That's a good question (זו שאלה טובה). חוץ מהמחמאה, המשפט קונה לך שתי שניות לחשוב.",
+        "Let me get back to you on that (אבדוק ואחזור אליך עם תשובה). זה נשמע מקצועי, ועדיף בהרבה על ניחוש.",
+        "I'll come to that in a minute (אגיע לזה עוד רגע). מתאים כשהתשובה נמצאת בשקף הבא."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "במצגות בעברית עוברים הרבה פעמים לנושא הבא בלי מעבר מפורש (״ועכשיו, התקציב״). באנגלית חסרים המעברים מורגשים, והמצגת נשמעת כמו רשימה.",
-        "ו״אדבר על״ יוצא I will speak on, במקום I'm going to talk about."
+        "במצגות בעברית עוברים הרבה פעמים ישר לנושא הבא: ״ועכשיו, התקציב״. באנגלית הקהל מצפה למשפט מעבר, ובלעדיו המצגת נשמעת כמו רשימה של נושאים.",
+        "״אדבר על״ יוצא I will speak on. הדרך הטבעית לפתוח היא I'm going to talk about, כי התוכנית כבר מוכנה, ואחרי talk בא about."
       ]}
     ],
     bridges: [
@@ -135,38 +135,38 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "מצגת בעבודה כמעט תמיד כוללת גרף. צריך מילים כדי להגיד לאן הקו הולך, בכמה ובאיזו מהירות."
+        "כמעט בכל מצגת בעבודה יש גרף. כדי לתאר אותו צריך לומר שלושה דברים: לאן הקו הולך, בכמה הוא השתנה, וכמה מהר."
       ]},
       {h:"הפעלים", p:[
-        "עלייה: rise (rose, risen) · increase · go up (went up) · grow (grew).",
-        "ירידה: fall (fell, fallen) · decrease · drop · go down.",
-        "בלי שינוי: remain stable · stay the same · level off. שיא: peak (at)."
+        "לעלות: rise, increase, go up, grow. בעבר: rose, increased, went up, grew. למשל: Sales went up (המכירות עלו). go up הוא הפשוט ביותר, ומתאים תמיד.",
+        "לרדת: fall, decrease, drop, go down. בעבר: fell, decreased, dropped, went down. drop מתאר ירידה חדה ומהירה.",
+        "כשאין שינוי: remain stable או stay the same (להישאר יציב, להישאר אותו דבר). level off הוא להתייצב אחרי עלייה או ירידה. peak at הוא להגיע לשיא: Sales peaked at 900 in June (המכירות הגיעו לשיא של 900 ביוני)."
       ]},
       {h:"by או to", p:[
-        "by = בכמה השתנה: Sales rose by 20% (עלו ב־20 אחוז).",
-        "to = לאן הגיע: Sales rose to 500 (עלו ל־500).",
-        "from … to: Sales rose from 400 to 500."
+        "by אומר בכמה זה השתנה: Sales rose by 20% (המכירות עלו ב־20 אחוז).",
+        "to אומר לאיזה מספר הגענו: Sales rose to 500 (המכירות עלו ל־500).",
+        "from ו־to ביחד נותנים התחלה וסוף: Sales rose from 400 to 500 (המכירות עלו מ־400 ל־500). במקרה הזה הן עלו by 100."
       ]},
       {h:"שמות: an increase in", p:[
-        "an increase in, a rise in, a drop in, a decrease in: There was a sharp increase in sales.",
-        "in אחרי השם, ולא of."
+        "אפשר לומר גם ״הייתה עלייה״ במקום ״עלה״: There was a sharp increase in sales (הייתה עלייה חדה במכירות). כך גם a rise in, a drop in, a decrease in.",
+        "אחרי המילים האלה בא in, ולא of: an increase in sales. בעברית אומרים גם ״עלייה במכירות״ וגם ״העלייה של המכירות״, ובאנגלית רק in."
       ]},
       {h:"כמה מהר וכמה הרבה", p:[
-        "אחרי פועל, תואר פועל: rose sharply, dramatically, significantly (הרבה) · steadily, gradually (בהדרגה) · slightly (מעט).",
-        "לפני שם, תואר: a sharp rise, a steady increase, a slight drop."
+        "אחרי פועל מוסיפים מילה שנגמרת ב־ly: Sales rose sharply (עלו בחדות), steadily (בהתמדה), gradually (בהדרגה), slightly (במעט).",
+        "לפני שם אין ly: a sharp rise (עלייה חדה), a steady increase (עלייה מתמדת), a slight drop (ירידה קלה)."
       ]},
       {h:"השוואה", p:[
-        "compared to last year · twice as many · almost doubled · half as much · the highest in five years."
+        "להשוות בין מספרים: compared to last year (לעומת השנה שעברה), twice as many (פי שניים), half as much (חצי מזה), almost doubled (כמעט הוכפל), the highest in five years (הגבוה ביותר מזה חמש שנים)."
       ]},
       {h:"איזה זמן", p:[
-        "על תקופה שנגמרה: עבר פשוט: Sales rose in May.",
-        "על מגמה עד עכשיו: have: Sales have increased since January.",
-        "על תחזית: will, או is expected to: Sales are expected to grow."
+        "על תקופה שנגמרה אומרים עבר פשוט: Sales rose in May (המכירות עלו במאי).",
+        "על מגמה שנמשכת עד עכשיו אומרים have: Sales have increased since January (המכירות עולות מאז ינואר).",
+        "על תחזית אומרים are expected to: Sales are expected to grow (המכירות צפויות לגדול). זה זהיר יותר מ־Sales will grow, שנשמע כמו הבטחה."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "״עלה ב־20 אחוז״ מתורגם ל־rose in 20%, אבל ״ב״ כאן הוא by.",
-        "״עלייה של מכירות״ יוצא increase of sales, במקום increase in sales.",
-        "ו־raise (להעלות משהו) מתבלבל עם rise (לעלות לבד): They raised prices · Prices rose."
+        "״עלה ב־20 אחוז״ יוצא rose in 20%, כי ״ב״ נראית כמו in. כשמדובר בגודל השינוי, ״ב״ הוא by: rose by 20%.",
+        "״העלייה של המכירות״ יוצא increase of sales. חשוב על ״עלייה במכירות״, ותגיע ל־increase in sales.",
+        "rise ו־raise נשמעים דומה, אבל rise הוא לעלות לבד, ו־raise הוא להעלות משהו: Prices rose (המחירים עלו). They raised prices (הם העלו את המחירים)."
       ]}
     ],
     bridges: [
@@ -235,11 +235,11 @@ window.UNITS.push({
     {t:"data", h:"המכירות עלו ב־20 אחוז.", w:"Sales rose in 20%.", o:["Sales rose by 20%.","Sales rose in 20%.","Sales rised by 20%."],
      y:"גודל השינוי: by: rose by 20%. in אחרי rose מתאים לזמן (rose in May), לא לגודל. העבר של rise הוא rose (חריג), ו־rised לא קיים."},
     {t:"data", h:"הייתה עלייה חדה במכירות.", w:"There was a sharp increase of sales.", o:["There was a sharp increase in sales.","There was a sharp increase of sales.","There was a sharply increase in sales."],
-     y:"אחרי השם increase (וגם rise, drop, decrease) בא in: an increase in sales. of כאן נשמע מתורגם. לפני שם בא תואר (sharp), לא תואר הפועל (sharply)."},
+     y:"אחרי השם increase (וגם rise, drop, decrease) בא in: an increase in sales. of כאן נשמע מתורגם. לפני שם אומרים sharp, בלי ly. sharply מתאר פועל (rose sharply)."},
     {t:"data", h:"הם העלו את המחירים.", w:"They rose the prices.", o:["They raised the prices.","They rose the prices.","They rised the prices."],
-     y:"raise (raised) = להעלות משהו, עם מושא: They raised prices. rise (rose) = לעלות לבד, בלי מושא: Prices rose. rised לא קיים."},
+     y:"raise (raised) = להעלות משהו, ותמיד אומרים מה: They raised prices. rise (rose) = לעלות לבד: Prices rose. rised לא קיים. כדי לזכור: מחירים עולים לבד (rise), ומישהו מעלה אותם (raise)."},
     {t:"data", h:"המכירות ירדו מעט.", w:"Sales fell slight.", o:["Sales fell slightly.","Sales fell slight.","Sales felled slightly."],
-     y:"אחרי פועל בא תואר פועל: fell slightly. slight הוא תואר שבא לפני שם (a slight drop). העבר של fall הוא fell, ו־felled הוא פועל אחר (לכרות עצים)."},
+     y:"אחרי פועל בא תיאור עם ly: fell slightly. slight, בלי ly,\u200F בא לפני שם (a slight drop). העבר של fall הוא fell, ו־felled הוא פועל אחר (לכרות עצים)."},
     {t:"data", h:"המחירים עולים מאז ינואר.", w:"Prices increase since January.", o:["Prices have increased since January.","Prices increase since January.","Prices are increased since January."],
      y:"מגמה שהתחילה בעבר ונמשכת עד עכשיו, עם since: have + צורה שלישית: have increased. הווה פשוט עם since שגוי. are increased הוא סביל, ולא מתאים כאן. כדי לזכור: since מותח חוט מהעבר ועד עכשיו, ורק have יכול להחזיק את שני הקצוות."},
     {t:"data", h:"מספר המשתמשים ירד ל־500.", w:"The number of users went down until 500.", o:["The number of users fell to 500.","The number of users went down until 500.","The number of user fell to 500."],

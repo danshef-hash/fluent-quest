@@ -46,20 +46,20 @@ window.UNITS.push({
         "הסימן 's אחרי שם יכול להיות שני דברים. Dana's tired הוא קיצור של Dana is tired (דנה עייפה). Dana's car הוא ״הרכב של דנה״. איך יודעים? אם אחריו בא תיאור או מקום, זה is. אם אחריו בא דבר ששייך לה, זה ״של״."
       ]},
       {h:"מתי משתמשים ב־be", p:[
-        "מי ומה: I'm Daniel. I'm a teacher. She's my manager.",
-        "מאיפה: I'm from Israel. They're from London.",
-        "גיל: I'm 34, או I'm 34 years old. לא I have 34, ולא I'm 34 years בלי old.",
-        "הרגשה ומצב: I'm tired. I'm hungry. I'm cold. She's happy.",
-        "מקום: She's at work. We're at the airport. The kids are at school.",
-        "תיאור: It's big. The food is amazing. My phone is old."
+        "מי אני ומה אני: I'm Daniel (אני דניאל). I'm a teacher (אני מורה). She's my manager (היא המנהלת שלי).",
+        "מאיפה: I'm from Israel (אני מישראל). They're from London (הם מלונדון).",
+        "גיל: I'm 34 (אני בן 34), או I'm 34 years old. לא I have 34, כי גיל לא ״יש לי״ אלא ״אני״. ולא I'm 34 years בלי old.",
+        "הרגשה ומצב: I'm tired (אני עייף). I'm hungry (אני רעב). I'm cold (קר לי). She's happy (היא שמחה).",
+        "איפה מישהו נמצא: She's at work (היא בעבודה). We're at the airport (אנחנו בשדה התעופה). The kids are at school (הילדים בבית הספר).",
+        "איך דבר נראה או מרגיש: It's big (זה גדול). The food is amazing (האוכל מדהים). My phone is old (הטלפון שלי ישן)."
       ]},
       {h:"קר לי, חם לי, רעב לי", p:[
         "בעברית אומרים ״קר לי״, עם ״לי״. באנגלית אומרים I'm cold: ״אני קר״, במובן ״אני מרגיש קור״. It's cold to me שגוי.",
         "שים לב: I have a cold פירושו ״אני מצונן״, ולא ״קר לי״. זו טעות שיכולה ליצור אי־הבנה מצחיקה.",
         "באותו אופן: I'm hot (חם לי), I'm hungry (אני רעב), I'm thirsty (אני צמא)."
       ]},
-      {h:"It: הנושא שאין בעברית", p:[
-        "בעברית אפשר לומר ״קר״, ״מאוחר״ או ״רעיון טוב!״ בלי שום מילה לפני. באנגלית לכל משפט חייב להיות נושא, כלומר מילה שעומדת במקום של ״מי״. כשאין מישהו אמיתי, שמים שם It: It's cold. It's late. It's five o'clock. It's a good idea.",
+      {h:"It: המילה שאין בעברית", p:[
+        "בעברית אפשר לומר ״קר״, ״מאוחר״ או ״רעיון טוב!״ בלי שום מילה לפני. באנגלית כל משפט חייב להתחיל במילה שעומדת במקום של ״מי״. כשאין מישהו אמיתי, שמים שם It: It's cold. It's late. It's five o'clock. It's a good idea.",
         "Is cold או Is a good idea בלי It נשמעים לדובר אנגלית כמו משפט שבור."
       ]},
       {h:"a לפני מקצוע", p:[
@@ -74,7 +74,7 @@ window.UNITS.push({
       {h:"מה דובר אנגלית שומע", p:[
         "She very tired: יבין, אבל זה נשמע כמו אנגלית של מתחילים.",
         "It's cold to me: יבין בקושי. I have a cold: יחשוב שאתה מצונן.",
-        "I'm teacher: יבין, ויזהה מיד שזו טעות."
+        "I'm teacher: השומע יבין, ויזהה מיד שחסר a. אומרים I'm a teacher."
       ]}
     ],
     bridges: [
@@ -160,7 +160,7 @@ window.UNITS.push({
         "בעברית ״מאיפה אתה?״ ו״אתה מאיפה?״ שתיהן טבעיות. באנגלית רק Where are you from?"
       ]},
       {h:"שלילה: not אחרי be", p:[
-        "not נכנס מיד אחרי be: I'm not tired. She isn't at work. They aren't ready.",
+        "not (״לא״) בא מיד אחרי am, is או are: I'm not tired (אני לא עייף). She isn't at work (היא לא בעבודה). They aren't ready (הם לא מוכנים).",
         "בדיבור מקצרים: is not ← isn't, are not ← aren't. אפשר גם she's not ו־they're not, ושתי הדרכים טבעיות.",
         "עם I אין קיצור של am not: אומרים I'm not. I amn't לא קיים."
       ]},
@@ -183,7 +183,7 @@ window.UNITS.push({
       {h:"מה דובר אנגלית שומע", p:[
         "You are from Israel? נשמע כמו הפתעה ולא כמו שאלה רגילה.",
         "Do you are…? או I don't sure נשמעים כמו טעות ברורה.",
-        "Yes, I'm. נשמע קטוע, כאילו שכחת לסיים את המשפט."
+        "Yes, I'm נשמע קטוע, כאילו התחלת משפט ושכחת לסיים אותו. אומרים Yes, I am."
       ]}
     ],
     bridges: [
@@ -255,11 +255,11 @@ window.UNITS.push({
     {t:"beq", h:"כמה זה עולה?", w:"How much it costs?", o:["How much is it?","How much it is?","How much it costs?"],
      y:"השאלה הקצרה והנפוצה היא How much is it? עם be שקופץ לפני it. אפשר גם How much does it cost? עם do, אבל How much it costs? שגוי: בשאלה הקרון חייב לקפוץ לפני it. How much it is? שגוי מאותה סיבה."},
     {t:"beq", h:"מה השעה?", w:"What the time?", o:["What time is it?","What the time is?","What is the hour?"],
-     y:"״מה השעה?״ באנגלית: What time is it? בלי the, ועם It כנושא, כי בעברית אין נושא והאנגלית צריכה אחד. What is the hour? הוא תרגום מילה במילה, ודובר אנגלית יבין אותו בקושי."},
+     y:"״מה השעה?״ באנגלית: What time is it? בלי the, ועם It, כי באנגלית משפט חייב להתחיל במישהו או במשהו. What is the hour? הוא תרגום מילה במילה, ודובר אנגלית יבין אותו בקושי."},
     {t:"beq", h:"הוא לא בבית.", w:"He not at home.", o:["He isn't at home.","He not at home.","He doesn't at home."],
      y:"חסר be. בשלילה עם be,\u200F not נכנס אחרי be: He is not, או בקיצור He isn't (או He's not). He not at home חסר פועל, ו־He doesn't at home שגוי כי do לא בא עם be."},
     {t:"be1", h:"זה רעיון טוב.", w:"Is a good idea.", o:["It's a good idea.","Is a good idea.","Good idea is."],
-     y:"באנגלית משפט חייב נושא. בעברית ״זה רעיון טוב״ או אפילו ״רעיון טוב!״, אבל באנגלית מלאה אומרים It's a good idea (או That's a good idea). Is a good idea חסר נושא ונשמע שבור. כקריאה קצרה אפשר לומר Good idea! לבד."},
+     y:"באנגלית משפט חייב להתחיל במישהו או במשהו. בעברית ״זה רעיון טוב״ או אפילו ״רעיון טוב!״, אבל באנגלית מלאה אומרים It's a good idea (או That's a good idea). ב־Is a good idea חסרה המילה שלפני is, ולכן הוא נשמע שבור. כקריאה קצרה אפשר לומר Good idea! לבד."},
     {t:"be1", h:"אני מתעניין ב־AI.", w:"I interesting in AI.", o:["I'm interested in AI.","I interesting in AI.","I'm interesting in AI."],
      y:"״מתעניין״ באנגלית הוא be interested in. interested מתאר מה אתה מרגיש. interesting פירושו ״מעניין״, משהו שמעורר עניין אצל אחרים: I'm interesting אומר ״אני אדם מעניין״. בנוסף חסר be: I'm."},
     {t:"beq", h:"כן (תשובה לשאלה Are you ready?)", w:"Yes, I'm.", o:["Yes, I am.","Yes, I'm.","Yes, I ready."],

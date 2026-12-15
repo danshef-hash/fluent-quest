@@ -39,6 +39,19 @@ function pairs(t){const sg=t.split(' · ');
  let o='',l=0;t.replace(PAIRRX,(m,a,b,p,off)=>{const z=off+m.length,br=t[off-1]==='('&&t[z]===')';/* brackets around a pair stay attached to it */
   o+=fmt(t.slice(l,br?off-1:off))+pairHTML(a,b,p,br?'(':'',br?')':'');l=br?z+1:z;return m});
  return l?o+fmt(t.slice(l)):null}
+/* a paragraph of an explanation. Two or more examples in a row, each with its Hebrew in brackets ("I'm tired (אני עייף). It's big (זה גדול)."),
+   become a list with a line for each one, because a run of mixed Hebrew and English is hard to follow. One example stays inside the text. */
+const EXRX=/(?<![A-Za-z0-9'’־])([A-Za-z0-9…][^֐-׿()·←]*?) \(((?:[֐-׿״][^()]*))\)( ·|[.,;]?)(?: +|$)/g;
+function exRuns(p){const ms=[...p.matchAll(EXRX)],out=[];let run=[];
+ for(const m of ms){const pr=run[run.length-1];if(pr&&pr.index+pr[0].length===m.index)run.push(m);else{if(run.length>1)out.push(run);run=[m]}}
+ if(run.length>1)out.push(run);/* words that flow on into the sentence ("milk (חלב), tea (תה) ו־coffee…") stay in it */
+ return out.filter(r=>{const z=r[r.length-1];return z[3]===','?!/^[A-Za-z]/.test(p.slice(z.index+z[0].length)):z[3]||z.index+z[0].length>=p.length})}
+function paraHTML(p){const rs=exRuns(p);if(!rs.length)return `<p>${fmt(p)}</p>`;let o='',l=0;
+ for(const r of rs){let st=r[0].index,e0=r[0][1];const c=/[֐-׿]/.test(p.slice(Math.max(l,st-4),st))?e0.indexOf(': '):-1;if(c>=0){st+=c+2;e0=e0.slice(c+2)}
+  const lead=p.slice(l,st).trim();if(lead)o+=`<p>${fmt(lead)}</p>`;
+  o+='<ul class="exl">'+r.map((m,i)=>`<li>${enI(i?m[1]:e0)} <span>${fmt(m[2])}</span></li>`).join('')+'</ul>';
+  const z=r[r.length-1];l=z.index+z[0].length}
+ const rest=p.slice(l).trim();return o+(rest?`<p>${fmt(rest)}</p>`:'')}
 const ABBR=/(?:^|[\s(])(?:Mr|Mrs|Ms|Dr|St|vs|etc|e\.g|i\.e|a\.m|p\.m)$/i;
 const SOLO=/^(?:Yes|No|Sure|OK|Okay|Well|Oh|Hi|Hello|Hey|Thanks|Sorry|Right|Great|Really|Wow|Please|Exactly|Absolutely|Maybe|Fine|Perfect|Seriously|Congratulations)$/;
 const HEB=/[\u0590-\u05FF]/;

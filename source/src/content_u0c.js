@@ -54,8 +54,8 @@ window.UNITS.push({
         "עם he, she ו־it הפועל מקבל s בסוף (She drinks). זה השינוי היחיד, ותלמד אותו בעולם 1. בינתיים עובדים עם I, you, we, they."
       ]},
       {h:"מקום וזמן בסוף", p:[
-        "I work in Tel Aviv. (מקום בסוף)",
-        "I drink coffee every morning. (זמן בסוף)",
+        "המקום בא בסוף: I work in Tel Aviv (אני עובד בתל אביב).",
+        "גם הזמן בא בסוף: I drink coffee every morning (אני שותה קפה כל בוקר). אם יש גם מקום וגם זמן, המקום קודם: I work in Tel Aviv every day.",
         "הסדר תמיד נשאר: מי, פועל, מה, ורק אז איפה ומתי. לכן I in Tel Aviv work שגוי: המקום נכנס באמצע, לפני הפועל.",
         "יש גם מקום וגם זמן? קודם איפה, ואחר כך מתי: I work in Tel Aviv every day."
       ]},
@@ -64,7 +64,7 @@ window.UNITS.push({
         "וגם: בעברית אפשר לוותר על ״אני״. באנגלית המשפט בלי I נשמע כמו פקודה (Drink coffee! = תשתה קפה!)."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "I am drink coffee: הוא מבין, אבל זה נשמע שבור.",
+        "I am drink coffee: השומע מבין, אבל זה נשמע שבור, כי am מיותר. אומרים I drink coffee.",
         "I drink coffee: נשמע טבעי ונכון. משפט קצר ונכון עדיף על משפט ארוך ושבור."
       ]}
     ],
@@ -147,13 +147,13 @@ window.UNITS.push({
         "מחברים משמאל לימין: a + big + house נותן a big house. בעברית הסדר הפוך: קודם ״בית״, ואחריו ״גדול״."
       ]},
       {h:"אחרי is", p:[
-        "The house is big. The food is good. My phone is new.",
-        "עם רבים: are. The kids are happy. The rooms are small.",
+        "כשמתארים דבר, שמים is לפני התיאור: The house is big (הבית גדול). The food is good (האוכל טוב). My phone is new (הטלפון שלי חדש).",
+        "כשיש יותר מדבר אחד, במקום is בא are: The kids are happy (הילדים שמחים). The rooms are small (החדרים קטנים).",
         "בלי is המשפט חסר: The house big נשמע כמו משפט שנקטע באמצע. באנגלית לכל משפט חייב להיות פועל, וכאן is הוא הפועל."
       ]},
       {h:"התיאור לא משתנה", p:[
         "בעברית התיאור משתנה (גדול, גדולה, גדולים, גדולות). באנגלית הוא תמיד אותו דבר: a big house, two big houses. ה־s של הרבים מצטרף לדבר עצמו (houses), ולא לתיאור.",
-        "a good friend, good friends. לא goods friends."
+        "התיאור לא משתנה גם כשיש הרבה: a good friend (חבר טוב), good friends (חברים טובים). לא goods friends."
       ]},
       {h:"a או an", p:[
         "a ו־an הן אותה מילה, ״אחד״ או ״אחת״ כלשהם. בוחרים ביניהן רק לפי הצליל שבא אחריהן, כדי שיהיה קל להגות.",
@@ -165,8 +165,8 @@ window.UNITS.push({
         "וגם: בעברית אומרים ״הבית גדול״ בלי שום מילה באמצע, ולכן יוצא The house big. באנגלית חייבים את is."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "I have a house big: מבינים, אבל זה נשמע מוזר.",
-        "I have a big house: נשמע טבעי, כמו דובר אנגלית."
+        "I have a house big: השומע מבין, אבל זה נשמע מוזר, כי התיאור בא אחרי הדבר, כמו בעברית.",
+        "I have a big house (יש לי בית גדול): זה הסדר הטבעי. קודם התיאור, ואחריו הדבר."
       ]}
     ],
     bridges: [

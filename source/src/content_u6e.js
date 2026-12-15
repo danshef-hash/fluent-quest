@@ -39,32 +39,32 @@ window.UNITS.push({
         "Hello, my name is… and today I will talk about… היא הפתיחה הכי נפוצה, והכי חלשה. הקהל כבר יודע איך קוראים לך: זה כתוב בתוכנייה."
       ]},
       {h:"תודה קצרה", p:[
-        "Good morning, everyone. Thank you for having me. It's a pleasure to be here.",
-        "Thank you, Ms. Patel, for that kind introduction.",
-        "משפט או שניים, לא יותר. אחר כך ישר לעניין."
+        "Good morning, everyone. Thank you for having me. It's a pleasure to be here (בוקר טוב לכולם. תודה שהזמנתם אותי. תענוג להיות כאן).",
+        "אם מישהי הציגה אותך: Thank you, Ms. Patel, for that kind introduction (תודה, גברת פאטל, על ההצגה החמה).",
+        "משפט או שניים של תודה מספיקים. אחר כך עוברים ישר לעניין, כל עוד כולם מקשיבים."
       ]},
       {h:"לתפוס את הקהל", p:[
-        "Let me start with a question. / I'd like to start with a story.",
-        "Raise your hand if you've ever forgotten a password. (אחרי if: הווה מושלם לניסיון בחיים.)",
-        "Show of hands: who here is a teacher? (show of hands = הצבעה בהרמת ידיים)"
+        "Let me start with a question (אתחיל בשאלה). I'd like to start with a story (הייתי רוצה להתחיל בסיפור).",
+        "Raise your hand if you've ever forgotten a password (הרימו יד אם שכחתם פעם סיסמה). אחרי if בא you've ever, כי שואלים על ניסיון בחיים, בלי זמן.",
+        "Show of hands: who here is a teacher? (הרימו ידיים: מי כאן מורה?) Show of hands הוא ביטוי קבוע להצבעה בהרמת ידיים."
       ]},
       {h:"מפה", p:[
-        "By the end of this talk, you'll know three ways to save an hour a day.",
-        "Here's what I'll cover today: first…, then…, and finally…",
-        "I'm going to share three ideas with you. / Let's dive in."
+        "By the end of this talk, you'll know three ways to save an hour a day (עד סוף ההרצאה תכירו שלוש דרכים לחסוך שעה ביום). הקהל שומע מיד מה יוצא לו מזה.",
+        "Here's what I'll cover today: first…, then…, and finally… (על זה אדבר היום: קודם…, אחר כך…, ולבסוף…).",
+        "I'm going to share three ideas with you (אשתף אתכם בשלושה רעיונות). Let's dive in (בואו נצלול פנימה, כלומר נתחיל)."
       ]},
       {h:"סידורים קטנים", p:[
-        "Can everyone hear me at the back? / Is the microphone working?",
-        "Feel free to interrupt me with questions. / I'll take questions at the end.",
+        "Can everyone hear me at the back? (שומעים אותי מאחור?) Is the microphone working? (המיקרופון עובד?)",
+        "Feel free to interrupt me with questions (אתם מוזמנים לעצור אותי בשאלות). I'll take questions at the end (אענה על שאלות בסוף).",
         "אומרים את זה מהר, בחיוך, ולא מתנצלים יותר מדי על תקלות."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "״תודה שבאתם״ מתורגם ל־Thank you that you came. באנגלית: Thank you for coming, או Thank you for having me (כשאתה האורח).",
-        "וגם: ״בסוף ההרצאה תדעו…״ מתורגם ל־In the end of my lecture you will know. באנגלית: By the end of this talk, you'll know…"
+        "״תודה שבאתם״ יוצא Thank you that you came. אחרי Thank you באים for ופועל עם ing: Thank you for coming. כשאתה האורח, אומרים Thank you for having me (תודה שהזמנתם אותי).",
+        "״בסוף ההרצאה תדעו…״ יוצא In the end of my lecture you will know. אומרים By the end of this talk, you'll know…: by הוא ״עד״, והרצאה מהסוג הזה היא talk."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "Hello, my name is Daniel and I will talk about AI: הקהל בודק את הטלפון.",
-        "Raise your hand if you've ever sat in a class and understood nothing. Keep it up… Now look around. That's what I want to talk about today: כל האולם מסתכל עליך."
+        "Hello, my name is Daniel and I will talk about AI (שלום, שמי דניאל ואדבר על בינה מלאכותית): הקהל בודק את הטלפון.",
+        "Raise your hand if you've ever sat in a class and understood nothing. Keep it up… Now look around. That's what I want to talk about today (הרימו יד אם ישבתם פעם בשיעור ולא הבנתם כלום. תשאירו אותה למעלה… עכשיו תסתכלו סביב. על זה אני רוצה לדבר היום): כל האולם מסתכל עליך."
       ]}
     ],
     bridges: [
@@ -140,31 +140,31 @@ window.UNITS.push({
         "That's it. Questions? הוא הסיום הכי נפוץ, והכי מבוזבז."
       ]},
       {h:"לסמן את הסוף", p:[
-        "So, what does this all mean? / To wrap up, … / Let me bring this together.",
-        "We're almost out of time, so let me finish with one thought.",
+        "So, what does this all mean? (אז מה כל זה אומר?) To wrap up, … (לסיכום…). Let me bring this together (בואו נחבר את הכול).",
+        "We're almost out of time, so let me finish with one thought (הזמן שלנו כמעט נגמר, אז אסיים במחשבה אחת).",
         "כשהקהל שומע את זה, הוא מתעורר: הוא יודע שעכשיו בא החלק החשוב."
       ]},
       {h:"מסר אחד", p:[
-        "If you remember one thing from today, let it be this: every child deserves to be seen.",
-        "let it be this: ״שזה יהיה הדבר הזה״. אחריו נקודתיים ומשפט קצר אחד.",
+        "If you remember one thing from today, let it be this: every child deserves to be seen (אם תזכרו דבר אחד מהיום, שיהיה זה: לכל ילד מגיע שיראו אותו).",
+        "let it be this הוא ״שיהיה זה הדבר הזה״. אחריו באה הפסקה קצרה, ואז משפט אחד קצר. אם המשפט ארוך, הקהל לא יזכור אותו.",
         "המסר הזה צריך להיות זהה למסר מהפתיחה, אבל עכשיו הקהל מבין אותו לעומק."
       ]},
       {h:"קריאה לפעולה ותמונה אחרונה", p:[
-        "My challenge to you is simple: try it for one week.",
-        "Let me leave you with a question: what would your classroom look like if…?",
-        "Imagine if every school did this. That's the future I want to build, with you."
+        "My challenge to you is simple: try it for one week (האתגר שלי אליכם פשוט: נסו את זה שבוע אחד). בקשה קטנה וברורה עדיפה על ״תחשבו על זה״.",
+        "Let me leave you with a question: what would your classroom look like if…? (אשאיר אתכם עם שאלה: איך הייתה נראית הכיתה שלכם אם…?)",
+        "Imagine if every school did this. That's the future I want to build, with you (דמיינו שכל בית ספר היה עושה את זה. זה העתיד שאני רוצה לבנות, ביחד איתכם)."
       ]},
       {h:"תודה ושאלות", p:[
-        "Thank you so much for listening. / Thank you. (ולחכות למחיאות כפיים)",
-        "I'm happy to take a few questions. / I'll be around after the talk if you'd like to chat.",
-        "You can find the slides at… / Feel free to connect with me on LinkedIn."
+        "Thank you so much for listening (תודה רבה שהקשבתם). אחרי התודה עוצרים ומחכים. לא ממשיכים לדבר לתוך מחיאות הכפיים.",
+        "I'm happy to take a few questions (אשמח לענות על כמה שאלות). I'll be around after the talk if you'd like to chat (אהיה כאן אחרי ההרצאה אם תרצו לדבר).",
+        "You can find the slides at… (אפשר למצוא את המצגת ב…). Feel free to connect with me on LinkedIn (אתם מוזמנים להתחבר איתי בלינקדאין)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ״זהו, תודה רבה״ הוא סיום מקובל לגמרי. באנגלית, על במה, That's it נשמע כאילו נגמר לך החומר, ולא כאילו הגעת לשיא.",
-        "וגם: ״אני אהיה פה אחרי, אם אתם רוצים״ מתורגם ל־I will be here after if you want. באנגלית: I'll be around after the talk if you'd like to chat."
+        "״אני אהיה פה אחרי, אם אתם רוצים״ יוצא I will be here after if you want. אחרי after צריך לומר אחרי מה: I'll be around after the talk if you'd like to chat."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "So… that's it. Any questions?: הקהל לא בטוח אם למחוא כפיים.",
+        "So… that's it. Any questions? (אז… זהו. שאלות?): הקהל לא בטוח אם למחוא כפיים.",
         "If you remember one thing from today, let it be this: every child deserves to be seen. Thank you: עצירה, שקט קצר, ומחיאות כפיים."
       ]}
     ],
@@ -222,7 +222,7 @@ window.UNITS.push({
     {t:"open", h:"תודה שהזמנתם אותי (בפתיחת הרצאה).", w:"Thank you that you invited me.", o:["Thank you for having me.","Thank you that you invited me.","Thanks for invite me."],
      y:"״תודה ש…״ באנגלית: Thank you for + ing. כשאתה האורח: Thank you for having me, ביטוי קבוע. Thank you that… הוא תרגום מילולי. for invite שגוי: אחרי for בא ing (for inviting)."},
     {t:"open", h:"הרימו יד אם שכחתם פעם סיסמה.", w:"Who that forgot a password, raise hand.", o:["Raise your hand if you've ever forgotten a password.","Who that forgot a password, raise hand.","Raise the hand who forgot ever a password."],
-     y:"המבנה הקבוע: Raise your hand if… ואחרי if הווה מושלם עם ever, לניסיון בחיים. Who that הוא תרגום של ״מי ש…״, ולא קיים. raise hand חסר your, ו־ever בא לפני הפועל: you've ever forgotten."},
+     y:"המבנה הקבוע: Raise your hand if… ואחרי if בא you've ever, כי שואלים על ניסיון בחיים. Who that הוא תרגום של ״מי ש…״, ולא קיים. raise hand חסר your, ו־ever בא לפני הפועל: you've ever forgotten."},
     {t:"open", h:"בסוף ההרצאה תדעו שלוש דרכים…", w:"In the end of my lecture you will know three ways…", o:["By the end of this talk, you'll know three ways…","In the end of my lecture you will know three ways…","At the finish of this talk, you know three ways…"],
      y:"״עד סוף ההרצאה״: By the end of this talk. In the end of לא קיים: in the end (בלי of) פירושו ״בסוף, בסופו של דבר״. talk טבעי יותר מ־lecture בכנס. At the finish לא קיים, ו־you know חסר will."},
     {t:"open", h:"שלום, קוראים לי דניאל, ואדבר על AI (פתיחה חזקה יותר).", w:"Hello, my name is Daniel and I will talk about AI.", o:["Let me start with a question.","Hello, my name is Daniel and I will talk about AI.","Hello, I am Daniel and this is my talk about AI."],
@@ -232,7 +232,7 @@ window.UNITS.push({
     {t:"open", h:"אני הולך לשתף אתכם בשלושה רעיונות.", w:"I am going to share with you three ideas.", o:["I'm going to share three ideas with you.","I am going to share with you three ideas.","I go to share three ideas with you."],
      y:"באנגלית הדבר (three ideas) בא בדרך כלל לפני with you: share three ideas with you. הסדר האחר מובן, אבל פחות טבעי. I go to share אומר שאתה הולך פיזית לשתף. לתוכנית: I'm going to."},
     {t:"clos", h:"זהו. שאלות? (לסיום הרצאה)", w:"That's it. Questions?", o:["Thank you so much for listening. I'm happy to take a few questions.","That's it. Questions?","Finish. Who has questions?"],
-     y:"That's it. Questions? נשמע על במה כאילו נגמר לך החומר, והקהל לא יודע אם למחוא כפיים. תודה ברורה, ואחריה I'm happy to take a few questions, מסמנים סוף והזמנה. Finish לבד הוא ציווי, ולא סיום."},
+     y:"That's it. Questions? נשמע על במה כאילו נגמר לך החומר, והקהל לא יודע אם למחוא כפיים. תודה ברורה, ואחריה I'm happy to take a few questions, מסמנים סוף והזמנה. Finish לבדו הוא פקודה (״תסיימו!״), ולא סיום."},
     {t:"clos", h:"תודה שהקשבתם.", w:"Thank you for your listening.", o:["Thank you so much for listening.","Thank you for your listening.","Thank you that you listened."],
      y:"Thank you for + ing, בלי your: Thank you for listening. your listening נשמע כמו תרגום. Thank you that you listened הוא תרגום מילולי של ״תודה שהקשבתם״. so much מחזק בצורה טבעית."},
     {t:"clos", h:"אם תזכרו דבר אחד מהיום, שזה יהיה זה:", w:"If you will remember one thing from today, it will be this:", o:["If you remember one thing from today, let it be this:","If you will remember one thing from today, it will be this:","If you remember one thing from today, let it will be this:"],
@@ -242,7 +242,7 @@ window.UNITS.push({
     {t:"clos", h:"לסיכום, …", w:"For summary, …", o:["To wrap up, …","For summary, …","In summarize, …"],
      y:"״לסיכום״ בהרצאה: To wrap up, … (או To sum up, In conclusion). For summary הוא תרגום מילולי. summarize הוא פועל, ולכן In summarize שגוי. To wrap up נשמע טבעי וחם יותר מ־In conclusion."},
     {t:"clos", h:"האתגר שלי אליכם הוא פשוט.", w:"My challenge for you it is simple.", o:["My challenge to you is simple.","My challenge for you it is simple.","My challenge to you is easy simple."],
-     y:"My challenge to you, עם to: האתגר שאני מפנה אליכם. it is מוסיף נושא מיותר, כי My challenge כבר הנושא. easy simple מכפיל תיאורים. אחרי המשפט הזה בא האתגר עצמו, בקצרה: try it for one week."}
+     y:"My challenge to you, עם to: האתגר שאני מפנה אליכם. it מיותר, כי My challenge כבר פותח את המשפט. easy simple מכפיל תיאורים. אחרי המשפט הזה בא האתגר עצמו, בקצרה: try it for one week."}
   ],
   choose: [
     {t:"open", s:"Thank you for ___ me.", o:["having","have","to have"], y:"התשובה: having. Thank you for + ing. Thank you for having me = תודה שהזמנתם אותי. have ו־to have לא באים אחרי for."},

@@ -44,16 +44,16 @@ window.UNITS.push({
         "כל החלקים חובה: I going to (בלי be) ו־I'm going to calling (עם ing) שבורים."
       ]},
       {h:"שאלה ושלילה", p:[
-        "be קופץ קדימה: Are you going to apply? What are you going to do? Is it going to be expensive?",
-        "not אחרי be: I'm not going to buy it. She isn't going to like this.",
-        "בלי do: I don't going to שגוי."
+        "בשאלה, am, is או are קופצים קדימה: Are you going to apply? (אתה מתכוון להגיש מועמדות?) What are you going to do? (מה אתה מתכוון לעשות?) Is it going to be expensive? (זה עומד להיות יקר?)",
+        "בשלילה, not בא אחריהם: I'm not going to buy it (אני לא מתכוון לקנות את זה). She isn't going to like this (היא לא תאהב את זה).",
+        "אין כאן do. I don't going to שגוי, כי am כבר נמצא במשפט: I'm not going to."
       ]},
       {h:"פגישות שנקבעו: be + ing", p:[
         "כשמשהו כבר קבוע, עם שעה, מקום או אנשים נוספים, באנגלית משתמשים הרבה פעמים ב־be + ing: I'm meeting Dana at six. We're flying to Rome on Friday. What time are you leaving?",
         "בעברית ״קבעתי עם דנה בשש״ או ״אנחנו טסים ביום שישי״. באנגלית זה נשמע הכי טבעי עם be + ing."
       ]},
       {h:"מילות זמן לעתיד", p:[
-        "tomorrow, tonight, this weekend, next week, next month, next year, soon.",
+        "מילות זמן לעתיד: tomorrow (מחר), tonight (הערב), this weekend (בסוף השבוע הזה), next week (בשבוע הבא), next month (בחודש הבא), soon (בקרוב). לפני next לא שמים in.",
         "in two days (בעוד יומיים): in ואחריו משך. after two days פירושו ״אחרי שעברו יומיים״ מנקודה אחרת בסיפור, ולא מעכשיו."
       ]},
       {h:"איך זה נשמע", p:[
@@ -62,10 +62,10 @@ window.UNITS.push({
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית יש עתיד אחד (״אבקר״) לכל מצב, ולכן ישראלים בוחרים will לכל דבר. אבל I will visit my parents this weekend, על משהו שכבר תכננת, נשמע כמו החלטה שהתקבלה עכשיו, או כמו הבטחה.",
-        "ובנוסף: I going to (בלי be) ו־I'm going to visiting."
+        "שתי טעויות נוספות: I going to visit, בלי am, ו־I'm going to visiting, עם ing מיותר. הצורה הנכונה: I'm going to visit."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "I going to visit: מובן, חסר be, שבור.",
+        "I going to visit: השומע יבין, אבל חסר am. אומרים I'm going to visit.",
         "I will visit my parents this weekend (על תוכנית ישנה): מובן, אבל נשמע רשמי או מוזר.",
         "We're moving after two months: יחשוב שמדובר בחודשיים אחרי משהו אחר."
       ]}
@@ -148,12 +148,12 @@ window.UNITS.push({
         "איך זה נשמע: I'll נשמע ״אַייל״, ובדיבור מהיר כמעט ״אָל״. אם אתה מתקשה לשמוע אותו, חפש את ההקשר: הפועל שאחריו בא בלי שום דבר לפניו."
       ]},
       {h:"שלילה ושאלה", p:[
-        "שלילה: won't (will not): I won't tell anyone. It won't take long.",
-        "שאלה: Will קופץ קדימה: Will it be ready by Friday? Will you help me? (בקשה).",
+        "השלילה של will היא won't, הקיצור של will not: I won't tell anyone (אני לא אספר לאף אחד). It won't take long (זה לא ייקח הרבה זמן).",
+        "בשאלה, Will קופץ קדימה: Will it be ready by Friday? (זה יהיה מוכן עד יום שישי?) Will you help me? (תעזור לי?)",
         "הצעה: Shall I…? או Should I…?: Shall I open the window? (שאפתח את החלון?)."
       ]},
       {h:"דעה על העתיד", p:[
-        "I think it'll rain. She'll probably be late. Maybe I'll join you.",
+        "כשמנחשים מה יקרה: I think it'll rain (אני חושב שיירד גשם). She'll probably be late (היא כנראה תאחר). Maybe I'll join you (אולי אצטרף אליכם).",
         "בשלילה מזיזים את ה״לא״ ל־think: I don't think he'll come. I think he won't come אפשרי, אבל פחות טבעי.",
         "probably בא אחרי will (She'll probably…), ו־maybe בתחילת המשפט."
       ]},
@@ -172,8 +172,8 @@ window.UNITS.push({
         "ובנוסף, ״אני לא חושב שהוא יבוא״ מתורגם מילה במילה ל־I think he won't come."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "I will to call you: שבור.",
-        "I want the pasta: מובן, נשמע חד.",
+        "I will to call you: השומע יבין, אבל to מיותר. אחרי will בא הפועל לבדו: I'll call you.",
+        "I want the pasta: השומע יבין, אבל מול מלצר זה נשמע חד. אומרים I'll have the pasta (אני אקח את הפסטה).",
         "I will visit my parents this weekend (על תוכנית ישנה): נשמע כמו החלטה פתאומית."
       ]}
     ],
@@ -230,7 +230,7 @@ window.UNITS.push({
     {t:"gt", h:"אני הולך לבקר את ההורים בסוף השבוע (כבר תכננתי).", w:"I going to visit my parents this weekend.", o:["I'm going to visit my parents this weekend.","I going to visit my parents this weekend.","I'm going to visiting my parents this weekend."],
      y:"going to תמיד צריך לפניו am, is או are. ב־I going to חסר ה־am, וזה נשמע שבור. אחרי going to הפועל בא כמו במילון (visit), ולכן going to visiting שגוי. בדיבור שומעים I'm gonna visit, וזה אותו דבר בדיוק."},
     {t:"gt", h:"עומד לרדת גשם.", w:"Is going to rain.", o:["It's going to rain.","Is going to rain.","It going to rain."],
-     y:"במזג אוויר הנושא באנגלית הוא It: It's going to rain. בעברית ״עומד לרדת גשם״ בלי נושא, ולכן מתפתים לדלג. It going to חסר את is."},
+     y:"על מזג אוויר פותחים באנגלית ב־It: It's going to rain. בעברית ״עומד לרדת גשם״ לא צריך שום מילה במקום It, ולכן מתפתים לדלג עליו. It going to חסר את is."},
     {t:"gt", h:"מה אתה הולך לעשות מחר?", w:"What you going to do tomorrow?", o:["What are you going to do tomorrow?","What you going to do tomorrow?","What do you going to do tomorrow?"],
      y:"בשאלה, be קופץ לפני מי שעושה: What are you going to do? בלי are המשפט חסר קרון. do לא בא עם going to. בדיבור מהיר שומעים Whatcha gonna do, אבל המבנה המלא כולל are."},
     {t:"gt", h:"אני לא מתכוון לקנות את זה.", w:"I don't going to buy it.", o:["I'm not going to buy it.","I don't going to buy it.","I'm not going to bought it."],
@@ -248,7 +248,7 @@ window.UNITS.push({
     {t:"wil", h:"אני לא חושב שהוא יבוא.", w:"I not think he will come.", o:["I don't think he'll come.","I not think he will come.","I don't think he will to come."],
      y:"באנגלית ה־not עובר ל־think: I don't think he'll come. I not think חסר את do. אחרי will אין to. בעברית ״אני לא חושב ש…״ בנוי באותו אופן, ולכן זה דווקא קל, אם זוכרים את do."},
     {t:"wil", h:"יהיה בסדר.", w:"Will be okay.", o:["It'll be fine.","Will be okay.","It will fine."],
-     y:"באנגלית חייבים נושא: It'll be fine (או It'll be okay). Will be okay חסר את It. It will fine חסר את be: fine הוא תיאור, ותיאור צריך be."},
+     y:"באנגלית משפט חייב להתחיל במישהו או במשהו: It'll be fine (או It'll be okay). Will be okay חסר את It. It will fine חסר את be: fine הוא תיאור, ותיאור צריך be."},
     {t:"wil", h:"שאפתח את החלון?", w:"I open the window?", o:["Shall I open the window?","I open the window?","Will I open the window?"],
      y:"הצעה לעשות משהו בשביל השני: Shall I…? (או Should I…?). I open the window? עם מנגינה של שאלה נשמע לא ברור. Will I open שואל אם זה יקרה בעתיד, ולא מציע."}
   ],

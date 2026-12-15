@@ -39,31 +39,31 @@ window.UNITS.push({
         "יש ארבעה שלבים: להרוויח רגע, לוודא שהבנת, לענות (או להודות שאתה לא יודע), ולסגור."
       ]},
       {h:"שלב 1: להרוויח רגע", p:[
-        "That's a great question. / I'm glad you asked that. / Let me think about that for a second.",
-        "אל תגיד That's a great question על כל שאלה: אחרי פעמיים זה נשמע אוטומטי. אפשר גם פשוט לעצור, לנשום ולחשוב בשקט שנייה."
+        "That's a great question (שאלה מצוינת). I'm glad you asked that (אני שמח ששאלת). Let me think about that for a second (תן לי לחשוב על זה רגע).",
+        "אם אומרים That's a great question על כל שאלה, אחרי פעמיים זה נשמע אוטומטי. אפשר גם פשוט לעצור, לנשום ולחשוב שנייה בשקט. הקהל רואה בזה ביטחון."
       ]},
       {h:"שלב 2: לוודא שהבנת", p:[
-        "If I understand correctly, you're asking whether the data is safe.",
-        "Let me make sure I understand: you're asking how much it costs?",
-        "שים לב: אחרי you're asking בא סדר רגיל, כמו בשאלה עקיפה: whether it is safe, how much it costs. לא how much does it cost."
+        "If I understand correctly, you're asking whether the data is safe (אם הבנתי נכון, אתה שואל אם הנתונים מוגנים).",
+        "Let me make sure I understand: you're asking how much it costs? (רק לוודא שהבנתי: אתה שואל כמה זה עולה?)",
+        "אחרי you're asking הסדר הוא של משפט רגיל, לא של שאלה: how much it costs, ולא how much does it cost. זה אותו כלל כמו ב״הוא שאל איפה אני גר״."
       ]},
       {h:"שלב 3: כשלא יודעים", p:[
-        "I don't have the exact figures with me, but I'll get back to you by Friday.",
-        "To be honest, we don't know yet. We're testing it now.",
-        "That's outside my area, but I can connect you with our CTO.",
+        "I don't have the exact figures with me, but I'll get back to you by Friday (אין לי כאן את המספרים המדויקים, אבל אחזור אליך עד יום שישי).",
+        "To be honest, we don't know yet. We're testing it now (האמת, אנחנו עוד לא יודעים. אנחנו בודקים את זה עכשיו).",
+        "That's outside my area, but I can connect you with our CTO (זה מחוץ לתחום שלי, אבל אני יכול לחבר אותך עם מנהל הטכנולוגיה שלנו).",
         "לעולם לא ממציאים מספר. ״אני לא יודע, ואבדוק״ בונה אמון. מספר מומצא שמתגלה כלא נכון הורס אותו."
       ]},
       {h:"שלב 4: לסגור", p:[
-        "Does that answer your question? / I'm happy to talk more after the session.",
-        "כך האדם השני מרגיש שהוקשב, ואתה מחזיר את השליטה לעצמך."
+        "Does that answer your question? (זה עונה על השאלה שלך?) I'm happy to talk more after the session (אשמח לדבר על זה עוד אחרי המפגש).",
+        "כך השואל מרגיש שהקשבת לו, ולך יש דרך מסודרת לעבור לשאלה הבאה."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית מקובל לענות מהר ולהתווכח (״לא, אתה לא הבנת״). באנגלית מקצועית תגובה מיידית ומתגוננת נשמעת חסרת ביטחון.",
-        "וגם: ״אחזור אליך״ באנגלית הוא I'll get back to you, ולא I'll return to you, שנשמע כמו חזרה פיזית למקום."
+        "״אחזור אליך״ הוא I'll get back to you. I'll return to you נשמע כאילו אתה חוזר פיזית למקום, כמו בסרט רומנטי."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "No, you're wrong, it's safe: מתגונן. הקהל מתחיל לחשוד.",
-        "That's a fair question. If I understand correctly, you're asking whether the data is safe. The short answer is yes, and here's why…: בטוח, שקול ומקצועי."
+        "No, you're wrong, it's safe (לא, אתה טועה, זה מוגן): נשמע מתגונן, והקהל מתחיל לחשוד.",
+        "That's a fair question. If I understand correctly, you're asking whether the data is safe. The short answer is yes, and here's why (שאלה הוגנת. אם הבנתי נכון, אתה שואל אם הנתונים מוגנים. התשובה הקצרה היא כן, והנה הסיבה): נשמע בטוח ושקול."
       ]}
     ],
     bridges: [
@@ -135,30 +135,31 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "bridging (גישור) הוא מעבר מהשאלה שנשאלה אל המסר שאתה רוצה להעביר. מכירים בשאלה, עונים עליה בקצרה, ואז עוברים בגשר אל מה שחשוב.",
+        "״לגשר״ (bridging) הוא לעבור מהשאלה שנשאלת אל המסר שחשוב לך. עושים את זה בשלושה צעדים: מראים שהשאלה לגיטימית, עונים עליה בקצרה, ואז עוברים למה שחשוב.",
         "זה לא התחמקות. מי שמתחמק לא עונה בכלל. מי שמגשר עונה, ואז מוסיף את ההקשר שהשואל לא ראה."
       ]},
       {h:"איך בונים", p:[
         "§מכירים: That's a fair concern. / I understand why you'd ask that.",
         "§עונים בקצרה: Yes, the first version was slow.",
         "§מגשרים: What I can tell you is… / What matters more is…",
-        "§המסר: that the new version is three times faster."
+        "§המסר: that the new version is three times faster.",
+        "ביחד: That's a fair concern. Yes, the first version was slow. What I can tell you is that the new version is three times faster (זו דאגה מוצדקת. כן, הגרסה הראשונה הייתה איטית. מה שאני יכול לומר לך הוא שהגרסה החדשה מהירה פי שלושה)."
       ]},
       {h:"משפטי גשר", p:[
-        "What I can tell you is… · What matters more is… · The real question is… · The key point here is… · That brings me back to… · Let's look at the bigger picture.",
-        "שים לב: What I can tell you is, עם is, בלי it. זה אותו מבנה זרקור מיחידת ״להדגיש״."
+        "משפטי גשר מוכנים: What matters more is… (מה שחשוב יותר הוא…). The real question is… (השאלה האמיתית היא…). That brings me back to… (וזה מחזיר אותי ל…). Let's look at the bigger picture (בואו נסתכל על התמונה הגדולה).",
+        "ב־What I can tell you is יש is, ואין לפניו it. זה אותו מבנה זרקור שלמדת ביחידה הראשונה של העולם הזה."
       ]},
       {h:"הקשר ומסגור מחדש", p:[
-        "Let me put that in context: last year we had ten clients. Now we have two hundred.",
+        "לתת הקשר הוא להוסיף את המידע שחסר לשואל: Let me put that in context: last year we had ten clients. Now we have two hundred (אשים את זה בהקשר: בשנה שעברה היו לנו עשרה לקוחות. עכשיו יש לנו מאתיים).",
         "מסגור מחדש משנה את נקודת המבט: ״זה יקר״ ← The real question is how much time it saves."
       ]},
       {h:"כשהשאלה מניחה משהו לא נכון", p:[
-        "I'd put it slightly differently. / I don't think that's quite the case. / With respect, the data shows something else.",
-        "לא חוזרים על המילים השליליות של השואל (No, we are not failing). אומרים את הגרסה שלך: Actually, we're growing faster than planned."
+        "לפעמים השאלה עצמה לא מדויקת. I'd put it slightly differently (הייתי מנסח את זה קצת אחרת). I don't think that's quite the case (אני לא חושב שזה בדיוק המצב). With respect, the data shows something else (עם כל הכבוד, הנתונים מראים משהו אחר).",
+        "לא חוזרים על המילים השליליות של השואל. אם אומרים No, we are not failing (לא, אנחנו לא נכשלים), הקהל זוכר את המילה ״נכשלים״. אומרים את הצד שלך: Actually, we're growing faster than planned (למעשה, אנחנו גדלים מהר מהמתוכנן)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ״זה לא נכון!״ הוא תגובה טבעית לשאלה עוקצנית. באנגלית מול קהל זה נשמע כמו איבוד שליטה.",
-        "וגם: ״מה שאני יכול להגיד לך״ יוצא What I can say you, אבל say לא בא עם you. אומרים What I can tell you."
+        "״מה שאני יכול להגיד לך״ יוצא What I can say you. אחרי say לא בא מיד האדם, ואחרי tell כן: What I can tell you."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "דובר שמגשר טוב נשמע כמו מנכ״ל בראיון: רגוע, כן ושולט במסר.",
@@ -229,31 +230,31 @@ window.UNITS.push({
     {t:"qa", h:"זה עונה על השאלה שלך?", w:"Is it answering on your question?", o:["Does that answer your question?","Is it answering on your question?","Does that answer on your question?"],
      y:"answer בא בלי on: answer your question. בעברית ״לענות על״, ולכן מתפתים להוסיף on. השאלה בהווה פשוט, עם does: Does that answer…? Is it answering נשמע כמו תהליך שקורה עכשיו, ולא מתאים לשאלת סגירה."},
     {t:"brg", h:"מה שאני יכול לומר לך הוא שזה עובד.", w:"What I can say you is that it works.", o:["What I can tell you is that it works.","What I can say you is that it works.","What I can tell you it is that it works."],
-     y:"tell בא עם מי: tell you. say בא בלי מי (I can say that…), או עם to (say to you). זה מבנה הזרקור מ״להדגיש״: What I can tell you is…, עם is ובלי it. it is כאן מוסיף נושא מיותר. הסדר הנכון: What I can tell you, ואז ישר is."},
+     y:"tell בא עם מי: tell you. say בא בלי מי (I can say that…), או עם to (say to you). זה מבנה הזרקור מ״להדגיש״: What I can tell you is…, עם is ובלי it. it מיותר, כי What I can tell you כבר פותח את המשפט. הסדר הנכון: What I can tell you, ואז ישר is."},
     {t:"brg", h:"זה לא נכון! (לשאלה עוקצנית מהקהל)", w:"That's not true!", o:["I'd put it slightly differently.","That's not true!","You are lying."],
      y:"מול קהל, That's not true! נשמע כמו איבוד שליטה, ו־You are lying הוא האשמה קשה מאוד. I'd put it slightly differently חולק, בביטחון ובשקט, ונותן לך להציג את הגרסה שלך. הקהל זוכר את הטון יותר מאשר את התוכן."},
     {t:"brg", h:"תן לי לשים את זה בהקשר.", w:"Let me put it in a context.", o:["Let me put that in context.","Let me put it in a context.","Let me to put that in context."],
      y:"put in context הוא ביטוי קבוע, בלי a: put that in context. אחרי Let me בא פועל בבסיס בלי to: Let me put. זה משפט גשר מצוין לפני מספר שמשנה את התמונה: last year we had ten clients, now we have two hundred."},
     {t:"brg", h:"השאלה האמיתית היא כמה זמן זה חוסך.", w:"The real question is how much time does it save.", o:["The real question is how much time it saves.","The real question is how much time does it save.","The real question it is how much time it saves."],
-     y:"אחרי The real question is, השאלה עקיפה: סדר רגיל, בלי does. how much time it saves, עם s כי it. it is מוסיף נושא מיותר, כי The real question כבר הנושא. זה המבנה של שאלה עקיפה מעולם 4, בתוך משפט גשר."},
+     y:"אחרי The real question is, השאלה עקיפה: סדר רגיל, בלי does. how much time it saves, עם s כי it. it מיותר, כי The real question כבר פותח את המשפט. זה המבנה של שאלה עקיפה מעולם 4, בתוך משפט גשר."},
     {t:"brg", h:"לא, אנחנו לא נכשלים (לשאלה שמניחה כישלון).", w:"No, we are not failing!", o:["Actually, we're growing faster than planned.","No, we are not failing!","We are not failure."],
      y:"כשהשאלה מניחה משהו שלילי, לא חוזרים על המילה השלילית שלה (failing): היא נשארת לקהל בראש. אומרים את הגרסה שלך במילים חיוביות: Actually, we're growing faster than planned. We are not failure שגוי גם בדקדוק: חסר a."},
     {t:"brg", h:"זה חשש הוגן.", w:"It's a right worry.", o:["That's a fair concern.","It's a right worry.","That's a fair worrying."],
      y:"״חשש הוגן״ באנגלית: a fair concern (או a fair point, a valid concern). right worry לא טבעי. worrying הוא תיאור (מדאיג) ולא שם. That's a fair concern הוא הפתיחה הקלאסית לגשר: מכירים בשאלה לפני שעוברים למסר."}
   ],
   choose: [
-    {t:"qa", s:"If I understand ___, you're asking whether it's safe.", o:["correctly","correct","right way"], y:"התשובה: correctly. מתארים איך הבנתי, ולכן תואר פועל עם ly. correct הוא תיאור של דבר, ו־right way לא מתאים כאן."},
+    {t:"qa", s:"If I understand ___, you're asking whether it's safe.", o:["correctly","correct","right way"], y:"התשובה: correctly. מתארים איך הבנתי, ולכן צריך תיאור עם ly. correct הוא תיאור של דבר, ו־right way לא מתאים כאן."},
     {t:"qa", s:"I'll get ___ to you by Friday.", o:["back","return","again"], y:"התשובה: back. get back to you = לחזור אליך עם תשובה. return ו־again לא יוצרים את הביטוי הזה."},
     {t:"qa", s:"Does that answer ___ question?", o:["your","on your","to your"], y:"התשובה: your. באנגלית answer מתחבר ישר לשאלה: answer your question. בעברית עונים ״על״ שאלה, ולכן מתפתים ל־on your, או ל־to your. שתי מילות היחס מיותרות כאן. כשמדובר בשם, an answer, דווקא כן בא to: the answer to your question."},
     {t:"qa", s:"So you're asking how much it ___?", o:["costs","does cost","cost does"], y:"התשובה: costs. אחרי you're asking השאלה עקיפה: סדר רגיל ו־s של it. does cost הוא סדר של שאלה ישירה."},
-    {t:"qa", s:"To be ___, we don't know yet.", o:["honest","honestly","honesty"], y:"התשובה: honest. To be honest = למען האמת, ואחרי be בא תיאור. honestly הוא תואר פועל, ו־honesty הוא שם."},
+    {t:"qa", s:"To be ___, we don't know yet.", o:["honest","honestly","honesty"], y:"התשובה: honest. To be honest = למען האמת, ואחרי be בא תיאור. honestly הוא ״בכנות״, ו־honesty הוא ״כנות״."},
     {t:"qa", s:"I don't have the exact figures ___ me.", o:["with","on","by"], y:"התשובה: with. with me = איתי, כאן. on me משמש בעיקר לכסף בכיס, ו־by me פירושו לידי. figures מקצועי יותר מ־numbers."},
     {t:"qa", s:"Could you say a bit more ___ that?", o:["about","on to","for"], y:"התשובה: about. say more about = להרחיב על. on to ו־for לא מתאימים לבקשת הבהרה. a bit מרכך את הבקשה."},
     {t:"brg", s:"What I can ___ you is that it works.", o:["tell","say","speak"], y:"התשובה: tell. tell you = לומר לך, עם מי. say לא בא עם you בלי to, ו־speak you לא קיים. זה מבנה הזרקור, עם is ובלי it."},
     {t:"brg", s:"Let me put that in ___.", o:["context","a context","the context of"], y:"התשובה: context. put in context, בלי a. the context of צריך המשך, ו־a context לא מתאים לביטוי."},
     {t:"brg", s:"The real question is how much time it ___.", o:["saves","does save","save"], y:"התשובה: saves. אחרי The real question is: סדר רגיל, ו־s של it. does save הוא סדר של שאלה ישירה."},
     {t:"brg", s:"Let's look at the ___ picture.", o:["bigger","more big","biggest of"], y:"התשובה: bigger. the bigger picture = התמונה הרחבה, ביטוי קבוע. more big שגוי, ו־biggest of לא מתאים."},
-    {t:"brg", s:"I'd put it slightly ___.", o:["differently","different","difference"], y:"התשובה: differently. מתארים איך הייתי מנסח, ולכן תואר פועל. different הוא תיאור, ו־difference הוא שם."},
+    {t:"brg", s:"I'd put it slightly ___.", o:["differently","different","difference"], y:"התשובה: differently. מתארים איך הייתי מנסח, ולכן צריך תיאור עם ly. different הוא תיאור, ו־difference הוא שם."},
     {t:"brg", s:"That's a fair ___.", o:["concern","worrying","afraid"], y:"התשובה: concern. a fair concern = חשש הוגן. worrying הוא תיאור (מדאיג), ו־afraid הוא תיאור של אדם."},
     {t:"brg", s:"That brings me ___ to my main point.", o:["back","again","return"], y:"התשובה: back. That brings me back to… = זה מחזיר אותי ל…. again ו־return לא יוצרים את הביטוי."}
   ],

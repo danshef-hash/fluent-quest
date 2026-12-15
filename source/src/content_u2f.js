@@ -41,33 +41,33 @@ window.UNITS.push({
         "§he / she / it + has to + פועל בבסיס",
         "§מי + must + פועל בבסיס",
         "have to מתנהג כמו פועל רגיל: שאלה עם do (Do I have to…? Does she have to…?) ושלילה עם don't (I don't have to…).",
-        "must מתנהג כמו can: בלי do, בלי s, ובלי to אחריו.",
+        "must מתנהג כמו can: אין לפניו do, אין לו s עם he ו־she, ואין אחריו to. למשל: She must go (היא חייבת ללכת).",
         "איך זה נשמע: have to נשמע ״הֶפטֶה״, ו־has to נשמע ״הֶסטֶה״. בדיבור מהיר לא שומעים את ה־v."
       ]},
       {h:"have to או must?", p:[
         "have to: חובה שבאה מבחוץ: כלל, בוס, לוח זמנים, מצב. זו הצורה הכי נפוצה בדיבור: I have to leave at seven.",
         "must: חובה חזקה שאתה מרגיש בעצמך (I must call my mom), ובשלטים, בהוראות ובחוקים כתובים (Passengers must show their tickets).",
-        "בספק? have to. היא תמיד נשמעת טבעית."
+        "אם אתה מתלבט בין השניים, בחר have to. הוא מתאים כמעט לכל מצב, ונשמע תמיד טבעי."
       ]},
       {h:"don't have to מול mustn't", p:[
-        "זה ההבדל הכי חשוב ביחידה, כי המשמעות כמעט הפוכה.",
+        "בחיוב must ו־have to כמעט זהים. בשלילה הם כמעט הפוכים, וזה ההבדל החשוב ביותר ביחידה.",
         "You don't have to come = אתה לא חייב לבוא. אין צורך, אבל אם תרצה, מותר.",
-        "You mustn't come = אסור לך לבוא.",
+        "You mustn't come הוא ״אסור לך לבוא״. זה איסור, ולא ויתור.",
         "בדיבור אומרים הרבה can't במקום mustn't: You can't park here (אסור לחנות פה)."
       ]},
       {h:"עבר ועתיד", p:[
         "ל־must אין צורת עבר, ולכן בעבר תמיד had to: I had to work yesterday. ואחריו בסיס (had to work, לא had to worked).",
-        "שאלה בעבר: Did you have to wait? שלילה: I didn't have to pay.",
-        "עתיד: will have to: You'll have to wait (תצטרך לחכות)."
+        "בעבר, שאלה: Did you have to wait? (היית צריך לחכות?) שלילה: I didn't have to pay (לא הייתי צריך לשלם).",
+        "בעתיד אומרים will have to: You'll have to wait (תצטרך לחכות)."
       ]},
       {h:"must כמסקנה: ״בטח״", p:[
         "must be + תיאור הוא לרוב ניחוש בטוח, לא חובה: You must be tired (אתה בטח עייף). She must be at home (היא בטח בבית).",
         "מבינים לפי ההקשר: אף אחד לא מחייב אותך להיות עייף."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "״חייב ל…״ עם ל׳, ולכן יוצא must to go.",
+        "בעברית ״חייב ללכת״ עם ל׳, ולכן יוצא must to go. אחרי must אין to: I must go. אחרי have הוא דווקא חובה: I have to go.",
         "״לא חייב״ מתורגם ל־don't must או ל־mustn't, ו־mustn't פירושו בעצם ״אסור״. זו טעות שמשנה את המשמעות לגמרי.",
-        "בשאלה יוצא Do I must…? במקום Do I have to…?",
+        "בשאלה יוצא Do I must go?, או Must I go? שנשמע ישן ורשמי. הדרך הרגילה היא Do I have to go?",
         "ובעברית ״חייב״ לא משתנה לפי הגוף, ולכן She have to במקום She has to."
       ]}
     ],
@@ -140,7 +140,7 @@ window.UNITS.push({
     sections: [
       {h:"מה זה אומר", p:[
         "should = עצה, המלצה, מה נכון או חכם לעשות: You should see a doctor. You shouldn't work so much.",
-        "זו לא חובה: מי ששומע מחליט בעצמו."
+        "זו עצה ולא חובה. מי ששומע You should rest (כדאי לך לנוח) מחליט בעצמו."
       ]},
       {h:"איך בונים את זה", p:[
         "§מי + should + פועל בבסיס",
@@ -151,10 +151,10 @@ window.UNITS.push({
       ]},
       {h:"לבקש עצה", p:[
         "should קופץ לפני מי שעושה, בלי do: Should I call him? Should we wait?",
-        "עם מילת שאלה: What should I do? Where should we go? Which one should I buy?"
+        "אפשר להוסיף מילת שאלה לפני should: What should I do? (מה כדאי לי לעשות?) Where should we go? (לאן כדאי לנו ללכת?) Which one should I buy? (איזה כדאי לי לקנות?)"
       ]},
       {h:"לרכך עצה", p:[
-        "I think you should… · Maybe you should… · You could… (רך עוד יותר).",
+        "כדי לרכך עצה, פותחים ב־I think you should… (אני חושב שכדאי לך…), או Maybe you should… (אולי כדאי לך…). רך עוד יותר: You could… (אתה יכול…), שרק מציע אפשרות.",
         "בשלילה אומרים I don't think you should… השלילה עוברת ל־think. I think you shouldn't… מובן, אבל פחות טבעי.",
         "Why don't you…? היא הצעה ידידותית: Why don't you ask her? (למה שלא תשאל אותה?)."
       ]},
@@ -171,7 +171,7 @@ window.UNITS.push({
         "You should have called = היית צריך להתקשר (ולא התקשרת). זה ביקורת או חרטה על העבר, ותלמד אותו לעומק בעולם 4."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "״כדאי לך לנוח״ עם ל׳, ולכן יוצא should to rest.",
+        "״כדאי לך לנוח״ בעברית עם ל׳, ולכן יוצא You should to rest. אחרי should אין to: You should rest.",
         "בשאלה בעברית הסדר לא משתנה (״מה אני צריך לעשות?״), ולכן יוצא What I should do?",
         "״אתה צריך ל…״ מתורגם הרבה ל־you need to, שנשמע כמו חובה. לעצה עדיף you should."
       ]}

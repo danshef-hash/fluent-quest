@@ -39,27 +39,27 @@ window.UNITS.push({
         "מי שאומר There are three reasons why… נותן לקהל מפה. הקהל יודע כמה נקודות יש, ויודע מתי הגענו לסוף."
       ]},
       {h:"להכריז ולסמן", p:[
-        "There are three reasons why this matters. My main point is that teachers need time.",
-        "First of all, … (או Firstly) · Secondly, … · Finally, …",
-        "לא First of all… second of all: זה נשמע ילדותי. משתמשים ב־Secondly או ב־The second reason is…"
+        "There are three reasons why this matters (יש שלוש סיבות שבגללן זה חשוב). My main point is that teachers need time (הנקודה העיקרית שלי היא שמורים צריכים זמן).",
+        "מסמנים כל שלב: First of all, … (קודם כול). Secondly, … (שנית). Finally, … (ולבסוף).",
+        "אחרי First of all לא ממשיכים ל־second of all, שנשמע ילדותי. אומרים Secondly, או The second reason is… (הסיבה השנייה היא…)."
       ]},
       {h:"סיבה ותוצאה", p:[
-        "This means that teachers can focus on students.",
-        "As a result, scores went up. / Therefore, we need more training.",
-        "Given that most schools have no budget, the tool must be free. (Given that = בהתחשב בכך ש…)"
+        "This means that… (זה אומר ש…): This means that teachers can focus on students (זה אומר שמורים יכולים להתמקד בתלמידים).",
+        "As a result, … (כתוצאה מכך) אומר מה קרה: As a result, scores went up (כתוצאה מכך הציונים עלו). Therefore, … (לכן) אומר מה המסקנה: Therefore, we need more training (לכן אנחנו צריכים עוד הכשרה).",
+        "Given that… הוא ״בהתחשב בכך ש…״: Given that most schools have no budget, the tool must be free (בהתחשב בכך שלרוב בתי הספר אין תקציב, הכלי חייב להיות בחינם)."
       ]},
       {h:"להודות בנקודה", p:[
-        "Admittedly, it's expensive, but it saves time. / Granted, the first version was slow. / It's true that… but…",
+        "להודות בנקודה של הצד השני: Admittedly, it's expensive, but it saves time (אני מודה, זה יקר, אבל זה חוסך זמן). Granted, the first version was slow (נכון, הגרסה הראשונה הייתה איטית). It's true that… but… (נכון ש… אבל…).",
         "הודאה בנקודה טובה של הצד השני מראה שאתה הוגן, ומחזקת את הטיעון שלך. השופטים והקהל אוהבים את זה."
       ]},
       {h:"לסכם", p:[
-        "On balance, the benefits are greater than the risks.",
-        "What this shows is that… / All in all, …",
+        "On balance, the benefits are greater than the risks (בסך הכול, כששוקלים את שני הצדדים, היתרונות גדולים מהסיכונים).",
+        "What this shows is that… (מה שזה מראה הוא ש…). All in all, … (בסך הכול…).",
         "סיכום חוזר על המסר במילים אחרות, ולא מוסיף נקודה חדשה."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית דיון נוטה להיות אסוציאטיבי: עוברים מנקודה לנקודה בלי להכריז. באנגלית, בדיבייט, המבנה הגלוי הוא חלק מהשכנוע.",
-        "וגם: ״זה אומר ש…״ יוצא This is meaning that. mean הוא פועל של מצב, ולכן This means that, בלי ing."
+        "״זה אומר ש…״ יוצא This is meaning that. mean מתאר משמעות ולא פעולה, ולכן הוא לא מקבל ing: This means that."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "טיעון בלי מבנה, גם כשהוא חכם, נשמע מפוזר. הקהל מאבד את החוט.",
@@ -139,30 +139,30 @@ window.UNITS.push({
         "בדיבייט באנגלית, טון רגוע ומנומס הוא חלק מהניצחון. מי שמתעצבן נשמע כאילו אין לו תשובה."
       ]},
       {h:"להכיר ואז להפוך", p:[
-        "That may be true, but… / I take the point, but… / That's a fair point, but…",
+        "That may be true, but… (זה אולי נכון, אבל…). I take the point, but… (אני מקבל את הנקודה, אבל…). That's a fair point, but… (זו נקודה הוגנת, אבל…).",
         "קודם מכירים במה שנכון. כך הקהל רואה שאתה הוגן, ואז ה־but שלך חזק יותר."
       ]},
       {h:"לחלוק ישירות", p:[
-        "I'd challenge that. / Let me push back on that. / That argument doesn't hold up, because…",
-        "The evidence suggests otherwise. / That's not the whole picture.",
-        "push back on = לחלוק על, ״לדחוף בחזרה״. מקובל מאוד בעבודה ובדיונים."
+        "I'd challenge that (הייתי חולק על זה). Let me push back on that (הרשה לי לחלוק על זה). That argument doesn't hold up, because… (הטיעון הזה לא מחזיק, כי…).",
+        "אפשר גם לתת לראיות לדבר: The evidence suggests otherwise (הראיות מצביעות על ההפך). That's not the whole picture (זו לא כל התמונה).",
+        "push back on הוא מילה במילה ״לדחוף בחזרה״. הוא נשמע ענייני ולא כועס, ולכן אומרים אותו הרבה גם בישיבות עבודה."
       ]},
       {h:"לחשוף הנחה", p:[
-        "You're assuming that teachers don't want help. / That's a false choice: we can have both.",
-        "Correct me if I'm wrong, but didn't your own study show the opposite?",
-        "false choice: כשהצד השני מציג רק שתי אפשרויות, ויש עוד."
+        "לכל טיעון יש הנחה שלא תמיד אומרים בקול. You're assuming that teachers don't want help (אתה מניח שמורים לא רוצים עזרה). ברגע שאומרים אותה, אפשר לבדוק אם היא נכונה.",
+        "Correct me if I'm wrong, but didn't your own study show the opposite? (תקן אותי אם אני טועה, אבל המחקר שלכם עצמכם לא הראה את ההפך?) זו שאלה מנומסת שמצביעה על סתירה.",
+        "That's a false choice: we can have both (זו בחירה כוזבת: אפשר גם וגם). אומרים את זה כשהצד השני מציג רק שתי אפשרויות, ויש עוד."
       ]},
       {h:"Even if that were true", p:[
-        "Even if that were true, it wouldn't change the result.",
-        "were גם עם that, it, I ו־he: זה דמיון (״גם אם, נניח שזה נכון״). בדיבור שומעים גם was, אבל were נשמע חד ומשכיל יותר."
+        "Even if that were true, it wouldn't change the result (גם אם זה היה נכון, זה לא היה משנה את התוצאה). אתה לא מסכים, רק מראה שהטיעון לא עוזר לצד השני.",
+        "אומרים were ולא was, כי זה דמיון: ״גם אם נניח שזה נכון״. זה אותו were של If I were you. בדיבור שומעים גם was."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ויכוח חם, עם ״לא נכון!״ ו״אתה לא מבין״, נשמע לפעמים רגיל. באנגלית, על במה, זה נשמע כמו התקפה אישית, והקהל עובר לצד השני.",
-        "וגם: ״תתקן אותי אם אני טועה״ יוצא Correct me if I wrong. חסר am: Correct me if I'm wrong."
+        "״תתקן אותי אם אני טועה״ יוצא Correct me if I wrong, כי בעברית אין מילה ל־am. צריך Correct me if I'm wrong."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "You're wrong, you don't understand education: התקפה. גם אם אתה צודק, הקהל לא אוהב את זה.",
-        "I take the point, but the evidence suggests otherwise. In our forty schools…: רגוע, הוגן ומבוסס. זה נשמע כמו ניצחון."
+        "You're wrong, you don't understand education (אתה טועה, אתה לא מבין בחינוך): זו התקפה על האדם. גם אם אתה צודק, הקהל מרחם על הצד השני.",
+        "I take the point, but the evidence suggests otherwise. In our forty schools… (אני מקבל את הנקודה, אבל הראיות מצביעות על ההפך. בארבעים בתי הספר שלנו…): רגוע, הוגן ומבוסס. כך נשמע מי שמנצח בוויכוח."
       ]}
     ],
     bridges: [
@@ -235,7 +235,7 @@ window.UNITS.push({
     {t:"reb", h:"אתה טועה (על במה, בדיבייט).", w:"You're wrong and you don't understand.", o:["I'd challenge that.","You're wrong and you don't understand.","You are not right at all."],
      y:"בדיבייט באנגלית תוקפים את הטיעון, לא את האדם. I'd challenge that ענייני ורגוע. You don't understand נשמע כמו עלבון, והקהל עובר לצד השני. You are not right at all ישיר מדי, וחסר בו המשך שמסביר למה."},
     {t:"reb", h:"ייתכן שזה נכון, אבל זו לא כל התמונה.", w:"Maybe it's true, but it's not all the picture.", o:["That may be true, but it's not the whole picture.","Maybe it's true, but it's not all the picture.","That maybe true, but it's not the whole picture."],
-     y:"That may be true = ייתכן שזה נכון, פתיחה קבועה להפרכה. maybe (מילה אחת) הוא תואר, ו־may be (שתי מילים) הוא מודאל + be: כאן צריך שתי מילים. ״כל התמונה״: the whole picture, ולא all the picture."},
+     y:"That may be true = ייתכן שזה נכון, פתיחה קבועה להפרכה. maybe במילה אחת הוא ״אולי״, ובא בתחילת משפט. may be בשתי מילים הוא ״עשוי להיות״, וזה מה שצריך כאן. ״כל התמונה״: the whole picture, ולא all the picture."},
     {t:"reb", h:"תן לי לחלוק על זה.", w:"Let me to push back that.", o:["Let me push back on that.","Let me to push back that.","Let me push that back on."],
      y:"push back on + דבר = לחלוק על. אחרי Let me בא פועל בבסיס, בלי to. on חובה לפני that: push back on that. push that back פירושו ״לדחות את זה״ (בזמן), משמעות אחרת לגמרי."},
     {t:"reb", h:"הראיות מצביעות על משהו אחר.", w:"The evidences show something other.", o:["The evidence suggests otherwise.","The evidences show something other.","The evidence suggests other."],
@@ -246,7 +246,7 @@ window.UNITS.push({
     {t:"arg", s:"This ___ that they can focus on students.", o:["means","is meaning","mean"], y:"התשובה: means. This means that… = פירוש הדבר ש…. mean לא בא עם ing, ו־this צריך s, כי זה אחד. is meaning לא מתאים, כי mean הוא מצב, כמו know או need."},
     {t:"arg", s:"___, it's expensive, but it saves time.", o:["Admittedly","Admitted","Admit"], y:"התשובה: Admittedly. Admittedly, …, but… = אני מודה ש…, אבל. Admitted ו־Admit לא פותחים כך משפט."},
     {t:"arg", s:"On ___, the benefits are greater than the risks.", o:["balance","the balance","balanced"], y:"התשובה: balance. On balance = בשקלול הכול, בלי the. balanced הוא תיאור, ולא מתאים לביטוי. זה סיכום שקול."},
-    {t:"arg", s:"___ that schools have no budget, it must be free.", o:["Given","Giving","Give"], y:"התשובה: Given. Given that… = בהתחשב בכך ש…. Giving פירושו ״נותן״, ו־Give הוא ציווי. אחרי Given that בא משפט שלם."},
+    {t:"arg", s:"___ that schools have no budget, it must be free.", o:["Given","Giving","Give"], y:"התשובה: Given. Given that… = בהתחשב בכך ש…. Giving פירושו ״נותן״, ו־Give הוא פקודה (״תן!״). אחרי Given that בא משפט שלם."},
     {t:"arg", s:"As a ___, scores went up.", o:["result","results","resulted"], y:"התשובה: result. As a result = כתוצאה מכך. results ברבים לא מתאים אחרי a, ו־resulted הוא פועל."},
     {t:"arg", s:"First of all, … ___, it's easy to use.", o:["Secondly","Second of all","In second"], y:"התשובה: Secondly. אחרי First of all, השלב הבא הוא Secondly. Second of all נשמע ילדותי, ו־In second לא קיים."},
     {t:"reb", s:"That ___ be true, but it's not the whole picture.", o:["may","maybe","is maybe"], y:"התשובה: may. That may be true = ייתכן שזה נכון. maybe היא מילה אחת (אולי), ולא מתאימה לפני be."},

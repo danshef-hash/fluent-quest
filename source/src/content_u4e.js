@@ -34,8 +34,8 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "למייל מקצועי באנגלית יש מבנה קבוע ומשפטים קבועים.",
-        "מי שמכיר אותם כותב מהר, נשמע מקצועי, ולא צריך לתרגם בראש."
+        "מייל מקצועי באנגלית בנוי תמיד מאותם חלקים, ובכל חלק יש כמה משפטים קבועים שכולם משתמשים בהם.",
+        "מי שמכיר אותם לא צריך להמציא כל מייל מחדש. בוחרים משפט לכל חלק, וממלאים את הפרטים."
       ]},
       {h:"המבנה", p:[
         "§פתיחה: Hi Dana, / Dear Mr. Lee,",
@@ -46,30 +46,30 @@ window.UNITS.push({
         "§סגירה: Best regards, + שם"
       ]},
       {h:"רמת רשמיות", p:[
-        "חברי: Hi Tom, … Thanks, / Cheers, (בריטי).",
-        "רגיל בעבודה: Hi Tom, / Hello Tom, … Best, / Best regards,",
-        "רשמי מאוד: Dear Mr. Smith, … Kind regards, / Yours sincerely,",
-        "ברוב החברות היום: Hi + שם פרטי, ו־Best regards בסוף."
+        "לחבר או לעמית קרוב: פותחים ב־Hi Tom, וסוגרים ב־Thanks, או Cheers, (נפוץ בבריטניה).",
+        "רגיל בעבודה: פותחים ב־Hi Tom, או Hello Tom, וסוגרים ב־Best, או Best regards,",
+        "רשמי מאוד, למשל לבנק או למישהו שאתה לא מכיר: פותחים ב־Dear Mr. Smith, וסוגרים ב־Kind regards, או Yours sincerely,",
+        "אם אתה מתלבט, בחר באמצע: Hi ושם פרטי בהתחלה, ו־Best regards בסוף. זה מתאים כמעט לכל חברה היום."
       ]},
       {h:"משפט המטרה", p:[
-        "I'm writing to ask about… / I'm writing to let you know that… / I'm writing regarding… / Just a quick note to…",
-        "שמים אותו בשורה הראשונה או השנייה, כדי שהקורא יבין מיד מה רוצים ממנו."
+        "משפט המטרה אומר למה כתבת: I'm writing to ask about… (כדי לשאול על…). I'm writing to let you know that… (כדי לעדכן ש…). I'm writing regarding… (בנוגע ל…). Just a quick note to… (רק הודעה קצרה כדי…).",
+        "שמים אותו בשורה הראשונה או השנייה. מי שקורא עשרות מיילים ביום רוצה להבין מיד מה מבקשים ממנו."
       ]},
       {h:"קבצים מצורפים", p:[
-        "Please find attached the report. / I've attached the slides. / Attached is the invoice.",
-        "לא I attach you the file: attach לא מקבל ״לך״."
+        "שלוש דרכים לומר שצירפת קובץ: Please find attached the report (רשמי, ״מצורף הדוח״). I've attached the slides (רגיל, ״צירפתי את המצגת״). Attached is the invoice (״מצורפת החשבונית״).",
+        "בעברית ״אני מצרף לך את הקובץ״, ולכן יוצא I attach you the file. אחרי attach בא רק הקובץ, בלי ״לך״: I've attached the file."
       ]},
       {h:"סגירה", p:[
-        "Please let me know if you have any questions. / I look forward to hearing from you. / Thanks in advance. / Please don't hesitate to contact me.",
-        "look forward to + ing: to כאן מילת יחס, ולכן hearing ולא hear."
+        "משפטים לפני החתימה: Please let me know if you have any questions (אם יש שאלות, תגיד לי). I look forward to hearing from you (מחכה לשמוע ממך). Thanks in advance (תודה מראש). Please don't hesitate to contact me (אל תהסס לפנות אליי).",
+        "אחרי look forward to הפועל בא עם ing: hearing, ולא hear. ה־to כאן הוא ״ל…״ שאחריו בא שם, כמו ב־I look forward to the meeting (מצפה לפגישה)."
       ]},
       {h:"שורת נושא", p:[
-        "קצרה וברורה, כמעט כמו כותרת: Invoice for March · Question about the demo · Meeting on Thursday.",
-        "לא Hi ולא Important!!!"
+        "שורת הנושא קצרה וברורה, כמו כותרת: Invoice for March (חשבונית למרץ). Question about the demo (שאלה על ההדגמה). Meeting on Thursday (פגישה ביום חמישי).",
+        "Hi לבדו לא אומר כלום, ו־Important!!! נראה כמו ספאם. הקורא צריך להבין מהשורה הזאת על מה המייל."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "מיילים בעברית קצרים וישירים, ולכן מיילים באנגלית יוצאים לפעמים ״קשים״: בלי פתיחה, בלי please, ובלי סגירה.",
-        "ו״מחכה לשמוע ממך״ יוצא I look forward to hear, בלי ing."
+        "מיילים בעברית קצרים וישירים. כשמתרגמים אותם כמו שהם, יוצא מייל בלי פתיחה, בלי please ובלי סגירה, והקורא עלול לחשוב שאתה כועס.",
+        "״מחכה לשמוע ממך״ יוצא I look forward to hear, כי ״לשמוע״ נראה כמו to hear. הצורה הנכונה היא to hearing."
       ]}
     ],
     bridges: [
@@ -140,36 +140,36 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "חלק גדול מהמיילים בעבודה הם מעקב: מזכירים, מתנצלים, מבקשים שוב.",
-        "הטון כאן קובע אם יענו לך מהר, או יתגוננו."
+        "חלק גדול מהמיילים בעבודה הם המשך של משהו: מזכירים, מתנצלים על עיכוב, או מבקשים שוב.",
+        "אלה מיילים עדינים. אותה תזכורת יכולה להישמע כמו עזרה או כמו האשמה, וההבדל הוא במשפט הפתיחה."
       ]},
       {h:"מעקב: follow up", p:[
-        "I'm just following up on my email from Monday. Just checking in about the contract. Any update on the invoice?",
-        "just מרכך: זה לא לחץ, רק תזכורת."
+        "שלוש פתיחות לתזכורת: I'm just following up on my email from Monday (בהמשך למייל שלי מיום שני). Just checking in about the contract (רק בודק מה עם החוזה). Any update on the invoice? (יש חדש לגבי החשבונית?)",
+        "המילה just (״רק״) היא שמרככת. היא אומרת: אני לא לוחץ, רק מזכיר."
       ]},
       {h:"התנצלות", p:[
-        "Sorry for the late reply (רגיל). Apologies for the delay (מקצועי). I apologize for any inconvenience (רשמי, שירות לקוחות).",
-        "אחרי sorry for בא שם או פועל עם ing: Sorry for missing your call. אפשר גם Sorry I missed your call."
+        "שלוש רמות של התנצלות: Sorry for the late reply (רגיל, ״סליחה שאני עונה באיחור״). Apologies for the delay (מקצועי, ״מתנצל על העיכוב״). I apologize for any inconvenience (רשמי, ״מתנצלים על אי הנוחות״).",
+        "אחרי sorry for בא שם של דבר (the delay), או פועל עם ing: Sorry for missing your call (סליחה שפספסתי את השיחה שלך). אפשר גם בלי for, עם משפט רגיל: Sorry I missed your call."
       ]},
       {h:"להפנות למה שכבר נכתב", p:[
-        "As mentioned in my last email… As we discussed on the phone… As you know…",
-        "זה עדיף בהרבה על As I already told you, שנשמע כועס."
+        "כשכבר כתבת או אמרת משהו, אפשר להזכיר את זה בעדינות: As mentioned in my last email… (כפי שכתבתי במייל הקודם…). As we discussed on the phone… (כפי שדיברנו בטלפון…). As you know… (כידוע לך…).",
+        "As I already told you אומר בערך אותו דבר, אבל נשמע כמו ״כבר אמרתי לך!״. המילים already ו־told you הן שעושות את זה."
       ]},
       {h:"בקשות", p:[
-        "Could you please…? Would it be possible to…? I'd appreciate it if you could… (מנומס מאוד).",
-        "בבקשה עם it: I'd appreciate it if…"
+        "בקשות, מהרגילה למנומסת מאוד: Could you please send it? (תוכל לשלוח בבקשה?) Would it be possible to send it today? (יהיה אפשר לשלוח היום?) I'd appreciate it if you could send it (אודה לך אם תוכל לשלוח).",
+        "במשפט האחרון it הוא חובה: I'd appreciate it if…. בעברית אין לו תרגום, ולכן קל לשכוח אותו."
       ]},
       {h:"דדליין בנימוס", p:[
-        "Could you send it by Friday? It would be great to have it by Thursday.",
-        "by = עד (לא יאוחר מ־). until = לאורך כל הזמן עד: I'll be away until Friday."
+        "נותנים תאריך בצורה של בקשה: Could you send it by Friday? (תוכל לשלוח עד יום שישי?) It would be great to have it by Thursday (יהיה נהדר לקבל את זה עד יום חמישי).",
+        "ל״עד״ יש שתי מילים באנגלית. by הוא ״לא יאוחר מ…״: Send it by Friday. until הוא ״כל הזמן עד…״: I'll be away until Friday (לא אהיה פה עד יום שישי)."
       ]},
       {h:"מה לא לכתוב", p:[
-        "As I told you three times… / Why didn't you answer? / ASAP!!! נשמעים תוקפניים.",
-        "במקום: Just following up, as this is time-sensitive."
+        "משפטים שסוגרים את הדלת: As I told you three times… (כמו שאמרתי לך שלוש פעמים). Why didn't you answer? (למה לא ענית?) גם ASAP!!! עם סימני קריאה נשמע כמו צעקה.",
+        "כשזה באמת דחוף, אומרים את זה בלי להאשים: Just following up, as this is time-sensitive (רק מזכיר, כי זה עניין דחוף)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "״אני מזכיר לך ש…״ מתורגם ל־I remind you that…, שנשמע באנגלית כמו נזיפה של מורה.",
-        "ו״סליחה על העיכוב״ יוצא Sorry about the late, בלי שם אחרי late."
+        "״אני מזכיר לך ש…״ יוצא I remind you that…, ובאנגלית זה נשמע כמו מורה שנוזפת בתלמיד. אומרים Just a quick reminder that… (רק תזכורת קצרה ש…).",
+        "״סליחה על האיחור״ יוצא Sorry about the late. late הוא תיאור (״מאוחר״), ולא שם של דבר. אומרים Sorry for the delay, או Sorry for the late reply."
       ]}
     ],
     bridges: [
@@ -232,7 +232,7 @@ window.UNITS.push({
     {t:"eml", h:"תודה על המייל.", w:"Thanks for your mail.", o:["Thank you for your email.","Thanks for your mail.","Thank you on your email."],
      y:"״תודה על״ הוא Thank you for, ולא on, שהוא תרגום של ״על״. ו־email ולא mail: mail הוא דואר של מכתבים וחבילות. דובר אנגלית שיקרא Thanks for your mail יבין, אבל יחשוב לרגע על מעטפה."},
     {t:"eml", h:"גברת כהן היקרה, (פתיחה רשמית)", w:"Dear Dana Cohen,", o:["Dear Ms. Cohen,","Dear Dana Cohen,","Dear Cohen,"],
-     y:"בפתיחה רשמית: Dear + תואר + שם משפחה: Dear Ms. Cohen. שם מלא (Dana Cohen) לא מקובל בפתיחה, ושם משפחה בלי תואר נשמע גס. בפתיחה רגילה בעבודה: Hi Dana. Ms. מתאים לכל אישה, נשואה או לא. לגבר אומרים Mr."},
+     y:"בפתיחה רשמית: Dear, אחריו Mr. או Ms.,\u200F ואחריו שם המשפחה: Dear Ms. Cohen. שם מלא (Dana Cohen) לא מקובל בפתיחה, ושם משפחה לבדו, בלי Ms. או Mr.,\u200F נשמע גס. בפתיחה רגילה בעבודה: Hi Dana. Ms. מתאים לכל אישה, נשואה או לא. לגבר אומרים Mr."},
     {t:"eml", h:"תעדכן אותי אם יש לך שאלות.", w:"Update me if you have questions.", o:["Please let me know if you have any questions.","Update me if you have questions.","Let me to know if you have questions."],
      y:"הביטוי הקבוע במייל: Please let me know if you have any questions. Update me נשמע כמו פקודה. ואחרי let me בא פועל בבסיס, בלי to."},
     {t:"emf", h:"רק תזכורת שהפגישה מחר.", w:"I remind you that the meeting is tomorrow.", o:["Just a reminder that the meeting is tomorrow.","I remind you that the meeting is tomorrow.","I'm reminding you the meeting tomorrow."],

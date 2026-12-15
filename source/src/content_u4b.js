@@ -34,8 +34,8 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "must have + צורה שלישית = ״בטח…״: מסקנה בטוחה על העבר, לפי סימנים.",
-        "The lights are off. They must have left (האורות כבויים. הם בטח יצאו)."
+        "must have + הצורה השלישית הוא ״בטח…״ על משהו שכבר קרה. לא ראיתי את זה, אבל יש סימנים, ואני כמעט בטוח.",
+        "The lights are off. They must have left (האורות כבויים. הם בטח יצאו). האורות הם הסימן, והיציאה היא המסקנה."
       ]},
       {h:"איך בונים את זה", p:[
         "§must have + V3 (בטוח שכן, על העבר)",
@@ -43,25 +43,25 @@ window.UNITS.push({
         "§must be / can't be + תיאור או ing (על עכשיו)"
       ]},
       {h:"ההפך: can't have", p:[
-        "״בטוח שלא״ הוא can't have או couldn't have: He can't have seen it. He was in London.",
-        "mustn't have לא משמש למסקנה בשלילה. mustn't פירושו ״אסור״."
+        "״בטוח שלא קרה״ הוא can't have או couldn't have: He can't have seen it. He was in London (לא ייתכן שהוא ראה את זה. הוא היה בלונדון).",
+        "היה הגיוני לומר mustn't have, אבל לא אומרים כך, כי mustn't פירושו ״אסור״. לכן ההפך של must have הוא can't have."
       ]},
       {h:"על עכשיו", p:[
-        "You must be tired (אתה בטח עייף). She must be working (היא בטח עובדת עכשיו).",
-        "That can't be true (זה לא יכול להיות נכון). You can't be serious! (אתה לא רציני!)"
+        "כשהמסקנה היא על עכשיו, אין have. אומרים must be ואחריו תיאור, או פועל עם ing: You must be tired (אתה בטח עייף). She must be working (היא בטח עובדת עכשיו).",
+        "גם כאן ההפך הוא can't: That can't be true (לא יכול להיות שזה נכון). You can't be serious! (אתה לא רציני!)"
       ]},
       {h:"must: חובה או מסקנה?", p:[
-        "חובה: You must wear a seatbelt.",
-        "מסקנה: You must be tired.",
-        "ההקשר מבהיר. must have + V3 הוא כמעט תמיד מסקנה."
+        "ל־must יש שתי משמעויות. הראשונה היא חובה: You must wear a seatbelt (חייבים לחגור חגורה).",
+        "השנייה היא מסקנה: You must be tired (אתה בטח עייף). גם בעברית אומרים ״אתה חייב להיות עייף״ בלי להתכוון לפקודה.",
+        "לפי ההקשר תדע באיזו משמעות מדובר. אם אחרי must בא have עם צורה שלישית, למשל must have left, זו כמעט תמיד מסקנה."
       ]},
       {h:"מהסימן למסקנה", p:[
-        "קודם אומרים מה רואים, ואז מסיקים: His car isn't here. He must have gone home.",
-        "The floor is wet. It must have rained. This is how you sound logical in a meeting."
+        "הדרך הטבעית היא שני משפטים: קודם מה רואים, ואז מה מסיקים. His car isn't here. He must have gone home (המכונית שלו לא כאן. הוא בטח הלך הביתה).",
+        "עוד דוגמה: The floor is wet. It must have rained (הרצפה רטובה. בטח ירד גשם). הסדר הזה, סימן ואחריו מסקנה, נשמע משכנע גם בישיבת עבודה."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית ״הוא בטח שכח״: ״בטח״ ועבר רגיל. לכן יוצא He must forgot.",
-        "באנגלית: He must have forgotten. אפשר גם He probably forgot, אבל זה פחות בטוח."
+        "בעברית ״הוא בטח שכח״ בנוי מ״בטח״ ומעבר רגיל. לכן הראש שם עבר רגיל מיד אחרי must, ויוצא He must forgot. חסר כאן have, וגם הצורה לא נכונה.",
+        "אומרים He must have forgotten. אפשר גם He probably forgot (הוא כנראה שכח), וזה קל יותר לבנייה, אבל נשמע פחות בטוח."
       ]}
     ],
     bridges: [
@@ -132,7 +132,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "might have + צורה שלישית = ״אולי…״ על העבר, כשלא בטוחים: She's late. She might have missed the bus."
+        "might have + הצורה השלישית הוא ״אולי…״ על משהו שכבר קרה. אין מספיק סימנים, ולכן רק מעלים אפשרות: She's late. She might have missed the bus (היא מאחרת. אולי היא פספסה את האוטובוס)."
       ]},
       {h:"איך בונים את זה", p:[
         "§might / may / could + have + V3 (אולי קרה)",
@@ -140,29 +140,29 @@ window.UNITS.push({
         "§might / could + be + … (אולי עכשיו)"
       ]},
       {h:"might, may, could", p:[
-        "כמעט אותה משמעות: אולי. may קצת רשמי יותר.",
-        "could have יש לו גם משמעות של ״היה יכול לקרות (ולא קרה)״: It could have been worse (היה מזל)."
+        "might, may ו־could מתחלפים כמעט בחופשיות, וכולם ״אולי״. may רשמי קצת יותר, ו־might הוא הנפוץ בדיבור.",
+        "ל־could have יש גם משמעות שנייה, ״היה יכול לקרות, ולמזלנו לא קרה״: It could have been worse (זה היה יכול להיות גרוע יותר)."
       ]},
       {h:"השלילה: זהירות", p:[
-        "might not have = אולי לא: He might not have seen it.",
-        "couldn't have = בטוח שלא, כמו can't have: He couldn't have seen it.",
-        "שתיהן נשמעות דומה, אבל ההבדל בביטחון גדול."
+        "might not have הוא ״אולי לא״: He might not have seen it (אולי הוא לא ראה את זה). אתה לא יודע.",
+        "couldn't have הוא ״בטוח שלא״: He couldn't have seen it (לא ייתכן שהוא ראה את זה). אתה בטוח, בדיוק כמו עם can't have.",
+        "שני המשפטים נראים כמעט זהים, אבל הראשון הוא ספק והשני הוא ביטחון מלא. אם תתבלבל ביניהם, השומע יבין שאתה בטוח במשהו שרק ניחשת."
       ]},
       {h:"סולם הביטחון", p:[
-        "must have (כמעט בטוח) · probably (כנראה) · might / may / could have (אולי) · might not have (אולי לא) · can't / couldn't have (בטוח שלא).",
-        "בישיבות עבודה הסולם הזה עוזר להגיד בדיוק כמה אתה בטוח, בלי להתחייב יותר מדי."
+        "מהבטוח ביותר ועד הבטוח שלא: must have (כמעט בטוח שכן), probably (כנראה), might / may / could have (אולי כן), might not have (אולי לא), can't / couldn't have (בטוח שלא).",
+        "בישיבת עבודה הסולם הזה עוזר לומר בדיוק כמה אתה בטוח. The server might have crashed לא מחייב אותך, ו־The server must have crashed כבר כן."
       ]},
       {h:"maybe או might", p:[
-        "Maybe he forgot = He might have forgotten. אותה משמעות.",
-        "maybe בא בתחילת המשפט, ואחריו משפט רגיל בעבר. אין maybe have."
+        "Maybe he forgot ו־He might have forgotten אומרים אותו דבר: ״אולי הוא שכח״.",
+        "ההבדל הוא במבנה. maybe בא בתחילת המשפט, ואחריו משפט רגיל לגמרי. might בא באמצע, אחרי מי שעושה. לא מערבבים אותם: אין He maybe have forgotten."
       ]},
       {h:"על עכשיו ועל העתיד", p:[
-        "She might be in a meeting (אולי היא בישיבה עכשיו).",
-        "It might rain later (אולי יירד גשם אחר כך)."
+        "על מה שקורה עכשיו אומרים might be, בלי have: She might be in a meeting (אולי היא בישיבה).",
+        "על העתיד אומרים might והפועל כמו במילון: It might rain later (אולי יירד גשם אחר כך)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "״אולי הוא שכח״ מתורגם ל־Maybe he forgot. זה נכון, אבל might have forgotten נשמע טבעי ומקצועי יותר כשמעלים השערות.",
-        "ויוצא גם He might forgot, בלי have."
+        "״אולי הוא שכח״ יוצא Maybe he forgot. זה נכון לגמרי ואפשר להמשיך לומר את זה. הכלי הזה נותן לך דרך נוספת, שנשמעת שקולה יותר: He might have forgotten.",
+        "הטעות הנפוצה היא לשים עבר רגיל מיד אחרי might: He might forgot. כשמדברים על העבר, אחרי might באים תמיד have והצורה השלישית: might have forgotten."
       ]}
     ],
     bridges: [
@@ -247,7 +247,7 @@ window.UNITS.push({
     {t:"mh", s:"You must ___ tired after the flight.", o:["be","are","to be"], y:"התשובה: be. מסקנה על עכשיו: must be. אחרי must בא בסיס בלי to, ולכן לא are ולא to be. must have = ״בטח״, מסקנה לפי סימנים."},
     {t:"mh", s:"It must have ___ last night.", o:["rained","rain","rains"], y:"התשובה: rained. must have + צורה שלישית, על העבר (last night). rain ו־rains לא באים אחרי have."},
     {t:"mh", s:"It must have ___ a hard decision.", o:["been","be","was"], y:"התשובה: been. אחרי have באה הצורה השלישית של be: been. be ו־was לא באים אחרי have. must have = ״בטח״, מסקנה לפי סימנים."},
-    {t:"mh", s:"That ___ be right. Let me check again.", o:["can't","mustn't","don't"], y:"התשובה: can't. ״זה לא יכול להיות נכון״: can't be. mustn't be פירושו ״אסור שיהיה״, ו־don't be הוא ציווי."},
+    {t:"mh", s:"That ___ be right. Let me check again.", o:["can't","mustn't","don't"], y:"התשובה: can't. ״זה לא יכול להיות נכון״: can't be. mustn't be פירושו ״אסור שיהיה״, ו־don't be הוא פקודה (״אל תהיה״)."},
     {t:"mh", s:"Someone must have ___ my pen.", o:["taken","took","take"], y:"התשובה: taken. אחרי have באה הצורה השלישית של take: taken. took היא הצורה השנייה, ו־take הבסיס."},
     {t:"mgh", s:"She might have ___ the bus.", o:["missed","miss","missing"], y:"התשובה: missed. אחרי might have באה הצורה השלישית. miss היא צורת המילון, ו־missing היא הצורה עם ing. שתיהן לא באות אחרי have. המשמעות: אולי היא פספסה את האוטובוס."},
     {t:"mgh", s:"He might ___ have seen the message.", o:["not","don't","no"], y:"התשובה: not. ״אולי הוא לא ראה״ הוא might not have seen. might לא צריך את don't, כי הוא מקבל not בעצמו. no בא רק לפני שם (no message), ולא בתוך הפועל."},

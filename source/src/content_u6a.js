@@ -39,31 +39,31 @@ window.UNITS.push({
         "לכלים האלה יש שמות קבועים באנגלית, ואפשר להשתמש בהם בכל נאום: בכנס, בפיץ׳, בישיבת הנהלה ואפילו בהודעה חשובה לצוות."
       ]},
       {h:"Imagine: תמונה בראש", p:[
-        "Imagine a classroom where every child gets feedback in real time.",
-        "אחרי Imagine בא שם ותיאור, ולא משפט שלם עם that. Imagine a world where… חזק יותר מ־Imagine that you are in a world…",
-        "גרסה קצרה: Picture this: it's Monday morning, and…"
+        "Imagine a classroom where every child gets feedback in real time (דמיינו כיתה שבה כל ילד מקבל משוב בזמן אמת).",
+        "אחרי Imagine עדיף לשים מיד את התמונה עצמה: a classroom, a world, a morning. Imagine that you are in a world… נכון, אבל המילים הראשונות שלו לא מראות שום דבר.",
+        "גרסה קצרה: Picture this: it's Monday morning, and… (תארו לעצמכם: יום שני בבוקר, ו…)."
       ]},
       {h:"שאלה רטורית", p:[
-        "What if every teacher had an assistant? How many of us have sat in a meeting that should have been an email?",
+        "What if every teacher had an assistant? (מה אם לכל מורה היה עוזר?) How many of us have sat in a meeting that should have been an email? (כמה מאיתנו ישבו בישיבה שהייתה צריכה להיות מייל?)",
         "על שאלה רטורית לא מחכים לתשובה. עוצרים שנייה, נותנים לקהל לענות בראש, וממשיכים."
       ]},
       {h:"שלשה וניגוד", p:[
-        "שלשה (rule of three): שלושה דברים ברצף, והאחרון הכי חשוב: It's faster, it's cheaper, and it's fairer.",
-        "ניגוד: not X, but Y. It's not about technology, it's about people. The question isn't whether we can, it's whether we should.",
+        "שלושה דברים ברצף נשמעים שלמים, ונזכרים בקלות. שמים את החשוב ביותר בסוף: It's faster, it's cheaper, and it's fairer (זה מהיר יותר, זול יותר והוגן יותר).",
+        "ניגוד: קודם מה שזה לא, ואז מה שזה כן. It's not about technology, it's about people (זה לא עניין של טכנולוגיה, אלא של אנשים). The question isn't whether we can, it's whether we should (השאלה היא לא אם אנחנו יכולים, אלא אם כדאי).",
         "הניגוד מתקן את מה שהקהל חושב, ושם את המסר שלך בסוף, בזרקור."
       ]},
       {h:"לדבר אל הקהל, ולקרוא לפעולה", p:[
-        "you ו־we במקום people ו־they: You've all seen this. We all know this feeling.",
-        "סיום עם קריאה לפעולה: It's time to… / Let's… / I invite you to…",
-        "אחרי It's time בא to + פועל: It's time to act, ולא It's time that we will act."
+        "מדברים אל הקהל עם you ו־we, ולא על people באופן כללי: You've all seen this (כולכם ראיתם את זה). We all know this feeling (כולנו מכירים את ההרגשה הזאת).",
+        "מסיימים בבקשה לעשות משהו: It's time to… (הגיע הזמן ל…). Let's… (בואו נ…). I invite you to… (אני מזמין אתכם ל…).",
+        "אחרי It's time בא to והפועל כמו במילון: It's time to act (הגיע הזמן לפעול). לא It's time that we will act."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית מקצועית נוטים להסביר הכול בפירוט ובהיגיון, והרטוריקה נשמעת לפעמים ״אמריקאית מדי״. אבל באנגלית, על במה, היא הדרך המקובלת להחזיק קהל.",
-        "וגם: ״תדמיינו ש…״ יוצא Imagine that you…, שזה נכון, אבל חלש. Imagine a… עם תמונה קונקרטית נשמע כמו נואם."
+        "״תדמיינו שאתם…״ יוצא Imagine that you…. זה נכון, אבל חלש. נסה לפתוח ב־Imagine a… ולתת מיד תמונה שאפשר לראות."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "Our product improves learning outcomes: מידע. הקהל מהנהן ושוכח.",
-        "Imagine a classroom where no child is left behind. That's not a dream. It's what we saw in forty schools this year: תמונה, ניגוד ומספר. הקהל זוכר."
+        "Our product improves learning outcomes (המוצר שלנו משפר תוצאות למידה): זה מידע. הקהל מהנהן ושוכח.",
+        "Imagine a classroom where no child is left behind. That's not a dream. It's what we saw in forty schools this year (דמיינו כיתה שבה אף ילד לא נשאר מאחור. זה לא חלום. זה מה שראינו השנה בארבעים בתי ספר): תמונה, ניגוד ומספר. את זה הקהל זוכר."
       ]}
     ],
     bridges: [
@@ -139,29 +139,29 @@ window.UNITS.push({
         "באנגלית יש ביטויים קבועים שמציגים ראיה. הם אומרים לקהל: ״עכשיו בא משהו שאפשר לבדוק״."
       ]},
       {h:"להציג מקור", p:[
-        "According to the World Bank, … / A recent study found that… / Research shows that… / Data from forty schools suggests that…",
-        "research היא מילה שלא סופרים: Research shows, ולא Researches show. רוצים לספור? Two studies show…"
+        "According to the World Bank, … (לפי הבנק העולמי…). A recent study found that… (מחקר שנערך לאחרונה מצא ש…). Research shows that… (מחקרים מראים ש…). Data from forty schools suggests that… (נתונים מארבעים בתי ספר מרמזים ש…).",
+        "research היא מילה שלא סופרים, ולכן אין לה רבים: Research shows, ולא Researches show. אם רוצים לומר כמה מחקרים, אומרים studies: Two studies show…"
       ]},
       {h:"מספרים שמרגישים", p:[
-        "one in five students (אחד מכל חמישה), three out of four teachers (שלושה מתוך ארבעה), half of all parents.",
-        "That's the equivalent of a full school day every week. That's more than the population of Tel Aviv.",
-        "To put this in perspective, … : לוקחים מספר מופשט והופכים אותו למשהו שאפשר לדמיין."
+        "one in five students (אחד מכל חמישה תלמידים) קל יותר לדמיין מ־20%. כך גם three out of four teachers (שלושה מכל ארבעה מורים) ו־half of all parents (חצי מההורים).",
+        "אפשר גם להשוות לדבר מוכר: That's the equivalent of a full school day every week (זה שווה ערך ליום לימודים שלם בכל שבוע). That's more than the population of Tel Aviv (זה יותר מאוכלוסיית תל אביב).",
+        "To put this in perspective, … הוא ״כדי להבין את הגודל…״. הוא מכריז שההשוואה מגיעה, ולכן שמים אותו מיד אחרי המספר הגדול."
       ]},
       {h:"דוגמה", p:[
-        "For example, … / For instance, … בתחילת המשפט, עם פסיק.",
-        "Take Dana, for example. She… : דוגמה של אדם אחד, עם שם, משכנעת יותר מעוד מספר."
+        "For example ו־For instance הם שניהם ״לדוגמה״, ואחריהם פסיק: For example, some schools start later (לדוגמה, יש בתי ספר שמתחילים מאוחר יותר).",
+        "Take Dana, for example (קחו למשל את דנה). אדם אחד עם שם משכנע יותר מעוד מספר, כי הקהל יכול לדמיין אותו."
       ]},
       {h:"חיזוק", p:[
-        "In fact, … : מחזק את מה שנאמר, ומוסיף משהו מפתיע יותר. Many teachers use it. In fact, some use it every day.",
-        "What's more, … / On top of that, … : ועוד יותר מזה.",
-        "In fact בא לחזק, לא לתקן מישהו. לתיקון: Actually, …"
+        "In fact, … הוא ״ולמעשה…״, ואחריו בא משהו חזק יותר ממה שנאמר: Many teachers use it. In fact, some use it every day (הרבה מורים משתמשים בזה. למעשה, חלקם משתמשים בזה כל יום).",
+        "What's more, … ו־On top of that, … הם ״ויותר מזה…״. הם מוסיפים עוד סיבה לאותו כיוון.",
+        "In fact לרוב מחזק. כדי לתקן בעדינות משהו שמישהו אמר, מתאים יותר Actually, … (בעצם…)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "״אחד מכל חמישה״ מתורגם ל־one from five. באנגלית: one in five, או one out of five.",
-        "וגם: ״מחקרים מראים״ מתורגם ל־researches show. research לא בא ברבים: Research shows, או Studies show."
+        "״אחד מכל חמישה״ יוצא one from five, כי ״מ״ נראית כמו from. באנגלית אומרים one in five, או one out of five.",
+        "״מחקרים מראים״ יוצא researches show, כי בעברית זה ברבים. באנגלית: Research shows, או Studies show."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "שלושה מספרים ברצף בלי הסבר: הקהל מתנתק.",
+        "שלושה מספרים ברצף, בלי הסבר ובלי דוגמה: הקהל מתנתק ולא זוכר אף אחד מהם.",
         "מספר אחד, בפרופורציה, ואחריו אדם אחד עם שם: הקהל מקשיב, מאמין וזוכר."
       ]}
     ],
@@ -225,11 +225,11 @@ window.UNITS.push({
     {t:"prs", h:"מה אם לכל מורה היה עוזר?", w:"What if every teacher will have an assistant?", o:["What if every teacher had an assistant?","What if every teacher will have an assistant?","What if every teachers had an assistant?"],
      y:"What if + עבר (had): שאלה של דמיון, כמו בתנאי הדמיוני. will לא בא אחרי if. every בא עם יחיד: every teacher, ולא every teachers. אפשר גם What if every teacher has…? בהווה, כשזה אפשרות ממשית."},
     {t:"prs", h:"כמה מאיתנו ישבו בישיבה מיותרת?", w:"How much from us sat in a pointless meeting?", o:["How many of us have sat in a pointless meeting?","How much from us sat in a pointless meeting?","How many from us have sat in a pointless meeting?"],
-     y:"״כמה מאיתנו״: How many of us, עם many (אנשים סופרים) ועם of. from הוא תרגום של ״מ־״ העברית. have sat בהווה מושלם, כי זה ניסיון בחיים עד עכשיו. זו שאלה רטורית: לא מחכים לתשובה."},
+     y:"״כמה מאיתנו״: How many of us, עם many (אנשים סופרים) ועם of. from הוא תרגום של ״מ־״ העברית. אומרים have sat, כי זה ניסיון בחיים עד עכשיו. זו שאלה רטורית: לא מחכים לתשובה."},
     {t:"prs", h:"זה פשוט, זה זול, וזה עובד.", w:"It's simple and it's cheap and it's work.", o:["It's simple, it's cheap, and it works.","It's simple and it's cheap and it's work.","It's simple, cheap, and it's working good."],
-     y:"שלשה: שלושה חלקים בקצב אחיד, עם פסיקים ו־and רק לפני האחרון. it works עם s, כי it הוא אחד, ו־work כאן פועל. it's work פירושו ״זו עבודה״. working good שגוי: good הוא תיאור, ותואר הפועל הוא well."},
+     y:"שלשה: שלושה חלקים בקצב אחיד, עם פסיקים ו־and רק לפני האחרון. it works עם s, כי it הוא אחד, ו־work כאן פועל. it's work פירושו ״זו עבודה״. working good שגוי: good מתאר דבר, ואת הפעולה מתארים עם well."},
     {t:"evd", h:"אחד מכל חמישה תלמידים מרגיש בודד.", w:"One from five students feel lonely.", o:["One in five students feels lonely.","One from five students feel lonely.","One of five student feels lonely."],
-     y:"״אחד מכל חמישה״: one in five (או one out of five). from הוא תרגום מילולי של ״מ־״. הנושא הוא one, ולכן הפועל ביחיד: feels. ו־students ברבים, כי מדובר בחמישה תלמידים. one of five מתאים לקבוצה מסוימת של חמישה."},
+     y:"״אחד מכל חמישה״: one in five (או one out of five). from הוא תרגום מילולי של ״מ־״. מדברים על one (אחד), ולכן feels עם s. ו־students ברבים, כי מדובר בחמישה תלמידים. one of five מתאים לקבוצה מסוימת של חמישה."},
     {t:"evd", h:"מחקרים מראים שזה עובד.", w:"Researches show that it works.", o:["Research shows that it works.","Researches show that it works.","The researches are showing that it works."],
      y:"research היא מילה שלא סופרים, כמו information, ולכן אין לה s, והפועל ביחיד: Research shows. רוצים רבים? Studies show. הווה מתמשך (are showing) לא מתאים כאן: זו קביעה כללית."},
     {t:"evd", h:"שלושה מתוך ארבעה מורים השתמשו בזה.", w:"Three from four teachers used it.", o:["Three out of four teachers used it.","Three from four teachers used it.","Three of four teacher used it."],

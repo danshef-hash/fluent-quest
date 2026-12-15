@@ -43,8 +43,8 @@ window.UNITS.push({
       ]},
       {h:"שאלה ושלילה: can עושה הכול לבד", p:[
         "ב־can לא צריך את do. הוא עושה את שתי העבודות לבד: בשאלה הוא עובר קדימה (You can swim ← Can you swim?), ובשלילה הוא מקבל not (can't). הצורה המלאה cannot נכתבת במילה אחת.",
-        "בלי do: Do you can? ו־I don't can שגויים.",
-        "תשובה קצרה: Yes, I can. No, I can't. Yes, she can."
+        "can קופץ ושולל לבדו, בלי do. לכן Do you can? ו־I don't can שגויים. אומרים Can you? ו־I can't.",
+        "תשובה קצרה: Yes, I can (כן, אני יכול). No, I can't (לא, אני לא יכול). לא Yes, I do, כי השאלה נפתחה ב־Can."
       ]},
       {h:"״יודע ל…״", p:[
         "בעברית ״אני יודע לשחות״, עם ״יודע״. באנגלית: I can swim. I know to swim שגוי.",
@@ -52,8 +52,8 @@ window.UNITS.push({
         "״לא מוצא״, ״לא שומע״, ״לא מבין״ (ברגע מסוים) הם הרבה פעמים can't: I can't find my keys. I can't hear you."
       ]},
       {h:"could: can בעבר", p:[
-        "I could swim when I was five (ידעתי לשחות). I couldn't sleep last night (לא הצלחתי לישון). We couldn't find parking.",
-        "I didn't can שגוי: could כבר אומר עבר."
+        "I could swim when I was five (ידעתי לשחות). I couldn't sleep last night (לא הצלחתי לישון). We couldn't find parking (לא מצאנו חניה).",
+        "I didn't can שגוי, כי could כבר אומר עבר. ״לא יכולתי״ הוא I couldn't."
       ]},
       {h:"איך זה נשמע", p:[
         "בחיוב, can נבלע ונשמע ״קְן״ חלש: I can GO. בשלילה, can't חזק ומודגש, ״קֶנְט״: I CAN'T go. לפעמים ה־t כמעט לא נשמע, ולכן ההבדל הוא בעיקר בהדגשה.",
@@ -61,11 +61,11 @@ window.UNITS.push({
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ״יכול״ מתנהג כמו פועל רגיל (יכול, יכולה, יכולים), ולכן יוצא She cans, Do you can, ו־I can to, כמו ״יכול ל…״.",
-        "ו״יודע ל…״ מתורגם ל־know to, שלא קיים כך באנגלית."
+        "״יודע לשחות״ יוצא I know to swim, אבל באנגלית יכולת אומרים עם can: I can swim."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "I can to swim: מובן, שבור.",
-        "Do you can cook?: נשמע כמו טעות ברורה.",
+        "I can to swim: השומע יבין, אבל to מיותר. אומרים I can swim.",
+        "Do you can cook?: נשמע כמו טעות ברורה, כי יש כאן שני קרונות. אומרים Can you cook?",
         "I no can come: נשמע כמו אנגלית של תייר מאוד מתחיל."
       ]}
     ],
@@ -145,25 +145,25 @@ window.UNITS.push({
       ]},
       {h:"could: יותר מנומס", p:[
         "Could you…? נשמע רך ומנומס יותר מ־Can you…?. עם זרים, בעבודה ובשירות: could. עם חברים: can מספיק.",
-        "please בסוף הבקשה, או אחרי you: Could you please send me the file?",
-        "כאן could לא אומר עבר. הוא פשוט צורה מנומסת."
+        "please (בבקשה) בא בסוף, או מיד אחרי you: Can I have some water, please? Could you please send me the file?",
+        "could הוא בדרך כלל ״יכול היה״, אבל בבקשה הוא לא עבר. Could you help me? הוא ״תוכל לעזור לי?״, עכשיו, ורק מנומס יותר מ־Can you."
       ]},
       {h:"״אפשר לקבל…?״", p:[
         "בבית קפה, במסעדה ובחנות: Can I have a coffee, please? או Could I have…?. באמריקאית שומעים הרבה גם Can I get…?.",
         "I want a coffee נשמע חד, ו־Give me a coffee נשמע כמו פקודה, גם אם לא התכוונת לכך. ההבדל בין מנומס לגס הוא כאן רק במילים, לא בטון."
       ]},
       {h:"תשובות", p:[
-        "כן: Sure. Of course. No problem. Go ahead (בבקשה, תעשה).",
-        "לא: Sorry, I can't. I'm afraid not. Sorry, you can't (park) here.",
-        "על Could you…? לא עונים Yes, I could. אומרים Sure או Of course."
+        "להסכים: Sure (בטח). Of course (כמובן). No problem (אין בעיה). Go ahead (בבקשה, תעשה את זה).",
+        "לסרב: Sorry, I can't (מצטער, אני לא יכול). I'm afraid not (לצערי לא). Sorry, you can't park here (מצטער, אסור לחנות פה).",
+        "על Could you…? לא עונים Yes, I could, כי זה נשמע כמו ״כן, הייתי יכול…״ ואז מחכים ל״אבל״. אומרים Sure, או Of course."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ״אפשר…?״ בלי מי שעושה. באנגלית חייבים להגיד מי: Can I…? (אני), Can you…? (אתה). לכן יוצא Possible to sit here? או Can sit here?.",
         "ובנוסף, בעברית בקשה ישירה (״תן לי קפה״) נשמעת רגילה. באנגלית היא נשמעת גסה, ולכן חשוב להכיר את הצורות המנומסות."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "Give me a coffee: נשמע כמו פקודה, גס.",
-        "Possible to sit here?: מובן, שבור.",
+        "Give me a coffee: נשמע כמו פקודה, ולכן גס. אומרים Can I have a coffee, please?",
+        "Possible to sit here?: השומע יבין, אבל המשפט שבור. אומרים Can I sit here?",
         "Can you help you?: מבלבל. מוכר שמציע עזרה אומר Can I help you?."
       ]}
     ],

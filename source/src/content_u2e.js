@@ -58,7 +58,7 @@ window.UNITS.push({
       {h:"no ו־not any: אין בכלל", p:[
         "There isn't any milk = There's no milk. שתיהן נכונות. no בא עם פועל חיובי, ו־any בא עם not.",
         "באנגלית אין שלילה כפולה: I don't have no time שגוי. אומרים I don't have any time, או I have no time.",
-        "תשובה קצרה: How many? None (אף אחד, כלום)."
+        "על ״כמה?״ אפשר לענות במילה אחת, None, כלומר ״אף אחד״ או ״כלום״: How many tickets are left? None (כמה כרטיסים נשארו? אף אחד)."
       ]},
       {h:"something, anyone, nothing", p:[
         "some, any, no מתחברים ל־thing (דבר), one או body (אדם), ו־where (מקום).",
@@ -149,8 +149,8 @@ window.UNITS.push({
         "כדי לבחור את המילה הנכונה שואלים שאלה אחת: אפשר לספור את זה?"
       ]},
       {h:"סופרים או לא סופרים", p:[
-        "סופרים (ברבים): many people, many friends, a few minutes, How many chairs?",
-        "לא סופרים (ביחיד): much time, much money, a little water, How much sugar?",
+        "many לדברים שסופרים, תמיד ברבים: many people (הרבה אנשים), many friends (הרבה חברים). גם a few: a few minutes (כמה דקות). בשאלה: How many chairs? (כמה כיסאות?)",
+        "much לדברים שלא סופרים, בלי s בסוף: much time (הרבה זמן), much money (הרבה כסף). גם a little: a little water (קצת מים). בשאלה: How much sugar? (כמה סוכר?)",
         "מחיר תמיד עם much: How much is it? או How much does it cost? אמנם סופרים שקלים, אבל המילה money עצמה לא נספרת."
       ]},
       {h:"איך בונים את זה", p:[
@@ -166,24 +166,24 @@ window.UNITS.push({
         "a lot לבד, בלי שם, בא בסוף המשפט: I like it a lot. Thanks a lot."
       ]},
       {h:"a few ו־a little", p:[
-        "a few + רבים: a few days, a few friends (כמה, מעט, אבל יש).",
-        "a little + יחיד: a little sugar, a little time (קצת, אבל יש).",
+        "a few הוא ״כמה״, לדברים שסופרים: a few days (כמה ימים), a few friends (כמה חברים). זה לא הרבה, אבל יש.",
+        "a little הוא ״קצת״, לדברים שלא סופרים: a little sugar (קצת סוכר), a little time (קצת זמן). גם כאן: מעט, אבל יש.",
         "בלי a המשמעות שלילית: few people came (באו מעט מדי, כמעט אף אחד). We have little time (כמעט אין לנו זמן)."
       ]},
       {h:"too ו־enough", p:[
-        "too much או too many + שם: too much sugar, too many people (יותר מדי).",
-        "too + תיאור: too expensive, too late, too hot. לא too much expensive.",
-        "enough + שם: enough time, enough chairs. תיאור + enough: big enough, old enough. לא enough big.",
-        "בשלילה: It's not warm enough (לא מספיק חם). We don't have enough money."
+        "״יותר מדי״ לפני דבר: too much למה שלא סופרים, too much sugar (יותר מדי סוכר). too many למה שסופרים, too many people (יותר מדי אנשים).",
+        "לפני תיאור מספיק too: too expensive (יקר מדי), too late (מאוחר מדי), too hot (חם מדי). לא too much expensive.",
+        "enough (״מספיק״) בא לפני דבר: enough time (מספיק זמן), enough chairs (מספיק כיסאות). אחרי תיאור הוא בא בסוף: big enough (מספיק גדול), old enough (מספיק מבוגר). לא enough big.",
+        "בשלילה: It's not warm enough (לא מספיק חם). We don't have enough money (אין לנו מספיק כסף)."
       ]},
       {h:"very או too?", p:[
-        "very expensive = יקר מאוד, ואולי בכל זאת קונים.",
-        "too expensive = יקר מדי: יש בעיה, ולא קונים.",
-        "too בסוף משפט הוא מילה אחרת לגמרי: ״גם״ (Me too)."
+        "very expensive הוא ״יקר מאוד״. זה רק אומר כמה, ואולי נקנה בכל זאת.",
+        "too expensive הוא ״יקר מדי״. יש כאן בעיה, ולכן לא נקנה.",
+        "too בסוף משפט הוא מילה אחרת לגמרי, ״גם״: Me too (גם אני). I like it too (גם אני אוהב את זה)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ״הרבה״ אחד לכל דבר, ולכן יוצא much people, ו־a lot people בלי of.",
-        "״כמה״ אחד לכל דבר, ולכן How much people.",
+        "בעברית יש ״כמה״ אחד לכל דבר, ולכן יוצא How much people. אנשים סופרים, ולכן How many people.",
         "״יותר מדי יקר״ הופך ל־too much expensive, ו״מספיק גדול״ ל־enough big."
       ]}
     ],
