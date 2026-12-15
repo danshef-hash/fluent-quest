@@ -24,41 +24,43 @@ window.UNITS.push({
     hint: ["סדר קבוע: מי + פועל + מה (I drink coffee).","באנגלית תמיד יש מי: I, you, we, they. לא מתחילים בפועל.","אחרי I, you, we, they הפועל כמו במילון, בלי am ובלי שינוי.","מקום וזמן בסוף: I work in Tel Aviv. I run every day."],
     dis: ["am","is","the","to"],
     chunks: [
-      {e:"I like …", h:"אני אוהב …"},
-      {e:"I want …", h:"אני רוצה …"},
-      {e:"I need …", h:"אני צריך …"},
-      {e:"I have …", h:"יש לי …"},
-      {e:"I live in …", h:"אני גר ב…"},
-      {e:"I work in …", h:"אני עובד ב…"},
-      {e:"We love …", h:"אנחנו אוהבים …"},
-      {e:"I speak …", h:"אני מדבר …"}
+      {e:"I like …", h:"אני אוהב …", n:"אחרי like אפשר לשים כל דבר: I like coffee. I like my job."},
+      {e:"I want …", h:"אני רוצה …", n:"נכון, אבל ישיר. כשמבקשים ממישהו, מנומס יותר לומר I'd like…, ותלמד את זה בהמשך."},
+      {e:"I need …", h:"אני צריך …", n:"need חזק יותר מ־want: לא רק רוצה, אלא חייב את זה. I need help."},
+      {e:"I have …", h:"יש לי …", n:"״יש לי״ הוא פועל אחד באנגלית: have. I have a car."},
+      {e:"I live in …", h:"אני גר ב…", n:"in לפני עיר או מדינה: I live in Haifa. I live in Israel."},
+      {e:"I work in …", h:"אני עובד ב…", n:"in לפני עיר. לפני שם של מקום עבודה אומרים בדרך כלל at: I work at a school."},
+      {e:"We love …", h:"אנחנו אוהבים …", n:"love חזק יותר מ־like: ממש אוהבים, מתים על זה."},
+      {e:"I speak …", h:"אני מדבר …", n:"שמות של שפות באות גדולה: I speak Hebrew. I speak English."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "המשפט הכי בסיסי באנגלית בנוי משלושה חלקים: מי, מה עושה, ומה. I drink coffee: אני (מי), שותה (מה עושה), קפה (מה).",
+        "המשפט הכי בסיסי באנגלית בנוי משלושה חלקים, תמיד באותו סדר: מי (האדם שעושה), מה עושה (הפועל), ומה (הדבר). בדוגמה I drink coffee יש I (אני), drink (שותה) ו־coffee (קפה).",
         "אם תדע לבנות את המשפט הזה, אתה כבר יכול להגיד מאות דברים: I like music. I want water. I need help."
       ]},
       {h:"איך בונים", p:[
         "§מי: I, you, we, they",
         "§מה עושה: drink, like, want, need, live, work",
         "§מה: coffee, music, water, help",
-        "I + like + music = I like music."
+        "עכשיו מחברים, משמאל לימין: I + like + music נותן I like music. אפשר להחליף כל חלק לבד: We like music. We need water. We need help. כל החלפה היא משפט חדש."
       ]},
       {h:"תמיד יש מי", p:[
         "בעברית אפשר להגיד ״שותה קפה״ או ״רוצה מים״, בלי ״אני״. באנגלית אי אפשר: חייבים I.",
-        "I want water. ולא Want water."
+        "לכן ״רוצה מים״ הוא I want water, ולא Want water. גם כשברור שמדובר בך, ה־I נשאר."
       ]},
       {h:"הפועל כמו במילון", p:[
         "אחרי I, you, we ו־they, הפועל נשאר בדיוק כמו במילון: I drink, you drink, we drink, they drink.",
-        "לא מוסיפים am או is לפני פועל: I drink, ולא I am drink."
+        "לא מוסיפים am, is או are לפני פועל: I drink, ולא I am drink. המילים האלה באות כשאין פועל אחר במשפט, למשל I am tired (אני עייף).",
+        "עם he, she ו־it הפועל מקבל s בסוף (She drinks). זה השינוי היחיד, ותלמד אותו בעולם 1. בינתיים עובדים עם I, you, we, they."
       ]},
       {h:"מקום וזמן בסוף", p:[
         "I work in Tel Aviv. (מקום בסוף)",
         "I drink coffee every morning. (זמן בסוף)",
-        "לא I in Tel Aviv work. הסדר נשאר: מי, פועל, מה, ואז איפה ומתי."
+        "הסדר תמיד נשאר: מי, פועל, מה, ורק אז איפה ומתי. לכן I in Tel Aviv work שגוי: המקום נכנס באמצע, לפני הפועל.",
+        "יש גם מקום וגם זמן? קודם איפה, ואחר כך מתי: I work in Tel Aviv every day."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית ״אני שותה״, ו״שותה״ נשמע כמו תיאור. לכן מתפתים להגיד I am drink. באנגלית drink הוא פועל, והוא מספיק לבד.",
+        "בעברית ״אני שותה״ נשמע כמו ״אני עייף״: ״אני״ ועוד מילה אחת. לכן הראש בונה את שניהם אותו דבר, ויוצא I am drink. באנגלית אלה שני מבנים: drink הוא פועל, והוא מספיק לבד. tired הוא תיאור, והוא צריך am.",
         "וגם: בעברית אפשר לוותר על ״אני״. באנגלית המשפט בלי I נשמע כמו פקודה (Drink coffee! = תשתה קפה!)."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
@@ -67,18 +69,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אני שותה קפה", e:"I drink coffee.", n:"בלי am"},
-      {h:"אני גר בחיפה", e:"I live in Haifa.", n:"מקום בסוף"},
-      {h:"אנחנו אוהבים מוזיקה", e:"We like music.", n:"We + פועל"},
-      {h:"אני רוצה מים", e:"I want water.", n:"תמיד I"},
-      {h:"אני עובד בתל אביב", e:"I work in Tel Aviv.", n:"מקום בסוף"},
-      {h:"הם מדברים עברית", e:"They speak Hebrew.", n:"They + פועל"}
+      {h:"אני שותה קפה", e:"I drink coffee.", n:"drink הוא כבר הפועל של המשפט, ולכן לא מוסיפים לפניו am."},
+      {h:"אני גר בחיפה", e:"I live in Haifa.", n:"קודם מי ומה עושה (I live), והמקום בא בסוף, עם in לפני שם של עיר."},
+      {h:"אנחנו אוהבים מוזיקה", e:"We like music.", n:"אחרי We הפועל נשאר כמו במילון: like, בלי s ובלי are."},
+      {h:"אני רוצה מים", e:"I want water.", n:"בעברית אפשר לומר רק ״רוצה מים״. באנגלית חייבים להתחיל במי: I."},
+      {h:"אני עובד בתל אביב", e:"I work in Tel Aviv.", n:"אותו סדר: I work, ורק אחר כך המקום, in Tel Aviv."},
+      {h:"הם מדברים עברית", e:"They speak Hebrew.", n:"אחרי They הפועל נשאר כמו במילון: speak. שמות של שפות נכתבים באות גדולה: Hebrew."}
     ],
     pairs: [
-      {a:["I am drink coffee.","(שגוי)"], b:["I drink coffee.","אני שותה קפה."], w:"drink הוא פועל. הוא לא צריך am."},
-      {a:["Want water.","תרצה מים. (נשמע כמו פקודה)"], b:["I want water.","אני רוצה מים."], w:"באנגלית תמיד אומרים מי: I."},
-      {a:["I in Tel Aviv work.","(סדר שגוי)"], b:["I work in Tel Aviv.","אני עובד בתל אביב."], w:"קודם מי ומה עושה, ואז איפה."},
-      {a:["I like very much music.","(סדר שגוי)"], b:["I like music very much.","אני מאוד אוהב מוזיקה."], w:"very much בא בסוף המשפט, ולא באמצע."}
+      {a:["I am drink coffee.","(שגוי)"], b:["I drink coffee.","אני שותה קפה."], w:"am בא רק כשאין פועל אחר במשפט (I am tired). כאן יש פועל, drink, ולכן am מיותר."},
+      {a:["Want water.","תרצה מים. (נשמע כמו פקודה)"], b:["I want water.","אני רוצה מים."], w:"בלי I המשפט מתחיל בפועל, וכך נשמעת פקודה באנגלית. I בהתחלה הופך אותו לאמירה על עצמך."},
+      {a:["I in Tel Aviv work.","(סדר שגוי)"], b:["I work in Tel Aviv.","אני עובד בתל אביב."], w:"המקום לא נכנס בין מי לבין הפועל. קודם אומרים מי ומה הוא עושה (I work), ורק אז איפה (in Tel Aviv)."},
+      {a:["I like very much music.","(סדר שגוי)"], b:["I like music very much.","אני מאוד אוהב מוזיקה."], w:"הפועל (like) והדבר (music) תמיד צמודים זה לזה. very much מחכה לסוף המשפט."}
     ],
     examples: [
       {e:"I drink coffee.", h:"אני שותה קפה.", c:"food"},
@@ -124,43 +126,43 @@ window.UNITS.push({
     hint: ["התיאור בא לפני השם: a big house (בעברית הפוך: בית גדול).","או אחרי is: The house is big.","התיאור לא משתנה: a big house, two big houses (בלי s בתיאור).","a לפני צליל של עיצור (a big car), an לפני צליל של תנועה (an old car)."],
     dis: ["is","bigs","the","very"],
     chunks: [
-      {e:"a big house", h:"בית גדול"},
+      {e:"a big house", h:"בית גדול", n:"קודם big ואחריו house, הפוך מעברית."},
       {e:"a good friend", h:"חבר טוב"},
-      {e:"a nice day", h:"יום נעים"},
-      {e:"an old car", h:"מכונית ישנה"},
+      {e:"a nice day", h:"יום נעים", n:"אומרים גם כברכה: Have a nice day!"},
+      {e:"an old car", h:"מכונית ישנה", n:"an, כי old מתחילה בצליל של תנועה."},
       {e:"a new phone", h:"טלפון חדש"},
-      {e:"It's big.", h:"זה גדול."},
-      {e:"The food is good.", h:"האוכל טוב."},
-      {e:"I'm happy.", h:"אני שמח."}
+      {e:"It's big.", h:"זה גדול.", n:"It's הוא קיצור של It is. אחריו תיאור, בלי a."},
+      {e:"The food is good.", h:"האוכל טוב.", n:"the, כי מדובר באוכל מסוים: זה שאנחנו אוכלים עכשיו."},
+      {e:"I'm happy.", h:"אני שמח.", n:"I'm הוא קיצור של I am. אחריו אפשר לשים כל הרגשה: I'm tired. I'm hungry."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "תיאור (big, small, good, new) אומר איך משהו נראה או איך הוא. באנגלית יש לו שני מקומות: לפני השם, או אחרי is.",
-        "a big house = בית גדול. The house is big = הבית גדול."
+        "תיאור הוא מילה שאומרת איך משהו: big (גדול), small (קטן), good (טוב), new (חדש). באנגלית יש לו שני מקומות: לפני הדבר שמתארים (a big house), או אחרי is (The house is big).",
+        "שים לב להבדל: a big house פירושו ״בית גדול״, וזה עוד לא משפט שלם. The house is big פירושו ״הבית גדול״, וזה כן משפט."
       ]},
       {h:"לפני השם", p:[
         "§a / an",
         "§התיאור: big, good, new, old",
-        "§השם: house, friend, phone, car",
-        "a + big + house = a big house. בעברית הסדר הפוך: ״בית גדול״."
+        "§שם הדבר: house, friend, phone, car",
+        "מחברים משמאל לימין: a + big + house נותן a big house. בעברית הסדר הפוך: קודם ״בית״, ואחריו ״גדול״."
       ]},
       {h:"אחרי is", p:[
         "The house is big. The food is good. My phone is new.",
         "עם רבים: are. The kids are happy. The rooms are small.",
-        "בלי is המשפט חסר: The house big לא נכון."
+        "בלי is המשפט חסר: The house big נשמע כמו משפט שנקטע באמצע. באנגלית לכל משפט חייב להיות פועל, וכאן is הוא הפועל."
       ]},
       {h:"התיאור לא משתנה", p:[
-        "a big house, two big houses. ה־s הולך לשם (houses), ולא לתיאור.",
+        "בעברית התיאור משתנה (גדול, גדולה, גדולים, גדולות). באנגלית הוא תמיד אותו דבר: a big house, two big houses. ה־s של הרבים מצטרף לדבר עצמו (houses), ולא לתיאור.",
         "a good friend, good friends. לא goods friends."
       ]},
       {h:"a או an", p:[
-        "a לפני מילה שמתחילה בצליל של עיצור: a big car, a new phone.",
-        "an לפני מילה שמתחילה בצליל של תנועה (a, e, i, o, u): an old car, an easy test.",
-        "מה שקובע זה המילה שבאה מיד אחרי: a car, אבל an old car."
+        "a ו־an הן אותה מילה, ״אחד״ או ״אחת״ כלשהם. בוחרים ביניהן רק לפי הצליל שבא אחריהן, כדי שיהיה קל להגות.",
+        "an באה לפני צליל של תנועה, כלומר צליל כמו אָ, אֶ, אִי, אוֹ, אַ: an old car, an easy test. a באה לפני כל צליל אחר: a big car, a new phone.",
+        "מסתכלים רק על המילה שבאה מיד אחרי. car מתחילה ב־c, ולכן a car. אבל ב־an old car המילה הצמודה היא old, ולכן an."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית התיאור בא אחרי השם (״בית גדול״), ולכן יוצא a house big. באנגלית הוא בא לפני.",
-        "וגם: בעברית ״הבית גדול״ בלי ״הוא״ או ״זה״, ולכן יוצא The house big. באנגלית צריך is."
+        "וגם: בעברית אומרים ״הבית גדול״ בלי שום מילה באמצע, ולכן יוצא The house big. באנגלית חייבים את is."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "I have a house big: מבינים, אבל זה נשמע מוזר.",
@@ -168,18 +170,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"יש לי בית גדול", e:"I have a big house.", n:"התיאור לפני השם"},
-      {h:"הבית גדול", e:"The house is big.", n:"התיאור אחרי is"},
-      {h:"יש לי מכונית ישנה", e:"I have an old car.", n:"an לפני old"},
-      {h:"היא חברה טובה", e:"She is a good friend.", n:"a good friend"},
-      {h:"האוכל טוב", e:"The food is good.", n:"is + תיאור"},
-      {h:"הילדים שמחים", e:"The kids are happy.", n:"are עם רבים"}
+      {h:"יש לי בית גדול", e:"I have a big house.", n:"סדר הפוך מעברית: קודם התיאור (big), ואחריו הדבר (house)."},
+      {h:"הבית גדול", e:"The house is big.", n:"כאן זה משפט שלם על הבית, ולכן הדבר בא ראשון, אחריו is, ובסוף התיאור."},
+      {h:"יש לי מכונית ישנה", e:"I have an old car.", n:"old מתחילה בצליל של תנועה, ולכן an ולא a."},
+      {h:"היא חברה טובה", e:"She is a good friend.", n:"good לפני friend, ו־a בהתחלה. באנגלית friend היא אותה מילה לחבר ולחברה."},
+      {h:"האוכל טוב", e:"The food is good.", n:"בעברית אין מילה בין ״האוכל״ ל״טוב״. באנגלית is מחבר בין The food לבין good."},
+      {h:"הילדים שמחים", e:"The kids are happy.", n:"kids הם כמה ילדים, ולכן are ולא is. התיאור happy לא משתנה ברבים."}
     ],
     pairs: [
-      {a:["I have a house big.","(סדר שגוי)"], b:["I have a big house.","יש לי בית גדול."], w:"באנגלית התיאור בא לפני השם."},
-      {a:["The house big.","(חסר is)"], b:["The house is big.","הבית גדול."], w:"צריך is בין השם לתיאור."},
-      {a:["two bigs houses","(שגוי)"], b:["two big houses","שני בתים גדולים"], w:"התיאור לא מקבל s. רק השם."},
-      {a:["a old car","(שגוי)"], b:["an old car","מכונית ישנה"], w:"לפני צליל של תנועה (old) אומרים an."}
+      {a:["I have a house big.","(סדר שגוי)"], b:["I have a big house.","יש לי בית גדול."], w:"קודם התיאור ואחריו הדבר: big house. בעברית זה הפוך, ולכן צריך להחליף את הסדר בראש."},
+      {a:["The house big.","(חסר is)"], b:["The house is big.","הבית גדול."], w:"באנגלית לכל משפט חייב להיות פועל. כשרק מתארים, הפועל הוא is."},
+      {a:["two bigs houses","(שגוי)"], b:["two big houses","שני בתים גדולים"], w:"ה־s של הרבים מצטרף רק לדבר שסופרים (houses). התיאור big נשאר תמיד בלי s."},
+      {a:["a old car","(שגוי)"], b:["an old car","מכונית ישנה"], w:"old מתחילה בצליל של תנועה (אוֹ), ולכן an. a old קשה להגייה, כי שתי תנועות נפגשות."}
     ],
     examples: [
       {e:"I have a big house.", h:"יש לי בית גדול.", c:"home"},
@@ -219,13 +221,13 @@ window.UNITS.push({
   ],
   traps: [
     {t:"svo", h:"אני שותה קפה.", w:"I am drink coffee.", o:["I drink coffee.","I am drink coffee.","I drinking coffee."],
-     y:"drink הוא פועל, והוא מספיק לבד: I drink coffee. בעברית ״אני שותה״, ו״שותה״ נשמע כמו תיאור, ולכן מוסיפים am. אבל באנגלית am לא בא לפני פועל כמו drink. גם I drinking שגוי: חסר בו משהו."},
+     y:"drink הוא פועל, והוא מספיק לבד: I drink coffee. בעברית ״אני שותה״ ו״אני עייף״ נשמעים אותו דבר, ולכן מוסיפים am לשניהם. באנגלית am בא רק כשאין פועל אחר (I am tired). גם I drinking שגוי: הצורה עם ing מתארת משהו שקורה ברגע זה, והיא חייבת am לפניה (I am drinking), ותלמד אותה בעולם 2."},
     {t:"svo", h:"אני רוצה מים.", w:"Want water.", o:["I want water.","Want water.","Is want water."],
      y:"באנגלית תמיד יש מי: I want water. בעברית אפשר ״רוצה מים״ בלי ״אני״, אבל באנגלית Want water! נשמע כמו פקודה: ״תרצה מים!״. ו־Is want לא קיים: is לא בא לפני פועל."},
     {t:"svo", h:"אני עובד בתל אביב.", w:"I in Tel Aviv work.", o:["I work in Tel Aviv.","I in Tel Aviv work.","In Tel Aviv I am work."],
-     y:"הסדר באנגלית קבוע: מי (I), מה עושה (work), ואז איפה (in Tel Aviv). המקום בא בסוף, ולא באמצע. am לפני work שגוי, כי work הוא פועל. אפשר In Tel Aviv, I work, אבל זה פחות טבעי."},
+     y:"הסדר באנגלית קבוע: מי (I), מה עושה (work), ואז איפה (in Tel Aviv). המקום בא בסוף, ולא בין I לבין הפועל. באפשרות השלישית יש גם am מיותר לפני הפועל work. המשפט In Tel Aviv, I work קיים, אבל אומרים אותו רק כשרוצים להדגיש את המקום."},
     {t:"svo", h:"אנחנו אוהבים מוזיקה.", w:"We likes music.", o:["We like music.","We likes music.","We are like music."],
-     y:"אחרי we הפועל כמו במילון: like, בלי s. ה־s מגיע רק עם he, she, it (תלמד את זה בעולם 1). are like שגוי: are לא בא לפני פועל. we like, you like, they like: אותה צורה."},
+     y:"אחרי we הפועל כמו במילון: like, בלי s. ה־s מגיע רק עם he, she, it (תלמד את זה בעולם 1). are like שגוי: are לא בא לפני פועל. we like, you like, they like: אותה צורה. נסה תמיד את אותה בדיקה: we הם כמה אנשים, לכן בלי s."},
     {t:"svo", h:"אני מאוד אוהב מוזיקה.", w:"I very like music.", o:["I like music very much.","I very like music.","I like very much music."],
      y:"״מאוד אוהב״ באנגלית: I like music very much, עם very much בסוף המשפט. very לבד לא בא לפני like. ו־very much לא נכנס בין like לבין music. בעברית ״מאוד״ באמצע, ובאנגלית בסוף."},
     {t:"svo", h:"יש לי מכונית.", w:"There is to me a car.", o:["I have a car.","There is to me a car.","To me is a car."],
@@ -233,7 +235,7 @@ window.UNITS.push({
     {t:"adjn", h:"יש לי בית גדול.", w:"I have a house big.", o:["I have a big house.","I have a house big.","I have big a house."],
      y:"באנגלית התיאור (big) בא לפני השם (house): a big house. בעברית הסדר הפוך (״בית גדול״), ולכן יוצא a house big. ו־a בא לפני התיאור: a big house, ולא big a house."},
     {t:"adjn", h:"הבית גדול.", w:"The house big.", o:["The house is big.","The house big.","The house it big."],
-     y:"בין השם לתיאור צריך is: The house is big. בעברית ״הבית גדול״ בלי מילה באמצע, ולכן יוצא The house big. it לא מחליף את is: The house it big שגוי. is הוא ״הוא / זה״ של המשפט."},
+     y:"בין הדבר (the house) לתיאור (big) צריך is: The house is big. בעברית ״הבית גדול״ בלי מילה באמצע, ולכן יוצא The house big. גם The house it big שגוי: it אומר ״הוא״ או ״זה״, אבל הוא לא פועל, והמשפט עדיין נשאר בלי פועל."},
     {t:"adjn", h:"שני בתים גדולים.", w:"two bigs houses", o:["two big houses","two bigs houses","two big house"],
      y:"התיאור באנגלית לא משתנה: big, גם כשיש הרבה. רק השם מקבל s: houses. בעברית ״גדולים״ משתנה ברבים, ולכן מתפתים להוסיף s ל־big. two big house שגוי: אחרי two צריך רבים."},
     {t:"adjn", h:"מכונית ישנה.", w:"a old car", o:["an old car","a old car","an car old"],
@@ -244,30 +246,30 @@ window.UNITS.push({
      y:"עם תיאור (hungry) צריך am: I'm hungry (I am hungry). בעברית ״אני רעב״ בלי מילה באמצע, ולכן יוצא I hungry. I have hungry הוא תרגום של ״יש לי רעב״, ולא קיים. כך גם I'm tired, I'm happy."}
   ],
   choose: [
-    {t:"svo", s:"I ___ coffee.", o:["drink","am drink","drinks"], y:"התשובה: drink. אחרי I הפועל כמו במילון. am לא בא לפני פועל, ו־drinks עם s הוא רק ל־he, she, it."},
+    {t:"svo", s:"I ___ coffee.", o:["drink","am drink","drinks"], y:"התשובה: drink. אחרי I הפועל נשאר כמו במילון. am לא בא לפני פועל, ו־drinks עם s הוא רק ל־he, she, it (She drinks coffee)."},
     {t:"svo", s:"___ want water.", o:["I","(בלי מילה)","Is"], y:"התשובה: I. באנגלית תמיד יש מי. בלי I המשפט נשמע כמו פקודה, ו־Is לא בא לפני want. I want, I need, I like."},
-    {t:"svo", s:"I work ___ Tel Aviv.", o:["in","at the","on"], y:"התשובה: in. בעיר: in (in Tel Aviv, in Haifa). at the ו־on לא מתאימים לפני שם של עיר. המקום בא בסוף המשפט, כמו תמיד."},
-    {t:"svo", s:"We ___ music.", o:["like","likes","are like"], y:"התשובה: like. אחרי we הפועל כמו במילון, בלי s. are like שגוי, כי are לא בא לפני פועל. we like, you like, they like."},
-    {t:"svo", s:"I like music very ___.", o:["much","many","lot"], y:"התשובה: much. very much = מאוד, בסוף המשפט. many בא לפני דברים שסופרים, ו־very lot לא קיים."},
+    {t:"svo", s:"I work ___ Tel Aviv.", o:["in","at the","on"], y:"התשובה: in. לפני שם של עיר או מדינה אומרים in: in Tel Aviv, in Haifa, in Israel. on אומרים על משטח (on the table), ו־at the לפני מקום מסוים (at the office). המקום בא בסוף המשפט, כמו תמיד."},
+    {t:"svo", s:"We ___ music.", o:["like","likes","are like"], y:"התשובה: like. אחרי we הפועל כמו במילון, בלי s. are like שגוי, כי are לא בא לפני פועל. we like, you like, they like. likes עם s מתאים רק ל־he, she, it."},
+    {t:"svo", s:"I like music very ___.", o:["much","many","lot"], y:"התשובה: much. ״מאוד״ בסוף משפט הוא תמיד הצמד very much. many אומרים על דברים שסופרים (many books), ולכן הוא לא מתאים כאן. lot בא רק בביטוי a lot (I like music a lot), ולא אחרי very."},
     {t:"svo", s:"I ___ a car.", o:["have","has","am"], y:"התשובה: have. ״יש לי״ = I have. has הוא רק ל־he, she, it, ו־I am a car פירושו ״אני מכונית״."},
-    {t:"svo", s:"They ___ Hebrew.", o:["speak","speaks","are speak"], y:"התשובה: speak. אחרי they הפועל כמו במילון, בלי s. are speak שגוי, כי are לא בא לפני פועל. they speak, we speak."},
+    {t:"svo", s:"They ___ Hebrew.", o:["speak","speaks","are speak"], y:"התשובה: speak. אחרי they הפועל כמו במילון, בלי s. are speak שגוי, כי are לא בא לפני פועל. they speak, we speak. speaks עם s מתאים רק ל־he, she, it."},
     {t:"adjn", s:"I have a ___ house.", o:["big","bigs","house big"], y:"התשובה: big. התיאור בא לפני השם, ולא משתנה. bigs שגוי, ו־house big הופך את הסדר. בעברית: ״בית גדול״."},
-    {t:"adjn", s:"The house ___ big.", o:["is","(בלי מילה)","it"], y:"התשובה: is. בין השם לתיאור צריך is. בלי is המשפט חסר, ו־it לא מחליף את is. is הוא ״הוא / זה״ של המשפט."},
-    {t:"adjn", s:"I have ___ old car.", o:["an","a","the an"], y:"התשובה: an. לפני צליל של תנועה (old) אומרים an. a בא לפני צליל של עיצור, כמו a car. מה שקובע זה המילה שמיד אחרי."},
+    {t:"adjn", s:"The house ___ big.", o:["is","(בלי מילה)","it"], y:"התשובה: is. בין הדבר (the house) לתיאור (big) צריך פועל, והפועל הוא is. בלי is המשפט חסר. it אומר ״הוא״ או ״זה״, אבל הוא לא פועל, ולכן לא מחליף את is."},
+    {t:"adjn", s:"I have ___ old car.", o:["an","a","the an"], y:"התשובה: an. לפני צליל של תנועה (old) אומרים an. a בא לפני צליל של עיצור, כמו a car. מה שקובע זה המילה שמיד אחרי. the an לא קיים: בוחרים או the או an, אף פעם לא שתיהן יחד."},
     {t:"adjn", s:"The kids ___ happy.", o:["are","is","am"], y:"התשובה: are. עם רבים (the kids) משתמשים ב־are. is הוא לאחד, ו־am הוא רק עם I. The kid is happy, The kids are happy."},
     {t:"adjn", s:"two big ___", o:["houses","house","houses big"], y:"התשובה: houses. ה־s של הרבים הולך לשם, ולא לתיאור. house בלי s לא מתאים אחרי two. big נשאר big."},
-    {t:"adjn", s:"I'm ___.", o:["hungry","hunger","have hungry"], y:"התשובה: hungry. I'm + תיאור: I'm hungry = אני רעב. hunger הוא שם (רעב, הרגשה), ו־have hungry שגוי."},
-    {t:"adjn", s:"It's a ___ day.", o:["nice","nicely","nices"], y:"התשובה: nice. a nice day = יום נעים: התיאור לפני השם. nicely הוא תואר פועל, ו־nices שגוי. Have a nice day!"}
+    {t:"adjn", s:"I'm ___.", o:["hungry","hunger","have hungry"], y:"התשובה: hungry. אחרי I'm בא תיאור: I'm hungry (אני רעב). hunger הוא שם של דבר, ״רעב״ במובן של התופעה (hunger in the world), ולא תיאור של אדם. I'm have hungry מחבר שני פעלים, am ו־have, וזה לא אפשרי."},
+    {t:"adjn", s:"It's a ___ day.", o:["nice","nicely","nices"], y:"התשובה: nice. לפני הדבר (day) בא תיאור: a nice day. nicely אומר ״יפה״ במובן של איך עושים משהו (She sings nicely), ולכן הוא לא מתאים ליום. nices לא קיים, כי תיאור אף פעם לא מקבל s. מכאן גם הברכה Have a nice day!"}
   ],
   meaning: [
-    {t:"svo", e:"I drink coffee.", o:["אני שותה קפה","תשתה קפה!","הקפה שלי"], y:"I drink coffee = אני שותה קפה. I הוא ״אני״, drink הוא ״שותה״, coffee הוא ״קפה״. זה הסדר הבסיסי באנגלית."},
-    {t:"svo", e:"We like music.", o:["אנחנו אוהבים מוזיקה","אנחנו כמו מוזיקה","אנחנו מוזיקאים"], y:"like כאן פועל: אוהבים. we = אנחנו. like יכול להיות גם ״כמו״, אבל כאן הוא בא אחרי we, ולכן הוא פועל."},
-    {t:"svo", e:"I need help.", o:["אני צריך עזרה","אני עוזר","תעזור לי עכשיו!"], y:"I need help = אני צריך עזרה. need = צריך. זה משפט שימושי מאוד, ואפשר לשים אחרי need כל דבר: I need water."},
-    {t:"svo", e:"They live near the sea.", o:["הם גרים ליד הים","הם חיים בתוך הים","הם אוהבים את הים"], y:"live = גרים, ו־near = ליד. They live near the sea = הם גרים ליד הים. המקום (near the sea) בא בסוף המשפט."},
+    {t:"svo", e:"I drink coffee.", o:["אני שותה קפה","תשתה קפה!","הקפה שלי"], y:"I drink coffee = אני שותה קפה. I הוא ״אני״, drink הוא ״שותה״, coffee הוא ״קפה״. זה הסדר הבסיסי באנגלית. ״תשתה קפה!״ הוא Drink coffee!, בלי I בהתחלה. ״הקפה שלי״ הוא my coffee."},
+    {t:"svo", e:"We like music.", o:["אנחנו אוהבים מוזיקה","אנחנו כמו מוזיקה","אנחנו מוזיקאים"], y:"like כאן פועל: אוהבים. we = אנחנו. like יכול להיות גם ״כמו״, אבל כאן הוא בא אחרי we, ולכן הוא פועל. ״אנחנו מוזיקאים״ הוא We are musicians."},
+    {t:"svo", e:"I need help.", o:["אני צריך עזרה","אני עוזר","תעזור לי עכשיו!"], y:"I need help = אני צריך עזרה. need = צריך. זה משפט שימושי מאוד, ואפשר לשים אחרי need כל דבר: I need water. ״אני עוזר״ הוא I help, ו״תעזור לי עכשיו!״ הוא Help me now! שים לב ש־help יכול להיות גם ״עזרה״ וגם ״לעזור״."},
+    {t:"svo", e:"They live near the sea.", o:["הם גרים ליד הים","הם חיים בתוך הים","הם אוהבים את הים"], y:"live = גרים, ו־near = ליד. They live near the sea = הם גרים ליד הים. המקום (near the sea) בא בסוף המשפט. ״בתוך הים״ היה in the sea, ו״אוהבים את הים״ היה They love the sea."},
     {t:"adjn", e:"I have a big house.", o:["יש לי בית גדול","הבית שלי קטן","אני בבית גדול"], y:"a big house = בית גדול. באנגלית big בא לפני house, ובעברית ״גדול״ בא אחרי ״בית״. I have = יש לי."},
-    {t:"adjn", e:"The food is good.", o:["האוכל טוב","האוכל הטוב","תאכל טוב"], y:"The food is good = האוכל טוב: משפט שלם עם is. ״האוכל הטוב״ (בלי משפט) הוא the good food. is עושה ממנו משפט."},
-    {t:"adjn", e:"I'm tired.", o:["אני עייף","אני מעייף","אני עייפות"], y:"I'm tired = I am tired = אני עייף. am מחבר בין I לבין התיאור. זה משפט שאומרים כל יום, כמו I'm hungry."},
-    {t:"adjn", e:"It's an easy question.", o:["זו שאלה קלה","זו שאלה קשה","זה קל לשאול"], y:"an easy question = שאלה קלה. an בא לפני easy, כי easy מתחיל בצליל של תנועה. easy = קל. ״קשה״ הוא difficult, או hard."}
+    {t:"adjn", e:"The food is good.", o:["האוכל טוב","האוכל הטוב","תאכל טוב"], y:"The food is good = האוכל טוב. זה משפט שלם, כי יש בו is. ״האוכל הטוב״ הוא the good food, וזה רק חלק ממשפט: מחכים לשמוע מה איתו. ״תאכל טוב״ היא פקודה או ברכה: Eat well."},
+    {t:"adjn", e:"I'm tired.", o:["אני עייף","אני מעייף","אני עייפות"], y:"I'm tired = I am tired = אני עייף. am מחבר בין I לבין התיאור. זה משפט שאומרים כל יום, כמו I'm hungry. ״אני מעייף״ (מישהו אחר) הוא I'm tiring, עם ing. ״עייפות״ כשם של דבר היא tiredness."},
+    {t:"adjn", e:"It's an easy question.", o:["זו שאלה קלה","זו שאלה קשה","זה קל לשאול"], y:"an easy question = שאלה קלה. an בא לפני easy, כי easy מתחיל בצליל של תנועה. easy = קל. ״קשה״ הוא difficult, או hard. ״זה קל לשאול״ הוא It's easy to ask, בלי an ובלי question."}
   ],
   scene: {
     who: "Noa · your new neighbor",

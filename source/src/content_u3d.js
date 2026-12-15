@@ -67,18 +67,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אם יירד גשם, נישאר בבית", e:"If it rains, we'll stay home.", n:"If + הווה, will"},
-      {h:"אם תצטרך עזרה, תתקשר אליי", e:"If you need help, call me.", n:"ציווי בחלק השני"},
-      {h:"כשאגיע הביתה, אתקשר אליך", e:"When I get home, I'll call you.", n:"when + הווה"},
-      {h:"ברגע שאדע, אגיד לך", e:"As soon as I know, I'll tell you.", n:"as soon as + הווה"},
-      {h:"אבוא, אלא אם כן אהיה חולה", e:"I'll come unless I'm sick.", n:"unless = if not"},
-      {h:"מה תעשה אם לא תקבל את העבודה?", e:"What will you do if you don't get the job?", n:"if + don't"}
+      {h:"אם יירד גשם, נישאר בבית", e:"If it rains, we'll stay home.", n:"״אם יירד״ בעברית הוא עתיד. באנגלית אחרי if בא הווה (rains), וה־will מופיע רק בחלק השני."},
+      {h:"אם תצטרך עזרה, תתקשר אליי", e:"If you need help, call me.", n:"החלק השני לא חייב להיות עתיד. אפשר גם לבקש: call me."},
+      {h:"כשאגיע הביתה, אתקשר אליך", e:"When I get home, I'll call you.", n:"אחרי when של עתיד בא הווה, בדיוק כמו אחרי if: When I get home, ולא When I will get."},
+      {h:"ברגע שאדע, אגיד לך", e:"As soon as I know, I'll tell you.", n:"as soon as הוא ״ברגע ש…״. גם אחריו הווה: As soon as I know."},
+      {h:"אבוא, אלא אם כן אהיה חולה", e:"I'll come unless I'm sick.", n:"unless כבר כולל ״לא״, ולכן הפועל אחריו חיובי: unless I'm sick."},
+      {h:"מה תעשה אם לא תקבל את העבודה?", e:"What will you do if you don't get the job?", n:"בשאלה will עובר לפני you. החלק של if נשאר בהווה, גם כשהוא בסוף: if you don't get."}
     ],
     pairs: [
-      {a:["If it rains, we'll stay home.","אם יירד גשם, נישאר בבית."], b:["When it rains, we stay home.","כשיורד גשם, אנחנו נשארים בבית (תמיד)."], w:"if + will: פעם אחת, אולי. when + הווה בשני החלקים: הרגל או אמת כללית."},
-      {a:["If I see him, I'll tell him.","אם אראה אותו, אגיד לו (אולי אראה)."], b:["When I see him, I'll tell him.","כשאראה אותו, אגיד לו (בטוח שאראה)."], w:"if: אולי זה יקרה. when: בטוח שזה יקרה, השאלה רק מתי."},
-      {a:["I'll come if I'm not sick.","אבוא אם לא אהיה חולה."], b:["I'll come unless I'm sick.","אבוא, אלא אם כן אהיה חולה."], w:"unless = if … not. אותה משמעות."},
-      {a:["If you're tired, go to sleep.","אם אתה עייף, לך לישון."], b:["If you're tired, you should rest.","אם אתה עייף, כדאי לך לנוח."], w:"בחלק השני גם ציווי או should, לא רק will."}
+      {a:["If it rains, we'll stay home.","אם יירד גשם, נישאר בבית."], b:["When it rains, we stay home.","כשיורד גשם, אנחנו נשארים בבית (תמיד)."], w:"If … we'll stay: פעם אחת, ואולי לא יקרה. When … we stay: כל פעם שיורד גשם, תמיד."},
+      {a:["If I see him, I'll tell him.","אם אראה אותו, אגיד לו (אולי אראה)."], b:["When I see him, I'll tell him.","כשאראה אותו, אגיד לו (בטוח שאראה)."], w:"if: לא בטוח שאפגוש אותו. when: ברור שאפגוש, רק לא יודע מתי. בעברית ההבדל הוא ״אם״ מול ״כש…״."},
+      {a:["I'll come if I'm not sick.","אבוא אם לא אהיה חולה."], b:["I'll come unless I'm sick.","אבוא, אלא אם כן אהיה חולה."], w:"אותה משמעות, שתי דרכים. ב־unless ה״לא״ כבר בפנים, ולכן לא אומרים unless I'm not."},
+      {a:["If you're tired, go to sleep.","אם אתה עייף, לך לישון."], b:["If you're tired, you should rest.","אם אתה עייף, כדאי לך לנוח."], w:"אחרי If you're tired יכולה לבוא פקודה חברית (go to sleep) או עצה עדינה יותר (you should rest)."}
     ],
     examples: [
       {e:"If it rains, we'll stay home.", h:"אם יירד גשם, נישאר בבית.", c:"daily"},
@@ -90,7 +90,7 @@ window.UNITS.push({
       {e:"What will you do if you don't get the job?", h:"מה תעשה אם לא תקבל את העבודה?", c:"work"},
       {e:"If we leave now, we'll catch the train.", h:"אם נצא עכשיו, נספיק את הרכבת.", c:"travel"},
       {e:"I'll be there unless I'm sick.", h:"אהיה שם, אלא אם כן אהיה חולה.", c:"friends"},
-      {e:"If you heat ice, it melts.", h:"אם מחממים קרח, הוא נמס.", c:"learn", n:"אמת כללית: הווה בשני החלקים."},
+      {e:"If you heat ice, it melts.", h:"אם מחממים קרח, הוא נמס.", c:"learn", n:"זו אמת כללית שנכונה תמיד, ולכן הווה בשני החלקים, בלי will."},
       {e:"If the app crashes, restart your phone.", h:"אם האפליקציה קורסת, תפעיל מחדש את הטלפון.", c:"tech"},
       {e:"I won't buy it if it's too expensive.", h:"לא אקנה את זה אם זה יקר מדי.", c:"fun"},
       {e:"If you practice every day, you'll improve fast.", h:"אם תתרגל כל יום, תשתפר מהר.", c:"learn"},
@@ -173,18 +173,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אם היה לי יותר זמן, הייתי לומד ספרדית", e:"If I had more time, I'd learn Spanish.", n:"If + עבר, would"},
-      {h:"במקומך, הייתי לוקח את העבודה", e:"If I were you, I'd take the job.", n:"If I were you"},
-      {h:"מה היית עושה אם היית זוכה בלוטו?", e:"What would you do if you won the lottery?", n:"would בשאלה"},
-      {h:"הלוואי שהייתי יכול לבוא", e:"I wish I could come.", n:"wish + could"},
-      {h:"היה נהדר אם תוכל לעזור", e:"It would be great if you could help.", n:"בקשה מנומסת"},
-      {h:"לא הייתי עושה את זה", e:"I wouldn't do that.", n:"wouldn't"}
+      {h:"אם היה לי יותר זמן, הייתי לומד ספרדית", e:"If I had more time, I'd learn Spanish.", n:"אין לי זמן, ואני מדמיין. הדמיון מסומן בעבר (had), ובחלק השני ״הייתי״ הוא would, בקיצור I'd."},
+      {h:"במקומך, הייתי לוקח את העבודה", e:"If I were you, I'd take the job.", n:"״במקומך״ הוא If I were you, משפט קבוע. אחריו תמיד I'd ופועל."},
+      {h:"מה היית עושה אם היית זוכה בלוטו?", e:"What would you do if you won the lottery?", n:"would עובר לפני you. won הוא עבר רק בצורה: לא מדברים על לוטו שהיה, אלא על דמיון."},
+      {h:"הלוואי שהייתי יכול לבוא", e:"I wish I could come.", n:"״הלוואי״ הוא I wish, ואחריו צורת עבר: could ולא can, כי זה לא אפשרי."},
+      {h:"היה נהדר אם תוכל לעזור", e:"It would be great if you could help.", n:"בעברית ״אם תוכל״. באנגלית could, כי זו בקשה עדינה, כאילו רק מדמיינים שתעזור."},
+      {h:"לא הייתי עושה את זה", e:"I wouldn't do that.", n:"wouldn't לבד הוא גם עצה מנומסת: ״אני במקומך לא הייתי עושה את זה״."}
     ],
     pairs: [
-      {a:["If I have time, I'll call you.","אם יהיה לי זמן, אתקשר (אולי)."], b:["If I had time, I'd call you.","אם היה לי זמן, הייתי מתקשר (אין לי)."], w:"הווה + will: אפשרי באמת. עבר + would: דמיון."},
-      {a:["I would go.","הייתי הולך."], b:["I will go.","אני אלך."], w:"would: דמיון, ״הייתי…״. will: עתיד אמיתי."},
-      {a:["If I were you…","במקומך…"], b:["If I was there…","אילו הייתי שם… (דיבור)"], w:"If I were you קבוע. במקומות אחרים בדיבור שומעים גם was."},
-      {a:["I wish I had a car.","הלוואי שהיה לי רכב (אין)."], b:["I hope I'll have a car.","אני מקווה שיהיה לי רכב (אולי)."], w:"wish + עבר: דמיון, משהו שלא קיים. hope + will: תקווה אמיתית."}
+      {a:["If I have time, I'll call you.","אם יהיה לי זמן, אתקשר (אולי)."], b:["If I had time, I'd call you.","אם היה לי זמן, הייתי מתקשר (אין לי)."], w:"If I have time: אולי באמת יהיה לי. If I had time: אין לי, ואני רק מדמיין. אותה מילה, have או had, משנה את כל התמונה."},
+      {a:["I would go.","הייתי הולך."], b:["I will go.","אני אלך."], w:"would הוא ״הייתי…״, ויש מאחוריו ״אם״. will הוא ״אני…״, החלטה אמיתית."},
+      {a:["If I were you…","במקומך…"], b:["If I was there…","אילו הייתי שם… (דיבור)"], w:"אחרי if של דמיון הצורה התקנית היא were, גם עם I. בדיבור אומרים הרבה פעמים was, חוץ מהביטוי If I were you, שנשאר קבוע."},
+      {a:["I wish I had a car.","הלוואי שהיה לי רכב (אין)."], b:["I hope I'll have a car.","אני מקווה שיהיה לי רכב (אולי)."], w:"I wish על משהו שאין עכשיו, ולכן צורת עבר (had). I hope על משהו שעוד יכול לקרות, ולכן will."}
     ],
     examples: [
       {e:"If I had more time, I'd learn Spanish.", h:"אם היה לי יותר זמן, הייתי לומד ספרדית.", c:"learn"},
@@ -268,9 +268,9 @@ window.UNITS.push({
     {t:"if1", e:"If I see him, I'll tell him.", o:["אם אראה אותו, אגיד לו (אולי אראה)","אילו ראיתי אותו, הייתי אומר לו","כשאני רואה אותו, אני אומר לו"], y:"If + הווה, will: תנאי אמיתי, יכול לקרות. ״אילו ראיתי, הייתי אומר״ הוא דמיון (If I saw him, I'd tell him), ו״כשאני רואה״ הוא הרגל."},
     {t:"if1", e:"I'll come unless I'm sick.", o:["אבוא, אלא אם כן אהיה חולה","אבוא רק אם אהיה חולה","לא אבוא כי אני חולה"], y:"unless = if not: אבוא אם לא אהיה חולה. ״רק אם אהיה חולה״ הוא only if I'm sick, ו״כי אני חולה״ הוא because I'm sick."},
     {t:"if1", e:"When I get home, I'll call you.", o:["כשאגיע הביתה, אתקשר אליך","כשהגעתי הביתה, התקשרתי אליך","אם אגיע הביתה, אולי אתקשר"], y:"When + הווה, will: בעתיד, ובטוח שאגיע. ״כשהגעתי, התקשרתי״ הוא עבר (When I got home, I called you), ו־if היה מוסיף ספק."},
-    {t:"if1", e:"If you heat ice, it melts.", o:["אם מחממים קרח, הוא נמס (תמיד)","אם תחמם קרח, אולי הוא יימס","אילו חיממת קרח, הוא היה נמס"], y:"הווה בשני החלקים: אמת כללית, קורה תמיד. ״אילו חיממת…״ הוא דמיון (If you heated ice, it would melt)."},
-    {t:"if2", e:"If I had more time, I'd learn Spanish.", o:["אין לי מספיק זמן, אבל אם היה לי, הייתי לומד ספרדית","פעם היה לי זמן, ולמדתי ספרדית","אם יהיה לי זמן, אלמד ספרדית"], y:"If + עבר, would: דמיון. העבר כאן לא מדבר על העבר, הוא אומר ״לא אמיתי עכשיו״. ״אם יהיה לי זמן, אלמד״ הוא If I have time, I'll learn."},
-    {t:"if2", e:"If I were you, I'd say no.", o:["במקומך, הייתי מסרב","הייתי אתה, ואמרתי לא","אני אגיד לא"], y:"If I were you, I'd…: עצה מנומסת, ״במקומך הייתי…״. זה לא סיפור על העבר, וגם לא החלטה שלי. במקום I'd אפשר להגיד I would."},
+    {t:"if1", e:"If you heat ice, it melts.", o:["אם מחממים קרח, הוא נמס (תמיד)","אם תחמם קרח, אולי הוא יימס","אילו חיממת קרח, הוא היה נמס"], y:"הווה בשני החלקים מתאר אמת שקורה תמיד: מחממים קרח, והוא נמס. ״אולי הוא יימס״, בפעם אחת, הוא If you heat the ice, it might melt. ״אילו חיממת…״ הוא דמיון: If you heated ice, it would melt."},
+    {t:"if2", e:"If I had more time, I'd learn Spanish.", o:["אין לי מספיק זמן, אבל אם היה לי, הייתי לומד ספרדית","פעם היה לי זמן, ולמדתי ספרדית","אם יהיה לי זמן, אלמד ספרדית"], y:"If + עבר, would: דמיון. העבר כאן לא מדבר על העבר, הוא אומר ״לא אמיתי עכשיו״. ״אם יהיה לי זמן, אלמד״ הוא If I have time, I'll learn. ״פעם היה לי זמן, ולמדתי״ הוא I had time, and I learned Spanish, בלי if ובלי would."},
+    {t:"if2", e:"If I were you, I'd say no.", o:["במקומך, הייתי מסרב","הייתי אתה, ואמרתי לא","אני אגיד לא"], y:"If I were you, I'd say no היא עצה מנומסת: ״במקומך הייתי מסרב״. ״אני אגיד לא״ הוא I'll say no, עם will. המשפט גם לא מספר שמישהו כבר אמר לא, כי were כאן הוא דמיון ולא עבר."},
     {t:"if2", e:"I wish I could come.", o:["הלוואי שהייתי יכול לבוא (אבל אני לא יכול)","אני מקווה שאוכל לבוא","יכולתי לבוא"], y:"wish + could: משהו שלא אפשרי עכשיו, וחבל. ״מקווה שאוכל״ הוא I hope I can come, ו״יכולתי לבוא״ הוא I could come, בעבר."},
     {t:"if2", e:"What would you do if you lost your job?", o:["מה היית עושה אם היית מאבד את העבודה? (דמיון)","מה עשית כשאיבדת את העבודה?","מה תעשה כשתאבד את העבודה?"], y:"would + if עם עבר: שאלה דמיונית, לא מצפים שזה יקרה. ״מה עשית כש…״ הוא What did you do when…, ו״מה תעשה כש…״ הוא What will you do when…"}
   ],

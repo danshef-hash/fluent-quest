@@ -66,12 +66,12 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אודה לך אם תוכל לעזור לנו", e:"I would be grateful if you could assist us.", n:"could, assist"},
-      {h:"אני פונה כדי לברר לגבי המשרה", e:"I am writing to inquire about the position.", n:"inquire about"},
-      {h:"צר לנו להודיע לך שהבקשה נדחתה", e:"We regret to inform you that your application was not successful.", n:"regret to inform you"},
-      {h:"בהמשך לשיחתנו, מצורף החוזה", e:"Further to our conversation, please find attached the contract.", n:"Further to"},
-      {h:"אנחנו צריכים עוד מידע לפני הפגישה", e:"We require further information prior to the meeting.", n:"require, prior to"},
-      {h:"לידיעתך, המשרד סגור ביום שישי", e:"Please be advised that the office is closed on Friday.", n:"Please be advised"}
+      {h:"אודה לך אם תוכל לעזור לנו", e:"I would be grateful if you could assist us.", n:"״אודה לך אם״ הוא I would be grateful if. אחריו could ולא can, ו־assist במקום help."},
+      {h:"אני פונה כדי לברר לגבי המשרה", e:"I am writing to inquire about the position.", n:"inquire הוא ״לברר, לפנות בשאלה״. I am בלי קיצור, כי זה מכתב רשמי."},
+      {h:"צר לנו להודיע לך שהבקשה נדחתה", e:"We regret to inform you that your application was not successful.", n:"regret כאן הוא ״צר לנו״, לא ״מתחרטים״. אחרי inform חייבים לומר את מי: you."},
+      {h:"בהמשך לשיחתנו, מצורף החוזה", e:"Further to our conversation, please find attached the contract.", n:"Further to הוא ״בהמשך ל…״, תמיד בתחילת המכתב ועם פסיק אחרי החלק הראשון."},
+      {h:"אנחנו צריכים עוד מידע לפני הפגישה", e:"We require further information prior to the meeting.", n:"require במקום need, ו־prior to במקום before. information תמיד בלי s."},
+      {h:"לידיעתך, המשרד סגור ביום שישי", e:"Please be advised that the office is closed on Friday.", n:"״לידיעתך״, ולא עצה. נשמע כמו הודעה מהנהלה, ולכן לא מתאים לחבר."}
     ],
     pairs: [
       {a:["Can you help us?","אתה יכול לעזור לנו? (יומיומי)"], b:["I would be grateful if you could assist us.","אודה לך אם תוכל לסייע לנו. (רשמי)"], w:"אותה בקשה. הראשון לעמית, השני במכתב לגוף שאתה לא מכיר."},
@@ -142,7 +142,7 @@ window.UNITS.push({
         "בפגישה רגילה: Let's put it off. במכתב רשמי: The meeting has been postponed."
       ]},
       {h:"איפה שמים את it", p:[
-        "§פועל + it + המילה הקטנה: put it off, figure it out, call it off, turn it down, bring it up",
+        "§פועל + it + המילה הקטנה → put it off, figure it out, call it off, turn it down, bring it up",
         "לא put off it, ולא figure out it. מילים קצרות כמו it, them, him ו־her תמיד באמצע.",
         "שם רגיל יכול לבוא בשני המקומות: put off the meeting, או put the meeting off."
       ]},
@@ -164,12 +164,12 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"בוא נדחה את זה", e:"Let's put it off.", n:"it באמצע"},
-      {h:"נצטרך להבין את זה לבד", e:"We'll have to figure it out ourselves.", n:"figure it out"},
-      {h:"היא העלתה רעיון מעולה", e:"She came up with a great idea.", n:"come up with"},
-      {h:"נגמר לנו הקפה", e:"We've run out of coffee.", n:"run out of"},
-      {h:"אני אבדוק את זה ואחזור אליך", e:"I'll look into it and get back to you.", n:"look into it"},
-      {h:"הם ביטלו את המסיבה", e:"They called off the party.", n:"call off"}
+      {h:"בוא נדחה את זה", e:"Let's put it off.", n:"it נכנס לאמצע: put it off. אם אומרים את הדבר במלואו, שתי הדרכים נכונות: put off the meeting, put the meeting off."},
+      {h:"נצטרך להבין את זה לבד", e:"We'll have to figure it out ourselves.", n:"figure out הוא ״להבין אחרי שחושבים״. גם כאן it באמצע. ourselves הוא ״לבד, בעצמנו״."},
+      {h:"היא העלתה רעיון מעולה", e:"She came up with a great idea.", n:"come up with הוא ״להמציא, להעלות רעיון״. שלוש המילים תמיד ביחד, והרעיון בסוף."},
+      {h:"נגמר לנו הקפה", e:"We've run out of coffee.", n:"באנגלית אנחנו הנושא: We've run out of. בעברית הקפה הוא זה ש״נגמר לנו״."},
+      {h:"אני אבדוק את זה ואחזור אליך", e:"I'll look into it and get back to you.", n:"look into לא מתפרק: it בא בסוף. get back to you הוא ״אחזור אליך״ עם תשובה."},
+      {h:"הם ביטלו את המסיבה", e:"They called off the party.", n:"call off הוא ״לבטל״, ואין לו קשר לטלפון. call up, למשל, כן קשור לטלפון."}
     ],
     pairs: [
       {a:["We need to postpone the meeting.","אנחנו צריכים לדחות את הפגישה. (רשמי)"], b:["Let's put off the meeting.","בוא נדחה את הפגישה. (יומיומי)"], w:"אותה משמעות. הראשון למכתב, השני לשיחה עם הצוות."},
@@ -217,7 +217,7 @@ window.UNITS.push({
     {t:"frm", h:"אודה לך אם תוכל לסייע לנו.", w:"I would be grateful if you can help us.", o:["I would be grateful if you could assist us.","I would be grateful if you can help us.","I will be grateful if you will assist us."],
      y:"אחרי I would be grateful if בא could, ולא can: would ו־could הולכים יחד, כמו בדמיון. assist רשמי יותר מ־help, ומתאים למכתב. will לא בא אחרי if, ו־I will be grateful נשמע כמו דרישה ולא כמו בקשה."},
     {t:"frm", h:"צר לנו להודיע לך ש…", w:"We regret to inform that your order is late.", o:["We regret to inform you that your order is late.","We regret to inform that your order is late.","We are regret to inform you that your order is late."],
-     y:"inform צריך את מי מודיעים: inform you, ואז that. בלי you המבנה חסר. ו־regret הוא פועל, ולכן We regret, בלי are. בעברית ״צר לנו״ נשמע כמו תיאור, ולכן מתפתים להוסיף are."},
+     y:"inform צריך את מי מודיעים: inform you, ואז that. בלי you המבנה חסר. ו־regret הוא פועל, ולכן We regret, בלי are. בעברית ״צר לנו״ נשמע כמו תיאור, ולכן מתפתים להוסיף are. ב־inform that חסר האדם שמודיעים לו, וזו הטעות השנייה שכדאי לשים לב אליה."},
     {t:"frm", h:"אני פונה כדי לברר לגבי המשרה (במכתב).", w:"Hey, I'm writing to ask about the job.", o:["I am writing to inquire about the position.","Hey, I'm writing to ask about the job.","I am writing for inquire about the position."],
      y:"במכתב רשמי: בלי Hey, בלי קיצורים (I am), ומילים רשמיות (inquire about, position). Hey מתאים להודעה לחבר. ואחרי writing בא to + פועל (to inquire), כי זו מטרה, ולא for inquire."},
     {t:"frm", h:"אנו זקוקים למידע נוסף.", w:"We are require more informations.", o:["We require further information.","We are require more informations.","We require more informations."],
@@ -227,13 +227,13 @@ window.UNITS.push({
     {t:"frm", h:"היי דן, אודה לך אם תוכל לשלוח לי את הקובץ (לחבר צוות).", w:"Dear Mr. Dan, I would be grateful if you could send the file.", o:["Hi Dan, could you send me the file? Thanks!","Dear Mr. Dan, I would be grateful if you could send the file.","Hey Mr. Dan, please be advised to send the file."],
      y:"לחבר צוות, בסלאק או במייל קצר, רמה רשמית נשמעת קרה ומרוחקת. Hi Dan, could you…? Thanks! מתאים. Mr. בא עם שם משפחה, לא עם שם פרטי. ו־Please be advised מודיע על עובדה, לא מבקש. לא מערבבים רמות."},
     {t:"phr", h:"בוא נדחה את זה.", w:"Let's put off it.", o:["Let's put it off.","Let's put off it.","Let's put it of."],
-     y:"it תמיד נכנס בין הפועל למילה הקטנה: put it off. בעברית ״לדחות את זה״ שם את ״זה״ בסוף, ולכן יוצא put off it. off כותבים עם שתי f. of הוא מילת יחס אחרת, ש״של״ היא התרגום שלה."},
+     y:"it תמיד נכנס בין הפועל למילה הקטנה: put it off. בעברית ״לדחות את זה״ שם את ״זה״ בסוף, ולכן יוצא put off it. off כותבים עם שתי f. of הוא מילת יחס אחרת, ש״של״ היא התרגום שלה. לכן put off it שגוי, אבל put off the meeting נכון: הכלל חל רק על מילים קצרות כמו it, them, me."},
     {t:"phr", h:"היא העלתה רעיון מעולה.", w:"She came up a great idea.", o:["She came up with a great idea.","She came up a great idea.","She came with up a great idea."],
      y:"come up with + רעיון: שלוש מילים צמודות, בסדר הזה. בלי with (came up a great idea) המשפט שבור, ו־came with up הופך את הסדר. came up לבד פירושו ״עלה״ (הנושא עלה), משמעות אחרת."},
     {t:"phr", h:"נגמר לנו הקפה.", w:"The coffee is run out from us.", o:["We've run out of coffee.","The coffee is run out from us.","We've run out from coffee."],
      y:"באנגלית האנשים הם הנושא: We've run out of coffee, כלומר ״אזל לנו״. בעברית ״נגמר לנו הקפה״, והקפה הוא הנושא, ולכן מתפתים להתחיל ב־The coffee. אחרי run out בא of, ולא from."},
     {t:"phr", h:"אבדוק את זה.", w:"I'll look it into.", o:["I'll look into it.","I'll look it into.","I'll look on it."],
-     y:"look into לא נפרד: look into it, ו־it בסוף. רוב הפעלים עם into, of ו־with לא נפרדים, בניגוד ל־put it off. look on it לא אומר ״לבדוק״. look at it פירושו להסתכל, ו־look into it פירושו לבדוק לעומק."},
+     y:"look into לא נפרד: look into it, ו־it בסוף. רוב הפעלים עם into, of ו־with לא נפרדים, בניגוד ל־put it off. look on it לא אומר ״לבדוק״. look at it פירושו להסתכל, ו־look into it פירושו לבדוק לעומק. לכן look it into שגוי: לא מכניסים את it לאמצע."},
     {t:"phr", h:"אנחנו צריכים לדחות את הפגישה (בשיחה עם הצוות).", w:"We must postpone the meeting to a later date.", o:["Let's put off the meeting.","We must postpone the meeting to a later date.","Let's off put the meeting."],
      y:"בשיחה עם הצוות, postpone to a later date נשמע כמו מכתב רשמי. Let's put off the meeting טבעי ורגוע. off put הופך את הסדר: הפועל תמיד בא ראשון, והמילה הקטנה אחריו (או אחרי it)."},
     {t:"phr", h:"אני לא מצליח להבין איך זה עובד.", w:"I can't figure how this works out.", o:["I can't figure out how this works.","I can't figure how this works out.","I can't figure it how this works."],
@@ -256,14 +256,14 @@ window.UNITS.push({
     {t:"phr", s:"Let's go ___ the plan one more time.", o:["over","on","in"], y:"התשובה: over. go over = לעבור על, לבדוק שוב. go on פירושו להמשיך, ו־go in פירושו להיכנס. go over לא נפרד: go over it."}
   ],
   meaning: [
-    {t:"frm", e:"We regret to inform you that your application was not successful.", o:["צר לנו, אבל לא התקבלת","אנחנו מתחרטים שהודענו לך","הבקשה שלך הצליחה"], y:"We regret to inform you = צר לנו להודיע לך. זו הדרך הרשמית למסור חדשות רעות, ו־regret כאן לא אומר חרטה."},
-    {t:"frm", e:"Please be advised that the office is closed on Friday.", o:["לידיעתך, המשרד סגור ביום שישי","אנחנו מייעצים לך לסגור את המשרד","קיבלת עצה לבוא ביום שישי"], y:"Please be advised = לידיעתך, הודעה רשמית על עובדה. זו לא עצה, למרות המילה advise, אלא הודעה שכדאי לדעת."},
+    {t:"frm", e:"We regret to inform you that your application was not successful.", o:["צר לנו, אבל לא התקבלת","אנחנו מתחרטים שהודענו לך","הבקשה שלך הצליחה"], y:"We regret to inform you = צר לנו להודיע לך. זו הדרך הרשמית למסור חדשות רעות, ו־regret כאן לא אומר חרטה. ״אנחנו מתחרטים שהודענו לך״ הוא We regret informing you, עם ing. הבדל של סיומת אחת הופך הודעה לחרטה."},
+    {t:"frm", e:"Please be advised that the office is closed on Friday.", o:["לידיעתך, המשרד סגור ביום שישי","אנחנו מייעצים לך לסגור את המשרד","קיבלת עצה לבוא ביום שישי"], y:"Please be advised = לידיעתך, הודעה רשמית על עובדה. זו לא עצה, למרות המילה advise, אלא הודעה שכדאי לדעת. ״אנחנו מייעצים לך לסגור״ הוא We advise you to close the office."},
     {t:"frm", e:"Further to our conversation, please find attached the contract.", o:["בהמשך לשיחתנו, מצורף החוזה","אחרי שיחה ארוכה, מצאנו את החוזה","שיחה נוספת תצורף לחוזה"], y:"Further to = בהמשך ל…, פתיחה רשמית. further כאן לא אומר ״רחוק יותר״. please find attached = מצורף."},
-    {t:"frm", e:"Kindly reply at your earliest convenience.", o:["נא להשיב בהקדם האפשרי","תשיב רק כשנוח לך, אין לחץ","תענה בחביבות"], y:"at your earliest convenience = בהקדם האפשרי, ובפועל: מהר. זה לא ״מתי שנוח לך״, ו־kindly כאן פירושו ״נא״."},
-    {t:"phr", e:"Let's put it off.", o:["בוא נדחה את זה","בוא נכבה את זה","בוא נוריד את זה"], y:"put off = לדחות. turn off פירושו לכבות, ו־take off פירושו להוריד (בגד). במשמעות של phrasal verb, המילה הקטנה משנה הכול."},
-    {t:"phr", e:"I'll look into it.", o:["אבדוק את זה","אסתכל לתוך זה","אשמור על זה"], y:"look into = לבדוק, לחקור. זה לא ממש ״להסתכל לתוך״. ״לשמור על״ הוא look after, ו״להסתכל על״ הוא look at."},
-    {t:"phr", e:"We ran out of time.", o:["נגמר לנו הזמן","ברחנו מהזמן","רצנו מחוץ לזמן"], y:"run out of = נגמר לנו. אין כאן ריצה או בריחה: זה ביטוי שלם, שהמשמעות שלו לא נגזרת מהמילים. אחרי of בא הדבר שנגמר."},
-    {t:"phr", e:"He turned down the job offer.", o:["הוא סירב להצעת העבודה","הוא הנמיך את הצעת העבודה","הוא הפך את הצעת העבודה"], y:"turn down an offer = לסרב להצעה. turn down the music פירושו להנמיך, אבל עם offer זה סירוב מנומס להצעה."}
+    {t:"frm", e:"Kindly reply at your earliest convenience.", o:["נא להשיב בהקדם האפשרי","תשיב רק כשנוח לך, אין לחץ","תענה בחביבות"], y:"at your earliest convenience = בהקדם האפשרי, ובפועל: מהר. זה לא ״מתי שנוח לך״, ו־kindly כאן פירושו ״נא״. kindly הוא גם ״בחביבות״, אבל לפני בקשה במכתב הוא פשוט ״נא״."},
+    {t:"phr", e:"Let's put it off.", o:["בוא נדחה את זה","בוא נכבה את זה","בוא נוריד את זה"], y:"put off = לדחות. turn off פירושו לכבות, ו־take off פירושו להוריד (בגד). במשמעות של phrasal verb, המילה הקטנה משנה הכול. לכן ״בוא נכבה את זה״ הוא Let's turn it off, ו״בוא נוריד את זה״ הוא Let's take it off."},
+    {t:"phr", e:"I'll look into it.", o:["אבדוק את זה","אסתכל לתוך זה","אשמור על זה"], y:"look into = לבדוק, לחקור. זה לא ממש ״להסתכל לתוך״. ״לשמור על״ הוא look after, ו״להסתכל על״ הוא look at. כלומר ״אשמור על זה״ הוא I'll look after it."},
+    {t:"phr", e:"We ran out of time.", o:["נגמר לנו הזמן","ברחנו מהזמן","רצנו מחוץ לזמן"], y:"run out of = נגמר לנו. אין כאן ריצה או בריחה: זה ביטוי שלם, שהמשמעות שלו לא נגזרת מהמילים. אחרי of בא הדבר שנגמר. ״ברחנו״ הוא We ran away, ו״רצנו מחוץ ל…״ (למשל לבניין) הוא We ran out of the building. אותן מילים, ורק הדבר שאחרי of מגלה את המשמעות."},
+    {t:"phr", e:"He turned down the job offer.", o:["הוא סירב להצעת העבודה","הוא הנמיך את הצעת העבודה","הוא הפך את הצעת העבודה"], y:"turn down an offer = לסרב להצעה. turn down the music פירושו להנמיך, אבל עם offer זה סירוב מנומס להצעה. ״הוא הפך״ דבר פיזי היה He turned it over."}
   ],
   scene: {
     who: "Ben · your British teammate",

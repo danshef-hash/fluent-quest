@@ -70,18 +70,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אני רוצה שתתקשר אליו", e:"I want you to call him.", n:"want + מי + to"},
-      {h:"אתה רוצה שאני אנהג?", e:"Do you want me to drive?", n:"הצעה"},
-      {h:"היא ביקשה ממני לחכות", e:"She asked me to wait.", n:"ask + מי + to"},
-      {h:"הוא אמר לי לא לדאוג", e:"He told me not to worry.", n:"not לפני to"},
-      {h:"הייתי רוצה שתבדוק את זה", e:"I'd like you to check this.", n:"would like, מנומס"},
-      {h:"אני צריך שתעזור לי", e:"I need you to help me.", n:"need + מי + to"}
+      {h:"אני רוצה שתתקשר אליו", e:"I want you to call him.", n:"באנגלית אין ״אני רוצה ש…״. אומרים ״אני רוצה אותך להתקשר״: want + you + to call."},
+      {h:"אתה רוצה שאני אנהג?", e:"Do you want me to drive?", n:"me ולא I, כי הוא בא אחרי הפועל want. כך מציעים לעשות משהו במקום מישהו."},
+      {h:"היא ביקשה ממני לחכות", e:"She asked me to wait.", n:"״ביקשה ממני״ הוא asked me, בלי from. אחריו to ופועל: to wait."},
+      {h:"הוא אמר לי לא לדאוג", e:"He told me not to worry.", n:"״לא לדאוג״ הוא not to worry. ה־not בא לפני to, כמו בעברית."},
+      {h:"הייתי רוצה שתבדוק את זה", e:"I'd like you to check this.", n:"״הייתי רוצה״ הוא I'd like, מנומס יותר מ־I want, ומתאים לעבודה."},
+      {h:"אני צריך שתעזור לי", e:"I need you to help me.", n:"אותו מבנה כמו want: need + you + to help. לא I need that you."}
     ],
     pairs: [
-      {a:["I want to call him.","אני רוצה להתקשר אליו (אני)."], b:["I want you to call him.","אני רוצה שאתה תתקשר אליו."], w:"want to: אני עושה. want + מי + to: מישהו אחר עושה."},
-      {a:["She asked me to wait.","היא ביקשה ממני לחכות."], b:["She told me to wait.","היא אמרה לי לחכות (הוראה)."], w:"ask: בקשה. tell: הוראה."},
-      {a:["He told me to call.","הוא אמר לי להתקשר."], b:["He told me not to call.","הוא אמר לי לא להתקשר."], w:"שלילה: not לפני to."},
-      {a:["Do you want me to help?","אתה רוצה שאעזור?"], b:["Would you like me to help?","תרצה שאעזור? (מנומס יותר)"], w:"would like מנומס יותר מ־want."}
+      {a:["I want to call him.","אני רוצה להתקשר אליו (אני)."], b:["I want you to call him.","אני רוצה שאתה תתקשר אליו."], w:"יש מילה בין want ל־to? אז מישהו אחר עושה. אין? אז אתה עושה."},
+      {a:["She asked me to wait.","היא ביקשה ממני לחכות."], b:["She told me to wait.","היא אמרה לי לחכות (הוראה)."], w:"ask משאיר לי אפשרות לסרב. told אומר שנתנו לי הוראה."},
+      {a:["He told me to call.","הוא אמר לי להתקשר."], b:["He told me not to call.","הוא אמר לי לא להתקשר."], w:"מילה אחת, not, הופכת את המשמעות. היא באה לפני to: not to call."},
+      {a:["Do you want me to help?","אתה רוצה שאעזור?"], b:["Would you like me to help?","תרצה שאעזור? (מנומס יותר)"], w:"שתיהן הצעה לעזור. Would you like מתאים לאורח, ללקוח או למנהל. Do you want מתאים לחברים."}
     ],
     examples: [
       {e:"I want you to call him.", h:"אני רוצה שתתקשר אליו.", c:"work"},
@@ -172,18 +172,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"תן לי לעזור לך", e:"Let me help you.", n:"let + מי + בסיס"},
-      {h:"תעדכן אותי", e:"Let me know.", n:"ביטוי קבוע"},
-      {h:"זה מצחיק אותי", e:"It makes me laugh.", n:"make + מי + בסיס"},
-      {h:"הכריחו אותנו לחכות שעה", e:"They made us wait an hour.", n:"made + מי + בסיס"},
-      {h:"תוכל לעזור לי לסחוב את זה?", e:"Can you help me carry this?", n:"help + מי + בסיס"},
-      {h:"הבוס שלי מרשה לי לעבוד מהבית", e:"My boss lets me work from home.", n:"lets עם s"}
+      {h:"תן לי לעזור לך", e:"Let me help you.", n:"״תן לי״ הוא Let me. אחריו help בלי to, למרות ה־ל׳ של ״לעזור״."},
+      {h:"תעדכן אותי", e:"Let me know.", n:"תרגום מילולי: ״תן לי לדעת״. כך מסיימים המון מיילים והודעות."},
+      {h:"זה מצחיק אותי", e:"It makes me laugh.", n:"״מצחיק אותי״ הוא ״גורם לי לצחוק״: makes me laugh."},
+      {h:"הכריחו אותנו לחכות שעה", e:"They made us wait an hour.", n:"״הכריחו״ הוא made. גם אחרי made הפועל נשאר כמו במילון, בלי to: wait."},
+      {h:"תוכל לעזור לי לסחוב את זה?", e:"Can you help me carry this?", n:"אחרי help + me אפשר לשים carry, וגם to carry. שתיהן נכונות, והראשונה נפוצה יותר."},
+      {h:"הבוס שלי מרשה לי לעבוד מהבית", e:"My boss lets me work from home.", n:"My boss הוא אחד, ולכן lets עם s. work נשאר בלי to."}
     ],
     pairs: [
-      {a:["My parents let me go.","ההורים שלי הרשו לי ללכת."], b:["My parents made me go.","ההורים שלי הכריחו אותי ללכת."], w:"let: מרשה (אני רציתי). make: מכריח (לא רציתי)."},
-      {a:["Let me help.","תן לי לעזור (אני)."], b:["Let's help.","בוא נעזור (ביחד)."], w:"Let me: אני. Let's: אנחנו."},
-      {a:["They let us park here.","הם מרשים לנו לחנות פה."], b:["They allow us to park here.","מותר לנו לחנות פה (רשמי)."], w:"let בלי to,\u200F allow עם to."},
-      {a:["It makes me happy.","זה משמח אותי."], b:["It makes me laugh.","זה מצחיק אותי."], w:"make + מי + תיאור, או + פועל בבסיס."}
+      {a:["My parents let me go.","ההורים שלי הרשו לי ללכת."], b:["My parents made me go.","ההורים שלי הכריחו אותי ללכת."], w:"let: רציתי, והם הרשו. made: לא רציתי, והם הכריחו. המשפט נראה אותו דבר, והסיפור הפוך."},
+      {a:["Let me help.","תן לי לעזור (אני)."], b:["Let's help.","בוא נעזור (ביחד)."], w:"Let me: אני עושה. Let's הוא קיצור של Let us: אנחנו עושים ביחד."},
+      {a:["They let us park here.","הם מרשים לנו לחנות פה."], b:["They allow us to park here.","מותר לנו לחנות פה (רשמי)."], w:"אותה משמעות, אבל allow נשמע רשמי, ואחריו חייב לבוא to. אחרי let אף פעם לא."},
+      {a:["It makes me happy.","זה משמח אותי."], b:["It makes me laugh.","זה מצחיק אותי."], w:"אחרי make me יכול לבוא תיאור (happy) או פועל כמו במילון (laugh). לא makes me to laugh."}
     ],
     examples: [
       {e:"Let me help you.", h:"תן לי לעזור לך.", c:"friends"},
@@ -241,9 +241,9 @@ window.UNITS.push({
     {t:"letmake", h:"הבוס מרשה לי לעבוד מהבית.", w:"My boss lets me to work from home.", o:["My boss lets me work from home.","My boss lets me to work from home.","My boss lets that I work from home."],
      y:"let + מי + בסיס, בלי to: lets me work. let לא מקבל that. אם רוצים to, יש מילה אחרת: allow: My boss allows me to work from home."},
     {t:"letmake", h:"מותר לנו לחנות פה.", w:"They allow us park here.", o:["They allow us to park here.","They allow us park here.","They let us to park here."],
-     y:"allow (להרשות, רשמי) בא עם to: allow us to park. let בא בלי to: let us park. לכל אחד הכלל שלו, ולכן גם let us to park שגוי."},
+     y:"allow (להרשות, רשמי) חייב to אחריו: allow us to park. בלי to (allow us park) המשפט חסר. let הוא ההפך: אף פעם בלי to מיותר, let us park. לכל אחד הכלל שלו, ולכן גם let us to park שגוי."},
     {t:"letmake", h:"הכריחו אותנו לחכות.", w:"They made us waiting.", o:["They made us wait.","They made us waiting.","They made us to wait."],
-     y:"make + מי + פועל בבסיס: They made us wait. בלי ing ובלי to. made הוא העבר של make, אבל הפועל שאחרי us נשאר בבסיס. גם בשאלה: Did they make you wait?"},
+     y:"make + מי + פועל בבסיס: They made us wait. בלי ing ובלי to. made הוא העבר של make, אבל הפועל שאחרי us נשאר בבסיס. גם בשאלה: Did they make you wait? לכן waiting שגוי: ה־ing לא בא אחרי make."},
     {t:"letmake", h:"זה משמח אותי.", w:"It makes me to happy.", o:["It makes me happy.","It makes me to happy.","It makes happy me."],
      y:"make + מי + תיאור: It makes me happy. to לא בא לפני תיאור. הסדר הוא make, אחריו מי, ואחריו התיאור, ולכן makes happy me שגוי."}
   ],
@@ -255,9 +255,9 @@ window.UNITS.push({
     {t:"wantto", s:"Do you want me ___ drive?", o:["to","that","for"], y:"התשובה: to. Do you want me to drive? (שאנהג?). that ו־for לא מתאימים, גם אם בעברית ״ש…״. me ולא I, כי זה מי שהפועל מכוון אליו."},
     {t:"wantto", s:"I asked ___ to help me.", o:["him","from him","he"], y:"התשובה: him. ask + מי, בלי from: I asked him. he צריך להפוך ל־him אחרי הפועל. בעברית ״ביקשתי ממנו״, ולכן מתפתים ל־from."},
     {t:"wantto", s:"I'd like you ___ meet my wife.", o:["to","that","will"], y:"התשובה: to. would like + מי + to + פועל, כמו want, רק מנומס יותר. that ו־will לא באים כאן. I'd like = I would like."},
-    {t:"letmake", s:"Let me ___ you.", o:["help","to help","helping"], y:"התשובה: help. אחרי let + מי בא פועל בבסיס, בלי to ובלי ing. בעברית ״לעזור״ עם ל׳, ובאנגלית let me help."},
+    {t:"letmake", s:"Let me ___ you.", o:["help","to help","helping"], y:"התשובה: help. אחרי let + מי בא פועל בבסיס, בלי to ובלי ing. בעברית ״לעזור״ עם ל׳, ובאנגלית let me help. helping לא מתאים, כי אחרי let תמיד צורת המילון."},
     {t:"letmake", s:"This song makes me ___.", o:["happy","to happy","happily"], y:"התשובה: happy. make + מי + תיאור: makes me happy. to לא בא לפני תיאור, ו־happily (בשמחה) הוא תואר פועל, ולא מתאים כאן."},
-    {t:"letmake", s:"They made us ___ an hour.", o:["wait","to wait","waiting"], y:"התשובה: wait. make + מי + בסיס, גם בעבר (made). בלי to ובלי ing. בעברית ״הכריחו אותנו לחכות״ עם ל׳, ובאנגלית בלי to."},
+    {t:"letmake", s:"They made us ___ an hour.", o:["wait","to wait","waiting"], y:"התשובה: wait. make + מי + בסיס, גם בעבר (made). בלי to ובלי ing. בעברית ״הכריחו אותנו לחכות״ עם ל׳, ובאנגלית בלי to. לכן waiting שגוי, וגם to wait."},
     {t:"letmake", s:"They don't allow us ___ park here.", o:["to","(בלי מילה)","for"], y:"התשובה: to. allow בא עם to: allow us to park. בלי to זה המבנה של let, ו־for לא מתאים. let us park ו־allow us to park אומרים אותו דבר."},
     {t:"letmake", s:"My parents didn't ___ me go to the party.", o:["let","allow","make"], y:"התשובה: let. didn't let me go: לא הרשו לי ללכת. allow צריך to (allow me to go), ו־make me go פירושו ״הכריחו אותי ללכת״, הפוך."},
     {t:"letmake", s:"Can you help me ___ this?", o:["carry","carrying","carried"], y:"התשובה: carry. help + מי + בסיס (או to + בסיס). carrying ו־carried לא מתאימים אחרי help me."},
@@ -266,11 +266,11 @@ window.UNITS.push({
   meaning: [
     {t:"wantto", e:"I want you to call him.", o:["אני רוצה שאתה תתקשר אליו","אני רוצה להתקשר אליו","אני רוצה שהוא יתקשר אליך"], y:"want + you + to: מי שצריך לעשות הוא you. ״אני רוצה להתקשר״ הוא I want to call him, בלי you."},
     {t:"wantto", e:"She told me not to worry.", o:["היא אמרה לי לא לדאוג","היא לא אמרה לי לדאוג","היא אמרה שהיא לא דואגת"], y:"told me not to: הוראה או עצה בשלילה. ״לא אמרה לי״ הוא She didn't tell me, ו״היא לא דואגת״ הוא She isn't worried."},
-    {t:"wantto", e:"Would you like me to book a table?", o:["תרצה שאזמין שולחן?","תרצה להזמין שולחן?","הזמנת שולחן?"], y:"Would you like me to…: הצעה, ״שאני אעשה…״. ״תרצה להזמין?״ הוא Would you like to book a table?, בלי me."},
+    {t:"wantto", e:"Would you like me to book a table?", o:["תרצה שאזמין שולחן?","תרצה להזמין שולחן?","הזמנת שולחן?"], y:"Would you like me to…: הצעה, ״שאני אעשה…״. ״תרצה להזמין?״ הוא Would you like to book a table?, בלי me. ״הזמנת שולחן?״ הוא Did you book a table?"},
     {t:"wantto", e:"He asked me to wait.", o:["הוא ביקש ממני לחכות","הוא שאל אותי אם אני מחכה","הוא חיכה לי"], y:"ask + מי + to: לבקש ממישהו לעשות. ״שאל אם אני מחכה״ הוא He asked me if I was waiting, ו״חיכה לי״ הוא He waited for me."},
     {t:"letmake", e:"My parents made me study.", o:["ההורים שלי הכריחו אותי ללמוד","ההורים שלי הרשו לי ללמוד","ההורים שלי למדו איתי"], y:"make + מי + בסיס: הכריחו, גרמו. ״הרשו לי״ הוא My parents let me study, ו״למדו איתי״ הוא studied with me."},
-    {t:"letmake", e:"Let me know.", o:["תעדכן אותי","תן לי לדעת הכול עכשיו","אני יודע"], y:"Let me know: ביטוי קבוע, ״תעדכן אותי, תגיד לי״. ״אני יודע״ הוא I know. משתמשים בו המון בעבודה ובמיילים, בסוף בקשה."},
-    {t:"letmake", e:"It makes me laugh.", o:["זה מצחיק אותי","זה גורם לי לצחוק על מישהו","אני אצחק על זה מחר"], y:"make + me + פועל: זה גורם לי לעשות את זה, כלומר זה מצחיק אותי. אין כאן ״על מישהו״, ואין עתיד."},
+    {t:"letmake", e:"Let me know.", o:["תעדכן אותי","תן לי לדעת הכול עכשיו","אני יודע"], y:"Let me know: ביטוי קבוע, ״תעדכן אותי, תגיד לי״. ״אני יודע״ הוא I know. משתמשים בו המון בעבודה ובמיילים, בסוף בקשה. זה גם לא דחוף כמו ״עכשיו״: אפשר לענות מתי שנוח."},
+    {t:"letmake", e:"It makes me laugh.", o:["זה מצחיק אותי","זה גורם לי לצחוק על מישהו","אני אצחק על זה מחר"], y:"make + me + פועל: זה גורם לי לעשות את זה, כלומר זה מצחיק אותי. אין כאן ״על מישהו״, ואין עתיד. ״אני אצחק על זה מחר״ הוא I'll laugh about it tomorrow."},
     {t:"letmake", e:"They let us stay late.", o:["הם הרשו לנו להישאר עד מאוחר","הם הכריחו אותנו להישאר עד מאוחר","הם נשארו איתנו עד מאוחר"], y:"let + מי + בסיס: הרשו. ״הכריחו״ הוא They made us stay late, ו״נשארו איתנו״ הוא They stayed with us."}
   ],
   scene: {

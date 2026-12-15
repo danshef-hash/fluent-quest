@@ -67,17 +67,17 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"דמיינו כיתה שבה כל ילד מרגיש שרואים אותו", e:"Imagine a classroom where every child feels seen.", n:"Imagine a… where"},
-      {h:"מה אם לכל מורה היה עוזר?", e:"What if every teacher had an assistant?", n:"What if + עבר"},
-      {h:"זה לא עניין של טכנולוגיה, אלא של אנשים", e:"It's not about technology, it's about people.", n:"ניגוד"},
-      {h:"זה מהיר יותר, זול יותר והוגן יותר", e:"It's faster, cheaper and fairer.", n:"שלשה"},
-      {h:"הגיע הזמן לפעול", e:"It's time to act.", n:"It's time to"},
-      {h:"כמה מאיתנו ישבו בישיבה מיותרת?", e:"How many of us have sat in a pointless meeting?", n:"שאלה רטורית"}
+      {h:"דמיינו כיתה שבה כל ילד מרגיש שרואים אותו", e:"Imagine a classroom where every child feels seen.", n:"Imagine בלי you ובלי that: ישר התמונה. where, כי הכיתה היא מקום. feels עם s, כי every child הוא אחד."},
+      {h:"מה אם לכל מורה היה עוזר?", e:"What if every teacher had an assistant?", n:"״מה אם היה…?״ הוא דמיון, ולכן had בעבר, למרות שמדברים על העתיד."},
+      {h:"זה לא עניין של טכנולוגיה, אלא של אנשים", e:"It's not about technology, it's about people.", n:"״עניין של״ הוא about, והוא חוזר בשני החלקים. החזרה היא שעושה את הרושם."},
+      {h:"זה מהיר יותר, זול יותר והוגן יותר", e:"It's faster, cheaper and fairer.", n:"שלושה דברים ברצף נשמעים שלמים: שניים מעט מדי, ארבעה יותר מדי. and רק לפני האחרון."},
+      {h:"הגיע הזמן לפעול", e:"It's time to act.", n:"It's time to ואחריו פועל כמו במילון. קצר, ומתאים לסוף של נאום."},
+      {h:"כמה מאיתנו ישבו בישיבה מיותרת?", e:"How many of us have sat in a pointless meeting?", n:"שאלה שלא מחכים לתשובה עליה. have sat, כי שואלים על ניסיון בחיים. pointless הוא ״מיותר, בלי טעם״."}
     ],
     pairs: [
       {a:["Our product improves learning.","המוצר שלנו משפר למידה. (מידע)"], b:["Imagine a classroom where every child learns at their own pace.","דמיינו כיתה שבה כל ילד לומד בקצב שלו. (תמונה)"], w:"השני גורם לקהל לראות משהו בראש, ולכן הוא זוכר אותו."},
-      {a:["Technology is not the main thing.","הטכנולוגיה היא לא העיקר."], b:["It's not about technology, it's about people.","זה לא עניין של טכנולוגיה, אלא של אנשים."], w:"הניגוד שם את המסר (people) בסוף, בזרקור."},
-      {a:["It's time that we will act.","(שגוי)"], b:["It's time to act.","הגיע הזמן לפעול."], w:"אחרי It's time בא to + פועל בבסיס. בלי will."},
+      {a:["Technology is not the main thing.","הטכנולוגיה היא לא העיקר."], b:["It's not about technology, it's about people.","זה לא עניין של טכנולוגיה, אלא של אנשים."], w:"שני המשפטים אומרים דבר דומה. השני חזק יותר, כי המילה החשובה (people) מגיעה בסוף, והסוף הוא מה שהקהל זוכר."},
+      {a:["It's time that we will act.","(שגוי)"], b:["It's time to act.","הגיע הזמן לפעול."], w:"אחרי It's time בא to ואחריו הפועל כמו במילון: It's time to act. העברית אומרת ״הגיע הזמן שנפעל״, ולכן נוטים להוסיף that ו־will, אבל שניהם מיותרים כאן."},
       {a:["Imagine that you are in a class where…","דמיינו שאתם בכיתה שבה… (נכון, אבל חלש)"], b:["Imagine a class where…","דמיינו כיתה שבה… (חזק)"], w:"Imagine + שם ותיאור קצר וחד יותר, ונשמע כמו נואם."}
     ],
     examples: [
@@ -166,17 +166,17 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"לפי מחקר שנעשה לאחרונה, אחד מכל חמישה תלמידים מרגיש בודד", e:"According to a recent study, one in five students feels lonely.", n:"one in five + יחיד"},
-      {h:"מחקרים מראים שהפסקות קצרות עוזרות", e:"Research shows that short breaks help.", n:"research בלי s"},
-      {h:"שלושה מתוך ארבעה מורים השתמשו בזה", e:"Three out of four teachers used it.", n:"out of"},
-      {h:"זה שווה ערך ליום לימודים שלם בשבוע", e:"That's the equivalent of a full school day every week.", n:"the equivalent of"},
-      {h:"למשל, דנה חסכה שעתיים בשבוע", e:"For example, Dana saved two hours a week.", n:"For example, בהתחלה"},
-      {h:"למעשה, חלק משתמשים בזה כל יום", e:"In fact, some use it every day.", n:"In fact מחזק"}
+      {h:"לפי מחקר שנעשה לאחרונה, אחד מכל חמישה תלמידים מרגיש בודד", e:"According to a recent study, one in five students feels lonely.", n:"קודם המקור, ואז המספר. one in five הוא אחד, ולכן feels עם s."},
+      {h:"מחקרים מראים שהפסקות קצרות עוזרות", e:"Research shows that short breaks help.", n:"research לא סופרים, ולכן בלי s, והפועל ביחיד: shows. רוצים רבים? Studies show."},
+      {h:"שלושה מתוך ארבעה מורים השתמשו בזה", e:"Three out of four teachers used it.", n:"״שלושה מתוך ארבעה״ הוא three out of four. אפשר גם three in four."},
+      {h:"זה שווה ערך ליום לימודים שלם בשבוע", e:"That's the equivalent of a full school day every week.", n:"״שווה ערך ל…״ הוא the equivalent of. כך מספר יבש הופך למשהו שאפשר לדמיין."},
+      {h:"למשל, דנה חסכה שעתיים בשבוע", e:"For example, Dana saved two hours a week.", n:"מספר משכנע את הראש, ודוגמה עם שם משכנעת את הלב. For example בהתחלה, עם פסיק."},
+      {h:"למעשה, חלק משתמשים בזה כל יום", e:"In fact, some use it every day.", n:"In fact לא מתקן את מה שאמרת, אלא מוסיף משהו חזק יותר."}
     ],
     pairs: [
       {a:["One from five students feels lonely.","(שגוי)"], b:["One in five students feels lonely.","אחד מכל חמישה תלמידים מרגיש בודד."], w:"באנגלית: one in five או one out of five, לא from."},
       {a:["Researches show that it works.","(שגוי)"], b:["Research shows that it works.","מחקרים מראים שזה עובד."], w:"research לא סופרים, ולכן בלי s, והפועל ביחיד: shows."},
-      {a:["We save 400 hours a year.","אנחנו חוסכים 400 שעות בשנה. (מופשט)"], b:["We save 400 hours a year. That's ten full work weeks.","אנחנו חוסכים 400 שעות בשנה. זה עשרה שבועות עבודה מלאים."], w:"השני הופך מספר מופשט למשהו שאפשר לדמיין."},
+      {a:["We save 400 hours a year.","אנחנו חוסכים 400 שעות בשנה. (מופשט)"], b:["We save 400 hours a year. That's ten full work weeks.","אנחנו חוסכים 400 שעות בשנה. זה עשרה שבועות עבודה מלאים."], w:"קשה לדעת אם 400 שעות זה הרבה או מעט. המשפט הנוסף, ״זה עשרה שבועות עבודה״, הופך את המספר לדבר שכל אחד יכול לדמיין."},
       {a:["Many people use it.","הרבה אנשים משתמשים בזה."], b:["Take Dana, for example. She uses it every morning.","קחו את דנה, למשל. היא משתמשת בזה כל בוקר."], w:"דוגמה של אדם אחד, עם שם, משכנעת יותר מ״הרבה אנשים״."}
     ],
     examples: [
@@ -217,11 +217,11 @@ window.UNITS.push({
   ],
   traps: [
     {t:"prs", h:"דמיינו כיתה שבה כל ילד מרגיש שרואים אותו.", w:"Imagine that you are in a class that every child feels seen.", o:["Imagine a classroom where every child feels seen.","Imagine that you are in a class that every child feels seen.","Imagine a classroom where every child feel seen."],
-     y:"Imagine + שם (a classroom) + where פותח תמונה חדה. where ולא that, כי מדובר במקום (שבה). Imagine that you are… נכון בדקדוק, אבל ארוך וחלש על במה. every child הוא יחיד, ולכן feels עם s."},
+     y:"Imagine + שם (a classroom) + where פותח תמונה חדה. where ולא that, כי מדובר במקום (שבה). Imagine that you are… נכון בדקדוק, אבל ארוך וחלש על במה. every child הוא יחיד, ולכן feels עם s. ב־where every child feel חסר ה־s: every נשמע כמו הרבה, אבל הפועל אחריו תמיד ביחיד."},
     {t:"prs", h:"הגיע הזמן לפעול.", w:"It's time that we will act.", o:["It's time to act.","It's time that we will act.","It's the time for acting."],
      y:"אחרי It's time בא to + פועל בבסיס: It's time to act. will לא בא כאן. אפשר גם It's time we acted (עם עבר), אבל זה מבנה מתקדם יותר. the time for acting נשמע כמו תרגום, ולא כמו קריאה לפעולה."},
     {t:"prs", h:"זה לא עניין של טכנולוגיה, אלא של אנשים.", w:"It's not technology, it's yes people.", o:["It's not about technology, it's about people.","It's not technology, it's yes people.","It's not about technology, but it's people about."],
-     y:"״עניין של״ באנגלית: about. It's not about X, it's about Y: מבנה ניגוד קבוע, עם about בשני החלקים. yes הוא תרגום של ״כן״ העברי, ולא קיים כאן. והסדר בחלק השני זהה לחלק הראשון: it's about people."},
+     y:"״עניין של״ באנגלית: about. It's not about X, it's about Y: מבנה ניגוד קבוע, עם about בשני החלקים. yes הוא תרגום של ״כן״ העברי, ולא קיים כאן. והסדר בחלק השני זהה לחלק הראשון: it's about people. ב־it's people about המילה about נפלה לסוף, כמו בשאלה, וכאן זו לא שאלה."},
     {t:"prs", h:"מה אם לכל מורה היה עוזר?", w:"What if every teacher will have an assistant?", o:["What if every teacher had an assistant?","What if every teacher will have an assistant?","What if every teachers had an assistant?"],
      y:"What if + עבר (had): שאלה של דמיון, כמו בתנאי הדמיוני. will לא בא אחרי if. every בא עם יחיד: every teacher, ולא every teachers. אפשר גם What if every teacher has…? בהווה, כשזה אפשרות ממשית."},
     {t:"prs", h:"כמה מאיתנו ישבו בישיבה מיותרת?", w:"How much from us sat in a pointless meeting?", o:["How many of us have sat in a pointless meeting?","How much from us sat in a pointless meeting?","How many from us have sat in a pointless meeting?"],
@@ -248,9 +248,9 @@ window.UNITS.push({
     {t:"prs", s:"What if every teacher ___ an assistant?", o:["had","will have","have"], y:"התשובה: had. What if + עבר: שאלה של דמיון. will לא בא אחרי if, ו־have לא מתאים ל־every teacher, שהוא יחיד."},
     {t:"prs", s:"How many ___ us have sat in a pointless meeting?", o:["of","from","in"], y:"התשובה: of. How many of us = כמה מאיתנו. from ו־in לא מתאימים, גם אם בעברית ״מ־״. זו שאלה רטורית."},
     {t:"prs", s:"The question isn't whether we can, ___ whether we should.", o:["it's","but it","so"], y:"התשובה: it's. The question isn't X, it's Y: ניגוד ששם את המסר בסוף. but it חסר is, ו־so לא יוצר ניגוד."},
-    {t:"prs", s:"Let's ___ schools that children love.", o:["build","to build","building"], y:"התשובה: build. אחרי Let's בא פועל בבסיס, בלי to ובלי ing. זו קריאה לפעולה, שמכניסה גם את הדובר וגם את הקהל."},
+    {t:"prs", s:"Let's ___ schools that children love.", o:["build","to build","building"], y:"התשובה: build. אחרי Let's הפועל תמיד כמו במילון, ולכן to build ו־building שגויים. זו קריאה לפעולה, שמכניסה גם את הדובר וגם את הקהל."},
     {t:"evd", s:"One ___ five students feels lonely.", o:["in","from","of the"], y:"התשובה: in. one in five = אחד מכל חמישה. from הוא תרגום מילולי, ו־of the five מתאים רק לקבוצה מסוימת שכבר הוזכרה."},
-    {t:"evd", s:"___ shows that short breaks help.", o:["Research","Researches","A research"], y:"התשובה: Research. research לא סופרים: בלי s ובלי a, והפועל ביחיד (shows). אפשר גם Studies show, ברבים."},
+    {t:"evd", s:"___ shows that short breaks help.", o:["Research","Researches","A research"], y:"התשובה: Research. research לא סופרים: בלי s ובלי a, והפועל ביחיד (shows). אפשר גם Studies show, ברבים. לכן Researches ברבים לא מתאים, גם כשיש הרבה מחקרים."},
     {t:"evd", s:"Three ___ of four teachers used it.", o:["out","from","in of"], y:"התשובה: out. three out of four = שלושה מתוך ארבעה. from לא מתאים, ו־in of לא קיים. אחרי out of בא רבים: teachers."},
     {t:"evd", s:"According ___ a recent study, sleep matters.", o:["to","by","from"], y:"התשובה: to. According to + מקור = לפי. by ו־from לא באים אחרי according, גם אם בעברית ״לפי״ או ״מ־״."},
     {t:"evd", s:"That's the ___ of a full school day every week.", o:["equivalent","equal","same like"], y:"התשובה: equivalent. That's the equivalent of… = זה שווה ערך ל…. equal הוא תיאור, ו־same like שגוי (the same as)."},
@@ -259,13 +259,13 @@ window.UNITS.push({
   ],
   meaning: [
     {t:"prs", e:"What if every teacher had an assistant?", o:["מה אם לכל מורה היה עוזר? (שאלה של דמיון)","מה קרה כשלכל מורה היה עוזר?","לכל מורה היה עוזר"], y:"What if + עבר היא שאלה רטורית של דמיון: ״תחשבו איך זה היה נראה״. היא לא מדברת על משהו שקרה בעבר."},
-    {t:"prs", e:"We've all been there.", o:["כולנו היינו במצב הזה","כולנו ביקרנו שם","כולנו נמצאים שם עכשיו"], y:"We've all been there = כולנו חווינו את זה. זה לא מקום אמיתי, אלא מצב. משפט שמחבר את הדובר לקהל."},
-    {t:"prs", e:"It's time we took this seriously.", o:["הגיע הזמן שניקח את זה ברצינות","לקחנו את זה ברצינות בזמן","זה הזמן שלקחנו"], y:"It's time + עבר = הגיע הזמן ש…, עם ביקורת קלה: היה צריך לעשות את זה כבר. took כאן לא מדבר על עבר."},
-    {t:"prs", e:"This isn't a cost. It's an investment.", o:["זו לא הוצאה, אלא השקעה","זה לא עולה כסף","זו השקעה יקרה"], y:"ניגוד: לא X, אלא Y. המשפט משנה את נקודת המבט של הקהל: מה שנראה כהוצאה הוא בעצם השקעה, שתחזיר את עצמה."},
-    {t:"evd", e:"One in five students feels lonely.", o:["אחד מכל חמישה תלמידים מרגיש בודד","חמישה תלמידים מרגישים בודדים","תלמיד אחד מרגיש בודד חמש פעמים"], y:"one in five = אחד מכל חמישה, כלומר 20 אחוז. זו דרך להציג אחוזים כך שהקהל ירגיש אותם, ולא רק ישמע אותם."},
+    {t:"prs", e:"We've all been there.", o:["כולנו היינו במצב הזה","כולנו ביקרנו שם","כולנו נמצאים שם עכשיו"], y:"We've all been there הוא ״כולנו היינו במצב הזה״. ״שם״ הוא המצב, ולא מקום. ״כולנו ביקרנו שם״, במקום אמיתי, הוא We've all visited it. ״כולנו נמצאים שם עכשיו״ הוא We're all there now."},
+    {t:"prs", e:"It's time we took this seriously.", o:["הגיע הזמן שניקח את זה ברצינות","לקחנו את זה ברצינות בזמן","זה הזמן שלקחנו"], y:"It's time + עבר = הגיע הזמן ש…, עם ביקורת קלה: היה צריך לעשות את זה כבר. took כאן לא מדבר על עבר. ״זה הזמן שלקחנו״ היה It's the time we took, עם the."},
+    {t:"prs", e:"This isn't a cost. It's an investment.", o:["זו לא הוצאה, אלא השקעה","זה לא עולה כסף","זו השקעה יקרה"], y:"It's not X, it's Y מחליף נקודת מבט: נראה לך שזו הוצאה, ובעצם זו השקעה שתחזיר את עצמה. ״זה לא עולה כסף״ הוא It's free, והמשפט לא אומר את זה. ״השקעה יקרה״ הייתה an expensive investment."},
+    {t:"evd", e:"One in five students feels lonely.", o:["אחד מכל חמישה תלמידים מרגיש בודד","חמישה תלמידים מרגישים בודדים","תלמיד אחד מרגיש בודד חמש פעמים"], y:"one in five = אחד מכל חמישה, כלומר 20 אחוז. זו דרך להציג אחוזים כך שהקהל ירגיש אותם, ולא רק ישמע אותם. ״חמש פעמים״ היה five times. כאן in פירושה ״מתוך״."},
     {t:"evd", e:"That's the equivalent of a full school day every week.", o:["זה שווה ערך ליום לימודים שלם בכל שבוע","זה יום לימודים שווה","כל שבוע יש יום לימודים"], y:"That's the equivalent of… הופך מספר מופשט (שעות) למשהו שאפשר לדמיין (יום לימודים שלם), וכך הקהל מרגיש אותו."},
     {t:"evd", e:"The numbers speak for themselves.", o:["המספרים ברורים, לא צריך להסביר","המספרים מדברים בקול","המספרים מדברים על עצמם"], y:"The numbers speak for themselves = המספרים מדברים בעד עצמם: הם כל כך ברורים, שאין צורך בהסבר נוסף."},
-    {t:"evd", e:"In fact, some use it every day.", o:["למעשה, חלק משתמשים בזה כל יום (ואפילו יותר מזה)","בעובדה, חלק משתמשים","חלק משתמשים בזה, אבל לא באמת"], y:"In fact מחזק את מה שנאמר ומוסיף משהו מפתיע יותר. הוא לא מבטל ולא מתקן את המשפט הקודם, אלא מוסיף לו."}
+    {t:"evd", e:"In fact, some use it every day.", o:["למעשה, חלק משתמשים בזה כל יום (ואפילו יותר מזה)","בעובדה, חלק משתמשים","חלק משתמשים בזה, אבל לא באמת"], y:"In fact מוסיף משהו חזק יותר: לא רק שמשתמשים, אלא כל יום. ״בעובדה״ הוא תרגום מילולי שלא קיים בעברית. ״אבל לא באמת״ היה but not really, ההפך: In fact מחזק ולא מבטל."}
   ],
   scene: {
     who: "Dr. Maya Ross · speech coach",

@@ -73,18 +73,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אני כותב כדי לשאול על החשבונית", e:"I'm writing to ask about the invoice.", n:"I'm writing to + פועל"},
-      {h:"מצורף הדוח", e:"Please find attached the report.", n:"ביטוי קבוע"},
-      {h:"תודה על המייל", e:"Thank you for your email.", n:"email, לא mail"},
-      {h:"תעדכן אותי אם יש שאלות", e:"Please let me know if you have any questions.", n:"let me know"},
-      {h:"מחכה לתשובתך", e:"I look forward to hearing from you.", n:"to + ing"},
-      {h:"מקווה שאת בטוב", e:"I hope you're well.", n:"שורת פתיחה"}
+      {h:"אני כותב כדי לשאול על החשבונית", e:"I'm writing to ask about the invoice.", n:"המשפט הראשון אומר מיד למה אתה כותב. אחרי to בא פועל: ask. לפני דבר אומרים about."},
+      {h:"מצורף הדוח", e:"Please find attached the report.", n:"תרגום מילולי: ״אנא מצא את הדוח מצורף״. אף אחד לא מחפש כלום, זה פשוט נוסח קבוע."},
+      {h:"תודה על המייל", e:"Thank you for your email.", n:"for אחרי Thank you, ולא on. ו־email ולא mail, כי mail הוא דואר של מכתבים."},
+      {h:"תעדכן אותי אם יש שאלות", e:"Please let me know if you have any questions.", n:"משפט סיום שמתאים כמעט לכל מייל. בעברית ״אם יש שאלות״, ובאנגלית אומרים למי: if you have."},
+      {h:"מחכה לתשובתך", e:"I look forward to hearing from you.", n:"to כאן הוא ״ל…״ כמו לפני שם, ולכן אחריו hearing עם ing, ולא hear."},
+      {h:"מקווה שאת בטוב", e:"I hope you're well.", n:"באה אחרי השם ולפני העניין עצמו. מתאימה לגבר, לאישה ולכמה אנשים."}
     ],
     pairs: [
-      {a:["Hi Dana,","היי דנה, (רגיל בעבודה)"], b:["Dear Ms. Cohen,","גברת כהן היקרה, (רשמי)"], w:"Hi + שם פרטי ברוב המיילים. Dear + תואר ושם משפחה לרשמי, או למי שלא מכירים."},
-      {a:["Best regards,","בברכה, (רגיל)"], b:["Yours sincerely,","בכבוד רב, (רשמי מאוד)"], w:"Best regards מתאים כמעט לכל מייל עבודה."},
-      {a:["I look forward to hearing from you.","מחכה לתשובתך. (רשמי)"], b:["Talk soon!","נדבר! (חברי)"], w:"למי שלא מכירים טוב: הראשון."},
-      {a:["Please find attached the report.","מצורף הדוח. (רשמי)"], b:["I've attached the report.","צירפתי את הדוח. (רגיל)"], w:"שניהם נכונים. השני פשוט יותר."}
+      {a:["Hi Dana,","היי דנה, (רגיל בעבודה)"], b:["Dear Ms. Cohen,","גברת כהן היקרה, (רשמי)"], w:"Hi Dana מתאים לרוב המיילים בעבודה, גם למי שלא פגשת. Dear Ms. Cohen שמור למייל רשמי, למשל לגוף גדול או בקשת עבודה."},
+      {a:["Best regards,","בברכה, (רגיל)"], b:["Yours sincerely,","בכבוד רב, (רשמי מאוד)"], w:"Best regards תמיד בטוח. Yours sincerely מתאים למכתב רשמי, ובמייל רגיל הוא נשמע כבד."},
+      {a:["I look forward to hearing from you.","מחכה לתשובתך. (רשמי)"], b:["Talk soon!","נדבר! (חברי)"], w:"הבחירה תלויה בקשר. ללקוח חדש: I look forward to. לעמית שמדברים איתו כל יום: Talk soon!"},
+      {a:["Please find attached the report.","מצורף הדוח. (רשמי)"], b:["I've attached the report.","צירפתי את הדוח. (רגיל)"], w:"שתי הדרכים נכונות. Please find attached נשמע כמו מכתב. I've attached נשמע כמו אדם שמדבר, והיום מעדיפים אותו."}
     ],
     examples: [
       {e:"I'm writing to ask about the invoice.", h:"אני כותב כדי לשאול על החשבונית.", c:"work"},
@@ -173,18 +173,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"רק מתעדכן לגבי המייל הקודם שלי", e:"I'm just following up on my last email.", n:"follow up on"},
-      {h:"סליחה על התשובה המאוחרת", e:"Sorry for the late reply.", n:"late + שם"},
-      {h:"כפי שכתבתי במייל הקודם", e:"As mentioned in my last email.", n:"בלי האשמה"},
-      {h:"אודה לך אם תשלח את זה עד שישי", e:"I'd appreciate it if you could send it by Friday.", n:"by = עד"},
-      {h:"יש עדכון לגבי החשבונית?", e:"Any update on the invoice?", n:"שאלה קצרה"},
-      {h:"רק תזכורת שהפגישה מחר", e:"Just a reminder that the meeting is tomorrow.", n:"reminder, לא remind"}
+      {h:"רק מתעדכן לגבי המייל הקודם שלי", e:"I'm just following up on my last email.", n:"follow up on הוא ״לחזור לנושא״. just מראה שאתה לא לוחץ."},
+      {h:"סליחה על התשובה המאוחרת", e:"Sorry for the late reply.", n:"late הוא תיאור, ולכן חייב אחריו דבר: reply. לא Sorry for the late."},
+      {h:"כפי שכתבתי במייל הקודם", e:"As mentioned in my last email.", n:"מזכיר בנימוס שכבר כתבת, בלי לומר ״כבר אמרתי לך״."},
+      {h:"אודה לך אם תשלח את זה עד שישי", e:"I'd appreciate it if you could send it by Friday.", n:"by הוא ״עד, ולא מאוחר יותר״. ה־it אחרי appreciate נראה מיותר, אבל הוא חובה."},
+      {h:"יש עדכון לגבי החשבונית?", e:"Any update on the invoice?", n:"קצר וידידותי, מתאים לשורת נושא או להודעה. מתאים למי שכבר מכירים."},
+      {h:"רק תזכורת שהפגישה מחר", e:"Just a reminder that the meeting is tomorrow.", n:"reminder הוא ״תזכורת״. remind הוא ״להזכיר״, ולכן הוא לא יכול לבוא אחרי a."}
     ],
     pairs: [
-      {a:["I remind you that the meeting is tomorrow.","אני מזכיר לך ש… (נשמע כמו נזיפה)"], b:["Just a reminder that the meeting is tomorrow.","רק תזכורת ש… (ידידותי)"], w:"Just a reminder רך ומקצועי."},
-      {a:["As I already told you…","כמו שכבר אמרתי לך… (כועס)"], b:["As mentioned in my last email…","כפי שכתבתי במייל הקודם… (מקצועי)"], w:"אותו תוכן, בלי האשמה."},
-      {a:["Sorry for the late reply.","סליחה על התשובה המאוחרת."], b:["Apologies for the delay.","מתנצל על העיכוב."], w:"השני מקצועי יותר. שניהם בסדר בעבודה."},
-      {a:["Send it ASAP.","שלח בהקדם האפשרי. (לחוץ)"], b:["Could you send it by Friday?","תוכל לשלוח את זה עד שישי? (ברור ומנומס)"], w:"תאריך ברור עם could עובד טוב יותר מ־ASAP."}
+      {a:["I remind you that the meeting is tomorrow.","אני מזכיר לך ש… (נשמע כמו נזיפה)"], b:["Just a reminder that the meeting is tomorrow.","רק תזכורת ש… (ידידותי)"], w:"I remind you נשמע כמו מורה שנוזפת. Just a reminder מדבר על התזכורת ולא עליך, ולכן הוא רך."},
+      {a:["As I already told you…","כמו שכבר אמרתי לך… (כועס)"], b:["As mentioned in my last email…","כפי שכתבתי במייל הקודם… (מקצועי)"], w:"already ו־told you מאשימים: לא הקשבת. As mentioned רק מצביע על המייל הקודם."},
+      {a:["Sorry for the late reply.","סליחה על התשובה המאוחרת."], b:["Apologies for the delay.","מתנצל על העיכוב."], w:"late reply: כשענית מאוחר. delay: כל עיכוב, גם של משלוח או פרויקט. Apologies רשמי יותר מ־Sorry."},
+      {a:["Send it ASAP.","שלח בהקדם האפשרי. (לחוץ)"], b:["Could you send it by Friday?","תוכל לשלוח את זה עד שישי? (ברור ומנומס)"], w:"ASAP לוחץ, וגם לא אומר מתי. תאריך עם could ברור יותר, ודווקא הוא מקבל תשובה מהר."}
     ],
     examples: [
       {e:"I'm just following up on my last email.", h:"רק מתעדכן לגבי המייל הקודם שלי.", c:"work"},
@@ -224,21 +224,21 @@ window.UNITS.push({
   ],
   traps: [
     {t:"eml", h:"מחכה לתשובתך.", w:"I look forward to hear from you.", o:["I look forward to hearing from you.","I look forward to hear from you.","I'm looking forward hearing from you."],
-     y:"look forward to: כאן to היא מילת יחס, ולכן אחריה ing: to hearing. בעברית ״מחכה לשמוע״ עם פועל רגיל, ולכן יוצא to hear. בלי to (forward hearing) המבנה חסר."},
+     y:"look forward to: כאן to היא מילת יחס, ולכן אחריה ing: to hearing. בעברית ״מחכה לשמוע״ עם פועל רגיל, ולכן יוצא to hear. בלי to (forward hearing) המבנה חסר. זכור כך: look forward to a holiday, דבר. לכן גם פועל שבא שם צריך להיראות כמו דבר, עם ing."},
     {t:"eml", h:"מצורף הדוח.", w:"I attach you the report.", o:["Please find attached the report.","I attach you the report.","I attached for you the report."],
      y:"הביטוי הקבוע: Please find attached the report, או I've attached the report. attach לא מקבל ״לך״ ישירות, ולכן attach you שגוי. attached for you נשמע זר."},
     {t:"eml", h:"אני כותב כדי לשאול על החשבונית.", w:"I write for ask about the invoice.", o:["I'm writing to ask about the invoice.","I write for ask about the invoice.","I'm writing for asking about the invoice."],
      y:"משפט המטרה הקבוע: I'm writing to + פועל. ״כדי ל…״ הוא to, לא for. I'm writing (ולא I write), כי זה מה שקורה עכשיו, במייל הזה."},
     {t:"eml", h:"תודה על המייל.", w:"Thanks for your mail.", o:["Thank you for your email.","Thanks for your mail.","Thank you on your email."],
-     y:"email (או message), לא mail: mail הוא דואר רגיל, של מכתבים וחבילות. Thank you for, עם for: on שגוי. במייל מקצועי משתמשים בביטויים קבועים כאלה."},
+     y:"״תודה על״ הוא Thank you for, ולא on, שהוא תרגום של ״על״. ו־email ולא mail: mail הוא דואר של מכתבים וחבילות. דובר אנגלית שיקרא Thanks for your mail יבין, אבל יחשוב לרגע על מעטפה."},
     {t:"eml", h:"גברת כהן היקרה, (פתיחה רשמית)", w:"Dear Dana Cohen,", o:["Dear Ms. Cohen,","Dear Dana Cohen,","Dear Cohen,"],
-     y:"בפתיחה רשמית: Dear + תואר + שם משפחה: Dear Ms. Cohen. שם מלא (Dana Cohen) לא מקובל בפתיחה, ושם משפחה בלי תואר נשמע גס. בפתיחה רגילה בעבודה: Hi Dana."},
+     y:"בפתיחה רשמית: Dear + תואר + שם משפחה: Dear Ms. Cohen. שם מלא (Dana Cohen) לא מקובל בפתיחה, ושם משפחה בלי תואר נשמע גס. בפתיחה רגילה בעבודה: Hi Dana. Ms. מתאים לכל אישה, נשואה או לא. לגבר אומרים Mr."},
     {t:"eml", h:"תעדכן אותי אם יש לך שאלות.", w:"Update me if you have questions.", o:["Please let me know if you have any questions.","Update me if you have questions.","Let me to know if you have questions."],
      y:"הביטוי הקבוע במייל: Please let me know if you have any questions. Update me נשמע כמו פקודה. ואחרי let me בא פועל בבסיס, בלי to."},
     {t:"emf", h:"רק תזכורת שהפגישה מחר.", w:"I remind you that the meeting is tomorrow.", o:["Just a reminder that the meeting is tomorrow.","I remind you that the meeting is tomorrow.","I'm reminding you the meeting tomorrow."],
      y:"I remind you that… נשמע באנגלית כמו נזיפה של מורה. Just a reminder that… ידידותי ומקצועי. האפשרות השלישית חסרה is, והיא עדיין נשמעת כמו נזיפה."},
     {t:"emf", h:"סליחה על התשובה המאוחרת.", w:"Sorry about the late.", o:["Sorry for the late reply.","Sorry about the late.","Sorry on the late reply."],
-     y:"late הוא תיאור, וצריך שם אחריו: the late reply. Sorry for (או about) + שם. on שגוי. הטון קובע אם יענו לך מהר. במייל מעקב עדיף לרכך עם just."},
+     y:"late הוא תיאור (״מאוחר״), ואחרי the חייב לבוא דבר: the late reply. the late לבד הוא גם ביטוי אחר לגמרי, ״המנוח״, ולכן כדאי להיזהר. on הוא תרגום של ״על״, ובהתנצלות אומרים for או about."},
     {t:"emf", h:"סליחה שפספסתי את השיחה שלך.", w:"Sorry for miss your call.", o:["Sorry for missing your call.","Sorry for miss your call.","Sorry to missed your call."],
      y:"אחרי sorry for בא שם או פועל עם ing: Sorry for missing your call. miss בבסיס אחרי for שגוי. אפשר גם Sorry I missed your call."},
     {t:"emf", h:"כפי שכתבתי במייל הקודם…", w:"Like I already told you…", o:["As mentioned in my last email…","Like I already told you…","As I said you before…"],
@@ -249,29 +249,29 @@ window.UNITS.push({
      y:"שאלה קצרה ומקצועית: Any update on the invoice? There is update חסר a, והוא בסדר של משפט רגיל עם סימן שאלה. האפשרות השלישית חסרה מילת יחס."}
   ],
   choose: [
-    {t:"eml", s:"I look forward to ___ from you.", o:["hearing","hear","heard"], y:"התשובה: hearing. look forward to + ing, כי to כאן היא מילת יחס, ולא חלק מהפועל. במייל מקצועי משתמשים בביטויים קבועים כאלה."},
-    {t:"eml", s:"I'm writing ___ ask about the invoice.", o:["to","for","for to"], y:"התשובה: to. משפט מטרה: I'm writing to + פועל. for בא לפני שם, ו־for to שגוי. במייל מקצועי משתמשים בביטויים קבועים כאלה."},
-    {t:"eml", s:"Please find ___ the report.", o:["attached","attach","attaching"], y:"התשובה: attached. Please find attached: ביטוי קבוע במיילים, ״מצורף…״. במייל מקצועי משתמשים בביטויים קבועים כאלה."},
-    {t:"eml", s:"Thank you ___ your email.", o:["for","on","about"], y:"התשובה: for. Thank you for + שם. on ו־about לא באים אחרי thank you כאן. במייל מקצועי משתמשים בביטויים קבועים כאלה."},
-    {t:"eml", s:"Please let me ___ if you have any questions.", o:["know","to know","knowing"], y:"התשובה: know. let me + בסיס, בלי to ובלי ing. במייל מקצועי משתמשים בביטויים קבועים כאלה. מי שמכיר אותם כותב מהר יותר ונשמע מקצועי."},
-    {t:"eml", s:"Best ___,", o:["regards","regard","regarding"], y:"התשובה: regards. Best regards, היא סגירה קבועה, ברבים. regarding פירושו ״בנוגע ל…״. במייל מקצועי משתמשים בביטויים קבועים כאלה."},
-    {t:"eml", s:"I hope you're ___.", o:["well","good to","fine to"], y:"התשובה: well. I hope you're well = מקווה שאתה בטוב, פתיחה נפוצה אחרי השם. במייל מקצועי משתמשים בביטויים קבועים כאלה."},
-    {t:"emf", s:"I'm just following ___ on my last email.", o:["up","down","after"], y:"התשובה: up. follow up on = לעשות מעקב, להזכיר. down ו־after לא מתאימים. הטון קובע אם יענו לך מהר."},
-    {t:"emf", s:"Sorry for the late ___.", o:["reply","late","answering"], y:"התשובה: reply. Sorry for the late reply: צריך שם אחרי late. הטון קובע אם יענו לך מהר. במייל מעקב עדיף לרכך עם just."},
-    {t:"emf", s:"Sorry for ___ your call.", o:["missing","miss","missed"], y:"התשובה: missing. sorry for + ing. miss ו־missed לא באים אחרי for. הטון קובע אם יענו לך מהר."},
-    {t:"emf", s:"I'd appreciate ___ if you could send it.", o:["it","that","this"], y:"התשובה: it. I'd appreciate it if you could…: ה־it חובה בביטוי. הטון קובע אם יענו לך מהר. במייל מעקב עדיף לרכך עם just."},
-    {t:"emf", s:"Could you send it ___ Friday?", o:["by","until","in"], y:"התשובה: by. דדליין: by Friday (עד יום שישי, לא אחרי). until פירושו לאורך כל הזמן עד. הטון קובע אם יענו לך מהר."},
-    {t:"emf", s:"As ___ in my last email, the price has changed.", o:["mentioned","I mentioned you","mentioning"], y:"התשובה: mentioned. As mentioned = כפי שצוין. mention לא מקבל ״לך״ ישירות. הטון קובע אם יענו לך מהר."},
-    {t:"emf", s:"Just a ___ that the meeting is tomorrow.", o:["reminder","remind","remember"], y:"התשובה: reminder. Just a reminder: שם (תזכורת). remind הוא פועל, ו־remember פירושו לזכור. הטון קובע אם יענו לך מהר."}
+    {t:"eml", s:"I look forward to ___ from you.", o:["hearing","hear","heard"], y:"התשובה: hearing. to בביטוי look forward to הוא ״ל…״ כמו לפני שם, ולכן הפועל אחריו מקבל ing. hear מתאים אחרי to רגיל (I want to hear). heard היא צורת עבר, ולא באה אחרי to אף פעם."},
+    {t:"eml", s:"I'm writing ___ ask about the invoice.", o:["to","for","for to"], y:"התשובה: to. ״אני כותב כדי לשאול״: לפני פועל (ask) בא to. for בא לפני דבר (I'm writing for information). for to הוא תרגום של ״כדי ל…״, ולא קיים באנגלית."},
+    {t:"eml", s:"Please find ___ the report.", o:["attached","attach","attaching"], y:"התשובה: attached. הקובץ ״מצורף״, כלומר מישהו צירף אותו, ולכן צריך את הצורה השלישית. attach הוא ״לצרף״, ו־attaching הוא ״מצרף״. שתיהן מתארות את מי שעושה, ולא את הקובץ."},
+    {t:"eml", s:"Thank you ___ your email.", o:["for","on","about"], y:"התשובה: for. Thank you תמיד בא עם for. בעברית ״תודה על״, ולכן מתבקשים on או about, אבל שניהם לא באים אחרי Thank you."},
+    {t:"eml", s:"Please let me ___ if you have any questions.", o:["know","to know","knowing"], y:"התשובה: know. אחרי let me הפועל כמו במילון: let me know. to know ו־knowing לא אפשריים אחרי let. הביטוי פירושו ״תעדכן אותי״."},
+    {t:"eml", s:"Best ___,", o:["regards","regard","regarding"], y:"התשובה: regards. Best regards היא סגירה קבועה, תמיד עם s. regard בלי s לא מתאים כאן. regarding היא מילה אחרת: ״בנוגע ל…״, ומתאימה לאמצע המייל."},
+    {t:"eml", s:"I hope you're ___.", o:["well","good to","fine to"], y:"התשובה: well. I hope you're well = מקווה שאתה בטוב. well כאן הוא ״בריא, בסדר״. אחרי good to או fine to חייב לבוא פועל (good to go), ולכן הם משאירים את המשפט פתוח."},
+    {t:"emf", s:"I'm just following ___ on my last email.", o:["up","down","after"], y:"התשובה: up. follow up on הוא ״לחזור לנושא כדי לבדוק מה קורה״. המילה הקטנה היא חלק מהפועל: follow after לא קיים במשמעות הזאת, ו־follow down פירושו לרדת אחרי מישהו."},
+    {t:"emf", s:"Sorry for the late ___.", o:["reply","late","answering"], y:"התשובה: reply. אחרי התיאור late צריך דבר: reply (תשובה). late late חוזר על אותה מילה. answering הוא פועל עם ing, ולא בא אחרי the late. אפשר גם Sorry for answering late."},
+    {t:"emf", s:"Sorry for ___ your call.", o:["missing","miss","missed"], y:"התשובה: missing. אחרי for הפועל מקבל ing: Sorry for missing your call. miss ו־missed לא באים אחרי for. אפשר גם משפט שלם: Sorry I missed your call."},
+    {t:"emf", s:"I'd appreciate ___ if you could send it.", o:["it","that","this"], y:"התשובה: it. זה ביטוי שצריך לקבל כמו שהוא: I'd appreciate it if. ה־it עומד במקום מה שיבוא אחרי if. that ו־this מצביעים על משהו מסוים שכבר הוזכר, ולכן לא מתאימים."},
+    {t:"emf", s:"Could you send it ___ Friday?", o:["by","until","in"], y:"התשובה: by. by Friday: לכל המאוחר ביום שישי. until Friday מתאר משהו שנמשך לאורך כל הזמן (I'm here until Friday), ושליחה קורית ברגע אחד. in לא בא לפני ימים."},
+    {t:"emf", s:"As ___ in my last email, the price has changed.", o:["mentioned","I mentioned you","mentioning"], y:"התשובה: mentioned. As mentioned = ״כפי שצוין״, נוסח קבוע בלי I. אחרי As צריך כאן את הצורה השלישית, ולכן לא mentioning. I mentioned you פירושו ״הזכרתי אותך״, ולא ״הזכרתי לך״."},
+    {t:"emf", s:"Just a ___ that the meeting is tomorrow.", o:["reminder","remind","remember"], y:"התשובה: reminder. אחרי a צריך שם של דבר: a reminder = תזכורת. remind הוא פועל, ״להזכיר למישהו״. remember הוא ״לזכור״ בעצמך. בעברית כולן מאותו שורש, ולכן קל להתבלבל."}
   ],
   meaning: [
-    {t:"eml", e:"Please find attached the report.", o:["מצורף הדוח","בבקשה תמצא את הדוח","הדוח אבד"], y:"Please find attached: ביטוי קבוע במיילים, ״מצורף…״. לא באמת מבקשים לחפש משהו. במייל מקצועי משתמשים בביטויים קבועים כאלה."},
-    {t:"eml", e:"I look forward to hearing from you.", o:["מחכה לתשובתך","אני מסתכל קדימה","שמעתי ממך"], y:"look forward to: מצפה ל…. ביטוי סגירה רשמי ומקובל מאוד. במייל מקצועי משתמשים בביטויים קבועים כאלה."},
-    {t:"eml", e:"I'm writing regarding my order.", o:["אני כותב בנוגע להזמנה שלי","אני כותב את ההזמנה שלי","אני מזמין שוב"], y:"regarding = בנוגע ל…. זה משפט המטרה, בתחילת המייל. במייל מקצועי משתמשים בביטויים קבועים כאלה."},
-    {t:"eml", e:"Please don't hesitate to contact me.", o:["אל תהסס לפנות אליי","אל תפנה אליי","תפנה אליי מהר"], y:"don't hesitate to = אל תהסס. סגירה מנומסת שמזמינה לפנות שוב, ולא מבקשת לפנות מהר. במייל מקצועי משתמשים בביטויים קבועים כאלה."},
-    {t:"emf", e:"I'm just following up on my last email.", o:["אני רק מתעדכן לגבי המייל הקודם שלי","אני שולח את המייל שוב","אני עוקב אחריך"], y:"follow up on: לעשות מעקב, להזכיר בנימוס. just מרכך: זה לא לחץ. הטון קובע אם יענו לך מהר. במייל מעקב עדיף לרכך עם just."},
-    {t:"emf", e:"Apologies for the delay.", o:["מתנצל על העיכוב","העיכוב לא בגללי","תודה על הסבלנות"], y:"Apologies for = מתנצל על, מקצועי. ״תודה על הסבלנות״ הוא Thanks for your patience. הטון קובע אם יענו לך מהר."},
-    {t:"emf", e:"Any update on the contract?", o:["יש עדכון לגבי החוזה?","תעדכן את החוזה","החוזה עודכן"], y:"Any update on…? שאלה קצרה ומנומסת: יש חדש? ״תעדכן את החוזה״ הוא Update the contract. הטון קובע אם יענו לך מהר."},
+    {t:"eml", e:"Please find attached the report.", o:["מצורף הדוח","בבקשה תמצא את הדוח","הדוח אבד"], y:"Please find attached הוא נוסח קבוע: ״מצורף״. אף אחד לא מבקש ממך לחפש, למרות המילה find. ״הדוח אבד״ הוא The report is lost, ושם באמת צריך למצוא."},
+    {t:"eml", e:"I look forward to hearing from you.", o:["מחכה לתשובתך","אני מסתכל קדימה","שמעתי ממך"], y:"look forward to הוא ״לצפות ל…, לחכות בשמחה״, ו־hear from you הוא ״לקבל ממך תשובה״. לכן זה לא ״מסתכל קדימה״ במובן הפשוט. ״שמעתי ממך״ הוא I heard from you."},
+    {t:"eml", e:"I'm writing regarding my order.", o:["אני כותב בנוגע להזמנה שלי","אני כותב את ההזמנה שלי","אני מזמין שוב"], y:"regarding הוא ״בנוגע ל…״, מילה רשמית במקום about. ״אני כותב את ההזמנה״ הוא I'm writing my order, בלי regarding. ״אני מזמין שוב״ הוא I'm ordering again."},
+    {t:"eml", e:"Please don't hesitate to contact me.", o:["אל תהסס לפנות אליי","אל תפנה אליי","תפנה אליי מהר"], y:"hesitate הוא ״להסס״, ויש כאן שתי מילים שליליות: don't ו־hesitate. ביחד הן חיוביות: פנה בחופשיות. ״אל תפנה אליי״ הוא Please don't contact me. ״מהר״ לא נאמר כאן בכלל."},
+    {t:"emf", e:"I'm just following up on my last email.", o:["אני רק מתעדכן לגבי המייל הקודם שלי","אני שולח את המייל שוב","אני עוקב אחריך"], y:"follow up on הוא לבדוק מה קורה עם משהו ששלחת, ו־just מוריד את הלחץ. ״אני שולח שוב״ הוא I'm resending. ״אני עוקב אחריך״ הוא I'm following you, בלי up ובלי on."},
+    {t:"emf", e:"Apologies for the delay.", o:["מתנצל על העיכוב","העיכוב לא בגללי","תודה על הסבלנות"], y:"Apologies for the delay הוא ״מתנצל על העיכוב״, רשמי יותר מ־Sorry. ״העיכוב לא בגללי״ הוא The delay isn't my fault. ״תודה על הסבלנות״ הוא Thanks for your patience, ובא הרבה פעמים מיד אחרי ההתנצלות."},
+    {t:"emf", e:"Any update on the contract?", o:["יש עדכון לגבי החוזה?","תעדכן את החוזה","החוזה עודכן"], y:"Any update on הוא קיצור של Is there any update on: ״יש חדש?״. ״תעדכן את החוזה״ הוא Update the contract, פקודה. ״החוזה עודכן״ הוא The contract was updated."},
     {t:"emf", e:"I'd appreciate it if you could reply soon.", o:["אודה לך אם תענה בקרוב","אני מעריך את התשובה שלך","ענית מהר, תודה"], y:"I'd appreciate it if you could…: בקשה מנומסת מאוד, ״אודה לך אם…״. היא לא תודה על משהו שכבר קרה."}
   ],
   scene: {

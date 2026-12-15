@@ -70,18 +70,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"הייתי צריך להתקשר אליך", e:"I should have called you.", n:"should have + V3"},
-      {h:"לא הייתי צריך להגיד את זה", e:"I shouldn't have said that.", n:"shouldn't have + V3"},
-      {h:"יכולת לספר לי", e:"You could have told me.", n:"could have: ביקורת רכה"},
-      {h:"היינו צריכים לבדוק את זה קודם", e:"We should have checked it first.", n:"we: בלי להאשים אדם אחד"},
-      {h:"לא היית צריך! (על מתנה)", e:"You shouldn't have!", n:"תודה, לא ביקורת"},
-      {h:"מה הייתי צריך לעשות?", e:"What should I have done?", n:"should קופץ"}
+      {h:"הייתי צריך להתקשר אליך", e:"I should have called you.", n:"״הייתי צריך״ שמתחרטים עליו הוא should have, ואחריו הצורה השלישית: called. המשפט אומר שבפועל לא התקשרתי."},
+      {h:"לא הייתי צריך להגיד את זה", e:"I shouldn't have said that.", n:"shouldn't have אומר ההפך: כן אמרתי, וחבל. said היא גם הצורה השלישית של say."},
+      {h:"יכולת לספר לי", e:"You could have told me.", n:"״יכולת״ עם טיפת ביקורת: הייתה לך אפשרות, ולא השתמשת בה. רך יותר מ־You should have."},
+      {h:"היינו צריכים לבדוק את זה קודם", e:"We should have checked it first.", n:"we במקום you משתף את כולם באחריות. בעבודה זה נשמע הרבה פחות כמו האשמה."},
+      {h:"לא היית צריך! (על מתנה)", e:"You shouldn't have!", n:"כך מודים על מתנה או על מחווה. המילים נשמעות כמו ביקורת, והמשמעות הפוכה: כמה נחמד מצידך."},
+      {h:"מה הייתי צריך לעשות?", e:"What should I have done?", n:"בשאלה should עובר לפני I, ו־have נשאר במקומו: What should I have done?"}
     ],
     pairs: [
-      {a:["I should call him.","כדאי שאתקשר אליו (עכשיו)."], b:["I should have called him.","הייתי צריך להתקשר אליו (ולא התקשרתי)."], w:"should + בסיס: עצה לעכשיו. should have + V3: חרטה על העבר."},
-      {a:["I should have left earlier.","הייתי צריך לצאת מוקדם יותר (ויצאתי מאוחר)."], b:["I shouldn't have left so early.","לא הייתי צריך לצאת כל כך מוקדם (ויצאתי)."], w:"should have: לא עשיתי, וחבל. shouldn't have: עשיתי, וחבל."},
-      {a:["You should have told me.","היית צריך לספר לי (ביקורת)."], b:["You could have told me.","יכולת לספר לי (ביקורת רכה יותר)."], w:"could have רך יותר: רק אומר שהייתה לך אפשרות."},
-      {a:["I needed to call him.","הייתי צריך להתקשר אליו (באמת היה צורך)."], b:["I should have called him.","הייתי צריך להתקשר (ולא התקשרתי, וחבל)."], w:"needed to: צורך אמיתי בעבר. should have: חרטה."}
+      {a:["I should call him.","כדאי שאתקשר אליו (עכשיו)."], b:["I should have called him.","הייתי צריך להתקשר אליו (ולא התקשרתי)."], w:"ה־have הוא כל ההבדל. בלעדיו העצה היא לעכשיו. איתו כבר מאוחר, וזו חרטה."},
+      {a:["I should have left earlier.","הייתי צריך לצאת מוקדם יותר (ויצאתי מאוחר)."], b:["I shouldn't have left so early.","לא הייתי צריך לצאת כל כך מוקדם (ויצאתי)."], w:"בראשון לא יצאתי מוקדם, וחבל. בשני כן יצאתי מוקדם, וחבל. המשפט תמיד אומר את ההפך ממה שקרה."},
+      {a:["You should have told me.","היית צריך לספר לי (ביקורת)."], b:["You could have told me.","יכולת לספר לי (ביקורת רכה יותר)."], w:"should have: זו הייתה חובתך. could have: הייתה לך אפשרות. לכן השני נשמע פחות כועס."},
+      {a:["I needed to call him.","הייתי צריך להתקשר אליו (באמת היה צורך)."], b:["I should have called him.","הייתי צריך להתקשר (ולא התקשרתי, וחבל)."], w:"needed to רק מספר שהיה צורך, וכנראה גם התקשרתי. should have אומר שלא התקשרתי, ואני מצטער על זה."}
     ],
     examples: [
       {e:"I should have called you.", h:"הייתי צריך להתקשר אליך.", c:"friends"},
@@ -105,7 +105,7 @@ window.UNITS.push({
       {e:"I should have listened to you.", h:"הייתי צריך להקשיב לך.", c:"friends"},
       {e:"The team should have tested it more.", h:"הצוות היה צריך לבדוק את זה יותר.", c:"tech"},
       {e:"I shouldn't have stayed up so late.", h:"לא הייתי צריך להישאר ער עד כל כך מאוחר.", c:"daily"},
-      {e:"You should have seen his face!", h:"היית צריך לראות את הפרצוף שלו!", c:"fun", n:"ביטוי: זה היה כל כך מצחיק או מפתיע."},
+      {e:"You should have seen his face!", h:"היית צריך לראות את הפרצוף שלו!", c:"fun", n:"זו לא נזיפה. בביטוי הזה should have seen אומר ״חבל שלא ראית״, כי זה היה מצחיק או מפתיע."},
       {e:"I could have done better.", h:"יכולתי לעשות את זה טוב יותר.", c:"learn"},
       {e:"We should have booked the hotel earlier.", h:"היינו צריכים להזמין את המלון מוקדם יותר.", c:"travel"},
       {e:"He shouldn't have shouted at her.", h:"הוא לא היה צריך לצעוק עליה.", c:"feel"},
@@ -177,18 +177,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אילו ידעתי, הייתי בא", e:"If I had known, I would have come.", n:"had + V3, would have + V3"},
-      {h:"אילו היית מספר לי, הייתי עוזר", e:"If you had told me, I would have helped.", n:"שני החלקים בצורה שלישית"},
-      {h:"לא הייתי עושה את זה", e:"I wouldn't have done that.", n:"על משהו שכבר קרה"},
-      {h:"חבל שלא למדתי יותר", e:"I wish I had studied more.", n:"wish + had + V3"},
-      {h:"אילו רק הקשבתי!", e:"If only I had listened!", n:"If only: רגשי"},
-      {h:"מה אתה היית עושה?", e:"What would you have done?", n:"would have בשאלה"}
+      {h:"אילו ידעתי, הייתי בא", e:"If I had known, I would have come.", n:"״אילו ידעתי״ על העבר הוא If I had known. בחלק השני would have come. שני החלקים מדברים על משהו שכבר אי אפשר לשנות."},
+      {h:"אילו היית מספר לי, הייתי עוזר", e:"If you had told me, I would have helped.", n:"אחרי had וגם אחרי would have באה הצורה השלישית: told, helped."},
+      {h:"לא הייתי עושה את זה", e:"I wouldn't have done that.", n:"would בלי if: ברור שמדובר ב״אני במקומך, אז״. done היא הצורה השלישית של do."},
+      {h:"חבל שלא למדתי יותר", e:"I wish I had studied more.", n:"I wish על העבר צריך had ועוד צורה שלישית. ״חבל שלא״ בעברית שלילי, ובאנגלית המשפט חיובי."},
+      {h:"אילו רק הקשבתי!", e:"If only I had listened!", n:"If only חזק ורגשי יותר מ־I wish. אפשר לומר אותו לבד, בלי חלק שני."},
+      {h:"מה אתה היית עושה?", e:"What would you have done?", n:"would עובר לפני you, ו־have done נשאר אחריו. done ולא did."}
     ],
     pairs: [
-      {a:["If I knew, I'd tell you.","אם הייתי יודע (עכשיו), הייתי אומר לך."], b:["If I had known, I'd have told you.","אילו ידעתי (אז), הייתי אומר לך."], w:"עבר פשוט + would: דמיון על עכשיו. had + V3 + would have: דמיון על העבר."},
-      {a:["I wish I had more time.","הלוואי שהיה לי יותר זמן (עכשיו)."], b:["I wish I had had more time.","חבל שלא היה לי יותר זמן (אז)."], w:"wish + עבר: עכשיו. wish + had + V3: עבר."},
-      {a:["If I'd known…","אילו ידעתי… ('d = had)"], b:["I'd have come.","הייתי בא… ('d = would)"], w:"אחרי 'd בא V3? זה had. בא have? זה would."},
-      {a:["We would have won.","היינו מנצחים (בטוח)."], b:["We might have won.","אולי היינו מנצחים."], w:"would have: בטוח. might have: אולי. could have: היה אפשרי."}
+      {a:["If I knew, I'd tell you.","אם הייתי יודע (עכשיו), הייתי אומר לך."], b:["If I had known, I'd have told you.","אילו ידעתי (אז), הייתי אומר לך."], w:"If I knew: אני לא יודע עכשיו. If I had known: לא ידעתי אז. ככל שהעבר רחוק יותר, הפועל זז עוד צעד אחורה."},
+      {a:["I wish I had more time.","הלוואי שהיה לי יותר זמן (עכשיו)."], b:["I wish I had had more time.","חבל שלא היה לי יותר זמן (אז)."], w:"I wish I had: חסר לי עכשיו. I wish I had had: היה חסר לי אז. had פעמיים נראה מוזר, אבל הראשון הוא קרון והשני הוא ״היה לי״."},
+      {a:["If I'd known…","אילו ידעתי… ('d = had)"], b:["I'd have come.","הייתי בא… ('d = would)"], w:"הסתכל על המילה שאחרי 'd. באה צורה שלישית (known)? זה had. באה have? זה would."},
+      {a:["We would have won.","היינו מנצחים (בטוח)."], b:["We might have won.","אולי היינו מנצחים."], w:"would have: אין לי ספק שהיינו מנצחים. might have: אולי כן ואולי לא. could have: הייתה לנו אפשרות."}
     ],
     examples: [
       {e:"If I had known, I would have come.", h:"אילו ידעתי, הייתי בא.", c:"friends"},
@@ -230,9 +230,9 @@ window.UNITS.push({
     {t:"shh", h:"הייתי צריך להתקשר אליך.", w:"I should called you.", o:["I should have called you.","I should called you.","I should to call you."],
      y:"חרטה על העבר: should have + צורה שלישית: I should have called you. should called מדלג על have, ובלי have זה לא מדבר על העבר. should to call שגוי בכל זמן: אחרי should אין to."},
     {t:"shh", h:"לא הייתי צריך להגיד את זה.", w:"I didn't should say that.", o:["I shouldn't have said that.","I didn't should say that.","I shouldn't said that."],
-     y:"שלילה: shouldn't have + צורה שלישית: I shouldn't have said that. should לא מקבל did, ולכן didn't should שגוי. shouldn't said מדלג על have."},
+     y:"״לא הייתי צריך״ הוא shouldn't have, ואחריו הצורה השלישית: said. ב־I didn't should יש did לפני should, וזה לא אפשרי, כי should לא צריך עזרה בשלילה. ב־I shouldn't said חסר have, והוא זה שמסמן שמדובר בעבר."},
     {t:"shh", h:"יכולת לספר לי.", w:"You could told me.", o:["You could have told me.","You could told me.","You can have told me."],
-     y:"אפשרות בעבר שלא נוצלה: could have + צורה שלישית: You could have told me. could told מדלג על have. can have לא מתאים לעבר: כאן צריך could."},
+     y:"״יכולת״ על אפשרות שעברה הוא could have, ואחריו הצורה השלישית: told. ב־You could told me חסר have. ב־You can have told me הבעיה היא can: הוא מדבר על ההווה, ועל העבר אומרים could."},
     {t:"shh", h:"הוא היה צריך לבקש עזרה.", w:"He should has asked for help.", o:["He should have asked for help.","He should has asked for help.","He should asked for help."],
      y:"אחרי should בא בסיס, ולכן have ולא has, גם עם he: He should have asked. בעברית ״היה צריך״ משתנה לפי הגוף, אבל should have לא משתנה אף פעם."},
     {t:"shh", h:"היינו צריכים לבדוק את זה קודם (ולא בדקנו).", w:"We needed to check it first.", o:["We should have checked it first.","We needed to check it first.","We must have checked it first."],
@@ -250,32 +250,32 @@ window.UNITS.push({
     {t:"if3", h:"אילו היינו יוצאים מוקדם, היינו מספיקים את הרכבת.", w:"If we had left earlier, we would caught the train.", o:["If we had left earlier, we would have caught the train.","If we had left earlier, we would caught the train.","If we left earlier, we would have catch the train."],
      y:"בחלק השני would have + צורה שלישית: would have caught. would caught מדלג על have. catch בבסיס אחרי have שגוי: צריך את הצורה השלישית, caught."},
     {t:"if3", h:"אילו ידעתי שאתה בא, הייתי מכין ארוחת ערב.", w:"If I'd know you were coming, I'd made dinner.", o:["If I'd known you were coming, I'd have made dinner.","If I'd know you were coming, I'd made dinner.","If I'd knew you were coming, I'd make dinner."],
-     y:"בדיבור: If I'd known (had known), I'd have made (would have made). אחרי ה־'d הראשון באה צורה שלישית (known), ואחרי ה־'d השני בא have + צורה שלישית. know, knew ו־make לא מתאימים כאן."}
+     y:"יש כאן שני 'd שונים. הראשון הוא had, ואחריו באה הצורה השלישית: If I'd known. השני הוא would, ואחריו have ועוד צורה שלישית: I'd have made dinner. know היא צורת המילון ו־knew היא העבר הפשוט, ולכן שתיהן לא מתאימות אחרי had. ו־I'd make dinner מדבר על עכשיו, ולא על ערב שכבר עבר."}
   ],
   choose: [
-    {t:"shh", s:"I should ___ called you.", o:["have","had","has"], y:"התשובה: have. should have + צורה שלישית. אחרי should בא בסיס, ולכן have, לא has ולא had. בדיבור זה נשמע should've."},
-    {t:"shh", s:"You shouldn't have ___ that.", o:["said","say","saying"], y:"התשובה: said. אחרי have באה הצורה השלישית: said. say ו־saying לא באים אחרי have. בדיבור זה נשמע should've."},
+    {t:"shh", s:"I should ___ called you.", o:["have","had","has"], y:"התשובה: have. אחרי should הפועל תמיד כמו במילון, גם כשהוא קרון: have. לכן has ו־had לא אפשריים, גם כשמדובר ב־he וגם כשמדובר בעבר. בדיבור should have מתקצר ונשמע ״שוּדֶב״."},
+    {t:"shh", s:"You shouldn't have ___ that.", o:["said","say","saying"], y:"התשובה: said. אחרי have באה הצורה השלישית, ואצל say היא said. say היא צורת המילון, ו־saying היא הצורה עם ing. שתיהן לא באות אחרי shouldn't have."},
     {t:"shh", s:"We ___ have won the game.", o:["could","can","did"], y:"התשובה: could. אפשרות בעבר שלא קרתה: could have won. can have לא מתאים לעבר, ו־did have won שגוי."},
-    {t:"shh", s:"He ___ have asked for help.", o:["should","should to","shoulds"], y:"התשובה: should. should have, בלי to ובלי s, גם עם he: ״הוא היה צריך לבקש עזרה״. בדיבור זה נשמע should've."},
-    {t:"shh", s:"I should have ___ to you.", o:["listened","listen","listening"], y:"התשובה: listened. אחרי should have באה הצורה השלישית: listened. ״הייתי צריך להקשיב״. בדיבור זה נשמע should've."},
-    {t:"shh", s:"What should I have ___?", o:["done","do","did"], y:"התשובה: done. בשאלה: What should I have done? (מה הייתי צריך לעשות?). אחרי have באה הצורה השלישית של do: done."},
+    {t:"shh", s:"He ___ have asked for help.", o:["should","should to","shoulds"], y:"התשובה: should. ״הוא היה צריך לבקש עזרה״. should נשאר אותו דבר עם כולם, ולכן shoulds לא קיים, גם עם he. גם to לא בא אחריו: should have, ולא should to have."},
+    {t:"shh", s:"I should have ___ to you.", o:["listened","listen","listening"], y:"התשובה: listened. אחרי should have באה הצורה השלישית. listen היא צורת המילון, ו־listening היא הצורה עם ing, ושתיהן לא מתאימות אחרי have. שים לב ל־to: באנגלית מקשיבים ״אל״ מישהו, listen to you."},
+    {t:"shh", s:"What should I have ___?", o:["done","do","did"], y:"התשובה: done. בשאלה: What should I have done? (מה הייתי צריך לעשות?). אחרי have באה הצורה השלישית של do: done. did היא צורת העבר הפשוט, והיא לא באה אחרי have."},
     {t:"shh", s:"Thank you for the flowers! You ___!", o:["shouldn't have","didn't should","mustn't have"], y:"התשובה: shouldn't have. You shouldn't have! הוא ביטוי קבוע כשמקבלים מתנה: ״לא היית צריך!״. didn't should לא קיים, ו־mustn't have לא משמש כך."},
-    {t:"if3", s:"If I had ___, I would have come.", o:["known","knew","know"], y:"התשובה: known. If + had + צורה שלישית: had known. knew היא הצורה השנייה, ו־know הבסיס. בדיבור: If I'd known, I'd have…"},
+    {t:"if3", s:"If I had ___, I would have come.", o:["known","knew","know"], y:"התשובה: known. בדמיון על העבר אומרים If I had, ואחריו הצורה השלישית. know היא צורת המילון (know, knew, known), ו־knew היא העבר הפשוט. שתיהן לא באות אחרי had."},
     {t:"if3", s:"If you had told me, I ___ have helped.", o:["would","will","had"], y:"התשובה: would. בתוצאה: would have + צורה שלישית. will have helped לא מתאים לדמיון, ו־had have שגוי."},
     {t:"if3", s:"I wish I ___ studied more.", o:["had","have","would"], y:"התשובה: had. הלוואי על העבר: wish + had + צורה שלישית. have studied אחרי wish לא מתאים, ו־would studied שגוי."},
-    {t:"if3", s:"If we had left earlier, we would have ___ the train.", o:["caught","catch","catched"], y:"התשובה: caught. would have + צורה שלישית, ושל catch היא caught (חריג). catched לא קיים. בדיבור: If I'd known, I'd have…"},
+    {t:"if3", s:"If we had left earlier, we would have ___ the train.", o:["caught","catch","catched"], y:"התשובה: caught. אחרי would have באה הצורה השלישית. catch היא צורת המילון. catched לא קיים, כי catch הוא פועל חריג: catch, caught, caught. אותה משפחה של צליל כמו bought ו־thought."},
     {t:"if3", s:"If it ___ rained, we would have gone to the beach.", o:["hadn't","didn't","wouldn't"], y:"התשובה: hadn't. בחלק של if, בשלילה: hadn't + צורה שלישית. didn't rained שגוי, ו־wouldn't לא בא אחרי if."},
-    {t:"if3", s:"What would you have ___?", o:["done","did","do"], y:"התשובה: done. would have + צורה שלישית: What would you have done? (מה אתה היית עושה?). בדיבור: If I'd known, I'd have…"},
-    {t:"if3", s:"If I'd known, I'd ___ come.", o:["have","had","has"], y:"התשובה: have. ה־'d השני הוא would, ואחריו have + צורה שלישית: I'd have come. had come אחרי I'd לא מתאים לתוצאה."}
+    {t:"if3", s:"What would you have ___?", o:["done","did","do"], y:"התשובה: done. אחרי would have באה הצורה השלישית של do, שהיא done. do היא צורת המילון, ו־did היא העבר הפשוט. המשמעות: ״מה אתה היית עושה?״, על משהו שכבר קרה."},
+    {t:"if3", s:"If I'd known, I'd ___ come.", o:["have","had","has"], y:"התשובה: have. ה־'d השני הוא would, ואחריו have + צורה שלישית: I'd have come. had come אחרי I'd לא מתאים לתוצאה. has לא אפשרי אחרי would: אחריו הפועל תמיד כמו במילון, have."}
   ],
   meaning: [
     {t:"shh", e:"I should have called you.", o:["הייתי צריך להתקשר אליך (ולא התקשרתי)","התקשרתי אליך כי הייתי צריך","כדאי שאתקשר אליך"], y:"should have + צורה שלישית: חרטה, משהו שלא קרה. ״כדאי שאתקשר״ הוא I should call you, על עכשיו."},
-    {t:"shh", e:"You shouldn't have!", o:["לא היית צריך! (תודה על המתנה)","אסור היה לך!","לא עשית את זה"], y:"You shouldn't have! הוא ביטוי קבוע של תודה כשמקבלים מתנה או מחווה. הוא לא באמת ביקורת. בדיבור זה נשמע should've."},
+    {t:"shh", e:"You shouldn't have!", o:["לא היית צריך! (תודה על המתנה)","אסור היה לך!","לא עשית את זה"], y:"You shouldn't have! הוא קריאה של תודה כשמקבלים מתנה, כמו ״באמת לא היית צריך!״. זו לא ביקורת ולא איסור: ״אסור היה לך״ הוא You weren't allowed to. ״לא עשית את זה״ הוא You didn't do it. הטון החם והחיוך מבהירים את הכוונה."},
     {t:"shh", e:"We could have won.", o:["יכולנו לנצח (אבל לא ניצחנו)","ניצחנו","אולי ננצח"], y:"could have + צורה שלישית: הייתה אפשרות, והיא לא קרתה. ״אולי ננצח״ הוא We might win, על העתיד."},
-    {t:"shh", e:"You could have asked me.", o:["יכולת לשאול אותי (ביקורת עדינה)","שאלת אותי","תוכל לשאול אותי"], y:"could have: היה אפשר, ולא עשית. בהקשר הזה זו ביקורת רכה. ״תוכל לשאול״ הוא You can ask me. בדיבור זה נשמע should've."},
+    {t:"shh", e:"You could have asked me.", o:["יכולת לשאול אותי (ביקורת עדינה)","שאלת אותי","תוכל לשאול אותי"], y:"could have אומר שהייתה אפשרות ולא השתמשת בה, כלומר לא שאלת. ״שאלת אותי״ הוא You asked me. ״תוכל לשאול אותי״, על העתיד, הוא You can ask me."},
     {t:"if3", e:"If I had known, I would have come.", o:["לא ידעתי, ולכן לא באתי","ידעתי, ולכן באתי","אם אדע, אבוא"], y:"If + had + V3, would have: דמיון על העבר. במציאות לא ידעתי, ולא באתי. ״אם אדע, אבוא״ הוא If I know, I'll come."},
-    {t:"if3", e:"I wish I had studied more.", o:["חבל שלא למדתי יותר","הלוואי שאלמד יותר","למדתי הרבה"], y:"wish + had + צורה שלישית: חרטה על העבר. ״הלוואי שאלמד״ הוא I hope I'll study more. בדיבור: If I'd known, I'd have…"},
-    {t:"if3", e:"If I'd left earlier, I'd have caught the train.", o:["יצאתי מאוחר, ופספסתי את הרכבת","יצאתי מוקדם, והספקתי את הרכבת","אם אצא מוקדם, אספיק"], y:"דמיון על העבר: במציאות לא יצאתי מוקדם, ולכן פספסתי. ה־'d הראשון הוא had, והשני הוא would. בדיבור: If I'd known, I'd have…"},
+    {t:"if3", e:"I wish I had studied more.", o:["חבל שלא למדתי יותר","הלוואי שאלמד יותר","למדתי הרבה"], y:"I wish ואחריו had ועוד צורה שלישית הוא חרטה על העבר: לא למדתי מספיק, וחבל. ״למדתי הרבה״ הוא I studied a lot, בדיוק ההפך. ״הלוואי שאלמד יותר״, על העתיד, הוא I hope I'll study more."},
+    {t:"if3", e:"If I'd left earlier, I'd have caught the train.", o:["יצאתי מאוחר, ופספסתי את הרכבת","יצאתי מוקדם, והספקתי את הרכבת","אם אצא מוקדם, אספיק"], y:"המשפט מדמיין עבר אחר, ולכן המציאות הפוכה: לא יצאתי מוקדם, ולא הספקתי. ה־'d הראשון הוא had, והשני הוא would. ״אם אצא מוקדם, אספיק״, על משהו שעוד יכול לקרות, הוא If I leave early, I'll catch the train."},
     {t:"if3", e:"She might have stayed if we had asked her.", o:["אולי היא הייתה נשארת אילו ביקשנו","היא נשארה כי ביקשנו","היא תישאר אם נבקש"], y:"might have: אולי, בדמיון על העבר. במציאות לא ביקשנו, והיא לא נשארה. ״תישאר אם נבקש״ הוא She'll stay if we ask."}
   ],
   scene: {

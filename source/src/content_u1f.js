@@ -24,13 +24,13 @@ window.UNITS.push({
     hint: ["דבר אחד שסופרים, ושהשומע עוד לא יודע על איזה? a או an","an לפני צליל של תנועה (an hour, an idea), a לפני צליל של עיצור (a university)","מקצוע ותיאור: I'm a teacher. It's a good idea. בעברית אין מילה, באנגלית חובה"],
     dis: ["the","an","a","one"],
     chunks: [
-      {e:"a … / an …", h:"… (אחד, כלשהו)", n:"an לפני צליל של תנועה."},
+      {e:"a … / an …", h:"… (אחד, כלשהו)", n:"כשמספר הדברים הוא אחד, ולא חשוב איזה בדיוק."},
       {e:"I'm a …", h:"אני … (מקצוע)"},
-      {e:"What a …!", h:"איזה …!"},
-      {e:"once a week / twice a day", h:"פעם בשבוע / פעמיים ביום"},
-      {e:"a lot of …", h:"הרבה …"},
-      {e:"a few … / a little …", h:"כמה … / קצת …"},
-      {e:"30 dollars an hour", h:"30 דולר לשעה"}
+      {e:"What a …!", h:"איזה …!", n:"התפעלות, לטוב או לרע: What a day! What a mess!"},
+      {e:"once a week / twice a day", h:"פעם בשבוע / פעמיים ביום", n:"a פירושו כאן ״בכל״: פעם בכל שבוע, פעמיים בכל יום. לא מוסיפים in."},
+      {e:"a lot of …", h:"הרבה …", n:"תמיד עם of לפני הדבר: a lot of people, a lot of time."},
+      {e:"a few … / a little …", h:"כמה … / קצת …", n:"a few לדברים שסופרים (a few friends), a little לדברים שלא סופרים (a little water)."},
+      {e:"30 dollars an hour", h:"30 דולר לשעה", n:"an hour פירושו ״לשעה״, בלי for ובלי per."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
@@ -38,14 +38,15 @@ window.UNITS.push({
         "בעברית אין מילה כזו, ולכן זו אחת הטעויות הכי מזוהות עם ישראלים: I bought new phone, She is nurse."
       ]},
       {h:"איך בונים את זה", p:[
-        "§a / an + one thing you can count",
+        "§a / an + דבר אחד שאפשר לספור",
         "רק לפני דבר אחד שאפשר לספור: a car, a book, an idea.",
         "לא לפני רבים (a cars שגוי), ולא לפני דברים שלא סופרים, כמו water, money, advice, information, traffic: a water שגוי. במקומם: some water, a glass of water."
       ]},
       {h:"a או an: לפי הצליל", p:[
-        "an לפני צליל של תנועה: an apple, an idea, an email, an hour (ה־h לא נשמעת), an honor, an MBA (״אֶם״).",
-        "a לפני צליל של עיצור: a car, a university (״יוּ״), a European (״יוּ״), a one-way ticket (״וואן״).",
-        "קובע הצליל, לא האות. ולכן an university ו־a hour שגויים."
+        "an באה לפני צליל של תנועה: an apple, an idea, an email. מה שקובע הוא מה ששומעים. ב־hour ה־h לא נשמעת (״אַוֶור״), ולכן an hour. כך גם an honor, וגם an MBA, כי שם האות M נשמע ״אֶם״.",
+        "a באה לפני צליל של עיצור, גם אם האות הראשונה היא תנועה: a university ו־a European נשמעות ״יוּ…״, ו־a one-way ticket נשמע ״וואן…״.",
+        "קובע הצליל, לא האות. ולכן an university ו־a hour שגויים.",
+        "למה בכלל יש שתי צורות? נסה לומר a apple: הפה נתקע בין שתי תנועות. ה־n מחברת ביניהן, והמילים זורמות: ״אֶנֶאפֶּל״."
       ]},
       {h:"מקצוע ותיאור", p:[
         "I'm a teacher. He's an engineer. She's a really good cook.",
@@ -60,7 +61,8 @@ window.UNITS.push({
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית אין מילה ל״אחד, כלשהו״ לפני שם עצם, ולכן הראש משמיט אותה: I have car, It's good idea, She is nurse.",
-        "וכשכבר זוכרים, בוחרים לפי האות ולא לפי הצליל: an university, a hour."
+        "וכשכבר זוכרים, בוחרים לפי האות ולא לפי הצליל: an university, a hour.",
+        "הרגל שעוזר: אל תלמד מילה לבד. במקום car למד a car, ובמקום idea למד an idea. כך ה־a מגיעה מעצמה."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "It's good idea: מובן לגמרי, אבל מזוהה מיד עם דוברים של שפות בלי a, כמו עברית, רוסית וסינית.",
@@ -69,50 +71,50 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"קניתי טלפון חדש", e:"I bought a new phone.", n:"a: אחד, בפעם הראשונה"},
-      {h:"היא אחות", e:"She's a nurse.", n:"a לפני מקצוע"},
-      {h:"יש לי רעיון", e:"I have an idea.", n:"an לפני צליל של תנועה"},
-      {h:"פעם בשבוע", e:"once a week", n:"a = ב… (לכל)"},
-      {h:"איזה יום יפה!", e:"What a beautiful day!", n:"What a …!"},
-      {h:"לפני שעה", e:"an hour ago", n:"an: ה־h לא נשמעת"}
+      {h:"קניתי טלפון חדש", e:"I bought a new phone.", n:"מזכירים את הטלפון בפעם הראשונה, והשומע עוד לא יודע איזה. לכן a, והיא באה לפני התיאור: a new phone."},
+      {h:"היא אחות", e:"She's a nurse.", n:"לפני מקצוע של אדם אחד תמיד a, גם אם בעברית אין שום מילה."},
+      {h:"יש לי רעיון", e:"I have an idea.", n:"idea מתחילה בצליל ״אַי״, ולכן an."},
+      {h:"פעם בשבוע", e:"once a week", n:"a כאן פירושה ״לכל״: פעם אחת לכל שבוע. בלי in: לא once in a week."},
+      {h:"איזה יום יפה!", e:"What a beautiful day!", n:"״איזה…!״ של התפעלות הוא What a. התיאור והדבר באים אחריו, בלי is."},
+      {h:"לפני שעה", e:"an hour ago", n:"ב־hour ה־h לא נשמעת, והמילה נשמעת ״אַוֶור״. לכן an, למרות האות h."}
     ],
     pairs: [
-      {a:["I need a pen.","אני צריך עט (כלשהו)."], b:["I need the pen.","אני צריך את העט (המסוים)."], w:"a: כל עט שהוא. the: עט מסוים ששנינו יודעים עליו."},
-      {a:["a university","אוניברסיטה (הצליל ״יו״)"], b:["an umbrella","מטרייה (הצליל ״אַ״)"], w:"שתיהן מתחילות באות u, אבל הצליל שונה, ולכן a ו־an."},
-      {a:["She's a teacher.","היא מורה (המקצוע שלה)."], b:["She's the teacher.","היא המורה (המסוימת, של הכיתה)."], w:"a מציינת מקצוע או אחת מרבות. the מציינת מישהי מסוימת."},
-      {a:["I'd like a coffee.","אני רוצה (כוס) קפה."], b:["I like coffee.","אני אוהב קפה (באופן כללי)."], w:"a coffee היא כוס אחת, בבית קפה. coffee בלי כלום הוא קפה באופן כללי."}
+      {a:["I need a pen.","אני צריך עט (כלשהו)."], b:["I need the pen.","אני צריך את העט (המסוים)."], w:"a pen: כל עט יתאים. the pen: עט אחד מסוים, ושנינו יודעים איזה."},
+      {a:["a university","אוניברסיטה (הצליל ״יו״)"], b:["an umbrella","מטרייה (הצליל ״אַ״)"], w:"שתיהן מתחילות באות u, אבל האוזן שומעת דברים שונים: ״יוּניברסיטי״ לעומת ״אַמברלה״. לכן הולכים לפי הצליל ולא לפי האות."},
+      {a:["She's a teacher.","היא מורה (המקצוע שלה)."], b:["She's the teacher.","היא המורה (המסוימת, של הכיתה)."], w:"a teacher אומר מה המקצוע שלה. the teacher אומר שהיא המורה המסוימת שדיברנו עליה."},
+      {a:["I'd like a coffee.","אני רוצה (כוס) קפה."], b:["I like coffee.","אני אוהב קפה (באופן כללי)."], w:"a coffee הוא כוס אחת, כשמזמינים. coffee בלי כלום הוא המשקה באופן כללי."}
     ],
     examples: [
       {e:"I bought a new phone.", h:"קניתי טלפון חדש.", c:"tech"},
-      {e:"She's a nurse.", h:"היא אחות.", c:"work", n:"a לפני מקצוע."},
+      {e:"She's a nurse.", h:"היא אחות.", c:"work", n:"לפני מקצוע של אדם אחד בא a. ״אחות״ בעברית באה לבד, באנגלית לא."},
       {e:"He's an engineer.", h:"הוא מהנדס.", c:"work"},
       {e:"I have an idea.", h:"יש לי רעיון.", c:"work"},
       {e:"It's a good question.", h:"זו שאלה טובה.", c:"learn"},
-      {e:"We waited for an hour.", h:"חיכינו שעה.", c:"travel", n:"an hour: ה־h לא נשמעת."},
-      {e:"I go to the gym twice a week.", h:"אני הולך לחדר כושר פעמיים בשבוע.", c:"fun", n:"a week = בשבוע."},
+      {e:"We waited for an hour.", h:"חיכינו שעה.", c:"travel", n:"ה־h של hour לא נשמעת, והמילה מתחילה בצליל ״אָאוּ״. לכן an ולא a."},
+      {e:"I go to the gym twice a week.", h:"אני הולך לחדר כושר פעמיים בשבוע.", c:"fun", n:"a פירושו כאן ״בכל״: twice a week הוא פעמיים בכל שבוע."},
       {e:"What a beautiful day!", h:"איזה יום יפה!", c:"daily"},
-      {e:"Can I have a glass of water?", h:"אפשר לקבל כוס מים?", c:"food", n:"water לא סופרים, אבל כוס כן."},
+      {e:"Can I have a glass of water?", h:"אפשר לקבל כוס מים?", c:"food", n:"water לא סופרים, ולכן לא אומרים a water. כוס כן סופרים: a glass of water."},
       {e:"There's a bank on the corner.", h:"יש בנק בפינה.", c:"daily"},
-      {e:"She works at a university.", h:"היא עובדת באוניברסיטה.", c:"learn", n:"a university: הצליל ״יו״."},
+      {e:"She works at a university.", h:"היא עובדת באוניברסיטה.", c:"learn", n:"university מתחילה באות u, אבל בצליל ״יוּ״, שהוא עיצור. לכן a ולא an."},
       {e:"I need an umbrella.", h:"אני צריך מטרייה.", c:"daily"},
       {e:"He has a lot of friends.", h:"יש לו הרבה חברים.", c:"friends"},
       {e:"It was a great trip.", h:"זה היה טיול מעולה.", c:"travel"},
       {e:"I'm looking for an apartment.", h:"אני מחפש דירה.", c:"home"},
       {e:"We have a meeting at ten.", h:"יש לנו ישיבה בעשר.", c:"work"},
-      {e:"It costs 30 dollars an hour.", h:"זה עולה 30 דולר לשעה.", c:"work", n:"an hour = לשעה."},
+      {e:"It costs 30 dollars an hour.", h:"זה עולה 30 דולר לשעה.", c:"work", n:"an פירושו כאן ״לכל״: 30 דולר לכל שעה. an ולא a, כי ה־h לא נשמעת."},
       {e:"She has an older brother.", h:"יש לה אח גדול.", c:"home"},
       {e:"I ate an apple and a banana.", h:"אכלתי תפוח ובננה.", c:"food"},
       {e:"That's an interesting idea.", h:"זה רעיון מעניין.", c:"work"},
       {e:"He's a really good cook.", h:"הוא מבשל ממש טוב.", c:"food"},
-      {e:"I'd like a coffee, please.", h:"אני רוצה קפה, בבקשה.", c:"food", n:"a coffee = כוס קפה."},
+      {e:"I'd like a coffee, please.", h:"אני רוצה קפה, בבקשה.", c:"food", n:"coffee הוא חומר שלא סופרים, אבל כשמזמינים, a coffee פירושו ״כוס קפה אחת״."},
       {e:"Is this a good time to talk?", h:"זה זמן טוב לדבר?", c:"work"},
       {e:"I have a few questions.", h:"יש לי כמה שאלות.", c:"learn"},
       {e:"Wait a minute!", h:"רגע!", c:"daily"},
-      {e:"I got an email from the bank.", h:"קיבלתי מייל מהבנק.", c:"tech", n:"an email: צליל של תנועה."},
+      {e:"I got an email from the bank.", h:"קיבלתי מייל מהבנק.", c:"tech", n:"email מתחילה בצליל של תנועה (״אִי״), ולכן an."},
       {e:"They live in a small town.", h:"הם גרים בעיירה קטנה.", c:"home"},
       {e:"She's an amazing teacher.", h:"היא מורה מדהימה.", c:"learn"},
       {e:"I need a day off.", h:"אני צריך יום חופש.", c:"work"},
-      {e:"It's an honor to meet you.", h:"זה כבוד לפגוש אותך.", c:"friends", n:"an honor: ה־h שקטה."},
+      {e:"It's an honor to meet you.", h:"זה כבוד לפגוש אותך.", c:"friends", n:"ה־h של honor לא נשמעת, והמילה מתחילה בצליל ״אוֹ״. לכן an."},
       {e:"I saw a funny video yesterday.", h:"ראיתי סרטון מצחיק אתמול.", c:"fun"}
     ]
   },
@@ -125,16 +127,16 @@ window.UNITS.push({
     hint: ["משהו מסוים ששנינו יודעים עליו (הזכרנו, ברור מהמצב, יש רק אחד)? the","באופן כללי (כלבים, קפה, החיים)? בלי שום מילה: I like dogs. Life is short","ביטויים קבועים בלי the: at home, to work, to bed, by bus"],
     dis: ["a","an","the","one"],
     chunks: [
-      {e:"the …", h:"ה… (המסוים)"},
-      {e:"the best / the first / the same", h:"הכי טוב / הראשון / אותו"},
-      {e:"in the morning / in the evening", h:"בבוקר / בערב"},
-      {e:"at home / at work / to bed", h:"בבית / בעבודה / למיטה", n:"בלי the."},
-      {e:"I like … (dogs, coffee, music)", h:"אני אוהב … (באופן כללי)", n:"בלי the."},
-      {e:"the US / the UK", h:"ארצות הברית / בריטניה", n:"עם the, אבל Israel בלי."}
+      {e:"the …", h:"ה… (המסוים)", n:"השומע יודע על מה מדובר. אם הוא עלול לשאול ״איזה?״, כנראה צריך a."},
+      {e:"the best / the first / the same", h:"הכי טוב / הראשון / אותו", n:"יש רק אחד שהוא הכי טוב, הראשון או אותו הדבר. השומע יודע איזה, ולכן תמיד the."},
+      {e:"in the morning / in the evening", h:"בבוקר / בערב", n:"in the לחלקי היום, אבל at night בלי the."},
+      {e:"at home / at work / to bed", h:"בבית / בעבודה / למיטה", n:"ביטויים קבועים. כך גם at school ו־go to bed."},
+      {e:"I like … (dogs, coffee, music)", h:"אני אוהב … (באופן כללי)", n:"רבים (dogs) או דבר שלא סופרים (coffee, music), בלי שום מילה לפני."},
+      {e:"the US / the UK", h:"ארצות הברית / בריטניה", n:"בשמות האלה יש מילה רגילה (States, Kingdom), ולכן the. לפני Israel או France אין the."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "the הוא כמו ה׳ הידיעה: משהו מסוים, שהשומע יודע על איזה מדובר. Close the door (הדלת של החדר הזה). I saw a dog. The dog was huge (הכלב שכבר הזכרתי)."
+        "the היא כמו ה׳ הידיעה: משהו מסוים, שגם אתה וגם השומע יודעים במה מדובר. Close the door (הדלת של החדר הזה). I saw a dog. The dog was huge: בפעם הראשונה a, כי הכלב חדש בסיפור. בפעם השנייה the, כי כבר מכירים אותו."
       ]},
       {h:"מתי the", p:[
         "כבר הזכרנו: I bought a car. The car is red.",
@@ -148,16 +150,16 @@ window.UNITS.push({
       ]},
       {h:"שמות ומקומות", p:[
         "רוב השמות באים בלי the: Israel, London, Tel Aviv, Daniel, Google, English.",
-        "אבל: the US, the UK, the Netherlands, ושמות של ימים ונהרות: the Dead Sea, the Mediterranean, the Jordan River."
+        "אבל יש יוצאי דופן. מדינות ששמן הוא תיאור או צורת רבים: the US, the UK, the Netherlands. וגם שמות של נהרות ושל ים: the Jordan River, the Dead Sea, the Mediterranean."
       ]},
       {h:"ביטויים קבועים", p:[
         "בלי the: at home, at work, go to work, go to school, go to bed, by bus, by car, on Monday, next week, last year, at night.",
         "עם the: in the morning, in the afternoon, in the evening, the day after tomorrow.",
-        "He's at home (בבית שלו). He's in the house (בתוך הבניין)."
+        "ההבדל בין בית לבניין: He's at home אומר שהוא אצלו בבית, לא בעבודה ולא בחוץ. He's in the house אומר שהוא בתוך הבניין, למשל לא בחצר."
       ]},
       {h:"איך הוגים", p:[
-        "the לפני צליל של עיצור נשמע ״דְה״ חלש: the book, the car.",
-        "לפני צליל של תנועה נשמע ״דִי״: the apple, the end, the hour.",
+        "the לפני צליל של עיצור נשמעת קצרה וחלשה, ״דֶה״: the book, the car.",
+        "לפני צליל של תנועה היא נשמעת ״דִי״: the apple, the end, the hour (כי ה־h לא נשמעת).",
         "th כאן הוא הצליל הקולי של this ו־that. תרגול בנושא th בצלילים והגייה."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
@@ -170,50 +172,50 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"תסגור את הדלת", e:"Close the door.", n:"הדלת המסוימת"},
-      {h:"החיים קצרים", e:"Life is short.", n:"כללי: בלי the"},
-      {h:"אני אוהב כלבים", e:"I like dogs.", n:"כללי: בלי the"},
-      {h:"הוא בבית", e:"He's at home.", n:"at home, בלי the"},
-      {h:"זה המקום הכי טוב", e:"It's the best place.", n:"the לפני הכי"},
-      {h:"בבוקר", e:"in the morning", n:"עם the"}
+      {h:"תסגור את הדלת", e:"Close the door.", n:"שניכם יודעים על איזו דלת מדובר: זו שבחדר. לכן the."},
+      {h:"החיים קצרים", e:"Life is short.", n:"״החיים״ כאן הם החיים בכלל, של כולם. למשהו כללי לא מוסיפים the, גם אם בעברית יש ה׳."},
+      {h:"אני אוהב כלבים", e:"I like dogs.", n:"כלבים בכלל, כל הכלבים: בלי the, ועם s של רבים."},
+      {h:"הוא בבית", e:"He's at home.", n:"at home הוא ביטוי קבוע. גם כשבעברית אומרים ״בבית״, שמסתיר בתוכו ה׳, באנגלית אין the."},
+      {h:"זה המקום הכי טוב", e:"It's the best place.", n:"יש רק מקום אחד שהוא הכי טוב, ולכן הוא תמיד מסוים: the best."},
+      {h:"בבוקר", e:"in the morning", n:"לחלקי היום אומרים in the: in the morning, in the evening. יוצא דופן אחד: at night, בלי the."}
     ],
     pairs: [
-      {a:["I like dogs.","אני אוהב כלבים (באופן כללי)."], b:["I like the dogs.","אני אוהב את הכלבים (האלה, המסוימים)."], w:"בלי the: כל הכלבים בעולם. עם the: הכלבים מסוימים ששנינו מכירים."},
-      {a:["I need a pen.","אני צריך עט (כלשהו)."], b:["Can you pass the pen?","תעביר את העט? (זה שעל השולחן)"], w:"a לכל אחד מסוגו. the למסוים, שברור מהמצב."},
-      {a:["He's at home.","הוא בבית (שלו)."], b:["He's in the house.","הוא בתוך הבית (הבניין)."], w:"at home הוא ביטוי קבוע: בבית, לא בחוץ. in the house מתאר מיקום בתוך בניין מסוים."},
-      {a:["Coffee is good for you.","קפה בריא (באופן כללי)."], b:["The coffee here is great.","הקפה פה מעולה."], w:"קפה באופן כללי: בלי the. הקפה המסוים של המקום: the."}
+      {a:["I like dogs.","אני אוהב כלבים (באופן כללי)."], b:["I like the dogs.","אני אוהב את הכלבים (האלה, המסוימים)."], w:"בלי the אתה מדבר על כלבים בכלל. עם the אתה מדבר על כלבים מסוימים, למשל אלה של השכן."},
+      {a:["I need a pen.","אני צריך עט (כלשהו)."], b:["Can you pass the pen?","תעביר את העט? (זה שעל השולחן)"], w:"בפעם הראשונה, כל עט יעזור: a pen. כשמצביעים על עט מסוים שעל השולחן: the pen."},
+      {a:["He's at home.","הוא בבית (שלו)."], b:["He's in the house.","הוא בתוך הבית (הבניין)."], w:"at home אומר ״אצלו בבית״, במובן של לא בעבודה ולא בחוץ. in the house אומר ״בתוך הבניין״, לא בחצר."},
+      {a:["Coffee is good for you.","קפה בריא (באופן כללי)."], b:["The coffee here is great.","הקפה פה מעולה."], w:"קפה כמשקה, בכל העולם: בלי the. הקפה של המקום הזה: the coffee here."}
     ],
     examples: [
       {e:"Close the door, please.", h:"תסגור את הדלת, בבקשה.", c:"home"},
       {e:"Where's the bathroom?", h:"איפה השירותים?", c:"travel"},
-      {e:"I bought a car. The car is red.", h:"קניתי רכב. הרכב אדום.", c:"travel", n:"קודם a, ואחר כך the."},
+      {e:"I bought a car. The car is red.", h:"קניתי רכב. הרכב אדום.", c:"travel", n:"בפעם הראשונה המכונית חדשה לשומע: a car. בפעם השנייה הוא כבר יודע איזו: The car."},
       {e:"The sun is very strong today.", h:"השמש חזקה מאוד היום.", c:"daily"},
       {e:"It's the best pizza in town.", h:"זו הפיצה הכי טובה בעיר.", c:"food"},
-      {e:"I like dogs.", h:"אני אוהב כלבים.", c:"home", n:"כללי: בלי the."},
-      {e:"Life is short.", h:"החיים קצרים.", c:"feel", n:"כללי: בלי the."},
+      {e:"I like dogs.", h:"אני אוהב כלבים.", c:"home", n:"הכוונה לכלבים בכלל, לא לכלבים מסוימים, ולכן אין the."},
+      {e:"Life is short.", h:"החיים קצרים.", c:"feel", n:"הכוונה לחיים בכלל. בעברית אומרים ״החיים״, ולכן קל להוסיף the בטעות."},
       {e:"Coffee is expensive here.", h:"קפה יקר פה.", c:"food"},
-      {e:"The coffee here is great.", h:"הקפה פה מעולה.", c:"food", n:"הקפה המסוים של המקום: the."},
-      {e:"He's at home.", h:"הוא בבית.", c:"home", n:"at home בלי the."},
-      {e:"I go to work by bus.", h:"אני נוסע לעבודה באוטובוס.", c:"travel", n:"to work, by bus: בלי the."},
+      {e:"The coffee here is great.", h:"הקפה פה מעולה.", c:"food", n:"here מבהיר שמדובר בקפה המסוים של המקום הזה, ולכן the."},
+      {e:"He's at home.", h:"הוא בבית.", c:"home", n:"at home הוא צירוף קבוע בלי the. לא at the home."},
+      {e:"I go to work by bus.", h:"אני נוסע לעבודה באוטובוס.", c:"travel", n:"שני צירופים קבועים בלי the: to work (לעבודה) ו־by bus (באוטובוס)."},
       {e:"I usually read in the morning.", h:"בדרך כלל אני קורא בבוקר.", c:"learn"},
       {e:"We're the first ones here.", h:"אנחנו הראשונים פה.", c:"friends"},
       {e:"Can you pass the salt?", h:"תוכל להעביר את המלח?", c:"food"},
       {e:"The internet is slow today.", h:"האינטרנט איטי היום.", c:"tech"},
       {e:"Music helps me relax.", h:"מוזיקה עוזרת לי להירגע.", c:"fun"},
-      {e:"She lives in the US.", h:"היא גרה בארצות הברית.", c:"travel", n:"the US עם the."},
-      {e:"I live in Israel.", h:"אני גר בישראל.", c:"home", n:"Israel בלי the."},
+      {e:"She lives in the US.", h:"היא גרה בארצות הברית.", c:"travel", n:"לפני שמות של מדינות לרוב אין the. the US יוצא דופן, כי בשם המלא יש States (מדינות)."},
+      {e:"I live in Israel.", h:"אני גר בישראל.", c:"home", n:"לפני שם של מדינה לרוב אין the: Israel, France, Japan."},
       {e:"The meeting is on Monday.", h:"הישיבה ביום שני.", c:"work"},
       {e:"It's the same problem again.", h:"זו שוב אותה בעיה.", c:"work"},
       {e:"Is this the right way to the station?", h:"זו הדרך הנכונה לתחנה?", c:"travel"},
-      {e:"I love the movies he makes.", h:"אני אוהב את הסרטים שהוא עושה.", c:"fun", n:"הסרטים המסוימים שלו: the."},
-      {e:"Kids need sleep.", h:"ילדים צריכים שינה.", c:"home", n:"כללי."},
-      {e:"The kids are asleep.", h:"הילדים ישנים.", c:"home", n:"הילדים שלנו: the."},
-      {e:"English is the language of business.", h:"אנגלית היא שפת העסקים.", c:"learn", n:"English בלי the."},
+      {e:"I love the movies he makes.", h:"אני אוהב את הסרטים שהוא עושה.", c:"fun", n:"לא סרטים בכלל, אלא הסרטים שהוא עושה. ההמשך אומר אילו, ולכן the."},
+      {e:"Kids need sleep.", h:"ילדים צריכים שינה.", c:"home", n:"הכוונה לילדים בכלל, בכל מקום, ולכן אין the. בעברית נגיד לפעמים ״הילדים״."},
+      {e:"The kids are asleep.", h:"הילדים ישנים.", c:"home", n:"כאן מדובר בילדים מסוימים ששנינו מכירים, למשל הילדים שלנו, ולכן The."},
+      {e:"English is the language of business.", h:"אנגלית היא שפת העסקים.", c:"learn", n:"לפני שם של שפה אין the. לפני language יש, כי ״של העסקים״ אומר איזו שפה."},
       {e:"Turn off the lights, please.", h:"כבה את האורות, בבקשה.", c:"home"},
       {e:"What's the name of this street?", h:"מה השם של הרחוב הזה?", c:"travel"},
-      {e:"I'm going to bed.", h:"אני הולך לישון.", c:"daily", n:"to bed בלי the."},
+      {e:"I'm going to bed.", h:"אני הולך לישון.", c:"daily", n:"to bed הוא צירוף קבוע, ופירושו ״לישון״. עם the הכוונה היא למיטה עצמה, כרהיט."},
       {e:"She's the only doctor in the village.", h:"היא הרופאה היחידה בכפר.", c:"work"},
-      {e:"People are friendly here.", h:"האנשים פה ידידותיים.", c:"friends", n:"כללי: בלי the."},
+      {e:"People are friendly here.", h:"האנשים פה ידידותיים.", c:"friends", n:"הכוונה לאנשים כאן באופן כללי, ולא לקבוצה מסוימת, ולכן אין the."},
       {e:"The end of the movie was sad.", h:"סוף הסרט היה עצוב.", c:"fun"},
       {e:"We saw the Dead Sea.", h:"ראינו את ים המלח.", c:"travel"}
     ]
@@ -229,11 +231,11 @@ window.UNITS.push({
     {t:"art", h:"זה רעיון טוב.", w:"It's good idea.", o:["It's a good idea.","It's good idea.","It's an good idea."],
      y:"לפני תיאור של דבר אחד באה a: It's a good idea. כאן a לפני good, ולכן a (צליל של עיצור), ולא an. It's good idea היא אחת הטעויות הכי מזוהות עם דוברי עברית."},
     {t:"art", h:"היא עובדת באוניברסיטה.", w:"She works at an university.", o:["She works at a university.","She works at an university.","She works at university."],
-     y:"university מתחילה בצליל ״יוּ״, צליל של עיצור, ולכן a university, למרות שהאות הראשונה היא u. at university בלי a אומרים בבריטניה על מי שלומד שם, לא על מי שעובד שם."},
+     y:"university מתחילה בצליל ״יוּ״, צליל של עיצור, ולכן a university, למרות שהאות הראשונה היא u. באפשרות השלישית חסרה a. הביטוי at university בלי a קיים באנגלית בריטית, אבל רק על מי שלומד שם, ולא על מי שעובד שם."},
     {t:"art", h:"אני צריך מים.", w:"I need a water.", o:["I need some water.","I need a water.","I need an water."],
-     y:"water הוא דבר שלא סופרים, ולכן לא בא אחרי a. אומרים I need water, I need some water, או a glass of water. a water אפשרי רק כשמזמינים בקבוק במסעדה, וגם אז נשמע לא רשמי."},
+     y:"water הוא דבר שלא סופרים, ולכן לא בא אחרי a. אומרים I need water, I need some water, או a glass of water. a water אפשרי רק כשמזמינים בקבוק במסעדה, וגם אז נשמע לא רשמי. an water שגוי פעמיים: גם כי לא סופרים מים, וגם כי water מתחילה בצליל של עיצור (ו)."},
     {t:"the", h:"החיים קצרים.", w:"The life is short.", o:["Life is short.","The life is short.","A life is short."],
-     y:"כשמדברים על דבר באופן כללי, באנגלית לא שמים the: Life is short. בעברית ״החיים״ עם ה׳ הידיעה, ולכן מתפתים להוסיף the. The life נשמע כמו ״החיים המסוימים האלה״."},
+     y:"כשמדברים על דבר באופן כללי, באנגלית לא שמים the: Life is short. בעברית ״החיים״ עם ה׳ הידיעה, ולכן מתפתים להוסיף the. The life נשמע כמו ״החיים המסוימים האלה״. גם A life לא מתאים: הוא מדבר על חיים של אדם אחד, ולא על הרעיון הכללי."},
     {t:"the", h:"אני אוהב כלבים (באופן כללי).", w:"I like the dogs.", o:["I like dogs.","I like the dogs.","I like a dogs."],
      y:"כלבים באופן כללי: I like dogs, בלי the. I like the dogs נכון רק על כלבים מסוימים ששניכם מכירים, והשומע ישאל ״איזה כלבים?״. a dogs שגוי, כי a בא רק לפני אחד."},
     {t:"the", h:"תסגור את הדלת.", w:"Close door.", o:["Close the door.","Close door.","Close a door."],
@@ -247,15 +249,15 @@ window.UNITS.push({
   ],
   choose: [
     {t:"art", s:"He's ___ doctor.", o:["a","an","the"], y:"התשובה: a. לפני מקצוע באה a, ו־doctor מתחיל בצליל של עיצור. an בא לפני צליל של תנועה, ו־the הייתה אומרת ״הרופא המסוים״."},
-    {t:"art", s:"I have ___ idea.", o:["an","a","the"], y:"התשובה: an. idea מתחילה בצליל של תנועה, ולכן an. the הייתה אומרת ״הרעיון המסוים״. an idea נשמע ״אַן אַיידיאה״, והמילים מתחברות."},
-    {t:"art", s:"We waited for ___ hour.", o:["an","a","(בלי מילה)"], y:"התשובה: an. ב־hour ה־h לא נשמעת, והצליל הראשון הוא תנועה, ולכן an. בלי מילה חסר ״אחת״. אותו דבר: an honor, an hour ago."},
-    {t:"art", s:"It's ___ good question.", o:["a","an","(בלי מילה)"], y:"התשובה: a. לפני תיאור של דבר אחד באה a, ו־good מתחיל בעיצור. בלי מילה נשמע זר. It's good idea היא אחת הטעויות הכי מזוהות עם דוברי עברית."},
-    {t:"art", s:"I go there twice ___ week.", o:["a","the","one"], y:"התשובה: a. פעמיים בשבוע: twice a week. a כאן פירושו ״לכל״. the week ו־one week לא מתאימים בביטוי הזה."},
-    {t:"art", s:"She studies at ___ university.", o:["a","an","the"], y:"התשובה: a. university מתחילה בצליל ״יו״, עיצור, ולכן a. the הייתה מתאימה רק אם מדובר באוניברסיטה מסוימת ששנינו יודעים עליה."},
-    {t:"art", s:"What ___ beautiful day!", o:["a","an","the"], y:"התשובה: a. ״איזה…!״ = What a …! לפני beautiful (צליל של עיצור) באה a. What a mess! What a great idea! What a day!"},
-    {t:"the", s:"Please close ___ door.", o:["the","a","(בלי מילה)"], y:"התשובה: the. הדלת המסוימת, שברור לשניכם על איזו מדובר. a הייתה אומרת ״דלת כלשהי״. כשהמצב מבהיר על מה מדובר, the."},
+    {t:"art", s:"I have ___ idea.", o:["an","a","the"], y:"התשובה: an. idea מתחילה בצליל של תנועה, ״אַי״, ולכן an ולא a. the הייתה אומרת ״הרעיון המסוים שדיברנו עליו״. בדיבור המילים מתחברות: ״אֶנַיידיה״."},
+    {t:"art", s:"We waited for ___ hour.", o:["an","a","(בלי מילה)"], y:"התשובה: an. ב־hour ה־h לא נשמעת. המילה נשמעת ״אַוֶור״, כלומר מתחילה בתנועה, ולכן an ולא a. בלי מילה בכלל חסר ״אחת״: חיכינו שעה אחת. אותו דבר: an honor, an hour ago."},
+    {t:"art", s:"It's ___ good question.", o:["a","an","(בלי מילה)"], y:"התשובה: a. מדובר בשאלה אחת, ולכן צריך a, גם כשיש תיאור באמצע. הצליל שאחריה הוא ״ג״ של good, עיצור, ולכן a ולא an. בלי מילה (It's good question) זו אחת הטעויות הכי מזוהות עם דוברי עברית."},
+    {t:"art", s:"I go there twice ___ week.", o:["a","the","one"], y:"התשובה: a. ״פעמיים בשבוע״ = twice a week, ו־a כאן פירושה ״לכל״. twice the week ו־twice one week לא אומרים. כך גם three times a day, once a month."},
+    {t:"art", s:"She studies at ___ university.", o:["a","an","the"], y:"התשובה: a. university מתחילה בצליל ״יוּ״, עיצור, ולכן a ולא an, למרות האות u. the הייתה מתאימה רק אם מדובר באוניברסיטה מסוימת ששנינו יודעים עליה."},
+    {t:"art", s:"What ___ beautiful day!", o:["a","an","the"], y:"התשובה: a. ״איזה…!״ = What a …! beautiful מתחילה בצליל ״ב״, עיצור, ולכן a ולא an. the לא באה בביטוי הזה, כי מתפעלים מיום אחד ולא מצביעים על יום מסוים. כך גם What a mess! What a great idea!"},
+    {t:"the", s:"Please close ___ door.", o:["the","a","(בלי מילה)"], y:"התשובה: the. זו הדלת שבחדר, ושניכם יודעים איזו. a door הייתה אומרת ״דלת כלשהי״, וזה מוזר כשיש רק אחת. בלי מילה בכלל (close door) זה נשמע כמו אנגלית שבורה, כי לפני דבר אחד שסופרים תמיד צריכה לבוא מילה קטנה."},
     {t:"the", s:"I love ___ music. (באופן כללי)", o:["(בלי מילה)","the","a"], y:"התשובה: בלי מילה: I love music. מוזיקה באופן כללי באה בלי the. the music היא מוזיקה מסוימת, ו־a music שגוי, כי music לא סופרים."},
-    {t:"the", s:"___ sun is very strong today.", o:["The","A","(בלי מילה)"], y:"התשובה: The. יש רק שמש אחת, ולכן the sun. a sun הייתה אומרת ״שמש כלשהי״. כך גם the moon, the internet, the world."},
+    {t:"the", s:"___ sun is very strong today.", o:["The","A","(בלי מילה)"], y:"התשובה: The. יש רק שמש אחת, ולכן היא תמיד מסוימת: the sun. A sun הייתה אומרת ״שמש כלשהי״, כאילו יש כמה. בלי מילה בכלל המשפט נשמע שבור. כך גם the moon, the internet, the world."},
     {t:"the", s:"He's at ___ now.", o:["home","the home","a home"], y:"התשובה: home. at home הוא ביטוי קבוע, בלי the. the home ו־a home שגויים בביטוי הזה. באותו אופן: at work, go to bed, go to school."},
     {t:"the", s:"It's ___ best restaurant in town.", o:["the","a","(בלי מילה)"], y:"התשובה: the. לפני ״הכי״ (best) באה the. a best שגוי, ובלי מילה נשמע זר. כך גם the biggest, the first, the most important."},
     {t:"the", s:"I live in ___.", o:["Israel","the Israel","a Israel"], y:"התשובה: Israel. רוב שמות המדינות באים בלי the. the Israel ו־a Israel שגויים. יוצאות דופן: the US, the UK, the Netherlands."},
@@ -267,7 +269,7 @@ window.UNITS.push({
     {t:"art", e:"It costs 20 dollars an hour.", o:["זה עולה 20 דולר לשעה","זה עלה 20 דולר לפני שעה","זה לוקח שעה ועולה 20"], y:"an hour אחרי מחיר פירושו ״לשעה״. אותו דבר: once a week (פעם בשבוע), 100 kilometers an hour."},
     {t:"art", e:"What a day!", o:["איזה יום! (מתיש או מדהים)","מה היום?","איזה יום היום בשבוע?"], y:"What a …! מביע התפעלות, לטוב או לרע. ״איזה יום היום?״ הוא What day is it today? האינטונציה מספרת אם היום היה טוב או רע."},
     {t:"the", e:"I like the dogs.", o:["אני אוהב את הכלבים האלה (המסוימים)","אני אוהב כלבים באופן כללי","אני אוהב כלב אחד"], y:"the dogs הם כלבים מסוימים ששנינו מכירים. כלבים באופן כללי: I like dogs, בלי the. בעברית ״אני אוהב את הכלבים״ יכול להיות כללי, ובאנגלית the תמיד מסוים."},
-    {t:"the", e:"He's at home.", o:["הוא בבית (שלו)","הוא בתוך בניין כלשהו","הוא בדרך הביתה"], y:"at home הוא ביטוי קבוע: בבית, לא בחוץ. ״בדרך הביתה״ הוא on his way home. באותו אופן at work ו־at school, בלי the."},
+    {t:"the", e:"He's at home.", o:["הוא בבית (שלו)","הוא בתוך בניין כלשהו","הוא בדרך הביתה"], y:"at home הוא ביטוי קבוע: בבית, לא בחוץ. ״בדרך הביתה״ הוא on his way home. באותו אופן at work ו־at school, בלי the. ״בתוך בניין כלשהו״ הוא He's in a building."},
     {t:"the", e:"Pass the salt.", o:["תעביר את המלח (שעל השולחן)","תעביר מלח כלשהו","תעבור ליד המלח"], y:"the salt הוא המלח המסוים, שברור לשניכם על איזה מדובר. pass כאן פירושו ״להעביר ליד״. כך מבקשים ליד שולחן אוכל, ומוסיפים please."},
     {t:"the", e:"It's the same problem.", o:["זו אותה בעיה","זו בעיה דומה","זו הבעיה הראשונה"], y:"the same פירושו ״אותו, אותה״. ״דומה״ הוא similar, ו״הראשונה״ הוא the first. לדוגמה: It's the same problem again (שוב אותה בעיה)."}
   ],

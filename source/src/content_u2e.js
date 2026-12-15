@@ -24,14 +24,14 @@ window.UNITS.push({
     hint: ["משפט חיובי: some (I need some milk). שאלה או שלילה: any (Do you have any…? I don't have any…)","מציעים או מבקשים משהו? some גם בשאלה: Would you like some coffee?","אין בכלל: not … any, או no עם פועל חיובי (There's no milk). אף פעם לא שתי שלילות יחד","משהו, מישהו: something, someone בחיוב · anything, anyone בשאלה ובשלילה · nothing, nobody עם פועל חיובי"],
     dis: ["any","some","no","a"],
     chunks: [
-      {e:"Do you have any …?", h:"יש לך …?"},
-      {e:"I don't have any …", h:"אין לי …"},
-      {e:"There's some … / There are some …", h:"יש קצת … / יש כמה …"},
-      {e:"Would you like some …?", h:"תרצה …?", n:"הצעה: some גם בשאלה."},
-      {e:"Can I have some …?", h:"אפשר לקבל …?"},
-      {e:"There's no …", h:"אין בכלל …"},
-      {e:"Is there anything …?", h:"יש משהו …?"},
-      {e:"Nothing. / Nobody.", h:"כלום. / אף אחד."}
+      {e:"Do you have any …?", h:"יש לך …?", n:"ברבים לדברים שסופרים: any questions. בלי s לשאר: any time."},
+      {e:"I don't have any …", h:"אין לי …", n:"any כאן הוא ״שום״, ולא חובה לתרגם אותו."},
+      {e:"There's some … / There are some …", h:"יש קצת … / יש כמה …", n:"There's לדבר שלא סופרים (There's some milk), There are לרבים."},
+      {e:"Would you like some …?", h:"תרצה …?", n:"כשמציעים משהו אומרים some גם בשאלה, כי מצפים לתשובה ״כן״: Would you like some tea?"},
+      {e:"Can I have some …?", h:"אפשר לקבל …?", n:"כשמבקשים משהו אומרים some גם בשאלה, כי מקווים לתשובה ״כן״: Can I have some water?"},
+      {e:"There's no …", h:"אין בכלל …", n:"no כבר עושה את השלילה, ולכן הפועל נשאר חיובי: There's no milk. לא There isn't no milk."},
+      {e:"Is there anything …?", h:"יש משהו …?", n:"Is there anything I can do? הוא דרך יפה להציע עזרה."},
+      {e:"Nothing. / Nobody.", h:"כלום. / אף אחד.", n:"תשובה קצרה לשאלה: Who called? Nobody."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
@@ -39,11 +39,11 @@ window.UNITS.push({
         "any אומר אותו דבר, אבל בשאלה ובשלילה: Do you have any questions? I don't have any money."
       ]},
       {h:"איך בונים את זה", p:[
-        "§I need + some + שם",
-        "§Do you have + any + שם?",
-        "§I don't have + any + שם",
-        "עם דברים שסופרים, some ו־any באים לפני רבים: some apples, any friends.",
-        "עם דברים שלא סופרים, הם באים לפני יחיד: some water, any time, some help."
+        "§מי + פועל + some + מה (חיוב)",
+        "§Do you have + any + מה?",
+        "§מי + don't / doesn't + פועל + any + מה (שלילה)",
+        "דברים שסופרים באים אחרי some ו־any ברבים, עם s: some apples, any friends.",
+        "דברים שלא סופרים באים אחריהם בלי s: some water, any time, some help."
       ]},
       {h:"סופרים ולא סופרים", p:[
         "דברים שסופרים (countable): apple, friend, question, chair. אפשר a לפניהם, ויש להם רבים: a chair · two chairs.",
@@ -53,7 +53,7 @@ window.UNITS.push({
       ]},
       {h:"בקשות והצעות: some גם בשאלה", p:[
         "כשמציעים או מבקשים, ומצפים לתשובה ״כן״, אומרים some גם בשאלה: Would you like some tea? Can I have some water? Could you give me some advice?",
-        "any בשאלה כזאת נשמע קר, כאילו אתה לא באמת מציע."
+        "any בהצעה נשמע קר. Would you like any tea? נשמע כמו ״במקרה אתה רוצה תה?״, כאילו אתה מקווה שיגידו לא."
       ]},
       {h:"no ו־not any: אין בכלל", p:[
         "There isn't any milk = There's no milk. שתיהן נכונות. no בא עם פועל חיובי, ו־any בא עם not.",
@@ -76,19 +76,19 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"יש חלב במקרר?", e:"Is there any milk in the fridge?", n:"שאלה: any"},
-      {h:"אין לי זמן", e:"I don't have any time.", n:"don't + any (או I have no time)"},
-      {h:"תרצה קפה?", e:"Would you like some coffee?", n:"הצעה: some"},
-      {h:"אני צריך עצה", e:"I need some advice.", n:"advice בלי a"},
-      {h:"אין אף אחד בבית", e:"There's nobody at home.", n:"nobody + פועל חיובי"},
-      {h:"לא ראיתי כלום", e:"I didn't see anything.", n:"didn't + anything"}
+      {h:"יש חלב במקרר?", e:"Is there any milk in the fridge?", n:"שאלה, ובאמת לא יודעים אם יש. לכן any."},
+      {h:"אין לי זמן", e:"I don't have any time.", n:"don't כבר אומר ״לא״, ולכן אחריו any ולא no. אפשר גם I have no time, בלי don't."},
+      {h:"תרצה קפה?", e:"Would you like some coffee?", n:"מציעים ומקווים לשמוע ״כן״, ולכן some, למרות שזו שאלה."},
+      {h:"אני צריך עצה", e:"I need some advice.", n:"״עצה״ באנגלית לא נספרת, כמו מים. לכן some advice, ולא an advice."},
+      {h:"אין אף אחד בבית", e:"There's nobody at home.", n:"nobody כבר אומר ״אף אחד״, ולכן הפועל נשאר חיובי: There's, לא There isn't."},
+      {h:"לא ראיתי כלום", e:"I didn't see anything.", n:"בעברית יש שתי שלילות (״לא״, ״כלום״). באנגלית רק אחת: didn't שולל, ו־anything משלים."}
     ],
     pairs: [
-      {a:["I have some questions.","יש לי כמה שאלות."], b:["Do you have any questions?","יש לכם שאלות?"], w:"some בחיוב, any בשאלה ובשלילה."},
+      {a:["I have some questions.","יש לי כמה שאלות."], b:["Do you have any questions?","יש לכם שאלות?"], w:"אותו רעיון, ״כמה״. some כשאתה מספר, any כשאתה שואל."},
       {a:["There isn't any milk.","אין חלב."], b:["There's no milk.","אין בכלל חלב."], w:"אותה משמעות: any עם not, ו־no עם פועל חיובי. no נשמע קצת יותר חזק."},
-      {a:["Would you like some tea?","תרצה תה? (הצעה)"], b:["Do you have any tea?","יש לך תה? (באמת לא יודע)"], w:"הצעה או בקשה, כשמצפים ל״כן״: some. שאלה פתוחה: any."},
-      {a:["some water","קצת מים"], b:["some apples","כמה תפוחים"], w:"some עם יחיד לדברים שלא סופרים, ועם רבים לדברים שסופרים."},
-      {a:["I didn't see anyone.","לא ראיתי אף אחד."], b:["I saw nobody.","לא ראיתי אף אחד."], w:"אותה משמעות: not + anyone, או nobody בלי not. בדיבור הראשונה נפוצה יותר."}
+      {a:["Would you like some tea?","תרצה תה? (הצעה)"], b:["Do you have any tea?","יש לך תה? (באמת לא יודע)"], w:"הצעה: some, כי אתה מקווה שיגידו כן. שאלה אמיתית, למשל בחנות: any, כי אתה לא יודע אם יש."},
+      {a:["some water","קצת מים"], b:["some apples","כמה תפוחים"], w:"water לא סופרים, ולכן בלי s. apples סופרים, ולכן עם s. המילה some לא משתנה."},
+      {a:["I didn't see anyone.","לא ראיתי אף אחד."], b:["I saw nobody.","לא ראיתי אף אחד."], w:"משפט אחד, שלילה אחת. או שהיא בפועל (didn't), או שהיא במילה nobody. אף פעם לא בשניהם."}
     ],
     examples: [
       {e:"I need some milk.", h:"אני צריך קצת חלב.", c:"food"},
@@ -96,28 +96,28 @@ window.UNITS.push({
       {e:"I don't have any money on me.", h:"אין עליי כסף.", c:"daily"},
       {e:"There's some pasta in the fridge.", h:"יש קצת פסטה במקרר.", c:"food"},
       {e:"Are there any good restaurants near here?", h:"יש מסעדות טובות פה בסביבה?", c:"food"},
-      {e:"Would you like some coffee?", h:"תרצה קפה?", c:"friends", n:"הצעה: some גם בשאלה."},
+      {e:"Would you like some coffee?", h:"תרצה קפה?", c:"friends", n:"בשאלות בא לרוב any, אבל כשמציעים משהו אומרים some, כי מצפים לתשובה ״כן״."},
       {e:"Can I have some water, please?", h:"אפשר לקבל מים, בבקשה?", c:"food"},
-      {e:"There's no sugar left.", h:"לא נשאר סוכר.", c:"food", n:"no + פועל חיובי."},
+      {e:"There's no sugar left.", h:"לא נשאר סוכר.", c:"food", n:"no פירושו ״אין שום״, והוא כבר עושה את השלילה. לכן There's, לא There isn't. left פירושו ״נשאר״."},
       {e:"I didn't buy anything.", h:"לא קניתי כלום.", c:"fun"},
       {e:"Is there anything I can do?", h:"יש משהו שאני יכול לעשות?", c:"feel"},
       {e:"Someone is at the door.", h:"מישהו בדלת.", c:"home"},
-      {e:"Nobody knows the answer.", h:"אף אחד לא יודע את התשובה.", c:"learn", n:"nobody + פועל חיובי, עם s."},
+      {e:"Nobody knows the answer.", h:"אף אחד לא יודע את התשובה.", c:"learn", n:"nobody כבר שלילי, ולכן הפועל חיובי, בלי doesn't. מתייחסים אליו כמו ל־he: knows."},
       {e:"Did anyone call?", h:"מישהו התקשר?", c:"work"},
-      {e:"I have some good news.", h:"יש לי חדשות טובות.", c:"feel", n:"news לא נספר, למרות ה־s."},
-      {e:"Can you give me some advice?", h:"אתה יכול לתת לי עצה?", c:"work", n:"advice בלי a."},
+      {e:"I have some good news.", h:"יש לי חדשות טובות.", c:"feel", n:"news נגמרת ב־s אבל היא לא רבים, ולא סופרים אותה. לכן some news, ולא a news."},
+      {e:"Can you give me some advice?", h:"אתה יכול לתת לי עצה?", c:"work", n:"advice (עצה) לא סופרים באנגלית, ולכן לא an advice ולא advices, אלא some advice."},
       {e:"We need some information about the flight.", h:"אנחנו צריכים מידע על הטיסה.", c:"travel"},
       {e:"I don't know anyone here.", h:"אני לא מכיר אף אחד פה.", c:"friends"},
       {e:"There aren't any seats left.", h:"לא נשארו מקומות.", c:"travel"},
       {e:"Let's go somewhere quiet.", h:"בוא נלך למקום שקט.", c:"friends"},
       {e:"I can't find my keys anywhere.", h:"אני לא מוצא את המפתחות שלי בשום מקום.", c:"home"},
       {e:"Nothing happened.", h:"שום דבר לא קרה.", c:"daily"},
-      {e:"You can call me any time.", h:"אתה יכול להתקשר אליי מתי שתרצה.", c:"work", n:"any בחיוב: כל … שהוא."},
+      {e:"You can call me any time.", h:"אתה יכול להתקשר אליי מתי שתרצה.", c:"work", n:"any במשפט חיובי פירושו ״כל … שתרצה״: any time הוא ״בכל זמן שתרצה״."},
       {e:"I bought some apples and some bread.", h:"קניתי כמה תפוחים וקצת לחם.", c:"food"},
       {e:"Is there any problem with the app?", h:"יש בעיה כלשהי עם האפליקציה?", c:"tech"},
       {e:"I don't need any help, thanks.", h:"אני לא צריך עזרה, תודה.", c:"daily"},
       {e:"There's no internet in the room.", h:"אין אינטרנט בחדר.", c:"tech"},
-      {e:"Do you want something to drink?", h:"אתה רוצה משהו לשתות?", c:"friends", n:"הצעה: something גם בשאלה."},
+      {e:"Do you want something to drink?", h:"אתה רוצה משהו לשתות?", c:"friends", n:"כשמציעים משהו אומרים something ולא anything, כי מצפים לתשובה ״כן״."},
       {e:"I have some free time this afternoon.", h:"יש לי קצת זמן פנוי היום אחר הצהריים.", c:"work"},
       {e:"We didn't have any problems.", h:"לא היו לנו בעיות.", c:"travel"},
       {e:"Someone left a bag here.", h:"מישהו השאיר פה תיק.", c:"travel"},
@@ -134,14 +134,14 @@ window.UNITS.push({
     hint: ["סופרים (people, apples)? many, a few, How many. לא סופרים (time, money, water)? much, a little, How much","במשפט חיובי: a lot of לשני הסוגים (a lot of people, a lot of time). much ו־many בעיקר בשאלה ובשלילה","יותר מדי: too much או too many לפני שם, too לבד לפני תיאור (too expensive)","מספיק: enough לפני שם (enough money), ואחרי תיאור (big enough)"],
     dis: ["much","many","a","too"],
     chunks: [
-      {e:"How much …?", h:"כמה …? (לא סופרים, או מחיר)"},
-      {e:"How many …?", h:"כמה …? (סופרים)"},
-      {e:"a lot of …", h:"הרבה …"},
-      {e:"a few …", h:"כמה …, מעט (סופרים)"},
-      {e:"a little …", h:"קצת … (לא סופרים)"},
-      {e:"too much / too many", h:"יותר מדי"},
-      {e:"not enough …", h:"לא מספיק …"},
-      {e:"… enough", h:"מספיק … (אחרי תיאור)"}
+      {e:"How much …?", h:"כמה …? (לא סופרים, או מחיר)", n:"time, money, water, ולכל שאלה על מחיר."},
+      {e:"How many …?", h:"כמה …? (סופרים)", n:"אחריו תמיד רבים: How many kids? How many times?"},
+      {e:"a lot of …", h:"הרבה …", n:"of הוא חלק מהביטוי, ואי אפשר להשמיט אותו לפני הדבר: a lot of work, a lot of people."},
+      {e:"a few …", h:"כמה …, מעט (סופרים)", n:"a few הוא ״כמה״, מספר קטן. אחריו בא דבר שסופרים, ברבים: a few minutes."},
+      {e:"a little …", h:"קצת … (לא סופרים)", n:"אחריו דבר שלא סופרים: a little time."},
+      {e:"too much / too many", h:"יותר מדי", n:"much לדברים שלא סופרים (too much noise), many לרבים (too many cars)."},
+      {e:"not enough …", h:"לא מספיק …", n:"בעברית ״לא מספיק זמן״, וגם באנגלית enough בא לפני הדבר: not enough time."},
+      {e:"… enough", h:"מספיק … (אחרי תיאור)", n:"אחרי התיאור: good enough, old enough."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
@@ -151,13 +151,13 @@ window.UNITS.push({
       {h:"סופרים או לא סופרים", p:[
         "סופרים (ברבים): many people, many friends, a few minutes, How many chairs?",
         "לא סופרים (ביחיד): much time, much money, a little water, How much sugar?",
-        "מחיר: How much is it? How much does it cost? (כסף, ולכן much)."
+        "מחיר תמיד עם much: How much is it? או How much does it cost? אמנם סופרים שקלים, אבל המילה money עצמה לא נספרת."
       ]},
       {h:"איך בונים את זה", p:[
-        "§How many + רבים + do you …?",
-        "§How much + יחיד + do you …?",
+        "§How many + רבים + do you + פועל?",
+        "§How much + דבר שלא סופרים + do you + פועל?",
         "§There are + a lot of + רבים",
-        "§There isn't + much + יחיד"
+        "§There isn't + much + דבר שלא סופרים"
       ]},
       {h:"a lot of בחיוב, much ו־many בשאלה ובשלילה", p:[
         "במשפט חיובי אומרים a lot of, לשני הסוגים: I have a lot of work. There are a lot of people. I have much work נשמע רשמי ומוזר בדיבור.",
@@ -188,19 +188,19 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"כמה אנשים באו?", e:"How many people came?", n:"סופרים: many"},
-      {h:"כמה זה עולה?", e:"How much is it?", n:"מחיר: How much"},
-      {h:"יש לי הרבה עבודה", e:"I have a lot of work.", n:"a lot of בחיוב"},
-      {h:"זה יקר מדי", e:"It's too expensive.", n:"too + תיאור"},
-      {h:"אין לנו מספיק זמן", e:"We don't have enough time.", n:"enough לפני שם"},
-      {h:"רק כמה דקות", e:"Just a few minutes.", n:"a few + רבים"}
+      {h:"כמה אנשים באו?", e:"How many people came?", n:"אנשים סופרים: אחד, שניים, שלושה. לכן many."},
+      {h:"כמה זה עולה?", e:"How much is it?", n:"שואלים על כסף, וכסף לא נספר. לכן much."},
+      {h:"יש לי הרבה עבודה", e:"I have a lot of work.", n:"במשפט חיובי הכי טבעי a lot of. much work היה נשמע רשמי."},
+      {h:"זה יקר מדי", e:"It's too expensive.", n:"״מדי״ הוא too, והוא בא לפני התיאור. too much לא מתאים לפני תיאור."},
+      {h:"אין לנו מספיק זמן", e:"We don't have enough time.", n:"״מספיק זמן״: enough לפני הדבר, כמו בעברית. לפני תיאור הסדר מתהפך: big enough."},
+      {h:"רק כמה דקות", e:"Just a few minutes.", n:"דקות סופרים, ולכן few. ה־a חשובה: few לבד היה ״כמעט אין״."}
     ],
     pairs: [
-      {a:["How many apples?","כמה תפוחים?"], b:["How much sugar?","כמה סוכר?"], w:"many לדברים שסופרים (ברבים), much לדברים שלא סופרים."},
-      {a:["a few friends","כמה חברים"], b:["a little time","קצת זמן"], w:"a few לסופרים, a little ללא סופרים. בשניהם: מעט, אבל יש."},
-      {a:["It's very expensive.","זה יקר מאוד."], b:["It's too expensive.","זה יקר מדי."], w:"very: הרבה. too: יותר מדי, ולכן בעיה."},
-      {a:["It's big enough.","זה מספיק גדול."], b:["We have enough chairs.","יש לנו מספיק כיסאות."], w:"enough אחרי תיאור, ולפני שם."},
-      {a:["A few people came.","באו כמה אנשים."], b:["Few people came.","באו מעט מדי אנשים."], w:"עם a: מעט, וזה בסדר. בלי a: כמעט אף אחד, עם אכזבה."}
+      {a:["How many apples?","כמה תפוחים?"], b:["How much sugar?","כמה סוכר?"], w:"נסה לשים מספר לפני המילה. three apples עובד, ולכן many. three sugars לא עובד, ולכן much."},
+      {a:["a few friends","כמה חברים"], b:["a little time","קצת זמן"], w:"שתיהן אומרות ״קצת, אבל יש״. friends סופרים, ולכן few. time לא סופרים, ולכן little."},
+      {a:["It's very expensive.","זה יקר מאוד."], b:["It's too expensive.","זה יקר מדי."], w:"very רק מספר כמה, ואולי בכל זאת תקנה. too אומר שזה עובר את הגבול, ולכן לא."},
+      {a:["It's big enough.","זה מספיק גדול."], b:["We have enough chairs.","יש לנו מספיק כיסאות."], w:"המקום של enough משתנה. אחרי תיאור: big enough. לפני דבר: enough chairs."},
+      {a:["A few people came.","באו כמה אנשים."], b:["Few people came.","באו מעט מדי אנשים."], w:"ה־a הקטנה הופכת את התחושה. A few people came: באו כמה, נחמד. Few people came: כמעט לא באו, חבל."}
     ],
     examples: [
       {e:"How many people are coming?", h:"כמה אנשים מגיעים?", c:"friends"},
@@ -221,7 +221,7 @@ window.UNITS.push({
       {e:"She doesn't eat much meat.", h:"היא לא אוכלת הרבה בשר.", c:"food"},
       {e:"Thanks a lot!", h:"תודה רבה!", c:"friends"},
       {e:"There isn't much milk left.", h:"לא נשאר הרבה חלב.", c:"food"},
-      {e:"Many people work from home now.", h:"הרבה אנשים עובדים מהבית עכשיו.", c:"work", n:"many בחיוב: אפשרי, קצת רשמי יותר מ־a lot of."},
+      {e:"Many people work from home now.", h:"הרבה אנשים עובדים מהבית עכשיו.", c:"work", n:"many אפשרי גם במשפט חיובי, אבל הוא קצת רשמי. בשיחה רגילה יותר לומר a lot of people."},
       {e:"He's not old enough to drive.", h:"הוא לא מספיק גדול כדי לנהוג.", c:"home"},
       {e:"It's too late to call him.", h:"מאוחר מדי להתקשר אליו.", c:"daily"},
       {e:"I spend too much time on my phone.", h:"אני מבלה יותר מדי זמן בטלפון.", c:"tech"},
@@ -229,7 +229,7 @@ window.UNITS.push({
       {e:"How many times did you call?", h:"כמה פעמים התקשרת?", c:"work"},
       {e:"I don't have many friends here yet.", h:"עוד אין לי הרבה חברים פה.", c:"friends"},
       {e:"My phone doesn't have enough memory.", h:"אין לטלפון שלי מספיק זיכרון.", c:"tech"},
-      {e:"Few people know about it.", h:"מעט מאוד אנשים יודעים על זה.", c:"learn", n:"בלי a: כמעט אף אחד."},
+      {e:"Few people know about it.", h:"מעט מאוד אנשים יודעים על זה.", c:"learn", n:"few בלי a פירושו ״כמעט אף אחד״. עם a, כלומר a few people, הכוונה היא ״כמה אנשים״."},
       {e:"I speak a little French.", h:"אני מדבר קצת צרפתית.", c:"learn"},
       {e:"It was a lot of fun.", h:"היה ממש כיף.", c:"fun"},
       {e:"There are a few problems with the plan.", h:"יש כמה בעיות בתוכנית.", c:"work"},
@@ -273,12 +273,12 @@ window.UNITS.push({
     {t:"qty", s:"Is there ___ milk in the fridge?", o:["any","a","many"], y:"התשובה: any. שאלה פתוחה, באמת לא יודעים אם יש: any. milk לא נספר, ולכן a milk שגוי, ו־many מתאים רק לדברים שסופרים."},
     {t:"qty", s:"There's ___ sugar left.", o:["no","any","not"], y:"התשובה: no. There's (פועל חיובי) + no = אין בכלל. any בא אחרי not (There isn't any sugar), ו־There's not sugar לא טבעי."},
     {t:"qty", s:"I didn't see ___ at the office.", o:["anyone","nobody","someone"], y:"התשובה: anyone. didn't שולל, ולכן anyone. nobody עם didn't היא שלילה כפולה, ו־someone בא במשפט חיובי (I saw someone)."},
-    {t:"qty", s:"Can you give me some ___?", o:["advice","advices","an advice"], y:"התשובה: advice. advice לא נספר באנגלית: בלי s ובלי a. רוצים ״עצה אחת״? a piece of advice. אותו דבר עם information."},
+    {t:"qty", s:"Can you give me some ___?", o:["advice","advices","an advice"], y:"התשובה: advice. ״עצה״ באנגלית לא נספרת, ולכן אין לה רבים (advices) ואין לפניה an (an advice). עם some אומרים פשוט some advice. רוצה לומר ״עצה אחת״? a piece of advice. אותו דבר עם information."},
     {t:"qty", s:"___ knows the answer.", o:["Nobody","Anybody not","No"], y:"התשובה: Nobody. nobody כבר שלילי, ואחריו פועל חיובי עם s (knows). Anybody not לא בא בתחילת משפט, ו־No לבד צריך שם אחריו."},
     {t:"qty", s:"I'm hungry. Is there ___ to eat?", o:["anything","anyone","nothing"], y:"התשובה: anything. שואלים על דבר (לאכול), ולכן ‑thing: anything. anyone הוא אדם, ו־nothing שלילי ולא בא בשאלה כזאת."},
     {t:"mm", s:"How ___ people are coming?", o:["many","much","lot"], y:"התשובה: many. people אפשר לספור, ולכן How many. How much לדברים שלא סופרים ולמחיר, ו־How lot לא קיים."},
-    {t:"mm", s:"How ___ is this jacket?", o:["much","many","cost"], y:"התשובה: much. שאלה על מחיר: How much is it? כסף לא סופרים בשאלה הזאת. How many לדברים שסופרים, ו־How cost לא קיים."},
-    {t:"mm", s:"There are a lot ___ cars in the city.", o:["of","(בלי מילה)","much"], y:"התשובה: of. a lot of + שם: a lot of cars. בלי of זו טעות נפוצה. a lot לבד בא רק בסוף משפט (I like it a lot)."},
+    {t:"mm", s:"How ___ is this jacket?", o:["much","many","cost"], y:"התשובה: much. זו שאלה על מחיר, ומחיר הוא כסף. money לא נספר באנגלית, ולכן How much. How many בא לפני דברים שסופרים, ו־How cost לא קיים (אפשר How much does it cost?)."},
+    {t:"mm", s:"There are a lot ___ cars in the city.", o:["of","(בלי מילה)","much"], y:"התשובה: of. ״הרבה מכוניות״ = a lot of cars, ובלי of זו טעות נפוצה. גם a lot much לא קיים: בוחרים או a lot of או much. a lot בלי of בא רק בסוף משפט (I like it a lot)."},
     {t:"mm", s:"It's ___ expensive. I can't buy it.", o:["too","too much","very much"], y:"התשובה: too. לפני תיאור (expensive) בא too לבד: too expensive = יקר מדי, ולכן לא קונים. too much בא לפני שם (too much sugar)."},
     {t:"mm", s:"We don't have ___ chairs for everyone.", o:["enough","too","much"], y:"התשובה: enough. ״מספיק כיסאות״ = enough chairs, ו־enough בא לפני שם. too לבד לא בא לפני שם, ו־much לא מתאים לדברים שסופרים."},
     {t:"mm", s:"I only need a ___ minutes.", o:["few","little","lot"], y:"התשובה: few. minutes אפשר לספור (ברבים), ולכן a few. a little לדברים שלא סופרים (a little time), ו־a lot minutes חסר of."},
@@ -286,14 +286,14 @@ window.UNITS.push({
     {t:"mm", s:"Is the room big ___?", o:["enough","too much","much"], y:"התשובה: enough. ״מספיק גדול״ = big enough, ו־enough בא אחרי התיאור. big too much ו־big much לא קיימים."}
   ],
   meaning: [
-    {t:"qty", e:"There's no milk.", o:["אין בכלל חלב","יש מעט חלב","אין חלב טוב"], y:"no עם פועל חיובי פירושו ״אין בכלל״, כמו There isn't any milk. ״יש מעט חלב״ הוא There's a little milk."},
+    {t:"qty", e:"There's no milk.", o:["אין בכלל חלב","יש מעט חלב","אין חלב טוב"], y:"no עם פועל חיובי פירושו ״אין בכלל״, כמו There isn't any milk. ״יש מעט חלב״ הוא There's a little milk. ״אין חלב טוב״ היה There's no good milk."},
     {t:"qty", e:"Nobody called.", o:["אף אחד לא התקשר","מישהו התקשר","כולם התקשרו"], y:"nobody = אף אחד, והוא כבר שלילי, ולכן הפועל חיובי (called). ״מישהו התקשר״ הוא Someone called."},
     {t:"qty", e:"You can sit anywhere.", o:["אתה יכול לשבת איפה שתרצה","אתה לא יכול לשבת בשום מקום","אתה יכול לשבת במקום מסוים"], y:"any במשפט חיובי פירושו ״כל … שהוא״: anywhere = בכל מקום שתבחר. בשלילה (You can't sit anywhere) המשמעות הפוכה: בשום מקום."},
     {t:"qty", e:"Would you like some water?", o:["תרצה מים?","יש לך מים?","אין מים?"], y:"Would you like some…? היא הצעה, ולכן some. ״יש לך מים?״ הוא Do you have any water?, ו״אין מים?״ הוא Isn't there any water?"},
     {t:"mm", e:"It's too expensive.", o:["זה יקר מדי, לא נקנה","זה יקר מאוד, אבל נקנה","זה גם יקר"], y:"too לפני תיאור פירושו ״יותר מדי״, ולכן יש בעיה. ״יקר מאוד״ הוא very expensive, ו״גם יקר״ הוא It's expensive too (too בסוף)."},
-    {t:"mm", e:"Few people came.", o:["באו מעט מדי אנשים","באו כמה אנשים, וזה בסדר","באו הרבה אנשים"], y:"few בלי a פירושו ״כמעט אף אחד״, עם אכזבה. A few people came פירושו ״באו כמה אנשים״, בלי אכזבה."},
+    {t:"mm", e:"Few people came.", o:["באו מעט מדי אנשים","באו כמה אנשים, וזה בסדר","באו הרבה אנשים"], y:"few בלי a פירושו ״כמעט אף אחד״, עם אכזבה. A few people came פירושו ״באו כמה אנשים״, בלי אכזבה. ״באו הרבה אנשים״ הוא A lot of people came."},
     {t:"mm", e:"He's not old enough.", o:["הוא עוד לא מספיק גדול (בגיל)","הוא זקן מדי","הוא לא זקן"], y:"not … enough פירושו ״לא מספיק״: עוד לא בגיל המתאים. ״זקן מדי״ הוא too old, ו״לא זקן״ הוא He's not old."},
-    {t:"mm", e:"I speak a little Spanish.", o:["אני מדבר קצת ספרדית","אני לא מדבר ספרדית בכלל","אני מדבר ספרדית של ילדים"], y:"a little לפני דבר שלא סופרים פירושו ״קצת״: כמות קטנה, אבל יש. ״לא מדבר בכלל״ הוא I don't speak any Spanish."}
+    {t:"mm", e:"I speak a little Spanish.", o:["אני מדבר קצת ספרדית","אני לא מדבר ספרדית בכלל","אני מדבר ספרדית של ילדים"], y:"a little לפני דבר שלא סופרים פירושו ״קצת״: כמות קטנה, אבל יש. ״לא מדבר בכלל״ הוא I don't speak any Spanish. ״ספרדית של ילדים״ לא מתאים: little לפני ילד הוא ״קטן״, אבל a little לפני שפה הוא תמיד ״קצת״."}
   ],
   scene: {
     who: "Tom · before the party",

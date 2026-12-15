@@ -65,12 +65,12 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אנחנו צריכים לקבל החלטה היום", e:"We need to make a decision today.", n:"make, לא do"},
-      {h:"היא לא מפחדת לקחת סיכונים", e:"She isn't afraid to take risks.", n:"take a risk"},
-      {h:"עשינו הרבה מחקר", e:"We did a lot of research.", n:"do research"},
-      {h:"היו פקקים כבדים בבוקר", e:"There was heavy traffic this morning.", n:"heavy traffic"},
-      {h:"סביר מאוד שהם יגידו כן", e:"It's highly likely that they'll say yes.", n:"highly likely"},
-      {h:"לא עמדנו בדדליין", e:"We didn't meet the deadline.", n:"meet a deadline"}
+      {h:"אנחנו צריכים לקבל החלטה היום", e:"We need to make a decision today.", n:"״לקבל החלטה״ הוא make a decision. לא get, שהוא ״לקבל״ מתנה, ולא do."},
+      {h:"היא לא מפחדת לקחת סיכונים", e:"She isn't afraid to take risks.", n:"כאן העברית עוזרת: ״לקחת סיכון״ הוא take a risk, אותן מילים."},
+      {h:"עשינו הרבה מחקר", e:"We did a lot of research.", n:"״לעשות מחקר״ הוא do research. research לא סופרים, ולכן a lot of ובלי s."},
+      {h:"היו פקקים כבדים בבוקר", e:"There was heavy traffic this morning.", n:"״פקקים״ הם traffic, תמיד ביחיד, ולכן was. ״כבדים״ הוא heavy, כמו בעברית."},
+      {h:"סביר מאוד שהם יגידו כן", e:"It's highly likely that they'll say yes.", n:"highly מחזק את likely. very likely נכון גם הוא, ו־highly נשמע מקצועי יותר."},
+      {h:"לא עמדנו בדדליין", e:"We didn't meet the deadline.", n:"״לעמוד בדדליין״ הוא meet the deadline, ״לפגוש״ אותו. לא stand in."}
     ],
     pairs: [
       {a:["We did a decision.","(שגוי)"], b:["We made a decision.","קיבלנו החלטה."], w:"decision הולך עם make. do הולך עם פעילויות: do research, do homework."},
@@ -161,16 +161,16 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"בוא נוודא שאנחנו מסונכרנים", e:"Let's make sure we're on the same page.", n:"on the same page"},
-      {h:"הכדור אצלך עכשיו", e:"The ball is in your court now.", n:"תורך להחליט"},
-      {h:"חזרנו לנקודת ההתחלה", e:"We're back to square one.", n:"square one"},
-      {h:"המבחן היה קל מאוד", e:"The test was a piece of cake.", n:"a piece of cake"},
-      {h:"בוא נסיים להיום", e:"Let's call it a day.", n:"call it a day"},
-      {h:"זה עוד לא הוחלט", e:"It's still up in the air.", n:"up in the air"}
+      {h:"בוא נוודא שאנחנו מסונכרנים", e:"Let's make sure we're on the same page.", n:"״באותו עמוד״: כולם קוראים את אותו דף, כלומר מבינים אותו דבר. on ולא in."},
+      {h:"הכדור אצלך עכשיו", e:"The ball is in your court now.", n:"הדימוי מטניס: הכדור במגרש שלך, ותורך לשחק. כמעט אותו ניב כמו בעברית."},
+      {h:"חזרנו לנקודת ההתחלה", e:"We're back to square one.", n:"״למשבצת מספר אחת״, כמו במשחק לוח שבו חוזרים להתחלה. אומרים אותו באכזבה."},
+      {h:"המבחן היה קל מאוד", e:"The test was a piece of cake.", n:"״חתיכת עוגה״: קל ונעים. בדיבור בלבד, לא במסמך רשמי."},
+      {h:"בוא נסיים להיום", e:"Let's call it a day.", n:"״נקרא לזה יום״: עשינו מספיק, אפשר ללכת הביתה."},
+      {h:"זה עוד לא הוחלט", e:"It's still up in the air.", n:"״עוד באוויר״: שום דבר לא נחת עדיין. כמעט כמו בעברית, ורק מוסיפים up."}
     ],
     pairs: [
       {a:["We agree on the plan.","אנחנו מסכימים על התוכנית."], b:["We're on the same page.","אנחנו מסונכרנים."], w:"שניהם נכונים. הניב נשמע טבעי ונינוח בפגישת צוות."},
-      {a:["It's your decision now.","זו ההחלטה שלך עכשיו."], b:["The ball is in your court.","הכדור אצלך."], w:"הניב מוסיף: עשינו את שלנו, ועכשיו מחכים לך."},
+      {a:["It's your decision now.","זו ההחלטה שלך עכשיו."], b:["The ball is in your court.","הכדור אצלך."], w:"המשפט הראשון רק קובע עובדה: ההחלטה שלך. הניב מוסיף משהו: אנחנו עשינו את החלק שלנו, ועכשיו מחכים למהלך שלך."},
       {a:["It's not on my head.","(תרגום מילולי, לא מובן)"], b:["It's not my responsibility.","זה לא באחריות שלי."], w:"ניב עברי לא עובר לאנגלית. מחליפים אותו במילים פשוטות, או בניב אנגלי מקביל."},
       {a:["Let's finish for today.","בוא נסיים להיום."], b:["Let's call it a day.","בוא נסגור את היום."], w:"call it a day הוא הדרך הטבעית לסיים יום עבודה או ישיבה ארוכה."}
     ],
@@ -214,7 +214,7 @@ window.UNITS.push({
     {t:"col", h:"אנחנו צריכים לקבל החלטה.", w:"We need to do a decision.", o:["We need to make a decision.","We need to do a decision.","We need to receive a decision."],
      y:"decision הולך עם make: make a decision. בעברית ״לעשות״ ו״לקבל״ מתחלפים, ולכן יוצא do או receive. receive a decision פירושו לקבל החלטה ממישהו אחר (מכתב מבית משפט), ולא להחליט בעצמך."},
     {t:"col", h:"עשיתי טעות גדולה.", w:"I did a big mistake.", o:["I made a big mistake.","I did a big mistake.","I made a big wrong."],
-     y:"mistake הולך עם make: make a mistake. זו אחת הטעויות הכי נפוצות של דוברי עברית, כי בעברית ״עשיתי טעות״. wrong הוא תיאור או תואר, לא שם, ולכן a big wrong לא קיים במשמעות הזאת."},
+     y:"mistake הולך עם make: make a mistake. זו אחת הטעויות הכי נפוצות של דוברי עברית, כי בעברית ״עשיתי טעות״. wrong הוא תיאור או תואר, לא שם, ולכן a big wrong לא קיים במשמעות הזאת. לכן גם I did a big mistake שגוי, גם אם הוא נשמע הגיוני בעברית."},
     {t:"col", h:"עשינו הרבה מחקר.", w:"We made a lot of researches.", o:["We did a lot of research.","We made a lot of researches.","We did many researches."],
      y:"research הולך עם do: do research. וגם: research היא מילה שלא סופרים, כמו information, ולכן אין לה s: a lot of research, ולא researches או many researches. רוצים לספור? a study, two studies."},
     {t:"col", h:"היו פקקים כבדים.", w:"There were strong traffics.", o:["There was heavy traffic.","There were strong traffics.","There was a heavy traffics."],
@@ -242,24 +242,24 @@ window.UNITS.push({
     {t:"col", s:"There was ___ traffic this morning.", o:["heavy","strong","big"], y:"התשובה: heavy. heavy traffic = פקקים כבדים. strong הולך עם coffee ועם wind, ו־big traffic לא נשמע טבעי."},
     {t:"col", s:"It's ___ likely that they'll say yes.", o:["highly","deeply","heavily"], y:"התשובה: highly. highly likely = סביר מאוד. deeply הולך עם sorry ועם concerned, ו־heavily לא מתאים ל־likely."},
     {t:"col", s:"We didn't ___ the deadline.", o:["meet","catch","do"], y:"התשובה: meet. meet a deadline = לעמוד בדדליין. catch ו־do לא מתאימים לדדליין, גם אם בעברית ״להספיק״."},
-    {t:"col", s:"Please pay ___ to the details.", o:["attention","attentions","focus"], y:"התשובה: attention. pay attention to = לשים לב ל…. attention לא סופרים, ולכן בלי s. pay focus לא קיים."},
-    {t:"col", s:"We did a lot of ___.", o:["research","researches","researching on"], y:"התשובה: research. do research = לעשות מחקר. research לא סופרים, ולכן בלי s, ו־researching on לא מתאים אחרי did a lot of."},
+    {t:"col", s:"Please pay ___ to the details.", o:["attention","attentions","focus"], y:"התשובה: attention. ״לשים לב״ הוא pay attention, ואחריו to. attention לא סופרים, ולכן attentions לא מתאים. pay focus לא קיים: focus הוא פועל בפני עצמו (focus on this)."},
+    {t:"col", s:"We did a lot of ___.", o:["research","researches","researching on"], y:"התשובה: research. ״לעשות מחקר״ הוא do research. research לא סופרים, ולכן researches לא מתאים גם אחרי a lot of. researching הוא פועל עם ing, ולא דבר שעושים."},
     {t:"idm", s:"Let's make sure we're on the same ___.", o:["page","paper","side"], y:"התשובה: page. on the same page = מסונכרנים, ניב קבוע. paper ו־side שוברים את הניב, גם אם המשמעות דומה."},
     {t:"idm", s:"The ball is in your ___.", o:["court","side","hand"], y:"התשובה: court. The ball is in your court = תורך לפעול. side ו־hand שוברים את הניב, שמגיע ממגרש טניס."},
     {t:"idm", s:"We're back to square ___.", o:["one","first","zero"], y:"התשובה: one. back to square one = חזרה לנקודת ההתחלה. first ו־zero לא קיימים בניב הזה, גם אם בעברית ״חזרנו לאפס״."},
     {t:"idm", s:"Let's call it a ___.", o:["day","night","time"], y:"התשובה: day. call it a day = לסיים להיום. יש גם call it a night (לסיים את הערב), אבל time לא קיים כאן."},
     {t:"idm", s:"It's still up in the ___.", o:["air","sky","wind"], y:"התשובה: air. up in the air = עוד לא הוחלט, תלוי באוויר. sky ו־wind לא מתאימים לניב, גם אם בעברית ״באוויר״ דומה."},
-    {t:"idm", s:"You'll get the ___ of it.", o:["hang","hand","hold on"], y:"התשובה: hang. get the hang of it = להתרגל, לתפוס איך עושים. hand נשמע דומה, אבל הוא לא הניב."},
+    {t:"idm", s:"You'll get the ___ of it.", o:["hang","hand","hold on"], y:"התשובה: hang. get the hang of it הוא ״לתפוס איך עושים את זה״. hand (יד) נשמע כמעט אותו דבר, אבל לא קיים בניב. hold on הוא ״רגע, חכה״, ביטוי אחר לגמרי."},
     {t:"idm", s:"In a ___, we need more money.", o:["nutshell","word only","shell"], y:"התשובה: nutshell. in a nutshell = בקיצור, בשורה אחת. אפשר גם in a word, אבל בלי only, ו־shell לבד לא קיים בניב."}
   ],
   meaning: [
     {t:"col", e:"We made good progress this week.", o:["התקדמנו יפה השבוע","עשינו התקדמות של מוצר","יצרנו תוכנית טובה"], y:"make progress = להתקדם. זה צירוף קבוע, ו־progress כאן הוא התקדמות בעבודה, לא מוצר או תוכנית."},
-    {t:"col", e:"I'm fully aware of the risks.", o:["אני מודע לגמרי לסיכונים","אני מלא בסיכונים","אני ער בגלל הסיכונים"], y:"fully aware = מודע לגמרי. aware לא אומר ״ער״ (awake), ו־fully כאן מחזק, לא ״מלא״. זה צירוף נפוץ בעבודה."},
-    {t:"col", e:"She raised an important question.", o:["היא העלתה שאלה חשובה","היא גידלה שאלה חשובה","היא הרימה את היד"], y:"raise a question = להעלות שאלה או נושא. raise כאן לא אומר לגדל (raise kids) או להרים יד. עם money: raise money = לגייס כסף."},
-    {t:"col", e:"We reached an agreement.", o:["הגענו להסכמה","הגענו למקום","הושטנו יד להסכם"], y:"reach an agreement = להגיע להסכמה. reach כאן לא מדבר על מקום או על הושטת יד. גם reach a decision = להגיע להחלטה."},
+    {t:"col", e:"I'm fully aware of the risks.", o:["אני מודע לגמרי לסיכונים","אני מלא בסיכונים","אני ער בגלל הסיכונים"], y:"fully aware = מודע לגמרי. aware לא אומר ״ער״ (awake), ו־fully כאן מחזק, לא ״מלא״. זה צירוף נפוץ בעבודה. ״אני ער בגלל הסיכונים״ היה The risks keep me awake."},
+    {t:"col", e:"She raised an important question.", o:["היא העלתה שאלה חשובה","היא גידלה שאלה חשובה","היא הרימה את היד"], y:"raise a question = להעלות שאלה או נושא. raise כאן לא אומר לגדל (raise kids) או להרים יד. עם money: raise money = לגייס כסף. ״לגדל״ ילדים או צמחים הוא raise או grow, אבל שאלה אי אפשר לגדל."},
+    {t:"col", e:"We reached an agreement.", o:["הגענו להסכמה","הגענו למקום","הושטנו יד להסכם"], y:"reach an agreement = להגיע להסכמה. reach כאן לא מדבר על מקום או על הושטת יד. גם reach a decision = להגיע להחלטה. ״הושטנו יד״ הוא We reached out, עם out."},
     {t:"idm", e:"The ball is in your court.", o:["תורך להחליט או לפעול","הכדור במגרש שלך, לך להביא אותו","אתה בבית משפט"], y:"הניב מגיע מטניס: אחרי שהכדור עבר אליך, תורך לפעול. הוא לא מדבר על כדור אמיתי ולא על בית משפט."},
-    {t:"idm", e:"It's a long shot.", o:["הסיכוי קלוש","זו זריקה ארוכה ומוצלחת","זה ייקח הרבה זמן"], y:"a long shot = סיכוי קלוש, משהו שכנראה לא יצליח. זה לא מדבר על זמן ולא על הצלחה. בדרך כלל אומרים: It's a long shot, but…"},
-    {t:"idm", e:"I'm feeling a bit under the weather.", o:["אני מרגיש קצת חולה","אני מרגיש את מזג האוויר","אני מתחת לגשם"], y:"under the weather = קצת חולה, לא מרגיש טוב. זה לא מדבר על מזג אוויר אמיתי. מתאים כשמבטלים פגישה בנימוס."},
+    {t:"idm", e:"It's a long shot.", o:["הסיכוי קלוש","זו זריקה ארוכה ומוצלחת","זה ייקח הרבה זמן"], y:"a long shot = סיכוי קלוש, משהו שכנראה לא יצליח. זה לא מדבר על זמן ולא על הצלחה. בדרך כלל אומרים: It's a long shot, but… ״זריקה ארוכה ומוצלחת״ היא המשמעות המילולית, מספורט. בשיחה כמעט תמיד מתכוונים לסיכוי קטן."},
+    {t:"idm", e:"I'm feeling a bit under the weather.", o:["אני מרגיש קצת חולה","אני מרגיש את מזג האוויר","אני מתחת לגשם"], y:"under the weather = קצת חולה, לא מרגיש טוב. זה לא מדבר על מזג אוויר אמיתי. מתאים כשמבטלים פגישה בנימוס. ״אני בגשם״ הוא I'm in the rain."},
     {t:"idm", e:"Stop beating around the bush.", o:["תפסיק לדבר מסביב, תגיד את זה ישר","תפסיק להכות את השיח","תפסיק להסתובב בגינה"], y:"beat around the bush = לדבר מסביב בלי להגיע לעניין. אין כאן שיח אמיתי ולא גינה. המשמעות: תגיד את זה ישר."}
   ],
   scene: {

@@ -39,7 +39,8 @@ window.UNITS.push({
         "המבנה מחלק את המשפט לשניים: חלק אחד מכין את השומע (What I need is…), והחלק השני הוא הדבר החשוב (more time). השומע מחכה לסוף, ולכן הוא שומע אותו טוב יותר."
       ]},
       {h:"איך בונים: What … is", p:[
-        "§What + נושא + פועל: What I need / What we learned / What surprised me",
+        "§What + מי + פועל → What I need / What we learned",
+        "§What + פועל → What surprised me",
         "§is (או was, אם מדברים על העבר)",
         "§הדבר החשוב: שם, משפט עם to, או משפט שלם: What I need is time. What we did was call the client.",
         "אחרי What I need אין it: What I need is time, ולא What I need it is."
@@ -69,12 +70,12 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"מה שאנחנו צריכים זה עוד זמן", e:"What we need is more time.", n:"בלי it אחרי need"},
-      {h:"דווקא דנה מצאה את הבאג", e:"It was Dana who found the bug.", n:"It was + מי + who"},
-      {h:"העניין הוא שאין לנו תקציב", e:"The thing is, we don't have the budget.", n:"פותח הסבר"},
-      {h:"אני כן מבין את החשש שלך", e:"I do understand your concern.", n:"do מדגיש"},
-      {h:"כל מה שאני רוצה זה הזדמנות", e:"All I want is a chance.", n:"All I want is"},
-      {h:"לא המחיר מדאיג אותי, אלא האיכות", e:"It's not the price that worries me, it's the quality.", n:"מתקנים ציפייה"}
+      {h:"מה שאנחנו צריכים זה עוד זמן", e:"What we need is more time.", n:"״מה שאנחנו צריכים״ הוא What we need, ואחריו ישר is. בעברית אומרים ״זה״ באמצע, ובאנגלית אין it."},
+      {h:"דווקא דנה מצאה את הבאג", e:"It was Dana who found the bug.", n:"״דווקא דנה״: באנגלית אין מילה אחת ל״דווקא״. במקומה פותחים ב־It was, ואחרי השם בא who."},
+      {h:"העניין הוא שאין לנו תקציב", e:"The thing is, we don't have the budget.", n:"The thing is מכין את השומע לבעיה או להסבר. אחריו עצירה קצרה, ואז משפט רגיל."},
+      {h:"אני כן מבין את החשש שלך", e:"I do understand your concern.", n:"״אני כן מבין״: ה״כן״ המדגיש הוא do. בדיבור do נאמר בקול חזק יותר."},
+      {h:"כל מה שאני רוצה זה הזדמנות", e:"All I want is a chance.", n:"״כל מה ש…״ הוא All I want, בלי that. אחריו is, גם אם רוצים כמה דברים."},
+      {h:"לא המחיר מדאיג אותי, אלא האיכות", e:"It's not the price that worries me, it's the quality.", n:"קודם מבטלים את מה שהשומע חשב (It's not), ואז אומרים את הנכון (it's). לא צריך but."}
     ],
     pairs: [
       {a:["We need more time.","אנחנו צריכים עוד זמן. (מידע)"], b:["What we need is more time.","מה שאנחנו צריכים זה עוד זמן. (המסר)"], w:"אותו תוכן. השני שם את more time בסוף, בזרקור, ונשמע כמו המסר המרכזי."},
@@ -171,12 +172,12 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"מעולם לא ראיתי תוצאה כזאת", e:"Never have I seen such a result.", n:"Never + have + I"},
-      {h:"לא רק שגדלנו, אלא גם חסכנו", e:"Not only did we grow, but we also saved money.", n:"did + בסיס"},
-      {h:"רק אז הבנתי את הבעיה", e:"Only then did I understand the problem.", n:"Only then + did"},
-      {h:"לא היה לי מושג שהיא המנכ״לית", e:"Little did I know that she was the CEO.", n:"Little did I know"},
-      {h:"אילו ידעתי, הייתי מתקשר", e:"Had I known, I would have called.", n:"Had במקום If I had"},
-      {h:"אם תצטרך משהו, תתקשר", e:"Should you need anything, please call me.", n:"Should במקום If"}
+      {h:"מעולם לא ראיתי תוצאה כזאת", e:"Never have I seen such a result.", n:"Never בתחילת המשפט מקפיצה את have לפני I, כמו בשאלה. אבל זו לא שאלה, ואין סימן שאלה."},
+      {h:"לא רק שגדלנו, אלא גם חסכנו", e:"Not only did we grow, but we also saved money.", n:"אחרי Not only בא did, ולכן grow כמו במילון. בחלק השני הסדר כבר רגיל: we also saved."},
+      {h:"רק אז הבנתי את הבעיה", e:"Only then did I understand the problem.", n:"Only then מקפיצה את did, ולכן understand ולא understood."},
+      {h:"לא היה לי מושג שהיא המנכ״לית", e:"Little did I know that she was the CEO.", n:"ביטוי קבוע: Little did I know. little כאן הוא ״כמעט לא, בכלל לא״, ולא ״קטן״."},
+      {h:"אילו ידעתי, הייתי מתקשר", e:"Had I known, I would have called.", n:"כשמורידים את If, המילה had קופצת לתחילת המשפט במקומה. נשמע רשמי, ומתאים לכתיבה."},
+      {h:"אם תצטרך משהו, תתקשר", e:"Should you need anything, please call me.", n:"Should כאן הוא ״אם במקרה״, ולא ״כדאי״. נפוץ מאוד בסוף מייל רשמי."}
     ],
     pairs: [
       {a:["I've never seen such a result.","מעולם לא ראיתי תוצאה כזאת. (רגיל)"], b:["Never have I seen such a result.","מעולם לא ראיתי תוצאה כזאת! (דרמטי)"], w:"אותה משמעות. השני רשמי ודרמטי, ומתאים לבמה או לפיץ׳."},
@@ -226,19 +227,19 @@ window.UNITS.push({
     {t:"cleft", h:"דווקא דנה מצאה את הבאג.", w:"It was Dana who she found the bug.", o:["It was Dana who found the bug.","It was Dana who she found the bug.","Was Dana who found the bug."],
      y:"אחרי who לא חוזרים על הנושא: who found, ולא who she found, כי who כבר מחליף את dana. בעברית ״היא״ חוזרת לפעמים (״דנה, היא מצאה״), ולכן מתפתים. ובלי It בהתחלה המשפט נשמע כמו שאלה חסרה."},
     {t:"cleft", h:"אני כן מבין את החשש שלך.", w:"I am understand your concern.", o:["I do understand your concern.","I am understand your concern.","I understanding your concern."],
-     y:"מדגישים פועל עם do (או does, did) לפני הפועל בבסיס: I do understand. am לא מדגיש פועל, ו־I am understand שגוי לגמרי. בעברית ״אני כן מבין״, ו־״כן״ מתורגם כאן ל־do, לא ל־am."},
+     y:"מדגישים פועל עם do (או does, did) לפני הפועל בבסיס: I do understand. am לא מדגיש פועל, ו־I am understand שגוי לגמרי. בעברית ״אני כן מבין״, ו־״כן״ מתורגם כאן ל־do, לא ל־am. ב־I understanding חסר am, וגם איתו המשפט שגוי: understand הוא מצב, ולא בא עם ing."},
     {t:"cleft", h:"באמת ניסינו להתקשר אליך.", w:"We did tried to call you.", o:["We did try to call you.","We did tried to call you.","We were try to call you."],
-     y:"אחרי did הפועל חוזר לבסיס: We did try. did כבר אומר ״עבר״, ולכן tried הוא עבר כפול. זה כמו בשאלה (Did you try?) ובשלילה (I didn't try): did לוקח את הזמן, והפועל נשאר בסיס."},
+     y:"אחרי did הפועל חוזר לבסיס: We did try. did כבר אומר ״עבר״, ולכן tried הוא עבר כפול. זה כמו בשאלה (Did you try?) ובשלילה (I didn't try): did לוקח את הזמן, והפועל נשאר בסיס. We were try מחבר be עם פועל כמו במילון, וזה לא אפשרי."},
     {t:"cleft", h:"העניין הוא שאין לנו תקציב.", w:"The thing that we don't have budget.", o:["The thing is, we don't have the budget.","The thing that we don't have budget.","The thing it is we don't have the budget."],
      y:"The thing is, … צריך is: ״העניין הוא״. בלי is (The thing that) המשפט נשאר בלי פועל. it is מיותר, כי The thing כבר הנושא. ובאנגלית אומרים the budget, עם the, כשמדובר בתקציב המסוים שלנו."},
     {t:"cleft", h:"לא המחיר מדאיג אותי, אלא האיכות.", w:"Not the price worries me, the quality.", o:["It's not the price that worries me, it's the quality.","Not the price worries me, the quality.","The price not worries me, the quality yes."],
-     y:"באנגלית מתקנים ציפייה עם It's not X that…, it's Y. העברית מזיזה מילים בחופשיות (״לא המחיר מדאיג״), אבל באנגלית Not the price worries me נשמע שבור. the quality yes הוא תרגום מילולי של ״האיכות כן״."},
+     y:"כשמתקנים את מה שהשומע חושב, אומרים It's not X that…, it's Y. בעברית אפשר לומר ״לא המחיר מדאיג״ בלי שום פתיחה, אבל Not the price worries me נשמע באנגלית כמו משפט שהתחיל באמצע: חסר It's לפני not, וחסר that לפני הפועל. גם the quality yes הוא תרגום מילולי של ״האיכות כן״, ובאנגלית yes לא משמש כך."},
     {t:"inv", h:"מעולם לא ראיתי תוצאה כזאת.", w:"Never I have seen such a result.", o:["Never have I seen such a result.","Never I have seen such a result.","Never I saw such a result."],
-     y:"כשמשפט נפתח ב־Never, הקרון קופץ לפני הנושא, כמו בשאלה: Never have I seen. בעברית הסדר נשאר רגיל (״מעולם לא ראיתי״), ולכן יוצא Never I have. ובלי היפוך אפשר רק בסדר רגיל: I have never seen."},
+     y:"כשמשפט נפתח ב־Never, הקרון קופץ לפני הנושא, כמו בשאלה: Never have I seen. בעברית הסדר נשאר רגיל (״מעולם לא ראיתי״), ולכן יוצא Never I have. ובלי היפוך אפשר רק בסדר רגיל: I have never seen. ב־Never I saw אין בכלל קרון שיקפוץ, ולכן הוא שגוי גם כשהזמן הוא עבר פשוט."},
     {t:"inv", h:"לא רק שגדלנו, אלא גם חסכנו כסף.", w:"Not only we grew, but we also saved money.", o:["Not only did we grow, but we also saved money.","Not only we grew, but we also saved money.","Not only did we grew, but also we saved money."],
      y:"אחרי Not only בהתחלה צריך היפוך. אין קרון במשפט (we grew), ולכן מביאים did: Not only did we grow. אחרי did הפועל בבסיס (grow, לא grew). אחרי but הסדר רגיל: but we also saved."},
     {t:"inv", h:"רק אז הבנתי את הבעיה.", w:"Only then I understood the problem.", o:["Only then did I understand the problem.","Only then I understood the problem.","Only then I did understand the problem."],
-     y:"Only then בהתחלה מפעיל היפוך: did קופץ לפני I, והפועל חוזר לבסיס: did I understand. בעברית ״רק אז הבנתי״ בסדר רגיל. I did understand הוא do שמדגיש, לא היפוך, ולא מתאים אחרי Only then."},
+     y:"Only then בהתחלה מפעיל היפוך: did קופץ לפני I, והפועל חוזר לבסיס: did I understand. בעברית ״רק אז הבנתי״ בסדר רגיל. I did understand הוא do שמדגיש, לא היפוך, ולא מתאים אחרי Only then. ב־Only then I understood הסדר נשאר רגיל, כמו בעברית, ולכן הוא נשמע לא גמור."},
     {t:"inv", h:"לא היה לי מושג שהיא המנכ״לית.", w:"Little I knew that she was the CEO.", o:["Little did I know that she was the CEO.","Little I knew that she was the CEO.","Little knew I that she was the CEO."],
      y:"Little did I know הוא ביטוי קבוע עם היפוך ו־did: לא היה לי מושג. Little I knew חסר את ההיפוך. Little knew I הופך את הפועל עצמו, וזה לא אפשרי באנגלית של היום: מביאים did, והפועל know חוזר לבסיס."},
     {t:"inv", h:"אילו ידעתי, הייתי מתקשר.", w:"Had I know, I would have called.", o:["Had I known, I would have called.","Had I know, I would have called.","If had I known, I would have called."],
@@ -263,14 +264,14 @@ window.UNITS.push({
     {t:"inv", s:"Rarely ___ we get a second chance.", o:["do","we","are"], y:"התשובה: do. Rarely בהתחלה ← היפוך. בהווה עם we מביאים do, ואז get בבסיס. are לא מתאים לפני get, ו־we לבד אינו היפוך."}
   ],
   meaning: [
-    {t:"cleft", e:"What we need is more time.", o:["המסר: אנחנו צריכים זמן, וזה העיקר","שאלה: מה אנחנו צריכים?","אנחנו צריכים את זה, ועוד זמן"], y:"זה לא שאלה, למרות ה־What. What we need is… שם את more time בזרקור, בסוף המשפט, כמסר העיקרי."},
-    {t:"cleft", e:"It was Dana who found the bug.", o:["דווקא דנה מצאה את הבאג, ולא מישהו אחר","דנה הייתה באג","מי מצא את הבאג של דנה?"], y:"It was X who… מדגיש את מי שעשה: דנה, ולא אני או מישהו אחר. זה לא שאלה, ודנה כמובן היא לא הבאג עצמו."},
-    {t:"cleft", e:"I do understand your concern.", o:["אני באמת מבין את החשש שלך","אני עושה את החשש שלך","אני לא מבין את החשש שלך"], y:"do לפני פועל בבסיס במשפט חיובי מדגיש אותו: ״אני כן מבין״, כתשובה לספק. do כאן לא אומר ״לעשות״."},
+    {t:"cleft", e:"What we need is more time.", o:["המסר: אנחנו צריכים זמן, וזה העיקר","שאלה: מה אנחנו צריכים?","אנחנו צריכים את זה, ועוד זמן"], y:"What we need כאן הוא ״מה שאנחנו צריכים״, ולא שאלה. ״מה אנחנו צריכים?״ הוא What do we need?, עם do. הדבר החשוב, more time, מחכה לסוף המשפט, ושם הוא נשמע הכי חזק. ״אנחנו צריכים את זה, ועוד זמן״ היה We need it, and more time."},
+    {t:"cleft", e:"It was Dana who found the bug.", o:["דווקא דנה מצאה את הבאג, ולא מישהו אחר","דנה הייתה באג","מי מצא את הבאג של דנה?"], y:"It was X who… מדגיש את מי שעשה: דנה, ולא אני או מישהו אחר. זה לא שאלה, ודנה כמובן היא לא הבאג עצמו. ״מי מצא את הבאג של דנה?״ הוא Who found Dana's bug?"},
+    {t:"cleft", e:"I do understand your concern.", o:["אני באמת מבין את החשש שלך","אני עושה את החשש שלך","אני לא מבין את החשש שלך"], y:"do לפני פועל בבסיס במשפט חיובי מדגיש אותו: ״אני כן מבין״, כתשובה לספק. do כאן לא אומר ״לעשות״. ״אני עושה את…״ היה I do ואחריו דבר, למשל I do my homework. כאן אחרי do בא פועל."},
     {t:"cleft", e:"The thing is, I've never done this before.", o:["העניין הוא שמעולם לא עשיתי את זה","הדבר הזה נעשה כבר","הדבר הוא חדש"], y:"The thing is, … פותח הסבר חשוב או וידוי: ״העניין הוא ש…״. thing כאן לא מדבר על חפץ, אלא מכין את השומע."},
-    {t:"inv", e:"Never have I seen such a result.", o:["מעולם לא ראיתי תוצאה כזאת","האם אי פעם ראיתי תוצאה כזאת?","אף פעם אל תראה תוצאה כזאת"], y:"הסדר נראה כמו שאלה, אבל זה היפוך אחרי Never: משפט רגיל, רק דרמטי ורשמי. אין סימן שאלה בסוף."},
+    {t:"inv", e:"Never have I seen such a result.", o:["מעולם לא ראיתי תוצאה כזאת","האם אי פעם ראיתי תוצאה כזאת?","אף פעם אל תראה תוצאה כזאת"], y:"המשפט מתחיל ב־Never, ולכן have קופץ לפני I. זה נראה כמו שאלה, אבל זו אמירה דרמטית. ״האם אי פעם ראיתי?״ הוא Have I ever seen such a result?, עם ever ועם סימן שאלה. ״אף פעם אל תראה״ היא פקודה, ובה אין I."},
     {t:"inv", e:"Not only did we grow, but we also saved money.", o:["לא רק שגדלנו, אלא גם חסכנו","האם גדלנו? וחסכנו","לא גדלנו, אבל חסכנו"], y:"Not only…, but also = לא רק…, אלא גם. זה לא שלילה (לא גדלנו), אלא שתי הצלחות. did כאן הוא חלק מההיפוך."},
     {t:"inv", e:"Had I known, I would have called.", o:["אילו ידעתי, הייתי מתקשר","היה לי ידע, והתקשרתי","ידעתי, ולכן התקשרתי"], y:"Had I known = If I had known: דמיון על העבר. בפועל הוא לא ידע ולא התקשר. had כאן הוא קרון בהיפוך, לא ״היה לי״."},
-    {t:"inv", e:"Should you need anything, please call me.", o:["אם תצטרך משהו, תתקשר אליי","אתה צריך להתקשר אליי","כדאי שתצטרך משהו"], y:"Should you need = If you need, ברשמיות. should כאן לא אומר ״כדאי״, אלא פותח תנאי מנומס, כמו בסוף מייל."}
+    {t:"inv", e:"Should you need anything, please call me.", o:["אם תצטרך משהו, תתקשר אליי","אתה צריך להתקשר אליי","כדאי שתצטרך משהו"], y:"Should you need = If you need, ברשמיות. should כאן לא אומר ״כדאי״, אלא פותח תנאי מנומס, כמו בסוף מייל. ״אתה צריך להתקשר אליי״ הוא You should call me, עם you לפני should."}
   ],
   scene: {
     who: "Noa · your co-founder",

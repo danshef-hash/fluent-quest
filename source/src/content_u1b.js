@@ -25,14 +25,14 @@ window.UNITS.push({
     train: [["She","subj","מי"],["works","v","פועל + s"],["from home","rest","השאר"]],
     hint: ["משהו שחוזר (כל יום, בדרך כלל) או עובדה קבועה? הפועל לבד: I work, they live","עם he, she, it (או אדם אחד, או דבר אחד) מוסיפים s לפועל: she works, he goes, it costs","פועל רגיל בא בלי am, is, are: I live, ולא I am live","always, usually, never: לפני הפועל: I usually drink coffee"],
     chunks: [
-      {e:"I live in …", h:"אני גר ב…", n:"בלי am: I live, ולא I am live."},
-      {e:"I work at … / I work as a …", h:"אני עובד ב… (מקום) / אני עובד כ… (תפקיד)"},
-      {e:"I usually …", h:"בדרך כלל אני …", n:"usually לפני הפועל."},
-      {e:"every day / every morning", h:"כל יום / כל בוקר", n:"בסוף המשפט."},
-      {e:"on Mondays / on the weekend", h:"בימי שני / בסוף השבוע"},
-      {e:"once / twice / three times a week", h:"פעם / פעמיים / שלוש פעמים בשבוע"},
-      {e:"He has … / She goes … / It does …", h:"יש לו … / היא הולכת … / זה עושה …", n:"have, go, do עם he, she, it."},
-      {e:"I like … / I love … / I hate …", h:"אני אוהב … / אני מת על … / אני שונא …"}
+      {e:"I live in …", h:"אני גר ב…", n:"הפועל live מספיק לבדו, בלי am לפניו. לא I am live."},
+      {e:"I work at … / I work as a …", h:"אני עובד ב… (מקום) / אני עובד כ… (תפקיד)", n:"at לפני המקום, ו־as a לפני התפקיד: I work at a school. I work as a teacher."},
+      {e:"I usually …", h:"בדרך כלל אני …", n:"usually (בדרך כלל) בא בין I לבין הפועל: I usually wake up at seven."},
+      {e:"every day / every morning", h:"כל יום / כל בוקר", n:"בסוף המשפט, בלי שום מילה לפניהם: לא in every day."},
+      {e:"on Mondays / on the weekend", h:"בימי שני / בסוף השבוע", n:"on לפני ימים, וה־s ב־Mondays אומרת ״בכל יום שני״."},
+      {e:"once / twice / three times a week", h:"פעם / פעמיים / שלוש פעמים בשבוע", n:"a כאן פירושה ״ב…״ או ״לכל״: once a week הוא פעם בשבוע."},
+      {e:"He has … / She goes … / It does …", h:"יש לו … / היא הולכת … / זה עושה …", n:"שלושת אלה משנים צורה עם he, she, it: have הופך ל־has, go ל־goes, do ל־does."},
+      {e:"I like … / I love … / I hate …", h:"אני אוהב … / אני מת על … / אני שונא …", n:"אחריהם דבר (I like coffee) או פעולה עם ing (I like cooking)."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
@@ -41,15 +41,15 @@ window.UNITS.push({
         "מבחן פשוט: אם אפשר להוסיף בעברית ״בדרך כלל״, ״תמיד״ או ״כל יום״ בלי לשנות את המשמעות, זה הכלי הזה."
       ]},
       {h:"איך בונים את זה", p:[
-        "§Subject + verb (+ s with he / she / it) + the rest",
+        "§מי + פועל (עם s אחרי he, she, it) + השאר",
         "עם I, you, we, they, או כמה אנשים: הפועל בדיוק כמו במילון: I work, you live, they speak, my parents live.",
         "עם he, she, it, או אדם אחד או דבר אחד: מוסיפים s לפועל: she works, he lives, it costs, my brother plays, the bus leaves.",
         "מבחן: אם אפשר להחליף את מי שעושה ב־he, she או it, מוסיפים s. את my manager אפשר להחליף ב־he, ולכן My manager sends. את the store אפשר להחליף ב־it, ולכן The store opens."
       ]},
       {h:"איך מוסיפים את ה־s", p:[
         "ברוב הפעלים מוסיפים s: works, lives, likes, plays.",
-        "אחרי s, sh, ch, x ו־o מוסיפים es: watches, finishes, teaches, goes, does.",
-        "עיצור ואחריו y: ה־y הופכת ל־ies: study ← studies · try ← tries. אבל תנועה ואחריה y: רק s: play ← plays · buy ← buys.",
+        "אחרי s, sh, ch, x ו־o מוסיפים es: watches, finishes, teaches, goes, does. בלי ה־e היה קשה להגות את ה־s.",
+        "פועל שנגמר ב־y: מסתכלים על האות שלפניה. אם היא עיצור, ה־y מתחלפת ב־ies: study ← studies, try ← tries. אם היא תנועה (a, e, o, u), פשוט מוסיפים s: play ← plays, buy ← buys.",
         "חריג אחד חשוב: have הופך ל־has: He has two kids.",
         "בהגייה הסיומת נשמעת s (works), z (lives) או ״איז״ אחרי ch, sh ו־s (watches, finishes)."
       ]},
@@ -61,8 +61,9 @@ window.UNITS.push({
       {h:"כמה פעמים: always, usually, never", p:[
         "המילים always (תמיד), usually (בדרך כלל), often (לעיתים קרובות), sometimes (לפעמים) ו־never (אף פעם) נכנסות לפני הפועל: I usually drink coffee. She never eats meat.",
         "אבל עם be הן באות אחרי be: I'm always late. He's usually at home.",
-        "ביטויים ארוכים של זמן באים בסוף המשפט: every day, on Mondays, twice a week, in the morning: I go to the gym twice a week.",
-        "sometimes גמישה, ואפשר גם בתחילת המשפט: Sometimes I cook."
+        "ביטויים ארוכים של זמן באים בסוף המשפט: every day, on Mondays, twice a week. I go to the gym twice a week.",
+        "sometimes גמישה, ואפשר גם בתחילת המשפט: Sometimes I cook.",
+        "המילה הקטנה לפני הזמן קבועה: in לחלקי היום (in the morning, in the evening), on לימים (on Monday, on Fridays), at לשעות (at seven), וגם at night. לפני every לא בא כלום: every day."
       ]},
       {h:"״יש לי״: I have, he has", p:[
         "בעברית ״יש לי רכב״ זה לא פועל, אבל באנגלית אומרים I have a car, עם הפועל have (להחזיק, להיות בעל). עם he ו־she: has.",
@@ -85,56 +86,56 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אני גר ליד תל אביב", e:"I live near Tel Aviv.", n:"בלי am"},
-      {h:"היא עובדת בבנק", e:"She works at a bank.", n:"s עם she"},
-      {h:"בדרך כלל אני שותה קפה", e:"I usually drink coffee.", n:"usually לפני הפועל"},
-      {h:"יש לו שני ילדים", e:"He has two kids.", n:"״יש לו״ = he has"},
-      {h:"זה עולה 20 שקל", e:"It costs 20 shekels.", n:"costs עם s, כי it"},
-      {h:"אני מכיר אותו", e:"I know him.", n:"מצב קבוע: הפועל לבד, בלי ing"},
-      {h:"אני הולך לחדר כושר פעמיים בשבוע", e:"I go to the gym twice a week.", n:"twice a week בסוף"}
+      {h:"אני גר ליד תל אביב", e:"I live near Tel Aviv.", n:"live הוא כבר הפועל של המשפט. am היה מתאים רק אם לא היה פועל אחר."},
+      {h:"היא עובדת בבנק", e:"She works at a bank.", n:"she היא אחת, ולכן work מקבל s. לפני מקום עבודה אומרים at."},
+      {h:"בדרך כלל אני שותה קפה", e:"I usually drink coffee.", n:"״בדרך כלל״ בעברית בא בתחילת המשפט. באנגלית usually נכנס בין I לבין הפועל."},
+      {h:"יש לו שני ילדים", e:"He has two kids.", n:"״יש לו״ הוא he has. have מתחלף ב־has עם he, she, it."},
+      {h:"זה עולה 20 שקל", e:"It costs 20 shekels.", n:"it הוא אחד, ולכן cost מקבל s. בלי s המשפט יישמע כמו עבר: ״זה עלה״."},
+      {h:"אני מכיר אותו", e:"I know him.", n:"להכיר מישהו הוא מצב ולא פעולה, ולכן הפועל בא לבד: I know, ולא I'm knowing."},
+      {h:"אני הולך לחדר כושר פעמיים בשבוע", e:"I go to the gym twice a week.", n:"קודם מה עושים ולאן (go to the gym), ורק בסוף כמה פעמים. ״פעמיים ב…״ הוא twice a…"}
     ],
     pairs: [
-      {a:["I work from home.","אני עובד מהבית (באופן קבוע)."], b:["I'm working from home today.","אני עובד מהבית היום (באופן זמני)."], w:"הפועל לבד מתאר שגרה או משהו קבוע. be + ing מתאר משהו שקורה עכשיו או רק בתקופה הזאת. את be + ing נלמד בעולם 2."},
-      {a:["I live in Haifa.","אני גר בחיפה."], b:["I'm in Haifa.","אני נמצא בחיפה (עכשיו)."], w:"live מתאר איפה הבית שלך, באופן קבוע. be + מקום מתאר איפה אתה נמצא ברגע הזה."},
-      {a:["I usually drink coffee.","בדרך כלל אני שותה קפה."], b:["I'm usually tired.","בדרך כלל אני עייף."], w:"usually בא לפני פועל רגיל (drink), אבל אחרי be (am). אותו כלל לכל המילים של ״כמה פעמים״: always, often, never."},
-      {a:["She works.","היא עובדת."], b:["They work.","הם עובדים."], w:"המשמעות זהה. ה־s רק מסמנת שמי שעושה הוא אחד (he, she, it). עם כמה, או עם I ו־you, הפועל בלי s."}
+      {a:["I work from home.","אני עובד מהבית (באופן קבוע)."], b:["I'm working from home today.","אני עובד מהבית היום (באופן זמני)."], w:"הפועל לבד (I work) אומר שזה הקבוע שלך. הצורה עם ing (I'm working) אומרת שזה רק עכשיו או רק היום. את הצורה הזאת תלמד בעולם 2."},
+      {a:["I live in Haifa.","אני גר בחיפה."], b:["I'm in Haifa.","אני נמצא בחיפה (עכשיו)."], w:"live הוא פועל: שם הבית שלך, גם כשאתה בחו״ל. I'm in אומר רק איפה אתה נמצא ברגע הזה."},
+      {a:["I usually drink coffee.","בדרך כלל אני שותה קפה."], b:["I'm usually tired.","בדרך כלל אני עייף."], w:"לפני פועל רגיל: usually drink. אחרי am, is, are: am usually. אותו סדר עובד גם עם always, often ו־never."},
+      {a:["She works.","היא עובדת."], b:["They work.","הם עובדים."], w:"המשמעות זהה. ה־s רק מראה שמי שעושה הוא אחד (he, she, it). זה הפוך מהאינטואיציה: דווקא כשמדובר בכמה אנשים, אין s בפועל."}
     ],
     examples: [
       {e:"I work in Tel Aviv.", h:"אני עובד בתל אביב.", c:"work"},
-      {e:"I live near Tel Aviv.", h:"אני גר ליד תל אביב.", c:"home", n:"בלי am: I live, ולא I am live."},
-      {e:"She works from home.", h:"היא עובדת מהבית.", c:"work", n:"עם she מוסיפים s לפועל."},
-      {e:"He teaches math.", h:"הוא מלמד מתמטיקה.", c:"learn", n:"teach ← teaches: אחרי ch מוסיפים es."},
+      {e:"I live near Tel Aviv.", h:"אני גר ליד תל אביב.", c:"home", n:"הפועל live מספיק לבדו. לא מוסיפים am: לא I am live."},
+      {e:"She works from home.", h:"היא עובדת מהבית.", c:"work", n:"מי שעושה הוא she, ולכן הפועל מקבל s: works."},
+      {e:"He teaches math.", h:"הוא מלמד מתמטיקה.", c:"learn", n:"אחרי ch מוסיפים es ולא רק s, כי אחרת קשה לבטא את המילה: teach ← teaches."},
       {e:"My kids go to school at eight.", h:"הילדים שלי הולכים לבית הספר בשמונה.", c:"home"},
       {e:"My sister drinks tea every morning.", h:"אחותי שותה תה כל בוקר.", c:"food"},
-      {e:"I usually wake up at seven.", h:"בדרך כלל אני מתעורר בשבע.", c:"daily", n:"usually לפני הפועל."},
+      {e:"I usually wake up at seven.", h:"בדרך כלל אני מתעורר בשבע.", c:"daily", n:"usually (בדרך כלל) בא בין מי שעושה לבין הפועל: I usually wake up."},
       {e:"We eat dinner together.", h:"אנחנו אוכלים ארוחת ערב ביחד.", c:"food"},
       {e:"They speak Hebrew and English.", h:"הם מדברים עברית ואנגלית.", c:"friends"},
-      {e:"The store opens at nine.", h:"החנות נפתחת בתשע.", c:"daily", n:"the store הוא it, ולכן opens."},
+      {e:"The store opens at nine.", h:"החנות נפתחת בתשע.", c:"daily", n:"the store (החנות) הוא דבר אחד, כמו it, ולכן הפועל מקבל s: opens."},
       {e:"The bus leaves every ten minutes.", h:"האוטובוס יוצא כל עשר דקות.", c:"travel"},
-      {e:"It costs 20 shekels.", h:"זה עולה 20 שקל.", c:"food", n:"costs עם s, כי it."},
-      {e:"He has two kids.", h:"יש לו שני ילדים.", c:"home", n:"״יש לו״ = he has. have עם he הופך ל־has."},
+      {e:"It costs 20 shekels.", h:"זה עולה 20 שקל.", c:"food", n:"מי שעושה הוא It, ולכן cost מקבל s: costs."},
+      {e:"He has two kids.", h:"יש לו שני ילדים.", c:"home", n:"״יש לו״ הוא he has, כלומר ״הוא מחזיק״. have לא מקבל s רגילה, אלא הופך ל־has."},
       {e:"I have a meeting every Monday.", h:"יש לי פגישה כל יום שני.", c:"work"},
-      {e:"She always takes the train.", h:"היא תמיד נוסעת ברכבת.", c:"travel", n:"always לפני הפועל."},
-      {e:"My brother plays basketball on Fridays.", h:"אחי משחק כדורסל בימי שישי.", c:"fun", n:"play ← plays: תנועה ואחריה y, רק s."},
+      {e:"She always takes the train.", h:"היא תמיד נוסעת ברכבת.", c:"travel", n:"always (תמיד) בא בין מי שעושה לבין הפועל, והפועל עדיין מקבל s: She always takes."},
+      {e:"My brother plays basketball on Fridays.", h:"אחי משחק כדורסל בימי שישי.", c:"fun", n:"play נגמר ב־y שלפניה תנועה (a), ולכן פשוט מוסיפים s: play ← plays."},
       {e:"I often watch movies in English.", h:"אני רואה הרבה פעמים סרטים באנגלית.", c:"fun"},
-      {e:"She watches the news every evening.", h:"היא צופה בחדשות כל ערב.", c:"daily", n:"watch ← watches: אחרי ch מוסיפים es."},
-      {e:"He goes to the gym three times a week.", h:"הוא הולך לחדר כושר שלוש פעמים בשבוע.", c:"fun", n:"go ← goes."},
+      {e:"She watches the news every evening.", h:"היא צופה בחדשות כל ערב.", c:"daily", n:"אחרי ch מוסיפים es: watch ← watches. שומעים הברה נוספת, ״ווֹצ׳יז״."},
+      {e:"He goes to the gym three times a week.", h:"הוא הולך לחדר כושר שלוש פעמים בשבוע.", c:"fun", n:"go מקבל es ולא רק s: go ← goes. הוא נשמע ״גוֹז״."},
       {e:"This app uses AI.", h:"האפליקציה הזאת משתמשת ב־AI.", c:"tech"},
       {e:"I use my phone for everything.", h:"אני משתמש בטלפון שלי לכל דבר.", c:"tech"},
       {e:"My manager sends a lot of emails.", h:"המנהל שלי שולח הרבה מיילים.", c:"work"},
       {e:"We start work at eight thirty.", h:"אנחנו מתחילים לעבוד בשמונה וחצי.", c:"work"},
-      {e:"Water boils at 100 degrees.", h:"מים רותחים ב־100 מעלות.", c:"learn", n:"עובדה שתמיד נכונה: הפועל לבד."},
+      {e:"Water boils at 100 degrees.", h:"מים רותחים ב־100 מעלות.", c:"learn", n:"זו עובדה שתמיד נכונה, ולכן הפועל בא לבד, בלי is ובלי ing. water הוא it, ולכן boils."},
       {e:"I sometimes cook on the weekend.", h:"לפעמים אני מבשל בסוף השבוע.", c:"food"},
       {e:"My daughter loves pizza.", h:"הבת שלי מתה על פיצה.", c:"food"},
       {e:"He needs help with his English.", h:"הוא צריך עזרה עם האנגלית שלו.", c:"learn"},
       {e:"I feel tired in the morning.", h:"אני מרגיש עייף בבוקר.", c:"feel"},
       {e:"She gets up early.", h:"היא קמה מוקדם.", c:"daily"},
       {e:"They live in a small apartment.", h:"הם גרים בדירה קטנה.", c:"home"},
-      {e:"I know a good restaurant.", h:"אני מכיר מסעדה טובה.", c:"food", n:"״מכיר״ הוא מצב: הפועל לבד."},
+      {e:"I know a good restaurant.", h:"אני מכיר מסעדה טובה.", c:"food", n:"״מכיר״ הוא מצב ולא פעולה שרואים, ולכן אומרים I know ולא I'm knowing."},
       {e:"My friend works in a hospital.", h:"החבר שלי עובד בבית חולים.", c:"friends"},
       {e:"I want a new laptop.", h:"אני רוצה מחשב נייד חדש.", c:"tech"},
-      {e:"Everybody makes mistakes.", h:"כולם עושים טעויות.", c:"feel", n:"everybody פירושו ״כולם״, אבל באנגלית הוא כמו he: makes."},
-      {e:"He studies at night.", h:"הוא לומד בלילה.", c:"learn", n:"study ← studies: עיצור ואחריו y הופך ל־ies."}
+      {e:"Everybody makes mistakes.", h:"כולם עושים טעויות.", c:"feel", n:"everybody פירושו ״כולם״, אבל באנגלית מתייחסים אליו כמו לאדם אחד (he), ולכן makes."},
+      {e:"He studies at night.", h:"הוא לומד בלילה.", c:"learn", n:"study נגמר ב־y שלפניה עיצור (d), ולכן ה־y מתחלפת ב־ies: study ← studies."}
     ]
   },
   {
@@ -146,14 +147,14 @@ window.UNITS.push({
     train: [["She","subj","מי"],["doesn't","do","does + not"],["work","v","פועל בבסיס"],["on Fridays","rest","השאר"]],
     hint: ["שלילה עם פועל רגיל: don't (I, you, we, they) או doesn't (he, she, it), ואחריו הפועל בצורת בסיס","אחרי doesn't הפועל בלי s: she doesn't work","יש be במשפט (tired, ready, at home)? not אחרי be, בלי do: I'm not","never כבר שלילית: I never eat, בלי don't"],
     chunks: [
-      {e:"I don't know.", h:"אני לא יודע."},
-      {e:"I don't understand.", h:"אני לא מבין.", n:"לא I'm not understand."},
-      {e:"It doesn't matter.", h:"זה לא משנה."},
-      {e:"I don't mind.", h:"לא אכפת לי (מבחינתי זה בסדר)."},
-      {e:"I don't have …", h:"אין לי …"},
-      {e:"She doesn't …", h:"היא לא …", n:"doesn't, והפועל אחריו בלי s."},
-      {e:"I never …", h:"אני אף פעם לא …", n:"בלי don't."},
-      {e:"I don't really like …", h:"אני לא ממש אוהב …"}
+      {e:"I don't know.", h:"אני לא יודע.", n:"משפט שלם. אפשר להוסיף על מה: I don't know him. I don't know the answer."},
+      {e:"I don't understand.", h:"אני לא מבין.", n:"understand הוא פועל, ולכן השלילה היא עם don't. לא אומרים I'm not understand."},
+      {e:"It doesn't matter.", h:"זה לא משנה.", n:"אומרים כדי להרגיע, כמו ״לא נורא״."},
+      {e:"I don't mind.", h:"לא אכפת לי (מבחינתי זה בסדר).", n:"מנומס ונעים: מבחינתי זה בסדר גמור."},
+      {e:"I don't have …", h:"אין לי …", n:"״אין לי״ = I don't have, ואחריו הדבר: I don't have time."},
+      {e:"She doesn't …", h:"היא לא …", n:"ה־s של she כבר נמצאת בתוך doesn't, ולכן הפועל שאחריו בלי s: She doesn't work."},
+      {e:"I never …", h:"אני אף פעם לא …", n:"never כבר אומר ״אף פעם לא״, ולכן לא מוסיפים don't: I never eat breakfast."},
+      {e:"I don't really like …", h:"אני לא ממש אוהב …", n:"really אחרי don't מרכך: ״לא ממש אוהב״ ולא ״שונא״."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
@@ -161,10 +162,10 @@ window.UNITS.push({
         "זו השלילה של הכלי הקודם, ״הרגלים ועובדות״."
       ]},
       {h:"איך בונים את זה", p:[
-        "§Subject + don't / doesn't + base verb + the rest",
+        "§מי + don't / doesn't + פועל בבסיס + השאר",
         "עם I, you, we, they: don't, קיצור של do not. עם he, she, it: doesn't, קיצור של does not.",
-        "הפועל שאחריהם תמיד בצורת בסיס, כמו במילון: I don't know, she doesn't know.",
-        "בדיבור כמעט תמיד מקצרים. I do not know נשמע מודגש מאוד, כמעט כועס."
+        "הפועל שאחריהם תמיד בצורת בסיס, כלומר בדיוק כמו במילון, בלי s: I don't know, she doesn't know.",
+        "בדיבור כמעט תמיד מקצרים. I do not know נשמע מודגש מאוד, כמעט כועס. ההגייה: don't נשמע ״דוֹנט״, ו־doesn't נשמע ״דַאזֶנט״."
       ]},
       {h:"ה־s עוברת ל־does", p:[
         "בחיוב ה־s יושבת על הפועל: She works. בשלילה היא עוברת ל־does (does הוא do עם s), ולכן הפועל חוזר לבסיס: She doesn't work.",
@@ -201,41 +202,41 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אני לא יודע", e:"I don't know.", n:"don't לפני הפועל"},
-      {h:"היא לא אוכלת בשר", e:"She doesn't eat meat.", n:"doesn't, ו־eat בלי s"},
-      {h:"אין לי זמן", e:"I don't have time.", n:"״אין לי״ = I don't have"},
-      {h:"זה לא משנה", e:"It doesn't matter.", n:"לא It's not matter"},
-      {h:"לא אכפת לי (בסדר מבחינתי)", e:"I don't mind.", n:"מנומס, לא אדיש"},
-      {h:"אני אף פעם לא אוכל ארוחת בוקר", e:"I never eat breakfast.", n:"בלי don't"},
-      {h:"אני לא מבין", e:"I don't understand.", n:"לא I'm not understand"}
+      {h:"אני לא יודע", e:"I don't know.", n:"know הוא פועל רגיל, ולכן ״לא״ הוא don't, והוא בא לפני הפועל."},
+      {h:"היא לא אוכלת בשר", e:"She doesn't eat meat.", n:"עם she אומרים doesn't. ה־s כבר נמצאת בתוכו, ולכן eat נשאר בלי s."},
+      {h:"אין לי זמן", e:"I don't have time.", n:"״אין לי״ הוא השלילה של I have. אין באנגלית מילה נפרדת ל״אין״."},
+      {h:"זה לא משנה", e:"It doesn't matter.", n:"matter (להיות חשוב, לשנות) הוא פועל, ולכן doesn't ולא isn't."},
+      {h:"לא אכפת לי (בסדר מבחינתי)", e:"I don't mind.", n:"כך מסכימים בנעימות, למשל כשמישהו שואל אם אפשר לפתוח חלון. זה לא ״לא מעניין אותי״."},
+      {h:"אני אף פעם לא אוכל ארוחת בוקר", e:"I never eat breakfast.", n:"בעברית צריך גם ״אף פעם״ וגם ״לא״. never כולל את שניהם, ולכן אין כאן don't."},
+      {h:"אני לא מבין", e:"I don't understand.", n:"understand הוא פועל, ולכן don't. I'm not מתאים רק לפני תיאור, כמו I'm not sure."}
     ],
     pairs: [
-      {a:["I'm not tired.","אני לא עייף."], b:["I don't sleep well.","אני לא ישן טוב."], w:"tired הוא תיאור של מצב, ולכן not אחרי be. sleep הוא פועל, ולכן don't לפניו."},
+      {a:["I'm not tired.","אני לא עייף."], b:["I don't sleep well.","אני לא ישן טוב."], w:"הבדיקה: האם המילה אחרי ה״לא״ היא פועל? sleep הוא פועל, ולכן don't. tired הוא תיאור, ולכן am not."},
       {a:["I don't drink coffee.","אני לא שותה קפה (זה ההרגל שלי)."], b:["I'm not drinking coffee.","אני לא שותה קפה (עכשיו, או בתקופה הזאת)."], w:"don't עם הפועל לבד מתאר הרגל או משהו קבוע. be + not + ing מתאר מה שקורה עכשיו, ונלמד אותו בעולם 2."},
       {a:["She doesn't work.","היא לא עובדת."], b:["She never works.","היא אף פעם לא עובדת."], w:"never חזקה יותר: אף פעם. ושים לב: עם never אין doesn't, ולכן ה־s חוזרת לפועל: works."},
       {a:["I don't mind.","לא אכפת לי, מבחינתי זה בסדר."], b:["I don't care.","לא אכפת לי, זה לא מעניין אותי."], w:"I don't mind מנומס ונעים: אתה מסכים. I don't care יכול להישמע אדיש או אפילו גס, תלוי בטון."}
     ],
     examples: [
       {e:"I don't like coffee.", h:"אני לא אוהב קפה.", c:"food"},
-      {e:"She doesn't work on Fridays.", h:"היא לא עובדת בימי שישי.", c:"work", n:"doesn't, והפועל בלי s."},
+      {e:"She doesn't work on Fridays.", h:"היא לא עובדת בימי שישי.", c:"work", n:"ה־s של she כבר נמצאת בתוך doesn't, ולכן הפועל חוזר לבסיס: work ולא works."},
       {e:"He doesn't eat meat.", h:"הוא לא אוכל בשר.", c:"food"},
-      {e:"We don't have a car.", h:"אין לנו רכב.", c:"home", n:"״אין לנו״ = we don't have."},
-      {e:"They don't live here anymore.", h:"הם כבר לא גרים פה.", c:"home", n:"anymore בסוף: ״כבר לא״."},
+      {e:"We don't have a car.", h:"אין לנו רכב.", c:"home", n:"״אין לנו״ הוא we don't have, כלומר ״אנחנו לא מחזיקים״. there is לא מתאים כאן."},
+      {e:"They don't live here anymore.", h:"הם כבר לא גרים פה.", c:"home", n:"anymore בסוף משפט עם don't אומר ״כבר לא״: פעם כן, עכשיו לא."},
       {e:"It doesn't matter.", h:"זה לא משנה.", c:"feel"},
       {e:"I don't know.", h:"אני לא יודע.", c:"daily"},
-      {e:"I don't understand.", h:"אני לא מבין.", c:"learn", n:"understand הוא פועל, ולכן don't. לא I'm not understand."},
-      {e:"My phone doesn't work.", h:"הטלפון שלי לא עובד.", c:"tech", n:"work פירושו גם ״לתפקד״."},
+      {e:"I don't understand.", h:"אני לא מבין.", c:"learn", n:"understand הוא פועל, ולכן השלילה היא עם don't. I'm not understand שגוי, כי am לא בא לפני פועל בבסיס."},
+      {e:"My phone doesn't work.", h:"הטלפון שלי לא עובד.", c:"tech", n:"work הוא לא רק ״לעבוד״. על מכשיר הוא אומר ״לתפקד״: הטלפון לא עובד."},
       {e:"I don't have time today.", h:"אין לי זמן היום.", c:"work"},
       {e:"She doesn't speak Hebrew.", h:"היא לא מדברת עברית.", c:"friends"},
       {e:"He doesn't drive.", h:"הוא לא נוהג.", c:"travel"},
       {e:"The store doesn't open on Saturday.", h:"החנות לא נפתחת בשבת.", c:"daily"},
-      {e:"I never eat breakfast.", h:"אני אף פעם לא אוכל ארוחת בוקר.", c:"food", n:"never לבד, בלי don't."},
-      {e:"She never complains.", h:"היא אף פעם לא מתלוננת.", c:"feel", n:"עם never אין doesn't, ולכן complains עם s."},
+      {e:"I never eat breakfast.", h:"אני אף פעם לא אוכל ארוחת בוקר.", c:"food", n:"never כבר אומר ״אף פעם לא״, ולכן לא מוסיפים don't. בעברית יש שתי מילות שלילה, באנגלית אחת."},
+      {e:"She never complains.", h:"היא אף פעם לא מתלוננת.", c:"feel", n:"never כבר שלילי, ולכן אין doesn't. ה־s של she נשארת על הפועל: complains."},
       {e:"I don't mind.", h:"לא אכפת לי (מבחינתי זה בסדר).", c:"feel"},
       {e:"We don't need help, thanks.", h:"אנחנו לא צריכים עזרה, תודה.", c:"daily"},
       {e:"The kids don't watch TV in the morning.", h:"הילדים לא רואים טלוויזיה בבוקר.", c:"home"},
       {e:"This app doesn't need the internet.", h:"האפליקציה הזאת לא צריכה אינטרנט.", c:"tech"},
-      {e:"I don't usually cook.", h:"בדרך כלל אני לא מבשל.", c:"food", n:"usually אחרי don't."},
+      {e:"I don't usually cook.", h:"בדרך כלל אני לא מבשל.", c:"food", n:"בשלילה, usually בא אחרי don't ולפני הפועל: don't usually cook."},
       {e:"He doesn't answer his phone.", h:"הוא לא עונה לטלפון.", c:"friends"},
       {e:"I don't feel well.", h:"אני לא מרגיש טוב.", c:"feel"},
       {e:"My manager doesn't like long meetings.", h:"המנהל שלי לא אוהב ישיבות ארוכות.", c:"work"},
@@ -249,8 +250,8 @@ window.UNITS.push({
       {e:"The bus doesn't stop here.", h:"האוטובוס לא עוצר כאן.", c:"travel"},
       {e:"I don't play video games.", h:"אני לא משחק במשחקי וידאו.", c:"fun"},
       {e:"It doesn't cost much.", h:"זה לא עולה הרבה.", c:"food"},
-      {e:"He isn't at home, and he doesn't answer.", h:"הוא לא בבית, והוא לא עונה.", c:"friends", n:"isn't עם be (מקום), doesn't עם פועל (answer)."},
-      {e:"My laptop doesn't have a camera.", h:"למחשב הנייד שלי אין מצלמה.", c:"tech", n:"״אין לו״ = doesn't have."}
+      {e:"He isn't at home, and he doesn't answer.", h:"הוא לא בבית, והוא לא עונה.", c:"friends", n:"שתי שלילות במשפט אחד: at home הוא מקום, ולכן isn't. answer הוא פועל, ולכן doesn't."},
+      {e:"My laptop doesn't have a camera.", h:"למחשב הנייד שלי אין מצלמה.", c:"tech", n:"״אין לו״ על מכשיר הוא doesn't have, כלומר ״הוא לא מחזיק״. אחרי doesn't בא have, לא has."}
     ]
   }
   ],
@@ -292,7 +293,7 @@ window.UNITS.push({
     {t:"ps", s:"I ___ coffee in the morning.", o:["usually drink","drink usually","am usually drink"], y:"התשובה: usually drink. usually, always, often ו־never נכנסות לפני הפועל. drink usually נשמע זר, ו־am usually drink שגוי כי am לא בא לפני פועל רגיל."},
     {t:"ps", s:"It ___ 50 shekels.", o:["costs","cost","is cost"], y:"התשובה: costs. it מקבל s בפועל: costs. cost בלי s הוא בעבר (זה עלה), ו־is cost שגוי כי is לא בא לפני פועל רגיל."},
     {t:"ps", s:"She ___ English at night.", o:["studies","studys","study"], y:"התשובה: studies. עם she מוסיפים s, וכשהפועל נגמר בעיצור ואחריו y, ה־y הופכת ל־ies: study ← studies. studys לא קיים, ו־study בלי s מתאים ל־I, you, we, they."},
-    {t:"ps", s:"I'm ___ late.", o:["always","always am","am always"], y:"התשובה: always (I'm always late). עם be, המילים של ״כמה פעמים״ באות אחרי be. כאן am כבר בתוך I'm, ולכן always בא אחריו. בשתי האחרות am מופיע פעמיים או במקום הלא נכון."},
+    {t:"ps", s:"I'm ___ late.", o:["always","always am","am always"], y:"התשובה: always, והמשפט המלא הוא I'm always late. עם am, is, are המילים של ״כמה פעמים״ באות אחריהם. ה־am כבר נמצא בתוך I'm, ולכן אסור להוסיף עוד אחד: בשתי האפשרויות האחרות am מופיע פעמיים (I'm always am late, I'm am always late)."},
     {t:"psn", s:"I ___ like coffee.", o:["don't","doesn't","am not"], y:"התשובה: don't. like הוא פועל, ולכן השלילה עם do: I don't like. doesn't מתאים ל־he, she, it, ו־am not בא רק כשאין פועל (I'm not tired)."},
     {t:"psn", s:"She ___ work on Fridays.", o:["doesn't","don't","isn't"], y:"התשובה: doesn't. עם she השלילה של פועל רגיל היא doesn't. don't מתאים ל־I, you, we, they, ו־isn't בא עם be, לא לפני פועל."},
     {t:"psn", s:"He doesn't ___ meat.", o:["eat","eats","eating"], y:"התשובה: eat. אחרי doesn't הפועל חוזר לבסיס, כי ה־s כבר עברה ל־does. eats אחרי doesn't זה s פעמיים, ו־eating לא בא אחרי doesn't."},
@@ -306,7 +307,7 @@ window.UNITS.push({
     {t:"ps", e:"He has two kids.", o:["יש לו שני ילדים","הוא שני ילדים","הוא בן שנתיים"], y:"has הוא have עם he, ו־have פירושו ״יש לי״ (להיות בעל). ״הוא בן שנתיים״ היה He's two, עם be."},
     {t:"ps", e:"The store opens at nine.", o:["החנות נפתחת בתשע (בכל יום)","החנות פתוחה עד תשע","החנות נפתחה בתשע"], y:"הפועל לבד עם it (opens) מתאר שגרה קבועה, משהו שקורה כל יום. ״פתוחה עד תשע״ היה The store is open until nine, ו״נפתחה״ הוא עבר: opened."},
     {t:"psn", e:"She doesn't drink coffee.", o:["היא לא שותה קפה (זה ההרגל שלה)","היא לא שותה קפה ברגע זה","היא לא שתתה קפה"], y:"doesn't עם הפועל מתאר הרגל קבוע: היא פשוט לא שותה קפה. ״ברגע זה״ היה She isn't drinking coffee, ו״לא שתתה״ היה She didn't drink coffee, בעבר."},
-    {t:"psn", e:"It doesn't matter.", o:["זה לא משנה, לא נורא","זה לא עובד","זה לא חומר טוב"], y:"matter כפועל פירושו ״להיות חשוב, לשנות״. It doesn't matter אומרים כשמשהו לא חשוב, או כדי להרגיע: לא נורא. ״זה לא עובד״ הוא It doesn't work."},
+    {t:"psn", e:"It doesn't matter.", o:["זה לא משנה, לא נורא","זה לא עובד","זה לא חומר טוב"], y:"matter כפועל פירושו ״להיות חשוב, לשנות״. It doesn't matter אומרים כשמשהו לא חשוב, או כדי להרגיע: לא נורא. ״זה לא עובד״ הוא It doesn't work. matter כשם של דבר הוא ״חומר״ או ״עניין״, אבל כאן הוא בא אחרי doesn't, ולכן הוא פועל. לכן זה לא ״זה לא חומר טוב״."},
     {t:"psn", e:"I don't mind.", o:["לא אכפת לי, מבחינתי זה בסדר","אני לא זוכר","אני לא מבין"], y:"I don't mind אומרים כשמסכימים בנעימות: מבחינתי זה בסדר. ״אני לא זוכר״ הוא I don't remember, ו״אני לא מבין״ הוא I don't understand."},
     {t:"psn", e:"He never eats meat.", o:["הוא אף פעם לא אוכל בשר","הוא לא אכל בשר היום","הוא אוכל בשר לפעמים"], y:"never פירושו ״אף פעם לא״, והוא כבר שלילי, ולכן הפועל עם s (eats) בלי doesn't. ״לא אכל היום״ היה He didn't eat meat today, ו״לפעמים״ היה He sometimes eats meat."}
   ],

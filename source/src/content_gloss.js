@@ -7,8 +7,11 @@ window.GLOSS_MORE = {
 
   svo: ["סדר המילים: מי + פעולה + מה","באנגלית הסדר קבוע: קודם מי עושה, אחר כך הפעולה, ואז מה או את מי: I like coffee. She needs help. We live in Haifa. בעברית אפשר לשחק עם הסדר (קפה אני אוהב), ובאנגלית כמעט אף פעם. גם כשאין ״מי״ בעברית (״אוהב קפה״), באנגלית חייבים אותו."],
   adjn: ["תיאור לפני השם","באנגלית התיאור בא לפני השם, הפוך מעברית: a big house (בית גדול), a new phone. התיאור לא משתנה ברבים: two big houses, ולא two bigs houses."],
+  words3: ["פועל, שם, תיאור","שלושת סוגי המילים שחוזרים בכל הסבר. פועל: מה עושים (drink, work, know). שם: אדם, מקום או דבר (teacher, Haifa, coffee). תיאור: איך משהו (big, tired, expensive). הבחירה בין do לבין be תלויה בזה: לפני פועל do (Do you work?), לפני שם או תיאור be (Are you tired?)."],
+  vowel: ["צליל של תנועה, צליל של עיצור","תנועה היא צליל שהפה פתוח בו, כמו בתחילת המילים apple, egg, idea, old, umbrella. עיצור הוא צליל שהפה עוצר בו את האוויר, כמו בתחילת car, book, teacher. הולכים לפי מה ששומעים ולא לפי האות: hour מתחילה בתנועה (ה־h לא נשמעת), ו־university מתחילה בעיצור (״יוּ״)."],
   aan: ["a או an","שתיהן ״אחד״, ובעברית אין להן מילה. a באה לפני צליל של עיצור: a car, a university (נשמע ״יוּ״). an באה לפני צליל של תנועה: an apple, an hour (ה־h לא נשמעת). קובע הצליל, לא האות."],
 
+  prep: ["מילת יחס","מילה קטנה שמחברת דבר לשאר המשפט: in, on, at, to, for, with, from. בעברית חלק מהן הן אות אחת שנדבקת למילה (ב, ל, מ), ובאנגלית הן תמיד מילה נפרדת: in Haifa, to Dana, from work. אין תרגום קבוע, ולכן לומדים אותן יחד עם המילה שלפניהן: wait for, listen to, look at."],
   there: ["there is / there are","״יש״ במובן ״נמצא במקום״: There's a problem. There are two rooms. ״יש לי״ (שלי) הוא I have. לכן There is to me שגוי, ו־I have a park near my house נשמע לא טבעי: There's a park near my house."],
   article: ["the","the הוא ה״ה״ המיידעת: משהו מסוים שגם השומע יודע על מה מדובר (the car outside, the manager). a הוא אחד, לא מסוים (a car). כשמדברים על דברים באופן כללי, ברבים, לא שמים כלום: I like dogs. Coffee is expensive."],
   modal: ["קרון משמעות (can, should, must…)","מילה שבאה לפני הפועל ומוסיפה לו משמעות: יכולת (can), עצה (should), חובה (must), אפשרות (might). יש לה צורה אחת לכל מי שעושה (בלי s), ואחריה בא בסיס בלי to: She can swim. You should rest. בשאלה היא קופצת קדימה: Can you help me?"],
@@ -48,8 +51,8 @@ window.GLOSS_MORE = {
 };
 window.GLOSS_GROUPS = [
   ["מונחי האפליקציה", ["train", "stars", "chunk", "srs", "shadow", "weak"]],
-  [0, ["svo", "adjn", "aan"]],
-  [1, ["be", "aux", "base", "s3", "ps", "short", "freq", "wh", "subjq", "contr", "there", "article", "modal"]],
+  [0, ["words3", "svo", "adjn", "vowel", "aan"]],
+  [1, ["be", "aux", "base", "s3", "ps", "short", "freq", "wh", "subjq", "contr", "prep", "there", "article", "modal"]],
   [2, ["pst", "v2", "cont", "state", "future", "comp", "count", "oblig"]],
   [3, ["v3", "pp", "ppc", "usedto", "cond", "pattern", "passive", "relcl", "connect"]],
   [4, ["modalpast", "cond3", "pastperf", "reported", "indirq", "soften", "signpost"]],

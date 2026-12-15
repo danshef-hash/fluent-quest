@@ -73,18 +73,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"הרגע שלחתי לך את הקובץ", e:"I've just sent you the file.", n:"have + just + V3"},
-      {h:"כבר שילמתי", e:"I've already paid.", n:"have + already + V3"},
-      {h:"הישיבה התחילה הרגע", e:"The meeting has just started.", n:"has עם the meeting"},
-      {h:"איבדתי את המפתחות", e:"I've lost my keys.", n:"חדשות: בלי זמן"},
-      {h:"היא יצאה הרגע", e:"She's just left.", n:"She's = She has"},
-      {h:"מצאתי עבודה חדשה!", e:"I've found a new job!", n:"הכותרת עם have"}
+      {h:"הרגע שלחתי לך את הקובץ", e:"I've just sent you the file.", n:"״הרגע״ הוא just, והוא נכנס בין have לבין הפועל: I've just sent. אחריו הצורה השלישית."},
+      {h:"כבר שילמתי", e:"I've already paid.", n:"already יושבת באותו מקום כמו just: בין have לבין הפועל."},
+      {h:"הישיבה התחילה הרגע", e:"The meeting has just started.", n:"ישיבה היא דבר אחד, ולכן has. בעברית ״הרגע״ בא בסוף, ובאנגלית just באמצע."},
+      {h:"איבדתי את המפתחות", e:"I've lost my keys.", n:"אתה מספר חדשה: המפתחות אינם. לא אמרת מתי, ולכן have."},
+      {h:"היא יצאה הרגע", e:"She's just left.", n:"כאן She's הוא She has, ולא She is. רואים את זה לפי left, הצורה השלישית, שבאה אחריו."},
+      {h:"מצאתי עבודה חדשה!", e:"I've found a new job!", n:"את החדשה עצמה אומרים עם have. אחר כך, כשמספרים פרטים, עוברים לעבר פשוט: I started on Sunday."}
     ],
     pairs: [
-      {a:["I've lost my keys.","איבדתי את המפתחות (ועדיין אין לי)."], b:["I lost my keys yesterday.","איבדתי את המפתחות אתמול (סיפור, עם זמן)."], w:"have: החדשות, והתוצאה עכשיו. עבר פשוט: כשאומרים מתי."},
-      {a:["She's just left.","היא יצאה הרגע."], b:["She left an hour ago.","היא יצאה לפני שעה."], w:"just: הרגע, בלי זמן מדויק. ago: זמן מדויק, ולכן עבר פשוט."},
-      {a:["I've already eaten.","כבר אכלתי."], b:["Have you already eaten?","כבר אכלת?! (הפתעה)"], w:"already בחיוב: כבר. בשאלה: הפתעה, מוקדם ממה שחשבתי."},
-      {a:["He's gone to Paris.","הוא נסע לפריז (והוא שם)."], b:["He's been to Paris.","הוא היה בפריז (וחזר)."], w:"gone: נסע ועדיין שם. been: ביקר וחזר."}
+      {a:["I've lost my keys.","איבדתי את המפתחות (ועדיין אין לי)."], b:["I lost my keys yesterday.","איבדתי את המפתחות אתמול (סיפור, עם זמן)."], w:"I've lost: עכשיו אין לי מפתחות, וזו החדשה. I lost … yesterday: סיפור על אתמול, כי אמרת מתי."},
+      {a:["She's just left.","היא יצאה הרגע."], b:["She left an hour ago.","היא יצאה לפני שעה."], w:"just הוא ״הרגע״, בלי שעה, ולכן בא עם have. an hour ago הוא זמן מדויק, ולכן left לבד, בעבר פשוט."},
+      {a:["I've already eaten.","כבר אכלתי."], b:["Have you already eaten?","כבר אכלת?! (הפתעה)"], w:"במשפט רגיל already הוא ״כבר״. בשאלה הוא מוסיף הפתעה: כל כך מוקדם? לשאלה רגילה משתמשים ב־yet."},
+      {a:["He's gone to Paris.","הוא נסע לפריז (והוא שם)."], b:["He's been to Paris.","הוא היה בפריז (וחזר)."], w:"gone: נסע, ואם תתקשר אליו עכשיו הוא יענה מפריז. been: ביקר שם וכבר חזר."}
     ],
     examples: [
       {e:"I've just sent you the file.", h:"הרגע שלחתי לך את הקובץ.", c:"work"},
@@ -102,7 +102,7 @@ window.UNITS.push({
       {e:"I've broken my phone.", h:"שברתי את הטלפון.", c:"tech"},
       {e:"Prices have gone up again.", h:"המחירים עלו שוב.", c:"daily"},
       {e:"I've just finished the report.", h:"הרגע סיימתי את הדוח.", c:"work"},
-      {e:"Have you already eaten?", h:"כבר אכלת?", c:"food", n:"already בשאלה: הפתעה."},
+      {e:"Have you already eaten?", h:"כבר אכלת?", c:"food", n:"already בשאלה מביע הפתעה: ״כבר אכלת?!״. כששואלים בלי הפתעה, אומרים yet בסוף."},
       {e:"He's just called me.", h:"הוא הרגע התקשר אליי.", c:"friends"},
       {e:"The baby has just fallen asleep.", h:"התינוקת הרגע נרדמה.", c:"home"},
       {e:"I've already told you.", h:"כבר אמרתי לך.", c:"friends"},
@@ -118,7 +118,7 @@ window.UNITS.push({
       {e:"You've already learned a lot.", h:"כבר למדת הרבה.", c:"learn"},
       {e:"The store has just opened.", h:"החנות הרגע נפתחה.", c:"fun"},
       {e:"I've just eaten, thanks.", h:"הרגע אכלתי, תודה.", c:"food"},
-      {e:"The server has gone down.", h:"השרת נפל.", c:"tech", n:"go down = הפסיק לעבוד."}
+      {e:"The server has gone down.", h:"השרת נפל.", c:"tech", n:"go down, על שרת או אתר, הוא ״ליפול״, להפסיק לעבוד. has gone אומר שהוא עדיין לא עובד."}
     ]
   },
   {
@@ -179,18 +179,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"סיימת כבר?", e:"Have you finished yet?", n:"yet בסוף"},
-      {h:"עוד לא", e:"Not yet.", n:"תשובה קצרה"},
-      {h:"עוד לא אכלתי", e:"I haven't eaten yet.", n:"haven't + V3 + yet"},
-      {h:"החבילה כבר הגיעה?", e:"Has the package arrived yet?", n:"Has עם the package"},
-      {h:"הוא עדיין לא ענה", e:"He still hasn't answered.", n:"still לפני hasn't"},
-      {h:"אני עדיין מחכה", e:"I'm still waiting.", n:"still אחרי be"}
+      {h:"סיימת כבר?", e:"Have you finished yet?", n:"yet בסוף השאלה היא ״כבר״: מחכים שזה יקרה. already כאן היה נשמע כמו הפתעה."},
+      {h:"עוד לא", e:"Not yet.", n:"שתי מילים שהן תשובה שלמה. אפשר להוסיף: Not yet, but soon."},
+      {h:"עוד לא אכלתי", e:"I haven't eaten yet.", n:"״עוד לא״ מתחלק לשניים: haven't לפני הפועל, ו־yet בסוף המשפט."},
+      {h:"החבילה כבר הגיעה?", e:"Has the package arrived yet?", n:"חבילה היא דבר אחד, ולכן Has. yet מחכה לסוף השאלה."},
+      {h:"הוא עדיין לא ענה", e:"He still hasn't answered.", n:"still בא לפני hasn't, ומוסיף תחושה של ״זה כבר לוקח יותר מדי זמן״."},
+      {h:"אני עדיין מחכה", e:"I'm still waiting.", n:"כשאין שלילה, still בא אחרי am, is או are: I'm still waiting."}
     ],
     pairs: [
-      {a:["Have you finished yet?","סיימת כבר? (שאלה רגילה)"], b:["Have you already finished?","כבר סיימת?! (הפתעה)"], w:"yet: שאלה רגילה, מצפים שזה יקרה. already בשאלה: מופתעים שזה כבר קרה."},
-      {a:["I haven't paid yet.","עוד לא שילמתי."], b:["I still haven't paid.","עדיין לא שילמתי (ומתחיל להיות מאוחר)."], w:"still haven't מוסיף תסכול או דחיפות."},
-      {a:["I've already called.","כבר התקשרתי."], b:["I haven't called yet.","עוד לא התקשרתי."], w:"already בחיוב, yet בשלילה."},
-      {a:["I'm still waiting.","אני עדיין מחכה."], b:["I'm not waiting anymore.","אני כבר לא מחכה."], w:"still: עדיין. not … anymore: כבר לא."}
+      {a:["Have you finished yet?","סיימת כבר? (שאלה רגילה)"], b:["Have you already finished?","כבר סיימת?! (הפתעה)"], w:"yet: אני רק בודק אם זה כבר קרה. already: אני מופתע שזה קרה כל כך מהר."},
+      {a:["I haven't paid yet.","עוד לא שילמתי."], b:["I still haven't paid.","עדיין לא שילמתי (ומתחיל להיות מאוחר)."], w:"haven't … yet הוא דיווח רגוע: עוד לא, אבל יהיה. still haven't נשמע כמו תלונה: כמה זמן אפשר לחכות?"},
+      {a:["I've already called.","כבר התקשרתי."], b:["I haven't called yet.","עוד לא התקשרתי."], w:"״כבר״ במשפט חיובי הוא already, ובאמצע המשפט. ״עוד לא״ הוא not … yet, ו־yet בסוף."},
+      {a:["I'm still waiting.","אני עדיין מחכה."], b:["I'm not waiting anymore.","אני כבר לא מחכה."], w:"still: זה ממשיך. not … anymore: זה הפסיק. שים לב ש־anymore בא בסוף, ו־still באמצע."}
     ],
     examples: [
       {e:"Have you finished yet?", h:"סיימת כבר?", c:"work"},
@@ -217,7 +217,7 @@ window.UNITS.push({
       {e:"I haven't told anyone yet.", h:"עוד לא סיפרתי לאף אחד.", c:"friends"},
       {e:"Have you tried the new café yet?", h:"ניסית כבר את בית הקפה החדש?", c:"food"},
       {e:"It still doesn't work.", h:"זה עדיין לא עובד.", c:"tech"},
-      {e:"I'm not ready yet.", h:"אני עוד לא מוכן.", c:"daily", n:"yet גם עם be."},
+      {e:"I'm not ready yet.", h:"אני עוד לא מוכן.", c:"daily", n:"yet מתאים גם למשפט עם be, לא רק עם have: ״אני עוד לא מוכן״. גם כאן הוא בסוף."},
       {e:"We still haven't met in person.", h:"עוד לא נפגשנו פנים אל פנים.", c:"friends"},
       {e:"Have you decided yet?", h:"החלטת כבר?", c:"fun"},
       {e:"I still feel tired.", h:"אני עדיין מרגיש עייף.", c:"feel"},
@@ -246,7 +246,7 @@ window.UNITS.push({
     {t:"yet", h:"סיימת כבר?", w:"Did you finish already yet?", o:["Have you finished yet?","Did you finish already yet?","Have you finish yet?"],
      y:"שאלה רגילה של ״כבר?״: Have you + צורה שלישית + yet? already ו־yet לא באים יחד באותו משפט. אחרי have בא finished (צורה שלישית), לא finish."},
     {t:"yet", h:"הוא עדיין לא ענה.", w:"He didn't answer still.", o:["He still hasn't answered.","He didn't answer still.","He hasn't still answered."],
-     y:"still בא לפני haven't או hasn't: He still hasn't answered (עדיין לא, ומתחיל להיות מאוחר). still בסוף המשפט, או בין hasn't לבין הפועל, נשמע לא טבעי."},
+     y:"still בא לפני haven't או hasn't: He still hasn't answered (עדיין לא, ומתחיל להיות מאוחר). still בסוף המשפט, או בין hasn't לבין הפועל, נשמע לא טבעי. He didn't answer still שגוי משתי סיבות: still לא בא בסוף, וכשמדובר ב״עד עכשיו״ צריך hasn't ולא didn't."},
     {t:"yet", h:"עוד לא החלטנו.", w:"We haven't yet decided yet.", o:["We haven't decided yet.","We haven't yet decided yet.","We didn't decided yet."],
      y:"yet פעם אחת, בסוף: We haven't decided yet. פעמיים זו כפילות. ואחרי didn't הפועל חוזר לבסיס (decide), ולכן didn't decided שגוי בכל מקרה."},
     {t:"yet", h:"אני עדיין מחכה.", w:"I'm yet waiting.", o:["I'm still waiting.","I'm yet waiting.","I still wait now."],
@@ -271,7 +271,7 @@ window.UNITS.push({
     {t:"yet", s:"I'm not ready ___.", o:["yet","still","already"], y:"התשובה: yet. ״עוד לא מוכן״: not ו־yet בסוף. still not ready אפשרי, אבל בסדר אחר (I'm still not ready). already לא בא בשלילה."}
   ],
   meaning: [
-    {t:"just", e:"She's just left.", o:["היא יצאה הרגע","היא רק יצאה, לא יותר","היא תצא עוד מעט"], y:"have just + צורה שלישית: קרה הרגע, ממש עכשיו. ״תצא עוד מעט״ הוא She's about to leave, ו־just כאן לא אומר ״רק״."},
+    {t:"just", e:"She's just left.", o:["היא יצאה הרגע","היא רק יצאה, לא יותר","היא תצא עוד מעט"], y:"have just + צורה שלישית: קרה הרגע, ממש עכשיו. ״תצא עוד מעט״ הוא She's about to leave, ו־just כאן לא אומר ״רק״. ״רק יצאה, לא יותר״ היה She only left."},
     {t:"just", e:"I've lost my keys.", o:["איבדתי את המפתחות, ועדיין אין לי אותם","איבדתי את המפתחות פעם, מזמן","אני מאבד מפתחות כל הזמן"], y:"have + צורה שלישית בלי זמן: חדשות, והתוצאה חשובה עכשיו. ״פעם, מזמן״ הוא I lost them years ago, ו״כל הזמן״ הוא I always lose my keys."},
     {t:"just", e:"Have you already eaten?", o:["כבר אכלת?! (מוקדם ממה שחשבתי)","עוד לא אכלת?","אתה אוכל עכשיו?"], y:"already בשאלה מראה הפתעה: כבר?! ״עוד לא אכלת?״ הוא Haven't you eaten yet?, ו״אתה אוכל עכשיו?״ הוא Are you eating?"},
     {t:"just", e:"He's been to Japan.", o:["הוא היה ביפן (וחזר)","הוא נמצא ביפן עכשיו","הוא נוסע ליפן"], y:"been to: ביקר וחזר, ניסיון. ״נמצא שם עכשיו״ הוא He's gone to Japan, ו״נוסע ליפן״ הוא He's going to Japan."},

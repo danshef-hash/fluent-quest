@@ -24,25 +24,25 @@ window.UNITS.push({
     hint: ["יכולת או אפשרות: can ואחריו הפועל בבסיס, בלי to","can לא משתנה: I can, she can (בלי s)","שאלה: Can קופץ קדימה. שלילה: can't. בלי do","בעבר: could / couldn't"],
     dis: ["to","do","cans","is"],
     chunks: [
-      {e:"I can …", h:"אני יכול / יודע ל…"},
-      {e:"I can't …", h:"אני לא יכול / לא יודע ל…"},
-      {e:"Can you …?", h:"אתה יכול / יודע ל…?"},
-      {e:"Yes, I can. / No, I can't.", h:"כן. / לא."},
-      {e:"You can … / You can't …", h:"אפשר … / אסור …"},
-      {e:"I can't wait!", h:"אני לא יכול לחכות! (מחכה בקוצר רוח)"},
-      {e:"I couldn't …", h:"לא הצלחתי … / לא יכולתי …", n:"could = can בעבר."}
+      {e:"I can …", h:"אני יכול / יודע ל…", n:"גם יכולת (I can swim) וגם אפשרות (I can come at six)."},
+      {e:"I can't …", h:"אני לא יכול / לא יודע ל…", n:"ההדגשה בקול היא על can't. כך השומע מבחין בינו לבין can."},
+      {e:"Can you …?", h:"אתה יכול / יודע ל…?", n:"בין חברים זו גם בקשה: Can you help me?"},
+      {e:"Yes, I can. / No, I can't.", h:"כן. / לא.", n:"לא חוזרים על הפועל: לא Yes, I can swim."},
+      {e:"You can … / You can't …", h:"אפשר … / אסור …", n:"you כאן הוא כל אחד, כמו ״אפשר״ ו״אסור״ בעברית."},
+      {e:"I can't wait!", h:"אני לא יכול לחכות! (מחכה בקוצר רוח)", n:"אומרים רק על משהו טוב שמחכים לו."},
+      {e:"I couldn't …", h:"לא הצלחתי … / לא יכולתי …", n:"couldn't הוא העבר של can't: ״לא יכולתי״ או ״לא הצלחתי״. אחריו הפועל בבסיס: I couldn't sleep."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
         "can מתאר יכולת (I can swim: אני יודע לשחות), אפשרות (You can park here: אפשר לחנות פה), ואי־יכולת או איסור (I can't come tonight. You can't smoke here)."
       ]},
       {h:"איך בונים את זה", p:[
-        "§Subject + can / can't + base verb",
-        "can הוא קרון שנשאר אותו דבר לכל מי שעושה: I can, she can, they can. בלי s: She cans שגוי.",
+        "§מי + can / can't + פועל בבסיס",
+        "can הוא קרון, מילה שבאה לפני הפועל, והוא נשאר אותו דבר לכולם: I can, she can, they can. אין לו צורה עם s, ולכן She cans שגוי.",
         "אחריו הפועל בבסיס, בלי to: I can swim, ולא I can to swim."
       ]},
       {h:"שאלה ושלילה: can עושה הכול לבד", p:[
-        "can הוא קרון, ולכן הוא קופץ קדימה בשאלה (Can you swim?) ומקבל not בשלילה (cannot, בדיבור can't).",
+        "ב־can לא צריך את do. הוא עושה את שתי העבודות לבד: בשאלה הוא עובר קדימה (You can swim ← Can you swim?), ובשלילה הוא מקבל not (can't). הצורה המלאה cannot נכתבת במילה אחת.",
         "בלי do: Do you can? ו־I don't can שגויים.",
         "תשובה קצרה: Yes, I can. No, I can't. Yes, she can."
       ]},
@@ -70,18 +70,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אני יודע לשחות", e:"I can swim.", n:"לא I know to swim"},
-      {h:"אני לא יכול לבוא", e:"I can't come.", n:"can't + בסיס"},
-      {h:"אתה יודע לנהוג?", e:"Can you drive?", n:"Can קפץ קדימה"},
-      {h:"אפשר לחנות פה", e:"You can park here.", n:"״אפשר״ = you can"},
-      {h:"לא הצלחתי לישון", e:"I couldn't sleep.", n:"could = can בעבר"},
-      {h:"אני לא מוצא את המפתחות", e:"I can't find my keys.", n:"״לא מוצא״ = can't find"}
+      {h:"אני יודע לשחות", e:"I can swim.", n:"״יודע ל…״ במובן של יכולת הוא can. know הוא לדעת מידע: I know the answer."},
+      {h:"אני לא יכול לבוא", e:"I can't come.", n:"אחרי can't הפועל כמו במילון, בלי to: come. ה־ל׳ של ״לבוא״ לא מתורגמת."},
+      {h:"אתה יודע לנהוג?", e:"Can you drive?", n:"Can עובר לפני you, בלי do. כאן הוא שואל על יכולת: אתה יודע לנהוג?"},
+      {h:"אפשר לחנות פה", e:"You can park here.", n:"ב״אפשר״ לא אומרים מי. באנגלית חייבים, ולכן אומרים you במובן של ״כל אחד״."},
+      {h:"לא הצלחתי לישון", e:"I couldn't sleep.", n:"בעבר can הופך ל־could. ״לא הצלחתי״ ברגע מסוים הוא כמעט תמיד I couldn't."},
+      {h:"אני לא מוצא את המפתחות", e:"I can't find my keys.", n:"״לא מוצא״, ״לא רואה״, ״לא שומע״ הם באנגלית ״לא יכול למצוא, לראות, לשמוע״: can't find, can't see, can't hear."}
     ],
     pairs: [
-      {a:["I can swim.","אני יודע לשחות."], b:["I'm swimming.","אני שוחה (עכשיו)."], w:"can מתאר יכולת. be + ing מתאר מה שקורה ברגע הזה."},
-      {a:["I can't come.","אני לא יכול לבוא."], b:["I don't want to come.","אני לא רוצה לבוא."], w:"can't אומר שמשהו מונע ממך. don't want אומר שאתה לא רוצה. can't נשמע עדין יותר."},
-      {a:["I could swim at five.","ידעתי לשחות בגיל חמש."], b:["I can swim.","אני יודע לשחות."], w:"could הוא can בעבר: יכולת שהייתה אז."},
-      {a:["You can't park here.","אסור לחנות פה."], b:["You don't have to park here.","אתה לא חייב לחנות פה."], w:"can't = אסור. don't have to = אין חובה, אבל מותר."}
+      {a:["I can swim.","אני יודע לשחות."], b:["I'm swimming.","אני שוחה (עכשיו)."], w:"can מספר מה אתה יודע לעשות, גם כשאתה יושב בבית. I'm swimming אומר שאתה במים עכשיו."},
+      {a:["I can't come.","אני לא יכול לבוא."], b:["I don't want to come.","אני לא רוצה לבוא."], w:"can't אומר שמשהו מונע ממך. I don't want to אומר שפשוט לא בא לך. כדי לסרב להזמנה, can't עדין הרבה יותר."},
+      {a:["I could swim at five.","ידעתי לשחות בגיל חמש."], b:["I can swim.","אני יודע לשחות."], w:"could הוא can בעבר: מה שידעת לעשות אז. כדי לומר מה אתה יודע היום, חוזרים ל־can."},
+      {a:["You can't park here.","אסור לחנות פה."], b:["You don't have to park here.","אתה לא חייב לחנות פה."], w:"אלה כמעט הפכים. can't סוגר את האפשרות: אסור. don't have to משאיר אותה פתוחה: לא חייבים, אבל אפשר."}
     ],
     examples: [
       {e:"I can swim.", h:"אני יודע לשחות.", c:"fun"},
@@ -89,10 +89,10 @@ window.UNITS.push({
       {e:"Can you drive?", h:"אתה יודע לנהוג?", c:"travel"},
       {e:"She can speak three languages.", h:"היא יודעת לדבר שלוש שפות.", c:"learn"},
       {e:"We can meet on Sunday.", h:"אנחנו יכולים להיפגש ביום ראשון.", c:"friends"},
-      {e:"You can park here.", h:"אפשר לחנות פה.", c:"travel", n:"״אפשר״ = you can."},
-      {e:"You can't smoke here.", h:"אסור לעשן פה.", c:"daily", n:"can't גם ״אסור״."},
+      {e:"You can park here.", h:"אפשר לחנות פה.", c:"travel", n:"ל״אפשר״ אין מילה אחת באנגלית. אומרים You can, ו־you הוא כל אדם, לא רק מי שמולך."},
+      {e:"You can't smoke here.", h:"אסור לעשן פה.", c:"daily", n:"can't הוא לא רק ״לא יכול״ אלא גם ״אסור״. כאן מדובר בכלל של המקום."},
       {e:"I can't find my keys.", h:"אני לא מוצא את המפתחות שלי.", c:"daily"},
-      {e:"Can you hear me?", h:"אתה שומע אותי?", c:"tech", n:"בשיחות וידאו: Can you hear me?"},
+      {e:"Can you hear me?", h:"אתה שומע אותי?", c:"tech", n:"בעברית ״שומעים אותי?״. באנגלית מוסיפים Can. זו השאלה הקבועה בתחילת שיחת וידאו."},
       {e:"I can't hear you.", h:"אני לא שומע אותך.", c:"tech"},
       {e:"He can't cook at all.", h:"הוא בכלל לא יודע לבשל.", c:"food"},
       {e:"Yes, I can.", h:"כן. (תשובה ל־Can you…?)", c:"daily"},
@@ -104,15 +104,15 @@ window.UNITS.push({
       {e:"I can't understand his accent.", h:"אני לא מבין את המבטא שלו.", c:"learn"},
       {e:"Kids can be very funny.", h:"ילדים יכולים להיות מצחיקים מאוד.", c:"home"},
       {e:"The app can translate in real time.", h:"האפליקציה יודעת לתרגם בזמן אמת.", c:"tech"},
-      {e:"I could swim when I was five.", h:"ידעתי לשחות כשהייתי בן חמש.", c:"fun", n:"could = can בעבר."},
+      {e:"I could swim when I was five.", h:"ידעתי לשחות כשהייתי בן חמש.", c:"fun", n:"could הוא העבר של can: ״ידעתי״ או ״יכולתי״. גם אחריו הפועל בבסיס: swim."},
       {e:"I couldn't sleep last night.", h:"לא הצלחתי לישון אתמול בלילה.", c:"feel"},
       {e:"We couldn't find a parking spot.", h:"לא מצאנו חניה.", c:"travel"},
-      {e:"Where can I buy a SIM card?", h:"איפה אפשר לקנות כרטיס סים?", c:"travel", n:"״איפה אפשר…?״ = Where can I…?"},
+      {e:"Where can I buy a SIM card?", h:"איפה אפשר לקנות כרטיס סים?", c:"travel", n:"״איפה אפשר…?״ הוא Where can I…?, כי באנגלית חייבים לומר מי עושה."},
       {e:"What can I do?", h:"מה אני יכול לעשות?", c:"feel"},
       {e:"How can I help?", h:"איך אני יכול לעזור?", c:"work"},
       {e:"I can't eat that. It's not kosher.", h:"אני לא יכול לאכול את זה. זה לא כשר.", c:"food"},
       {e:"You can do it!", h:"אתה יכול!", c:"feel"},
-      {e:"It can get very hot here in summer.", h:"בקיץ יכול להיות פה חם מאוד.", c:"daily", n:"can = יכול לקרות לפעמים."},
+      {e:"It can get very hot here in summer.", h:"בקיץ יכול להיות פה חם מאוד.", c:"daily", n:"can אומר כאן ״לפעמים זה קורה״: לא חם תמיד, אבל יכול להיות חם מאוד."},
       {e:"I can't believe it!", h:"אני לא מאמין!", c:"feel"},
       {e:"Can she come with us?", h:"היא יכולה לבוא איתנו?", c:"friends"}
     ]
@@ -126,22 +126,22 @@ window.UNITS.push({
     hint: ["מבקש רשות לעצמך? Can I…? (אפשר ש…)","מבקש משהו? Can I have…, please?","מבקש ממישהו לעשות משהו? Could you…, please? (could מנומס יותר)"],
     dis: ["to","do","possible","give"],
     chunks: [
-      {e:"Can I …?", h:"אפשר …? / מותר לי …?"},
-      {e:"Can I have …, please?", h:"אפשר לקבל …, בבקשה?"},
-      {e:"Could you …, please?", h:"תוכל …, בבקשה?"},
-      {e:"Could you say that again?", h:"תוכל לחזור על זה?"},
-      {e:"Could you speak more slowly, please?", h:"אפשר לדבר לאט יותר, בבקשה?"},
+      {e:"Can I …?", h:"אפשר …? / מותר לי …?", n:"אתה זה שיעשה: Can I sit here? Can I open the window?"},
+      {e:"Can I have …, please?", h:"אפשר לקבל …, בבקשה?", n:"״לקבל״ = have. מתאים לבית קפה, למסעדה ולחנות."},
+      {e:"Could you …, please?", h:"תוכל …, בבקשה?", n:"האדם השני יעשה: Could you help me, please?"},
+      {e:"Could you say that again?", h:"תוכל לחזור על זה?", n:"המשפט שיציל אותך כשלא הבנת. שמור אותו מוכן."},
+      {e:"Could you speak more slowly, please?", h:"אפשר לדבר לאט יותר, בבקשה?", n:"אפשר לצרף הסבר: I'm learning English."},
       {e:"Can I ask you something?", h:"אפשר לשאול אותך משהו?"},
-      {e:"Sure. / Of course. / Sorry, you can't.", h:"בטח. / כמובן. / סליחה, אי אפשר."}
+      {e:"Sure. / Of course. / Sorry, you can't.", h:"בטח. / כמובן. / סליחה, אי אפשר.", n:"לא עונים Yes, I could. התשובה הטבעית היא Sure."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
         "can ו־could משמשים גם לבקש: רשות לעצמך (Can I sit here? אפשר לשבת פה?), דבר שאתה רוצה (Can I have a coffee, please?), ועזרה ממישהו (Could you help me?)."
       ]},
       {h:"איך בונים את זה", p:[
-        "§Can I + base verb …?",
-        "§Can / Could you + base verb …, please?",
-        "Can I…? כשאתה זה שיעשה. Can you…? או Could you…? כשהשני יעשה."
+        "§Can + I + פועל בבסיס?",
+        "§Can / Could + you + פועל בבסיס, please?",
+        "בחר לפי מי שיעשה את הפעולה. אתה תעשה אותה (לשבת, לשאול, לקחת)? Can I…? האדם השני יעשה אותה (לעזור, לחזור, לפתוח)? Can you…? או Could you…?"
       ]},
       {h:"could: יותר מנומס", p:[
         "Could you…? נשמע רך ומנומס יותר מ־Can you…?. עם זרים, בעבודה ובשירות: could. עם חברים: can מספיק.",
@@ -150,7 +150,7 @@ window.UNITS.push({
       ]},
       {h:"״אפשר לקבל…?״", p:[
         "בבית קפה, במסעדה ובחנות: Can I have a coffee, please? או Could I have…?. באמריקאית שומעים הרבה גם Can I get…?.",
-        "I want a coffee נשמע חד, ו־Give me a coffee נשמע כמו פקודה, גם אם זו לא הכוונה."
+        "I want a coffee נשמע חד, ו־Give me a coffee נשמע כמו פקודה, גם אם לא התכוונת לכך. ההבדל בין מנומס לגס הוא כאן רק במילים, לא בטון."
       ]},
       {h:"תשובות", p:[
         "כן: Sure. Of course. No problem. Go ahead (בבקשה, תעשה).",
@@ -168,18 +168,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אפשר לשבת פה?", e:"Can I sit here?", n:"Can I…?"},
-      {h:"אפשר לקבל קפה?", e:"Can I have a coffee, please?", n:"לא Give me"},
-      {h:"תוכל לעזור לי?", e:"Could you help me?", n:"could מנומס"},
-      {h:"תוכל לחזור על זה?", e:"Could you say that again?", n:"say that again"},
-      {h:"אפשר לדבר לאט יותר?", e:"Could you speak more slowly, please?", n:"slowly"},
-      {h:"אפשר לשאול משהו?", e:"Can I ask you something?", n:"ask you something"}
+      {h:"אפשר לשבת פה?", e:"Can I sit here?", n:"״אפשר…?״ כשאתה זה שיעשה הוא Can I…? חייבים להגיד I."},
+      {h:"אפשר לקבל קפה?", e:"Can I have a coffee, please?", n:"״לקבל״ כאן הוא have. please בסוף הוא חלק מהבקשה, ובלעדיו היא נשמעת קצרה מדי."},
+      {h:"תוכל לעזור לי?", e:"Could you help me?", n:"״תוכל״ מנומס הוא Could you. זה לא עבר, אלא צורה רכה של can."},
+      {h:"תוכל לחזור על זה?", e:"Could you say that again?", n:"say צריך לדעת מה לומר: that (את זה). again (שוב) בא בסוף."},
+      {h:"אפשר לדבר לאט יותר?", e:"Could you speak more slowly, please?", n:"slowly (לאט) מתאר איך מדברים. ״לאט יותר״ הוא more slowly."},
+      {h:"אפשר לשאול משהו?", e:"Can I ask you something?", n:"הסדר: ask, אחר כך את מי (you), ואחר כך מה (something). בלי to לפני you."}
     ],
     pairs: [
-      {a:["Can I help you?","אני יכול לעזור לך? (הצעה)"], b:["Can you help me?","אתה יכול לעזור לי? (בקשה)"], w:"Can I מציע לעשות משהו בשביל השני. Can you מבקש מהשני."},
-      {a:["Can you open the door?","אתה יכול לפתוח את הדלת?"], b:["Could you open the door?","תוכל לפתוח את הדלת, בבקשה?"], w:"אותה בקשה. could נשמע מנומס ורך יותר."},
-      {a:["Can I have a coffee, please?","אפשר לקבל קפה, בבקשה?"], b:["I want a coffee.","אני רוצה קפה."], w:"שתיהן מובנות. Can I have נשמע מנומס, ו־I want נשמע חד מול מלצר."},
-      {a:["Could you open the window?","תוכל לפתוח את החלון? (בקשה, עכשיו)"], b:["Could you swim as a kid?","ידעת לשחות בתור ילד? (יכולת בעבר)"], w:"could בבקשה הוא נימוס, לא עבר. could בשאלה על ילדות הוא can בעבר."}
+      {a:["Can I help you?","אני יכול לעזור לך? (הצעה)"], b:["Can you help me?","אתה יכול לעזור לי? (בקשה)"], w:"I ו־you מחליפים תפקידים. Can I: אני עושה בשבילך. Can you: אתה עושה בשבילי."},
+      {a:["Can you open the door?","אתה יכול לפתוח את הדלת?"], b:["Could you open the door?","תוכל לפתוח את הדלת, בבקשה?"], w:"שתיהן נכונות. Can מתאים לחברים ולמשפחה. Could בטוח יותר עם זרים, בעבודה ובשירות."},
+      {a:["Can I have a coffee, please?","אפשר לקבל קפה, בבקשה?"], b:["I want a coffee.","אני רוצה קפה."], w:"המלצר יבין את שתיהן. Can I have נשמע כמו בקשה, ו־I want נשמע כמו דרישה."},
+      {a:["Could you open the window?","תוכל לפתוח את החלון? (בקשה, עכשיו)"], b:["Could you swim as a kid?","ידעת לשחות בתור ילד? (יכולת בעבר)"], w:"אותה מילה בשני תפקידים. כשמבקשים ממישהו משהו, could הוא נימוס. כששואלים על הילדות, הוא העבר של can."}
     ],
     examples: [
       {e:"Can I sit here?", h:"אפשר לשבת פה?", c:"travel"},
@@ -192,14 +192,14 @@ window.UNITS.push({
       {e:"Could you send me the file?", h:"תוכל לשלוח לי את הקובץ?", c:"work"},
       {e:"Can I use your phone?", h:"אפשר להשתמש בטלפון שלך?", c:"tech"},
       {e:"Could you open the window, please?", h:"תוכל לפתוח את החלון, בבקשה?", c:"home"},
-      {e:"Can I get the check, please?", h:"אפשר לקבל את החשבון, בבקשה?", c:"food", n:"check = חשבון במסעדה (אמריקאית)."},
+      {e:"Can I get the check, please?", h:"אפשר לקבל את החשבון, בבקשה?", c:"food", n:"check הוא החשבון במסעדה באנגלית אמריקאית. בבריטניה אומרים bill."},
       {e:"Can you show me how it works?", h:"אתה יכול להראות לי איך זה עובד?", c:"tech"},
       {e:"Could you spell that, please?", h:"תוכל לאיית את זה, בבקשה?", c:"learn"},
       {e:"Can I come in?", h:"אפשר להיכנס?", c:"work"},
       {e:"Could I leave a bit early today?", h:"אפשר שאצא קצת מוקדם היום?", c:"work"},
       {e:"Can you take a photo of us?", h:"אתה יכול לצלם אותנו?", c:"travel"},
       {e:"Could you tell me the way to the station?", h:"תוכל להגיד לי איך מגיעים לתחנה?", c:"travel"},
-      {e:"Can I try this on?", h:"אפשר למדוד את זה?", c:"fun", n:"בחנות בגדים."},
+      {e:"Can I try this on?", h:"אפשר למדוד את זה?", c:"fun", n:"try on הוא למדוד בגד. it בא באמצע, בין try ל־on."},
       {e:"Can you call me back later?", h:"אתה יכול לחזור אליי אחר כך?", c:"friends"},
       {e:"Sure, no problem.", h:"בטח, אין בעיה.", c:"daily"},
       {e:"Sorry, you can't park here.", h:"סליחה, אסור לחנות פה.", c:"travel"},
@@ -210,9 +210,9 @@ window.UNITS.push({
       {e:"Could you wait a minute?", h:"תוכל לחכות רגע?", c:"daily"},
       {e:"Can we sit outside?", h:"אפשר לשבת בחוץ?", c:"food"},
       {e:"Could you explain that again?", h:"תוכל להסביר את זה שוב?", c:"learn"},
-      {e:"Can I help you?", h:"אפשר לעזור לך?", c:"fun", n:"מוכר בחנות: הצעה."},
+      {e:"Can I help you?", h:"אפשר לעזור לך?", c:"fun", n:"זו הצעה לעזור, והיא הפתיחה הקבועה של מוכרים. אפשר לענות I'm just looking, thanks."},
       {e:"Could you keep an eye on my bag?", h:"תוכל לשים עין על התיק שלי?", c:"travel"},
-      {e:"Of course. Go ahead.", h:"כמובן. בבקשה.", c:"daily", n:"Go ahead = בבקשה, תעשה."}
+      {e:"Of course. Go ahead.", h:"כמובן. בבקשה.", c:"daily", n:"Go ahead פירושו ״בבקשה, תעשה את זה״. ככה נותנים רשות."}
     ]
   }
   ],
@@ -244,29 +244,29 @@ window.UNITS.push({
   ],
   choose: [
     {t:"can", s:"I ___ swim.", o:["can","cans","can to"], y:"התשובה: can. can לא משתנה ובא בלי to: I can swim. cans לא קיים, ו־can to שגוי. can הוא קרון, ולכן הוא לא מקבל s ולא to."},
-    {t:"can", s:"She can ___ three languages.", o:["speak","speaks","to speak"], y:"התשובה: speak. אחרי can הפועל בבסיס: בלי s ובלי to. can כבר עושה את העבודה של ״יכול״, והפועל אחריו פשוט כמו במילון: She can speak."},
+    {t:"can", s:"She can ___ three languages.", o:["speak","speaks","to speak"], y:"התשובה: speak. אחרי can הפועל תמיד כמו במילון. speaks עם s שגוי גם עם she, כי אחרי can אף פעם אין s. to speak שגוי כי ה־ל׳ של ״יכולה לדבר״ לא מתורגמת. She can speak."},
     {t:"can", s:"___ you drive?", o:["Can","Do","Are"], y:"התשובה: Can. שאלה על יכולת: can קופץ קדימה. Do לא בא עם can, ו־Are לא בא לפני פועל רגיל. התשובה הקצרה תהיה Yes, I can."},
     {t:"can", s:"I ___ come tonight, sorry.", o:["can't","don't can","no can"], y:"התשובה: can't. השלילה של can היא can't (cannot). don't can ו־no can שגויים. בדיבור can't מודגש, וכך השומע מבחין בינו לבין can."},
     {t:"can", s:"I ___ sleep last night.", o:["couldn't","can't","didn't can"], y:"התשובה: couldn't. last night מסמן עבר, והעבר של can הוא could. can't הוא הווה, ו־didn't can שגוי."},
     {t:"can", s:"Can you hear me? Yes, I ___.", o:["can","do","am"], y:"התשובה: can. על שאלה עם can עונים עם can: Yes, I can. do ו־am שייכים לשאלות אחרות. לא חוזרים על הפועל: לא Yes, I can hear."},
     {t:"can", s:"You ___ smoke here. It's not allowed.", o:["can't","don't","aren't"], y:"התשובה: can't. ״אסור״ באנגלית יומיומית: you can't. don't smoke היא הוראה (״אל תעשן״), אבל כאן מתארים חוק. aren't לא בא לפני פועל."},
     {t:"canr", s:"___ I sit here?", o:["Can","Do","Am"], y:"התשובה: Can. בקשת רשות: Can I…? Do I sit שואל על הרגל, ו־Am I sit שגוי. Can I…? היא הדרך הרגילה לבקש רשות לעצמך."},
-    {t:"canr", s:"Could you ___ me, please?", o:["help","helping","to help"], y:"התשובה: help. אחרי could הפועל בבסיס, בלי to ובלי ing. could כאן הוא נימוס ולא עבר, והפועל אחריו בבסיס כמו אחרי can."},
-    {t:"canr", s:"Can I ___ a coffee, please?", o:["have","to have","having"], y:"התשובה: have. ״אפשר לקבל…?״ = Can I have…? אחרי can הפועל בבסיס, בלי to ובלי ing. Can I have…? מנומס הרבה יותר מ־Give me…."},
+    {t:"canr", s:"Could you ___ me, please?", o:["help","helping","to help"], y:"התשובה: help. אחרי could הפועל כמו במילון: בלי to ובלי ing, ולכן helping ו־to help שגויים. could כאן הוא נימוס ולא עבר: ״תוכל לעזור לי, בבקשה?״."},
+    {t:"canr", s:"Can I ___ a coffee, please?", o:["have","to have","having"], y:"התשובה: have. ״אפשר לקבל…?״ = Can I have…? אחרי can הפועל כמו במילון, ולכן to have ו־having שגויים. Can I have מנומס הרבה יותר מ־Give me."},
     {t:"canr", s:"___ you say that again?", o:["Could","Do","Are"], y:"התשובה: Could. בקשה מנומסת: Could you…? Do you say שואל על הרגל, ו־Are you say שגוי. Could you…? מתאים לזרים, בעבודה ובשירות."},
     {t:"canr", s:"Can you speak more ___, please?", o:["slowly","slowing","slows"], y:"התשובה: slowly. כשמתארים איך עושים משהו (מדברים לאט), משתמשים ב־slowly. slowing ו־slows הם צורות של פועל, ולא מתאימים כאן."},
     {t:"canr", s:"Could you open the window? ___!", o:["Sure","Yes, I could","You're welcome"], y:"התשובה: Sure. על בקשה עונים Sure או Of course. Yes, I could נשמע מוזר, כי could כאן הוא נימוס ולא שאלה על יכולת. You're welcome עונים על תודה."},
-    {t:"canr", s:"___ I have the check, please?", o:["Can","Do","Will"], y:"התשובה: Can. ״אפשר לקבל את החשבון?״ = Can I have the check? (או Could I). Do ו־Will לא יוצרים בקשה כזו."}
+    {t:"canr", s:"___ I have the check, please?", o:["Can","Do","Will"], y:"התשובה: Can. ״אפשר לקבל את החשבון?״ = Can I have the check? (או Could I). Do I have the check? פירושו ״החשבון אצלי?״, ו־Will I have the check? שואל מה יקרה בעתיד. שתיהן לא בקשות."}
   ],
   meaning: [
     {t:"can", e:"I can't wait!", o:["אני מחכה בקוצר רוח, מתרגש","אני לא יכול לחכות יותר, אני הולך","אסור לי לחכות"], y:"I can't wait! אומרים כשמתרגשים ממשהו שיקרה: ״אני לא יכול לחכות!״. זה לא אומר שהולכים. ״אני לא מחכה יותר״ הוא I'm not waiting anymore."},
-    {t:"can", e:"You can't park here.", o:["אסור לחנות פה","אתה לא יודע לחנות","אין מקום פנוי"], y:"You can't + פועל הוא הדרך היומיומית לומר ״אסור״. ״אין מקום״ הוא There's no space. בשלטים כתוב No parking, ובדיבור אומרים You can't park here."},
-    {t:"can", e:"I can't believe it!", o:["אני לא מאמין! (הפתעה)","אסור לי להאמין","אני לא יודע"], y:"I can't believe it! מביע הפתעה גדולה, טובה או רעה. זה לא באמת ״לא מאמין״. אומרים את זה גם על חדשות טובות: I got the job! I can't believe it!"},
-    {t:"can", e:"It can get cold at night.", o:["לפעמים קר בלילה","חייב להיות קר בלילה","יהיה קר הלילה"], y:"can כאן מתאר משהו שיכול לקרות לפעמים. ״יהיה קר הלילה״ הוא It will be cold tonight. can כזה מתאר משהו אפשרי, שקורה מדי פעם."},
-    {t:"canr", e:"Could you say that again?", o:["תוכל לחזור על זה?","יכולת להגיד את זה קודם","תגיד משהו אחר"], y:"Could you…? היא בקשה מנומסת, ו־say that again פירושו ״תחזור על זה״. could כאן לא אומר עבר. התשובה המסכימה: Sure."},
+    {t:"can", e:"You can't park here.", o:["אסור לחנות פה","אתה לא יודע לחנות","אין מקום פנוי"], y:"You can't + פועל היא הדרך היומיומית לומר ״אסור״. ״אתה לא יודע לחנות״ היה You don't know how to park. ״אין מקום פנוי״ הוא There's no space. בשלטים כתוב No parking, ובדיבור אומרים You can't park here."},
+    {t:"can", e:"I can't believe it!", o:["אני לא מאמין! (הפתעה)","אסור לי להאמין","אני לא יודע"], y:"I can't believe it! מביע הפתעה גדולה, טובה או רעה, ולא חוסר אמון אמיתי: I got the job! I can't believe it! ״אסור לי להאמין״ לא מתאים, כי can't כאן הוא ״לא מצליח״ ולא ״אסור״. ״אני לא יודע״ הוא I don't know."},
+    {t:"can", e:"It can get cold at night.", o:["לפעמים קר בלילה","חייב להיות קר בלילה","יהיה קר הלילה"], y:"can כאן מתאר משהו שקורה לפעמים: לא כל לילה קר, אבל זה אפשרי. ״חייב להיות קר״ היה It must be cold, ו״יהיה קר הלילה״ הוא It will be cold tonight."},
+    {t:"canr", e:"Could you say that again?", o:["תוכל לחזור על זה?","יכולת להגיד את זה קודם","תגיד משהו אחר"], y:"Could you…? היא בקשה מנומסת, ו־say that again פירושו ״להגיד את זה שוב״. could כאן לא אומר עבר, ולכן זה לא ״יכולת להגיד קודם״. ״תגיד משהו אחר״ היה Say something else."},
     {t:"canr", e:"Can I help you?", o:["אני יכול לעזור לך? (הצעה)","אתה יכול לעזור לי?","אתה צריך לעזור"], y:"Can I help you? היא הצעה: ״אפשר לעזור לך?״, כמו שמוכר שואל. ״אתה יכול לעזור לי?״ הוא Can you help me?"},
-    {t:"canr", e:"Can I get the check?", o:["אפשר לקבל את החשבון?","אפשר לבדוק?","אפשר לקבל צ'ק?"], y:"check במסעדה אמריקאית הוא החשבון. Can I get…? = אפשר לקבל…?. בבריטניה אומרים the bill. הבקשה עצמה מנומסת: Can I get the check, please?"},
-    {t:"canr", e:"Go ahead.", o:["בבקשה, תעשה (רשות)","תתקדם קדימה","לך מפה"], y:"Go ahead היא תשובה שנותנת רשות: ״בבקשה, תעשה״. למשל: Can I sit here? Go ahead. זו הסכמה נעימה, לא פקודה."}
+    {t:"canr", e:"Can I get the check?", o:["אפשר לקבל את החשבון?","אפשר לבדוק?","אפשר לקבל צ'ק?"], y:"check במסעדה אמריקאית הוא החשבון, ו־Can I get…? = אפשר לקבל…? ״אפשר לבדוק?״ היה Can I check?, כי שם check הוא פועל. צ'ק של בנק נקרא גם הוא check, אבל במסעדה תמיד מתכוונים לחשבון. בבריטניה אומרים the bill."},
+    {t:"canr", e:"Go ahead.", o:["בבקשה, תעשה (רשות)","תתקדם קדימה","לך מפה"], y:"Go ahead היא תשובה שנותנת רשות, כמו ״בבקשה״ בעברית: Can I sit here? Go ahead. תרגום מילה במילה מטעה כאן: זה לא ״תתקדם קדימה״ (Move forward), ובוודאי לא ״לך מפה״ (Go away)."}
   ],
   scene: {
     who: "Linda · your new manager",

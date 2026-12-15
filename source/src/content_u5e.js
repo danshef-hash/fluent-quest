@@ -67,12 +67,12 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"זו שאלה מצוינת", e:"That's a great question.", n:"מרוויחים רגע"},
-      {h:"אם הבנתי נכון, אתה שואל אם זה בטוח", e:"If I understand correctly, you're asking whether it's safe.", n:"סדר רגיל אחרי whether"},
-      {h:"אין לי את המספרים המדויקים, אבל אחזור אליך", e:"I don't have the exact figures with me, but I'll get back to you.", n:"get back to you"},
-      {h:"למען האמת, אנחנו עוד לא יודעים", e:"To be honest, we don't know yet.", n:"כנות"},
-      {h:"זה עונה על השאלה שלך?", e:"Does that answer your question?", n:"סוגרים"},
-      {h:"תוכל להרחיב קצת?", e:"Could you say a bit more about that?", n:"מבקשים הבהרה"}
+      {h:"זו שאלה מצוינת", e:"That's a great question.", n:"המחמאה קצרה, והיא קונה לך שתיים או שלוש שניות לחשוב. אל תגיד אותה על כל שאלה."},
+      {h:"אם הבנתי נכון, אתה שואל אם זה בטוח", e:"If I understand correctly, you're asking whether it's safe.", n:"אחרי whether (״אם״) הסדר רגיל: it's safe, ולא is it safe. כך גם מוודאים שהבנת, וגם מרוויחים זמן."},
+      {h:"אין לי את המספרים המדויקים, אבל אחזור אליך", e:"I don't have the exact figures with me, but I'll get back to you.", n:"get back to you הוא ״אחזור אליך״ עם תשובה. return to you היה חזרה פיזית."},
+      {h:"למען האמת, אנחנו עוד לא יודעים", e:"To be honest, we don't know yet.", n:"To be honest מכין את השומע לאמת פחות נעימה. עדיף על המצאה של תשובה."},
+      {h:"זה עונה על השאלה שלך?", e:"Does that answer your question?", n:"Does, כי that הוא אחד. answer בלי to: answer your question."},
+      {h:"תוכל להרחיב קצת?", e:"Could you say a bit more about that?", n:"say more about הוא ״להרחיב על״. a bit מרכך, וזה נשמע כמו סקרנות ולא כמו ביקורת."}
     ],
     pairs: [
       {a:["I will return to you.","(נשמע כמו חזרה פיזית)"], b:["I'll get back to you.","אחזור אליך (עם תשובה)."], w:"get back to you הוא הביטוי הקבוע לחזרה עם תשובה. return מדבר על מקום."},
@@ -166,12 +166,12 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"זה חשש הוגן", e:"That's a fair concern.", n:"מכירים"},
-      {h:"מה שאני יכול לומר זה שזה עובד", e:"What I can tell you is that it works.", n:"tell, לא say"},
-      {h:"תן לי לשים את זה בהקשר", e:"Let me put that in context.", n:"put in context"},
-      {h:"השאלה האמיתית היא כמה זמן זה חוסך", e:"The real question is how much time it saves.", n:"סדר רגיל"},
-      {h:"בוא נסתכל על התמונה הרחבה", e:"Let's look at the bigger picture.", n:"the bigger picture"},
-      {h:"הייתי מנסח את זה קצת אחרת", e:"I'd put it slightly differently.", n:"חולקים ברכות"}
+      {h:"זה חשש הוגן", e:"That's a fair concern.", n:"fair כאן הוא ״הוגן, מוצדק״. אתה מכיר בחשש, ועדיין לא אומר שהוא נכון."},
+      {h:"מה שאני יכול לומר זה שזה עובד", e:"What I can tell you is that it works.", n:"tell חייב אדם אחריו: tell you. say היה צריך to: say to you."},
+      {h:"תן לי לשים את זה בהקשר", e:"Let me put that in context.", n:"context הוא ״הקשר״. אחרי המשפט הזה מביאים השוואה או רקע, ולא מתווכחים על המספר."},
+      {h:"השאלה האמיתית היא כמה זמן זה חוסך", e:"The real question is how much time it saves.", n:"אחרי how much time הסדר רגיל: it saves, בלי does. כך מחליפים את השאלה בשאלה טובה יותר."},
+      {h:"בוא נסתכל על התמונה הרחבה", e:"Let's look at the bigger picture.", n:"the bigger picture הוא ״התמונה הרחבה״. מתאים כשנתקעים על פרט קטן."},
+      {h:"הייתי מנסח את זה קצת אחרת", e:"I'd put it slightly differently.", n:"put כאן הוא ״לנסח״. אתה חולק, אבל רק על הניסוח, ולכן זה נשמע עדין."}
     ],
     pairs: [
       {a:["That's not true!","זה לא נכון!"], b:["I'd put it slightly differently.","הייתי מנסח את זה קצת אחרת."], w:"הראשון נשמע מותקף. השני חולק בביטחון ושומר על השליטה."},
@@ -221,7 +221,7 @@ window.UNITS.push({
     {t:"qa", h:"אם הבנתי נכון, אתה שואל כמה זה עולה.", w:"If I understand correct, you ask how much does it cost.", o:["If I understand correctly, you're asking how much it costs.","If I understand correct, you ask how much does it cost.","If I understood correct, you are ask how much it costs."],
      y:"correctly עם ly, כי הוא מתאר איך הבנתי. you're asking בהווה מתמשך, כי השאלה קורית עכשיו. ואחרי asking השאלה עקיפה, ולכן סדר רגיל: how much it costs, בלי does. are ask מחבר be עם פועל בבסיס, וזה שגוי."},
     {t:"qa", h:"אין לי את המספרים המדויקים כאן.", w:"I don't have the exact numbers on me now.", o:["I don't have the exact figures with me.","I don't have the exact numbers on me now.","I don't have with me the exact figures now here."],
-     y:"״כאן איתי״ באנגלית הוא with me: I don't have the exact figures with me. on me משמש בעיקר לכסף או לחפצים בכיס (I don't have cash on me). figures מקצועי יותר מ־numbers. ובאנגלית המושא (the figures) בא לפני with me, לא אחריו."},
+     y:"״איתי״ הוא with me, והוא בא אחרי הדבר עצמו: the exact figures with me. on me משמש בעיקר לכסף או לחפצים בכיס (I don't have cash on me). באפשרות השלישית with me נכנס באמצע, וגם now here מיותר. figures מקצועי יותר מ־numbers."},
     {t:"qa", h:"לא הבנת (לשואל מהקהל).", w:"You didn't understand.", o:["Let me put it another way.","You didn't understand.","You understand wrong."],
      y:"You didn't understand מאשים את השואל, ונשמע מול קהל כמו התקפה. Let me put it another way לוקח את האחריות על ההסבר, ומאפשר לך להסביר שוב. You understand wrong שגוי גם בדקדוק (צריך understood) וגם בטון."},
     {t:"qa", h:"למען האמת, אנחנו עוד לא יודעים.", w:"To say the truth, we still not know.", o:["To be honest, we don't know yet.","To say the truth, we still not know.","For honest, we don't know yet."],
@@ -229,7 +229,7 @@ window.UNITS.push({
     {t:"qa", h:"זה עונה על השאלה שלך?", w:"Is it answering on your question?", o:["Does that answer your question?","Is it answering on your question?","Does that answer on your question?"],
      y:"answer בא בלי on: answer your question. בעברית ״לענות על״, ולכן מתפתים להוסיף on. השאלה בהווה פשוט, עם does: Does that answer…? Is it answering נשמע כמו תהליך שקורה עכשיו, ולא מתאים לשאלת סגירה."},
     {t:"brg", h:"מה שאני יכול לומר לך הוא שזה עובד.", w:"What I can say you is that it works.", o:["What I can tell you is that it works.","What I can say you is that it works.","What I can tell you it is that it works."],
-     y:"tell בא עם מי: tell you. say בא בלי מי (I can say that…), או עם to (say to you). זה מבנה הזרקור מ״להדגיש״: What I can tell you is…, עם is ובלי it. it is כאן מוסיף נושא מיותר."},
+     y:"tell בא עם מי: tell you. say בא בלי מי (I can say that…), או עם to (say to you). זה מבנה הזרקור מ״להדגיש״: What I can tell you is…, עם is ובלי it. it is כאן מוסיף נושא מיותר. הסדר הנכון: What I can tell you, ואז ישר is."},
     {t:"brg", h:"זה לא נכון! (לשאלה עוקצנית מהקהל)", w:"That's not true!", o:["I'd put it slightly differently.","That's not true!","You are lying."],
      y:"מול קהל, That's not true! נשמע כמו איבוד שליטה, ו־You are lying הוא האשמה קשה מאוד. I'd put it slightly differently חולק, בביטחון ובשקט, ונותן לך להציג את הגרסה שלך. הקהל זוכר את הטון יותר מאשר את התוכן."},
     {t:"brg", h:"תן לי לשים את זה בהקשר.", w:"Let me put it in a context.", o:["Let me put that in context.","Let me put it in a context.","Let me to put that in context."],
@@ -244,7 +244,7 @@ window.UNITS.push({
   choose: [
     {t:"qa", s:"If I understand ___, you're asking whether it's safe.", o:["correctly","correct","right way"], y:"התשובה: correctly. מתארים איך הבנתי, ולכן תואר פועל עם ly. correct הוא תיאור של דבר, ו־right way לא מתאים כאן."},
     {t:"qa", s:"I'll get ___ to you by Friday.", o:["back","return","again"], y:"התשובה: back. get back to you = לחזור אליך עם תשובה. return ו־again לא יוצרים את הביטוי הזה."},
-    {t:"qa", s:"Does that answer ___ question?", o:["your","on your","to your"], y:"התשובה: your. answer your question, בלי מילת יחס. בעברית ״לענות על״, אבל באנגלית answer מתחבר ישר לשאלה."},
+    {t:"qa", s:"Does that answer ___ question?", o:["your","on your","to your"], y:"התשובה: your. באנגלית answer מתחבר ישר לשאלה: answer your question. בעברית עונים ״על״ שאלה, ולכן מתפתים ל־on your, או ל־to your. שתי מילות היחס מיותרות כאן. כשמדובר בשם, an answer, דווקא כן בא to: the answer to your question."},
     {t:"qa", s:"So you're asking how much it ___?", o:["costs","does cost","cost does"], y:"התשובה: costs. אחרי you're asking השאלה עקיפה: סדר רגיל ו־s של it. does cost הוא סדר של שאלה ישירה."},
     {t:"qa", s:"To be ___, we don't know yet.", o:["honest","honestly","honesty"], y:"התשובה: honest. To be honest = למען האמת, ואחרי be בא תיאור. honestly הוא תואר פועל, ו־honesty הוא שם."},
     {t:"qa", s:"I don't have the exact figures ___ me.", o:["with","on","by"], y:"התשובה: with. with me = איתי, כאן. on me משמש בעיקר לכסף בכיס, ו־by me פירושו לידי. figures מקצועי יותר מ־numbers."},
@@ -258,14 +258,14 @@ window.UNITS.push({
     {t:"brg", s:"That brings me ___ to my main point.", o:["back","again","return"], y:"התשובה: back. That brings me back to… = זה מחזיר אותי ל…. again ו־return לא יוצרים את הביטוי."}
   ],
   meaning: [
-    {t:"qa", e:"I'll get back to you on that.", o:["אחזור אליך עם תשובה","אחזור למקום שלך","אני אחזיר לך את זה"], y:"get back to you = לחזור אליך עם תשובה, בטלפון או במייל. זה לא חזרה פיזית ולא החזרה של חפץ (זה give back)."},
-    {t:"qa", e:"Let me make sure I understand.", o:["רגע, אני רוצה לוודא שהבנתי","תן לי לגרום לך להבין","אני בטוח שהבנתי"], y:"Let me make sure I understand = אני רוצה לוודא שהבנתי נכון. זו בקשה להבהרה, לא הבטחה שהבנת."},
-    {t:"qa", e:"That's outside my area.", o:["זה לא התחום שלי","זה מחוץ לאזור שלי","זה רחוק ממני"], y:"area כאן = תחום מקצועי, לא אזור גיאוגרפי. זו דרך כנה להודות שאתה לא המומחה, בלי להתבייש, ולהפנות למי שכן יודע."},
-    {t:"qa", e:"I'd rather not guess.", o:["אני מעדיף לא לנחש","הייתי צריך לא לנחש","אני לא יכול לנחש"], y:"I'd rather not = אני מעדיף שלא. זו בחירה מקצועית: לא להמציא מספרים, ולבדוק במקום. 'd כאן הוא would."},
-    {t:"brg", e:"Let's look at the bigger picture.", o:["בוא נסתכל על התמונה הרחבה","בוא נסתכל על התמונה הגדולה בקיר","בוא נגדיל את התמונה"], y:"the bigger picture = התמונה הרחבה, ההקשר הכללי. זו לא תמונה אמיתית, אלא נקודת מבט: מעבר מפרט קטן למה שבאמת חשוב."},
-    {t:"brg", e:"I'd put it slightly differently.", o:["הייתי מנסח את זה קצת אחרת (אני לא מסכים)","הייתי שם את זה במקום אחר","אני מסכים לגמרי"], y:"I'd put it differently = הייתי מנסח את זה אחרת: מחלוקת עדינה. put כאן פירושו לנסח, לא לשים."},
-    {t:"brg", e:"With respect, the data shows something else.", o:["בכל הכבוד, הנתונים מראים משהו אחר","אני מכבד את הנתונים","הנתונים מכבדים אותך"], y:"With respect = בכל הכבוד, ואחריו מחלוקת. זה מנומס, אבל ברור: אני לא מסכים איתך, והנה הסיבה."},
-    {t:"brg", e:"The question isn't whether we grow, but how fast.", o:["השאלה היא לא אם נגדל, אלא כמה מהר","אנחנו לא יודעים אם נגדל","השאלה היא אם אנחנו מהירים"], y:"The question isn't X, but Y = משנים את נקודת המבט: הצמיחה בטוחה, והשאלה רק בקצב. זה מסגור מחדש."}
+    {t:"qa", e:"I'll get back to you on that.", o:["אחזור אליך עם תשובה","אחזור למקום שלך","אני אחזיר לך את זה"], y:"get back to you = לחזור אליך עם תשובה, בטלפון או במייל. זה לא חזרה פיזית ולא החזרה של חפץ (זה give back). ״אחזור למקום שלך״ הוא I'll come back to your place."},
+    {t:"qa", e:"Let me make sure I understand.", o:["רגע, אני רוצה לוודא שהבנתי","תן לי לגרום לך להבין","אני בטוח שהבנתי"], y:"Let me make sure I understand = אני רוצה לוודא שהבנתי נכון. זו בקשה להבהרה, לא הבטחה שהבנת. ״תן לי לגרום לך להבין״ היה Let me make you understand, ונשמע מאיים. ״אני בטוח שהבנתי״ הוא I'm sure I understand."},
+    {t:"qa", e:"That's outside my area.", o:["זה לא התחום שלי","זה מחוץ לאזור שלי","זה רחוק ממני"], y:"area כאן = תחום מקצועי, לא אזור גיאוגרפי. זו דרך כנה להודות שאתה לא המומחה, בלי להתבייש, ולהפנות למי שכן יודע. ״זה רחוק ממני״ הוא It's far from me."},
+    {t:"qa", e:"I'd rather not guess.", o:["אני מעדיף לא לנחש","הייתי צריך לא לנחש","אני לא יכול לנחש"], y:"I'd rather not = אני מעדיף שלא. זו בחירה מקצועית: לא להמציא מספרים, ולבדוק במקום. 'd כאן הוא would. ״הייתי צריך לא לנחש״ הוא I shouldn't have guessed, ו״אני לא יכול לנחש״ הוא I can't guess."},
+    {t:"brg", e:"Let's look at the bigger picture.", o:["בוא נסתכל על התמונה הרחבה","בוא נסתכל על התמונה הגדולה בקיר","בוא נגדיל את התמונה"], y:"the bigger picture = התמונה הרחבה, ההקשר הכללי. זו לא תמונה אמיתית, אלא נקודת מבט: מעבר מפרט קטן למה שבאמת חשוב. ״בוא נגדיל את התמונה״ הוא Let's make the picture bigger."},
+    {t:"brg", e:"I'd put it slightly differently.", o:["הייתי מנסח את זה קצת אחרת (אני לא מסכים)","הייתי שם את זה במקום אחר","אני מסכים לגמרי"], y:"I'd put it differently = הייתי מנסח את זה אחרת: מחלוקת עדינה. put כאן פירושו לנסח, לא לשים. ״אני מסכים לגמרי״ הוא I completely agree."},
+    {t:"brg", e:"With respect, the data shows something else.", o:["בכל הכבוד, הנתונים מראים משהו אחר","אני מכבד את הנתונים","הנתונים מכבדים אותך"], y:"With respect = בכל הכבוד, ואחריו מחלוקת. זה מנומס, אבל ברור: אני לא מסכים איתך, והנה הסיבה. With respect נשמע כמו כבוד, אבל דובר אנגלית כבר יודע: עכשיו תבוא מחלוקת."},
+    {t:"brg", e:"The question isn't whether we grow, but how fast.", o:["השאלה היא לא אם נגדל, אלא כמה מהר","אנחנו לא יודעים אם נגדל","השאלה היא אם אנחנו מהירים"], y:"The question isn't X, but Y = משנים את נקודת המבט: הצמיחה בטוחה, והשאלה רק בקצב. זה מסגור מחדש. ״אנחנו לא יודעים אם נגדל״ הוא We don't know if we'll grow, וזה ההפך מהביטחון שבמשפט."}
   ],
   scene: {
     who: "Mr. Stone · a tough participant",

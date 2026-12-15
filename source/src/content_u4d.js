@@ -71,18 +71,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אני מבין, אבל אני חושב שזה מסוכן", e:"I see your point, but I think it's risky.", n:"מכירים, ואז but"},
-      {h:"אני לא בטוח שאני מסכים", e:"I'm not sure I agree.", n:"במקום You're wrong"},
-      {h:"זה נכון, אבל יש בעיה אחרת", e:"That's true, but there's another problem.", n:"הסכמה חלקית"},
-      {h:"אני רואה את זה קצת אחרת", e:"I see it a bit differently.", n:"a bit מרכך"},
-      {h:"מה אם נחכה שבוע?", e:"What if we waited a week?", n:"What if + עבר"},
-      {h:"אני מסכים איתך חלקית", e:"I partly agree with you.", n:"agree with"}
+      {h:"אני מבין, אבל אני חושב שזה מסוכן", e:"I see your point, but I think it's risky.", n:"קודם מראים ששמעת (I see your point), ורק אחרי but אומרים את הדעה שלך. הסדר הזה הוא שהופך מחלוקת לנעימה."},
+      {h:"אני לא בטוח שאני מסכים", e:"I'm not sure I agree.", n:"I'm not sure מוריד את הביטחון, אבל דובר אנגלית מבין היטב: אתה לא מסכים."},
+      {h:"זה נכון, אבל יש בעיה אחרת", e:"That's true, but there's another problem.", n:"נותנים נקודה לצד השני, ואז מוסיפים בעיה שהוא לא חשב עליה."},
+      {h:"אני רואה את זה קצת אחרת", e:"I see it a bit differently.", n:"a bit differently: ההבדל נשמע קטן, גם כשהוא לא. כך לא תוקפים את הדעה של השני."},
+      {h:"מה אם נחכה שבוע?", e:"What if we waited a week?", n:"waited נראה כמו עבר, אבל ההצעה היא על העתיד. העבר הופך אותה לרכה, כמו ״נגיד שנחכה״."},
+      {h:"אני מסכים איתך חלקית", e:"I partly agree with you.", n:"agree הוא פועל, ולכן I agree ולא I'm agree. אחריו with לפני אדם."}
     ],
     pairs: [
-      {a:["You're wrong.","אתה טועה. (חריף מאוד)"], b:["I'm not sure I agree.","אני לא בטוח שאני מסכים. (מנומס)"], w:"אותו תוכן, טון שונה לגמרי. בעבודה, השני."},
-      {a:["No, that won't work.","לא, זה לא יעבוד."], b:["I'm worried that might not work.","אני חושש שזה אולי לא יעבוד."], w:"worried ו־might מביעים ספק בלי לבטל את הדעה השנייה."},
-      {a:["We should wait.","אנחנו צריכים לחכות."], b:["What if we waited a week?","מה אם נחכה שבוע?"], w:"שאלה נשמעת כמו הצעה משותפת, לא כמו פקודה."},
-      {a:["I disagree.","אני לא מסכים."], b:["I don't quite agree.","אני לא ממש מסכים."], w:"quite מרכך: מחלוקת חלקית, ולא מוחלטת."}
+      {a:["You're wrong.","אתה טועה. (חריף מאוד)"], b:["I'm not sure I agree.","אני לא בטוח שאני מסכים. (מנומס)"], w:"שתי הדרכים אומרות שאתה לא מסכים. You're wrong מדבר על האדם, ו־I'm not sure I agree מדבר רק על הדעה שלך."},
+      {a:["No, that won't work.","לא, זה לא יעבוד."], b:["I'm worried that might not work.","אני חושש שזה אולי לא יעבוד."], w:"No סוגר את הדיון. I'm worried פותח אותו, כי הוא מזמין את השני להרגיע אותך."},
+      {a:["We should wait.","אנחנו צריכים לחכות."], b:["What if we waited a week?","מה אם נחכה שבוע?"], w:"We should נשמע כאילו כבר החלטת. What if משאיר לאחרים מקום להצטרף או לשנות."},
+      {a:["I disagree.","אני לא מסכים."], b:["I don't quite agree.","אני לא ממש מסכים."], w:"quite היא מילה קטנה שהופכת ״לא מסכים״ ל״לא לגמרי מסכים״."}
     ],
     examples: [
       {e:"I see your point, but I think it's risky.", h:"אני מבין את הנקודה שלך, אבל אני חושב שזה מסוכן.", c:"work"},
@@ -171,18 +171,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"תהיתי אם תוכל לעזור לי", e:"I was wondering if you could help me.", n:"עבר רך"},
-      {h:"יש סיכוי שתשלח את זה היום?", e:"Could you possibly send it today?", n:"possibly מרכך"},
-      {h:"אכפת לך לחכות רגע?", e:"Would you mind waiting a moment?", n:"mind + ing"},
-      {h:"אולי עדיף לחכות", e:"It might be better to wait.", n:"הצעה רכה"},
-      {h:"לצערי אני לא יכול להגיע", e:"I'm afraid I can't make it.", n:"I'm afraid = לצערי"},
-      {h:"רק שאלה קצרה", e:"Just a quick question.", n:"just מרכך"}
+      {h:"תהיתי אם תוכל לעזור לי", e:"I was wondering if you could help me.", n:"הבקשה היא על עכשיו, למרות was. העבר יוצר מרחק, וכך היא נשמעת עדינה מאוד. אחריו if you could."},
+      {h:"יש סיכוי שתשלח את זה היום?", e:"Could you possibly send it today?", n:"possibly נכנס בין you לבין הפועל, ואומר: ״אם זה בכלל אפשרי״."},
+      {h:"אכפת לך לחכות רגע?", e:"Would you mind waiting a moment?", n:"mind הוא ״להיות אכפת״. אחריו פועל עם ing: waiting, ולא to wait."},
+      {h:"אולי עדיף לחכות", e:"It might be better to wait.", n:"might ו־be better מרככים יחד: לא ״צריך לחכות״, אלא ״אולי כדאי״."},
+      {h:"לצערי אני לא יכול להגיע", e:"I'm afraid I can't make it.", n:"afraid הוא ״מפחד״, אבל I'm afraid לפני חדשה רעה הוא ״לצערי״. make it הוא ״להגיע״."},
+      {h:"רק שאלה קצרה", e:"Just a quick question.", n:"just ו־quick אומרים לשני: זה לא ייקח לך הרבה זמן."}
     ],
     pairs: [
-      {a:["Send me the file.","שלח לי את הקובץ. (פקודה)"], b:["Could you send me the file?","תוכל לשלוח לי את הקובץ? (בקשה)"], w:"באנגלית ציווי לעמית נשמע כמו פקודה. could הופך את זה לבקשה."},
-      {a:["Would you mind waiting?","אכפת לך לחכות?"], b:["Not at all.","בכלל לא (אחכה בשמחה)."], w:"על Would you mind… עונים Not at all כשמסכימים."},
-      {a:["This is wrong.","זה שגוי."], b:["I think there might be a small mistake here.","נראה לי שאולי יש פה טעות קטנה."], w:"I think, might ו־small מרככים את ההערה בלי לשנות את התוכן."},
-      {a:["I can't come.","אני לא יכול לבוא."], b:["I'm afraid I can't make it.","לצערי לא אוכל להגיע."], w:"I'm afraid ו־make it רכים ומקצועיים יותר."}
+      {a:["Send me the file.","שלח לי את הקובץ. (פקודה)"], b:["Could you send me the file?","תוכל לשלוח לי את הקובץ? (בקשה)"], w:"בעברית ״שלח לי את הקובץ״ נשמע רגיל. באנגלית אותן מילים נשמעות כמו פקודה, גם אם תוסיף please."},
+      {a:["Would you mind waiting?","אכפת לך לחכות?"], b:["Not at all.","בכלל לא (אחכה בשמחה)."], w:"השאלה היא ״אכפת לך?״, ולכן ״לא״ הוא הסכמה: Not at all, אין בעיה. Yes היה נשמע כמו סירוב."},
+      {a:["This is wrong.","זה שגוי."], b:["I think there might be a small mistake here.","נראה לי שאולי יש פה טעות קטנה."], w:"שלוש מילים עושות את העבודה: I think, might ו־small. העובדה נשארת, והעלבון נעלם."},
+      {a:["I can't come.","אני לא יכול לבוא."], b:["I'm afraid I can't make it.","לצערי לא אוכל להגיע."], w:"I can't come נשמע קצר ויבש. I'm afraid מראה שחבל לך, ו־make it נשמע טבעי בעבודה."}
     ],
     examples: [
       {e:"I was wondering if you could help me.", h:"תהיתי אם תוכל לעזור לי.", c:"work"},
@@ -228,7 +228,7 @@ window.UNITS.push({
     {t:"pol", h:"אני מבין, אבל אני חושב שזה מסוכן.", w:"I understand you, but you are wrong.", o:["I see your point, but I think it's risky.","I understand you, but you are wrong.","I see your point but no."],
      y:"המבנה המנומס: מכירים בדעה (I see your point), ואז מציגים את הדעה שלך (I think it's risky). but you are wrong מבטל את ההכרה שלפניו. but no קצר וגס."},
     {t:"pol", h:"אני לא ממש מסכים.", w:"I don't really agree with you at all.", o:["I don't quite agree.","I don't really agree with you at all.","I not quite agree."],
-     y:"I don't quite agree: מחלוקת חלקית ורכה. at all מחזק במקום לרכך. ו־not לבד בלי don't שגוי: I not agree לא קיים באנגלית. קודם מכירים בדעה השנייה, ורק אז but."},
+     y:"רצית לרכך, ו־at all עושה את ההפך: הוא מחזק ל״בכלל לא״. quite מרכך: I don't quite agree = לא לגמרי מסכים. ב־I not quite agree חסר don't: השלילה של agree, כמו של כל פועל רגיל, צריכה do."},
     {t:"pol", h:"מה אם נחכה שבוע?", w:"What if we will wait a week?", o:["What if we waited a week?","What if we will wait a week?","What if we wait a week will?"],
      y:"What if + עבר (waited) נשמע הכי רך, כהצעה. אפשר גם What if we wait a week? will לא בא אחרי if. האפשרות השלישית מערבבת את סדר המילים."},
     {t:"pol", h:"אני מסכים איתך חלקית.", w:"I agree with you half.", o:["I agree up to a point.","I agree with you half.","I half agree you."],
@@ -244,32 +244,32 @@ window.UNITS.push({
     {t:"sft", h:"לצערי אני לא יכול להגיע.", w:"I'm afraid I can't to come.", o:["I'm afraid I can't make it.","I'm afraid I can't to come.","I'm afraid from coming."],
      y:"I'm afraid כאן פירושו ״לצערי״, ואחריו משפט רגיל: I can't make it (או I can't come). אחרי can't אין to. afraid of coming פירושו ״מפחד לבוא״, משמעות אחרת, ו־afraid from שגוי."},
     {t:"sft", h:"אולי עדיף לחכות.", w:"Maybe better to wait.", o:["It might be better to wait.","Maybe better to wait.","It might better to wait."],
-     y:"המשפט צריך נושא ופועל: It might be better to wait. Maybe better to wait חסר it ו־be (בדיבור מהיר שומעים Better to wait, אבל בישיבה זה קצר מדי). It might better חסר be."}
+     y:"המשפט צריך נושא ופועל: It might be better to wait. Maybe better to wait חסר it ו־be (בדיבור מהיר שומעים Better to wait, אבל בישיבה זה קצר מדי). It might better חסר be. שתי האפשרויות השגויות חסרות את be, הפועל שמחבר בין it ל־better."}
   ],
   choose: [
     {t:"pol", s:"I see your ___, but I think it's risky.", o:["point","idea that","right"], y:"התשובה: point. I see your point = אני מבין את הנקודה שלך. your idea that חסר המשך, ו־your right לא נכון כאן."},
-    {t:"pol", s:"I'm not sure I ___.", o:["agree","am agree","agreeing"], y:"התשובה: agree. agree הוא פועל: I agree, בלי am. agreeing לא מתאים אחרי I. קודם מכירים בדעה השנייה, ורק אז but."},
-    {t:"pol", s:"That's true, ___ there's another problem.", o:["but","because","so"], y:"התשובה: but. מכירים (That's true), ואז ניגוד: but. because ו־so לא מציגים דעה אחרת. קודם מכירים בדעה השנייה, ורק אז but."},
+    {t:"pol", s:"I'm not sure I ___.", o:["agree","am agree","agreeing"], y:"התשובה: agree. agree הוא פועל בפני עצמו: I agree = אני מסכים. בעברית ״מסכים״ נשמע כמו תיאור, ולכן אומרים בטעות I am agree. agreeing עם ing חייב am לפניו, וגם אז לא אומרים אותו על דעה."},
+    {t:"pol", s:"That's true, ___ there's another problem.", o:["but","because","so"], y:"התשובה: but. קודם מסכימים עם משהו (That's true), ואז מציגים צד שני, ולזה צריך ״אבל״. because (כי) היה מסביר למה זה נכון, ו־so (אז) היה מציג תוצאה."},
     {t:"pol", s:"I don't ___ agree with that.", o:["quite","very","much"], y:"התשובה: quite. I don't quite agree: לא ממש מסכים, ברכות. very agree ו־much agree לא קיימים כאן."},
-    {t:"pol", s:"What if we ___ a week?", o:["waited","will wait","would wait"], y:"התשובה: waited. What if + עבר: הצעה רכה ודמיונית. will ו־would לא באים אחרי if. קודם מכירים בדעה השנייה, ורק אז but."},
-    {t:"pol", s:"I agree up to a ___.", o:["point","place","part"], y:"התשובה: point. up to a point = עד גבול מסוים, ביטוי קבוע. place ו־part לא מתאימים. קודם מכירים בדעה השנייה, ורק אז but."},
+    {t:"pol", s:"What if we ___ a week?", o:["waited","will wait","would wait"], y:"התשובה: waited. אחרי What if בהצעה רכה הפועל בעבר, למרות שמדברים על העתיד. will ו־would לא באים בחלק של if. אפשר גם What if we wait, ישיר יותר."},
+    {t:"pol", s:"I agree up to a ___.", o:["point","place","part"], y:"התשובה: point. up to a point הוא ביטוי קבוע: ״עד נקודה מסוימת״, כלומר חלקית. place הוא מקום אמיתי, ו־part הוא חלק. שתיהן נשמעות הגיוניות בתרגום, אבל לא קיימות בביטוי הזה."},
     {t:"pol", s:"___ it be better to test it first?", o:["Wouldn't","Doesn't","Isn't"], y:"התשובה: Wouldn't. Wouldn't it be better to…? = לא עדיף…? הצעה בצורת שאלה. Doesn't it be ו־Isn't it be שגויים."},
     {t:"sft", s:"Would you mind ___ a moment?", o:["waiting","to wait","wait"], y:"התשובה: waiting. אחרי mind בא פועל עם ing. to wait ו־wait לא מתאימים, גם אם בעברית ״לחכות״."},
-    {t:"sft", s:"I was wondering if you ___ help me.", o:["could","can to","will to"], y:"התשובה: could. I was wondering if you could + בסיס. אחרי can ו־will אין to. ככל שהבקשה גדולה יותר, העטיפה ארוכה יותר."},
-    {t:"sft", s:"Could you ___ send it today?", o:["possibly","possible","possibility"], y:"התשובה: possibly. Could you possibly…? מרכך בקשה. possible הוא תואר, ו־possibility שם. ככל שהבקשה גדולה יותר, העטיפה ארוכה יותר."},
+    {t:"sft", s:"I was wondering if you ___ help me.", o:["could","can to","will to"], y:"התשובה: could. I was wondering מתאים ל־could, כי שתי הצורות הן ״עבר״ שמרכך. can to ו־will to שגויים בכל מקרה: אחרי can ו־will אין to."},
+    {t:"sft", s:"Could you ___ send it today?", o:["possibly","possible","possibility"], y:"התשובה: possibly. המילה נכנסת ליד הפועל send, ולכן צריך צורה שמתארת פועל, עם ly. possible מתאר דבר (a possible solution), ו־possibility הוא ״אפשרות״, שם של דבר."},
     {t:"sft", s:"I'm ___ I can't make it.", o:["afraid","afraid of","scared"], y:"התשובה: afraid. I'm afraid = לצערי, לפני משפט. afraid of פירושו מפחד מ…, ו־scared הוא פחד אמיתי."},
-    {t:"sft", s:"It might be better ___ wait.", o:["to","for","that"], y:"התשובה: to. It might be better to + פועל. for ו־that לא מתאימים לפני פועל. ככל שהבקשה גדולה יותר, העטיפה ארוכה יותר."},
+    {t:"sft", s:"It might be better ___ wait.", o:["to","for","that"], y:"התשובה: to. ״עדיף לחכות״ הוא better to wait: לפני פועל בא to. for בא לפני דבר או אדם (better for us), ו־that צריך אחריו משפט שלם (better that we wait)."},
     {t:"sft", s:"___ a quick question.", o:["Just","Only","Very"], y:"התשובה: Just. Just a quick question = רק שאלה קצרה, ביטוי קבוע. Only a quick question נשמע מוזר, ו־Very לא מתאים."},
-    {t:"sft", s:"Would you mind ___ I opened the window?", o:["if","that","when"], y:"התשובה: if. Would you mind if I…? (אכפת לך אם…?), ואחריו עבר רך. that ו־when לא מתאימים. ככל שהבקשה גדולה יותר, העטיפה ארוכה יותר."}
+    {t:"sft", s:"Would you mind ___ I opened the window?", o:["if","that","when"], y:"התשובה: if. ״אכפת לך אם אפתח?״ הוא Would you mind if. שים לב ש־opened בעבר מרכך, ולא מספר על משהו שקרה. that (״ש…״) ו־when (״כש…״) היו אומרים שזה כבר קורה, ולא מבקשים רשות."}
   ],
   meaning: [
-    {t:"pol", e:"I see your point, but I'm not convinced.", o:["אני מבין אותך, אבל לא שוכנעתי","אני רואה מה הצבעת","אני מסכים לגמרי"], y:"I see your point: אני מבין את הטיעון. I'm not convinced: אבל אני עדיין לא מסכים. זו מחלוקת מנומסת."},
-    {t:"pol", e:"I agree up to a point.", o:["אני מסכים חלקית","אני מסכים עם הנקודה האחרונה","אני לא מסכים בכלל"], y:"up to a point: עד גבול מסוים, כלומר חלקית. ״לא בכלל״ הוא I don't agree at all. קודם מכירים בדעה השנייה, ורק אז but."},
-    {t:"pol", e:"What if we tried another approach?", o:["מה אם ננסה גישה אחרת? (הצעה)","ניסינו גישה אחרת","למה ניסינו גישה אחרת?"], y:"What if + עבר: הצעה רכה, לא דיווח על העבר. tried כאן לא מדבר על משהו שקרה. קודם מכירים בדעה השנייה, ורק אז but."},
-    {t:"pol", e:"Let's agree to disagree.", o:["בואו נסכים שאנחנו לא מסכימים","בואו נסכים","בואו נריב"], y:"Let's agree to disagree: ביטוי קבוע לסיום ויכוח בלי הכרעה, בצורה ידידותית. קודם מכירים בדעה השנייה, ורק אז but."},
-    {t:"sft", e:"Would you mind waiting?", o:["אכפת לך לחכות?","אתה זוכר לחכות?","אתה חושב לחכות?"], y:"Would you mind + ing: בקשה מנומסת, ״אכפת לך…?״. mind כאן פירושו להתנגד, לא ״מוח״ ולא ״לזכור״."},
-    {t:"sft", e:"I was wondering if you could help me.", o:["תהיתי אם תוכל לעזור לי (בקשה עכשיו)","תהיתי אתמול אם עזרת לי","אני מתפלא שעזרת לי"], y:"I was wondering הוא עבר רך: הבקשה היא עכשיו. זו אחת הדרכים הכי מנומסות לבקש. ככל שהבקשה גדולה יותר, העטיפה ארוכה יותר."},
-    {t:"sft", e:"I'm afraid I can't make it.", o:["לצערי לא אוכל להגיע","אני מפחד להגיע","אני לא יכול להכין את זה"], y:"I'm afraid כאן = לצערי, לא פחד. make it = להגיע, להספיק. ככל שהבקשה גדולה יותר, העטיפה ארוכה יותר."},
+    {t:"pol", e:"I see your point, but I'm not convinced.", o:["אני מבין אותך, אבל לא שוכנעתי","אני רואה מה הצבעת","אני מסכים לגמרי"], y:"I see your point: אני מבין את הטיעון. I'm not convinced: אבל אני עדיין לא מסכים. זו מחלוקת מנומסת. ״אני רואה מה הצבעת״ היה תרגום מילולי: point כאן הוא ״נקודה, טיעון״, ולא ״להצביע״."},
+    {t:"pol", e:"I agree up to a point.", o:["אני מסכים חלקית","אני מסכים עם הנקודה האחרונה","אני לא מסכים בכלל"], y:"up to a point הוא ״עד נקודה מסוימת״, כלומר מסכים עם חלק מהדברים ולא עם הכול. ״עם הנקודה האחרונה״ היה I agree with the last point. ״לא מסכים בכלל״ הוא I don't agree at all."},
+    {t:"pol", e:"What if we tried another approach?", o:["מה אם ננסה גישה אחרת? (הצעה)","ניסינו גישה אחרת","למה ניסינו גישה אחרת?"], y:"What if ואחריו עבר הוא הצעה לעתיד: ״מה אם ננסה?״. ״ניסינו גישה אחרת״, על משהו שקרה, הוא We tried another approach. ״למה ניסינו?״ הוא Why did we try?"},
+    {t:"pol", e:"Let's agree to disagree.", o:["בואו נסכים שאנחנו לא מסכימים","בואו נסכים","בואו נריב"], y:"הביטוי אומר: כל אחד נשאר בדעתו, וזה בסדר. כך מסיימים ויכוח בלי מנצח. ״בואו נסכים״ הוא Let's agree, וכאן דווקא לא מסכימים. ״בואו נריב״ הוא Let's argue, ההפך ממה שמנסים לעשות."},
+    {t:"sft", e:"Would you mind waiting?", o:["אכפת לך לחכות?","אתה זוכר לחכות?","אתה חושב לחכות?"], y:"Would you mind ואחריו ing הוא בקשה מנומסת: ״אכפת לך לחכות?״. ״אתה זוכר לחכות?״ הוא Do you remember to wait? ״אתה חושב לחכות?״ הוא Are you thinking of waiting? כדי להסכים עונים Not at all."},
+    {t:"sft", e:"I was wondering if you could help me.", o:["תהיתי אם תוכל לעזור לי (בקשה עכשיו)","תהיתי אתמול אם עזרת לי","אני מתפלא שעזרת לי"], y:"was wondering נראה כמו עבר, אבל הבקשה היא עכשיו. העבר רק מרכך. ״תהיתי אתמול״ היה כולל yesterday, ו״אם עזרת לי״ היה if you helped me. ״אני מתפלא שעזרת לי״ הוא I'm surprised you helped me."},
+    {t:"sft", e:"I'm afraid I can't make it.", o:["לצערי לא אוכל להגיע","אני מפחד להגיע","אני לא יכול להכין את זה"], y:"I'm afraid לפני חדשה לא נעימה הוא ״לצערי״, בלי פחד. make it כאן הוא ״להגיע״, ולא ״להכין את זה״. מי שבאמת מפחד להגיע יאמר I'm afraid of coming."},
     {t:"sft", e:"It might be better to wait.", o:["אולי עדיף לחכות","חייבים לחכות","היה טוב שחיכינו"], y:"might ו־better: הצעה רכה. ״חייבים״ הוא We must wait, ו״היה טוב שחיכינו״ הוא It was good that we waited."}
   ],
   scene: {

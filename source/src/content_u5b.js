@@ -69,12 +69,12 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"נראה שהמשתמשים מעדיפים שיעורים קצרים", e:"It seems that users prefer short lessons.", n:"It seems that"},
-      {h:"הנתונים מרמזים שהמחיר הוא הבעיה", e:"The data suggests that the price is the problem.", n:"suggests עם s"},
-      {h:"אנשים נוטים לשכוח סיסמאות", e:"People tend to forget passwords.", n:"tend to + בסיס"},
-      {h:"סביר שהמכירות יעלו בשנה הבאה", e:"Sales are likely to grow next year.", n:"likely to, בלי will"},
-      {h:"במידה מסוימת, אתה צודק", e:"To some extent, you're right.", n:"to some extent"},
-      {h:"הייתי אומר שזה מוקדם מדי", e:"I'd say it's too early.", n:"I'd say"}
+      {h:"נראה שהמשתמשים מעדיפים שיעורים קצרים", e:"It seems that users prefer short lessons.", n:"״נראה ש…״ צריך It בהתחלה. כך אתה מדווח מה רואים, ולא קובע עובדה."},
+      {h:"הנתונים מרמזים שהמחיר הוא הבעיה", e:"The data suggests that the price is the problem.", n:"suggests כאן הוא ״מרמז״, ולא ״מציע״. הנתונים מדברים, ולא אתה, ולכן קשה להתווכח."},
+      {h:"אנשים נוטים לשכוח סיסמאות", e:"People tend to forget passwords.", n:"״נוטים ל…״ הוא tend to, ואחריו הפועל כמו במילון. המשמעות: בדרך כלל, לא תמיד."},
+      {h:"סביר שהמכירות יעלו בשנה הבאה", e:"Sales are likely to grow next year.", n:"likely כבר מדבר על העתיד, ולכן אין will. לפניו are, כי sales ברבים."},
+      {h:"במידה מסוימת, אתה צודק", e:"To some extent, you're right.", n:"בא בתחילת המשפט, עם פסיק אחריו. אתה מסכים, ומשאיר לעצמך מקום להסתייג."},
+      {h:"הייתי אומר שזה מוקדם מדי", e:"I'd say it's too early.", n:"״הייתי אומר״ הוא I'd say. זו דעה רכה: השומע יכול לחשוב אחרת."}
     ],
     pairs: [
       {a:["Everyone loves our app.","כולם אוהבים את האפליקציה שלנו. (הבטחה)"], b:["Most users seem to love our app.","נראה שרוב המשתמשים אוהבים את האפליקציה שלנו. (זהיר)"], w:"הראשון קל להפריך: מספיק משתמש אחד שלא אוהב. השני מדויק, ולכן אמין יותר."},
@@ -168,12 +168,12 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"זה לא לגמרי מדויק", e:"That's not entirely accurate.", n:"במקום That's wrong"},
-      {h:"אולי יש מקום לשיפור", e:"There may be some room for improvement.", n:"room for improvement"},
-      {h:"פספסנו את הדדליין", e:"The deadline was missed.", n:"סביל, בלי אשמה"},
-      {h:"אולי נצטרך לבדוק את זה שוב", e:"We may need to look at this again.", n:"we במקום you"},
-      {h:"לא כדאי שנבדוק את זה קודם?", e:"Shouldn't we test it first?", n:"שאלה שלילית"},
-      {h:"זה לא בדיוק מה שחשבנו", e:"It's not quite what we had in mind.", n:"not quite"}
+      {h:"זה לא לגמרי מדויק", e:"That's not entirely accurate.", n:"not entirely הוא ״לא לגמרי״. דובר אנגלית מבין שיש טעות, ובכל זאת לא נעלב."},
+      {h:"אולי יש מקום לשיפור", e:"There may be some room for improvement.", n:"room כאן הוא ״מקום״ במובן של אפשרות, ולא ״חדר״. may ו־some מרככים עוד קצת."},
+      {h:"פספסנו את הדדליין", e:"The deadline was missed.", n:"״פספסנו״ אומר מי. The deadline was missed אומר רק מה קרה, ולכן אף אחד לא מואשם."},
+      {h:"אולי נצטרך לבדוק את זה שוב", e:"We may need to look at this again.", n:"we במקום you: הבעיה של כולנו, ונפתור אותה יחד."},
+      {h:"לא כדאי שנבדוק את זה קודם?", e:"Shouldn't we test it first?", n:"בעברית ״לא כדאי ש…?״ הוא גם הצעה. Shouldn't עובר לפני we, בלי do."},
+      {h:"זה לא בדיוק מה שחשבנו", e:"It's not quite what we had in mind.", n:"not quite הוא ״לא בדיוק״, ו־what we had in mind הוא ״מה שדמיינו״. דרך מנומסת לדחות עבודה של מישהו."}
     ],
     pairs: [
       {a:["That's wrong.","זה לא נכון."], b:["That's not entirely accurate.","זה לא לגמרי מדויק."], w:"אותו מסר. השני מוריד את החום, והאדם השני מוכן לשמוע את התיקון."},
@@ -219,11 +219,11 @@ window.UNITS.push({
   ],
   traps: [
     {t:"hedge", h:"נראה לי שאנחנו צריכים עוד נתונים.", w:"It seems me that we need more data.", o:["It seems to me that we need more data.","It seems me that we need more data.","It seems like me we need more data."],
-     y:"״נראה לי״ באנגלית הוא It seems to me, עם to. It seems me הוא תרגום מילולי של ״נראה לי״, וחסרה בו מילת היחס. אפשר גם בלי to me בכלל: It seems that we need more data, וזה נשמע אפילו יותר מקצועי."},
+     y:"״נראה לי״ הוא It seems to me, עם to: ה־ל׳ של ״לי״ צריכה מילה משלה. ב־It seems me היא חסרה. ב־It seems like me המשמעות אחרת לגמרי: ״זה נראה כמוני״. אפשר גם לוותר על me: It seems that we need more data, וזה נשמע אפילו מקצועי יותר."},
     {t:"hedge", h:"משתמשים נוטים לעזוב אחרי שבוע.", w:"Users are tend to leave after a week.", o:["Users tend to leave after a week.","Users are tend to leave after a week.","Users tend leaving after a week."],
      y:"tend הוא פועל, ולכן בלי are: Users tend to leave. בעברית ״נוטים״ נשמע כמו תיאור, ולכן מוסיפים are. ואחרי tend בא to + פועל בבסיס, לא ing: tend to leave, ולא tend leaving."},
     {t:"hedge", h:"סביר שהמכירות יעלו בשנה הבאה.", w:"Sales are likely will grow next year.", o:["Sales are likely to grow next year.","Sales are likely will grow next year.","Sales likely to grow next year."],
-     y:"be likely to + פועל בבסיס: Sales are likely to grow. likely כבר אומר שמדובר בעתיד, ולכן לא מוסיפים will. ובלי are (Sales likely to grow) זו כותרת של עיתון, לא משפט. אפשר גם It's likely that sales will grow."},
+     y:"be likely to + פועל בבסיס: Sales are likely to grow. likely כבר אומר שמדובר בעתיד, ולכן לא מוסיפים will. ובלי are (Sales likely to grow) זו כותרת של עיתון, לא משפט. אפשר גם It's likely that sales will grow. במילים אחרות: are הוא הפועל של המשפט, ו־likely הוא רק תיאור."},
     {t:"hedge", h:"כולם אוהבים את המוצר שלנו (בפיץ׳).", w:"Everyone loves our product.", o:["Most of our users seem to love the product.","Everyone loves our product.","All people always love our product."],
      y:"בפיץ׳ או בדוח, everyone ו־always נשמעים כמו פרסומת, ומשקיע יפריך אותם בשאלה אחת. Most of our users seem to love the product זהיר ומדויק, ולכן אמין יותר. בעברית ״כולם אוהבים״ נשמע חיובי, אבל באנגלית מקצועית זה נשמע תמים."},
     {t:"hedge", h:"נראה שהבעיה היא הסוללה.", w:"The problem seems be the battery.", o:["The problem seems to be the battery.","The problem seems be the battery.","The problem is seem the battery."],
@@ -256,18 +256,18 @@ window.UNITS.push({
     {t:"polite", s:"The deadline ___ missed.", o:["was","has","did"], y:"התשובה: was. סביל: was + צורה שלישית, בלי להאשים מישהו. has missed אומר שהדדליין עצמו פספס, ו־did missed שגוי."},
     {t:"polite", s:"___ we test it first?", o:["Shouldn't","Don't should","Not should"], y:"התשובה: Shouldn't. שאלה שלילית כהצעה: Shouldn't we…? Don't should ו־Not should לא קיימים, כי should לא צריך do."},
     {t:"polite", s:"It's not quite what we had in ___.", o:["mind","head","thought"], y:"התשובה: mind. what we had in mind = מה שתכננו, מה שחשבנו עליו. in head ו־in thought לא קיימים כביטוי."},
-    {t:"polite", s:"We may need ___ look at this again.", o:["to","(בלי מילה)","for"], y:"התשובה: to. need to + פועל בבסיס. we במקום you הופך את הביקורת למשימה משותפת. for לא בא לפני פועל."},
+    {t:"polite", s:"We may need ___ look at this again.", o:["to","(בלי מילה)","for"], y:"התשובה: to. ״צריך ל…״ הוא need to, ואחריו פועל כמו במילון. for בא לפני דבר (We need time for this), ולא לפני פועל. בלי מילה בכלל המשפט שבור, כי שני הפעלים נפגשים בלי חיבור. we במקום you הופך את הביקורת למשימה משותפת."},
     {t:"polite", s:"The soup is a ___ salty.", o:["little","few","small"], y:"התשובה: little. a little + תיאור = קצת, ממעיט. a few בא לפני רבים שסופרים, ו־small הוא תיאור של גודל."}
   ],
   meaning: [
     {t:"hedge", e:"Users tend to leave after a week.", o:["משתמשים בדרך כלל עוזבים אחרי שבוע","משתמשים תמיד עוזבים אחרי שבוע","משתמשים מתכוונים לעזוב"], y:"tend to = נוטים ל…, בדרך כלל ולא תמיד. ״תמיד״ הוא always. tend לא אומר ״מתכוונים״ (intend)."},
     {t:"hedge", e:"Sales are likely to grow.", o:["סביר שהמכירות יעלו","המכירות אוהבות לעלות","המכירות יעלו בוודאות"], y:"likely to = סביר ש…, תחזית זהירה. like כאן לא אומר ״אוהב״. ״בוודאות״ הוא will definitely, וזו כבר הבטחה."},
     {t:"hedge", e:"To some extent, you're right.", o:["במידה מסוימת אתה צודק","אתה צודק לגמרי","אתה צודק בפעם הזאת"], y:"to some extent = במידה מסוימת, הסכמה חלקית. ״לגמרי״ הוא completely, ו״בפעם הזאת״ הוא this time."},
-    {t:"hedge", e:"As far as we know, nobody else is doing this.", o:["ככל הידוע לנו, אף אחד אחר לא עושה את זה","אנחנו יודעים בוודאות שאף אחד לא עושה את זה","כמה רחוק אנחנו יודעים?"], y:"as far as we know = ככל הידוע לנו: משאיר מקום לכך שאולי יש מישהו שלא שמענו עליו. זה לא שאלה על מרחק."},
-    {t:"polite", e:"That's not entirely accurate.", o:["זה לא נכון (בעדינות)","זה מדויק לגמרי","זה כמעט מושלם"], y:"not entirely accurate היא הקטנה: דובר אנגלית מבין ״זה לא נכון״. זו ביקורת ברורה, רק בטון מנומס."},
-    {t:"polite", e:"There may be some room for improvement.", o:["צריך לשפר את זה (בעדינות)","יש חדר לשיפוץ","הכול מושלם"], y:"room for improvement = מקום לשיפור, ביטוי קבוע. room כאן לא אומר חדר. המשמעות: זה לא מספיק טוב עדיין."},
+    {t:"hedge", e:"As far as we know, nobody else is doing this.", o:["ככל הידוע לנו, אף אחד אחר לא עושה את זה","אנחנו יודעים בוודאות שאף אחד לא עושה את זה","כמה רחוק אנחנו יודעים?"], y:"far כאן לא מדבר על מרחק: as far as we know הוא ״עד כמה שידוע לנו״. הדובר משאיר מקום לטעות. ״אנחנו יודעים בוודאות״ הוא We know for sure, ההפך מהזהירות הזאת. ״כמה רחוק?״ הוא How far?"},
+    {t:"polite", e:"That's not entirely accurate.", o:["זה לא נכון (בעדינות)","זה מדויק לגמרי","זה כמעט מושלם"], y:"not entirely accurate נשמע כמו ״כמעט נכון״, אבל זה נימוס: הכוונה היא ״זה לא נכון״. ״מדויק לגמרי״ הוא entirely accurate, בלי not. ״כמעט מושלם״ הוא almost perfect."},
+    {t:"polite", e:"There may be some room for improvement.", o:["צריך לשפר את זה (בעדינות)","יש חדר לשיפוץ","הכול מושלם"], y:"room for improvement = מקום לשיפור, ביטוי קבוע. room כאן לא אומר חדר. המשמעות: זה לא מספיק טוב עדיין. ״הכול מושלם״ הוא Everything is perfect."},
     {t:"polite", e:"The deadline was missed.", o:["לא עמדנו בדדליין (בלי להאשים מישהו)","הדדליין התגעגע","מישהו פספס את הדדליין, והוא אשם"], y:"הסביל (was missed) מתאר מה קרה, בלי לציין מי. miss כאן אומר לפספס, לא להתגעגע. המטרה היא לדבר על פתרון."},
-    {t:"polite", e:"Shouldn't we test it first?", o:["לא כדאי שנבדוק את זה קודם? (הצעה)","אסור לנו לבדוק את זה","בדקנו את זה קודם?"], y:"שאלה שלילית היא הצעה עדינה: ״לא כדאי ש…?״. זה לא איסור, וזה לא שואל על העבר. ההחלטה נשארת אצל האדם השני."}
+    {t:"polite", e:"Shouldn't we test it first?", o:["לא כדאי שנבדוק את זה קודם? (הצעה)","אסור לנו לבדוק את זה","בדקנו את זה קודם?"], y:"Shouldn't we…? הוא הצעה: ״לא כדאי ש…?״. ״אסור לנו לבדוק״ הוא We mustn't test it, בלי שאלה. ״בדקנו את זה קודם?״, על העבר, הוא Did we test it first?"}
   ],
   scene: {
     who: "Karen · analyst at the fund",

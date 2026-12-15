@@ -19,7 +19,7 @@ function sandbox(stored) {
   win.window = win; ctx.globalThis = ctx;
   vm.createContext(ctx);
   const code = '"use strict";const APP_VERSION="test";\n' + FILES.map(f => fs.readFileSync(path.join(SRC, f), "utf8")).join("\n") +
-    "\nglobalThis.__t={canon,same,bd,distract,v3opts,merge,migrate,blank,fix,deckUpdate,build,pool,mk,transferCode,loadTransfer," +
+    "\nglobalThis.__t={canon,same,bd,fmt,formulaHTML,distract,v3opts,merge,migrate,blank,fix,deckUpdate,build,pool,mk,transferCode,loadTransfer," +
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
     "curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,unitStars,unitMax," +
@@ -149,6 +149,30 @@ test("every example, scene answer and mission answer gets a part-by-part breakdo
   for (const tool of TOOLS) for (const e of tool.examples) assert.ok(t.bd(e.e).length > 0, "no breakdown: " + e.e);
   for (const u of UNITS) for (const q of u.scene.q) assert.ok(t.bd(firstModel(q.m)).length > 0, "no breakdown: " + q.m);
   for (const id of Object.keys(MIS)) for (const q of MIS[id].q) assert.ok(t.bd(firstModel(q.m)).length > 0, "no breakdown: " + q.m);
+});
+test("explanations are clear: full-sentence notes, no padding, Hebrew formulas, and no wrong word order on screen", () => {
+  const rep = {};
+  for (const u of UNITS) {
+    for (const tool of u.tools) {
+      for (const b of tool.bridges) assert.ok(b.n.length >= 30, tool.id + ": a bridge note that has to be deciphered: " + b.n);
+      for (const c of tool.chunks) if (c.n) assert.ok(c.n.length >= 32, tool.id + ": a phrase note that has to be deciphered: " + c.n);
+      for (const x of tool.examples) if (x.n) assert.ok(x.n.length >= 35 || /^פועל חריג: [a-z]+ ← [a-z]+\.$/.test(x.n), tool.id + ": an example note that has to be deciphered: " + x.n);
+      for (const p of tool.pairs) assert.ok(p.w.length >= 45, tool.id + ": a comparison without an explanation: " + p.w);
+      for (const s of tool.sections) for (const x of s.p) if (x[0] === "§") assert.ok(!/subject|base verb|the rest|adjective/i.test(x), tool.id + ": an English grammar term in a formula: " + x);
+    }
+    for (const ty of ["traps", "choose", "meaning"]) for (const q of u[ty]) for (const s of q.y.split(/(?<=[.!?])\s+/)) if (s.length > 30) (rep[s] = rep[s] || []).push(u.id);
+  }
+  const pad = Object.entries(rep).filter(x => x[1].length > 3);
+  assert.deepEqual(pad, [], "a sentence pasted into many explanations: " + JSON.stringify(pad));
+  const f = t.formulaHTML("Where / What + be + מי + השאר?");
+  assert.equal((f.match(/class="fp"/g) || []).length, 4, f);
+  assert.equal((t.fmt("חריג: go ← went, have ← had.").match(/class="pr"/g) || []).length, 2, t.fmt("חריג: go ← went, have ← had."));
+  assert.equal((t.formulaHTML("If + had + V3, would have + V3").match(/class="fp"/g) || []).length, 5);
+  const txt = x => t.fmt(x).replace(/<[^>]+>/g, "");
+  for (const u of UNITS) for (const tool of u.tools) for (const s of tool.sections) for (const x of s.p) if (x.includes(" ← ")) {
+    assert.equal(txt(x), x.replace(/&/g, "&amp;").replace(/'/g, "&#39;").replace(/"/g, "&quot;"), tool.id + ": the text changed on the way to the screen");
+    assert.equal((t.fmt(x).match(/class="pr"/g) || []).length, x.split(" ← ").length - 1, tool.id + ": a pair that is not kept together: " + x);
+  }
 });
 test("the breakdown names has, not is, before a past participle", () => {
   const b = t.bd("She's been sick since Sunday.");

@@ -24,29 +24,29 @@ window.UNITS.push({
     hint: ["מילה קצרה (הברה אחת)? מוסיפים er: bigger, cheaper. מילה ארוכה? more: more expensive","״מ…״ בהשוואה = than, לא from","שווים? as … as. לא שווים? not as … as","חריגים: good ← better · bad ← worse"],
     dis: ["more","from","then","most"],
     chunks: [
-      {e:"… is bigger than …", h:"… גדול יותר מ…"},
-      {e:"… is more … than …", h:"… יותר … מ…", n:"למילים ארוכות."},
-      {e:"much better / a bit cheaper", h:"הרבה יותר טוב / קצת יותר זול"},
-      {e:"as … as …", h:"… כמו …"},
-      {e:"not as … as …", h:"לא … כמו …"},
-      {e:"better / worse", h:"יותר טוב / יותר גרוע"},
-      {e:"It's getting better.", h:"זה משתפר."}
+      {e:"… is bigger than …", h:"… גדול יותר מ…", n:"למילה קצרה מוסיפים er, ואחריה than, שפירושו ״מ…״: bigger than my room."},
+      {e:"… is more … than …", h:"… יותר … מ…", n:"לפני מילה ארוכה שמים more, והמילה עצמה לא משתנה: more expensive than."},
+      {e:"much better / a bit cheaper", h:"הרבה יותר טוב / קצת יותר זול", n:"אותו דבר: a lot better, a little cheaper."},
+      {e:"as … as …", h:"… כמו …", n:"שני הדברים שווים: as big as, as fast as."},
+      {e:"not as … as …", h:"לא … כמו …", n:"דרך עדינה לומר ״פחות״: not as good as."},
+      {e:"better / worse", h:"יותר טוב / יותר גרוע", n:"החריגים של good ו־bad. לא more good."},
+      {e:"It's getting better.", h:"זה משתפר.", n:"get כאן פירושו ״להיעשות״: It's getting cold (מתקרר)."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
         "השוואה בין שני דברים: This apartment is bigger than that one. The train is faster than the bus. Tel Aviv is more expensive than Haifa."
       ]},
       {h:"איך בונים את זה", p:[
-        "§A + is + adjective-er + than + B",
-        "§A + is + more + adjective + than + B",
+        "§A + is + תיאור עם er + than + B",
+        "§A + is + more + תיאור ארוך + than + B",
         "מילה קצרה, בת הברה אחת: מוסיפים er: big ← bigger · cheap ← cheaper · fast ← faster.",
         "מילה ארוכה, שתי הברות ומעלה: more לפניה: more expensive · more comfortable · more interesting.",
         "מילים בנות שתי הברות שנגמרות ב־y מקבלות ier: easy ← easier · busy ← busier · happy ← happier."
       ]},
       {h:"כתיב", p:[
-        "נגמר ב־e: רק r: nice ← nicer · large ← larger.",
-        "עיצור ואחריו y: ier: easy ← easier.",
-        "קצר, עם תנועה אחת ועיצור אחד בסוף: מכפילים: big ← bigger · hot ← hotter · thin ← thinner."
+        "תיאור שנגמר ב־e מקבל רק r: nice ← nicer, large ← larger.",
+        "תיאור שנגמר בעיצור ואחריו y: ה־y מתחלפת ב־ier: easy ← easier.",
+        "תיאור קצר שנגמר בתנועה אחת ואחריה עיצור אחד: מכפילים את העיצור: big ← bigger, hot ← hotter, thin ← thinner."
       ]},
       {h:"חריגים", p:[
         "good ← better · bad ← worse · far ← farther (או further).",
@@ -54,8 +54,8 @@ window.UNITS.push({
         "אף פעם לא מחברים את שתי הדרכים: more bigger ו־more better שגויים."
       ]},
       {h:"than: ״מ…״ בהשוואה", p:[
-        "״גדול מ…״ באנגלית: bigger than. לא from, שהוא תרגום של ״מ…״ העברית, ולא then, שפירושו ״אז״ (והוא נשמע כמעט אותו דבר).",
-        "בדיבור: She's taller than me. בכתב רשמי אפשר than I am."
+        "״גדול מ…״ באנגלית הוא bigger than. שתי מילים דומות מבלבלות כאן: from היא ״מ…״ של מקום (from Haifa), ו־then פירושה ״אז״ או ״אחר כך״. than ו־then נשמעות כמעט אותו דבר, אבל נכתבות אחרת.",
+        "בדיבור אומרים She's taller than me. בכתב רשמי אפשר גם than I am."
       ]},
       {h:"as … as: שווים", p:[
         "The bus is as fast as the train (מהיר כמו). It's not as expensive as I thought (לא יקר כמו שחשבתי).",
@@ -72,34 +72,34 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"הדירה הזאת יותר גדולה", e:"This apartment is bigger.", n:"er, לא more big"},
-      {h:"הרכבת מהירה יותר מהאוטובוס", e:"The train is faster than the bus.", n:"than, לא from"},
-      {h:"זה הרבה יותר טוב", e:"It's much better.", n:"much, לא very"},
-      {h:"זה לא יקר כמו שחשבתי", e:"It's not as expensive as I thought.", n:"not as … as"},
-      {h:"האנגלית שלי משתפרת", e:"My English is getting better.", n:"get better"},
-      {h:"היא גבוהה ממני", e:"She's taller than me.", n:"than me בדיבור"}
+      {h:"הדירה הזאת יותר גדולה", e:"This apartment is bigger.", n:"big היא מילה קצרה, ולכן er בסוף, ו־g כפולה. more big אין."},
+      {h:"הרכבת מהירה יותר מהאוטובוס", e:"The train is faster than the bus.", n:"״מהאוטובוס״: ה־מ׳ של ההשוואה היא than. from מתאימה רק ל״מ…״ של מקום."},
+      {h:"זה הרבה יותר טוב", e:"It's much better.", n:"״הרבה״ לפני השוואה הוא much. very בא רק לפני תיאור רגיל: very good."},
+      {h:"זה לא יקר כמו שחשבתי", e:"It's not as expensive as I thought.", n:"שתי as עוטפות את התיאור: not as expensive as. באמצע התיאור נשאר רגיל, בלי more."},
+      {h:"האנגלית שלי משתפרת", e:"My English is getting better.", n:"״משתפר״ הוא ״נעשה יותר טוב״: getting better. אין כאן good."},
+      {h:"היא גבוהה ממני", e:"She's taller than me.", n:"קודם כול ״גבוהה יותר״ (taller), ואז than. ״ממני״ בדיבור הוא than me."}
     ],
     pairs: [
-      {a:["It's bigger than ours.","היא גדולה יותר משלנו."], b:["It's as big as ours.","היא גדולה כמו שלנו."], w:"er + than: יש הבדל. as … as: שווים."},
-      {a:["more expensive","יקר יותר (מילה ארוכה)"], b:["cheaper","זול יותר (מילה קצרה)"], w:"מילה ארוכה מקבלת more לפניה. מילה קצרה מקבלת er בסוף."},
-      {a:["much faster","הרבה יותר מהר"], b:["a bit faster","קצת יותר מהר"], w:"much ו־a lot מגדילים את ההבדל, a bit ו־a little מקטינים אותו."},
-      {a:["better","יותר טוב"], b:["worse","יותר גרוע"], w:"שני החריגים הכי נפוצים: good ← better, bad ← worse."}
+      {a:["It's bigger than ours.","היא גדולה יותר משלנו."], b:["It's as big as ours.","היא גדולה כמו שלנו."], w:"bigger than אומר שיש הבדל. as big as אומר שאין הבדל, שתיהן אותו גודל."},
+      {a:["more expensive","יקר יותר (מילה ארוכה)"], b:["cheaper","זול יותר (מילה קצרה)"], w:"ספור הברות. cheap היא הברה אחת, ולכן cheaper. expensive היא שלוש, ולכן more expensive. אף פעם לא שתי הדרכים יחד."},
+      {a:["much faster","הרבה יותר מהר"], b:["a bit faster","קצת יותר מהר"], w:"much ו־a bit באות לפני ההשוואה ואומרות כמה גדול ההפרש: הרבה, או קצת."},
+      {a:["better","יותר טוב"], b:["worse","יותר גרוע"], w:"אלה שתי מילים חדשות, לא good עם סיומת: good ← better, bad ← worse. לכן אין gooder ואין badder."}
     ],
     examples: [
       {e:"This apartment is bigger than the other one.", h:"הדירה הזאת גדולה יותר מהשנייה.", c:"home"},
       {e:"The train is faster than the bus.", h:"הרכבת מהירה יותר מהאוטובוס.", c:"travel"},
-      {e:"Tel Aviv is more expensive than Haifa.", h:"תל אביב יקרה יותר מחיפה.", c:"home", n:"מילה ארוכה: more."},
+      {e:"Tel Aviv is more expensive than Haifa.", h:"תל אביב יקרה יותר מחיפה.", c:"home", n:"expensive היא מילה ארוכה (שלוש הברות), ולכן לא מוסיפים er אלא שמים לפניה more."},
       {e:"My new laptop is much lighter.", h:"המחשב הנייד החדש שלי הרבה יותר קל.", c:"tech"},
       {e:"This one is a bit cheaper.", h:"זה קצת יותר זול.", c:"fun"},
-      {e:"She's taller than me.", h:"היא גבוהה ממני.", c:"friends", n:"בדיבור than me."},
-      {e:"Today is hotter than yesterday.", h:"היום חם יותר מאתמול.", c:"daily", n:"hot ← hotter: מכפילים את t."},
+      {e:"She's taller than me.", h:"היא גבוהה ממני.", c:"friends", n:"אחרי than אומרים בדיבור me. בכתיבה רשמית אפשר גם than I am."},
+      {e:"Today is hotter than yesterday.", h:"היום חם יותר מאתמול.", c:"daily", n:"hot היא מילה קצרה שנגמרת בתנועה אחת ואחריה עיצור, ולכן מכפילים את ה־t: hot ← hotter."},
       {e:"English is easier than I thought.", h:"אנגלית קלה יותר ממה שחשבתי.", c:"learn"},
       {e:"I feel much better now.", h:"אני מרגיש הרבה יותר טוב עכשיו.", c:"feel"},
       {e:"The traffic is worse in the morning.", h:"הפקקים גרועים יותר בבוקר.", c:"travel"},
       {e:"This app is more useful than that one.", h:"האפליקציה הזאת שימושית יותר מההיא.", c:"tech"},
       {e:"The bus is as fast as the train.", h:"האוטובוס מהיר כמו הרכבת.", c:"travel"},
       {e:"It's not as expensive as I thought.", h:"זה לא יקר כמו שחשבתי.", c:"food"},
-      {e:"My English is getting better.", h:"האנגלית שלי משתפרת.", c:"learn", n:"get better = להשתפר."},
+      {e:"My English is getting better.", h:"האנגלית שלי משתפרת.", c:"learn", n:"get better הוא ״להשתפר״, ו־is getting אומר שזה קורה בהדרגה, עכשיו."},
       {e:"Is it farther than the station?", h:"זה רחוק יותר מהתחנה?", c:"travel"},
       {e:"Can you speak a little louder?", h:"אתה יכול לדבר קצת יותר חזק?", c:"learn"},
       {e:"The new office is more comfortable.", h:"המשרד החדש נוח יותר.", c:"work"},
@@ -128,21 +128,21 @@ window.UNITS.push({
     hint: ["״הכי״: the + est (the biggest) למילים קצרות, the most למילים ארוכות","the תמיד לפני ״הכי״: the best, לא best","״אחד הכי…״: one of the + רבים: one of the best restaurants","במקום: in (the biggest city in Israel)"],
     dis: ["more","most","a","than"],
     chunks: [
-      {e:"the best …", h:"ה… הכי טוב"},
-      {e:"the most …", h:"ה… הכי …", n:"למילים ארוכות."},
-      {e:"one of the best …s", h:"אחד ה… הכי טובים", n:"ברבים."},
-      {e:"the … I've ever …", h:"ה… הכי … שאי פעם …"},
-      {e:"the worst …", h:"ה… הכי גרוע"},
-      {e:"the least …", h:"הכי פחות …"},
-      {e:"my best friend", h:"החבר הכי טוב שלי", n:"עם my, בלי the."}
+      {e:"the best …", h:"ה… הכי טוב", n:"the best הוא ״הכי טוב״. אחריו בא הדבר שמדברים עליו: the best pizza in town."},
+      {e:"the most …", h:"ה… הכי …", n:"לפני מילה ארוכה שמים the most, והמילה עצמה לא משתנה: the most interesting book."},
+      {e:"one of the best …s", h:"אחד ה… הכי טובים", n:"״אחד מהכי טובים״: יש כמה כאלה, ולכן השם תמיד ברבים: one of the best books."},
+      {e:"the … I've ever …", h:"ה… הכי … שאי פעם …", n:"אחרי ever באה הצורה השלישית: the best movie I've ever seen."},
+      {e:"the worst …", h:"ה… הכי גרוע", n:"ההפך של the best. לא the baddest."},
+      {e:"the least …", h:"הכי פחות …", n:"ההפך של the most: the least expensive."},
+      {e:"my best friend", h:"החבר הכי טוב שלי", n:"my כבר אומר איזה חבר, ולכן לא מוסיפים the: my best friend."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
         "״הכי״, מתוך קבוצה: the biggest city, the best day, the most expensive phone."
       ]},
       {h:"איך בונים את זה", p:[
-        "§the + adjective-est",
-        "§the + most + adjective",
+        "§the + תיאור עם est",
+        "§the + most + תיאור ארוך",
         "מילה קצרה: est: the cheapest, the fastest, the biggest (עם אותם כללי כתיב של er).",
         "מילה ארוכה: the most: the most expensive, the most interesting, the most important.",
         "חריגים: the best, the worst, the farthest. the most גם לבד: ״הכי הרבה״ (She has the most experience)."
@@ -152,8 +152,8 @@ window.UNITS.push({
         "יוצא מן הכלל: עם my, your, his: my best friend (החבר הכי טוב שלי), בלי the."
       ]},
       {h:"in, of, ever", p:[
-        "במקום או בקבוצה: in: the biggest city in Israel, the best player on the team, the highest mountain in the world.",
-        "בזמן: of: the best day of my life, the busiest day of the week.",
+        "״הכי… במקום״ הוא עם in: the biggest city in Israel, the best in the world. בקבוצה של אנשים אומרים on או in: the best player on the team. ה־ב׳ העברית עוזרת כאן.",
+        "״הכי… של תקופה״ הוא עם of: the best day of my life, the busiest day of the week.",
         "״הכי … שאי פעם…״: the best movie I've ever seen (have + V3, עולם 3)."
       ]},
       {h:"one of the …: ברבים", p:[
@@ -174,29 +174,29 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"זה היום הכי טוב", e:"It's the best day.", n:"the best"},
-      {h:"העיר הכי גדולה בישראל", e:"the biggest city in Israel", n:"in למקום"},
-      {h:"אחת המסעדות הכי טובות", e:"one of the best restaurants", n:"one of + רבים"},
-      {h:"הסרט הכי טוב שראיתי", e:"the best movie I've ever seen", n:"I've ever seen"},
-      {h:"הכי חשוב", e:"the most important", n:"מילה ארוכה: most"},
-      {h:"החבר הכי טוב שלי", e:"my best friend", n:"עם my, בלי the"}
+      {h:"זה היום הכי טוב", e:"It's the best day.", n:"יש רק יום אחד שהוא הכי טוב, ולכן חייבים the. good הופך ל־best."},
+      {h:"העיר הכי גדולה בישראל", e:"the biggest city in Israel", n:"״בישראל״ הוא מקום, ולכן in. לא of Israel."},
+      {h:"אחת המסעדות הכי טובות", e:"one of the best restaurants", n:"״אחת מתוך״ כמה מסעדות, ולכן restaurants עם s. בלי s המשפט לא הגיוני."},
+      {h:"הסרט הכי טוב שראיתי", e:"the best movie I've ever seen", n:"״שראיתי אי פעם״ הוא I've ever seen. ever נכנס לפני seen."},
+      {h:"הכי חשוב", e:"the most important", n:"important היא מילה ארוכה, ולכן the most לפניה, ולא est בסוף."},
+      {h:"החבר הכי טוב שלי", e:"my best friend", n:"my כבר אומר איזה חבר, ולכן אין the. בעברית יש שם ה׳, ולכן מתבלבלים."}
     ],
     pairs: [
-      {a:["the best restaurant","המסעדה הכי טובה"], b:["a better restaurant","מסעדה טובה יותר"], w:"the best: הכי, מתוך כולן. better: יותר, בהשוואה לאחרת."},
-      {a:["the most expensive","הכי יקר"], b:["the least expensive","הכי פחות יקר (הכי זול)"], w:"most: הכי. least: הכי פחות."},
-      {a:["the biggest city in Israel","העיר הכי גדולה בישראל"], b:["one of the biggest cities in Israel","אחת הערים הכי גדולות בישראל"], w:"one of the מוסיף ״אחת מ…״, והשם עובר לרבים."},
-      {a:["She has the most experience.","יש לה הכי הרבה ניסיון."], b:["Most people like it.","רוב האנשים אוהבים את זה."], w:"the most: הכי הרבה. most בלי the: רוב."}
+      {a:["the best restaurant","המסעדה הכי טובה"], b:["a better restaurant","מסעדה טובה יותר"], w:"better משווה לעוד מסעדה אחת. the best מנצחת את כולן."},
+      {a:["the most expensive","הכי יקר"], b:["the least expensive","הכי פחות יקר (הכי זול)"], w:"least הוא ההפך של most. the least expensive הוא בפועל הזול ביותר, רק בניסוח עדין."},
+      {a:["the biggest city in Israel","העיר הכי גדולה בישראל"], b:["one of the biggest cities in Israel","אחת הערים הכי גדולות בישראל"], w:"the biggest city היא רק אחת. one of the biggest cities אומר שיש כמה גדולות, וזו אחת מהן. לכן cities ברבים."},
+      {a:["She has the most experience.","יש לה הכי הרבה ניסיון."], b:["Most people like it.","רוב האנשים אוהבים את זה."], w:"ה־the משנה את המשמעות. the most experience: יותר מכולם. most people, בלי the: רוב האנשים."}
     ],
     examples: [
       {e:"It's the best day of my life.", h:"זה היום הכי טוב בחיים שלי.", c:"feel"},
       {e:"Jerusalem is the biggest city in Israel.", h:"ירושלים היא העיר הכי גדולה בישראל.", c:"travel"},
       {e:"This is the most expensive phone in the store.", h:"זה הטלפון הכי יקר בחנות.", c:"tech"},
       {e:"She's the smartest person I know.", h:"היא האדם הכי חכם שאני מכיר.", c:"friends"},
-      {e:"It's one of the best restaurants in town.", h:"זו אחת המסעדות הכי טובות בעיר.", c:"food", n:"one of the + רבים."},
+      {e:"It's one of the best restaurants in town.", h:"זו אחת המסעדות הכי טובות בעיר.", c:"food", n:"one of the הוא ״אחד מ…״, ולכן אחריו תמיד רבים: restaurants, לא restaurant."},
       {e:"That was the worst movie I've ever seen.", h:"זה היה הסרט הכי גרוע שראיתי אי פעם.", c:"fun"},
       {e:"What's the fastest way to the airport?", h:"מה הדרך הכי מהירה לשדה התעופה?", c:"travel"},
       {e:"The most important thing is to start.", h:"הדבר הכי חשוב הוא להתחיל.", c:"learn"},
-      {e:"My best friend lives in Haifa.", h:"החבר הכי טוב שלי גר בחיפה.", c:"friends", n:"my best, בלי the."},
+      {e:"My best friend lives in Haifa.", h:"החבר הכי טוב שלי גר בחיפה.", c:"friends", n:"my כבר אומר איזה חבר, ולכן לא מוסיפים the: my best friend, ולא the my best friend."},
       {e:"This is the cheapest option.", h:"זו האפשרות הכי זולה.", c:"fun"},
       {e:"Friday is the busiest day of the week.", h:"יום שישי הוא היום הכי עמוס בשבוע.", c:"work"},
       {e:"Who's the oldest in your family?", h:"מי הכי מבוגר במשפחה שלך?", c:"home"},
@@ -208,7 +208,7 @@ window.UNITS.push({
       {e:"It's the easiest app to use.", h:"זו האפליקציה הכי קלה לשימוש.", c:"tech"},
       {e:"That's the funniest thing I've ever heard.", h:"זה הדבר הכי מצחיק ששמעתי אי פעם.", c:"fun"},
       {e:"Summer is the hottest time of the year.", h:"הקיץ הוא הזמן הכי חם בשנה.", c:"daily"},
-      {e:"She has the most experience on the team.", h:"יש לה הכי הרבה ניסיון בצוות.", c:"work", n:"the most = הכי הרבה."},
+      {e:"She has the most experience on the team.", h:"יש לה הכי הרבה ניסיון בצוות.", c:"work", n:"the most לפני שם פירושו ״הכי הרבה״: יותר ניסיון מכל האחרים."},
       {e:"This is the least expensive hotel.", h:"זה המלון הכי פחות יקר.", c:"travel"},
       {e:"It's one of the most popular apps in the world.", h:"זו אחת האפליקציות הכי פופולריות בעולם.", c:"tech"},
       {e:"You're the kindest person here.", h:"אתה האדם הכי נחמד פה.", c:"feel"},
@@ -230,7 +230,7 @@ window.UNITS.push({
     {t:"cmp", h:"זה הרבה יותר טוב.", w:"It's very better.", o:["It's much better.","It's very better.","It's more better."],
      y:"״הרבה יותר״ לפני השוואה: much (או a lot): much better. very לא בא לפני השוואה. better הוא כבר ״יותר טוב״, ולכן more better שגוי."},
     {t:"cmp", h:"זה לא יקר כמו שחשבתי.", w:"It's not expensive like I thought.", o:["It's not as expensive as I thought.","It's not expensive like I thought.","It's not more expensive than I thought."],
-     y:"״לא … כמו ש…״ בהשוואה: not as … as: It's not as expensive as I thought. like אחרי תיאור לא בונה השוואה. האפשרות השלישית אומרת ״זה לא יקר יותר ממה שחשבתי״, וזו משמעות קצת אחרת."},
+     y:"״לא יקר כמו שחשבתי״ הוא not as expensive as I thought, עם as לפני התיאור ואחריו. like לא עושה את העבודה הזאת בהשוואה. האפשרות השלישית, It's not more expensive than I thought, היא אנגלית תקינה, אבל היא אומרת דבר אחר: ״זה לא יקר יותר ממה שחשבתי״, כלומר אולי בדיוק כמו שחשבת."},
     {t:"cmp", h:"תל אביב יקרה יותר מחיפה.", w:"Tel Aviv is expensiver than Haifa.", o:["Tel Aviv is more expensive than Haifa.","Tel Aviv is expensiver than Haifa.","Tel Aviv is more expensiver than Haifa."],
      y:"expensive היא מילה ארוכה (שלוש הברות), ולכן more לפניה: more expensive. er בא רק למילים קצרות. more expensiver מחבר את שתי הדרכים."},
     {t:"cmp", h:"האנגלית שלי משתפרת.", w:"My English is becoming more good.", o:["My English is getting better.","My English is becoming more good.","My English is improving more good."],
@@ -240,7 +240,7 @@ window.UNITS.push({
     {t:"sup", h:"זה היום הכי טוב בחיים שלי.", w:"It's the most good day of my life.", o:["It's the best day of my life.","It's the most good day of my life.","It's the better day of my life."],
      y:"good הוא חריג: the best. the most good שגוי. better הוא ״יותר טוב״ (בין שניים), ולא ״הכי טוב״. בעברית ״הכי״ בא לפני כל תואר, ולכן מתפתים ל־the most good."},
     {t:"sup", h:"אחת המסעדות הכי טובות בעיר.", w:"one of the best restaurant in town", o:["one of the best restaurants in town","one of the best restaurant in town","one of best restaurants in town"],
-     y:"one of the ואחריו שם ברבים: restaurants. המשמעות היא ״אחת מתוך המסעדות הכי טובות״, ולכן רבים. בלי the המבנה חסר. בעברית ״אחת המסעדות״ גם ברבים."},
+     y:"אחרי one of the בא תמיד רבים: restaurants. המשמעות היא ״אחת מתוך המסעדות הכי טובות״, כלומר יש כמה. באפשרות השנייה חסר ה־s, ובשלישית חסר ה־the לפני best. גם בעברית אומרים ״אחת המסעדות״, ברבים."},
     {t:"sup", h:"הסרט הכי טוב שראיתי אי פעם.", w:"The best movie that I saw ever.", o:["The best movie I've ever seen.","The best movie that I saw ever.","The most good movie I ever saw."],
      y:"״הכי … שאי פעם…״: the best … I've ever + צורה שלישית: I've ever seen. ever בא לפני הפועל, לא בסוף. באנגלית אמריקאית מדוברת שומעים גם I ever saw, אבל the most good שגוי בכל מקרה."},
     {t:"sup", h:"הכי טוב בעולם", w:"the best of the world", o:["the best in the world","the best of the world","the most best in the world"],
@@ -267,11 +267,11 @@ window.UNITS.push({
   meaning: [
     {t:"cmp", e:"It's not as big as I thought.", o:["זה קטן ממה שחשבתי","זה גדול כמו שחשבתי","זה גדול ממה שחשבתי"], y:"not as … as אומר שזה פחות ממה שחשבת: לא גדול כמו שחשבתי, כלומר קטן יותר. ״גדול כמו שחשבתי״ הוא It's as big as I thought."},
     {t:"cmp", e:"My English is getting better.", o:["האנגלית שלי משתפרת","האנגלית שלי הכי טובה","האנגלית שלי טובה מאוד"], y:"get better פירושו להשתפר, תהליך. ״הכי טובה״ הוא the best, ו״טובה מאוד״ הוא very good. getting מראה שזה קורה עכשיו."},
-    {t:"cmp", e:"She's two years older than me.", o:["היא גדולה ממני בשנתיים","היא בת שנתיים","אני גדול ממנה בשנתיים"], y:"older than me: מבוגרת ממני, וההפרש בא לפני: two years older. אם אני הייתי המבוגר: I'm two years older than her."},
+    {t:"cmp", e:"She's two years older than me.", o:["היא גדולה ממני בשנתיים","היא בת שנתיים","אני גדול ממנה בשנתיים"], y:"older than me: מבוגרת ממני, וההפרש בא לפני: two years older. אם אני הייתי המבוגר: I'm two years older than her. ״היא בת שנתיים״ הוא She's two years old, בלי older ובלי than."},
     {t:"cmp", e:"It's a bit cheaper.", o:["זה קצת יותר זול","זה הרבה יותר זול","זה הכי זול"], y:"a bit לפני השוואה: קצת. ״הרבה יותר״ הוא much cheaper, ו״הכי זול״ הוא the cheapest. a little אומר אותו דבר."},
     {t:"sup", e:"one of the best", o:["אחד הטובים ביותר","הכי טוב, היחיד","אחד טוב"], y:"one of the best פירושו ״אחד מתוך הטובים ביותר״. ״הכי טוב, היחיד״ הוא the best, ו״אחד טוב״ הוא a good one."},
     {t:"sup", e:"the least expensive", o:["הכי פחות יקר (הכי זול)","הכי יקר","פחות יקר מ…"], y:"the least הוא ההפך של the most: הכי פחות. ״פחות יקר מ…״ הוא less expensive than. בפועל זה ״הכי זול״."},
-    {t:"sup", e:"the best movie I've ever seen", o:["הסרט הכי טוב שראיתי אי פעם","הסרט האחרון שראיתי","סרט טוב שראיתי פעם"], y:"the best … I've ever seen: הכי טוב מכל מה שראיתי בחיים. ״האחרון שראיתי״ הוא the last movie I saw."},
+    {t:"sup", e:"the best movie I've ever seen", o:["הסרט הכי טוב שראיתי אי פעם","הסרט האחרון שראיתי","סרט טוב שראיתי פעם"], y:"the best … I've ever seen: הכי טוב מכל מה שראיתי בחיים. ״האחרון שראיתי״ הוא the last movie I saw. ״סרט טוב שראיתי פעם״ היה a good movie I once saw."},
     {t:"sup", e:"She has the most experience.", o:["יש לה הכי הרבה ניסיון","יש לה רוב הניסיון","יש לה יותר ניסיון ממני"], y:"the most לבד פירושו ״הכי הרבה״. ״יותר ממני״ הוא more experience than me. ו־most בלי the הוא ״רוב״."}
   ],
   scene: {

@@ -68,12 +68,12 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"תודה שהזמנתם אותי", e:"Thank you for having me.", n:"for having me"},
-      {h:"הרימו יד אם שכחתם פעם סיסמה", e:"Raise your hand if you've ever forgotten a password.", n:"if + have ever"},
-      {h:"בסוף ההרצאה תדעו שלוש דרכים לחסוך שעה ביום", e:"By the end of this talk, you'll know three ways to save an hour a day.", n:"By the end of"},
-      {h:"אתחיל בשאלה", e:"Let me start with a question.", n:"Let me start with"},
-      {h:"הנה מה שאדבר עליו היום", e:"Here's what I'll cover today.", n:"cover = לכסות נושאים"},
-      {h:"בואו נצלול פנימה", e:"Let's dive in.", n:"מתחילים"}
+      {h:"תודה שהזמנתם אותי", e:"Thank you for having me.", n:"having כאן הוא ״לארח״. אחרי for הפועל מקבל ing. מתאים לאורח, לא למי שמארגן."},
+      {h:"הרימו יד אם שכחתם פעם סיסמה", e:"Raise your hand if you've ever forgotten a password.", n:"if you've ever שואל על כל החיים, ולכן forgotten, הצורה השלישית. hand ביחיד: כל אחד מרים יד אחת."},
+      {h:"בסוף ההרצאה תדעו שלוש דרכים לחסוך שעה ביום", e:"By the end of this talk, you'll know three ways to save an hour a day.", n:"״עד סוף ההרצאה״. הקהל יודע מה ירוויח, ולכן נשאר. you'll know ולא you know."},
+      {h:"אתחיל בשאלה", e:"Let me start with a question.", n:"Let me start with הוא ״תנו לי להתחיל ב…״. start בלי to, כי הוא בא אחרי let."},
+      {h:"הנה מה שאדבר עליו היום", e:"Here's what I'll cover today.", n:"cover כאן הוא ״לעבור על נושאים״, ולא ״לכסות״. Here's what I'll, בסדר רגיל, כי זו לא שאלה."},
+      {h:"בואו נצלול פנימה", e:"Let's dive in.", n:"״בואו נצלול פנימה״: די להקדמות. מתאים לטון קליל, פחות לטקס רשמי."}
     ],
     pairs: [
       {a:["Hello, my name is Daniel and I will talk about AI.","שלום, קוראים לי דניאל ואדבר על AI. (חלש)"], b:["Raise your hand if you've ever felt lost in a class.","הרימו יד אם הרגשתם פעם אבודים בשיעור. (תופס)"], w:"השני גורם לקהל לפעול ולהרגיש, מהשנייה הראשונה."},
@@ -169,18 +169,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"לסיכום, הבעיה אמיתית, והפתרון בידיים שלנו", e:"To wrap up, the problem is real, and the solution is in our hands.", n:"To wrap up"},
-      {h:"אם תזכרו דבר אחד מהיום, שזה יהיה זה", e:"If you remember one thing from today, let it be this.", n:"let it be this"},
-      {h:"האתגר שלי אליכם הוא פשוט", e:"My challenge to you is simple.", n:"My challenge to you"},
-      {h:"תודה רבה שהקשבתם", e:"Thank you so much for listening.", n:"for + ing"},
-      {h:"אשמח לענות על כמה שאלות", e:"I'm happy to take a few questions.", n:"take questions"},
-      {h:"אני אהיה פה אחרי ההרצאה", e:"I'll be around after the talk.", n:"be around"}
+      {h:"לסיכום, הבעיה אמיתית, והפתרון בידיים שלנו", e:"To wrap up, the problem is real, and the solution is in our hands.", n:"wrap up הוא ״לסיים, לסגור״, כמו לעטוף חבילה. אחריו פסיק, ואז המסר במשפט אחד."},
+      {h:"אם תזכרו דבר אחד מהיום, שזה יהיה זה", e:"If you remember one thing from today, let it be this.", n:"בוחרים דבר אחד בלבד. let it be this, ואז עוצרים שנייה לפני שאומרים מהו."},
+      {h:"האתגר שלי אליכם הוא פשוט", e:"My challenge to you is simple.", n:"challenge to you ולא for you. קריאה לפעולה: משהו קטן שהקהל יכול לעשות מחר."},
+      {h:"תודה רבה שהקשבתם", e:"Thank you so much for listening.", n:"so much חזק יותר מ־very much. אחרי for בא listening עם ing."},
+      {h:"אשמח לענות על כמה שאלות", e:"I'm happy to take a few questions.", n:"take questions הוא ״לענות על שאלות״. a few אומר שהזמן מוגבל."},
+      {h:"אני אהיה פה אחרי ההרצאה", e:"I'll be around after the talk.", n:"be around הוא ״להיות בסביבה״. הזמנה עדינה לגשת ולדבר."}
     ],
     pairs: [
       {a:["That's it. Questions?","זהו. שאלות? (חלש)"], b:["If you remember one thing from today, let it be this: every child matters. Thank you.","אם תזכרו דבר אחד מהיום: כל ילד חשוב. תודה. (חזק)"], w:"השני משאיר מסר אחד ברור, ומסמן לקהל מתי למחוא כפיים."},
       {a:["I will be here after if you want.","(תרגום מילולי)"], b:["I'll be around after the talk if you'd like to chat.","אהיה פה אחרי ההרצאה, אם תרצו לדבר."], w:"be around = להיות בסביבה. if you'd like נשמע מנומס יותר מ־if you want."},
       {a:["In conclusion, I said that…","לסיכום, אמרתי ש… (יבש)"], b:["So, what does this all mean?","אז מה כל זה אומר? (מעורר)"], w:"שאלה רטורית מעוררת את הקהל לקראת הסוף, ולא רק חוזרת על מה שנאמר."},
-      {a:["Thank you for your listening.","(שגוי)"], b:["Thank you so much for listening.","תודה רבה שהקשבתם."], w:"Thank you for + ing, בלי your."}
+      {a:["Thank you for your listening.","(שגוי)"], b:["Thank you so much for listening.","תודה רבה שהקשבתם."], w:"אחרי Thank you for בא פועל עם ing: for listening, for coming. העברית אומרת ״תודה על ההקשבה שלכם״, ולכן נוטים להוסיף your, אבל באנגלית זה נשמע לא טבעי."}
     ],
     examples: [
       {e:"To wrap up, the problem is real, and the solution is in our hands.", h:"לסיכום, הבעיה אמיתית, והפתרון בידיים שלנו.", c:"work"},
@@ -226,7 +226,7 @@ window.UNITS.push({
     {t:"open", h:"בסוף ההרצאה תדעו שלוש דרכים…", w:"In the end of my lecture you will know three ways…", o:["By the end of this talk, you'll know three ways…","In the end of my lecture you will know three ways…","At the finish of this talk, you know three ways…"],
      y:"״עד סוף ההרצאה״: By the end of this talk. In the end of לא קיים: in the end (בלי of) פירושו ״בסוף, בסופו של דבר״. talk טבעי יותר מ־lecture בכנס. At the finish לא קיים, ו־you know חסר will."},
     {t:"open", h:"שלום, קוראים לי דניאל, ואדבר על AI (פתיחה חזקה יותר).", w:"Hello, my name is Daniel and I will talk about AI.", o:["Let me start with a question.","Hello, my name is Daniel and I will talk about AI.","Hello, I am Daniel and this is my talk about AI."],
-     y:"שתי הפתיחות האחרות נכונות בדקדוק, אבל הן הכי חלשות: הקהל כבר יודע מי אתה ועל מה תדבר. Let me start with a question תופס את הקהל מהשנייה הראשונה. את השם אפשר לתת אחר כך, בקצרה."},
+     y:"שתי הפתיחות האחרות נכונות בדקדוק, אבל הן הכי חלשות: הקהל כבר יודע מי אתה ועל מה תדבר. Let me start with a question תופס את הקהל מהשנייה הראשונה. את השם אפשר לתת אחר כך, בקצרה. ככל שהפתיחה קצרה ומסקרנת יותר, כך הקהל מקשיב יותר לפרטים שיבואו אחריה."},
     {t:"open", h:"שומעים אותי שם מאחור?", w:"You hear me there in the back?", o:["Can everyone hear me at the back?","You hear me there in the back?","Are you hearing me in the behind?"],
      y:"שאלה צריכה קרון: Can everyone hear me…? בלי קרון (You hear me?) זה נשמע לא מנומס. hear הוא פועל של קליטה, ולכן לא בא בדרך כלל עם ing. ״מאחור״ באולם: at the back, ולא in the behind."},
     {t:"open", h:"אני הולך לשתף אתכם בשלושה רעיונות.", w:"I am going to share with you three ideas.", o:["I'm going to share three ideas with you.","I am going to share with you three ideas.","I go to share three ideas with you."],
@@ -261,14 +261,14 @@ window.UNITS.push({
     {t:"clos", s:"We're almost out ___ time.", o:["of","from","with"], y:"התשובה: of. out of time = נגמר הזמן. from ו־with לא מתאימים, גם אם בעברית ״מ־״. זה סימן שמגיעים לסוף."}
   ],
   meaning: [
-    {t:"open", e:"Thank you for having me.", o:["תודה שהזמנתם אותי","תודה שיש לכם אותי","תודה שאני שלכם"], y:"Thank you for having me = תודה שהזמנתם אותי, כשאתה האורח. have כאן פירושו לארח, ולא ״יש לי״."},
-    {t:"open", e:"Show of hands: who here is a teacher?", o:["הצבעה בהרמת ידיים: מי פה מורה?","תראו את הידיים שלכם","מי מראה למורה?"], y:"show of hands = הצבעה בהרמת ידיים. זו דרך לתפוס את הקהל ולגרום לו לפעול כבר בפתיחה, לפני שאמרת מילה על עצמך."},
-    {t:"open", e:"Let's dive in.", o:["בואו נתחיל, נצלול לעניין","בואו נקפוץ לבריכה","בואו נשחה"], y:"dive in = לצלול פנימה: להתחיל בעניין עצמו, בלי עוד הקדמות. אין כאן מים אמיתיים. אחרי זה באה הנקודה הראשונה."},
-    {t:"open", e:"Feel free to interrupt me with questions.", o:["אתם מוזמנים לעצור אותי עם שאלות","אל תפריעו לי","שאלות רק בסוף"], y:"Feel free to = אתם מוזמנים ל…. interrupt = להפריע, לעצור באמצע. כאן זו הזמנה פתוחה, ולא איסור."},
-    {t:"clos", e:"To wrap up, the problem is real.", o:["לסיכום, הבעיה אמיתית","לעטוף את הבעיה","הבעיה עטופה"], y:"To wrap up = לסיכום, לסגור. wrap פירושו לעטוף, אבל בביטוי הזה הוא אומר לסיים, כמו לעטוף מתנה בסוף."},
-    {t:"clos", e:"If you remember one thing from today, let it be this.", o:["אם תזכרו דבר אחד מהיום, שזה יהיה הדבר הזה","תזכרו הכול מהיום","תנו לי לזכור דבר אחד"], y:"let it be this = שזה יהיה הדבר הזה. הדובר בוחר מסר אחד, ומבקש מהקהל לקחת אותו הביתה, גם אם ישכח את כל השאר."},
-    {t:"clos", e:"I'll be around after the talk.", o:["אהיה פה בסביבה אחרי ההרצאה","אסתובב סביב ההרצאה","אחזור אחרי ההרצאה"], y:"be around = להיות בסביבה, זמין לשיחה. זו הזמנה לקהל לגשת אליך אחרי ההרצאה, ולשאול או להכיר."},
-    {t:"clos", e:"We're almost out of time.", o:["כמעט נגמר לנו הזמן","אנחנו כמעט מחוץ לזמן","אנחנו מאחרים"], y:"out of time = נגמר הזמן. almost = כמעט. זה סימן לקהל שמגיעים לסוף, ושעכשיו בא החלק החשוב: המסר."}
+    {t:"open", e:"Thank you for having me.", o:["תודה שהזמנתם אותי","תודה שיש לכם אותי","תודה שאני שלכם"], y:"Thank you for having me = תודה שהזמנתם אותי, כשאתה האורח. have כאן פירושו לארח, ולא ״יש לי״. ״תודה שאני שלכם״ הוא תרגום מילולי של have בתור ״יש״, והוא לא קיים באנגלית במשמעות הזאת."},
+    {t:"open", e:"Show of hands: who here is a teacher?", o:["הצבעה בהרמת ידיים: מי פה מורה?","תראו את הידיים שלכם","מי מראה למורה?"], y:"show of hands = הצבעה בהרמת ידיים. זו דרך לתפוס את הקהל ולגרום לו לפעול כבר בפתיחה, לפני שאמרת מילה על עצמך. ״מי מראה למורה?״ היה Who shows the teacher? כאן show הוא שם, ״הצגה״ של ידיים."},
+    {t:"open", e:"Let's dive in.", o:["בואו נתחיל, נצלול לעניין","בואו נקפוץ לבריכה","בואו נשחה"], y:"dive in = לצלול פנימה: להתחיל בעניין עצמו, בלי עוד הקדמות. אין כאן מים אמיתיים. אחרי זה באה הנקודה הראשונה. במשמעות הפיזית אומרים dive into the pool, עם המקום."},
+    {t:"open", e:"Feel free to interrupt me with questions.", o:["אתם מוזמנים לעצור אותי עם שאלות","אל תפריעו לי","שאלות רק בסוף"], y:"Feel free to הוא ״אתם מוזמנים ל…״, ו־interrupt הוא ״לעצור באמצע״. ביחד זו הזמנה: אל תחכו לסוף. ״אל תפריעו לי״ הוא Please don't interrupt me. ״שאלות רק בסוף״ הוא Please keep your questions until the end."},
+    {t:"clos", e:"To wrap up, the problem is real.", o:["לסיכום, הבעיה אמיתית","לעטוף את הבעיה","הבעיה עטופה"], y:"To wrap up = לסיכום, לסגור. wrap פירושו לעטוף, אבל בביטוי הזה הוא אומר לסיים, כמו לעטוף מתנה בסוף. ״עטופה״ היה The problem is wrapped, בלי To ובלי up."},
+    {t:"clos", e:"If you remember one thing from today, let it be this.", o:["אם תזכרו דבר אחד מהיום, שזה יהיה הדבר הזה","תזכרו הכול מהיום","תנו לי לזכור דבר אחד"], y:"let it be this = שזה יהיה הדבר הזה. הדובר בוחר מסר אחד, ומבקש מהקהל לקחת אותו הביתה, גם אם ישכח את כל השאר. ״תזכרו הכול״ הוא Remember everything. ״תנו לי לזכור״ הוא Let me remember."},
+    {t:"clos", e:"I'll be around after the talk.", o:["אהיה פה בסביבה אחרי ההרצאה","אסתובב סביב ההרצאה","אחזור אחרי ההרצאה"], y:"be around = להיות בסביבה, זמין לשיחה. זו הזמנה לקהל לגשת אליך אחרי ההרצאה, ולשאול או להכיר. ״אחזור״ הוא I'll be back, ו־back ו־around קל לבלבל."},
+    {t:"clos", e:"We're almost out of time.", o:["כמעט נגמר לנו הזמן","אנחנו כמעט מחוץ לזמן","אנחנו מאחרים"], y:"out of time = נגמר הזמן. almost = כמעט. זה סימן לקהל שמגיעים לסוף, ושעכשיו בא החלק החשוב: המסר. ״אנחנו מאחרים״ הוא We're running late."}
   ],
   scene: {
     who: "Ms. Patel · conference host",

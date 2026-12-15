@@ -67,16 +67,16 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"יש שלוש סיבות שזה חשוב", e:"There are three reasons why this matters.", n:"מכריזים על המבנה"},
-      {h:"קודם כול, למורים אין זמן", e:"First of all, teachers don't have time.", n:"First of all"},
-      {h:"פירוש הדבר שהם יכולים להתמקד בתלמידים", e:"This means that they can focus on students.", n:"This means, בלי ing"},
-      {h:"אני מודה שזה יקר, אבל זה חוסך זמן", e:"Admittedly, it's expensive, but it saves time.", n:"Admittedly, …, but"},
-      {h:"בשקלול הכול, היתרונות גדולים מהסיכונים", e:"On balance, the benefits are greater than the risks.", n:"On balance"},
-      {h:"בהתחשב בכך שלבתי ספר אין תקציב, זה חייב להיות חינמי", e:"Given that schools have no budget, it must be free.", n:"Given that"}
+      {h:"יש שלוש סיבות שזה חשוב", e:"There are three reasons why this matters.", n:"מספר בהתחלה נותן לקהל מפה: שלוש סיבות, והם יספרו איתך. matters עם s, כי this הוא אחד."},
+      {h:"קודם כול, למורים אין זמן", e:"First of all, teachers don't have time.", n:"First of all הוא ״קודם כול״. אחריו Secondly ו־Finally, ולא second of all."},
+      {h:"פירוש הדבר שהם יכולים להתמקד בתלמידים", e:"This means that they can focus on students.", n:"mean הוא מצב, ולכן This means ולא This is meaning."},
+      {h:"אני מודה שזה יקר, אבל זה חוסך זמן", e:"Admittedly, it's expensive, but it saves time.", n:"נותנים נקודה לצד השני לפני שהוא מבקש אותה, ואז but והטיעון שלך."},
+      {h:"בשקלול הכול, היתרונות גדולים מהסיכונים", e:"On balance, the benefits are greater than the risks.", n:"balance הוא ״מאזניים״: שקלת את שני הצדדים, ורק אז הכרעת."},
+      {h:"בהתחשב בכך שלבתי ספר אין תקציב, זה חייב להיות חינמי", e:"Given that schools have no budget, it must be free.", n:"Given that הוא ״בהתחשב בכך ש…״. מתאים לעובדה שכולם מסכימים עליה."}
     ],
     pairs: [
       {a:["First of all…, second of all…","(נשמע ילדותי)"], b:["First of all…, secondly…","קודם כול…, שנית…"], w:"Secondly או The second reason is נשמעים מקצועיים בדיבייט."},
-      {a:["This is meaning that…","(שגוי)"], b:["This means that…","פירוש הדבר ש…"], w:"mean הוא פועל של מצב, ולא בא עם ing."},
+      {a:["This is meaning that…","(שגוי)"], b:["This means that…","פירוש הדבר ש…"], w:"mean מתאר משמעות, לא פעולה שקורית עכשיו, ולכן הוא לא מקבל am/is/are + ing. אומרים This means, עם s, כי This הוא ״זה״, כמו it."},
       {a:["It's expensive. It saves time.","זה יקר. זה חוסך זמן."], b:["Admittedly, it's expensive, but it saves time.","אני מודה שזה יקר, אבל זה חוסך זמן."], w:"השני מודה בנקודה של הצד השני, ואז מראה למה היא פחות חשובה."},
       {a:["So, the AI is good.","אז, הבינה המלאכותית טובה."], b:["On balance, the benefits are greater than the risks.","בשקלול הכול, היתרונות גדולים מהסיכונים."], w:"השני מסכם בצורה שקולה, ומכיר בכך שיש גם סיכונים."}
     ],
@@ -166,17 +166,17 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"ייתכן שזה נכון, אבל זו לא כל התמונה", e:"That may be true, but it's not the whole picture.", n:"מכירים ואז הופכים"},
-      {h:"הייתי חולק על זה", e:"I'd challenge that.", n:"I'd challenge"},
-      {h:"גם אם זה היה נכון, זה לא היה משנה את התוצאה", e:"Even if that were true, it wouldn't change the result.", n:"were לדמיון"},
-      {h:"אתה מניח שמורים לא רוצים עזרה", e:"You're assuming that teachers don't want help.", n:"חושפים הנחה"},
-      {h:"הראיות מצביעות על משהו אחר", e:"The evidence suggests otherwise.", n:"otherwise"},
-      {h:"תתקן אותי אם אני טועה, אבל…", e:"Correct me if I'm wrong, but didn't your study show the opposite?", n:"I'm wrong"}
+      {h:"ייתכן שזה נכון, אבל זו לא כל התמונה", e:"That may be true, but it's not the whole picture.", n:"may be הוא ״ייתכן״, בשתי מילים. the whole picture הוא ״כל התמונה״: הטיעון נכון, אבל חלקי."},
+      {h:"הייתי חולק על זה", e:"I'd challenge that.", n:"I'd מרכך, ו־that מצביע על הטיעון. אתה מאתגר את הרעיון, ולא את האדם."},
+      {h:"גם אם זה היה נכון, זה לא היה משנה את התוצאה", e:"Even if that were true, it wouldn't change the result.", n:"were ולא was: דמיון. אתה אומר ״זה לא נכון, אבל נניח שכן״."},
+      {h:"אתה מניח שמורים לא רוצים עזרה", e:"You're assuming that teachers don't want help.", n:"assume הוא ״להניח בלי לבדוק״. במקום להתווכח, מראים על מה הטיעון עומד."},
+      {h:"הראיות מצביעות על משהו אחר", e:"The evidence suggests otherwise.", n:"otherwise כאן הוא ״אחרת, להפך״. the evidence הוא יחיד, ולכן suggests עם s."},
+      {h:"תתקן אותי אם אני טועה, אבל…", e:"Correct me if I'm wrong, but didn't your study show the opposite?", n:"נשמע צנוע, אבל בעצם אתה בטוח שאתה צודק. אחרי but באה שאלה שלילית: didn't."}
     ],
     pairs: [
-      {a:["You're wrong.","אתה טועה. (התקפה)"], b:["I'd challenge that.","הייתי חולק על זה. (ענייני)"], w:"השני חולק על הטיעון, לא על האדם."},
+      {a:["You're wrong.","אתה טועה. (התקפה)"], b:["I'd challenge that.","הייתי חולק על זה. (ענייני)"], w:"You're wrong מדבר על האדם, ונשמע כמו התקפה. I'd challenge that מדבר על הטענה (that), ולכן אפשר לחלוק בתוקף בלי לפגוע."},
       {a:["Even if that was true…","(בדיבור, בסדר)"], b:["Even if that were true…","גם אם זה היה נכון… (חד יותר)"], w:"were הוא צורת הדמיון. בדיבייט ובכתיבה הוא נשמע מדויק ומשכיל."},
-      {a:["Correct me if I wrong.","(שגוי)"], b:["Correct me if I'm wrong.","תתקן אותי אם אני טועה."], w:"wrong הוא תיאור, ולכן צריך am: I'm wrong."},
+      {a:["Correct me if I wrong.","(שגוי)"], b:["Correct me if I'm wrong.","תתקן אותי אם אני טועה."], w:"wrong הוא תיאור (״טועה״), לא פועל. באנגלית תיאור צריך לפניו be, ועם I זה am: if I'm wrong. בעברית אין כאן מילה כזאת, ולכן קל לשכוח אותה."},
       {a:["No! That's not true!","לא! זה לא נכון!"], b:["That may be true in some cases, but the evidence suggests otherwise.","ייתכן שזה נכון בחלק מהמקרים, אבל הראיות מצביעות על משהו אחר."], w:"השני רגוע, מכיר בחלק מהטענה, ומבסס את המחלוקת על ראיות."}
     ],
     examples: [
@@ -229,9 +229,9 @@ window.UNITS.push({
     {t:"arg", h:"יש שלוש סיבות שזה חשוב.", w:"There is three reasons that it's important.", o:["There are three reasons why this matters.","There is three reasons that it's important.","It has three reasons why this matters."],
      y:"לפני רבים: There are, ולא There is. three reasons why = שלוש סיבות ש…, עם why. It has הוא תרגום של ״יש לזה״, ולא מתאים לפתיחה של טיעון. matters = חשוב, פועל שנשמע טבעי בדיבייט."},
     {t:"reb", h:"תתקן אותי אם אני טועה, אבל…", w:"Correct me if I wrong, but…", o:["Correct me if I'm wrong, but…","Correct me if I wrong, but…","Fix me if I'm mistake, but…"],
-     y:"wrong הוא תיאור, ולכן צריך be: if I'm wrong. בעברית ״אני טועה״ הוא פועל, ולכן נשמט am. Fix me נשמע כמו ״תתקן אותי״ במובן של מכשיר מקולקל. I'm mistake שגוי: I'm mistaken, או פשוט I'm wrong."},
+     y:"wrong הוא תיאור, ולכן צריך be: if I'm wrong. בעברית ״אני טועה״ הוא פועל, ולכן נשמט am. Fix me נשמע כמו ״תתקן אותי״ במובן של מכשיר מקולקל. I'm mistake שגוי: I'm mistaken, או פשוט I'm wrong. ב־if I wrong חסר am, בדיוק כמו ב־I tired."},
     {t:"reb", h:"גם אם זה היה נכון, זה לא היה משנה את התוצאה.", w:"Even if that is true, it won't change the result.", o:["Even if that were true, it wouldn't change the result.","Even if that is true, it won't change the result.","Even that were true, it wouldn't change the result."],
-     y:"״גם אם זה היה נכון״ הוא דמיון: Even if that were true, ואז wouldn't. that is true ו־won't הופכים את זה להודאה שזה אולי נכון באמת. ובלי if (Even that were) המשפט שבור."},
+     y:"״גם אם זה היה נכון״ הוא דמיון: Even if that were true, ואז wouldn't. that is true ו־won't הופכים את זה להודאה שזה אולי נכון באמת. ובלי if (Even that were) המשפט שבור. Even לבד הוא ״אפילו״, ורק Even if הוא ״גם אם״."},
     {t:"reb", h:"אתה טועה (על במה, בדיבייט).", w:"You're wrong and you don't understand.", o:["I'd challenge that.","You're wrong and you don't understand.","You are not right at all."],
      y:"בדיבייט באנגלית תוקפים את הטיעון, לא את האדם. I'd challenge that ענייני ורגוע. You don't understand נשמע כמו עלבון, והקהל עובר לצד השני. You are not right at all ישיר מדי, וחסר בו המשך שמסביר למה."},
     {t:"reb", h:"ייתכן שזה נכון, אבל זו לא כל התמונה.", w:"Maybe it's true, but it's not all the picture.", o:["That may be true, but it's not the whole picture.","Maybe it's true, but it's not all the picture.","That maybe true, but it's not the whole picture."],
@@ -243,7 +243,7 @@ window.UNITS.push({
   ],
   choose: [
     {t:"arg", s:"There ___ three reasons why this matters.", o:["are","is","have"], y:"התשובה: are. There are לפני רבים (three reasons). There is לפני אחד, ו־There have לא מתאים כאן."},
-    {t:"arg", s:"This ___ that they can focus on students.", o:["means","is meaning","mean"], y:"התשובה: means. This means that… = פירוש הדבר ש…. mean לא בא עם ing, ו־this צריך s, כי זה אחד."},
+    {t:"arg", s:"This ___ that they can focus on students.", o:["means","is meaning","mean"], y:"התשובה: means. This means that… = פירוש הדבר ש…. mean לא בא עם ing, ו־this צריך s, כי זה אחד. is meaning לא מתאים, כי mean הוא מצב, כמו know או need."},
     {t:"arg", s:"___, it's expensive, but it saves time.", o:["Admittedly","Admitted","Admit"], y:"התשובה: Admittedly. Admittedly, …, but… = אני מודה ש…, אבל. Admitted ו־Admit לא פותחים כך משפט."},
     {t:"arg", s:"On ___, the benefits are greater than the risks.", o:["balance","the balance","balanced"], y:"התשובה: balance. On balance = בשקלול הכול, בלי the. balanced הוא תיאור, ולא מתאים לביטוי. זה סיכום שקול."},
     {t:"arg", s:"___ that schools have no budget, it must be free.", o:["Given","Giving","Give"], y:"התשובה: Given. Given that… = בהתחשב בכך ש…. Giving פירושו ״נותן״, ו־Give הוא ציווי. אחרי Given that בא משפט שלם."},
@@ -251,21 +251,21 @@ window.UNITS.push({
     {t:"arg", s:"First of all, … ___, it's easy to use.", o:["Secondly","Second of all","In second"], y:"התשובה: Secondly. אחרי First of all, השלב הבא הוא Secondly. Second of all נשמע ילדותי, ו־In second לא קיים."},
     {t:"reb", s:"That ___ be true, but it's not the whole picture.", o:["may","maybe","is maybe"], y:"התשובה: may. That may be true = ייתכן שזה נכון. maybe היא מילה אחת (אולי), ולא מתאימה לפני be."},
     {t:"reb", s:"Even if that ___ true, it wouldn't change the result.", o:["were","is","will be"], y:"התשובה: were. Even if that were true = גם אם זה היה נכון, דמיון. is ו־will be לא מתאימים לדמיון עם wouldn't."},
-    {t:"reb", s:"Correct me if I'___ wrong.", o:["m","ve","d"], y:"התשובה: m. if I'm wrong = אם אני טועה. wrong הוא תיאור, ולכן צריך am. I've ו־I'd לא מתאימים כאן."},
+    {t:"reb", s:"Correct me if I'___ wrong.", o:["m","ve","d"], y:"התשובה: m. wrong הוא תיאור, ולכן צריך am: if I'm wrong. I've wrong היה ״יש לי שגוי״, ו־I'd wrong היה ״הייתי שגוי״ בלי be. אחרי שני אלה צריך פועל, ו־wrong הוא לא פועל."},
     {t:"reb", s:"Let me push back ___ that.", o:["on","to","at"], y:"התשובה: on. push back on = לחלוק על. to ו־at לא יוצרים את הביטוי הזה. push back (בלי on) יכול לפירושו גם לדחות בזמן."},
     {t:"reb", s:"The evidence suggests ___.", o:["otherwise","other","others"], y:"התשובה: otherwise. suggests otherwise = מצביע על משהו אחר. other ו־others לא מתאימים בסוף המשפט במשמעות הזאת."},
     {t:"reb", s:"You're ___ that teachers don't want help.", o:["assuming","assume","assumed that"], y:"התשובה: assuming. You're assuming that… = אתה מניח ש…. אחרי you're בא ing. assume בבסיס לא בא אחרי be."},
     {t:"reb", s:"That argument doesn't hold ___.", o:["up","on","out"], y:"התשובה: up. doesn't hold up = לא עומד במבחן. hold on פירושו לחכות, ו־hold out פירושו להחזיק מעמד."}
   ],
   meaning: [
-    {t:"arg", e:"Admittedly, it's expensive, but it saves time.", o:["אני מודה שזה יקר, אבל זה חוסך זמן","זה התקבל כיקר","אני מודה שזה חוסך זמן ויקר מדי"], y:"Admittedly = אני מודה ש…: מכירים בנקודה של הצד השני. אחרי but בא הטיעון שלך, שהוא החשוב יותר."},
-    {t:"arg", e:"On balance, the benefits are greater than the risks.", o:["בשקלול הכול, היתרונות גדולים מהסיכונים","על המאזניים יש יתרונות","היתרונות והסיכונים שווים"], y:"On balance = אחרי ששוקלים הכול. זה סיכום שקול, שמכיר בכך שיש גם סיכונים, אבל מכריע לטובת היתרונות."},
+    {t:"arg", e:"Admittedly, it's expensive, but it saves time.", o:["אני מודה שזה יקר, אבל זה חוסך זמן","זה התקבל כיקר","אני מודה שזה חוסך זמן ויקר מדי"], y:"Admittedly = אני מודה ש…: מכירים בנקודה של הצד השני. אחרי but בא הטיעון שלך, שהוא החשוב יותר. ״זה התקבל כיקר״ מבלבל בין admit (להודות) ל־accept (לקבל). ובמשפט עצמו החיסכון בזמן הוא יתרון, לא עוד הודאה."},
+    {t:"arg", e:"On balance, the benefits are greater than the risks.", o:["בשקלול הכול, היתרונות גדולים מהסיכונים","על המאזניים יש יתרונות","היתרונות והסיכונים שווים"], y:"On balance = אחרי ששוקלים הכול. זה סיכום שקול, שמכיר בכך שיש גם סיכונים, אבל מכריע לטובת היתרונות. ״שווים״ היה The benefits and risks are equal."},
     {t:"arg", e:"It follows that we should start small.", o:["מכאן נובע שכדאי להתחיל בקטן","זה עוקב אחרינו","זה בא אחרי ההתחלה הקטנה"], y:"It follows that… = מכאן נובע ש…: מסקנה הגיונית ממה שנאמר קודם. follow כאן לא אומר לעקוב אחרי מישהו."},
-    {t:"arg", e:"Given that schools have no budget, it must be free.", o:["מאחר שלבתי ספר אין תקציב, זה חייב להיות חינמי","בתי הספר נתנו תקציב","אם ייתנו תקציב, זה יהיה חינמי"], y:"Given that = בהתחשב בכך ש…, מאחר ש…. given כאן לא אומר שמשהו ניתן, אלא פותח הנחה ידועה לכולם."},
-    {t:"reb", e:"That argument doesn't hold up.", o:["הטיעון הזה לא עומד במבחן","הטיעון לא מחזיק את עצמו פיזית","הטיעון לא מעוכב"], y:"doesn't hold up = לא עומד במבחן, נשבר כשבודקים אותו. זו הפרכה ישירה, אבל מנומסת, כי היא מדברת על הטיעון ולא על האדם."},
-    {t:"reb", e:"That's a false choice.", o:["זו בחירה כוזבת: יש עוד אפשרויות","זו בחירה שגויה שעשית","הבחירה הזאת לא אמיתית"], y:"a false choice = כשמישהו מציג רק שתי אפשרויות, כאילו אין עוד. ההמשך הטבעי: We can have both."},
-    {t:"reb", e:"You're comparing apples and oranges.", o:["אתה משווה דברים שאי אפשר להשוות","אתה מדבר על פירות","אתה מעדיף תפוחים"], y:"apples and oranges = שני דברים שונים לגמרי, שאי אפשר להשוות ביניהם. זה ניב, ולא מדובר בפירות."},
-    {t:"reb", e:"Let me push back on that.", o:["תן לי לחלוק על זה","תן לי לדחוף את זה אחורה","תן לי לדחות את זה למחר"], y:"push back on = לחלוק על, להתנגד בנימוס. זה ביטוי נפוץ מאוד בעבודה. push back (בלי on) יכול לפירושו גם לדחות בזמן."}
+    {t:"arg", e:"Given that schools have no budget, it must be free.", o:["מאחר שלבתי ספר אין תקציב, זה חייב להיות חינמי","בתי הספר נתנו תקציב","אם ייתנו תקציב, זה יהיה חינמי"], y:"Given that = בהתחשב בכך ש…, מאחר ש…. given כאן לא אומר שמשהו ניתן, אלא פותח הנחה ידועה לכולם. ״אם ייתנו תקציב״ היה If they get a budget. כאן זו לא השערה, אלא עובדה ידועה."},
+    {t:"reb", e:"That argument doesn't hold up.", o:["הטיעון הזה לא עומד במבחן","הטיעון לא מחזיק את עצמו פיזית","הטיעון לא מעוכב"], y:"doesn't hold up = לא עומד במבחן, נשבר כשבודקים אותו. זו הפרכה ישירה, אבל מנומסת, כי היא מדברת על הטיעון ולא על האדם. hold up הוא גם ״להחזיק מעמד״ פיזית וגם ״לעכב״, אבל כשמדברים על טיעון הוא תמיד ״לעמוד במבחן״."},
+    {t:"reb", e:"That's a false choice.", o:["זו בחירה כוזבת: יש עוד אפשרויות","זו בחירה שגויה שעשית","הבחירה הזאת לא אמיתית"], y:"a false choice = כשמישהו מציג רק שתי אפשרויות, כאילו אין עוד. ההמשך הטבעי: We can have both. ״בחירה שגויה שעשית״ הייתה the wrong choice. false כאן הוא ״מדומה״: הבחירה עצמה מוצגת לא נכון."},
+    {t:"reb", e:"You're comparing apples and oranges.", o:["אתה משווה דברים שאי אפשר להשוות","אתה מדבר על פירות","אתה מעדיף תפוחים"], y:"apples and oranges = שני דברים שונים לגמרי, שאי אפשר להשוות ביניהם. זה ניב, ולא מדובר בפירות. ״אתה מעדיף תפוחים״ הוא You prefer apples."},
+    {t:"reb", e:"Let me push back on that.", o:["תן לי לחלוק על זה","תן לי לדחוף את זה אחורה","תן לי לדחות את זה למחר"], y:"push back on הוא ״לחלוק על״, להתנגד בנימוס, ביטוי נפוץ מאוד בעבודה. זה לא ״לדחוף אחורה״ ביד. כשאין on, הביטוי push back יכול גם לומר ״לדחות למועד מאוחר יותר״: We pushed back the meeting."}
   ],
   scene: {
     who: "Professor Grant · debate opponent",

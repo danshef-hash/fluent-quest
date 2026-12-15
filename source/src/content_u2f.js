@@ -24,13 +24,13 @@ window.UNITS.push({
     hint: ["חובה מבחוץ (כלל, בוס, לוח זמנים)? have to + פועל בבסיס (has to עם he, she, it)","חובה חזקה, הרגשה אישית, או שלט והוראות? must + פועל בבסיס, בלי to","לא חייבים, אין צורך (אבל מותר)? don't have to","אסור? mustn't, ובדיבור can't. בעבר: had to (ל־must אין עבר)"],
     dis: ["to","must","has","don't"],
     chunks: [
-      {e:"I have to …", h:"אני חייב ל…"},
-      {e:"She has to …", h:"היא חייבת ל…"},
-      {e:"Do I have to …?", h:"אני חייב ל…?"},
-      {e:"You don't have to …", h:"אתה לא חייב ל… (אין צורך)"},
-      {e:"You mustn't …", h:"אסור לך ל…"},
-      {e:"I had to …", h:"הייתי חייב ל…"},
-      {e:"You can't … here.", h:"אסור … פה."}
+      {e:"I have to …", h:"אני חייב ל…", n:"הדרך הכי נפוצה לומר ״אני חייב״. I have to go."},
+      {e:"She has to …", h:"היא חייבת ל…", n:"has ולא have, אבל הפועל אחריו בלי s."},
+      {e:"Do I have to …?", h:"אני חייב ל…?", n:"have to מתנהג כמו פועל רגיל, ולכן השאלה נפתחת ב־Do: Do I have to wait?"},
+      {e:"You don't have to …", h:"אתה לא חייב ל… (אין צורך)", n:"״אתה לא חייב״: אין צורך, אבל מותר. ״אסור״ הוא You mustn't או You can't."},
+      {e:"You mustn't …", h:"אסור לך ל…", n:"חזק ורשמי. בדיבור אומרים יותר You can't."},
+      {e:"I had to …", h:"הייתי חייב ל…", n:"ל־must אין צורת עבר משלו, ולכן ״הייתי חייב״ הוא תמיד I had to: I had to leave."},
+      {e:"You can't … here.", h:"אסור … פה.", n:"מה שכתוב בשלט No parking, אומרים בפה You can't park here."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
@@ -39,9 +39,10 @@ window.UNITS.push({
       {h:"איך בונים את זה", p:[
         "§I / you / we / they + have to + פועל בבסיס",
         "§he / she / it + has to + פועל בבסיס",
-        "§must + פועל בבסיס (בלי to, אותו דבר לכולם)",
+        "§מי + must + פועל בבסיס",
         "have to מתנהג כמו פועל רגיל: שאלה עם do (Do I have to…? Does she have to…?) ושלילה עם don't (I don't have to…).",
-        "must מתנהג כמו can: בלי do, בלי s, ובלי to אחריו."
+        "must מתנהג כמו can: בלי do, בלי s, ובלי to אחריו.",
+        "איך זה נשמע: have to נשמע ״הֶפטֶה״, ו־has to נשמע ״הֶסטֶה״. בדיבור מהיר לא שומעים את ה־v."
       ]},
       {h:"have to או must?", p:[
         "have to: חובה שבאה מבחוץ: כלל, בוס, לוח זמנים, מצב. זו הצורה הכי נפוצה בדיבור: I have to leave at seven.",
@@ -71,18 +72,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אני חייב ללכת", e:"I have to go.", n:"have to + בסיס"},
-      {h:"היא חייבת לעבוד מחר", e:"She has to work tomorrow.", n:"has to עם she"},
-      {h:"אתה לא חייב לשלם", e:"You don't have to pay.", n:"אין צורך: don't have to"},
-      {h:"אסור לעשן פה", e:"You can't smoke here.", n:"אסור: can't או mustn't"},
-      {h:"הייתי חייב לחכות", e:"I had to wait.", n:"עבר: had to"},
-      {h:"אני חייב להביא משהו?", e:"Do I have to bring anything?", n:"שאלה עם do"}
+      {h:"אני חייב ללכת", e:"I have to go.", n:"״חייב״ הוא have, וה־ל׳ של ״ללכת״ היא to. אחריהם הפועל כמו במילון: go."},
+      {h:"היא חייבת לעבוד מחר", e:"She has to work tomorrow.", n:"עם she אומרים has to. work נשאר בלי s, כי ה־s כבר ב־has."},
+      {h:"אתה לא חייב לשלם", e:"You don't have to pay.", n:"״לא חייב״: אין צורך, אבל מותר. don't have to, ולא mustn't, שפירושו ״אסור״."},
+      {h:"אסור לעשן פה", e:"You can't smoke here.", n:"״אסור״ בדיבור הוא can't: אי אפשר, לא מרשים. mustn't נכון גם הוא, אבל נשמע רשמי."},
+      {h:"הייתי חייב לחכות", e:"I had to wait.", n:"ל־must אין עבר, ולכן תמיד had to. אחריו wait ולא waited."},
+      {h:"אני חייב להביא משהו?", e:"Do I have to bring anything?", n:"have to מתנהג כמו פועל רגיל, ולכן Do בהתחלה. בשאלה anything ולא something."}
     ],
     pairs: [
-      {a:["You don't have to come.","אתה לא חייב לבוא (אבל מותר)."], b:["You mustn't come.","אסור לך לבוא."], w:"don't have to: אין צורך. mustn't: אסור. משמעות כמעט הפוכה."},
-      {a:["I have to work.","אני חייב לעבוד (הבוס, לוח הזמנים)."], b:["I must call my mom.","אני חייב להתקשר לאמא (אני מרגיש שצריך)."], w:"have to: חובה מבחוץ. must: חובה שאתה מרגיש בעצמך."},
-      {a:["I have to go.","אני חייב ללכת."], b:["I had to go.","הייתי חייב ללכת."], w:"בעבר: had to, גם במקום must."},
-      {a:["You must wear a helmet.","חובה לחבוש קסדה."], b:["You must be tired.","אתה בטח עייף."], w:"must הוא גם חובה וגם מסקנה בטוחה. מבינים לפי ההקשר."}
+      {a:["You don't have to come.","אתה לא חייב לבוא (אבל מותר)."], b:["You mustn't come.","אסור לך לבוא."], w:"חשוב מאוד: don't have to משאיר לך בחירה. mustn't לא משאיר. אם תחליף ביניהם, תאסור על מישהו במקום לפטור אותו."},
+      {a:["I have to work.","אני חייב לעבוד (הבוס, לוח הזמנים)."], b:["I must call my mom.","אני חייב להתקשר לאמא (אני מרגיש שצריך)."], w:"have to: מישהו או משהו מחייב אותי, כמו הבוס או השעון. must: אני עצמי מרגיש שצריך. אם אתה לא בטוח, have to תמיד מתאים."},
+      {a:["I have to go.","אני חייב ללכת."], b:["I had to go.","הייתי חייב ללכת."], w:"had to הוא העבר של שניהם, גם של have to וגם של must. אחריו הפועל כמו במילון."},
+      {a:["You must wear a helmet.","חובה לחבוש קסדה."], b:["You must be tired.","אתה בטח עייף."], w:"אחרי must פעולה (wear) היא בדרך כלל חובה. אחרי must המילה be עם תיאור (be tired) היא בדרך כלל ניחוש: ״אתה בטח…״."}
     ],
     examples: [
       {e:"I have to work on Sunday.", h:"אני חייב לעבוד ביום ראשון.", c:"work"},
@@ -100,10 +101,10 @@ window.UNITS.push({
       {e:"Did you have to show your passport?", h:"היית חייב להראות דרכון?", c:"travel"},
       {e:"You'll have to wait a few minutes.", h:"תצטרך לחכות כמה דקות.", c:"daily"},
       {e:"I have to finish this report today.", h:"אני חייב לסיים את הדוח הזה היום.", c:"work"},
-      {e:"You must be tired after the flight.", h:"אתה בטח עייף אחרי הטיסה.", c:"travel", n:"must כמסקנה: בטח."},
+      {e:"You must be tired after the flight.", h:"אתה בטח עייף אחרי הטיסה.", c:"travel", n:"must הוא כאן לא ״חייב״ אלא מסקנה: ״אתה בטח עייף״. מסיקים את זה מהטיסה."},
       {e:"We don't have to decide now.", h:"אנחנו לא חייבים להחליט עכשיו.", c:"work"},
       {e:"The kids have to go to bed at eight.", h:"הילדים חייבים ללכת לישון בשמונה.", c:"home"},
-      {e:"You have to try this cake.", h:"אתה חייב לטעום את העוגה הזאת.", c:"food", n:"have to גם המלצה נלהבת."},
+      {e:"You have to try this cake.", h:"אתה חייב לטעום את העוגה הזאת.", c:"food", n:"have to הוא כאן לא חובה אלא המלצה נלהבת: ״אתה חייב לטעום״, כמו בעברית."},
       {e:"I had to change my password.", h:"הייתי חייב להחליף סיסמה.", c:"tech"},
       {e:"Do we have to book a table?", h:"אנחנו חייבים להזמין שולחן?", c:"food"},
       {e:"You mustn't share your password.", h:"אסור לשתף את הסיסמה שלך.", c:"tech"},
@@ -127,14 +128,14 @@ window.UNITS.push({
     hint: ["עצה או המלצה? should + פועל בבסיס, בלי to (You should rest)","עצה שלילית: shouldn't. בעדינות: I don't think you should…","מבקשים עצה? Should I…? (should קופץ, בלי do)","אזהרה, ״כדאי לך, אחרת…״? You'd better + בסיס (had better, לא would)"],
     dis: ["to","must","do","would"],
     chunks: [
-      {e:"You should …", h:"כדאי לך ל…"},
-      {e:"You shouldn't …", h:"לא כדאי לך ל…"},
-      {e:"Should I …?", h:"כדאי שאני …?"},
-      {e:"I think you should …", h:"אני חושב שכדאי לך …"},
-      {e:"I don't think you should …", h:"אני לא חושב שכדאי לך …"},
-      {e:"You'd better …", h:"כדאי לך (אחרת תהיה בעיה)"},
-      {e:"Maybe you should …", h:"אולי כדאי לך …"},
-      {e:"Why don't you …?", h:"למה שלא …?", n:"הצעה ידידותית."}
+      {e:"You should …", h:"כדאי לך ל…", n:"אחריו הפועל בלי to: You should rest."},
+      {e:"You shouldn't …", h:"לא כדאי לך ל…", n:"עצה לא לעשות: You shouldn't worry."},
+      {e:"Should I …?", h:"כדאי שאני …?", n:"מבקש עצה. התשובה: Yes, I think so, או Maybe not."},
+      {e:"I think you should …", h:"אני חושב שכדאי לך …", n:"עדין יותר מ־You should לבד, כי זו רק דעה."},
+      {e:"I don't think you should …", h:"אני לא חושב שכדאי לך …", n:"הדרך הטבעית לומר ״לא כדאי לך״. השלילה עוברת ל־think, וזה נשמע רך יותר מ־You shouldn't."},
+      {e:"You'd better …", h:"כדאי לך (אחרת תהיה בעיה)", n:"עם אזהרה. לא מתאים למישהו שמעליך בעבודה."},
+      {e:"Maybe you should …", h:"אולי כדאי לך …", n:"Maybe בתחילת המשפט הופך את העצה להצעה, ולכן היא נשמעת פחות כמו הוראה."},
+      {e:"Why don't you …?", h:"למה שלא …?", n:"זו הצעה ידידותית (״אולי ת…?״), ולא שאלה אמיתית של ״למה לא״. אחריה הפועל בבסיס."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
@@ -142,10 +143,11 @@ window.UNITS.push({
         "זו לא חובה: מי ששומע מחליט בעצמו."
       ]},
       {h:"איך בונים את זה", p:[
-        "§You + should + פועל בבסיס",
-        "§You + shouldn't + פועל בבסיס",
-        "§Should + I + פועל בבסיס?",
-        "should אותו דבר לכולם (he should, לא he shoulds), ואחריו הפועל בבסיס, בלי to ובלי s."
+        "§מי + should + פועל בבסיס",
+        "§מי + shouldn't + פועל בבסיס",
+        "§Should + מי + פועל בבסיס?",
+        "should אותו דבר לכולם (he should, לא he shoulds), ואחריו הפועל בבסיס, בלי to ובלי s.",
+        "איך זה נשמע: ב־should לא שומעים את ה־l. אומרים ״שוּד״, וב־shouldn't ״שוּדנט״."
       ]},
       {h:"לבקש עצה", p:[
         "should קופץ לפני מי שעושה, בלי do: Should I call him? Should we wait?",
@@ -175,29 +177,29 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"כדאי לך לנוח", e:"You should rest.", n:"should + בסיס"},
-      {h:"לא כדאי לך לאכול את זה", e:"You shouldn't eat that.", n:"shouldn't"},
-      {h:"כדאי שאתקשר אליו?", e:"Should I call him?", n:"should קופץ"},
-      {h:"מה כדאי לי לעשות?", e:"What should I do?", n:"מילת שאלה + should"},
-      {h:"כדאי לך למהר", e:"You'd better hurry.", n:"had better: אזהרה"},
-      {h:"אני לא חושב שכדאי לך ללכת", e:"I don't think you should go.", n:"השלילה עוברת ל־think"}
+      {h:"כדאי לך לנוח", e:"You should rest.", n:"״כדאי לך״ הוא you should. ה־ל׳ של ״לנוח״ לא מתורגמת: rest בלי to."},
+      {h:"לא כדאי לך לאכול את זה", e:"You shouldn't eat that.", n:"״לא כדאי״ הוא shouldn't. אחריו הפועל כמו במילון."},
+      {h:"כדאי שאתקשר אליו?", e:"Should I call him?", n:"should עובר לפני I, בלי do. כך מבקשים עצה."},
+      {h:"מה כדאי לי לעשות?", e:"What should I do?", n:"What בהתחלה, אחריו should, ואז I. בעברית הסדר לא משתנה, ולכן קל לטעות."},
+      {h:"כדאי לך למהר", e:"You'd better hurry.", n:"You'd better הוא ״כדאי לך, ומהר״: יש כאן אזהרה. ה־'d הוא had, ואחריו הפועל בלי to."},
+      {h:"אני לא חושב שכדאי לך ללכת", e:"I don't think you should go.", n:"ה״לא״ עובר ל־think, ו־should נשאר חיובי. כך זה נשמע עדין יותר."}
     ],
     pairs: [
-      {a:["You should wear a jacket.","כדאי לך ללבוש מעיל."], b:["You must wear a helmet.","חובה לחבוש קסדה."], w:"should: עצה, אפשר לא לעשות. must: חובה."},
-      {a:["You should leave now.","כדאי לך לצאת עכשיו."], b:["You'd better leave now.","כדאי לך לצאת עכשיו, אחרת תפספס."], w:"had better חזק יותר, עם אזהרה: אם לא, תהיה בעיה."},
-      {a:["I don't think you should go.","אני לא חושב שכדאי לך ללכת."], b:["I think you shouldn't go.","אני חושב שלא כדאי לך ללכת."], w:"שתיהן מובנות, אבל באנגלית השלילה בדרך כלל עוברת ל־think."},
-      {a:["Should I call him?","כדאי שאתקשר אליו?"], b:["Do I have to call him?","אני חייב להתקשר אליו?"], w:"Should I…? מבקש עצה. Do I have to…? שואל אם זו חובה."}
+      {a:["You should wear a jacket.","כדאי לך ללבוש מעיל."], b:["You must wear a helmet.","חובה לחבוש קסדה."], w:"should היא המלצה, והשומע מחליט. must היא חובה, למשל בחוק, ואין מה להחליט."},
+      {a:["You should leave now.","כדאי לך לצאת עכשיו."], b:["You'd better leave now.","כדאי לך לצאת עכשיו, אחרת תפספס."], w:"should: לדעתי זה רעיון טוב. had better: אם לא תעשה את זה, משהו רע יקרה. אל תגיד אותו לבוס, כי זה נשמע כמעט כמו איום."},
+      {a:["I don't think you should go.","אני לא חושב שכדאי לך ללכת."], b:["I think you shouldn't go.","אני חושב שלא כדאי לך ללכת."], w:"שתיהן מובנות. באנגלית מעדיפים לומר קודם I don't think, וכך הביקורת נשמעת רכה יותר."},
+      {a:["Should I call him?","כדאי שאתקשר אליו?"], b:["Do I have to call him?","אני חייב להתקשר אליו?"], w:"Should I שואל מה דעתך. Do I have to שואל אם יש לי ברירה."}
     ],
     examples: [
       {e:"You should see a doctor.", h:"כדאי לך ללכת לרופא.", c:"feel"},
       {e:"You shouldn't work so much.", h:"לא כדאי לך לעבוד כל כך הרבה.", c:"work"},
       {e:"Should I call him?", h:"כדאי שאתקשר אליו?", c:"friends"},
       {e:"What should I do?", h:"מה כדאי לי לעשות?", c:"feel"},
-      {e:"You'd better hurry.", h:"כדאי לך למהר.", c:"daily", n:"had better: אזהרה."},
+      {e:"You'd better hurry.", h:"כדאי לך למהר.", c:"daily", n:"You'd better הוא הקיצור של You had better. הוא חזק יותר מ־should ורומז: אחרת יקרה משהו לא טוב."},
       {e:"I think you should take the job.", h:"אני חושב שכדאי לך לקחת את העבודה.", c:"work"},
       {e:"I don't think you should buy it.", h:"אני לא חושב שכדאי לך לקנות את זה.", c:"fun"},
       {e:"Maybe you should talk to her.", h:"אולי כדאי לך לדבר איתה.", c:"friends"},
-      {e:"Why don't you try the soup?", h:"למה שלא תטעם את המרק?", c:"food", n:"הצעה ידידותית."},
+      {e:"Why don't you try the soup?", h:"למה שלא תטעם את המרק?", c:"food", n:"זו לא שאלה של ״למה לא״, אלא הצעה ידידותית: ״אולי תטעם את המרק?״"},
       {e:"You should drink more water.", h:"כדאי לך לשתות יותר מים.", c:"feel"},
       {e:"We should leave early.", h:"כדאי שנצא מוקדם.", c:"travel"},
       {e:"You'd better not be late.", h:"כדאי לך לא לאחר.", c:"work"},
@@ -253,28 +255,28 @@ window.UNITS.push({
   choose: [
     {t:"must", s:"She ___ to work on Sunday.", o:["has","have","must"], y:"התשובה: has. have to עם she הוא has to. have to עם she שגוי, ו־must to שגוי, כי אחרי must אין to."},
     {t:"must", s:"It's free. You ___ have to pay.", o:["don't","mustn't","not"], y:"התשובה: don't. זה בחינם, ולכן ״לא חייב״: don't have to. mustn't have to לא קיים, ו־not לבד צריך do לפניו."},
-    {t:"must", s:"I must ___ my mom tonight.", o:["call","to call","calling"], y:"התשובה: call. אחרי must בא הפועל בבסיס, בלי to ובלי ing. בעברית ״חייב להתקשר״ עם ל׳, אבל באנגלית must בא ישר לפני הפועל."},
+    {t:"must", s:"I must ___ my mom tonight.", o:["call","to call","calling"], y:"התשובה: call. אחרי must הפועל כמו במילון: בלי to ובלי ing, ולכן to call ו־calling שגויים. בעברית ״חייב להתקשר״ עם ל׳, אבל באנגלית must בא ישר לפני הפועל."},
     {t:"must", s:"We ___ to wait two hours yesterday.", o:["had","must","have"], y:"התשובה: had. yesterday הוא עבר, ול־must אין עבר, ולכן had to. have to הוא הווה, ו־must to שגוי בכל מקרה."},
     {t:"must", s:"___ I have to bring anything?", o:["Do","Must","Am"], y:"התשובה: Do. have to מתנהג כמו פועל רגיל, ולכן השאלה עם do: Do I have to…? Must I have to מכפיל את החובה, ו־Am לא מתאים כי אין be במשפט."},
     {t:"must", s:"You ___ smoke here. It's not allowed.", o:["can't","don't have to","not must"], y:"התשובה: can't. ״אסור״ בדיבור: can't (או mustn't). don't have to פירושו ״לא חייב״, כאילו מותר, ו־not must לא קיים."},
     {t:"must", s:"You look pale. You ___ be tired.", o:["must","have to","has to"], y:"התשובה: must. כאן must הוא מסקנה בטוחה (אתה בטח עייף), לא חובה. have to לא משמש לניחוש כזה, ו־has to לא מתאים ל־you."},
-    {t:"shd", s:"You should ___ a doctor.", o:["see","to see","seeing"], y:"התשובה: see. אחרי should בא הפועל בבסיס, בלי to ובלי ing, בדיוק כמו אחרי can ו־must. בעברית ״ללכת לרופא״, ובאנגלית see a doctor."},
-    {t:"shd", s:"___ I call him?", o:["Should","Do","Am"], y:"התשובה: Should. מבקשים עצה, ו־should קופץ לבד לתחילת השאלה, בלי do. Am לא מתאים, כי יש פועל (call) ואין be."},
+    {t:"shd", s:"You should ___ a doctor.", o:["see","to see","seeing"], y:"התשובה: see. אחרי should הפועל כמו במילון, ולכן to see ו־seeing שגויים. בעברית ״הולכים לרופא״, ובאנגלית ״רואים רופא״: see a doctor."},
+    {t:"shd", s:"___ I call him?", o:["Should","Do","Am"], y:"התשובה: Should. מבקשים עצה, ו־should קופץ לבד לתחילת השאלה, בלי do. Am לא מתאים, כי יש פועל (call) ואין be. Do לא מתאים, כי should לא צריך עזרה בשאלה."},
     {t:"shd", s:"What ___ I do?", o:["should","does","am"], y:"התשובה: should. מבקשים עצה: What should I do? does לא מתאים ל־I, ו־am לא מתאים כי יש פועל (do) ואין be."},
     {t:"shd", s:"You'd better ___ late.", o:["not be","don't be","not to be"], y:"התשובה: not be. השלילה של had better היא You'd better not + בסיס. don't לא בא אחרי had better, ו־to לא בא אחריו בכלל."},
     {t:"shd", s:"I don't think you ___ buy it.", o:["should","shouldn't","should to"], y:"התשובה: should. השלילה כבר נמצאת ב־don't think, ולכן should חיובי. shouldn't יוצר שלילה כפולה והופך את המשמעות. should to שגוי."},
-    {t:"shd", s:"He ___ study more.", o:["should","shoulds","should to"], y:"התשובה: should. should אותו דבר עם he, בלי s, ואחריו הפועל בבסיס, בלי to. גם study נשאר בבסיס, ולא studies."},
-    {t:"shd", s:"It's going to rain. We'd ___ take an umbrella.", o:["better","rather","should"], y:"התשובה: better. We'd better = כדאי שנעשה, אחרת נירטב. We'd rather = היינו מעדיפים (משמעות אחרת), ו־We'd should לא קיים."},
+    {t:"shd", s:"He ___ study more.", o:["should","shoulds","should to"], y:"התשובה: should. הוא נשאר אותו דבר עם כולם, ולכן shoulds לא קיים גם עם he. אחריו הפועל בלי to, ולכן should to שגוי. גם study נשאר כמו במילון, ולא studies."},
+    {t:"shd", s:"It's going to rain. We'd ___ take an umbrella.", o:["better","rather","should"], y:"התשובה: better. We'd better = כדאי לנו, אחרת נירטב. We'd rather = היינו מעדיפים, וזו משמעות אחרת. We'd should לא קיים, כי ה־'d כבר תופס את המקום של should."},
     {t:"shd", s:"It's cold. You ___ wear a jacket.", o:["should","must to","have"], y:"התשובה: should. זו עצה (כדאי), לא חובה. must to שגוי (אחרי must אין to), ו־You have wear חסר to."}
   ],
   meaning: [
     {t:"must", e:"You don't have to come.", o:["אתה לא חייב לבוא (אבל מותר)","אסור לך לבוא","אתה חייב לבוא"], y:"don't have to פירושו ״אין צורך״: תחליט בעצמך. ״אסור לך לבוא״ הוא You mustn't come, או You can't come."},
-    {t:"must", e:"I had to leave early.", o:["הייתי חייב לצאת מוקדם","אני חייב לצאת מוקדם","היה לי כיף לצאת מוקדם"], y:"had to הוא העבר של have to ושל must: הייתי חייב. ״אני חייב״, בהווה, הוא I have to leave early."},
+    {t:"must", e:"I had to leave early.", o:["הייתי חייב לצאת מוקדם","אני חייב לצאת מוקדם","היה לי כיף לצאת מוקדם"], y:"had to הוא העבר של have to ושל must: הייתי חייב. ״אני חייב״, בהווה, הוא I have to leave early. ״היה לי כיף לצאת מוקדם״ היה It was fun to leave early."},
     {t:"must", e:"You must be hungry.", o:["אתה בטח רעב","אתה חייב להיות רעב","אסור לך להיות רעב"], y:"must be + תיאור הוא בדרך כלל מסקנה בטוחה: אני בטוח שאתה רעב. אף אחד לא מחייב אותך להיות רעב."},
     {t:"must", e:"You mustn't tell anyone.", o:["אסור לך לספר לאף אחד","אתה לא חייב לספר לאף אחד","אתה חייב לספר לכולם"], y:"mustn't פירושו ״אסור״. ״לא חייב לספר״ הוא You don't have to tell anyone, ושם מותר לספר אם תרצה."},
-    {t:"shd", e:"You'd better hurry.", o:["כדאי לך למהר, אחרת תאחר","היה עדיף שמיהרת","אתה ממהר יותר טוב"], y:"'d better הוא had better: עצה חזקה עם אזהרה. ״היה עדיף שמיהרת״ מדבר על העבר: You should have hurried."},
+    {t:"shd", e:"You'd better hurry.", o:["כדאי לך למהר, אחרת תאחר","היה עדיף שמיהרת","אתה ממהר יותר טוב"], y:"'d better הוא had better: עצה חזקה עם אזהרה. ״היה עדיף שמיהרת״ מדבר על העבר: You should have hurried. better כאן לא אומר ״יותר טוב״. הוא חלק מהצמד had better."},
     {t:"shd", e:"Should I call him?", o:["כדאי שאתקשר אליו?","אני חייב להתקשר אליו?","התקשרתי אליו?"], y:"Should I…? מבקש עצה: מה דעתך, כדאי? ״אני חייב?״ הוא Do I have to call him?, ו״התקשרתי?״ הוא Did I call him?"},
-    {t:"shd", e:"Why don't you ask her?", o:["למה שלא תשאל אותה?","למה לא שאלת אותה?","למה אתה אף פעם לא שואל אותה?"], y:"Why don't you…? היא בדרך כלל הצעה ידידותית: למה שלא? ״למה לא שאלת?״, בעבר, הוא Why didn't you ask her?"},
+    {t:"shd", e:"Why don't you ask her?", o:["למה שלא תשאל אותה?","למה לא שאלת אותה?","למה אתה אף פעם לא שואל אותה?"], y:"Why don't you…? היא בדרך כלל הצעה ידידותית: למה שלא? ״למה לא שאלת?״, בעבר, הוא Why didn't you ask her? ״למה אתה אף פעם לא שואל אותה?״ הוא Why don't you ever ask her?"},
     {t:"shd", e:"I don't think you should go.", o:["לא כדאי לך ללכת, לדעתי","כדאי לך ללכת, לדעתי","אני לא יודע אם תלך"], y:"באנגלית השלילה עוברת ל־think, אבל המשמעות היא ״לא כדאי לך ללכת״, בעדינות. ״אני לא יודע אם תלך״ הוא I don't know if you'll go."}
   ],
   scene: {

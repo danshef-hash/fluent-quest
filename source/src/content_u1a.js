@@ -24,14 +24,14 @@ window.UNITS.push({
     train: [["I'm","be","אני + am"],["a","rest","אחד"],["teacher","rest","מה"]],
     hint: ["אין פעולה במשפט (אני מורה, היא עייפה, קר)? אז הפועל הוא be","I am · he / she / it is · you / we / they are","מקצוע: I'm a teacher (עם a). גיל: I'm 34. הרגשה: I'm cold"],
     chunks: [
-      {e:"I'm … (name)", h:"אני …", n:"או My name is …"},
-      {e:"I'm from …", h:"אני מ… (מאיפה)"},
+      {e:"I'm … (name)", h:"אני …", n:"אפשר לומר גם My name is …. בהיכרות רגילה I'm … קצר וטבעי יותר."},
+      {e:"I'm from …", h:"אני מ… (מאיפה)", n:"from ואחריו עיר או מדינה, בלי the: I'm from Haifa. I'm from Israel."},
       {e:"I'm a / an … (job)", h:"אני … (מקצוע)", n:"לפני מקצוע באה a, ולפני צליל של תנועה an."},
-      {e:"I'm 34.", h:"אני בן 34.", n:"גיל עם be, לא עם have."},
-      {e:"I'm cold / hungry / tired.", h:"קר לי / אני רעב / אני עייף."},
-      {e:"She's … / He's … / It's …", h:"היא … / הוא … / זה …"},
-      {e:"We're … / They're …", h:"אנחנו … / הם …"},
-      {e:"It's cold. / It's late.", h:"קר. / מאוחר.", n:"באנגלית חייבים נושא: It."}
+      {e:"I'm 34.", h:"אני בן 34.", n:"גיל אומרים עם be (״אני 34״), לא עם have. אין צורך להוסיף years old."},
+      {e:"I'm cold / hungry / tired.", h:"קר לי / אני רעב / אני עייף.", n:"הרגשות באות ישר אחרי I'm, בלי ״לי״ ובלי have."},
+      {e:"She's … / He's … / It's …", h:"היא … / הוא … / זה …", n:"he לגבר, she לאישה, ו־it לדבר, לחיה, למזג אוויר או לשעה."},
+      {e:"We're … / They're …", h:"אנחנו … / הם …", n:"שתיהן מתחברות עם are: we are, they are."},
+      {e:"It's cold. / It's late.", h:"קר. / מאוחר.", n:"בעברית מספיק ״קר״ או ״מאוחר״. באנגלית חייבים לפתוח ב־It, גם כשאין לו תרגום."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
@@ -40,9 +40,10 @@ window.UNITS.push({
       ]},
       {h:"איך בונים את זה", p:[
         "§I am · you are · he / she / it is · we are · they are",
-        "לכל מי שעושה יש צורה משלו: I תמיד עם am. he, she, it, או שם של אדם אחד או דבר אחד, תמיד עם is. you, we, they, או כמה אנשים או דברים, תמיד עם are.",
+        "לכל מי שעושה יש צורה משלו. עם I תמיד am. עם he, she, it, או עם אדם אחד או דבר אחד, תמיד is. עם you, we, they, או עם כמה אנשים או דברים, תמיד are. שים לב: you תמיד עם are, גם כשמדברים לאדם אחד.",
         "בדיבור כמעט תמיד מקצרים: I'm, you're, he's, she's, it's, we're, they're. זה נשמע טבעי, וגם קל יותר להגות.",
-        "שם של אדם או דבר בא עם אותה צורה כמו he, she, it: My brother is 25. The coffee is hot. וברבים כמו they: The kids are at school."
+        "שם של אדם או דבר בא עם אותה צורה כמו he, she, it: My brother is 25. The coffee is hot. וברבים כמו they: The kids are at school.",
+        "הסימן 's אחרי שם יכול להיות שני דברים. Dana's tired הוא קיצור של Dana is tired (דנה עייפה). Dana's car הוא ״הרכב של דנה״. איך יודעים? אם אחריו בא תיאור או מקום, זה is. אם אחריו בא דבר ששייך לה, זה ״של״."
       ]},
       {h:"מתי משתמשים ב־be", p:[
         "מי ומה: I'm Daniel. I'm a teacher. She's my manager.",
@@ -58,12 +59,13 @@ window.UNITS.push({
         "באותו אופן: I'm hot (חם לי), I'm hungry (אני רעב), I'm thirsty (אני צמא)."
       ]},
       {h:"It: הנושא שאין בעברית", p:[
-        "בעברית אפשר לומר ״קר״, ״מאוחר״, ״השעה חמש״, ״זה רעיון טוב״ בלי נושא. באנגלית משפט חייב נושא, ולכן מוסיפים It: It's cold. It's late. It's five o'clock. It's a good idea.",
+        "בעברית אפשר לומר ״קר״, ״מאוחר״ או ״רעיון טוב!״ בלי שום מילה לפני. באנגלית לכל משפט חייב להיות נושא, כלומר מילה שעומדת במקום של ״מי״. כשאין מישהו אמיתי, שמים שם It: It's cold. It's late. It's five o'clock. It's a good idea.",
         "Is cold או Is a good idea בלי It נשמעים לדובר אנגלית כמו משפט שבור."
       ]},
       {h:"a לפני מקצוע", p:[
-        "כשאומרים מה מישהו עושה בעבודה, באה a לפני המקצוע: I'm a teacher. She's a nurse. לפני מילה שמתחילה בצליל של תנועה (a, e, i, o, u) באה an: She's an engineer. He's an artist.",
-        "בעברית אין מילה כזו, ולכן ישראלים אומרים I'm teacher. דובר אנגלית יבין, אבל ישמע מיד שזו טעות."
+        "כשאומרים מה מישהו עושה בעבודה, באה a לפני המקצוע: I'm a teacher. She's a nurse. לפני מילה שמתחילה בצליל של תנועה באה an: She's an engineer (״אֶנג׳יניר״). He's an artist (״אַרטיסט״). קובע הצליל, לא האות.",
+        "בעברית אין מילה כזו, ולכן ישראלים אומרים I'm teacher. דובר אנגלית יבין, אבל ישמע מיד שזו טעות.",
+        "ברבים אין a, כי a פירושה ״אחד״: We're teachers. They're engineers."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית אין be בהווה, ולכן הראש פשוט משמיט אותו: She very tired. I teacher. My brother 25. זו כנראה הטעות הנפוצה ביותר בתחילת הדרך.",
@@ -76,13 +78,13 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אני מורה", e:"I'm a teacher.", n:"be ואחריו a"},
-      {h:"קר לי", e:"I'm cold.", n:"לא It's cold to me"},
-      {h:"קר (היום)", e:"It's cold (today).", n:"באנגלית חייבים It"},
-      {h:"אני בן 34", e:"I'm 34.", n:"לא I have 34"},
-      {h:"זה רעיון טוב", e:"It's a good idea.", n:"״זה״ = It's"},
-      {h:"אתה צודק", e:"You're right.", n:"צודק = be right"},
-      {h:"אני מתעניין ב…", e:"I'm interested in…", n:"interested, לא interesting"}
+      {h:"אני מורה", e:"I'm a teacher.", n:"שני דברים שאין בעברית: הפועל am (בתוך I'm), ו־a לפני מקצוע."},
+      {h:"קר לי", e:"I'm cold.", n:"אתה הוא מי שמרגיש קור, ולכן המשפט מתחיל ב־I. התרגום המילולי It's cold to me לא קיים."},
+      {h:"קר (היום)", e:"It's cold (today).", n:"כאן מדברים על מזג האוויר ולא עליך, ולכן It's. ״קר״ לבד לא יכול להיות משפט באנגלית."},
+      {h:"אני בן 34", e:"I'm 34.", n:"גיל באנגלית הוא משהו שאתה, ולא משהו שיש לך. לכן am ולא have."},
+      {h:"זה רעיון טוב", e:"It's a good idea.", n:"״זה״ ו״זו״ הם It's, ולפני תיאור של דבר אחד באה a."},
+      {h:"אתה צודק", e:"You're right.", n:"״צודק״ בעברית הוא פועל, ובאנגלית הוא תיאור, right. לכן צריך לפניו are."},
+      {h:"אני מתעניין ב…", e:"I'm interested in…", n:"interested הוא מה שאתה מרגיש. interesting הוא ״מעניין״, משהו שגורם לאחרים להתעניין. אחרי interested תמיד in."}
     ],
     pairs: [
       {a:["I'm cold.","קר לי."], b:["It's cold.","קר (בחוץ, בחדר)."], w:"I'm cold מדבר על מה שאתה מרגיש. It's cold מדבר על מזג האוויר או על המקום."},
@@ -92,18 +94,18 @@ window.UNITS.push({
     ],
     examples: [
       {e:"I'm Daniel, and I'm from Israel.", h:"אני דניאל, ואני מישראל.", c:"friends"},
-      {e:"I'm a teacher.", h:"אני מורה.", c:"work", n:"לפני מקצוע באה a."},
-      {e:"She's an engineer.", h:"היא מהנדסת.", c:"work", n:"an לפני מילה שמתחילה בצליל של תנועה."},
+      {e:"I'm a teacher.", h:"אני מורה.", c:"work", n:"לפני מקצוע של אדם אחד תמיד בא a (או an). בעברית אומרים רק ״מורה״, ולכן קל לשכוח אותו."},
+      {e:"She's an engineer.", h:"היא מהנדסת.", c:"work", n:"an ולא a, כי engineer מתחילה בצליל של תנועה (״אֶ״)."},
       {e:"We're from Tel Aviv.", h:"אנחנו מתל אביב.", c:"travel"},
       {e:"They're my parents.", h:"הם ההורים שלי.", c:"home"},
-      {e:"It's cold today.", h:"קר היום.", c:"daily", n:"בעברית ״קר״ בלי נושא. באנגלית חייבים It."},
-      {e:"I'm cold.", h:"קר לי.", c:"feel", n:"״קר לי״ הוא I'm cold, לא It's cold to me."},
+      {e:"It's cold today.", h:"קר היום.", c:"daily", n:"בעברית מספיק ״קר היום״. באנגלית חייב לבוא משהו לפני is, ועל מזג אוויר זה תמיד It."},
+      {e:"I'm cold.", h:"קר לי.", c:"feel", n:"״קר לי״ הוא I'm cold, כלומר ״אני קר״ מילה במילה. It's cold אומר שקר בחוץ או בחדר, ו־to me לא מוסיפים."},
       {e:"I'm hungry.", h:"אני רעב.", c:"food"},
       {e:"He's tired.", h:"הוא עייף.", c:"feel"},
       {e:"The coffee is hot.", h:"הקפה חם.", c:"food"},
-      {e:"My brother is 25.", h:"אחי בן 25.", c:"home", n:"גיל עם be: is 25, לא has 25."},
+      {e:"My brother is 25.", h:"אחי בן 25.", c:"home", n:"גיל אומרים עם be: אחי ״הוא״ 25. לא has 25."},
       {e:"I'm 34 years old.", h:"אני בן 34.", c:"friends", a:["I'm 34."]},
-      {e:"You're late!", h:"איחרת!", c:"daily", n:"״איחרת״ באנגלית הוא be late."},
+      {e:"You're late!", h:"איחרת!", c:"daily", n:"בעברית ״איחרת״ הוא פועל. באנגלית אומרים ״אתה מאוחר״: late הוא תיאור, ולכן צריך לפניו are."},
       {e:"It's five o'clock.", h:"השעה חמש.", c:"daily"},
       {e:"The museum is closed on Mondays.", h:"המוזיאון סגור בימי שני.", c:"travel"},
       {e:"We're at the airport.", h:"אנחנו בשדה התעופה.", c:"travel"},
@@ -114,18 +116,18 @@ window.UNITS.push({
       {e:"It's my first time in New York.", h:"זו הפעם הראשונה שלי בניו יורק.", c:"travel"},
       {e:"I'm happy to be here.", h:"אני שמח להיות פה.", c:"feel"},
       {e:"They're very friendly.", h:"הם מאוד חביבים.", c:"friends"},
-      {e:"The food here is amazing.", h:"האוכל כאן מדהים.", c:"food"},
+      {e:"The food here is amazing.", h:"האוכל כאן מדהים.", c:"food", n:"the food here הוא דבר אחד (it), ולכן is."},
       {e:"My English is okay, but I'm a bit nervous.", h:"האנגלית שלי בסדר, אבל אני קצת לחוץ.", c:"learn"},
       {e:"He's my manager.", h:"הוא המנהל שלי.", c:"work"},
-      {e:"It's a small company.", h:"זו חברה קטנה.", c:"work", n:"״זו״ באנגלית: It's."},
+      {e:"It's a small company.", h:"זו חברה קטנה.", c:"work", n:"על דבר או מקום, גם ״זו״ וגם ״זה״ הם It's. אין באנגלית זכר ונקבה לדברים."},
       {e:"The weather is perfect.", h:"מזג האוויר מושלם.", c:"fun"},
       {e:"We're ready.", h:"אנחנו מוכנים.", c:"daily"},
       {e:"My sister is a nurse.", h:"אחותי אחות.", c:"home"},
       {e:"It's expensive.", h:"זה יקר.", c:"food"},
       {e:"I'm in the lobby.", h:"אני בלובי.", c:"travel"},
-      {e:"You're right.", h:"אתה צודק.", c:"friends", n:"״צודק״ באנגלית: be right."},
-      {e:"That's a great idea.", h:"זה רעיון מעולה.", c:"work", n:"That's = That is."},
-      {e:"I'm interested in AI.", h:"אני מתעניין ב־AI.", c:"tech", n:"interested (מתעניין), לא interesting (מעניין)."}
+      {e:"You're right.", h:"אתה צודק.", c:"friends", n:"בעברית ״צודק״ הוא פועל. באנגלית right הוא תיאור (״נכון״), ולכן צריך לפניו are."},
+      {e:"That's a great idea.", h:"זה רעיון מעולה.", c:"work", n:"That's הוא הקיצור של That is. ככה מגיבים למשהו שמישהו אמר הרגע."},
+      {e:"I'm interested in AI.", h:"אני מתעניין ב־AI.", c:"tech", n:"interested הוא מי שמרגיש עניין (מתעניין). interesting הוא מי או מה שמעורר עניין (מעניין)."}
     ]
   },
   {
@@ -137,19 +139,20 @@ window.UNITS.push({
     hint: ["שאלה עם be: be קופץ לפני מי שעושה: Are you…? Is she…?","מילת שאלה באה ראשונה: Where are you from?","שלילה: not אחרי be: I'm not, isn't, aren't. בלי do"],
     dis: ["do","does","no","don't"],
     chunks: [
-      {e:"Are you …?", h:"אתה …? (שאלה)"},
-      {e:"Is it …?", h:"זה …? (שאלה)"},
-      {e:"Where are you from?", h:"מאיפה אתה?"},
+      {e:"Are you …?", h:"אתה …? (שאלה)", n:"אחריו תיאור, מקום או מקצוע: Are you tired? או Are you a student? אבל לפני פועל רגיל לא אומרים Are you אלא Do you."},
+      {e:"Is it …?", h:"זה …? (שאלה)", n:"לשאלות על דבר, מחיר, מרחק או שעה: Is it far? Is it expensive?"},
+      {e:"Where are you from?", h:"מאיפה אתה?", n:"בעברית ״מ…״ צמוד ל״איפה״ ובא בהתחלה. באנגלית from עובר לסוף השאלה."},
       {e:"What's your name?", h:"מה השם שלך?"},
-      {e:"How old are you?", h:"בן כמה אתה?"},
-      {e:"How are you? — I'm fine, thanks.", h:"מה שלומך? בסדר, תודה."},
-      {e:"I'm not … / It isn't … / They aren't …", h:"אני לא … / זה לא … / הם לא …"},
+      {e:"How old are you?", h:"בן כמה אתה?", n:"old כאן לא אומר ״זקן״. How old הוא פשוט ״בן כמה״."},
+      {e:"How are you? — I'm fine, thanks.", h:"מה שלומך? בסדר, תודה.", n:"זו שאלת נימוס, ולכן עונים בקצרה, גם ביום פחות טוב. אפשר להחזיר: And you?"},
+      {e:"I'm not … / It isn't … / They aren't …", h:"אני לא … / זה לא … / הם לא …", n:"not בא תמיד אחרי am, is או are. בדיבור מקצרים: isn't, aren't. ל־am not אין קיצור כזה, ולכן אומרים I'm not."},
       {e:"Yes, I am. / No, I'm not.", h:"כן. / לא. (תשובה קצרה)"}
     ],
     sections: [
       {h:"שאלה: be קופץ קדימה", p:[
-        "כדי לשאול עם be, מזיזים את be לפני מי שעושה: You are tired ← Are you tired? She is at home ← Is she at home?",
-        "בעברית שאלה היא אותו משפט עם מנגינה של שאלה: ״אתה עייף?״. באנגלית סדר המילים משתנה. זה החוק הראשון של שאלות, והוא חוזר בכל רמה: הקרון הראשון קופץ קדימה."
+        "כדי לשאול עם be, מחליפים מקום: be עובר לפני מי שעושה. You are tired ← Are you tired? וכך גם She is at home ← Is she at home? לא מוסיפים שום מילה, רק משנים את הסדר.",
+        "בעברית שאלה היא אותו משפט עם מנגינה של שאלה: ״אתה עייף?״. באנגלית סדר המילים משתנה. זה החוק הראשון של שאלות, והוא חוזר בכל רמה: הקרון הראשון קופץ קדימה.",
+        "איך זה נשמע: בשאלה של כן או לא הקול עולה בסוף (Are you tired?). בשאלה שמתחילה במילת שאלה הקול דווקא יורד בסוף (Where are you from?)."
       ]},
       {h:"שאלה עם מילת שאלה", p:[
         "מילת השאלה באה ראשונה, ואחריה be ואז מי שעושה: Where are you from? What's your name? How old is your son? Who is that man?",
@@ -163,11 +166,11 @@ window.UNITS.push({
       ]},
       {h:"תשובות קצרות", p:[
         "על שאלה עם be עונים בקצרה עם be: Are you ready? Yes, I am. או No, I'm not. Is it far? Yes, it is. או No, it isn't.",
-        "בתשובה חיובית לא מקצרים: Yes, I am, ולא Yes, I'm. Yes, it is, ולא Yes, it's. הקיצור צריך מילה אחריו."
+        "בתשובה חיובית לא מקצרים: Yes, I am, ולא Yes, I'm. Yes, it is, ולא Yes, it's. הקיצור נשמע חלש, והוא חייב שתבוא אחריו עוד מילה (I'm ready). בתשובה קצרה am היא המילה האחרונה, ולכן אומרים אותה במלואה."
       ]},
       {h:"בלי do עם be", p:[
         "עם be לא משתמשים ב־do, לא בשאלה ולא בשלילה: Are you tired? I'm not sure. Do you are tired? ו־I don't sure שגויים.",
-        "do שייך לכל שאר הפעלים: Do you like coffee? I don't know. את זה נלמד ביחידה ״לשאול שאלות״. הכלל הפשוט: יש be במשפט? הוא קופץ ומקבל את not. אין be? קוראים ל־do."
+        "do שייך לכל שאר הפעלים: Do you like coffee? I don't know. את זה נלמד ביחידה ״לשאול שאלות״. בינתיים מספיקה בדיקה אחת: חפש במשפט החיובי am, is או are. מצאת? המילה הזאת עוברת קדימה בשאלה, ומקבלת not בשלילה. לא מצאת? צריך את do."
       ]},
       {h:"כמה זה עולה? מה השעה?", p:[
         "שתי שאלות יומיומיות בנויות עם be: How much is it? (כמה זה עולה?) What time is it? (מה השעה?).",
@@ -184,17 +187,17 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אתה מישראל?", e:"Are you from Israel?", n:"be קופץ קדימה"},
-      {h:"מאיפה אתה?", e:"Where are you from?", n:"from בסוף"},
-      {h:"אני לא בטוח", e:"I'm not sure.", n:"לא I don't sure"},
-      {h:"כמה זה עולה?", e:"How much is it?", n:"עם be"},
-      {h:"מה השעה?", e:"What time is it?", n:"לא What the time"},
-      {h:"כן (תשובה קצרה)", e:"Yes, I am.", n:"לא Yes, I'm"}
+      {h:"אתה מישראל?", e:"Are you from Israel?", n:"אותן מילים כמו במשפט הרגיל You are from Israel, רק ש־are עבר לפני you."},
+      {h:"מאיפה אתה?", e:"Where are you from?", n:"בעברית ״מ״ דבוקה ל״איפה״. באנגלית מפרידים: Where בהתחלה, ו־from מחכה לסוף."},
+      {h:"אני לא בטוח", e:"I'm not sure.", n:"sure (בטוח) הוא תיאור ולא פועל, ולכן am עם not. don't בא רק לפני פועל."},
+      {h:"כמה זה עולה?", e:"How much is it?", n:"much כי מדובר בכסף, ו־is עבר לפני it. זו השאלה הקצרה והרגילה בחנות."},
+      {h:"מה השעה?", e:"What time is it?", n:"What time (איזו שעה) בא כיחידה אחת בהתחלה. אחריו is it, ולא the."},
+      {h:"כן (תשובה קצרה)", e:"Yes, I am.", n:"חוזרים על ה־am מהשאלה Are you…?, במלואו. Yes, I'm נשמע כאילו נקטעת באמצע."}
     ],
     pairs: [
-      {a:["Are you tired?","אתה עייף? (שאלה רגילה)"], b:["You're tired?","אתה עייף?! (הפתעה)"], w:"שאלה רגילה הופכת את הסדר. סדר רגיל עם מנגינה של שאלה מביע הפתעה."},
-      {a:["I'm not ready.","אני לא מוכן."], b:["I don't know.","אני לא יודע."], w:"עם be השלילה היא not אחרי be. עם פועל אחר, כמו know, קוראים ל־do."},
-      {a:["Yes, I am.","כן (אני)."], b:["Yes, I do.","כן (עושה)."], w:"על Are you…? עונים עם am. על Do you…? עונים עם do."},
+      {a:["Are you tired?","אתה עייף? (שאלה רגילה)"], b:["You're tired?","אתה עייף?! (הפתעה)"], w:"בשאלה רגילה are בא לפני you. כשמשאירים את הסדר הרגיל ורק מעלים את הקול, זה נשמע כמו ״רגע, באמת?״."},
+      {a:["I'm not ready.","אני לא מוכן."], b:["I don't know.","אני לא יודע."], w:"ready הוא תיאור, ולכן am ואחריו not. know הוא פועל, ולכן השלילה שלו היא don't."},
+      {a:["Yes, I am.","כן (אני)."], b:["Yes, I do.","כן (עושה)."], w:"התשובה הקצרה חוזרת על המילה הראשונה מהשאלה: שאלו Are, עונים am. שאלו Do, עונים do."},
       {a:["How old are you?","בן כמה אתה?"], b:["How are you?","מה שלומך?"], w:"old אחרי How שואל על גיל. בלי old זו שאלה על איך אתה מרגיש."}
     ],
     examples: [
@@ -209,7 +212,7 @@ window.UNITS.push({
       {e:"Is this seat free?", h:"המקום הזה פנוי?", c:"travel"},
       {e:"Is the store open now?", h:"החנות פתוחה עכשיו?", c:"daily"},
       {e:"Who is that man?", h:"מי האיש הזה?", c:"friends"},
-      {e:"How much is it?", h:"כמה זה עולה?", c:"food", n:"״כמה זה עולה?״ עם be: How much is it?"},
+      {e:"How much is it?", h:"כמה זה עולה?", c:"food", n:"is קופץ לפני it, כמו בכל שאלה עם be. בלי הקפיצה, How much it is, זו לא שאלה."},
       {e:"What time is it?", h:"מה השעה?", c:"daily"},
       {e:"Are you ready?", h:"אתה מוכן?", c:"daily"},
       {e:"Is it your first time here?", h:"זו הפעם הראשונה שלך כאן?", c:"travel"},
@@ -220,12 +223,12 @@ window.UNITS.push({
       {e:"I'm not sure.", h:"אני לא בטוח.", c:"feel"},
       {e:"We aren't ready yet.", h:"אנחנו עוד לא מוכנים.", c:"daily"},
       {e:"The museum isn't open on Mondays.", h:"המוזיאון לא פתוח בימי שני.", c:"travel"},
-      {e:"Yes, I am.", h:"כן. (תשובה קצרה לשאלה Are you ready?)", c:"daily", n:"בתשובה חיובית לא מקצרים: לא Yes, I'm."},
+      {e:"Yes, I am.", h:"כן. (תשובה קצרה לשאלה Are you ready?)", c:"daily", n:"בתשובה קצרה חיובית לא מקצרים: Yes, I am. ולא Yes, I'm, כי am היא המילה האחרונה והיא מודגשת."},
       {e:"No, she isn't.", h:"לא. (תשובה קצרה לשאלה Is she here?)", c:"friends"},
       {e:"How are you? I'm fine, thanks.", h:"מה שלומך? אני בסדר, תודה.", c:"friends"},
       {e:"Are you a student?", h:"אתה סטודנט?", c:"learn"},
       {e:"Is your English good?", h:"האנגלית שלך טובה?", c:"learn"},
-      {e:"Why are you late?", h:"למה איחרת?", c:"work", n:"״איחרת״ באנגלית: be late."},
+      {e:"Why are you late?", h:"למה איחרת?", c:"work", n:"late הוא תיאור (״מאוחר״), ולכן השאלה נבנית עם are ולא עם did: ״למה אתה מאוחר?״"},
       {e:"Where is the bathroom?", h:"איפה השירותים?", c:"travel"},
       {e:"What's the problem?", h:"מה הבעיה?", c:"work"},
       {e:"Are you serious?", h:"אתה רציני?", c:"fun"},
@@ -238,7 +241,7 @@ window.UNITS.push({
   ],
   traps: [
     {t:"be1", h:"היא מאוד עייפה.", w:"She very tired.", o:["She's very tired.","She very tired.","She are very tired."],
-     y:"חסר כאן הפועל. בעברית אין be בהווה, ולכן ״היא מאוד עייפה״ מתורגם בלי פועל. באנגלית כל משפט צריך פועל, וכשאין פעולה הפועל הוא be: She is, או בקיצור She's. She are שגוי כי עם she משתמשים ב־is. דובר אנגלית יבין את She very tired, אבל ישמע אנגלית של מתחילים."},
+     y:"חסר כאן הפועל. בעברית אין be בהווה, ולכן ״היא מאוד עייפה״ מתורגם בלי פועל. באנגלית כל משפט צריך פועל, וכשאין פעולה הפועל הוא be: She is, או בקיצור She's. She are שגוי כי עם she משתמשים ב־is. דובר אנגלית יבין את She very tired, אבל ישמע אנגלית של מתחילים. הבדיקה הקבועה: חפש את הפועל במשפט. אין? חסר am, is או are."},
     {t:"be1", h:"אני מורה.", w:"I teacher.", o:["I'm a teacher.","I'm teacher.","I am teacher."],
      y:"שני דברים חסרים. ראשון: הפועל be (I am, או I'm). שני: a לפני המקצוע. באנגלית אומרים I'm a teacher, She's a nurse. בעברית אין מילה כזו, ולכן ישראלים אומרים I'm teacher. דובר אנגלית יבין, אבל יזהה מיד שזו טעות."},
     {t:"be1", h:"קר לי.", w:"It's cold to me.", o:["I'm cold.","It's cold to me.","I have cold."],
@@ -263,24 +266,24 @@ window.UNITS.push({
      y:"בתשובה קצרה חיובית לא מקצרים: Yes, I am. הקיצור I'm חייב מילה אחריו (I'm ready), ולכן Yes, I'm נשמע קטוע. Yes, I ready חסר be. בשלילה דווקא כן מקצרים: No, I'm not."}
   ],
   choose: [
-    {t:"be1", s:"My parents ___ from Haifa.", o:["are","is","am"], y:"התשובה: are. my parents הם כמה אנשים, כמו they, ועם they משתמשים ב־are. is הוא לאחד (he, she, it), ו־am רק עם I."},
-    {t:"be1", s:"It ___ very hot today.", o:["is","are","be"], y:"התשובה: is. It הוא כמו he או she, ולכן is. בעברית ״חם מאוד היום״ בלי נושא ובלי פועל, אבל באנגלית צריך גם It וגם is. be לבד היא צורת הבסיס, ולא באה ככה במשפט."},
-    {t:"be1", s:"They ___ my friends.", o:["are","is","be"], y:"התשובה: are. they תמיד עם are. בעברית ״הם החברים שלי״ בלי פועל, ולכן קל לשכוח אותו, אבל באנגלית חייבים are."},
+    {t:"be1", s:"My parents ___ from Haifa.", o:["are","is","am"], y:"התשובה: are. my parents הם שני אנשים, כמו they, ועם they אומרים are. is מתאים לאחד (he, she, it), ו־am בא רק עם I."},
+    {t:"be1", s:"It ___ very hot today.", o:["is","are","be"], y:"התשובה: is. It מתנהג כמו he ו־she, ולכן is. are מתאים רק ל־you, we, they. be היא צורת המילון, ובמשפט רגיל היא תמיד מתחלפת ב־am, is או are. בעברית ״חם מאוד היום״ בלי שום מילה לפני, ובאנגלית צריך גם It וגם is."},
+    {t:"be1", s:"They ___ my friends.", o:["are","is","be"], y:"התשובה: are. they תמיד עם are. is מתאים לאחד (he, she, it), ו־be היא צורת המילון, שלא באה ככה במשפט רגיל. בעברית ״הם החברים שלי״ בלי פועל, ולכן קל לשכוח אותו."},
     {t:"be1", s:"He's ___ engineer.", o:["an","a","the"], y:"התשובה: an. לפני מקצוע באה a, ולפני מילה שמתחילה בצליל של תנועה (engineer מתחילה ב־e) a הופכת ל־an, כי קל יותר להגות. the הייתה אומרת ״המהנדס המסוים״, ולא מה המקצוע שלו."},
     {t:"be1", s:"We ___ late. Sorry!", o:["are","is","am"], y:"התשובה: are. we תמיד עם are. ״איחרנו״ באנגלית אומרים We're late: be ואחריו late. is לאחד, ו־am רק עם I."},
-    {t:"be1", s:"The kids ___ at school.", o:["are","is","be"], y:"התשובה: are. the kids הם כמה ילדים, כמו they, ולכן are. בעברית ״הילדים בבית הספר״ בלי פועל, ובאנגלית חייבים be."},
+    {t:"be1", s:"The kids ___ at school.", o:["are","is","be"], y:"התשובה: are. the kids הם כמה ילדים. אפשר להחליף אותם ב־they, ולכן are. is היה מתאים לילד אחד (The kid is at school), ו־be היא צורת המילון ולא באה ככה במשפט רגיל."},
     {t:"be1", s:"I ___ 34 years old.", o:["am","have","is"], y:"התשובה: am. גיל באנגלית אומרים עם be: I am 34, או I'm 34 years old. have הוא תרגום משפות אחרות (I have 34 years) ושגוי באנגלית. is לא בא עם I."},
-    {t:"beq", s:"___ your sister a doctor?", o:["Is","Are","Does"], y:"התשובה: Is. בשאלה עם be,\u200F be קופץ לפני מי שעושה. your sister היא אחת, כמו she, ולכן Is. Does לא בא עם be: Does your sister a doctor? שגוי."},
-    {t:"beq", s:"Where ___ you from?", o:["are","is","do"], y:"התשובה: are. מילת השאלה Where באה ראשונה, ואחריה be ואז מי שעושה: Where are you from? עם you משתמשים ב־are. do לא בא עם be."},
+    {t:"beq", s:"___ your sister a doctor?", o:["Is","Are","Does"], y:"התשובה: Is. בשאלה עם be, הפועל עובר לפני מי שעושה. your sister היא אחת, כמו she, ולכן Is ולא Are. Does בא רק כשיש פועל רגיל (Does your sister work?), ו־a doctor הוא לא פועל."},
+    {t:"beq", s:"Where ___ you from?", o:["are","is","do"], y:"התשובה: are. Where בהתחלה, אחריו be, ואז you: Where are you from? עם you תמיד are, ולכן is לא מתאים. do בא רק כשיש פועל רגיל (Where do you live?), וכאן אין פועל כזה."},
     {t:"beq", s:"___ old are you?", o:["How","What","Who"], y:"התשובה: How. בן כמה אתה? באנגלית: How old are you? How old שואל על גיל. What old ו־Who old לא קיימים."},
-    {t:"beq", s:"What ___ your phone number?", o:["is","are","does"], y:"התשובה: is. ״מה מספר הטלפון שלך?״ בנוי עם be: What is (What's) your phone number? המספר הוא אחד, ולכן is. does לא בא עם be."},
+    {t:"beq", s:"What ___ your phone number?", o:["is","are","does"], y:"התשובה: is. מספר הטלפון הוא דבר אחד, כמו it, ולכן is ולא are. בדיבור מקצרים: What's your phone number? does בא רק כשיש פועל רגיל, וכאן אין."},
     {t:"beq", s:"Are you tired? No, I'm ___.", o:["not","no","don't"], y:"התשובה: not. בתשובה קצרה שלילית עם be אומרים No, I'm not: not אחרי be. no לבד לא בא אחרי I'm, ו־don't שייך לפעלים אחרים, לא ל־be."},
     {t:"beq", s:"She ___ at work today.", o:["isn't","doesn't","not"], y:"התשובה: isn't. בשלילה עם be,\u200F not נכנס אחרי be: She is not, או בקיצור She isn't. doesn't לא בא עם be, ו־not לבד חסר את be."}
   ],
   meaning: [
-    {t:"be1", e:"I'm cold.", o:["קר לי","קר בחוץ","אני מצונן"], y:"I'm cold מדבר על מה שאתה מרגיש: קר לך. על מזג האוויר אומרים It's cold. ״אני מצונן״ הוא I have a cold, ביטוי אחר לגמרי."},
-    {t:"be1", e:"It's cold.", o:["קר (מזג האוויר או המקום)","קר לי","אני מצונן"], y:"It's cold מדבר על מזג האוויר, החדר או דבר מסוים (כמו קפה קר). כשקר לך עצמך אומרים I'm cold."},
-    {t:"be1", e:"You're late.", o:["איחרת","אתה עייף","הקדמת"], y:"be late פירושו לאחר, להגיע מאוחר מדי: You're late = איחרת. בעברית זה פועל (״איחרת״), ובאנגלית זה be ואחריו late. ״הקדמת״ הוא You're early."},
+    {t:"be1", e:"I'm cold.", o:["קר לי","קר בחוץ","אני מצונן"], y:"I'm cold מדבר על מה שאתה מרגיש: קר לך. על מזג האוויר אומרים It's cold. ״אני מצונן״ הוא I have a cold, ביטוי אחר לגמרי. שים לב מי בתחילת המשפט: I מדבר עליך, ו־It מדבר על מה שמסביב."},
+    {t:"be1", e:"It's cold.", o:["קר (מזג האוויר או המקום)","קר לי","אני מצונן"], y:"It's cold מדבר על מה שמסביב: מזג האוויר, החדר, או דבר מסוים כמו קפה שהתקרר. כשאתה זה שמרגיש קור, אומרים I'm cold. ״אני מצונן״ הוא I have a cold, עם have ועם a."},
+    {t:"be1", e:"You're late.", o:["איחרת","אתה עייף","הקדמת"], y:"You're late = איחרת. בעברית ״איחרת״ הוא פועל בעבר, ובאנגלית אלה שתי מילים בהווה: are ו־late (מאוחר). ״הקדמת״ הוא You're early, ו״אתה עייף״ הוא You're tired."},
     {t:"be1", e:"That's right.", o:["זה נכון","זה בצד ימין","זו הזכות שלך"], y:"right כאן פירושו ״נכון״: That's right = זה נכון, צדקת. right יכול להיות גם ״ימין״, אבל אז אומרים on the right. ״זכות״ היא right כשם עצם: It's your right."},
     {t:"beq", e:"How old is he?", o:["בן כמה הוא?","כמה זמן הוא כאן?","מה שלומו?"], y:"How old שואל על גיל: בן כמה הוא. ״כמה זמן הוא כאן?״ הוא How long has he been here? ו״מה שלומו?״ הוא How is he?"},
     {t:"beq", e:"How are you?", o:["מה שלומך?","מי אתה?","איפה אתה?"], y:"How are you? היא שאלת הנימוס הרגילה: מה שלומך. עונים בדרך כלל בקצרה: I'm fine, thanks. And you? ״מי אתה?״ הוא Who are you?, ו״איפה אתה?״ הוא Where are you?"},

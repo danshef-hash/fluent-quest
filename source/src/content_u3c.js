@@ -72,18 +72,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"פעם גרתי בחיפה", e:"I used to live in Haifa.", n:"used to + בסיס"},
-      {h:"פעם עישנת?", e:"Did you use to smoke?", n:"did + use to"},
-      {h:"פעם לא אהבתי קפה", e:"I didn't use to like coffee.", n:"didn't + use to"},
-      {h:"פעם היה פה בית קולנוע", e:"There used to be a cinema here.", n:"There used to be"},
-      {h:"פעם הוא היה ביישן", e:"He used to be shy.", n:"גם מצב, לא רק הרגל"},
-      {h:"כשהייתי ילד, שיחקתי כדורגל כל יום", e:"When I was a kid, I used to play football every day.", n:"הרגל בילדות"}
+      {h:"פעם גרתי בחיפה", e:"I used to live in Haifa.", n:"used to אומר שני דברים יחד: זה היה ככה, והיום כבר לא. אחריו הפועל כמו במילון: live."},
+      {h:"פעם עישנת?", e:"Did you use to smoke?", n:"did כבר מסמן עבר, ולכן ה־d נעלמת מ־used: Did you use to."},
+      {h:"פעם לא אהבתי קפה", e:"I didn't use to like coffee.", n:"גם אחרי didn't אין d: use to. המשפט רומז שהיום אתה כן אוהב קפה."},
+      {h:"פעם היה פה בית קולנוע", e:"There used to be a cinema here.", n:"״פעם היה פה״ הוא There used to be, והמבנה לא משתנה. היום בית הקולנוע כבר לא קיים."},
+      {h:"פעם הוא היה ביישן", e:"He used to be shy.", n:"used to מתאים גם למה שמישהו היה, ולא רק למה שעשה. אחריו be: used to be shy."},
+      {h:"כשהייתי ילד, שיחקתי כדורגל כל יום", e:"When I was a kid, I used to play football every day.", n:"דבר שחזר הרבה פעמים בתקופה שנגמרה. אפשר לומר גם I played, אבל used to מדגיש שזה היה הרגל."}
     ],
     pairs: [
-      {a:["I used to live in Haifa.","פעם גרתי בחיפה (היום לא)."], b:["I lived in Haifa for five years.","גרתי בחיפה חמש שנים."], w:"used to: מצב שהיה ונגמר, בלי פרטים. עבר פשוט: עם זמן או משך מדויק."},
-      {a:["I used to smoke.","פעם עישנתי."], b:["I usually smoke after lunch.","אני בדרך כלל מעשן אחרי הצהריים (היום)."], w:"used to רק לעבר. הרגל של היום: הווה פשוט עם usually."},
-      {a:["Did you use to play?","פעם שיחקת?"], b:["Did you play yesterday?","שיחקת אתמול?"], w:"Did you use to…: הרגל פעם. Did you…: אירוע אחד."},
-      {a:["I didn't use to like it.","פעם לא אהבתי את זה (היום כן)."], b:["I don't like it anymore.","אני כבר לא אוהב את זה."], w:"didn't use to: פעם לא, היום כן. not … anymore: פעם כן, היום לא."}
+      {a:["I used to live in Haifa.","פעם גרתי בחיפה (היום לא)."], b:["I lived in Haifa for five years.","גרתי בחיפה חמש שנים."], w:"used to לא מקבל מספר או תאריך. ברגע שאומרים כמה זמן (for five years), עוברים לעבר פשוט: I lived."},
+      {a:["I used to smoke.","פעם עישנתי."], b:["I usually smoke after lunch.","אני בדרך כלל מעשן אחרי הצהריים (היום)."], w:"used to עובד רק על העבר. על הרגל של היום אומרים usually, ולא I use to."},
+      {a:["Did you use to play?","פעם שיחקת?"], b:["Did you play yesterday?","שיחקת אתמול?"], w:"Did you use to שואל על הרגל שהיה פעם. Did you play yesterday שואל על פעם אחת."},
+      {a:["I didn't use to like it.","פעם לא אהבתי את זה (היום כן)."], b:["I don't like it anymore.","אני כבר לא אוהב את זה."], w:"ההפך זה מזה: בראשון פעם לא והיום כן. בשני פעם כן והיום לא."}
     ],
     examples: [
       {e:"I used to live in Haifa.", h:"פעם גרתי בחיפה.", c:"home"},
@@ -144,7 +144,7 @@ window.UNITS.push({
       ]},
       {h:"איך בונים את זה", p:[
         "§מי + am / is / are + used to + שם",
-        "§מי + am / is / are + used to + פועל-ing",
+        "§מי + am / is / are + used to + verb-ing",
         "§מי + get / got / am getting + used to + …"
       ]},
       {h:"למה ing", p:[
@@ -170,18 +170,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אני רגיל לחום", e:"I'm used to the heat.", n:"be used to + שם"},
-      {h:"אני לא רגיל לקום מוקדם", e:"I'm not used to getting up early.", n:"be used to + ing"},
-      {h:"אני מתרגל לעבודה החדשה", e:"I'm getting used to the new job.", n:"get used to, בתהליך"},
-      {h:"תתרגל", e:"You'll get used to it.", n:"will get used to"},
-      {h:"לקח לי חודש להתרגל", e:"It took me a month to get used to it.", n:"to get used to"},
-      {h:"כבר התרגלת לגור פה?", e:"Are you used to living here yet?", n:"Are you used to + ing"}
+      {h:"אני רגיל לחום", e:"I'm used to the heat.", n:"used כאן הוא תיאור, ״רגיל״, ולכן לפניו am. אחריו to ודבר: the heat."},
+      {h:"אני לא רגיל לקום מוקדם", e:"I'm not used to getting up early.", n:"אחרי used to של ״רגיל״ הפועל מקבל ing: getting up. ה־to הזה הוא ״ל…״, כמו לפני שם."},
+      {h:"אני מתרגל לעבודה החדשה", e:"I'm getting used to the new job.", n:"״מתרגל״ הוא תהליך, ולכן getting במקום be. עוד לא רגיל, אבל בדרך."},
+      {h:"תתרגל", e:"You'll get used to it.", n:"משפט עידוד קבוע: You'll get used to it. it הוא הדבר שמתרגלים אליו."},
+      {h:"לקח לי חודש להתרגל", e:"It took me a month to get used to it.", n:"״לקח לי חודש״ מתחיל ב־It: It took me a month. אחריו to ופועל."},
+      {h:"כבר התרגלת לגור פה?", e:"Are you used to living here yet?", n:"Are עובר קדימה, כי used הוא תיאור. אחרי to בא living עם ing, ו־yet בסוף."}
     ],
     pairs: [
-      {a:["I used to work late.","פעם עבדתי עד מאוחר (היום לא)."], b:["I'm used to working late.","אני רגיל לעבוד עד מאוחר."], w:"used to + בסיס: פעם. be used to + ing: רגיל."},
-      {a:["I'm used to it.","אני רגיל לזה."], b:["I'm getting used to it.","אני מתרגל לזה."], w:"be used to: מצב. get used to: תהליך."},
-      {a:["I got used to it.","התרגלתי."], b:["I'll get used to it.","אתרגל."], w:"get used to בכל הזמנים: got בעבר, will get בעתיד."},
-      {a:["I'm not used to the cold.","אני לא רגיל לקור."], b:["I can't get used to the cold.","אני לא מצליח להתרגל לקור."], w:"can't get used to: מנסה, ולא מצליח."}
+      {a:["I used to work late.","פעם עבדתי עד מאוחר (היום לא)."], b:["I'm used to working late.","אני רגיל לעבוד עד מאוחר."], w:"ההבדל הוא am אחד. בלי am: פעם עשיתי את זה, והיום לא. עם am: אני עושה את זה, וזה כבר לא קשה לי. שים לב גם ל־work ו־working."},
+      {a:["I'm used to it.","אני רגיל לזה."], b:["I'm getting used to it.","אני מתרגל לזה."], w:"I'm used to it: ההרגלה נגמרה, הכול בסדר. I'm getting used to it: עוד באמצע."},
+      {a:["I got used to it.","התרגלתי."], b:["I'll get used to it.","אתרגל."], w:"get משתנה לפי הזמן: got לעבר, will get לעתיד. used to נשאר תמיד אותו דבר."},
+      {a:["I'm not used to the cold.","אני לא רגיל לקור."], b:["I can't get used to the cold.","אני לא מצליח להתרגל לקור."], w:"not used to: עוד לא רגיל, אולי יבוא. can't get used to: ניסיתי, וזה פשוט לא קורה."}
     ],
     examples: [
       {e:"I'm used to the heat.", h:"אני רגיל לחום.", c:"daily"},
@@ -233,43 +233,43 @@ window.UNITS.push({
     {t:"usd", h:"אני בדרך כלל קם בשש.", w:"I used to get up at six.", o:["I usually get up at six.","I used to get up at six.","I use to get up at six."],
      y:"הרגל של היום: הווה פשוט עם usually: I usually get up at six. used to רק לעבר שנגמר, ולכן I used to get up at six אומר שהיום כבר לא. I use to בהווה לא קיים במשמעות הזאת."},
     {t:"beus", h:"אני רגיל לעבוד עד מאוחר.", w:"I'm used to work late.", o:["I'm used to working late.","I'm used to work late.","I used to working late."],
-     y:"אחרי be used to בא שם, או פועל עם ing: I'm used to working late. to כאן היא מילת יחס, כמו ״ל…״ לפני שם, ולא חלק מהפועל. I used to working מחבר שני מבנים: בלי am זה ״פעם״."},
+     y:"אחרי be used to בא שם, או פועל עם ing: I'm used to working late. to כאן היא מילת יחס, כמו ״ל…״ לפני שם, ולא חלק מהפועל. I used to working מחבר שני מבנים: בלי am זה ״פעם״. I'm used to work late שגוי, כי עם am הפועל חייב ing."},
     {t:"beus", h:"אני רגיל לחום.", w:"I used to the heat.", o:["I'm used to the heat.","I used to the heat.","I use to the heat."],
-     y:"״רגיל ל…״ צריך be: I'm used to the heat. בלי am,\u200F used to פירושו ״פעם הייתי…״, ואז חסר פועל. use to לבד לא קיים במשמעות הזאת."},
+     y:"״רגיל ל…״ צריך be: I'm used to the heat. בלי am,\u200F used to פירושו ״פעם הייתי…״, ואז חסר פועל. use to לבד לא קיים במשמעות הזאת. לכן I used to the heat נשמע כמו ״פעם הייתי החום״."},
     {t:"beus", h:"אני מתרגל לעבודה החדשה.", w:"I'm using to the new job.", o:["I'm getting used to the new job.","I'm using to the new job.","I'm used to getting the new job."],
-     y:"״מתרגל״ הוא get used to, וכאן בתהליך: I'm getting used to the new job. using to לא קיים. האפשרות השלישית אומרת ״אני רגיל לקבל את העבודה״, משמעות אחרת."},
+     y:"״מתרגל״ הוא get used to, וכאן בתהליך: I'm getting used to the new job. using to לא קיים. האפשרות השלישית אומרת ״אני רגיל לקבל את העבודה״, משמעות אחרת. כלומר getting חייב לבוא לפני used to, ולא אחריו."},
     {t:"beus", h:"תתרגל.", w:"You will used to it.", o:["You'll get used to it.","You will used to it.","You'll use to it."],
      y:"בעתיד: will get used to: You'll get used to it. used בלי get אחרי will שגוי, ו־use to לא אומר ״להתרגל״. get היא המילה שעושה את התהליך."},
     {t:"beus", h:"לקח לי זמן להתרגל לזה.", w:"It took me time to use to it.", o:["It took me time to get used to it.","It took me time to use to it.","It took me time to be used it."],
      y:"״להתרגל״ הוא to get used to: It took me time to get used to it. use to לבד אומר משהו אחר, ו־be used it חסר את to (be used to it). get used to הוא ביטוי אחד, ואי אפשר לוותר על אף חלק בו."},
     {t:"beus", h:"הוא לא רגיל לדבר מול קהל.", w:"He doesn't used to speaking in public.", o:["He's not used to speaking in public.","He doesn't used to speaking in public.","He didn't use to speak in public."],
-     y:"״לא רגיל ל…״ בנוי עם be: He's not used to speaking. doesn't used to שגוי: used כאן הוא תיאור אחרי be, לא פועל. האפשרות השלישית נכונה דקדוקית, אבל אומרת ״פעם הוא לא דיבר מול קהל״, משמעות אחרת."}
+     y:"״לא רגיל ל…״ בנוי עם be: He's not used to speaking. doesn't used to שגוי: used כאן הוא תיאור אחרי be, לא פועל. האפשרות השלישית נכונה דקדוקית, אבל אומרת ״פעם הוא לא דיבר מול קהל״, משמעות אחרת. לכן תמיד כדאי לחפש את is או am: הם שמסמנים ״רגיל״."}
   ],
   choose: [
     {t:"usd", s:"I ___ to live in Haifa.", o:["used","was used","use"], y:"התשובה: used. ״פעם גרתי״: used to + בסיס. was used to פירושו ״הייתי רגיל ל…״, ו־use to בלי did שגוי."},
-    {t:"usd", s:"Did you ___ to play the guitar?", o:["use","used","using"], y:"התשובה: use. אחרי did, בלי d: Did you use to…? did כבר לוקח את העבר, ולכן used היה עבר כפול."},
-    {t:"usd", s:"She used to ___ in a bank.", o:["work","working","worked"], y:"התשובה: work. אחרי used to בא פועל בבסיס, בלי ing ובלי ed, בדיוק כמו אחרי to רגיל. She used to work = פעם היא עבדה."},
+    {t:"usd", s:"Did you ___ to play the guitar?", o:["use","used","using"], y:"התשובה: use. אחרי did, בלי d: Did you use to…? did כבר לוקח את העבר, ולכן used היה עבר כפול. גם using לא מתאים, כי אחרי did הפועל תמיד כמו במילון."},
+    {t:"usd", s:"She used to ___ in a bank.", o:["work","working","worked"], y:"התשובה: work. אחרי used to של ״פעם״ הפועל כמו במילון, ולכן working ו־worked שגויים. העבר כבר נמצא ב־used. She used to work = פעם היא עבדה."},
     {t:"usd", s:"There ___ to be a cinema here.", o:["used","was","is"], y:"התשובה: used. ״פעם היה פה…״: There used to be. There was to be שגוי, ו־There is to be פירושו ״אמור להיות״."},
     {t:"usd", s:"I ___ there three times last year.", o:["went","used to go","was used to go"], y:"התשובה: went. סופרים פעמים, ולכן עבר פשוט. used to מתאים להרגל כללי בלי ספירה, ו־was used to go שגוי."},
-    {t:"usd", s:"I didn't ___ to like coffee.", o:["use","used","using"], y:"התשובה: use. אחרי didn't, בלי d: I didn't use to like coffee. didn't כבר אומר ״עבר״. ההגייה של use to ו־used to זהה."},
+    {t:"usd", s:"I didn't ___ to like coffee.", o:["use","used","using"], y:"התשובה: use. אחרי didn't, בלי d: I didn't use to like coffee. didn't כבר אומר ״עבר״. ההגייה של use to ו־used to זהה. גם using לא מתאים: אחרי didn't הפועל תמיד כמו במילון."},
     {t:"usd", s:"He used to smoke, but he doesn't ___.", o:["anymore","already","still"], y:"התשובה: anymore. ״כבר לא״: not … anymore, בסוף המשפט. already לא בא בשלילה, ו־doesn't still הפוך: still בא לפני doesn't."},
-    {t:"beus", s:"I'm used to ___ late.", o:["working","work","worked"], y:"התשובה: working. אחרי be used to בא פועל עם ing (או שם). to כאן היא מילת יחס, ולא חלק מהפועל."},
+    {t:"beus", s:"I'm used to ___ late.", o:["working","work","worked"], y:"התשובה: working. כשיש am, is או are לפני used to, המשמעות היא ״רגיל ל…״, והפועל שאחריו מקבל ing. work ו־worked לא מתאימים, כי ה־to כאן הוא ״ל…״ כמו לפני שם, ולא ה־to של הפועל."},
     {t:"beus", s:"I'm ___ used to the new job.", o:["getting","get","got"], y:"התשובה: getting. ״מתרגל״ עכשיו, בתהליך: be + getting used to. I'm get ו־I'm got שגויים: אחרי am בא פועל עם ing."},
     {t:"beus", s:"Don't worry, you'll ___ used to it.", o:["get","use","got"], y:"התשובה: get. ״תתרגל״: will get used to it. use to לא אומר ״להתרגל״, ו־will got שגוי, כי אחרי will בא בסיס."},
     {t:"beus", s:"She ___ used to working from home.", o:["isn't","doesn't","didn't"], y:"התשובה: isn't. ״לא רגילה ל…״ בנוי עם be: She isn't used to working. doesn't ו־didn't לא באים עם used to + ing."},
-    {t:"beus", s:"Are you used to ___ here yet?", o:["living","live","lived"], y:"התשובה: living. אחרי used to של ״רגיל ל…״ בא פועל עם ing. live בבסיס מתאים רק ל־used to של ״פעם״, בלי be."},
+    {t:"beus", s:"Are you used to ___ here yet?", o:["living","live","lived"], y:"התשובה: living. אחרי used to של ״רגיל ל…״ בא פועל עם ing. live בבסיס מתאים רק ל־used to של ״פעם״, בלי be. lived לא מתאים, כי אחרי to אף פעם לא בא פועל בעבר."},
     {t:"beus", s:"It took me a month to get used ___ it.", o:["to","with","for"], y:"התשובה: to. get used to: ה־to קבוע בביטוי. with ו־for לא מתאימים, גם אם בעברית ״להתרגל ל…״ נשמע כאילו אפשר כל מילת יחס."},
     {t:"beus", s:"I ___ used to the heat now.", o:["am","use","was"], y:"התשובה: am. ״אני רגיל עכשיו״: am used to. use לבד לא בונה את המשמעות הזאת, ו־was לא מתאים ל־now."}
   ],
   meaning: [
     {t:"usd", e:"I used to play football.", o:["פעם שיחקתי כדורגל (היום לא)","אני רגיל לשחק כדורגל","אני משחק כדורגל בדרך כלל"], y:"used to + בסיס: הרגל בעבר, שנגמר. ״רגיל לשחק״ הוא I'm used to playing, ו״בדרך כלל״ הוא I usually play."},
-    {t:"usd", e:"There used to be a park here.", o:["פעם היה פה פארק","יש פה פארק עכשיו","ישתמשו פה בפארק"], y:"There used to be: פעם היה, והיום כבר לא. ״יש פה פארק״ הוא There's a park here, ו־use כאן לא קשור ל״להשתמש״."},
-    {t:"usd", e:"I didn't use to like coffee.", o:["פעם לא אהבתי קפה (היום כן)","אני לא אוהב קפה","לא השתמשתי בקפה"], y:"didn't use to: פעם לא, ומשתמע שהיום כן. ״לא אוהב היום״ הוא I don't like coffee. בשאלה: Did you use to like coffee?"},
+    {t:"usd", e:"There used to be a park here.", o:["פעם היה פה פארק","יש פה פארק עכשיו","ישתמשו פה בפארק"], y:"There used to be: פעם היה, והיום כבר לא. ״יש פה פארק עכשיו״ הוא There's a park here. המילה used כאן לא קשורה ל״להשתמש״."},
+    {t:"usd", e:"I didn't use to like coffee.", o:["פעם לא אהבתי קפה (היום כן)","אני לא אוהב קפה","לא השתמשתי בקפה"], y:"didn't use to: פעם לא, ומשתמע שהיום כן. ״לא אוהב היום״ הוא I don't like coffee. בשאלה: Did you use to like coffee? ״לא השתמשתי בקפה״ הוא I didn't use coffee, בלי to."},
     {t:"usd", e:"Did you use to live here?", o:["פעם גרת פה?","אתה רגיל לגור פה?","גרת פה אתמול?"], y:"Did you use to…: שאלה על משהו שהיה פעם. ״רגיל לגור פה?״ הוא Are you used to living here?, ו״אתמול״ הוא Did you live here yesterday?"},
     {t:"beus", e:"I'm used to working late.", o:["אני רגיל לעבוד עד מאוחר","פעם עבדתי עד מאוחר","עבדתי עד מאוחר אתמול"], y:"be used to + ing: רגיל, זה לא קשה לי. ״פעם עבדתי״ הוא I used to work late, בלי be ועם בסיס."},
     {t:"beus", e:"You'll get used to it.", o:["תתרגל לזה","תשתמש בזה","היית רגיל לזה"], y:"get used to: להתרגל, תהליך. ״תשתמש בזה״ הוא You'll use it, ו״היית רגיל״ הוא You were used to it."},
-    {t:"beus", e:"I'm getting used to the new office.", o:["אני מתרגל למשרד החדש","אני רגיל למשרד החדש מזמן","אני משתמש במשרד החדש"], y:"be getting used to: מתרגל עכשיו, עוד לא לגמרי. ״רגיל מזמן״ הוא I've been used to it for a long time."},
-    {t:"beus", e:"She isn't used to the cold.", o:["היא לא רגילה לקור","פעם היא לא אהבה קור","היא לא משתמשת בקור"], y:"isn't used to: לא רגילה, זה עדיין קשה לה. ״פעם לא אהבה״ הוא She didn't use to like the cold."}
+    {t:"beus", e:"I'm getting used to the new office.", o:["אני מתרגל למשרד החדש","אני רגיל למשרד החדש מזמן","אני משתמש במשרד החדש"], y:"be getting used to: מתרגל עכשיו, עוד לא לגמרי. ״רגיל מזמן״ הוא I've been used to it for a long time. ״אני משתמש במשרד החדש״ הוא I'm using the new office, בלי used ובלי to."},
+    {t:"beus", e:"She isn't used to the cold.", o:["היא לא רגילה לקור","פעם היא לא אהבה קור","היא לא משתמשת בקור"], y:"isn't used to: לא רגילה, זה עדיין קשה לה. ״פעם לא אהבה״ הוא She didn't use to like the cold. ״היא לא משתמשת״ היה She doesn't use."}
   ],
   scene: {
     who: "Dan · the coffee break",

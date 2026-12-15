@@ -51,7 +51,7 @@ function vTool(id){const t=TM[id];if(!P.read[id]){P.read[id]=1;save()}const ctxs
  ${jumpTabs([['s-ch','גושים'],['s-ex','הסבר'],['s-br','גשרים'],['s-pa','זוגות'],['s-wa','דוגמאות'],['s-go','תרגול','btn']],'קפיצה לחלק בכלי')}
  <section class="band"><div class="sec" id="s-ch"><h2>גושים מוכנים</h2><p class="mut">ביטויים שלמים שאפשר להשתמש בהם כבר עכשיו. קודם משתמשים, אחר כך מבינים איך הם בנויים.</p>
  ${t.chunks.map(c=>`<div class="ex">${playBtn(c.e.replace(/…/g,''))}<div class="t"><div class="e">${esc(c.e)}</div><div class="h">${esc(c.h)}</div>${c.n?`<div class="n">${fmt(c.n)}</div>`:''}</div></div>`).join('')}
- </div><div class="sec" id="s-ex"><h2>ההסבר המלא</h2><div class="secs">${t.sections.map(s=>`<h3>${fmt(s.h)}</h3>${s.p.map(p=>p.startsWith('§')?`<div class="formula">${esc(p.slice(1))}</div>`:`<p>${fmt(p)}</p>`).join('')}`).join('')}</div></div>
+ </div><div class="sec" id="s-ex"><h2>ההסבר המלא</h2><div class="secs">${t.sections.map(s=>`<h3>${fmt(s.h)}</h3>${s.p.map(p=>p.startsWith('§')?formulaHTML(p.slice(1)):`<p>${fmt(p)}</p>`).join('')}`).join('')}</div></div>
  <div class="sec" id="s-br"><h2>גשרים מעברית</h2><p class="mut">איך מחשבה בעברית הופכת למשפט באנגלית, בלי לתרגם מילה במילה.</p>
  ${t.bridges.map(b=>`<div class="ex"><div class="t"><div>${esc(b.h)}</div><div class="e" style="color:var(--sky);margin:2px 0">${esc(b.e)}</div><div class="n">${fmt(b.n)}</div></div>${playBtn(b.e.replace(/…/g,''))}</div>`).join('')}
  </div><div class="sec" id="s-pa"><h2>זוגות השוואה</h2><p class="mut">אותו רעיון, שינוי קטן, משמעות אחרת.</p>

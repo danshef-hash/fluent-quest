@@ -65,16 +65,16 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"לימדתי כשהטלפון צלצל", e:"I was teaching a class when the phone rang.", n:"was + ing ואז עבר פשוט"},
-      {h:"מעולם לא דיברתי מול קהל לפני כן", e:"I had never spoken in public before.", n:"had never + V3"},
-      {h:"כשהגעתי, הפגישה כבר התחילה", e:"When I arrived, the meeting had already started.", n:"had already"},
-      {h:"כל יום שישי סבא שלי היה מכין מרק", e:"Every Friday, my grandfather would make soup.", n:"would להרגל"},
-      {h:"בזמן שבישלתי, החשמל הלך", e:"While I was cooking, the lights went out.", n:"while + ing"},
-      {h:"ירד גשם, ואנשים חיכו בחוץ", e:"It was raining, and people were waiting outside.", n:"רקע"}
+      {h:"לימדתי כשהטלפון צלצל", e:"I was teaching a class when the phone rang.", n:"פעולה ארוכה שהייתה באמצע (was teaching), ופעולה קצרה שחתכה אותה (rang)."},
+      {h:"מעולם לא דיברתי מול קהל לפני כן", e:"I had never spoken in public before.", n:"שני זמנים בעבר: הרגע של הסיפור, ומה שהיה לפניו. had מסמן את המוקדם מביניהם."},
+      {h:"כשהגעתי, הפגישה כבר התחילה", e:"When I arrived, the meeting had already started.", n:"ההתחלה קרתה לפני שהגעת, ולכן had started. already נכנס באמצע."},
+      {h:"כל יום שישי סבא שלי היה מכין מרק", e:"Every Friday, my grandfather would make soup.", n:"would כאן הוא ״היה נוהג״, מנהג שחזר. זה לא ״היה מכין אם…״."},
+      {h:"בזמן שבישלתי, החשמל הלך", e:"While I was cooking, the lights went out.", n:"while מתאר את הפעולה הארוכה, ולכן was cooking. ״החשמל הלך״ הוא the lights went out."},
+      {h:"ירד גשם, ואנשים חיכו בחוץ", e:"It was raining, and people were waiting outside.", n:"שתי פעולות שנמשכו יחד. הן מציירות את הרקע, לפני שקורה משהו."}
     ],
     pairs: [
       {a:["When I taught, the phone rang.","(נשמע כמו: לימדתי בגלל הטלפון)"], b:["I was teaching when the phone rang.","הייתי באמצע שיעור כשהטלפון צלצל."], w:"was teaching היא הפעולה הארוכה שנקטעה. rang הוא האירוע הקצר."},
-      {a:["I never spoke in public before that day.","(ברור, אבל לא מדויק)"], b:["I had never spoken in public before that day.","מעולם לא דיברתי מול קהל לפני אותו יום."], w:"had מחזיר אחורה, לפני הרגע שבו הסיפור נמצא."},
+      {a:["I never spoke in public before that day.","(ברור, אבל לא מדויק)"], b:["I had never spoken in public before that day.","מעולם לא דיברתי מול קהל לפני אותו יום."], w:"הסיפור נמצא ביום אחד מסוים בעבר. had spoken מחזיר אותנו לזמן שלפני אותו יום, וכך ברור שמדובר בכל החיים עד אז."},
       {a:["When I arrived, the meeting started.","כשהגעתי, הפגישה התחילה (אז)."], b:["When I arrived, the meeting had started.","כשהגעתי, הפגישה כבר התחילה."], w:"בראשון הפגישה התחילה ברגע שהגעתי. בשני היא התחילה עוד לפני."},
       {a:["My grandfather made soup every Friday.","סבא שלי הכין מרק כל יום שישי."], b:["Every Friday, my grandfather would make soup.","כל יום שישי, סבא שלי היה מכין מרק."], w:"שניהם נכונים. would נשמע כמו זיכרון וכמו סיפור."}
     ],
@@ -168,18 +168,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אז הנה אני, מול 300 איש בלי שקפים", e:"So there I was, standing in front of 300 people with no slides.", n:"So there I was"},
-      {h:"ובדיוק אז הבנתי משהו", e:"And that's when I realized something.", n:"And that's when"},
-      {h:"התברר שהבאג היה בעצם פיצ׳ר", e:"It turned out that the bug was actually a feature.", n:"It turned out that"},
-      {h:"לעולם לא אשכח את היום שבו קיבלתי את המייל", e:"I'll never forget the day I got that email.", n:"I'll never forget"},
-      {h:"בקיצור, קיבלנו את העסקה", e:"Long story short, we got the deal.", n:"Long story short"},
-      {h:"במבט לאחור, זו הייתה ההחלטה הכי טובה", e:"Looking back, it was the best decision.", n:"Looking back"}
+      {h:"אז הנה אני, מול 300 איש בלי שקפים", e:"So there I was, standing in front of 300 people with no slides.", n:"מכניס את הקהל ישר לאמצע. there כאן לא אומר ״שם״, אלא ״תראו אותי ברגע הזה״."},
+      {h:"ובדיוק אז הבנתי משהו", e:"And that's when I realized something.", n:"כל מה שהיה קודם הוא הכנה, ועכשיו בא השינוי. עצור שנייה לפני המשפט."},
+      {h:"התברר שהבאג היה בעצם פיצ׳ר", e:"It turned out that the bug was actually a feature.", n:"״התברר ש…״: גילינו משהו שהיה נכון כל הזמן. תמיד עם It בהתחלה, ובלי was."},
+      {h:"לעולם לא אשכח את היום שבו קיבלתי את המייל", e:"I'll never forget the day I got that email.", n:"never באמצע: I'll never forget. the day I got בלי that, וזה נשמע טבעי."},
+      {h:"בקיצור, קיבלנו את העסקה", e:"Long story short, we got the deal.", n:"״סיפור ארוך, קצר״: מדלגים על הפרטים. עם פסיק אחריו, ואז הסוף."},
+      {h:"במבט לאחור, זו הייתה ההחלטה הכי טובה", e:"Looking back, it was the best decision.", n:"Looking back הוא ״כשאני מסתכל אחורה״. אחריו מה שהבנת מאז."}
     ],
     pairs: [
-      {a:["I was born in Haifa, and then I studied, and then…","(פתיחה משעממת)"], b:["So there I was, standing in front of 300 people with no slides.","אז הנה אני, מול 300 איש בלי שקפים."], w:"פתיחה טובה מתחילה באמצע הפעולה, ברגע מותח."},
+      {a:["I was born in Haifa, and then I studied, and then…","(פתיחה משעממת)"], b:["So there I was, standing in front of 300 people with no slides.","אז הנה אני, מול 300 איש בלי שקפים."], w:"הפתיחה הראשונה מתחילה מהלידה, ולוקח זמן עד שקורה משהו. השנייה מתחילה באמצע הרגע המותח, והקהל רוצה מיד לדעת מה קרה אחר כך."},
       {a:["It turned out to me that it was a mistake.","(שגוי)"], b:["It turned out that it was a mistake.","התברר שזו הייתה טעות."], w:"It turned out that, בלי to me. או: It turned out to be a mistake."},
       {a:["In the end of the day, it worked.","(שגוי)"], b:["In the end, it worked.","בסוף, זה עבד."], w:"In the end = בסוף. At the end of the day = בשורה התחתונה. לא מערבבים."},
-      {a:["Then I understood.","ואז הבנתי."], b:["And that's when it hit me.","ובדיוק אז זה היכה בי."], w:"השני מסמן את רגע התפנית, ומוסיף לו דרמה."}
+      {a:["Then I understood.","ואז הבנתי."], b:["And that's when it hit me.","ובדיוק אז זה היכה בי."], w:"שני המשפטים אומרים ״ואז הבנתי״. השני מסמן לקהל שזה רגע התפנית של הסיפור: it hit me, כלומר ההבנה באה בבת אחת, כמו מכה."}
     ],
     examples: [
       {e:"So there I was, standing in front of 300 people with no slides.", h:"אז הנה אני, עומד מול 300 איש בלי שקפים.", c:"work"},
@@ -227,11 +227,11 @@ window.UNITS.push({
     {t:"stry", h:"כל יום שישי סבא שלי היה מכין מרק.", w:"Every Friday, my grandfather was making soup.", o:["Every Friday, my grandfather would make soup.","Every Friday, my grandfather was making soup.","Every Friday, my grandfather would made soup."],
      y:"הרגל שחזר בעבר: would + פועל בבסיס (would make), או used to make. was making אומר שהוא היה באמצע, ברגע אחד מסוים, ולא שזה חזר כל שבוע. אחרי would הפועל בבסיס: make, ולא made."},
     {t:"stry", h:"בזמן שבישלתי, החשמל הלך.", w:"While I cooked, the lights were going out.", o:["While I was cooking, the lights went out.","While I cooked, the lights were going out.","While I was cook, the lights went out."],
-     y:"while בא עם הפעולה הארוכה, ב־was + ing: While I was cooking. האירוע הקצר (החשמל הלך) בעבר פשוט: went out. אחרי was צריך ing: was cooking, ולא was cook. התבנית: ארוך ב־ing, קצר בעבר פשוט."},
+     y:"while בא עם הפעולה הארוכה, ב־was + ing: While I was cooking. האירוע הקצר (החשמל הלך) בעבר פשוט: went out. אחרי was צריך ing: was cooking, ולא was cook. התבנית: ארוך ב־ing, קצר בעבר פשוט. גם While I cooked, the lights were going out הופך את התפקידים: החשמל נשמע ארוך, והבישול קצר."},
     {t:"stry", h:"עד שהגענו, כולם כבר הלכו.", w:"Until we arrived, everyone already left.", o:["By the time we got there, everyone had left.","Until we arrived, everyone already left.","By the time we got there, everyone has left."],
      y:"״עד ש…״ במובן של ״כשסוף סוף…״: By the time, ולא until. ומה שקרה לפני כן: had left. until מתאר המתנה שנמשכת עד רגע מסוים, וזו משמעות אחרת. has left מחבר להווה ולא מתאים לסיפור."},
     {t:"hook", h:"התברר שהבאג היה בעצם פיצ׳ר.", w:"It turned out to me that the bug was a feature.", o:["It turned out that the bug was actually a feature.","It turned out to me that the bug was a feature.","It was turned out that the bug was a feature."],
-     y:"״התברר ש…״: It turned out that…, בלי to me. בעברית ״התברר לי״, ולכן מוסיפים to me. turn out לא בא בסביל: It was turned out שגוי. אפשר גם It turned out to be a feature."},
+     y:"״התברר ש…״: It turned out that…, בלי to me. בעברית ״התברר לי״, ולכן מוסיפים to me. turn out לא בא בסביל: It was turned out שגוי. אפשר גם It turned out to be a feature. כלל קצר: It turned out, בלי was ובלי to me."},
     {t:"hook", h:"בסוף, זה עבד.", w:"In the end of the day, it worked.", o:["In the end, it worked.","In the end of the day, it worked.","At the end, it worked."],
      y:"״בסוף״ של סיפור: In the end. At the end of the day הוא ביטוי אחר: ״בשורה התחתונה״. In the end of the day מערבב את שניהם, ולא קיים. At the end לבד צריך המשך: at the end of the movie."},
     {t:"hook", h:"בקיצור, קיבלנו את העסקה (בסוף הסיפור).", w:"For short, we got the deal.", o:["Long story short, we got the deal.","For short, we got the deal.","In short story, we got the deal."],
@@ -262,12 +262,12 @@ window.UNITS.push({
   meaning: [
     {t:"stry", e:"I was teaching a class when the phone rang.", o:["הייתי באמצע שיעור, והטלפון צלצל","לימדתי שיעור אחרי שהטלפון צלצל","לימדתי שיעור על טלפונים"], y:"was teaching היא פעולה ארוכה שהייתה באמצע. rang הוא אירוע קצר שקטע אותה. הסדר: השיעור כבר התחיל, ואז הטלפון."},
     {t:"stry", e:"When I arrived, the meeting had already started.", o:["כשהגעתי, הפגישה כבר הייתה בעיצומה","הפגישה התחילה בדיוק כשהגעתי","הגעתי לפני שהפגישה התחילה"], y:"had already started: הפגישה התחילה לפני שהגעתי. אם היא הייתה מתחילה ברגע ההגעה, היה כתוב the meeting started."},
-    {t:"stry", e:"Every Friday, my grandfather would make soup.", o:["כל יום שישי סבא שלי היה מכין מרק (הרגל)","סבא שלי היה רוצה להכין מרק","סבא שלי יכין מרק ביום שישי"], y:"would כאן הוא הרגל בעבר, בסיפור או בזיכרון. זה לא דמיון, לא רצון, ולא עתיד. אפשר גם used to make."},
+    {t:"stry", e:"Every Friday, my grandfather would make soup.", o:["כל יום שישי סבא שלי היה מכין מרק (הרגל)","סבא שלי היה רוצה להכין מרק","סבא שלי יכין מרק ביום שישי"], y:"would כאן הוא הרגל בעבר, בסיפור או בזיכרון. זה לא דמיון, לא רצון, ולא עתיד. אפשר גם used to make. ״היה רוצה להכין״ הוא would like to make, ו״יכין״ הוא will make."},
     {t:"stry", e:"I didn't recognize him because he had grown a beard.", o:["לא זיהיתי אותו, כי לפני כן הוא גידל זקן","לא זיהיתי אותו, והוא התחיל לגדל זקן","הוא לא זיהה אותי בגלל הזקן שלי"], y:"had grown: הזקן גדל לפני הפגישה, וזו הסיבה שלא זיהיתי אותו. had מחזיר אחורה, לפני הרגע בסיפור."},
-    {t:"hook", e:"It turned out that the bug was actually a feature.", o:["התברר שהבאג היה בעצם פיצ׳ר","הבאג הפך לפיצ׳ר","כיבינו את הבאג"], y:"It turned out that = התברר ש…: הבנו משהו שלא ידענו קודם. זה לא אומר שמשהו השתנה, ו־turn out לא קשור לכיבוי."},
-    {t:"hook", e:"And then it hit me.", o:["ואז הבנתי פתאום","ואז משהו פגע בי","ואז הוא הרביץ לי"], y:"it hit me = הבנתי פתאום, זה היכה בי. אין כאן מכה אמיתית: זה רגע של הבנה בסיפור, ממש לפני התפנית."},
-    {t:"hook", e:"Long story short, we got the deal.", o:["בקיצור, קיבלנו את העסקה","זה סיפור ארוך וקצר","העסקה הייתה קצרה"], y:"Long story short = בקיצור, מדלגים על הפרטים ועוברים לסוף. משתמשים בו לקראת סוף הסיפור, ולא בהתחלה."},
-    {t:"hook", e:"And the rest, as they say, is history.", o:["והשאר, כמו שאומרים, ידוע","השאר היה בשיעור היסטוריה","כולם אומרים שזה היסטורי"], y:"the rest is history = והשאר ידוע: הסוף מוכר, ולא צריך לספר אותו. סיום קלאסי לסיפור הצלחה, עם חיוך."}
+    {t:"hook", e:"It turned out that the bug was actually a feature.", o:["התברר שהבאג היה בעצם פיצ׳ר","הבאג הפך לפיצ׳ר","כיבינו את הבאג"], y:"It turned out that = התברר ש…: הבנו משהו שלא ידענו קודם. זה לא אומר שמשהו השתנה, ו־turn out לא קשור לכיבוי. ״הפך לפיצ׳ר״ הוא The bug turned into a feature, ו״כיבינו״ הוא We turned it off. שלוש מילים קטנות, שלוש משמעויות."},
+    {t:"hook", e:"And then it hit me.", o:["ואז הבנתי פתאום","ואז משהו פגע בי","ואז הוא הרביץ לי"], y:"it hit me = הבנתי פתאום, זה היכה בי. אין כאן מכה אמיתית: זה רגע של הבנה בסיפור, ממש לפני התפנית. כשיש אדם שמכה, אומרים He hit me. כש־it מכה, בדרך כלל זו מחשבה."},
+    {t:"hook", e:"Long story short, we got the deal.", o:["בקיצור, קיבלנו את העסקה","זה סיפור ארוך וקצר","העסקה הייתה קצרה"], y:"Long story short = בקיצור, מדלגים על הפרטים ועוברים לסוף. משתמשים בו לקראת סוף הסיפור, ולא בהתחלה. ״העסקה הייתה קצרה״ הוא The deal was short."},
+    {t:"hook", e:"And the rest, as they say, is history.", o:["והשאר, כמו שאומרים, ידוע","השאר היה בשיעור היסטוריה","כולם אומרים שזה היסטורי"], y:"the rest is history = והשאר ידוע: הסוף מוכר, ולא צריך לספר אותו. סיום קלאסי לסיפור הצלחה, עם חיוך. ״היסטורי״ כתיאור הוא historic. history כאן הוא פשוט ״מה שכולם כבר יודעים״."}
   ],
   scene: {
     who: "Sam · podcast host",

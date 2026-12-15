@@ -65,12 +65,12 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"נו, זה הלך מצוין (אחרי כישלון)", e:"Well, that went well.", n:"אירוניה"},
-      {h:"זה לא היה הרגע הכי גדול שלי", e:"It wasn't my finest hour.", n:"הקטנה"},
-      {h:"בוא נגיד שזה לא הלך לפי התוכנית", e:"Let's just say it didn't go as planned.", n:"Let's just say"},
-      {h:"נהדר, בדיוק מה שהייתי צריך", e:"Great, just what I needed.", n:"אירוניה"},
-      {h:"האנגלית שלי הייתה, איך לומר, יצירתית", e:"My English was, shall we say, creative.", n:"shall we say"},
-      {h:"דווקא היום, מכל הימים, שכחתי את המחשב", e:"Of all the days to forget my laptop!", n:"Of all the days to"}
+      {h:"נו, זה הלך מצוין (אחרי כישלון)", e:"Well, that went well.", n:"המילים אומרות ״מצוין״, והמצב אומר הפוך. Well בהתחלה, עם עצירה, הוא הסימן לאירוניה."},
+      {h:"זה לא היה הרגע הכי גדול שלי", e:"It wasn't my finest hour.", n:"״לא הרגע הכי גדול שלי״ כשבעצם היה אסון. מקטינים, והקהל צוחק ומבין."},
+      {h:"בוא נגיד שזה לא הלך לפי התוכנית", e:"Let's just say it didn't go as planned.", n:"אתה רומז שהיה רע, ונותן לקהל לדמיין. planned כאן הוא ״כמתוכנן״, בלי it was."},
+      {h:"נהדר, בדיוק מה שהייתי צריך", e:"Great, just what I needed.", n:"אומרים כשקורה עוד דבר רע. needed בעבר, גם כשזה קורה עכשיו."},
+      {h:"האנגלית שלי הייתה, איך לומר, יצירתית", e:"My English was, shall we say, creative.", n:"shall we say הוא ״איך לומר״, לפני מילה עדינה מדי. העצירה לפני creative היא הבדיחה."},
+      {h:"דווקא היום, מכל הימים, שכחתי את המחשב", e:"Of all the days to forget my laptop!", n:"דווקא היום! ״מכל״ כאן הוא Of, ולא from. אחריו to ופועל."}
     ],
     pairs: [
       {a:["The demo was very bad.","הדמו היה גרוע מאוד."], b:["Let's just say the demo wasn't our finest hour.","בוא נגיד שהדמו לא היה הרגע הכי גדול שלנו."], w:"השני מודה בכישלון, ובאותו זמן מראה שאתה רגוע ובטוח."},
@@ -165,12 +165,12 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"מה כבר יכול להשתבש?", e:"What could possibly go wrong?", n:"אירוניה לפני סיכון"},
-      {h:"מילים אחרונות מפורסמות", e:"Famous last words.", n:"אחרי ביטחון מופרז"},
-      {h:"אקח את זה כמחמאה", e:"I'll take that as a compliment.", n:"עונים לעקיצה"},
-      {h:"כדי להיות הוגן, השקף הראשון שלי היה נוראי", e:"To be fair, my first slide was terrible.", n:"To be fair"},
-      {h:"קל להגיד, קשה לעשות", e:"Easier said than done.", n:"חוכמה עממית"},
-      {h:"בלי צחוק, זה חשוב מאוד", e:"Jokes aside, this is really important.", n:"חוזרים לרצינות"}
+      {h:"מה כבר יכול להשתבש?", e:"What could possibly go wrong?", n:"כששואלים ״מה כבר יכול להשתבש?״ ברור לכולם שהרבה. possibly מחזק את האירוניה."},
+      {h:"מילים אחרונות מפורסמות", e:"Famous last words.", n:"מישהו הבטיח ״אין שום סיכוי שזה ייפול״, ואתה עונה כך: נחכה ונראה."},
+      {h:"אקח את זה כמחמאה", e:"I'll take that as a compliment.", n:"מישהו עקץ אותך, ואתה בוחר לשמוע מחמאה. take הוא ״לקבל״, as הוא ״כ…״."},
+      {h:"כדי להיות הוגן, השקף הראשון שלי היה נוראי", e:"To be fair, my first slide was terrible.", n:"״כדי להיות הוגן״: מודים באשמה קטנה, והקהל מחבב אותך יותר."},
+      {h:"קל להגיד, קשה לעשות", e:"Easier said than done.", n:"״קל יותר להגיד מאשר לעשות״. אין כאן It's, כי זה ניב שלם."},
+      {h:"בלי צחוק, זה חשוב מאוד", e:"Jokes aside, this is really important.", n:"״בדיחות הצידה״: סימן לקהל שמה שבא עכשיו רציני."}
     ],
     pairs: [
       {a:["I take it like a compliment.","(שגוי)"], b:["I'll take that as a compliment.","אקח את זה כמחמאה."], w:"take something as = לקבל משהו כ… ו־I'll, כי ההחלטה היא עכשיו."},
@@ -226,7 +226,7 @@ window.UNITS.push({
     {t:"iron", h:"האנגלית שלי הייתה, איך לומר, יצירתית.", w:"My English was, how to say, creative.", o:["My English was, shall we say, creative.","My English was, how to say, creative.","My English was, let's to say, creative."],
      y:"״איך לומר״ באמצע משפט, לפני מילה מנומסת מדי: shall we say, או let's say. how to say הוא תרגום מילולי שנשמע כמו שאתה מחפש מילה. let's to say שגוי: אחרי let's בא פועל בבסיס, בלי to."},
     {t:"iron", h:"דווקא היום, מכל הימים, שכחתי את המחשב.", w:"From all the days I forgot my laptop today.", o:["Of all the days to forget my laptop!","From all the days I forgot my laptop today.","Of all days, to forget my laptop it was today."],
-     y:"״מכל הימים״ באנגלית: Of all the days to + פועל. from הוא תרגום של ״מ־״. Of all the days to forget my laptop! הוא משפט קריאה שלם, אירוני: מכל הימים האפשריים, דווקא היום. בלי the הביטוי נשמע לא טבעי."},
+     y:"״מכל הימים״ באנגלית: Of all the days to + פועל. from הוא תרגום של ״מ־״. Of all the days to forget my laptop! הוא משפט קריאה שלם, אירוני: מכל הימים האפשריים, דווקא היום. בלי the הביטוי נשמע לא טבעי. הסדר קבוע: Of all the days, ואז to ופועל. אל תוסיף it was."},
     {t:"wit", h:"אקח את זה כמחמאה.", w:"I take it like a compliment.", o:["I'll take that as a compliment.","I take it like a compliment.","I'll take it for compliment."],
      y:"take something as = לקבל משהו כ…: I'll take that as a compliment. like לא מתאים כאן. I'll, כי זו החלטה של הרגע. take it for בא במבנה אחר (I took him for a doctor = חשבתי שהוא רופא). וצריך a לפני compliment."},
     {t:"wit", h:"בלי צחוק, זה חשוב מאוד.", w:"Jokes on the side, it's very important.", o:["Jokes aside, this is really important.","Jokes on the side, it's very important.","Without jokes, it's very important."],
@@ -253,18 +253,18 @@ window.UNITS.push({
     {t:"wit", s:"What could ___ go wrong?", o:["possibly","possible","maybe"], y:"התשובה: possibly. לפני פועל בא תואר פועל עם ly. possible הוא תיאור, ו־maybe לא בא באמצע כך."},
     {t:"wit", s:"___ said than done.", o:["Easier","More easy","Easy"], y:"התשובה: Easier. Easier said than done = קל להגיד, קשה לעשות. more easy שגוי, ו־Easy לבד שובר את ההשוואה."},
     {t:"wit", s:"To be ___, he did warn us.", o:["fair","fairly","fairness"], y:"התשובה: fair. אחרי be בא תיאור: To be fair. fairly הוא תואר פועל, ו־fairness הוא שם. הביטוי מודה בנקודה, בחיוך."},
-    {t:"wit", s:"If I had a dollar for every time, I'___ be rich.", o:["d","ll","m"], y:"התשובה: d. I'd be = I would be, בתנאי דמיוני אחרי If + עבר. I'll הוא עתיד אמיתי, ו־I'm לא בא לפני be."},
+    {t:"wit", s:"If I had a dollar for every time, I'___ be rich.", o:["d","ll","m"], y:"התשובה: d. כל המשפט הוא דמיון: If I had (אין לי), ולכן I'd be, הקיצור של I would be. I'll be הוא עתיד אמיתי, כאילו זה באמת יקרה. I'm be מחבר am עם be, וזה לא אפשרי."},
     {t:"wit", s:"___ alert: it didn't work.", o:["Spoiler","Spoil","Spoiling"], y:"התשובה: Spoiler. Spoiler alert = ספוילר, אזהרה לפני שמגלים את הסוף. Spoil ו־Spoiling לא יוצרים את הביטוי."}
   ],
   meaning: [
-    {t:"iron", e:"Well, that went well.", o:["זה הלך רע (אירוניה)","זה הלך מצוין, באמת","זה הלך לבאר"], y:"אחרי משהו שנכשל, Well, that went well הוא אירוניה: הכוונה הפוכה למילים. הטון והמצב מגלים את זה."},
+    {t:"iron", e:"Well, that went well.", o:["זה הלך רע (אירוניה)","זה הלך מצוין, באמת","זה הלך לבאר"], y:"אחרי משהו שנכשל, Well, that went well הוא אירוניה: הכוונה הפוכה למילים. הטון והמצב מגלים את זה. well הוא גם ״באר״, אבל אז אומרים the well או a well."},
     {t:"iron", e:"It wasn't my finest hour.", o:["היה מביך, לא הצלחתי","זו לא הייתה השעה הכי טובה שלי בשעון","לא הייתה לי שעה פנויה"], y:"It wasn't my finest hour = לא הייתי במיטבי, היה מביך. זו הקטנה עם הומור עצמי, ולא מדובר בשעה אמיתית."},
-    {t:"iron", e:"Great, just what I needed.", o:["בדיוק מה שלא הייתי צריך (אירוניה)","מעולה, בדיוק מה שרציתי","גדול, רק זה מה שאני צריך"], y:"Great, just what I needed נאמר כשמשהו רע קורה: אירוניה. בטון רציני הוא יכול להיות אמיתי, אבל בדרך כלל זה הפוך."},
-    {t:"iron", e:"I'm not exactly a morning person.", o:["אני ממש לא אוהב בקרים","אני לא בדיוק בן אדם","אני אדם של בוקר, בדיוק"], y:"not exactly = הקטנה: ״ממש לא״, בצורה מצחיקה. a morning person = מי שאוהב לקום מוקדם ופעיל בבוקר."},
-    {t:"wit", e:"Famous last words.", o:["בדיחה על ביטחון מופרז (זה עוד יתפוצץ)","מילים אחרונות של אדם מפורסם","המילים האחרונות בנאום"], y:"Famous last words נאמר אחרי שמישהו מבטיח שהכול יהיה בסדר: בדיחה שרומזת שזה דווקא יתפוצץ לו בפנים."},
-    {t:"wit", e:"No pressure.", o:["יש המון לחץ (אירוניה)","באמת אין שום לחץ","אל תלחץ על הכפתור"], y:"No pressure בדרך כלל אירוני: נאמר כשמישהו מצפה ממך להרבה מאוד, ומוריד את המתח עם חיוך קטן ומבין."},
-    {t:"wit", e:"I'll take that as a compliment.", o:["אני בוחר לשמוע את זה כמחמאה","אני לוקח את המחמאה שלך הביתה","זו הייתה מחמאה ברורה"], y:"I'll take that as a compliment נאמר בחיוך אחרי עקיצה או הערה דו־משמעית: אתה בוחר לשמוע בה דבר חיובי."},
-    {t:"wit", e:"It's not rocket science.", o:["זה לא מסובך","זה מדע טילים","זה לא מדעי"], y:"It's not rocket science = זה לא מסובך, לא צריך להיות גאון. הביטוי משתמש במדע טילים כדוגמה לדבר הכי קשה."}
+    {t:"iron", e:"Great, just what I needed.", o:["בדיוק מה שלא הייתי צריך (אירוניה)","מעולה, בדיוק מה שרציתי","גדול, רק זה מה שאני צריך"], y:"Great, just what I needed נאמר כשמשהו רע קורה: אירוניה. בטון רציני הוא יכול להיות אמיתי, אבל בדרך כלל זה הפוך. Great הוא גם ״גדול״, אבל בתחילת משפט עם פסיק הוא תמיד ״נהדר״, כאן בציניות."},
+    {t:"iron", e:"I'm not exactly a morning person.", o:["אני ממש לא אוהב בקרים","אני לא בדיוק בן אדם","אני אדם של בוקר, בדיוק"], y:"not exactly = הקטנה: ״ממש לא״, בצורה מצחיקה. a morning person = מי שאוהב לקום מוקדם ופעיל בבוקר. ״לא בדיוק בן אדם״ היה not exactly a person. כאן morning לפני person הוא העיקר."},
+    {t:"wit", e:"Famous last words.", o:["בדיחה על ביטחון מופרז (זה עוד יתפוצץ)","מילים אחרונות של אדם מפורסם","המילים האחרונות בנאום"], y:"Famous last words נאמר אחרי שמישהו מבטיח שהכול יהיה בסדר: בדיחה שרומזת שזה דווקא יתפוצץ לו בפנים. שים לב: הביטוי לא מדבר על אדם מפורסם ולא על נאום. הוא תמיד תגובה להבטחה של מישהו."},
+    {t:"wit", e:"No pressure.", o:["יש המון לחץ (אירוניה)","באמת אין שום לחץ","אל תלחץ על הכפתור"], y:"No pressure בדרך כלל אירוני: נאמר כשמישהו מצפה ממך להרבה מאוד, ומוריד את המתח עם חיוך קטן ומבין. ״אל תלחץ על הכפתור״ הוא Don't press the button. pressure הוא ״לחץ״ נפשי, לא לחיצה."},
+    {t:"wit", e:"I'll take that as a compliment.", o:["אני בוחר לשמוע את זה כמחמאה","אני לוקח את המחמאה שלך הביתה","זו הייתה מחמאה ברורה"], y:"I'll take that as a compliment נאמר בחיוך אחרי עקיצה או הערה דו־משמעית: אתה בוחר לשמוע בה דבר חיובי. לא היית אומר אותו אחרי מחמאה ברורה. עליה עונים פשוט Thank you."},
+    {t:"wit", e:"It's not rocket science.", o:["זה לא מסובך","זה מדע טילים","זה לא מדעי"], y:"It's not rocket science = זה לא מסובך, לא צריך להיות גאון. הביטוי משתמש במדע טילים כדוגמה לדבר הכי קשה. ״זה לא מדעי״ הוא It's not scientific."}
   ],
   scene: {
     who: "Chris · MC at the gala dinner",

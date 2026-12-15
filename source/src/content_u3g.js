@@ -72,18 +72,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"יש לי חבר שגר בברלין", e:"I have a friend who lives in Berlin.", n:"who: אדם"},
-      {h:"זו האפליקציה שאני משתמש בה", e:"This is the app I use.", n:"בלי that ובלי it"},
-      {h:"העיר שבה נולדתי", e:"the city where I was born", n:"where: מקום"},
-      {h:"האישה שהתקשרה אתמול", e:"the woman who called yesterday", n:"who חובה: היא התקשרה"},
-      {h:"האנשים שאני עובד איתם", e:"the people I work with", n:"with בסוף"},
-      {h:"חבר שאשתו רופאה", e:"a friend whose wife is a doctor", n:"whose = ש… שלו"}
+      {h:"יש לי חבר שגר בברלין", e:"I have a friend who lives in Berlin.", n:"״ש…״ על אדם הוא who. אחריו lives עם s, כי חבר הוא אחד."},
+      {h:"זו האפליקציה שאני משתמש בה", e:"This is the app I use.", n:"בעברית אומרים ״משתמש בה״. באנגלית ה״בה״ נעלם: the app I use, בלי it."},
+      {h:"העיר שבה נולדתי", e:"the city where I was born", n:"״שבה״ על מקום הוא where. לא צריך להוסיף in it."},
+      {h:"האישה שהתקשרה אתמול", e:"the woman who called yesterday", n:"האישה היא זו שהתקשרה, ולכן חייבים who. בלי who המשפט מתפרק."},
+      {h:"האנשים שאני עובד איתם", e:"the people I work with", n:"״איתם״ הוא with, והוא נשאר בסוף, בלי them: the people I work with."},
+      {h:"חבר שאשתו רופאה", e:"a friend whose wife is a doctor", n:"whose מחבר בין החבר לאשתו: ״שאשתו״. אחריו בא הדבר ששייך, בלי the."}
     ],
     pairs: [
-      {a:["the man who called","האיש שהתקשר"], b:["the man (who) I called","האיש שהתקשרתי אליו"], w:"כש־who הוא מי שעשה, הוא חובה. כשיש אחריו נושא אחר (I), אפשר לוותר עליו."},
-      {a:["a friend who lives in Berlin","חבר שגר בברלין"], b:["a city where I lived","עיר שגרתי בה"], w:"who לאנשים, where למקום (״שבו״)."},
-      {a:["I need a phone that works.","אני צריך טלפון שעובד."], b:["I need what you have.","אני צריך את מה שיש לך."], w:"that אחרי שם. what בלי שם לפניו: ״מה ש…״."},
-      {a:["My brother who lives in London is a doctor.","האח שלי שגר בלונדון רופא (יש לי עוד אחים)."], b:["My brother, who lives in London, is a doctor.","אחי, שגר בלונדון, רופא (מידע נוסף)."], w:"בלי פסיקים: מזהה איזה אח. עם פסיקים: מידע נוסף, ובלי that."}
+      {a:["the man who called","האיש שהתקשר"], b:["the man (who) I called","האיש שהתקשרתי אליו"], w:"שאל מי עשה. האיש התקשר? who חובה. אני התקשרתי אליו? אפשר להשמיט את who."},
+      {a:["a friend who lives in Berlin","חבר שגר בברלין"], b:["a city where I lived","עיר שגרתי בה"], w:"who לאנשים ו־where למקומות. בעברית שניהם ״ש…״, ולכן צריך לבדוק על מה מדברים."},
+      {a:["I need a phone that works.","אני צריך טלפון שעובד."], b:["I need what you have.","אני צריך את מה שיש לך."], w:"that צריך שם לפניו: a phone that. what מחליף גם את השם וגם את ה״ש…״: ״את מה שיש לך״."},
+      {a:["My brother who lives in London is a doctor.","האח שלי שגר בלונדון רופא (יש לי עוד אחים)."], b:["My brother, who lives in London, is a doctor.","אחי, שגר בלונדון, רופא (מידע נוסף)."], w:"שני פסיקים משנים משמעות. בלעדיהם: יש לי כמה אחים, ואני מדבר על זה שבלונדון. איתם: יש לי אח אחד, ואגב הוא גר בלונדון."}
     ],
     examples: [
       {e:"I have a friend who lives in Berlin.", h:"יש לי חבר שגר בברלין.", c:"friends"},
@@ -144,7 +144,7 @@ window.UNITS.push({
         "הן מה שהופך רשימה של משפטים קצרים לדיבור רציף ובוגר."
       ]},
       {h:"סיבה: because", p:[
-        "§because + משפט (נושא + פועל)",
+        "§because + מי + פועל + השאר",
         "§because of + שם",
         "I stayed home because I was sick. The flight was delayed because of the weather.",
         "אפשר גם בתחילת המשפט: Because it was late, we took a taxi."
@@ -178,18 +178,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"נשארתי בבית כי הייתי חולה", e:"I stayed home because I was sick.", n:"because + משפט"},
-      {h:"הייתי עייף, אז הלכתי לישון", e:"I was tired, so I went to sleep.", n:"so לפני התוצאה"},
-      {h:"למרות שהיה קר, יצאנו", e:"Although it was cold, we went out.", n:"בלי but"},
-      {h:"בגלל הגשם", e:"because of the rain", n:"because of + שם"},
-      {h:"באתי כדי לעזור", e:"I came to help.", n:"to + פועל"},
-      {h:"הרעיון טוב. עם זאת, הוא יקר", e:"The idea is good. However, it's expensive.", n:"However, בתחילת משפט"}
+      {h:"נשארתי בבית כי הייתי חולה", e:"I stayed home because I was sick.", n:"אחרי because בא משפט שלם: I was sick. לא because sick."},
+      {h:"הייתי עייף, אז הלכתי לישון", e:"I was tired, so I went to sleep.", n:"״אז״ של תוצאה הוא so. לפניו פסיק, ואחריו מה שקרה בגלל זה."},
+      {h:"למרות שהיה קר, יצאנו", e:"Although it was cold, we went out.", n:"although כבר אומר ״למרות״, ולכן לא מוסיפים but באמצע. מספיק פסיק."},
+      {h:"בגלל הגשם", e:"because of the rain", n:"״בגלל״ ואחריו דבר: because of. ״כי״ ואחריו משפט: because."},
+      {h:"באתי כדי לעזור", e:"I came to help.", n:"״כדי לעזור״ הוא פשוט to help. לא for help ולא for to help."},
+      {h:"הרעיון טוב. עם זאת, הוא יקר", e:"The idea is good. However, it's expensive.", n:"However מתחיל משפט חדש ורשמי. לפניו נקודה, ואחריו פסיק. בדיבור אומרים but."}
     ],
     pairs: [
-      {a:["I stayed home because I was sick.","נשארתי בבית כי הייתי חולה."], b:["I was sick, so I stayed home.","הייתי חולה, אז נשארתי בבית."], w:"because לפני הסיבה. so לפני התוצאה."},
-      {a:["because it rained","כי ירד גשם"], b:["because of the rain","בגלל הגשם"], w:"because + משפט. because of + שם."},
-      {a:["It's small, but it's cozy.","היא קטנה, אבל נעימה."], b:["Although it's small, it's cozy.","למרות שהיא קטנה, היא נעימה."], w:"but באמצע. although בהתחלה, ובלי but."},
-      {a:["I came to help.","באתי כדי לעזור."], b:["I came so that you could rest.","באתי כדי שתוכל לנוח."], w:"to + פועל: אותו אדם. so that + משפט: מישהו אחר."}
+      {a:["I stayed home because I was sick.","נשארתי בבית כי הייתי חולה."], b:["I was sick, so I stayed home.","הייתי חולה, אז נשארתי בבית."], w:"שני משפטים עם אותו סיפור. because מוביל אל הסיבה, ו־so מוביל אל התוצאה."},
+      {a:["because it rained","כי ירד גשם"], b:["because of the rain","בגלל הגשם"], w:"it rained הוא משפט עם פועל, ולכן because. the rain הוא דבר, ולכן because of."},
+      {a:["It's small, but it's cozy.","היא קטנה, אבל נעימה."], b:["Although it's small, it's cozy.","למרות שהיא קטנה, היא נעימה."], w:"אותו ניגוד, במקום אחר. but בא באמצע. although פותח את המשפט. לא משתמשים בשניהם יחד."},
+      {a:["I came to help.","באתי כדי לעזור."], b:["I came so that you could rest.","באתי כדי שתוכל לנוח."], w:"אני באתי ואני עוזר, אותו אדם: to. אני באתי ואתה נח, שני אנשים: so that."}
     ],
     examples: [
       {e:"I stayed home because I was sick.", h:"נשארתי בבית כי הייתי חולה.", c:"feel"},
@@ -233,7 +233,7 @@ window.UNITS.push({
     {t:"rel", h:"זו האפליקציה שאני משתמש בה.", w:"This is the app that I use it.", o:["This is the app that I use.","This is the app that I use it.","This is the app what I use."],
      y:"אחרי that לא חוזרים על הדבר: the app that I use, בלי it. בעברית ״שאני משתמש בה״ יש ״בה״, ולכן מתפתים להוסיף it. what לא בא אחרי שם."},
     {t:"rel", h:"האיש שגר פה הוא רופא.", w:"The man who he lives here is a doctor.", o:["The man who lives here is a doctor.","The man who he lives here is a doctor.","The man lives here is a doctor."],
-     y:"who כבר מחליף את he, ולכן לא חוזרים עליו: the man who lives here. בלי who (The man lives here is…) יש שני פעלים בלי חיבור. כשה״ש…״ הוא מי שעושה, אי אפשר לוותר עליו."},
+     y:"who כבר מחליף את he, ולכן לא חוזרים עליו: the man who lives here. בלי who (The man lives here is…) יש שני פעלים בלי חיבור. כשה״ש…״ הוא מי שעושה, אי אפשר לוותר עליו. כך גם בעברית: ״האיש גר פה הוא רופא״ נשמע חסר, כי אין ״ש…״."},
     {t:"rel", h:"העיר שבה נולדתי.", w:"the city which I was born", o:["the city where I was born","the city which I was born","the city where I was born there"],
      y:"״שבה״ על מקום: where: the city where I was born. which צריך מילת יחס בסוף (the city which I was born in), ולכן which בלי in חסר. there בסוף כפול: where כבר אומר ״שם״."},
     {t:"rel", h:"האנשים שאני עובד איתם.", w:"the people with who I work them", o:["the people I work with","the people with who I work them","the people I work with them"],
@@ -249,7 +249,7 @@ window.UNITS.push({
     {t:"conn", h:"הייתי עייף, אז הלכתי לישון.", w:"I was tired, because I went to sleep.", o:["I was tired, so I went to sleep.","I was tired, because I went to sleep.","I was tired, then so I went to sleep."],
      y:"התוצאה באה אחרי so: I was tired, so I went to sleep. because הופך את הכיוון: ״הייתי עייף כי הלכתי לישון״. then so מחבר שתי מילים מיותרות."},
     {t:"conn", h:"הרעיון טוב. עם זאת, הוא יקר.", w:"The idea is good, however it's expensive.", o:["The idea is good. However, it's expensive.","The idea is good, however it's expensive.","The idea is good. However it expensive."],
-     y:"however מתחיל משפט חדש, עם נקודה לפניו ופסיק אחריו: The idea is good. However, it's expensive. בתוך אותו משפט, אחרי פסיק, אומרים but. ואחרי however צריך משפט שלם (it's expensive)."},
+     y:"however מתחיל משפט חדש, עם נקודה לפניו ופסיק אחריו: The idea is good. However, it's expensive. בתוך אותו משפט, אחרי פסיק, אומרים but. ואחרי however צריך משפט שלם (it's expensive). באפשרות However it expensive חסרים גם הפסיק וגם is."},
     {t:"conn", h:"אני לומד אנגלית כי אני רוצה עבודה טובה יותר.", w:"I learn English because of I want a better job.", o:["I'm learning English because I want a better job.","I learn English because of I want a better job.","I'm learning English because want a better job."],
      y:"לפני משפט (I want…) בא because, בלי of. because of רק לפני שם. אחרי because צריך נושא: because I want, לא because want. ו־I'm learning מתאר תקופה של עכשיו, ולכן מתאים יותר."}
   ],
@@ -272,12 +272,12 @@ window.UNITS.push({
   meaning: [
     {t:"rel", e:"the man who called", o:["האיש שהתקשר","האיש שהתקשרו אליו","מי האיש שהתקשר?"], y:"who הוא מי שעשה: האיש עשה את הפעולה. ״שהתקשרו אליו״ הוא the man (who) they called, וזו גם לא שאלה."},
     {t:"rel", e:"the people I work with", o:["האנשים שאני עובד איתם","האנשים שעובדים בשבילי","האנשים שאני עובד בשבילם"], y:"work with בסוף: עובד איתם. ״בשבילם״ הוא the people I work for, ו״עובדים בשבילי״ הוא the people who work for me."},
-    {t:"rel", e:"a friend whose brother is famous", o:["חבר שאחיו מפורסם","חבר מפורסם של אחי","אח מפורסם של חבר שלי"], y:"whose + שם: ״ש… שלו״: החבר הוא זה שאחיו מפורסם. ״חבר מפורסם של אחי״ הוא my brother's famous friend."},
-    {t:"rel", e:"the place where we met", o:["המקום שבו נפגשנו","המקום שאליו נלך","איפה נפגשנו?"], y:"where אחרי מקום: ״שבו״. זו לא שאלה, ו״נלך״ הוא עתיד: the place we'll go to. where מחליף את ״שבו״ של העברית."},
+    {t:"rel", e:"a friend whose brother is famous", o:["חבר שאחיו מפורסם","חבר מפורסם של אחי","אח מפורסם של חבר שלי"], y:"whose + שם: ״ש… שלו״: החבר הוא זה שאחיו מפורסם. ״חבר מפורסם של אחי״ הוא my brother's famous friend. ״אח מפורסם של חבר שלי״ הוא my friend's famous brother. הפרטים דומים, אבל שם מדברים על האח, וכאן על החבר."},
+    {t:"rel", e:"the place where we met", o:["המקום שבו נפגשנו","המקום שאליו נלך","איפה נפגשנו?"], y:"where אחרי שם של מקום הוא ״שבו״: the place where we met. ״איפה נפגשנו?״ הוא שאלה, ולכן יש בה did: Where did we meet? ״המקום שנלך אליו״ הוא the place we'll go to."},
     {t:"conn", e:"Although it was expensive, I bought it.", o:["למרות שזה היה יקר, קניתי","בגלל שזה היה יקר, קניתי","זה היה יקר, אז לא קניתי"], y:"although: ״למרות ש…״, ניגוד. ״בגלל ש…״ הוא because, ו״אז לא קניתי״ הוא so I didn't buy it. אחרי although לא בא but."},
     {t:"conn", e:"I was sick, so I stayed home.", o:["הייתי חולה, ולכן נשארתי בבית","נשארתי בבית, ולכן הייתי חולה","הייתי חולה, אבל נשארתי בבית"], y:"so מציג תוצאה: המחלה גרמה להישאר. ״ולכן הייתי חולה״ הופך את הכיוון, ו״אבל״ הוא but. because היה הופך את הסדר: I stayed home because I was sick."},
     {t:"conn", e:"because of the traffic", o:["בגלל הפקקים","למרות הפקקים","כדי לעקוף את הפקקים"], y:"because of + שם: בגלל. ״למרות״ הוא despite (או in spite of), ו״כדי״ הוא to או so that. because בלי of בא לפני משפט שלם."},
-    {t:"conn", e:"I'll send it now so that you can read it tonight.", o:["אשלח עכשיו כדי שתוכל לקרוא הערב","אשלח עכשיו, אז קראת הערב","אשלח עכשיו כי קראת הערב"], y:"so that + משפט: מטרה, ״כדי ש…״. so לבד הוא תוצאה, ו־because הוא סיבה. so that מחבר שני חלקים, ובחלק השני בדרך כלל can או could."}
+    {t:"conn", e:"I'll send it now so that you can read it tonight.", o:["אשלח עכשיו כדי שתוכל לקרוא הערב","אשלח עכשיו, אז קראת הערב","אשלח עכשיו כי קראת הערב"], y:"so that אומר מטרה: ״כדי ש…״. הקריאה עוד לא קרתה, ולכן באה אחריו can: so that you can read it. בתוצאה (״אז קראת״) אומרים so לבד, ובסיבה (״כי קראת״) אומרים because."}
   ],
   scene: {
     who: "Sarah · a meetup after work",

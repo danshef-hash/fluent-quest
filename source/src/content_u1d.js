@@ -24,13 +24,13 @@ window.UNITS.push({
     hint: ["משהו קיים במקום (יש בריכה, יש פקקים)? There is לאחד, There are לכמה","שאלה: be קופץ לפני there: Is there…? Are there any…?","שלילה: There isn't a… / There aren't any… / There's no…"],
     dis: ["have","is","are","it"],
     chunks: [
-      {e:"There's a …", h:"יש … (אחד)", n:"there's = there is."},
-      {e:"There are …", h:"יש … (כמה)"},
-      {e:"Is there a … near here?", h:"יש … קרוב לכאן?"},
-      {e:"Are there any …?", h:"יש …? (ברבים)"},
-      {e:"There isn't a … / There aren't any …", h:"אין …"},
-      {e:"There's no …", h:"אין … (בכלל)"},
-      {e:"There was / There were …", h:"היה / היו …"}
+      {e:"There's a …", h:"יש … (אחד)", n:"there's הוא הקיצור של there is. אחריו בא דבר אחד: There's a bank near here."},
+      {e:"There are …", h:"יש … (כמה)", n:"אחריו תמיד רבים: There are two. There are many people."},
+      {e:"Is there a … near here?", h:"יש … קרוב לכאן?", n:"השאלה הכי שימושית ברחוב: Is there a pharmacy near here? Is there an ATM near here?"},
+      {e:"Are there any …?", h:"יש …? (ברבים)", n:"any כששואלים על כמה דברים, ולא יודעים אם יש בכלל."},
+      {e:"There isn't a … / There aren't any …", h:"אין …", n:"a מתאים לדבר אחד: There isn't a pool. any מתאים לכמה דברים: There aren't any chairs."},
+      {e:"There's no …", h:"אין … (בכלל)", n:"no פירושו ״אין שום״, והוא כבר עושה את השלילה. לכן There's, ולא There isn't."},
+      {e:"There was / There were …", h:"היה / היו …", n:"was לאחד או לדבר שלא סופרים, were לכמה."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
@@ -38,9 +38,9 @@ window.UNITS.push({
         "בכלי הזה: there is. There's a pool in the hotel. There are two beds in the room."
       ]},
       {h:"איך בונים את זה", p:[
-        "§There is / There are + something + place",
+        "§There is / There are + מה יש + איפה",
         "דבר אחד: there is, ובקיצור there's. כמה דברים: there are. There's a café. There are three cafés.",
-        "there כאן לא אומר ״שם״. הוא פשוט הנושא של המשפט, כמו It ב־It's cold: באנגלית חייבים נושא."
+        "there כאן לא אומר ״שם״. הוא רק ממלא את המקום של ״מי״ בתחילת המשפט, כמו It ב־It's cold. רוצים לומר גם ״שם״? אומרים there פעמיים: There's a café there (יש שם בית קפה)."
       ]},
       {h:"שאלה ושלילה", p:[
         "בשאלה, be קופץ לפני there: Is there a pool? Are there any towels?",
@@ -72,27 +72,27 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"יש בריכה במלון", e:"There's a pool in the hotel.", n:"there's = there is"},
-      {h:"יש שתי מיטות", e:"There are two beds.", n:"רבים: are"},
-      {h:"יש פה שירותים?", e:"Is there a bathroom here?", n:"is קפץ לפני there"},
-      {h:"אין מגבות", e:"There aren't any towels.", n:"any בשלילה"},
-      {h:"אין בעיה", e:"There's no problem.", n:"no = אין"},
-      {h:"היו הרבה פקקים", e:"There was a lot of traffic.", n:"traffic לא סופרים: was"}
+      {h:"יש בריכה במלון", e:"There's a pool in the hotel.", n:"קודם אומרים שיש (There's), אחר כך מה יש (a pool), ובסוף איפה. בעברית המקום יכול לבוא ראשון, ובאנגלית עדיף בסוף."},
+      {h:"יש שתי מיטות", e:"There are two beds.", n:"two beds הן שתיים, ולכן are. ״יש״ בעברית לא משתנה, ולכן צריך לזכור לבדוק: אחד או כמה?"},
+      {h:"יש פה שירותים?", e:"Is there a bathroom here?", n:"במשפט הרגיל There is. בשאלה מחליפים מקום: Is there."},
+      {h:"אין מגבות", e:"There aren't any towels.", n:"אחרי aren't באה any, ופירושה כאן ״שום״ או ״בכלל״. בעברית לא חייבים לומר אותה."},
+      {h:"אין בעיה", e:"There's no problem.", n:"no לפני הדבר פירושה ״אין שום״. הפועל נשאר חיובי, בלי not."},
+      {h:"היו הרבה פקקים", e:"There was a lot of traffic.", n:"traffic (תנועה, פקקים) באנגלית לא נספר, ולכן הוא מתנהג כמו דבר אחד: was ולא were."}
     ],
     pairs: [
-      {a:["There's a pharmacy here.","יש פה בית מרקחת."], b:["It's a pharmacy.","זה בית מרקחת."], w:"there אומר שמשהו קיים במקום. it מזהה מה הדבר."},
-      {a:["There isn't any milk.","אין חלב."], b:["There's no milk.","אין חלב (בכלל)."], w:"המשמעות כמעט זהה. no נשמע קצת חזק יותר, ובא בלי not."},
-      {a:["There are some chairs.","יש כמה כיסאות."], b:["Are there any chairs?","יש כיסאות?"], w:"some בחיוב, any בשאלה ובשלילה."},
-      {a:["There was a problem.","הייתה בעיה."], b:["We had a problem.","הייתה לנו בעיה."], w:"there was מתאר משהו שהיה קיים. we had מדגיש שזה היה שלנו. שניהם נכונים."}
+      {a:["There's a pharmacy here.","יש פה בית מרקחת."], b:["It's a pharmacy.","זה בית מרקחת."], w:"There's אומר שהדבר קיים: אפשר למצוא פה בית מרקחת. It's אומר מה הדבר שמצביעים עליו."},
+      {a:["There isn't any milk.","אין חלב."], b:["There's no milk.","אין חלב (בכלל)."], w:"שתי דרכים לאותו דבר. עם not צריך any. עם no לא צריך not, וזה נשמע קצת יותר חזק. את שתיהן יחד אסור לחבר."},
+      {a:["There are some chairs.","יש כמה כיסאות."], b:["Are there any chairs?","יש כיסאות?"], w:"some במשפט חיובי, any בשאלה ובשלילה. שתיהן אומרות ״כמה״, בלי מספר מדויק."},
+      {a:["There was a problem.","הייתה בעיה."], b:["We had a problem.","הייתה לנו בעיה."], w:"There was רק מספר שהייתה בעיה. We had אומר שהיא הייתה שלנו, שאנחנו התמודדנו איתה."}
     ],
     examples: [
       {e:"There's a pool in the hotel.", h:"יש בריכה במלון.", c:"travel"},
-      {e:"There are two beds in the room.", h:"יש שתי מיטות בחדר.", c:"travel", n:"רבים: are."},
+      {e:"There are two beds in the room.", h:"יש שתי מיטות בחדר.", c:"travel", n:"two beds הם יותר מדבר אחד, ולכן There are. ״יש״ בעברית לא משתנה, באנגלית כן."},
       {e:"Is there a pharmacy near here?", h:"יש בית מרקחת קרוב לכאן?", c:"daily"},
       {e:"Are there any vegetarian dishes?", h:"יש מנות צמחוניות?", c:"food"},
       {e:"There isn't an elevator.", h:"אין מעלית.", c:"home"},
       {e:"There aren't any towels in the bathroom.", h:"אין מגבות במקלחת.", c:"travel"},
-      {e:"There's no Wi-Fi on the train.", h:"אין Wi-Fi ברכבת.", c:"tech", n:"no בלי not."},
+      {e:"There's no Wi-Fi on the train.", h:"אין Wi-Fi ברכבת.", c:"tech", n:"no פירושו כאן ״אין שום״, ולכן לא מוסיפים not: There's no, ולא There isn't no."},
       {e:"There's a meeting at ten.", h:"יש ישיבה בעשר.", c:"work"},
       {e:"There are a lot of people here.", h:"יש פה הרבה אנשים.", c:"fun"},
       {e:"Is there a problem?", h:"יש בעיה?", c:"work"},
@@ -100,19 +100,19 @@ window.UNITS.push({
       {e:"No, there aren't.", h:"לא, אין. (תשובה ל־Are there…?)", c:"daily"},
       {e:"There's a good café on the corner.", h:"יש בית קפה טוב בפינה.", c:"food"},
       {e:"There are three bedrooms in the apartment.", h:"יש שלושה חדרי שינה בדירה.", c:"home"},
-      {e:"Is there any milk in the fridge?", h:"יש חלב במקרר?", c:"food", n:"milk לא סופרים: is + any."},
-      {e:"There's something wrong with my phone.", h:"משהו לא בסדר עם הטלפון שלי.", c:"tech", n:"״משהו לא בסדר״ = there's something wrong."},
+      {e:"Is there any milk in the fridge?", h:"יש חלב במקרר?", c:"food", n:"milk הוא חומר שלא סופרים, ולכן Is ולא Are. בשאלה בא any."},
+      {e:"There's something wrong with my phone.", h:"משהו לא בסדר עם הטלפון שלי.", c:"tech", n:"״משהו לא בסדר עם…״ הוא ביטוי קבוע: there's something wrong with."},
       {e:"There are no free tables.", h:"אין שולחנות פנויים.", c:"food"},
-      {e:"There was a lot of traffic this morning.", h:"היו הרבה פקקים הבוקר.", c:"travel", n:"traffic לא סופרים, ולכן was."},
+      {e:"There was a lot of traffic this morning.", h:"היו הרבה פקקים הבוקר.", c:"travel", n:"traffic הוא דבר שלא סופרים, ולכן was ולא were, גם כשהיו הרבה מכוניות."},
       {e:"There were twenty people at the party.", h:"היו עשרים אנשים במסיבה.", c:"friends"},
       {e:"Was there a problem with the order?", h:"הייתה בעיה עם ההזמנה?", c:"work"},
       {e:"There's a new message for you.", h:"יש לך הודעה חדשה.", c:"tech"},
       {e:"There aren't many good restaurants here.", h:"אין פה הרבה מסעדות טובות.", c:"food"},
       {e:"Is there a bus to the airport?", h:"יש אוטובוס לשדה התעופה?", c:"travel"},
       {e:"There's a park next to our building.", h:"יש פארק ליד הבניין שלנו.", c:"home"},
-      {e:"There are some mistakes in the report.", h:"יש כמה טעויות בדוח.", c:"work", n:"some בחיוב."},
+      {e:"There are some mistakes in the report.", h:"יש כמה טעויות בדוח.", c:"work", n:"במשפט חיובי אומרים some (כמה). mistakes ברבים, ולכן There are."},
       {e:"There isn't time for that now.", h:"אין זמן לזה עכשיו.", c:"work"},
-      {e:"There's a museum here. It's very old.", h:"יש פה מוזיאון. הוא מאוד עתיק.", c:"travel", n:"there מציג, it ממשיך."},
+      {e:"There's a museum here. It's very old.", h:"יש פה מוזיאון. הוא מאוד עתיק.", c:"travel", n:"There מציג משהו חדש (״יש כאן מוזיאון״). אחרי שהוא כבר מוכר, ממשיכים עם It."},
       {e:"Are there any questions?", h:"יש שאלות?", c:"learn"},
       {e:"There's a lot of noise outside.", h:"יש הרבה רעש בחוץ.", c:"home"},
       {e:"There's a class tonight at seven.", h:"יש שיעור הערב בשבע.", c:"learn"},
@@ -129,19 +129,19 @@ window.UNITS.push({
     dis: ["is","are","there","has"],
     chunks: [
       {e:"I have …", h:"יש לי …"},
-      {e:"I don't have …", h:"אין לי …"},
-      {e:"Do you have …?", h:"יש לך …?"},
-      {e:"She has …", h:"יש לה …", n:"has עם he, she, it."},
-      {e:"I have a question.", h:"יש לי שאלה."},
-      {e:"I have no idea.", h:"אין לי מושג."},
-      {e:"Do you have a minute?", h:"יש לך רגע?"}
+      {e:"I don't have …", h:"אין לי …", n:"לא I haven't: have כאן הוא פועל רגיל, ולכן don't."},
+      {e:"Do you have …?", h:"יש לך …?", n:"בלי have בסוף השאלה המשפט לא גמור: יש לך מה?"},
+      {e:"She has …", h:"יש לה …", n:"עם he, she, it הפועל have הופך ל־has: She has a car. עם כל השאר הוא נשאר have."},
+      {e:"I have a question.", h:"יש לי שאלה.", n:"משפט מצוין לפתוח בו בשיעור, בפגישה או בשיחת טלפון."},
+      {e:"I have no idea.", h:"אין לי מושג.", n:"חזק יותר מ־I don't know: ממש אין לי מושג."},
+      {e:"Do you have a minute?", h:"יש לך רגע?", n:"כך מבקשים את תשומת הלב של מישהו, לפני ששואלים את השאלה עצמה."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
         "״יש לי״ באנגלית הוא I have. בעברית זה לא פועל (״יש״ + ״לי״), ובאנגלית have הוא פועל רגיל: להחזיק, להיות בעל. I have a car. She has two kids. Do you have a minute?"
       ]},
       {h:"איך בונים את זה", p:[
-        "§Subject + have / has + something",
+        "§מי + have / has + מה יש לו",
         "I, you, we, they: have. he, she, it: has. My phone has a great camera. The hotel has a gym.",
         "מי שיש לו הוא הנושא של המשפט, בהתחלה: ״לאחי יש רכב״ = My brother has a car."
       ]},
@@ -174,18 +174,18 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"יש לי שאלה", e:"I have a question.", n:"״יש לי״ = I have"},
-      {h:"אין לי זמן", e:"I don't have time.", n:"don't have"},
-      {h:"יש לך מטען?", e:"Do you have a charger?", n:"Do you have…?"},
-      {h:"יש לה שני ילדים", e:"She has two kids.", n:"has עם she"},
-      {h:"כואב לי הראש", e:"I have a headache.", n:"have + …ache"},
-      {h:"למלון יש בריכה", e:"The hotel has a pool.", n:"או There's a pool in the hotel"}
+      {h:"יש לי שאלה", e:"I have a question.", n:"״יש לי״ בעברית הוא ״יש״ ועוד ״לי״. באנגלית אתה עומד בהתחלה, כי אתה זה שמחזיק: I have."},
+      {h:"אין לי זמן", e:"I don't have time.", n:"have הוא פועל רגיל, ולכן ״אין לי״ הוא I don't have."},
+      {h:"יש לך מטען?", e:"Do you have a charger?", n:"שאלה עם פועל רגיל, ולכן Do בהתחלה. אחרי have באה a, כי מבקשים מטען אחד."},
+      {h:"יש לה שני ילדים", e:"She has two kids.", n:"עם she הצורה היא has. She have היא אחת הטעויות הבולטות ביותר."},
+      {h:"כואב לי הראש", e:"I have a headache.", n:"אין באנגלית ״כואב לי״ כזה. אומרים ״יש לי כאב־ראש״, במילה אחת: headache (״הֶדֵייק״)."},
+      {h:"למלון יש בריכה", e:"The hotel has a pool.", n:"גם למקום יכול להיות משהו: המלון הוא ״מי״, ולכן has."}
     ],
     pairs: [
-      {a:["I have a car.","יש לי רכב."], b:["I have to go.","אני חייב ללכת."], w:"have ואחריו דבר: יש לי. have to ואחריו פועל: אני חייב (ביחידה ״חובות ועצות״)."},
-      {a:["There's a pool.","יש בריכה (במקום)."], b:["We have a pool.","יש לנו בריכה (שלנו)."], w:"there is מתאר מה קיים. have מתאר של מי זה."},
-      {a:["I have a cold.","אני מצונן."], b:["I'm cold.","קר לי."], w:"have a cold היא הצטננות. כדי להגיד שקר לך: I'm cold."},
-      {a:["Do you have time?","יש לך זמן (פנוי)?"], b:["Do you have the time?","מה השעה? (יודע מה השעה?)"], w:"the time פירושו ״השעה״. בלי the זו שאלה על זמן פנוי."}
+      {a:["I have a car.","יש לי רכב."], b:["I have to go.","אני חייב ללכת."], w:"הסתכל מה בא אחרי have. דבר (a car)? זה ״יש לי״. המילה to ואחריה פועל (to go)? זה ״אני חייב״."},
+      {a:["There's a pool.","יש בריכה (במקום)."], b:["We have a pool.","יש לנו בריכה (שלנו)."], w:"There's a pool רק מספר שיש בריכה. We have a pool אומר שהיא שלנו."},
+      {a:["I have a cold.","אני מצונן."], b:["I'm cold.","קר לי."], w:"cold הוא פעם ״קור״ ופעם ״הצטננות״. עם have a זו מחלה. עם am זו הרגשה."},
+      {a:["Do you have time?","יש לך זמן (פנוי)?"], b:["Do you have the time?","מה השעה? (יודע מה השעה?)"], w:"מילה אחת קטנה משנה הכול: time בלי the הוא ״זמן פנוי״, ו־the time הוא ״השעה״."}
     ],
     examples: [
       {e:"I have a question.", h:"יש לי שאלה.", c:"learn"},
@@ -198,28 +198,28 @@ window.UNITS.push({
       {e:"I have an idea!", h:"יש לי רעיון!", c:"work"},
       {e:"My phone has a great camera.", h:"לטלפון שלי יש מצלמה מעולה.", c:"tech"},
       {e:"The hotel has a gym.", h:"למלון יש חדר כושר.", c:"travel"},
-      {e:"I have a headache.", h:"כואב לי הראש.", c:"feel", n:"״כואב לי…״ = I have a …ache."},
+      {e:"I have a headache.", h:"כואב לי הראש.", c:"feel", n:"״כואב לי הראש״ נאמר באנגלית ״יש לי כאב ראש״: I have a headache. כך גם a stomachache, כאב בטן."},
       {e:"Do you have any brothers or sisters?", h:"יש לך אחים או אחיות?", c:"friends"},
       {e:"Yes, I do. I have one brother.", h:"כן. יש לי אח אחד.", c:"friends"},
       {e:"He doesn't have much experience.", h:"אין לו הרבה ניסיון.", c:"work"},
       {e:"We have a meeting at three.", h:"יש לנו ישיבה בשלוש.", c:"work"},
-      {e:"Do you have a reservation?", h:"יש לך הזמנה?", c:"travel", n:"בקבלה של מלון או מסעדה."},
+      {e:"Do you have a reservation?", h:"יש לך הזמנה?", c:"travel", n:"שאלה ששומעים בכניסה למלון או למסעדה. reservation הוא מקום שהזמנת מראש."},
       {e:"I have a reservation under the name Cohen.", h:"יש לי הזמנה על השם כהן.", c:"travel"},
       {e:"She has beautiful eyes.", h:"יש לה עיניים יפות.", c:"friends"},
       {e:"I don't have any money on me.", h:"אין עליי כסף.", c:"daily"},
       {e:"Does your apartment have a balcony?", h:"יש לדירה שלך מרפסת?", c:"home"},
       {e:"They have a dog and two cats.", h:"יש להם כלב ושני חתולים.", c:"home"},
-      {e:"I have a cold.", h:"אני מצונן.", c:"feel", n:"לא ״קר לי״."},
+      {e:"I have a cold.", h:"אני מצונן.", c:"feel", n:"I have a cold הוא ״אני מצונן״. ״קר לי״ הוא I'm cold, עם am ובלי a."},
       {e:"Do you have a minute?", h:"יש לך רגע?", c:"work"},
       {e:"We don't have any milk.", h:"אין לנו חלב.", c:"food"},
       {e:"The app has a dark mode.", h:"לאפליקציה יש מצב כהה.", c:"tech"},
       {e:"I have English class on Tuesdays.", h:"יש לי שיעור אנגלית בימי שלישי.", c:"learn"},
       {e:"Does it have Wi-Fi?", h:"יש בזה Wi-Fi?", c:"tech"},
       {e:"He has a lot of friends.", h:"יש לו הרבה חברים.", c:"friends"},
-      {e:"I have no idea.", h:"אין לי מושג.", c:"learn", n:"no = אין בכלל."},
-      {e:"Do you have the time?", h:"מה השעה?", c:"daily", n:"the time = השעה."},
+      {e:"I have no idea.", h:"אין לי מושג.", c:"learn", n:"no פירושו כאן ״אין לי שום״. הביטוי כולו אומר ״אין לי מושג״."},
+      {e:"Do you have the time?", h:"מה השעה?", c:"daily", n:"the time הוא ״השעה״: ״יודע מה השעה?״. בלי the, Do you have time?, השאלה היא אם יש לך זמן פנוי."},
       {e:"We have a problem.", h:"יש לנו בעיה.", c:"work"},
-      {e:"I've got two tickets for tonight.", h:"יש לי שני כרטיסים להערב.", c:"fun", n:"I've got = I have."}
+      {e:"I've got two tickets for tonight.", h:"יש לי שני כרטיסים להערב.", c:"fun", n:"I've got הוא עוד דרך לומר I have, בעיקר בדיבור. המשמעות זהה: ״יש לי״."}
     ]
   }
   ],
@@ -268,12 +268,12 @@ window.UNITS.push({
   meaning: [
     {t:"thr", e:"There's no problem.", o:["אין בעיה","יש בעיה","זו לא הבעיה שלי"], y:"There's no problem פירושו ״אין בעיה״. no אחרי there's אומר ״אין בכלל״. ״זו לא הבעיה שלי״ הוא It's not my problem."},
     {t:"thr", e:"Is there a problem?", o:["יש בעיה?","זו בעיה?","הבעיה פה?"], y:"Is there…? שואל אם משהו קיים: יש בעיה? ״זו בעיה?״ הוא Is it a problem? או Is that a problem?"},
-    {t:"thr", e:"There's something wrong with it.", o:["משהו לא בסדר איתו","יש בו משהו טוב","הוא לא נכון"], y:"There's something wrong with… פירושו ״משהו לא בסדר עם…״, למשל עם מכשיר. ״הוא לא נכון״ הוא It's wrong."},
+    {t:"thr", e:"There's something wrong with it.", o:["משהו לא בסדר איתו","יש בו משהו טוב","הוא לא נכון"], y:"There's something wrong with… פירושו ״משהו לא בסדר עם…״, למשל עם מכשיר. ״הוא לא נכון״ הוא It's wrong. ״יש בו משהו טוב״ הוא There's something good about it. wrong כאן פירושו ״לא תקין״."},
     {t:"thr", e:"There were a lot of people.", o:["היו הרבה אנשים","יש הרבה אנשים","יהיו הרבה אנשים"], y:"There were הוא עבר ברבים: היו. ״יש״ הוא There are, ו״יהיו״ הוא There will be. there were מתאר משהו שהיה קיים במקום, כמו אנשים במסיבה."},
-    {t:"hv", e:"I have a cold.", o:["אני מצונן","קר לי","יש לי משהו קר"], y:"have a cold היא הצטננות: אני מצונן. ״קר לי״ הוא I'm cold, עם be. ״יש לי קר״ לא קיים בשום צורה. אותו מבנה: I have a headache (כואב לי הראש)."},
-    {t:"hv", e:"Do you have the time?", o:["מה השעה?","יש לך זמן פנוי?","יש לך שעון?"], y:"Do you have the time? היא שאלה מנומסת על השעה. ״יש לך זמן פנוי?״ הוא Do you have time? בלי the."},
+    {t:"hv", e:"I have a cold.", o:["אני מצונן","קר לי","יש לי משהו קר"], y:"have a cold היא הצטננות: אני מצונן. ״קר לי״ הוא I'm cold, עם be. ״יש לי קר״ לא קיים בשום צורה. אותו מבנה: I have a headache (כואב לי הראש). ״יש לי משהו קר״ (לשתות, למשל) הוא I have something cold."},
+    {t:"hv", e:"Do you have the time?", o:["מה השעה?","יש לך זמן פנוי?","יש לך שעון?"], y:"Do you have the time? היא שאלה מנומסת על השעה. ״יש לך זמן פנוי?״ הוא Do you have time? בלי the. ״יש לך שעון?״ הוא Do you have a watch?"},
     {t:"hv", e:"I have no idea.", o:["אין לי מושג","אין לי רעיונות","יש לי רעיון"], y:"I have no idea פירושו ״אין לי מושג״, לא יודע בכלל. ״יש לי רעיון״ הוא I have an idea. no אחרי have אומר ״אף״, ולכן התשובה חזקה יותר מ־I don't know."},
-    {t:"hv", e:"Do you have a minute?", o:["יש לך רגע (לדבר)?","יש לך שעון?","אתה צריך דקה?"], y:"Do you have a minute? היא דרך נפוצה לבקש רגע של מישהו. ״אתה צריך דקה?״ הוא Do you need a minute?"}
+    {t:"hv", e:"Do you have a minute?", o:["יש לך רגע (לדבר)?","יש לך שעון?","אתה צריך דקה?"], y:"Do you have a minute? היא דרך נפוצה לבקש רגע של מישהו. ״אתה צריך דקה?״ הוא Do you need a minute? ״יש לך שעון?״ הוא Do you have a watch?"}
   ],
   scene: {
     who: "Front desk · hotel check-in",
