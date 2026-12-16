@@ -19,12 +19,13 @@ const LAT=/[A-Za-z][A-Za-z0-9'’\-+=\/,.?!… ]*[A-Za-z0-9'’?!…]|[A-Za-z]/g
    Hebrew ("She's. She are שגוי…"). As one island, the words would show up next to the wrong Hebrew sentence. A period
    goes outside the island (the end of the Hebrew sentence); ? ! and … stay inside. A comma that ends a Hebrew clause
    carries U+200F in the content. */
-const enI=m=>'<bdi class="en" dir="ltr">'+esc(m)+'</bdi>';
+const enI=m=>'<bdi class="en'+(m.length<=27?' nb':'')+'" dir="ltr">'+esc(m)+'</bdi>';/* a short English phrase stays whole on one line */
 /* a structure formula: every part is its own piece, so Hebrew and English parts keep their order; a line like "מי: I, you" reads right to left */
 function formulaHTML(s){const lb=s.match(/^([֐-׿ ()]+: )(.*)$/);
  if(lb)return `<div class="formula heb">${HEB.test(lb[2])?fmt(s):esc(lb[1])+'<bdi dir="ltr" class="en">'+lb[2].split(' / ').map(x=>'<span class="pb">'+esc(x)+'</span>').join(' / ')+'</bdi>'}</div>`;
  const NM={V3:'הצורה השלישית',V2:'הפועל בעבר','verb-ing':'פועל עם ing','verb\u2011ing':'פועל עם ing'};const he=x=>HEB.test(x),one=x=>{x=x.replace(/^(V3|V2|verb[-\u2011]ing)(?=$|[ ?])/,m=>NM[m]);const m=x.match(/^(.*?)([?!]*)$/);return `<bdi dir="${he(m[1])?'rtl':'ltr'}" class="fp">${he(m[1])?fmt(m[1]):esc(m[1])}</bdi>${m[2]?`<bdi dir="ltr">${m[2]}</bdi>`:''}`};
  const line=x=>x.split(' + ').map(p=>(he(p)||/^V[23],/.test(p))&&!/\([^)]*,/.test(p)&&p.includes(', ')?p.split(', ').map(one).join('<bdi dir="ltr">,</bdi> '):one(p)).join(' <span class="fo">+</span> ');
+ if(/ · /.test(s)&&!he(s)&&!/ \+ /.test(s))return `<div class="formula">${s.split(' · ').map(x=>`<bdi dir="ltr" class="fp">${esc(x)}</bdi>`).join(' ')}</div>`;
  return `<div class="formula">${s.split(/\s*→\s*/).map(line).join(' <span class="fo">→</span> ')}</div>`}
 /* "go ← went": the two sides stay together, each in its own direction. If the line is too short for both, "← went" moves
    down as one piece. A list with · is cut at the bullets, so a side can hold a comma ("get ← obtain, receive"). A quoted
@@ -83,7 +84,7 @@ const accuracy=()=>{const r=P.recent.slice(-20);return r.length<5?0.75:r.reduce(
 const accPct=()=>P.answers?Math.round(100*P.correct/P.answers)+'%':'—';
 function rec(it,ok,o={}){const sb=starSnap();P.answers++;if(ok)P.correct++;P.recent.push(ok?1:0);if(P.recent.length>30)P.recent.shift();markDay();
  const tt=P.tools[it.t];
- if(ok&&tt){if(o.speed)tt.fast=(tt.fast||0)+1;else if(it.type==='tiles')tt.build++;else if(it.type==='speak'||it.type==='trans')tt.say++;else tt.rec++}
+ if(ok&&tt){if(o.speed)tt.fast=(tt.fast||0)+1;else if(it.type==='tiles'||it.type==='wag')tt.build++;else if(['speak','trans','say','chain'].includes(it.type))tt.say++;else tt.rec++}
  if(!ok){P.err[it.t]=(P.err[it.t]||0)+1;P.err['type_'+it.type]=(P.err['type_'+it.type]||0)+1}
  it._prev=P.deck[it.key]?JSON.parse(JSON.stringify(P.deck[it.key])):null;
  deckUpdate(it.key,ok);gameAnswer(it,ok,sb);save()}
@@ -672,7 +673,7 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
 function bdHTML(s){const b=bd(s);if(!b.length)return '';return `<ul class="bd" aria-label="פירוק המשפט">${b.map(([k,t])=>`<li><b dir="ltr">${esc(k)}</b> ${fmt(t)}</li>`).join('')}</ul>`}
 const HINT_OTHER=["חשוב קודם על המשמעות: מתי זה קרה? זה קבוע או עכשיו? זו שאלה או שלילה? יש פועל, או רק תיאור (be)? ואז בחר את הקרונות."];
 const hintHTML=t=>`<ul class="bd" aria-label="איך לבחור מבנה">${((TM[t]&&TM[t].hint)||HINT_OTHER).map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`;
-const DOUBLE=new Set(['stop','swim','run','begin','win','get','sit','put','cut','shop','plan']);
+const DOUBLE=new Set(['let','quit','chat','jog','stop','swim','run','begin','win','get','sit','put','cut','shop','plan']);
 const ing=b=>b==='be'?'being':DOUBLE.has(b)?b+b.slice(-1)+'ing':/[^e]e$/.test(b)?b.slice(0,-1)+'ing':b+'ing';
 function v3opts(v){const p0=v.p.split(' / ')[0];const c=[v.pp,p0,v.b,ing(v.b),v.b+'ed'];const o=[];for(const x of c)if(!o.includes(x))o.push(x);return o.slice(0,3)}
 function tileToks(s){return words(s)}

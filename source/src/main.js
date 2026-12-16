@@ -11,7 +11,7 @@ function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')
  view.innerHTML=html;nav();topBar();aiChip();tabSpy()}
 /* the train rolls in once, when a screen opens, and not when the same screen is drawn again */
 let ENTER=0,ROUTED=false;
-function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;if(changed)labStop();cur=h;const base=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);
+function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;if(changed){labStop();setTimeout(celFlush,0)}cur=h;const base=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);
  if(base==='scene'&&changed)SCN={uid:h.includes('-')?arg:curUnit().id,i:0,ans:[]};
  /* opening a unit makes it the one on the home screen */
  if(base==='unit'&&h.includes('-')&&UM[arg]&&P.cu!==arg){P.cu=arg;save()}
@@ -23,9 +23,21 @@ function act(a,el){const it=S&&S.items[S.i];
  switch(a){
  case 'go':location.hash='#'+el.dataset.h;break;
  case 'start':startSession(el.dataset.mode,el.dataset.tool||null,el.dataset.title);break;
- case 'quit':clearTimer();if(S&&S.done)summary();else{S=null;location.hash='#practice'}break;
+ case 'quit':clearTimer();if(S&&GUIDED.has(S.mode)){if(S.i>0&&S.i<S.items.length)toast('השיעור נשמר. בבית מחכה כפתור שמחזיר אותך לאותו מקום.');else P.res=null;save();S=null;location.hash='#home';break}if(S&&S.done)summary();else{S=null;location.hash='#practice'}break;
  case 'again':if(S)startSession(S.mode,S.tool,S.title);break;
  case 'next':next();break;
+ case 'lesson':startGuided('lesson',el.dataset.tool,+el.dataset.n);break;
+ case 'stop':{const u=curUnit();if(el.dataset.k==='learn'){const st=nextStop(u);if(st&&st.k==='lesson')startGuided('lesson',st.tool,st.n);else if(st)location.hash='#'+st.h}else startGuided(el.dataset.k)}break;
+ case 'resume':if(!resumeSession()){toast('לא הצלחתי לשחזר את השיעור. אפשר להתחיל אותו מחדש.');render()}break;
+ case 'resdrop':P.res=null;save();render();break;
+ case 'wag':wagTap(el);break;
+ case 'srev':{const b=$('#revb');if(b)b.hidden=false;el.remove();keepSeen('#revb .stepbar')}break;
+ case 'sayrev':sayReveal();break;
+ case 'sayself':saySelf(el.dataset.v==='1');break;
+ case 'chrev':if(it&&!it._done){addSpoken();drawChain(it,true)}break;
+ case 'chself':chainSelf(el.dataset.v==='1');break;
+ case 'sprev':if(it&&!it._done){const f=$('#sp');if(f)f.disabled=true;document.querySelectorAll('[data-act=scheck],[data-act=sprev]').forEach(b=>b.remove());it._said=true;addSpoken();const s=it.src;$('#fb').innerHTML=`<div class="fb"><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:21px;font-weight:700;color:var(--teal)">${esc(s.e)}</div></div>${arr(s.a).length?`<p class="mut small" style="margin:8px 0 0">גם נכון: <bdi dir="ltr">${arr(s.a).map(esc).join(' / ')}</bdi></p>`:''}${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${foldBd(s.e,true)}${selfBar('sayself','היה שונה')}</div>`;keepSeen('#fb')}break;
+ case 'mesave':{const v=(($('#meT')||{}).value||'').trim();if(!v){toast('כתוב או הכתב משפט אחד, או לחץ ״לדלג הפעם״.');break}P.me[it.t]=v;addSpoken();next()}break;
  case 'opt':answerMCQ(el);break;
  case 'tile':if(it&&!it._done){const i=+el.dataset.i;const k=it._sel.indexOf(i);if(k>=0)it._sel.splice(k,1);else it._sel.push(i);const e=$('#err');if(e)e.textContent='';drawTiles(it)}break;
  case 'treset':if(it&&!it._done){it._sel=[];drawTiles(it)}break;
@@ -41,7 +53,7 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'bd':{const slot=el.nextElementSibling;if(slot)slot.innerHTML=slot.innerHTML?'':bdHTML(el.dataset.s)}break;
  case 'filter':FIL[el.dataset.id]=el.dataset.c;$('#exlist').innerHTML=exList(el.dataset.id);document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===el?'true':'false'));break;
  case 'more':moreEx(el);break;
- case 'jump':{const g=document.getElementById(el.dataset.i);if(g)g.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})}break;
+ case 'jump':{const g=document.getElementById(el.dataset.i);if(g){if(g.tagName==='DETAILS')g.open=true;g.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})}}break;
  case 'goai':{const g=()=>{const s=$('#aiset');if(s)s.scrollIntoView({block:'start'})};if(cur==='progress')g();else{location.hash='#progress';setTimeout(g,80)}}break;
  case 'theme':SET.theme=el.dataset.v;saveSet();applyTheme();render();break;
  case 'scnext':case 'scskip':{const f=$('#scA');const v=(f&&f.value||'').trim();if(a==='scnext'&&!v){$('#err').textContent='כתוב או הכתב תשובה, או לחץ ״דלג״.';return}if(MICUSED&&v)addSpoken();MICUSED=false;SCN.ans[SCN.i]=v;SCN.i++;view.innerHTML=vScene(SCN.uid);window.scrollTo(0,0)}break;

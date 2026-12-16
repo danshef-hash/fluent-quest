@@ -313,6 +313,51 @@ details[open]>.fold::after{transform:rotate(225deg) translate(-3px,-3px)}
 .gterm{padding:14px 0;border-bottom:1px solid var(--line)}.gterm h3{margin:0 0 4px}.gterm p{margin:0}
 .sect{scroll-margin-top:calc(var(--topH) + 74px);margin-top:30px}
 
+/* ---------- lessons, today, memory ---------- */
+.today{padding-top:20px}
+.today .cta{margin-top:12px}.won{margin-top:22px}.won h3{margin:0 0 4px}.won .wi{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--onamber)}.won .wi svg{width:18px;height:18px}
+.stops{list-style:none;margin:14px 0 4px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stops li{border-bottom:1px solid var(--line)}.stops li:last-child{border-bottom:0}
+.stops button,.lesr{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 14px;border:0;border-radius:0;background:transparent;text-align:start}
+.st{flex:1}.st b,.st .small{display:block}.st b{line-height:1.35}
+.sn{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--line);font-weight:700;font-size:15px;color:var(--mut)}.sn svg{width:18px;height:18px;stroke-width:3}
+.now>button .sn,.lesr.now .sn{background:var(--amber);border-color:var(--amber);color:var(--onamber)}
+.done>button .sn,.lesr.done .sn{background:var(--teal);border-color:var(--teal);color:var(--card)}
+.done>button b,.lesr.done b{color:var(--mut);font-weight:500}
+.lesl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:12px 0 0;overflow:hidden}
+.lesr{border-bottom:1px solid var(--line)}.lesr:last-child{border-bottom:0}.lesr.now{background:var(--pick)}
+.lesr .go{background:var(--amber);color:var(--onamber);font-weight:700;border-radius:10px;padding:7px 14px;font-size:15px}
+.card.resume{border:2px solid var(--amber)}
+.dotrow{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:6px}
+.dots{display:inline-flex;gap:4px;align-items:center}.dots i{width:11px;height:11px;border-radius:50%;border:2px solid var(--staroff)}.dots i.on{background:var(--teal);border-color:var(--teal)}.dots i.t{border-radius:3px;transform:rotate(45deg) scale(.92);margin-inline-start:3px}
+.mk{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--card2);color:var(--ink);flex:none}
+.mk.know{background:var(--pick);color:var(--sky)}.mk.remember{background:var(--okbg);color:var(--teal)}.mk.master{background:var(--amber);color:var(--onamber)}.mk.miss{background:var(--nobg);color:var(--red)}
+.memr{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.memr b{font-weight:500}
+.memg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}.memg .stat{padding:8px 6px;text-align:center}.memg .master{border-color:var(--amber)}
+.memt{display:flex;position:relative;margin-top:10px}.memt span{flex:1;text-align:center;font-size:12px;color:var(--mut);position:relative}.memt i{display:block;width:18px;height:18px;border-radius:50%;margin:0 auto 4px;background:var(--card);border:3px solid var(--line);position:relative;z-index:1}
+.memt span::before{content:"";position:absolute;top:8px;inset-inline-start:-50%;width:100%;height:3px;background:var(--line)}.memt span:first-child::before{display:none}
+.memt .on i{background:var(--teal);border-color:var(--teal)}.memt .on::before,.memt .now::before{background:var(--teal)}.memt .now i{border-color:var(--amber);background:var(--amber)}.memt .now{color:var(--ink);font-weight:700}
+.foldc>summary{list-style:none;display:flex;align-items:center;gap:10px;color:var(--ink);font-size:17px;padding:0;min-height:44px}.foldc{padding:8px 16px}.foldc[open]{padding-bottom:16px}.foldc[open]>summary{margin-bottom:8px}
+details.sec{margin-bottom:0;border-bottom:1px solid var(--line)}details.sec>summary{list-style:none;display:flex;align-items:center;color:var(--ink);min-height:58px}details.sec>summary h2{flex:1;margin:0;font-family:var(--disp);font-size:32px;line-height:1}details.sec[open]{padding-bottom:22px}#s-go{margin-top:28px}
+bdi.nb{white-space:nowrap}
+/* the steps of a lesson */
+.cardh{font-family:var(--disp);font-size:36px;line-height:1.02;margin:4px 0 10px}.cardh .en{font-family:inherit}
+.lead2{font-size:19px;line-height:1.5}.heb{font-size:20px;margin:10px 0}
+.sess .secs h3{margin-top:14px}.stage0 .track,.wagc .track{margin:0}.wagc{padding:12px 8px 6px}
+.seen{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 16px}.seen .q{font-size:29px;line-height:1.3}
+.note{color:var(--teal);margin:8px 0 0}
+.stepbar{position:sticky;bottom:0;z-index:3;margin:18px -16px -24px;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 14px)}
+.moreb{margin-top:8px}.moreb>summary{display:inline-block}
+.flip>summary{list-style:none;color:var(--ink);font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0}.flip[open]>summary .small{display:none}
+.car.next{border-style:dashed;border-color:var(--amber);background:transparent;color:var(--ink);--cc:var(--c-n)}.car.next b{color:var(--mut)}
+.car.new b{background:var(--amber);color:var(--onamber);border-radius:6px 6px 0 0}
+.wask{margin:14px 0 8px;font-size:18px}
+#wopts{grid-template-columns:repeat(3,minmax(0,1fr))}#wopts button{text-align:center;padding:10px 6px;font-size:18px;font-weight:700}
+.whyno{background:var(--nobg);border-radius:12px;padding:12px 14px;margin:12px 0 0}
+.sayh{font-size:22px;font-weight:700;letter-spacing:1.5px;line-height:1.6;background:var(--pick);border-radius:12px;padding:10px 14px;color:var(--sky);word-spacing:6px}
+.cstep{margin-top:14px}
+mark{background:var(--amber);color:var(--onamber);border-radius:5px;padding:0 4px}
+
 /* ---------- conversation, coach, messages ---------- */
 .ai{border:1.5px solid var(--sky);background:var(--card);border-radius:var(--r);padding:16px;margin-top:14px}
 .ai h4{margin:12px 0 4px;color:var(--sky)}
@@ -768,7 +813,7 @@ if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-schem
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-15c";
+const APP_VERSION="fq-2026-12-16a";
 /* ---- content_common.js ---- */
 /* Shared by every unit file. Loaded first. */
 window.FQ_CTX = {work:"עבודה",tech:"טכנולוגיה",travel:"טיולים",food:"אוכל",home:"בית ומשפחה",friends:"חברים",fun:"פנאי",feel:"רגשות",learn:"לימודים",daily:"יומיום"};
@@ -12236,6 +12281,196 @@ window.CANDO = [
   {lv:"C1", h:"אני יכול להציג נושא מקצועי, לענות על שאלות שלא ציפיתי להן, ולשנות טון לפי מי שמולי."}
 ];
 
+/* ---- content_picks.js ---- */
+/* "What do I choose?": a Hebrew thought, and the question that comes before any English: what am I trying to say?
+   PICKL: the choices (u = the unit that teaches it, n = the meaning in plain Hebrew, x = how it looks).
+   PICKS: t = the tool it belongs to, h / e = the sentence, o = the choices (the first is right), c = the words in the Hebrew
+   that decide, y = why this one and why not the others. Review cards are saved by position: new items go at the end. */
+window.PICKL = {
+  act:{u:"u0c", n:"משהו שחוזר, רצון או מצב קבוע", x:"I work"},
+  be:{u:"u1a", n:"תיאור, מקום או מקצוע, בהווה", x:"I'm tired"},
+  beq:{u:"u1a", n:"שאלה על תיאור או על מקום, בהווה", x:"Are you tired?"},
+  ben:{u:"u1a", n:"שלילה של תיאור או של מקום, בהווה", x:"I'm not tired"},
+  neg:{u:"u1b", n:"שלילה של פעולה, בהווה", x:"I don't work"},
+  doq:{u:"u1c", n:"שאלה על פעולה, בהווה", x:"Do you work?"},
+  who:{u:"u1c", n:"שאלה על מי שעושה", x:"Who works here?"},
+  there:{u:"u1d", n:"יש (או אין) משהו במקום מסוים", x:"There's a bank"},
+  have:{u:"u1d", n:"יש (או אין) משהו למישהו", x:"I have a car"},
+  can:{u:"u1e", n:"יכולת, או משהו שמותר", x:"I can swim"},
+  req:{u:"u1e", n:"לבקש משהו ממישהו", x:"Could you help me?"},
+  past:{u:"u2a", n:"משהו שקרה ונגמר", x:"I worked"},
+  pastq:{u:"u2a", n:"שאלה על משהו שקרה", x:"Did you work?"},
+  pastn:{u:"u2a", n:"משהו שלא קרה", x:"I didn't work"},
+  was:{u:"u2a", n:"תיאור או מקום, בעבר", x:"I was tired"},
+  now:{u:"u2b", n:"קורה עכשיו, או בתקופה הזאת", x:"I'm working"},
+  plan:{u:"u2c", n:"תוכנית שכבר החלטתי עליה", x:"I'm going to call"},
+  will:{u:"u2c", n:"החלטה ברגע זה, הבטחה או הצעה", x:"I'll call"},
+  more:{u:"u2d", n:"השוואה בין שניים", x:"bigger than"},
+  most:{u:"u2d", n:"הכי, מתוך קבוצה", x:"the biggest"},
+  must:{u:"u2f", n:"חובה: אין ברירה", x:"I have to go"},
+  nohave:{u:"u2f", n:"אין חובה, אבל מותר", x:"You don't have to go"},
+  mustnt:{u:"u2f", n:"איסור: אסור לעשות", x:"You mustn't go"},
+  should:{u:"u2f", n:"עצה: כדאי, או לא כדאי", x:"You should go"},
+  exp:{u:"u3", n:"ניסיון בחיים, עד עכשיו", x:"I've been to Rome"},
+  dur:{u:"u3", n:"התחיל בעבר ועדיין נמשך", x:"I've been working for years"},
+  news:{u:"u3b", n:"חדשות: קרה, או עוד לא קרה, עד עכשיו", x:"I've just arrived"},
+  used:{u:"u3c", n:"פעם, וכבר לא", x:"I used to smoke"},
+  beus:{u:"u3c", n:"רגיל למשהו", x:"I'm used to it"},
+  if1:{u:"u3d", n:"תנאי שבאמת יכול לקרות", x:"If it rains, I'll stay"},
+  if2:{u:"u3d", n:"דמיון: לא אמיתי עכשיו", x:"If I had time, I'd come"},
+  want2:{u:"u3e", n:"רוצה שמישהו אחר יעשה", x:"I want you to come"},
+  want1:{u:"u0c", n:"רוצה לעשות בעצמי", x:"I want to come"},
+  letm:{u:"u3e", n:"להרשות, לגרום או לעזור", x:"Let me help"},
+  pas:{u:"u3f", n:"מה נעשה, בלי לומר מי עשה", x:"It was built"},
+  shh:{u:"u4a", n:"חרטה, או ביקורת על העבר", x:"I should have called"},
+  if3:{u:"u4a", n:"דמיון על העבר", x:"If I had known, I would have come"},
+  mh:{u:"u4b", n:"מסקנה כמעט בטוחה על העבר", x:"He must have forgotten"},
+  mgh:{u:"u4b", n:"אולי זה קרה", x:"He might have forgotten"},
+  rep:{u:"u4c", n:"לספר מה מישהו אמר", x:"She said she was busy"},
+  bg:{u:"u6b", n:"היה באמצע, כשמשהו קרה", x:"I was cooking when…"},
+  hadp:{u:"u6b", n:"קרה לפני רגע אחר בעבר", x:"I had already left"}
+};
+window.PICKS = [
+/* World 0 and 1 */
+{t:"be1", h:"אני עייף.", e:"I'm tired.", o:["be","act","ben"], c:"עייף", y:"״עייף״ הוא תיאור, לא פעולה. באנגלית תיאור צריך am, is או are לפניו, גם כשבעברית אין שם כלום."},
+{t:"be1", h:"היא מורה.", e:"She's a teacher.", o:["be","act","beq"], c:"מורה", y:"מקצוע הוא מה שמישהו ״הוא״, ולא מה שהוא עושה ברגע זה. לכן is, ואחריו a לפני המקצוע."},
+{t:"be1", h:"אנחנו בשדה התעופה.", e:"We're at the airport.", o:["be","act","ben"], c:"בשדה התעופה", y:"המשפט אומר איפה אנחנו. אין בו פעולה, ולכן צריך are."},
+{t:"be1", h:"אני שותה קפה כל בוקר.", e:"I drink coffee every morning.", o:["act","be","ben"], c:"שותה", y:"״שותה״ היא פעולה, ולכן הפועל drink מספיק לבדו. am מתאים רק לתיאור, למקום או למקצוע."},
+{t:"be1", h:"קר לי.", e:"I'm cold.", o:["be","act","beq"], c:"קר", y:"בעברית ״קר לי״, ובאנגלית ״אני קר״: I'm cold. הרגשה היא תיאור, ולכן am."},
+{t:"beq", h:"אתה מוכן?", e:"Are you ready?", o:["beq","be","act"], c:"מוכן?", y:"זו שאלה, ו״מוכן״ הוא תיאור. לכן are קופץ לפני you."},
+{t:"beq", h:"אני לא בטוח.", e:"I'm not sure.", o:["ben","act","beq"], c:"לא בטוח", y:"״בטוח״ הוא תיאור. שלילה של תיאור היא not מיד אחרי am, בלי do."},
+{t:"beq", h:"איפה השירותים?", e:"Where is the bathroom?", o:["beq","act","be"], c:"איפה", y:"שואלים איפה דבר נמצא. אין כאן פעולה, ולכן is, והוא בא מיד אחרי Where."},
+{t:"beq", h:"הם לא בבית.", e:"They aren't at home.", o:["ben","be","act"], c:"לא בבית", y:"״בבית״ הוא מקום. כששוללים מקום, not בא אחרי are: aren't."},
+{t:"ps", h:"היא עובדת מהבית.", e:"She works from home.", o:["act","be","beq"], c:"עובדת", y:"״עובדת״ היא פעולה קבועה. הפועל בא לבד, ובגלל she הוא מקבל s: works. אין כאן is."},
+{t:"ps", h:"הוא בעבודה.", e:"He's at work.", o:["be","act","neg"], c:"בעבודה", y:"״בעבודה״ הוא מקום, ולא הפעולה ״לעבוד״. לכן He's at work. אם רוצים לומר שהוא עובד באופן קבוע, אומרים He works."},
+{t:"ps", h:"אני בדרך כלל קם בשבע.", e:"I usually wake up at seven.", o:["act","be","neg"], c:"בדרך כלל קם", y:"״קם״ היא פעולה, ו״בדרך כלל״ אומר שהיא חוזרת. הפועל לבד, בלי am."},
+{t:"psn", h:"אני לא אוכל בשר.", e:"I don't eat meat.", o:["neg","ben","act"], c:"לא אוכל", y:"״אוכל״ היא פעולה. שלילה של פעולה צריכה קרון: don't. I'm not מתאים רק לתיאור או למקום."},
+{t:"psn", h:"אני לא רעב.", e:"I'm not hungry.", o:["ben","neg","act"], c:"לא רעב", y:"״רעב״ הוא תיאור, ולכן I'm not. don't בא רק לפני פועל, כמו I don't eat."},
+{t:"psn", h:"היא לא עובדת בימי שישי.", e:"She doesn't work on Fridays.", o:["neg","ben","be"], c:"לא עובדת", y:"פעולה בשלילה, עם she: doesn't, ואחריו הפועל בלי s. isn't היה מתאים לתיאור: She isn't tired."},
+{t:"psn", h:"הם לא מוכנים.", e:"They aren't ready.", o:["ben","neg","act"], c:"לא מוכנים", y:"״מוכנים״ הוא תיאור, ולא משהו שעושים. לכן aren't, ולא don't."},
+{t:"doq", h:"אתה מדבר אנגלית?", e:"Do you speak English?", o:["doq","beq","act"], c:"מדבר", y:"שואלים על פעולה, ולכן צריך קרון שיקפוץ קדימה: Do. Are you מתאים לתיאור: Are you tired?"},
+{t:"doq", h:"אתה עייף?", e:"Are you tired?", o:["beq","doq","be"], c:"עייף", y:"״עייף״ הוא תיאור, ולכן Are. השאלה שכדאי לשאול בכל פעם: יש כאן פעולה? אם לא, Are."},
+{t:"doq", h:"היא גרה פה?", e:"Does she live here?", o:["doq","beq","neg"], c:"גרה", y:"״לגור״ הוא פועל באנגלית: live. שאלה על פועל, עם she, נפתחת ב־Does."},
+{t:"doq", h:"המנהל במשרד?", e:"Is the manager in the office?", o:["beq","doq","act"], c:"במשרד", y:"שואלים איפה המנהל נמצא. זה מקום ולא פעולה, ולכן Is."},
+{t:"whq", h:"איפה אתה עובד?", e:"Where do you work?", o:["doq","beq","who"], c:"עובד", y:"אחרי Where יש כאן פעולה, ולכן do. אם היו שואלים ״מאיפה אתה״, בלי פעולה, היה בא are: Where are you from?"},
+{t:"whq", h:"מאיפה אתה?", e:"Where are you from?", o:["beq","doq","who"], c:"מאיפה", y:"אין כאן פעולה, רק מקום. לכן are, ו־from נשאר בסוף."},
+{t:"whq", h:"מי גר פה?", e:"Who lives here?", o:["who","doq","beq"], c:"מי", y:"שואלים על מי שעושה. Who עומד במקום שלו, ולכן אין do, והפועל מקבל s: lives."},
+{t:"whq", h:"מה היא רוצה?", e:"What does she want?", o:["doq","who","beq"], c:"היא רוצה", y:"מי שעושה כבר כתוב: she. שואלים על מה שהיא רוצה, ולכן does קופץ לפניה."},
+{t:"thr", h:"יש פה בנק?", e:"Is there a bank here?", o:["there","have","beq"], c:"יש פה", y:"״יש פה״ מדבר על משהו שנמצא במקום, ולא על משהו ששייך למישהו. לכן there, ובשאלה Is קופץ קדימה."},
+{t:"thr", h:"יש שתי מיטות בחדר.", e:"There are two beds in the room.", o:["there","have","be"], c:"בחדר", y:"המיטות נמצאות בחדר. אף אחד לא ״מחזיק״ אותן במשפט, ולכן There are."},
+{t:"thr", h:"יש לי פגישה בשלוש.", e:"I have a meeting at three.", o:["have","there","be"], c:"יש לי", y:"״לי״ הוא הסימן: מישהו מחזיק בפגישה. לכן I have. There's a meeting אומר רק שפגישה מתקיימת, בלי לומר שהיא שלך."},
+{t:"hv", h:"יש לך רגע?", e:"Do you have a minute?", o:["have","there","beq"], c:"לך", y:"״לך״ אומר שמדובר במה שיש לאדם, ולכן have. זה פועל רגיל, והשאלה נפתחת ב־Do."},
+{t:"hv", h:"אין לנו חלב.", e:"We don't have any milk.", o:["have","there","ben"], c:"לנו", y:"״לנו״ מפנה למישהו שמחזיק, ולכן We don't have. ״אין חלב במקרר״ היה There isn't any milk in the fridge."},
+{t:"hv", h:"אין מים בחדר.", e:"There's no water in the room.", o:["there","have","neg"], c:"בחדר", y:"אין כאן ״לי״ או ״לך״, רק מקום. לכן there. have צריך מישהו שמחזיק."},
+{t:"can", h:"היא יודעת לשחות.", e:"She can swim.", o:["can","act","be"], c:"יודעת לשחות", y:"״יודעת ל…״ הוא יכולת, ולכן can. know מתאים לידע: She knows the answer."},
+{t:"can", h:"היא יודעת את התשובה.", e:"She knows the answer.", o:["act","can","be"], c:"יודעת את", y:"כאן ״יודעת״ הוא ידע, לא יכולת. אחרי ״יודעת״ לא בא פועל אלא דבר, ולכן know."},
+{t:"can", h:"אפשר לחנות פה.", e:"You can park here.", o:["can","there","act"], c:"אפשר", y:"״אפשר״ אומר שמותר. באנגלית חייבים לומר מי, ולכן You can, כשהכוונה לכל אדם."},
+{t:"canr", h:"אפשר לקבל מים?", e:"Can I have some water?", o:["req","have","there"], c:"אפשר לקבל", y:"מבקשים משהו, ולכן Can I have…? ״יש לכם מים?״ היא שאלה אחרת: Do you have water?"},
+{t:"canr", h:"תוכל לעזור לי?", e:"Could you help me?", o:["req","doq","beq"], c:"תוכל", y:"זו בקשה ממישהו, ולכן Could you. Do you help me? שואל אם הוא עוזר לך באופן קבוע."},
+{t:"canr", h:"אתה עוזר לו בשיעורים?", e:"Do you help him with homework?", o:["doq","req","beq"], c:"עוזר", y:"כאן לא מבקשים עזרה, אלא שואלים על משהו שקורה באופן קבוע. לכן Do you."},
+{t:"svo", h:"אני רוצה מים.", e:"I want water.", o:["act","be","beq"], c:"רוצה", y:"״רוצה״ הוא פועל. אחרי I הוא בא מיד, בלי am: I want water."},
+/* World 2 */
+{t:"pst", h:"הלכתי לים אתמול.", e:"I went to the beach yesterday.", o:["past","act","now"], c:"אתמול", y:"״אתמול״ אומר שזה קרה ונגמר. הפועל go משתנה ל־went."},
+{t:"pst", h:"היינו עייפים אחרי הטיול.", e:"We were tired after the trip.", o:["was","past","be"], c:"היינו עייפים", y:"״עייפים״ הוא תיאור, ו״היינו״ אומר עבר. לכן were, ולא פועל רגיל בעבר."},
+{t:"pst", h:"היה לי יום ארוך.", e:"I had a long day.", o:["past","was","have"], c:"היה לי", y:"״יש לי״ הוא I have, ובעבר I had. was אומר ״הייתי״, ולא ״היה לי״."},
+{t:"pst", h:"אני הולך לים כל שבת.", e:"I go to the beach every Saturday.", o:["act","past","now"], c:"כל שבת", y:"״כל שבת״ אומר הרגל, ולכן הפועל בא לבד, כמו במילון: I go."},
+{t:"pstq", h:"ראית את ההודעה שלי?", e:"Did you see my message?", o:["pastq","doq","was"], c:"ראית", y:"שואלים על משהו שכבר קרה, עם פועל רגיל. Did קופץ קדימה, והפועל חוזר ל־see."},
+{t:"pstq", h:"לא ישנתי טוב.", e:"I didn't sleep well.", o:["pastn","neg","was"], c:"לא ישנתי", y:"שלילה של פעולה בעבר היא didn't. don't היה אומר ״אני לא ישן טוב״ באופן קבוע."},
+{t:"pstq", h:"הם לא היו בבית.", e:"They weren't at home.", o:["was","pastn","ben"], c:"היו בבית", y:"״בבית״ הוא מקום, ולכן השלילה בעבר היא weren't. didn't בא רק לפני פועל רגיל."},
+{t:"pstq", h:"איך היה הסרט?", e:"How was the movie?", o:["was","pastq","beq"], c:"היה", y:"שואלים על תיאור בעבר, בלי פעולה. לכן was, בלי did."},
+{t:"pc", h:"אני מבשל עכשיו. אפשר להתקשר אחר כך?", e:"I'm cooking right now. Can I call you later?", o:["now","act","past"], c:"עכשיו", y:"הבישול קורה ברגע זה, ולכן am והפועל עם ing. I cook היה אומר שאתה מבשל באופן קבוע."},
+{t:"pc", h:"אני מבשל כל יום.", e:"I cook every day.", o:["act","now","past"], c:"כל יום", y:"בעברית אותה מילה, ״מבשל״. ״כל יום״ מכריע: זה הרגל, ולכן הפועל לבד, I cook, ולא I'm cooking."},
+{t:"pc", h:"למה אתה צוחק?", e:"Why are you laughing?", o:["now","beq","pastq"], c:"צוחק", y:"רואים אותו צוחק ברגע זה, ולכן are והפועל עם ing. Why do you laugh? שואל על הרגל."},
+{t:"pcs", h:"אני צריך עזרה עכשיו.", e:"I need help now.", o:["act","now","be"], c:"צריך", y:"יש ״עכשיו״, אבל ״לצטרך״ הוא מצב ולא פעולה שרואים. לכן I need, בלי ing."},
+{t:"pcs", h:"השבוע אני עובד מהבית.", e:"This week I'm working from home.", o:["now","act","past"], c:"השבוע", y:"״השבוע״ אומר שזה זמני. I work from home היה אומר שזה קבוע."},
+{t:"pcs", h:"הקפה הזה טעים.", e:"This coffee tastes great.", o:["act","now","was"], c:"טעים", y:"taste (יש לו טעם) הוא תכונה של הקפה, ולא פעולה בתהליך. לכן tastes, בלי ing."},
+{t:"gt", h:"אני מתכוון לקנות מכונית השנה.", e:"I'm going to buy a car this year.", o:["plan","will","now"], c:"מתכוון", y:"ההחלטה כבר התקבלה, ולכן I'm going to. I'll buy מתאים כשמחליטים ברגע זה."},
+{t:"gt", h:"תראה את העננים. עומד לרדת גשם.", e:"Look at the clouds. It's going to rain.", o:["plan","will","act"], c:"תראה את העננים", y:"יש סימן ברור שרואים עכשיו. תחזית שנשענת על סימן באה עם going to."},
+{t:"gt", h:"מה אתם עושים בסוף השבוע?", e:"What are you going to do this weekend?", o:["plan","pastq","must"], c:"בסוף השבוע", y:"בעברית זה נשמע כמו הווה, אבל שואלים על תוכנית לעתיד. לכן are you going to."},
+{t:"wil", h:"הטלפון מצלצל. אני עונה.", e:"The phone's ringing. I'll get it.", o:["will","plan","act"], c:"אני עונה", y:"ההחלטה נולדה ברגע זה, כשהטלפון צלצל. החלטה כזאת באה עם I'll."},
+{t:"wil", h:"אל תדאג, אני אעזור לך.", e:"Don't worry, I'll help you.", o:["will","plan","now"], c:"אעזור", y:"זו הבטחה או הצעה, ולכן I'll. I'm going to help היה נשמע כמו תוכנית שכבר קבעת."},
+{t:"wil", h:"אני אקח את הפסטה, בבקשה.", e:"I'll have the pasta, please.", o:["will","act","plan"], c:"אקח", y:"במסעדה מחליטים ברגע זה, מול המלצר, ולכן אומרים I'll have."},
+{t:"cmp", h:"הרכבת מהירה מהאוטובוס.", e:"The train is faster than the bus.", o:["more","most","be"], c:"מהאוטובוס", y:"יש כאן שניים: הרכבת והאוטובוס. בעברית מספיקה ה״מ״, ובאנגלית צריך גם er וגם than."},
+{t:"cmp", h:"זו המסעדה הכי טובה בעיר.", e:"It's the best restaurant in town.", o:["most","more","there"], c:"הכי", y:"״הכי״ בוחר אחת מתוך כולן, ולכן the best. better משווה רק בין שתיים."},
+{t:"cmp", h:"הדירה הזאת יקרה יותר.", e:"This apartment is more expensive.", o:["more","most","be"], c:"יותר", y:"״יותר״ הוא השוואה. expensive היא מילה ארוכה, ולכן more לפניה."},
+{t:"sup", h:"זה היום הכי ארוך בשבוע.", e:"It's the longest day of the week.", o:["most","more","be"], c:"הכי", y:"מתוך שבעת ימי השבוע נבחר אחד, ולכן the longest, עם the."},
+{t:"must", h:"אני חייב לעבוד ביום ראשון.", e:"I have to work on Sunday.", o:["must","should","plan"], c:"חייב", y:"״חייב״ אומר שאין ברירה, ולכן have to. should הוא רק עצה."},
+{t:"must", h:"אתה לא חייב לבוא.", e:"You don't have to come.", o:["nohave","mustnt","neg"], c:"לא חייב", y:"אין חובה, אבל מותר. mustn't היה אומר ״אסור לך לבוא״, שזה כמעט הפוך."},
+{t:"must", h:"אסור לך לגעת בזה.", e:"You mustn't touch that.", o:["mustnt","nohave","should"], c:"אסור", y:"״אסור״ הוא mustn't. You don't have to touch that אומר רק שאין צורך."},
+{t:"shd", h:"כדאי לך לראות רופא.", e:"You should see a doctor.", o:["should","must","can"], c:"כדאי", y:"״כדאי״ הוא עצה, ולכן should. have to היה אומר שאין לך ברירה."},
+{t:"shd", h:"לא כדאי לך לאכול כל כך מאוחר.", e:"You shouldn't eat so late.", o:["should","mustnt","nohave"], c:"לא כדאי", y:"זו עצה לא לעשות משהו, ולכן shouldn't. mustn't הוא איסור, וזה חזק מדי כאן."},
+{t:"qty", h:"יש לי כמה שאלות.", e:"I have some questions.", o:["have","there","must"], c:"יש לי", y:"״לי״ אומר שלמישהו יש, ולכן I have. some הוא ה״כמה״, בלי מספר מדויק."},
+{t:"mm", h:"יש הרבה אנשים פה.", e:"There are a lot of people here.", o:["there","have","be"], c:"פה", y:"האנשים נמצאים במקום, ואף אחד לא מחזיק בהם. people הוא רבים, ולכן There are."},
+/* World 3 */
+{t:"ever", h:"היית פעם בלונדון?", e:"Have you ever been to London?", o:["exp","pastq","was"], c:"פעם", y:"״פעם״ כאן הוא ״אי פעם בחיים״, ולא חשוב מתי. לכן Have you ever been. Were you in London? שואל על זמן ששניכם מכירים."},
+{t:"ever", h:"הייתי בלונדון ב־2019.", e:"I was in London in 2019.", o:["was","exp","dur"], c:"ב־2019", y:"יש זמן מדויק, ולכן עבר פשוט. have לא יכול לבוא עם 2019."},
+{t:"ever", h:"מעולם לא אכלתי סושי.", e:"I've never eaten sushi.", o:["exp","pastn","neg"], c:"מעולם", y:"״מעולם״ מסתכל על כל החיים עד עכשיו, ולכן have never. I didn't eat sushi מדבר על ארוחה אחת מסוימת."},
+{t:"past", h:"ראיתי את הסרט הזה אתמול.", e:"I saw this movie yesterday.", o:["past","exp","news"], c:"אתמול", y:"״אתמול״ הוא זמן שנגמר, ולכן saw. בלי ״אתמול״, כשחשוב רק שראית, היה אפשר לומר I've seen this movie."},
+{t:"past", h:"כבר ראיתי את הסרט הזה.", e:"I've already seen this movie.", o:["exp","past","act"], c:"כבר", y:"לא אומרים מתי. חשוב רק שזה קרה עד עכשיו, ולכן have + seen."},
+{t:"past", h:"מתי התחלת לעבוד שם?", e:"When did you start working there?", o:["pastq","exp","dur"], c:"מתי", y:"״מתי״ מבקש רגע מסוים בעבר, ולכן did. אחרי When לא בא have כששואלים על אירוע."},
+{t:"dur", h:"אני עובד פה כבר שלוש שנים.", e:"I've been working here for three years.", o:["dur","now","past"], c:"כבר שלוש שנים", y:"בעברית זה הווה, אבל זה התחיל לפני שלוש שנים ועדיין נמשך. לכן have been + ing, ו־for לפני משך הזמן."},
+{t:"dur", h:"עבדתי שם שלוש שנים, ואז עזבתי.", e:"I worked there for three years, and then I left.", o:["past","dur","exp"], c:"ואז עזבתי", y:"התקופה נגמרה, ולכן עבר פשוט, גם כשאומרים כמה זמן. have היה אומר שאתה עדיין שם."},
+{t:"dur", h:"אני מכיר אותו מאז כיתה א׳.", e:"I've known him since first grade.", o:["dur","act","past"], c:"מאז", y:"זה התחיל אז ונמשך עד היום, ולכן have. know הוא מצב, ולכן known ולא been knowing."},
+{t:"just", h:"בדיוק הגעתי.", e:"I've just arrived.", o:["news","past","now"], c:"בדיוק", y:"זה קרה הרגע, והתוצאה חשובה: אני כאן. לכן have just + arrived."},
+{t:"just", h:"איבדתי את המפתחות, ואני לא יכול להיכנס.", e:"I've lost my keys, and I can't get in.", o:["news","past","was"], c:"ואני לא יכול להיכנס", y:"לא מספרים מתי זה קרה. חשובה התוצאה עכשיו: אין לך מפתחות. לכן I've lost."},
+{t:"yet", h:"עוד לא סיימתי.", e:"I haven't finished yet.", o:["news","pastn","neg"], c:"עוד לא", y:"״עוד לא״ מגיע עד הרגע הזה, ולכן haven't, עם yet בסוף. I didn't finish אומר שזה לא קרה, ונגמר."},
+{t:"yet", h:"לא סיימתי את הדוח אתמול.", e:"I didn't finish the report yesterday.", o:["pastn","news","neg"], c:"אתמול", y:"״אתמול״ סוגר את הזמן, ולכן didn't. haven't לא בא עם yesterday."},
+{t:"usd", h:"פעם עישנתי, והיום כבר לא.", e:"I used to smoke, but not anymore.", o:["used","past","exp"], c:"פעם… והיום כבר לא", y:"הרגל ישן שנגמר הוא used to. I smoked נשמע כמו פעם אחת, או תקופה עם תאריך."},
+{t:"usd", h:"הייתי בחיפה שלוש פעמים.", e:"I've been to Haifa three times.", o:["exp","used","dur"], c:"שלוש פעמים", y:"סופרים פעמים עד עכשיו, וזה ניסיון. used to לא בא עם מספר של פעמים."},
+{t:"beus", h:"אני רגיל לרעש.", e:"I'm used to the noise.", o:["beus","used","act"], c:"רגיל", y:"״רגיל״ מתאר אותך עכשיו, ולכן I'm used to. בלי am זה ״פעם הייתי…״."},
+{t:"beus", h:"פעם גרתי ליד הים.", e:"I used to live near the sea.", o:["used","beus","exp"], c:"פעם", y:"זה היה נכון, וכבר לא. לכן used to live, בלי am. I'm used to living היה ״אני רגיל לגור״."},
+{t:"if1", h:"אם יירד גשם, נישאר בבית.", e:"If it rains, we'll stay home.", o:["if1","if2","plan"], c:"יירד… נישאר", y:"זה באמת יכול לקרות. אחרי If בא הווה (rains), ורק בתוצאה בא will."},
+{t:"if1", h:"אם הייתי עשיר, הייתי מטייל כל השנה.", e:"If I were rich, I'd travel all year.", o:["if2","if1","was"], c:"הייתי… הייתי", y:"אתה לא עשיר עכשיו, ורק מדמיין. לכן were בחלק הראשון, ו־would בתוצאה."},
+{t:"if2", h:"אם יהיה לי זמן, אתקשר אליך.", e:"If I have time, I'll call you.", o:["if1","if2","will"], c:"יהיה… אתקשר", y:"אולי יהיה לך זמן ואולי לא, וזה אפשרי באמת. לכן הווה אחרי If, ו־I'll בתוצאה."},
+{t:"if2", h:"הלוואי שהיה לי יותר זמן.", e:"I wish I had more time.", o:["if2","past","if1"], c:"הלוואי", y:"״הלוואי״ מדבר על משהו שאין לך עכשיו. אחרי I wish הפועל בצורת העבר, אף שמדובר בהווה: had."},
+{t:"wantto", h:"אני רוצה שתבוא.", e:"I want you to come.", o:["want2","want1","req"], c:"שתבוא", y:"אתה רוצה שמישהו אחר יעשה. לכן האדם בא באמצע: want you to come, בלי that."},
+{t:"wantto", h:"אני רוצה לבוא.", e:"I want to come.", o:["want1","want2","plan"], c:"לבוא", y:"אתה זה שרוצה ואתה זה שבא, ולכן want to מיד. אדם באמצע צריך רק כשמישהו אחר עושה."},
+{t:"letmake", h:"תן לי לעזור לך.", e:"Let me help you.", o:["letm","want2","req"], c:"תן לי", y:"״תן לי״ הוא Let me. הפועל שאחריו בא מיד, בלי to: help."},
+{t:"letmake", h:"הסרט גרם לי לבכות.", e:"The movie made me cry.", o:["letm","want2","pas"], c:"גרם לי", y:"״גרם ל…״ הוא make, בעבר made. אחרי האדם הפועל בא בלי to: cry."},
+{t:"pas", h:"הבית נבנה ב־1920.", e:"The house was built in 1920.", o:["pas","past","exp"], c:"נבנה", y:"לא אומרים מי בנה, אלא מה נעשה לבית. לכן was והצורה השלישית: built. The house built היה אומר שהבית עצמו בנה."},
+{t:"pas", h:"אבא שלי בנה את הבית.", e:"My father built the house.", o:["past","pas","exp"], c:"אבא שלי בנה", y:"כאן ידוע מי עשה, והוא פותח את המשפט. לכן עבר פשוט: built, בלי was."},
+{t:"pasm", h:"הדוח יישלח מחר.", e:"The report will be sent tomorrow.", o:["pas","will","plan"], c:"יישלח", y:"הדוח לא שולח, אלא שולחים אותו. לכן will be sent. The report will send היה אומר שהדוח שולח משהו."},
+{t:"pasm", h:"אני אשלח את הדוח מחר.", e:"I'll send the report tomorrow.", o:["will","pas","past"], c:"אני אשלח", y:"אתה זה שעושה, ולכן I'll send. be מתאים רק כשלא אומרים מי עשה."},
+/* World 4 and 6 */
+{t:"shh", h:"לא התקשרתי. הייתי צריך להתקשר אליך.", e:"I didn't call. I should have called you.", o:["shh","must","past"], c:"הייתי צריך", y:"לא התקשרת, וחבל לך על זה. לכן should have called. I had to call אומר שהייתה חובה, ובדרך כלל גם שהתקשרת."},
+{t:"shh", h:"כדאי לי להתקשר אליה.", e:"I should call her.", o:["should","shh","must"], c:"כדאי לי", y:"עוד אפשר לעשות את זה, ולכן should call. have נכנס רק כשמאוחר מדי."},
+{t:"if3", h:"לא ידעתי על המסיבה. אם הייתי יודע, הייתי בא.", e:"I didn't know about the party. If I had known, I would have come.", o:["if3","if2","if1"], c:"לא ידעתי", y:"האירוע כבר היה, ואי אפשר לשנות אותו. לכן had known ו־would have come."},
+{t:"if3", h:"אם הייתי יודע לנגן, הייתי מנגן לך עכשיו.", e:"If I could play, I'd play for you now.", o:["if2","if3","if1"], c:"עכשיו", y:"מדמיינים מצב של עכשיו, לא אירוע שעבר. לכן could ו־I'd, בלי have."},
+{t:"mh", h:"האורות כבויים. הם בטח יצאו.", e:"The lights are off. They must have left.", o:["mh","mgh","must"], c:"בטח", y:"יש סימן, ואתה כמעט בטוח. לכן must have left. כאן must הוא מסקנה ולא חובה."},
+{t:"mh", h:"אולי הם יצאו. אני לא יודע.", e:"They might have left. I don't know.", o:["mgh","mh","exp"], c:"אולי", y:"זו רק אפשרות, ואין סימן שמוכיח אותה. לכן might have left."},
+{t:"mgh", h:"היא מאחרת. אולי היא פספסה את האוטובוס.", e:"She's late. She might have missed the bus.", o:["mgh","mh","shh"], c:"אולי", y:"אתה מנחש, ולא בטוח. must have היה אומר ״בטח״, ו־should have היה ביקורת."},
+{t:"mgh", h:"הוא בטח שכח את הפגישה.", e:"He must have forgotten the meeting.", o:["mh","mgh","past"], c:"בטח", y:"״בטח״ הוא כמעט ודאות, ולכן must have forgotten. might have מתאים ל״אולי״."},
+{t:"rep", h:"היא אמרה שהיא עסוקה.", e:"She said she was busy.", o:["rep","was","be"], c:"אמרה ש", y:"מוסרים דברים של מישהי אחרת. אחרי said הזמן זז אחורה: is הופך ל־was."},
+{t:"repq", h:"הוא שאל איפה אני גר.", e:"He asked where I lived.", o:["rep","pastq","doq"], c:"הוא שאל", y:"אתה לא שואל, אלא מספר על שאלה. לכן הסדר רגיל, בלי did ובלי do: where I lived."},
+{t:"stry", h:"בישלתי כשהטלפון צלצל.", e:"I was cooking when the phone rang.", o:["bg","past","hadp"], c:"כשהטלפון צלצל", y:"הבישול היה באמצע, והצלצול קטע אותו. לכן was cooking לרקע, ו־rang לאירוע הקצר."},
+{t:"stry", h:"כשהגעתי, הם כבר הלכו.", e:"When I arrived, they had already left.", o:["hadp","past","bg"], c:"כבר הלכו", y:"הם הלכו לפני שהגעת. מה שקרה קודם בא עם had: had already left."},
+/* more of the choices that are hardest at the start: be or a verb, and the times */
+{t:"be1", h:"הוא אוהב פיצה.", e:"He likes pizza.", o:["act","be","beq"], c:"אוהב", y:"״אוהב״ הוא פועל, ולכן אין כאן is. בגלל he הפועל מקבל s: likes."},
+{t:"be1", h:"הילדים בבית הספר.", e:"The kids are at school.", o:["be","act","ben"], c:"בבית הספר", y:"המשפט אומר איפה הילדים, ואין בו פעולה. לכן are, כי הם יותר מאחד."},
+{t:"beq", h:"היא המנהלת שלך?", e:"Is she your manager?", o:["beq","be","act"], c:"המנהלת שלך?", y:"שואלים מי היא, ולא מה היא עושה. לכן Is קופץ לפני she."},
+{t:"beq", h:"זה לא יקר.", e:"It isn't expensive.", o:["ben","act","be"], c:"לא יקר", y:"״יקר״ הוא תיאור. השלילה באה אחרי is: isn't. don't לא מתאים, כי אין כאן פועל."},
+{t:"ps", h:"האוטובוס יוצא כל עשר דקות.", e:"The bus leaves every ten minutes.", o:["act","be","ben"], c:"יוצא כל", y:"זו פעולה שחוזרת, ולכן הפועל לבד. the bus הוא דבר אחד, כמו it, ולכן leaves עם s."},
+{t:"psn", h:"הטלפון שלי לא עובד.", e:"My phone doesn't work.", o:["neg","ben","be"], c:"לא עובד", y:"work על מכשיר הוא ״לתפקד״, וזה פועל. לכן doesn't work, ולא isn't work."},
+{t:"psn", h:"אני לא מבין.", e:"I don't understand.", o:["neg","ben","act"], c:"לא מבין", y:"״להבין״ הוא פועל, ולכן don't. I'm not understand היא טעות נפוצה, כי בעברית ״מבין״ נראה כמו תיאור."},
+{t:"doq", h:"אתה מבין אותי?", e:"Do you understand me?", o:["doq","beq","neg"], c:"מבין", y:"״להבין״ הוא פועל, ולכן Do. Are you understand שגוי, כי are בא לפני תיאור ולא לפני פועל כזה."},
+{t:"doq", h:"אתה בטוח?", e:"Are you sure?", o:["beq","doq","ben"], c:"בטוח", y:"״בטוח״ הוא תיאור, ולא משהו שעושים. לכן Are you sure, ולא Do you sure."},
+{t:"doq", h:"החנות פתוחה עכשיו?", e:"Is the store open now?", o:["beq","doq","neg"], c:"פתוחה", y:"״פתוחה״ מתאר את המצב של החנות, ולכן Is. Does the store open…? שואל על הפעולה: מתי פותחים."},
+{t:"whq", h:"מתי החנות נפתחת?", e:"When does the store open?", o:["doq","beq","who"], c:"נפתחת", y:"״נפתחת״ היא פעולה שקורית בכל יום, ולכן does, והפועל open בלי s."},
+{t:"whq", h:"למה אתה מאחר?", e:"Why are you late?", o:["beq","doq","who"], c:"מאחר", y:"late הוא תיאור באנגלית (״מאוחר״), אף שבעברית ״מאחר״ נשמע כמו פועל. לכן are."},
+{t:"pst", h:"היא הייתה בבית אתמול.", e:"She was at home yesterday.", o:["was","past","be"], c:"הייתה בבית", y:"״בבית״ הוא מקום ו״הייתה״ אומר עבר, ולכן was. פועל רגיל בעבר צריך פעולה, כמו went."},
+{t:"pstq", h:"איפה היית אתמול?", e:"Where were you yesterday?", o:["was","pastq","beq"], c:"היית", y:"שואלים על מקום בעבר, בלי פעולה. לכן were קופץ קדימה, ואין did."},
+{t:"pstq", h:"לאן הלכת אתמול?", e:"Where did you go yesterday?", o:["pastq","was","doq"], c:"הלכת", y:"״הלכת״ היא פעולה, ולכן did, והפועל חוזר ל־go. were you go שגוי, כי were בא בלי פועל כזה."},
+{t:"pc", h:"היא מדברת בטלפון כרגע.", e:"She's talking on the phone right now.", o:["now","act","past"], c:"כרגע", y:"״כרגע״ אומר שזה באמצע. לכן She's talking. She talks on the phone היה הרגל."},
+{t:"pcs", h:"הוא משחק כדורסל בימי שישי.", e:"He plays basketball on Fridays.", o:["act","now","past"], c:"בימי שישי", y:"״בימי שישי״ אומר שזה חוזר בכל שבוע, ולכן plays. He's playing מתאים רק אם הוא על המגרש עכשיו."},
+{t:"gt", h:"אני פוגש את דנה בשש. כבר קבענו.", e:"I'm going to meet Dana at six. It's all set.", o:["plan","will","act"], c:"כבר קבענו", y:"הפגישה כבר נקבעה, ולכן זו תוכנית: I'm going to meet. I'll meet היה נשמע כמו החלטה של הרגע."},
+{t:"ever", h:"אכלת פעם אוכל יפני?", e:"Have you ever had Japanese food?", o:["exp","pastq","doq"], c:"פעם", y:"״פעם״ כאן הוא בכל החיים, בלי זמן מסוים, ולכן Have you ever. Did you שואל על ארוחה מסוימת."},
+{t:"dur", h:"כמה זמן אתה גר פה?", e:"How long have you been living here?", o:["dur","doq","pastq"], c:"כמה זמן", y:"בעברית זה הווה, אבל השאלה מתחילה בעבר ומגיעה עד עכשיו. לכן have you been living."},
+{t:"past", h:"היא גרה בברלין שנתיים, ועכשיו היא בלונדון.", e:"She lived in Berlin for two years, and now she's in London.", o:["past","dur","exp"], c:"ועכשיו היא בלונדון", y:"התקופה בברלין נגמרה, ולכן lived. She's been living היה אומר שהיא עדיין שם."},
+{t:"must", h:"הם צריכים לצאת בשבע, אחרת יפספסו את הרכבת.", e:"They have to leave at seven, or they'll miss the train.", o:["must","should","nohave"], c:"אחרת", y:"״אחרת יפספסו״ אומר שאין ברירה, ולכן have to. should היה רק עצה."},
+{t:"thr", h:"היו עשרים איש במסיבה.", e:"There were twenty people at the party.", o:["there","have","was"], c:"היו", y:"מציגים מי היה במקום, ואף אחד לא ״מחזיק״ בהם. ״היו״ הוא there were, כי אלה רבים."},
+{t:"hv", h:"למלון יש בריכה.", e:"The hotel has a pool.", o:["have","there","be"], c:"למלון יש", y:"ה־ל׳ של ״למלון״ אומרת שהבריכה שייכת למלון, ולכן has. אפשר גם להתחיל במקום: There's a pool in the hotel."}
+];
+
 /* ---- content_map.js ---- */
 /* The world map: 7 worlds from absolute zero to professional. Every unit is something you want to say, and the grammar
    arrives as the tool for it. u = the unit id when the unit is built; href = a page of the app that teaches it (sounds, words); units without u or href are planned. m = the boss mission id when it is built. */
@@ -12292,12 +12527,13 @@ const LAT=/[A-Za-z][A-Za-z0-9'’\-+=\/,.?!… ]*[A-Za-z0-9'’?!…]|[A-Za-z]/g
    Hebrew ("She's. She are שגוי…"). As one island, the words would show up next to the wrong Hebrew sentence. A period
    goes outside the island (the end of the Hebrew sentence); ? ! and … stay inside. A comma that ends a Hebrew clause
    carries U+200F in the content. */
-const enI=m=>'<bdi class="en" dir="ltr">'+esc(m)+'</bdi>';
+const enI=m=>'<bdi class="en'+(m.length<=27?' nb':'')+'" dir="ltr">'+esc(m)+'</bdi>';/* a short English phrase stays whole on one line */
 /* a structure formula: every part is its own piece, so Hebrew and English parts keep their order; a line like "מי: I, you" reads right to left */
 function formulaHTML(s){const lb=s.match(/^([֐-׿ ()]+: )(.*)$/);
  if(lb)return `<div class="formula heb">${HEB.test(lb[2])?fmt(s):esc(lb[1])+'<bdi dir="ltr" class="en">'+lb[2].split(' / ').map(x=>'<span class="pb">'+esc(x)+'</span>').join(' / ')+'</bdi>'}</div>`;
  const NM={V3:'הצורה השלישית',V2:'הפועל בעבר','verb-ing':'פועל עם ing','verb\u2011ing':'פועל עם ing'};const he=x=>HEB.test(x),one=x=>{x=x.replace(/^(V3|V2|verb[-\u2011]ing)(?=$|[ ?])/,m=>NM[m]);const m=x.match(/^(.*?)([?!]*)$/);return `<bdi dir="${he(m[1])?'rtl':'ltr'}" class="fp">${he(m[1])?fmt(m[1]):esc(m[1])}</bdi>${m[2]?`<bdi dir="ltr">${m[2]}</bdi>`:''}`};
  const line=x=>x.split(' + ').map(p=>(he(p)||/^V[23],/.test(p))&&!/\([^)]*,/.test(p)&&p.includes(', ')?p.split(', ').map(one).join('<bdi dir="ltr">,</bdi> '):one(p)).join(' <span class="fo">+</span> ');
+ if(/ · /.test(s)&&!he(s)&&!/ \+ /.test(s))return `<div class="formula">${s.split(' · ').map(x=>`<bdi dir="ltr" class="fp">${esc(x)}</bdi>`).join(' ')}</div>`;
  return `<div class="formula">${s.split(/\s*→\s*/).map(line).join(' <span class="fo">→</span> ')}</div>`}
 /* "go ← went": the two sides stay together, each in its own direction. If the line is too short for both, "← went" moves
    down as one piece. A list with · is cut at the bullets, so a side can hold a comma ("get ← obtain, receive"). A quoted
@@ -12356,7 +12592,7 @@ const accuracy=()=>{const r=P.recent.slice(-20);return r.length<5?0.75:r.reduce(
 const accPct=()=>P.answers?Math.round(100*P.correct/P.answers)+'%':'—';
 function rec(it,ok,o={}){const sb=starSnap();P.answers++;if(ok)P.correct++;P.recent.push(ok?1:0);if(P.recent.length>30)P.recent.shift();markDay();
  const tt=P.tools[it.t];
- if(ok&&tt){if(o.speed)tt.fast=(tt.fast||0)+1;else if(it.type==='tiles')tt.build++;else if(it.type==='speak'||it.type==='trans')tt.say++;else tt.rec++}
+ if(ok&&tt){if(o.speed)tt.fast=(tt.fast||0)+1;else if(it.type==='tiles'||it.type==='wag')tt.build++;else if(['speak','trans','say','chain'].includes(it.type))tt.say++;else tt.rec++}
  if(!ok){P.err[it.t]=(P.err[it.t]||0)+1;P.err['type_'+it.type]=(P.err['type_'+it.type]||0)+1}
  it._prev=P.deck[it.key]?JSON.parse(JSON.stringify(P.deck[it.key])):null;
  deckUpdate(it.key,ok);gameAnswer(it,ok,sb);save()}
@@ -12945,7 +13181,7 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
 function bdHTML(s){const b=bd(s);if(!b.length)return '';return `<ul class="bd" aria-label="פירוק המשפט">${b.map(([k,t])=>`<li><b dir="ltr">${esc(k)}</b> ${fmt(t)}</li>`).join('')}</ul>`}
 const HINT_OTHER=["חשוב קודם על המשמעות: מתי זה קרה? זה קבוע או עכשיו? זו שאלה או שלילה? יש פועל, או רק תיאור (be)? ואז בחר את הקרונות."];
 const hintHTML=t=>`<ul class="bd" aria-label="איך לבחור מבנה">${((TM[t]&&TM[t].hint)||HINT_OTHER).map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`;
-const DOUBLE=new Set(['stop','swim','run','begin','win','get','sit','put','cut','shop','plan']);
+const DOUBLE=new Set(['let','quit','chat','jog','stop','swim','run','begin','win','get','sit','put','cut','shop','plan']);
 const ing=b=>b==='be'?'being':DOUBLE.has(b)?b+b.slice(-1)+'ing':/[^e]e$/.test(b)?b.slice(0,-1)+'ing':b+'ing';
 function v3opts(v){const p0=v.p.split(' / ')[0];const c=[v.pp,p0,v.b,ing(v.b),v.b+'ed'];const o=[];for(const x of c)if(!o.includes(x))o.push(x);return o.slice(0,3)}
 function tileToks(s){return words(s)}
@@ -12990,8 +13226,14 @@ const EVERB=[
  {b:'read',p:'read',pp:'read',r:'a book',h:'לקרוא'},{b:'write',p:'wrote',pp:'written',r:'emails',h:'לכתוב'},
  {b:'drive',p:'drove',pp:'driven',r:'to work',h:'לנהוג'},{b:'meet',p:'met',pp:'met',r:'friends',h:'לפגוש'},
  {b:'buy',p:'bought',pp:'bought',r:'groceries',h:'לקנות'},{b:'make',p:'made',pp:'made',r:'lunch',h:'להכין'}];
+/* what comes after be: there is no verb in these sentences. The same number of entries as EVERB, so a task key works for both. */
+const EBE=[{r:'tired',h:'עייף'},{r:'at home',h:'בבית'},{r:'late',h:'מאחר'},{r:'ready',h:'מוכן'},{r:'hungry',h:'רעב'},{r:'at work',h:'בעבודה'},{r:'busy',h:'עסוק'},{r:'in Tel Aviv',h:'בתל אביב'},
+ {r:'sick',h:'חולה'},{r:'nervous',h:'לחוץ'},{r:'in a meeting',h:'בפגישה'},{r:'happy',h:'שמח'},{r:'outside',h:'בחוץ'},{r:'cold',h:'קר לו'},{r:'at the airport',h:'בשדה התעופה'},{r:'angry',h:'כועס'}];
+const isBeSt=st=>st==='be'||st==='was';
 /* n = what you want to say; t = the time words that go with it; u = the unit that teaches it; tl = its place on the timeline */
 const ESTR={
+ be:{n:'תיאור, מקום או מקצוע: בלי פעולה',s:'am, is, are',t:{'+':'','-':'','?':''},u:'u1a'},
+ was:{n:'תיאור או מקום, בעבר',s:'was, were',t:{'+':'yesterday','-':'yesterday','?':'yesterday'},u:'u2a',tl:'past'},
  ps:{n:'משהו שחוזר, או נכון תמיד',s:'present simple',t:{'+':'every day','-':'every day','?':'every day'},u:'u1b',tl:'habit'},
  pc:{n:'קורה עכשיו, או בתקופה הזאת',s:'present continuous',t:{'+':'right now','-':'right now','?':'right now'},u:'u2b',tl:'now'},
  past:{n:'קרה ונגמר, בזמן מסוים',s:'past simple',t:{'+':'yesterday','-':'yesterday','?':'yesterday'},u:'u2a',tl:'past'},
@@ -13005,9 +13247,11 @@ const ESTR={
  must:{n:'חובה',s:'have to',t:{'+':'','-':'','?':''},u:'u2f'},
  would:{n:'דמיון: לא באמת, או לא עכשיו',s:'would',t:{'+':'','-':'','?':''},u:'u3d',tl:'unreal'},
  used:{n:'הרגל בעבר, שכבר לא קיים',s:'used to',t:{'+':'','-':'','?':''},u:'u3c',tl:'pasthabit'}};
-const ESTR_ORDER=['ps','pc','past','pastc','pp','ppc','going','will','can','should','must','would','used'];
+const ESTR_ORDER=['be','was','ps','pc','past','pastc','pp','ppc','going','will','can','should','must','would','used'];
 const EFORM={'+':'חיוב','-':'שלילה','?':'שאלה'};
 const ERULE={
+ be:{'+':'am, is או are אחרי מי שמדברים עליו, ואז התיאור או המקום. בעברית אין כאן מילה.','-':'not מיד אחרי am, is או are: I\'m not, she isn\'t, they aren\'t. בלי do.','?':'am, is או are קופצים לפני מי ששואלים עליו. בלי do.'},
+ was:{'+':'was עם I, he, she, it. were עם you, we, they.','-':'not אחרי was או were: wasn\'t, weren\'t. בלי did.','?':'was או were קופצים קדימה. בלי did.'},
  ps:{'+':'הפועל לבד, בלי קרונות. עם he, she, it מוסיפים s.','-':"don't או doesn't, ואחריו הפועל בבסיס. ה־s עוברת ל־does.",'?':'Do או Does קופץ קדימה, והפועל בבסיס.'},
  pc:{'+':'am, is או are, ואחריו הפועל עם ing.','-':'not מיד אחרי be.','?':'be קופץ לפני מי שעושה.'},
  past:{'+':'הפועל בצורת עבר: ed, או צורה חריגה.','-':"didn't ואחריו הפועל בבסיס: did כבר אומר ״עבר״.",'?':'Did קופץ קדימה, והפועל בבסיס.'},
@@ -13015,16 +13259,16 @@ const ERULE={
  pp:{'+':'have או has, ואחריו הצורה השלישית. בלי זמן מוגדר.','-':'never בין have לבין הצורה השלישית, בלי not.','?':'Have או Has קופץ קדימה, ו־ever לפני הצורה השלישית.'},
  ppc:{'+':'have been ואחריו ing, ומשך הזמן עם for או since.','-':"haven't או hasn't been, ואחריו ing.",'?':'Have או Has קופץ קדימה, ואחריו been ו־ing.'},
  going:{'+':'be + going to, ואחריו הפועל בבסיס.','-':'not אחרי be, לפני going to.','?':'be קופץ קדימה, ואחריו going to.'},
- will:{'+':'will ואחריו הפועל בבסיס. אותו will לכל מי שעושה.',"-":"won't (will not) ואחריו הפועל בבסיס.",'?':'Will קופץ קדימה.'},
- can:{'+':'can ואחריו הפועל בבסיס, בלי to ובלי s.','-':"can't ואחריו הפועל בבסיס.",'?':'Can קופץ קדימה.'},
- should:{'+':'should ואחריו הפועל בבסיס, בלי to.','-':"shouldn't ואחריו הפועל בבסיס.",'?':'Should קופץ קדימה.'},
+ will:{'+':'will ואחריו הפועל בבסיס. אותו will לכל מי שעושה.',"-":"won't (will not) ואחריו הפועל בבסיס.",'?':'Will קופץ קדימה, לפני מי שעושה.'},
+ can:{'+':'can ואחריו הפועל בבסיס, בלי to ובלי s.','-':"can't ואחריו הפועל בבסיס.",'?':'Can קופץ קדימה, לפני מי שעושה.'},
+ should:{'+':'should ואחריו הפועל בבסיס, בלי to.','-':"shouldn't ואחריו הפועל בבסיס.",'?':'Should קופץ קדימה, לפני מי שעושה.'},
  must:{'+':'have to (או has to) ואחריו הפועל בבסיס.','-':"don't או doesn't have to: אין חובה, לא איסור.",'?':'Do או Does קופץ קדימה, ואחריו have to.'},
- would:{'+':'would ואחריו הפועל בבסיס: מצב דמיוני (בדרך כלל עם If + עבר).','-':"wouldn't ואחריו הפועל בבסיס.",'?':'Would קופץ קדימה.'},
+ would:{'+':'would ואחריו הפועל בבסיס: מצב דמיוני (בדרך כלל עם If + עבר).','-':"wouldn't ואחריו הפועל בבסיס.",'?':'Would קופץ קדימה, לפני מי שעושה.'},
  used:{'+':'used to ואחריו הפועל בבסיס: פעם, וכבר לא.','-':"didn't use to: did לוקח את העבר, ולכן use בלי d.",'?':'Did קופץ קדימה, ואחריו use to.'}};
-const ESHIFT={ps:['past','pc','going'],pc:['ps','pastc'],past:['ps','pp'],pastc:['past'],pp:['past'],ppc:['pp'],going:['will'],will:['going'],can:['should'],should:['must'],must:['should'],would:['will'],used:['ps']};
-const ESHIFTH={ps:'כהרגל, שחוזר (every day)',pc:'כמשהו שקורה עכשיו (right now)',past:'כמשהו שקרה אתמול (yesterday)',pastc:"כמשהו שהיה באמצע, ברגע בעבר (at eight o'clock)",pp:'כניסיון בחיים, עד עכשיו (before)',ppc:'כמשהו שעדיין נמשך כבר שעתיים (for two hours)',going:'כתוכנית למחר שכבר החלטת עליה (going to)',will:'כהבטחה או החלטה למחר (tomorrow)',can:'כיכולת (can)',should:'כעצה (should)',must:'כחובה (have to)',would:'כדמיון (would)',used:'כהרגל בעבר שכבר נגמר (used to)'};
+const ESHIFT={be:['was'],was:['be'],ps:['past','pc','going'],pc:['ps','pastc'],past:['ps','pp'],pastc:['past'],pp:['past'],ppc:['pp'],going:['will'],will:['going'],can:['should'],should:['must'],must:['should'],would:['will'],used:['ps']};
+const ESHIFTH={be:'כמשהו שנכון עכשיו',was:'כמשהו שהיה נכון אתמול (yesterday)',ps:'כהרגל, שחוזר (every day)',pc:'כמשהו שקורה עכשיו (right now)',past:'כמשהו שקרה אתמול (yesterday)',pastc:"כמשהו שהיה באמצע, ברגע בעבר (at eight o'clock)",pp:'כניסיון בחיים, עד עכשיו (before)',ppc:'כמשהו שעדיין נמשך כבר שעתיים (for two hours)',going:'כתוכנית למחר שכבר החלטת עליה (going to)',will:'כהבטחה או החלטה למחר (tomorrow)',can:'כיכולת (can)',should:'כעצה (should)',must:'כחובה (have to)',would:'כדמיון (would)',used:'כהרגל בעבר שכבר נגמר (used to)'};
 /* which tool practices which structure, so the transformation game can join that tool's practice */
-const TOOL_ENG={just:'pp',yet:'pp',ps:'ps',psn:'ps',doq:'ps',whq:'ps',pst:'past',pstq:'past',pc:'pc',pcs:'pc',ever:'pp',past:'past',dur:'ppc',gt:'going',wil:'will',can:'can',canr:'can',must:'must',shd:'should',if2:'would',usd:'used',stry:'pastc'};
+const TOOL_ENG={be1:'be',beq:'be',just:'pp',yet:'pp',ps:'ps',psn:'ps',doq:'ps',whq:'ps',pst:'past',pstq:'past',pc:'pc',pcs:'pc',ever:'pp',past:'past',dur:'ppc',gt:'going',wil:'will',can:'can',canr:'can',must:'must',shd:'should',if2:'would',usd:'used',stry:'pastc'};
 const TIME_DEFAULT={ps:'habit',psn:'habit',ever:'life',dur:'dur',past:'past'};
 const TL={habit:'הרגל או עובדה: חוזר, או נכון תמיד',now:'עכשיו, בתהליך (או בתקופה הזאת)',past:'קרה ונגמר, בזמן מסוים בעבר',pastint:'היה באמצע, ברגע מסוים בעבר',life:'מתישהו בחיים, עד עכשיו (בלי זמן)',dur:'התחיל בעבר ועדיין נמשך',future:'בעתיד: תוכנית, החלטה או תחזית',unreal:'דמיון: לא אמיתי, או לא עכשיו',pasthabit:'הרגל בעבר שכבר לא קיים',regret:'חרטה על משהו שלא קרה בעבר'};
 
@@ -13035,6 +13279,8 @@ function conj(st,form,si,vi){const S=ESUBJ[si],V=EVERB[vi];const he=S.k==='he3',
  const beNeg=I?"I'm not":S.w+(he?" isn't":" aren't");
  let c;
  switch(st){
+  case 'be':c=form==='+'?[[bec,'be','מי + be']]:form==='-'?[[beNeg,'be','מי + be + not']]:[[cap(be),'be','be קפץ'],sub];break;
+  case 'was':c=form==='+'?[sub,[was,'be','be בעבר']]:form==='-'?[sub,[was+"n't",'be','be בעבר + not']]:[[cap(was),'be','be בעבר קפץ'],sub];break;
   case 'ps':c=form==='+'?[sub,[he?s3(V.b):V.b,'v',he?'פועל + s':'הפועל לבד']]:form==='-'?[sub,[he?"doesn't":"don't",'do',he?'does + not':'do + not'],vb]:[[he?'Does':'Do','do','קפץ קדימה'],sub,vb];break;
   case 'pc':c=form==='+'?[[bec,'be','מי + be'],vi_]:form==='-'?[[beNeg,'be','מי + be + not'],vi_]:[[cap(be),'be','be קפץ'],sub,vi_];break;
   case 'past':c=form==='+'?[sub,[V.p,'v2','צורת עבר']]:form==='-'?[sub,["didn't",'do','did + not'],vb]:[['Did','do','did קפץ'],sub,vb];break;
@@ -13049,7 +13295,7 @@ function conj(st,form,si,vi){const S=ESUBJ[si],V=EVERB[vi];const he=S.k==='he3',
   case 'must':c=form==='+'?[sub,[he?'has to':'have to','have','חובה'],vb]:form==='-'?[sub,[he?"doesn't":"don't",'do','do + not'],['have to','have','חובה'],vb]:[[he?'Does':'Do','do','קפץ קדימה'],sub,['have to','have','חובה'],vb];break;
   case 'used':c=form==='+'?[sub,['used to','v2','פעם'],vb]:form==='-'?[sub,["didn't",'do','did + not'],['use to','v2','פעם (בלי d)'],vb]:[['Did','do','did קפץ'],sub,['use to','v2','פעם (בלי d)'],vb];break;
  }
- const tm=ESTR[st].t[form];c=c.concat([[V.r,'rest','השאר']]).concat(tm?[[tm,'time','זמן']]:[]);
+ const tm=ESTR[st].t[form];c=c.concat([[isBeSt(st)?EBE[vi%EBE.length].r:V.r,'rest',isBeSt(st)?'איך או איפה':'השאר']]).concat(tm?[[tm,'time','זמן']]:[]);
  c[0]=[c[0][0]==='I'||/^I'/.test(c[0][0])?c[0][0]:cap(c[0][0]),c[0][1],c[0][2]];
  const text=c.map(x=>x[0]).join(' ')+(form==='?'?'?':'.');
  return {cars:c,text,rule:ERULE[st][form]}}
@@ -13080,7 +13326,8 @@ const blankScene=()=>({first:null,last:null,ft:0,lt:0}),blankMission=()=>({done:
 const blank=()=>({v:SCHEMA,u:0,days:[],spoken:0,answers:0,correct:0,recent:[],tools:blankTools(),deck:{},scene:blankScene(),mission:blankMission(),read:{},err:{},rate:1,
  xp:0,ach:{},best:0,freeze:0,fz7:0,fzd:'',frozen:[],daily:null,week:null,place:null,stat:{sessions:0,speedBest:0,reviewClear:0,allQuests:0},
  scenes:{},missions:{},cu:'',
- flu:[],recs:[],ladder:{},snd:{},lst:{},deb:0});
+ flu:[],recs:[],ladder:{},snd:{},lst:{},deb:0,
+ les:{},mem:{},me:{},res:null});
 function lsGet(k){try{const v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function fix(o){const b=blank();if(!o||typeof o!=='object'||Array.isArray(o))return b;for(const k in b){if(o[k]===undefined||o[k]===null&&b[k]!==null)o[k]=b[k]}
@@ -13089,7 +13336,9 @@ function fix(o){const b=blank();if(!o||typeof o!=='object'||Array.isArray(o))ret
  ['scenes','missions'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
  for(const k in o.scenes)o.scenes[k]=Object.assign(blankScene(),o.scenes[k]||{});for(const k in o.missions)o.missions[k]=Object.assign(blankMission(),o.missions[k]||{});
  if(typeof o.cu!=='string')o.cu='';
- ['flu','recs'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});['ladder','snd','lst'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});o.deb=+o.deb||0;
+ ['flu','recs'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});['ladder','snd','lst','les','mem','me'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
+ for(const k in o.mem){const m=o.mem[k];if(!m||typeof m!=='object'||!isFinite(m.d)){delete o.mem[k];continue}m.b=Math.max(0,+m.b||0)}for(const k in o.les){const l=o.les[k];if(!l||typeof l!=='object')delete o.les[k];else l.d=+l.d||0}
+ if(o.res&&typeof o.res!=='object')o.res=null;o.deb=+o.deb||0;
  if(!Array.isArray(o.days))o.days=[];if(!Array.isArray(o.recent))o.recent=[];if(!Array.isArray(o.frozen))o.frozen=[];
  o.stat=Object.assign({},b.stat,o.stat&&typeof o.stat==='object'?o.stat:{});if(!o.ach||typeof o.ach!=='object'||Array.isArray(o.ach))o.ach={};
  ['best','freeze','fz7','xp'].forEach(k=>{o[k]=+o[k]||0});
@@ -13135,6 +13384,10 @@ function merge(a,b){a=migrate(a);b=migrate(b);const newer=a.u>=b.u?a:b,o=newer==
  n.ladder=Object.assign({},b.ladder,a.ladder);for(const k in b.ladder)if(a.ladder[k]&&b.ladder[k].t<a.ladder[k].t)n.ladder[k]=b.ladder[k];
  ['snd','lst'].forEach(f=>{n[f]={};for(const k of new Set(Object.keys(a[f]).concat(Object.keys(b[f]))))n[f][k]=Math.max(a[f][k]||0,b[f][k]||0)});
  n.deb=Math.max(a.deb||0,b.deb||0);
+ /* lessons: every lesson done on either side; memory and own sentences: the newer record */
+ for(const k in o.les){const x=o.les[k],y=n.les[k];n.les[k]=y?{d:(x.d||0)|(y.d||0),t:Math.max(x.t||0,y.t||0)}:x}
+ for(const k in o.mem){const x=o.mem[k],y=n.mem[k];if(!y||(x.u||0)>(y.u||0))n.mem[k]=x}
+ for(const k in o.me)if(!n.me[k])n.me[k]=o.me[k];
  if(o.place&&(!n.place||(o.place.t||0)>(n.place.t||0)))n.place=o.place;
  delete n._mig;n.u=Math.max(a.u||0,b.u||0);n.v=SCHEMA;return n}
 function save(){P.u=Date.now();if(!lsSet(LK,P))saveFailed()}
@@ -13231,7 +13484,7 @@ function aiCheckHTML(r){const ch=arr(r.changes).filter(c=>c&&(c.from||c.to));
 /* ---------- game: XP, levels, daily quests, weekly challenge, streak freezes, achievements ----------
    XP comes only from mastery: a right answer, a sentence said aloud, a new star, a finished quest or mission.
    Time on screen earns nothing. */
-const XP={answer:10,spoken:5,star:50,quest:30,allQuests:50,week:200,mission:100,indep:150};
+const XP={lesson:40,check:100,answer:10,spoken:5,star:50,quest:30,allQuests:50,week:200,mission:100,indep:150};
 const STAR_NAMES=['מזהה','בונה','אומר','אומר מהר','עצמאי'];
 const lvlNeed=L=>50*L*(L+1);
 function levelOf(xp){let L=1;while(xp>=lvlNeed(L))L++;return L}
@@ -13244,6 +13497,9 @@ function starDiff(before){const after=starSnap();for(const id in after){const d=
 function weekKey(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day+3);const y=x.getFullYear();const first=new Date(y,0,4);const w=1+Math.round(((x-first)/864e5-3+((first.getDay()+6)%7))/7);return y+'-W'+String(w).padStart(2,'0')}
 function seeded(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return ()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
 const QUESTS={
+ lesson:{t:'סיים שיעור אחד',n:1,v:d=>(d.sess.lesson||0)+(d.sess.check||0)},
+ talk:{t:'סיים את ״לדבר״ של היום',n:1,v:d=>d.sess.talk||0},
+ pick:{t:'בחר נכון מבנה ל־4 משפטים',n:4,v:d=>d.types.pick||0},
  correct15:{t:'ענה נכון על 15 שאלות',n:15,v:d=>d.correct},
  correct25:{t:'ענה נכון על 25 שאלות',n:25,v:d=>d.correct},
  spoken5:{t:'אמור 5 משפטים בקול',n:5,v:d=>d.spoken},
@@ -13263,7 +13519,7 @@ const QUESTS={
  listen:{t:'האזן לשיחה וענה נכון',n:1,v:d=>d.sess.listen||0}
 };
 function pickQuests(day){const r=seeded('fq'+day);const pick=a=>a[Math.floor(r()*a.length)];
- const c=['speed','mixed','shadow','tool','trap5','tiles4','trans','sixty','listen'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
+ const c=['lesson','lesson','lesson','talk','talk','pick','speed','mixed','shadow','trap5','tiles4','trans','listen'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
  return [pick(['correct15','correct15','correct25']),pick(['spoken5','spoken10','speak3']),pick(c)]}
 function blankDaily(d){return {d,correct:0,spoken:0,mine:0,sess:{},types:{},q:pickQuests(d),done:{},all:0,clear:0}}
 function rollDay(){const t=today();if(!P.daily||P.daily.d!==t)P.daily=blankDaily(t);
@@ -13298,6 +13554,11 @@ const ACH=[
  {id:'first',t:'צעד ראשון',d:'סיימת סבב אימון ראשון',ok:()=>P.stat.sessions>=1,ic:'step'},
  {id:'place',t:'יודע איפה אני',d:'סיימת את מבחן האבחון',ok:()=>!!P.place,ic:'map'},
  {id:'scene',t:'ניסיון ראשון',d:'ענית בסצנת פתיחה',ok:()=>!!P.scene.first||Object.keys(P.scenes).some(k=>P.scenes[k].first),ic:'chat'},
+ {id:'les1',t:'התחנה הראשונה',d:'סיימת שיעור ראשון',ok:()=>Object.keys(P.les).some(k=>P.les[k].d),ic:'step'},
+ {id:'chk1',t:'עבר את המבחן',d:'עברת מבחן תחנה של כלי אחד',ok:()=>Object.keys(P.mem).length>=1,ic:'check'},
+ {id:'chk10',t:'עשר תחנות',d:'עברת מבחן תחנה של 10 כלים',ok:()=>Object.keys(P.mem).length>=10,ic:'map'},
+ {id:'mem2',t:'זה נשאר',d:'זכרת כלי גם אחרי שבוע',ok:()=>Object.keys(P.mem).some(k=>P.mem[k].b>=3),ic:'flame'},
+ {id:'mem4',t:'שליטה אמיתית',d:'זכרת כלי גם אחרי יותר משבועיים',ok:()=>Object.keys(P.mem).some(k=>P.mem[k].b>=4),ic:'trophy'},
  {id:'v10',t:'הקול שלי',d:'10 משפטים בקול',ok:()=>P.spoken>=10,ic:'mic'},
  {id:'v100',t:'מאה משפטים',d:'100 משפטים בקול',ok:()=>P.spoken>=100,ic:'mic'},
  {id:'v500',t:'דובר',d:'500 משפטים בקול',ok:()=>P.spoken>=500,ic:'mic'},
@@ -13329,10 +13590,14 @@ const achIcon=k=>SV+(ACH_IC[k]||ACH_IC.star)+'</svg>';
 /* ---------- celebrations: one at a time, never blocking ---------- */
 let CEL=[],CELON=false;
 function celebrate(o){CEL.push(o);if(CEL.length>6)CEL.splice(1,CEL.length-6);if(!CELON)nextCel()}
-function nextCel(){const o=CEL.shift();if(!o){CELON=false;return}CELON=true;const d=document.createElement('div');d.className='cel cel-'+o.k;d.setAttribute('role','status');
+/* nothing covers a lesson: what was earned waits for its end */
+const celHold=()=>typeof location==='object'&&location.hash==='#session'&&S&&!S._fin&&GUIDED.has(S.mode);
+function nextCel(){if(celHold()){CELON=false;return}const o=CEL.shift();if(!o){CELON=false;return}CELON=true;const d=document.createElement('div');d.className='cel cel-'+o.k;d.setAttribute('role','status');
  const ic=o.k==='level'?'trophy':o.k==='star'?'star':o.k==='freeze'?'snow':o.k==='quest'?'target':'trophy';
  d.innerHTML=`<span class="celic">${achIcon(ic)}</span><span><b>${esc(o.t)}</b>${o.d?`<br><span class="small">${esc(o.d)}</span>`:''}</span>`;
  document.body.appendChild(d);d._t=setTimeout(()=>{d.remove();nextCel()},o.k==='level'?4200:3200)}
+
+const celFlush=()=>{if(CEL.length&&!CELON)nextCel()};
 
 /* ---------- views ---------- */
 /* the level, the points to the next one, the streak and its freezes, in one strip */
@@ -13489,6 +13754,7 @@ function mk(key){const p=String(key).split(':'),ty=p[0];
 /* tool: null (every unit), one tool id, or a Set of tool ids. */
 function pool(type,tool){const k=[];const ok=id=>!tool||(typeof tool==='string'?id===tool:tool.has(id));
  if(['time','chunk','dict','trans','real','word'].includes(type))return poolX(type,ok);
+ if(['pick','wag','chain'].includes(type))return poolL(type,ok);
  if(MCQ[type])UNITS.forEach(u=>u[MCQ[type]].forEach((m,i)=>{if(ok(m.t))k.push(mcqKey(type,u.id,i))}));
  if(type==='tiles'||type==='speak'||type==='shadow')T.forEach(t=>{if(!ok(t.id))return;t.examples.forEach((e,i)=>{if(e.x)return;const n=words(e.e).length;if(type==='tiles'&&(n<3||n>11||/[.?!]\s+\S/.test(e.e)))return;k.push(type+':'+t.id+':'+i)})});
  if(type==='v3')V3.verbs.forEach((v,i)=>k.push('v3:'+i));
@@ -13497,7 +13763,10 @@ const RECENT=[];
 const pick=(a,n)=>shuffle(a.slice()).slice(0,n);
 function wpick(W){const ks=Object.keys(W).filter(k=>W[k]>0);const tot=ks.reduce((a,k)=>a+W[k],0);let r=Math.random()*tot;for(const k of ks){r-=W[k];if(r<=0)return k}return ks[0]}
 function spread(items){const out=[],rest=items.slice();while(rest.length){let i=rest.findIndex(x=>!out.length||x.type!==out[out.length-1].type);if(i<0)i=0;out.push(rest.splice(i,1)[0])}return out}
-function build(mode,tool){let keys=[];const act=activeTools(),AS=new Set(Object.keys(act));
+function build(mode,tool){let keys=[];let act=activeTools();
+ /* mixed practice brings only what was already met: a tool that was not opened yet waits for its first lesson */
+ {const met=Object.keys(act).filter(id=>exposed(id)||P.read[id]);if(met.length)act=Object.fromEntries(met.map(id=>[id,act[id]]))}
+ const AS=new Set(Object.keys(act));
  /* the forms drill (v3) joins only when the unit that teaches it is in play */
  const v3on=tool?tool==='ever':[...AS].some(id=>{const u=unitOf(id);return u&&u.forms});
  if(mode==='review'){keys=shuffle(dueKeys()).slice(0,15)}
@@ -13511,10 +13780,10 @@ function build(mode,tool){let keys=[];const act=activeTools(),AS=new Set(Object.
  else if(mode==='weak'){/* the weak spots: their mistakes from the review first, then new items, weighted toward the weakest tool and toward producing (fix, build, say) */
   const wk=weakTools().ids,WS=new Set(wk);keys=pick(dueKeys().filter(k=>{const it=mk(k);return it&&WS.has(it.t)}),4);
   const tw={};wk.forEach((id,i)=>tw[id]=wk.length-i+1);
-  fill(keys,12,{meaning:1,choose:3,trap:3,tiles:3,speak:3,trans:1},tw)}
+  fill(keys,12,{meaning:1,choose:2,trap:3,tiles:2,speak:3,trans:1,pick:2,wag:2,chain:1},tw)}
  else{const n=mode==='quick'?6:15;if(!tool)keys=pick(dueKeys(),mode==='quick'?2:4);
   const acc=accuracy();const W=acc>=.85?{meaning:1,choose:2,tiles:2,trap:3,speak:4,v3:1}:(acc<=.6&&P.answers>=10)?{meaning:3,choose:3,tiles:3,trap:2,speak:1,v3:2}:{meaning:2,choose:3,tiles:3,trap:3,speak:3,v3:1};
-  Object.assign(W,{time:1,chunk:1,dict:HAS_TTS?1:0,trans:2,real:tool?0:1});
+  Object.assign(W,{time:1,chunk:1,dict:HAS_TTS?1:0,trans:2,real:tool?0:1,pick:2,wag:acc<=.6?3:1,chain:1});
   if(!v3on)W.v3=0;
   fill(keys,n,W,tool?{[tool]:1}:act)}
  let items=keys.map(mk).filter(Boolean);
@@ -13526,7 +13795,7 @@ function fill(keys,n,W,tw){const used=new Set(keys);let g=0;
  while(keys.length<n&&g++<600){const ty=wpick(W);const tl=wpick(tw);const pl=pool(ty,ty==='v3'?null:tl).filter(k=>!used.has(k)&&(g>300||!RECENT.includes(k)));if(!pl.length)continue;const k=pl[Math.floor(Math.random()*pl.length)];used.add(k);keys.push(k)}
  return keys}
 /* the lab's game modes: mode → [item type, items in a round] */
-const XMODE={timeline:['time',12],chunks:['chunk',12],dict:['dict',8],trans:['trans',10],real:['real',10],words:['word',15]};
+const XMODE={timeline:['time',12],chunks:['chunk',12],dict:['dict',8],trans:['trans',10],real:['real',10],words:['word',15],pick:['pick',10],wag:['wag',8],chain:['chain',3],tiles:['tiles',8]};
 let S=null;
 function startSession(mode,tool,title){const items=build(mode,tool);if(!items.length){toast(mode==='review'?'אין כרגע פריטים לחזרה. מה שתטעה בו יחזור לכאן מחר.':'אין פריטים זמינים כרגע.');return}
  S={mode,tool,title:title||'אימון',items,i:0,ok:0,done:0,log:[],re:new Set(),wrong:[]};items.forEach(it=>RECENT.push(it.key));while(RECENT.length>45)RECENT.shift();
@@ -13535,16 +13804,16 @@ let TIMER=null;
 function clearTimer(){if(TIMER){clearInterval(TIMER);TIMER=null}if(S&&S._auto){clearTimeout(S._auto);S._auto=null}}
 function renderSession(){clearTimer();if(!S){location.hash='#practice';return}
  if(S.i>=S.items.length){summary();return}
- const it=S.items[S.i];MICUSED=false;
+ const it=S.items[S.i];MICUSED=false;keepSession();
  const pct=Math.round(100*S.i/S.items.length);
  let body='';
- if(['meaning','choose','trap','v3','time','chunk','real','word'].includes(it.type))body=mcqHTML(it);else if(it.type==='dict')body=dictHTML(it);else if(it.type==='trans')body=transHTML(it);else if(it.type==='tiles')body=tilesHTML(it);else if(it.type==='speak')body=speakHTML(it);else if(it.type==='shadow')body=shadowHTML(it);
- const label={meaning:'מה זה אומר?',choose:'השלמה',trap:'מלכודת עברית',v3:'הצורה השלישית',tiles:'בונה משפטים',speak:'אמור את זה',shadow:'הקשב וחזור',time:'ציר הזמן',chunk:'צייד הגושים',dict:'הכתבה',trans:'מכונת ההמרה',real:'מה הוא באמת התכוון',word:'מילים'}[it.type];
+ if(['meaning','choose','trap','v3','time','chunk','real','word','pick'].includes(it.type))body=mcqHTML(it);else if(STEPH[it.type])body=STEPH[it.type](it);else if(it.type==='dict')body=dictHTML(it);else if(it.type==='trans')body=transHTML(it);else if(it.type==='tiles')body=tilesHTML(it);else if(it.type==='speak')body=speakHTML(it);else if(it.type==='shadow')body=shadowHTML(it);
+ const label={meaning:'מה זה אומר?',choose:'השלמה',trap:'מלכודת עברית',v3:'הצורה השלישית',tiles:'בונה משפטים',speak:'אמור את זה',shadow:'הקשב וחזור',time:'ציר הזמן',chunk:'צייד הגושים',dict:'הכתבה',trans:'מכונת ההמרה',real:'מה הוא באמת התכוון',word:'מילים',idea:'הרעיון',see:'לשמוע ולחזור',card:'הסבר קצר',pair:'מה ההבדל?',bridge:'מעברית לאנגלית',me:'עליך',wag:'קרון אחר קרון',say:'אמור את זה',chain:'שרשרת',pick:'איזה מבנה?'}[it.type];
  view.innerHTML=`<section class="band" style="padding-top:8px"><div class="shead"><button class="x" data-act="quit" aria-label="סיום האימון">${uIcon('close')}</button><div class="srail" role="img" aria-label="${S.i+1} מתוך ${S.items.length}"><i style="width:${pct}%"></i><span style="position:absolute;bottom:0;inset-inline-start:${Math.max(9,Math.min(88,pct))}%;width:0;height:22px">${LOCO}</span></div><span class="scount">${S.i+1}/${S.items.length}</span></div>
  ${S.mode==='speed'?'<div style="margin-top:8px" class="bar"><i id="tm" class="timer" style="width:100%"></i></div>':''}
- <div class="slabel"><b>${esc(label)}</b><span class="mut small">${it.t&&TM[it.t]&&it.type!=='time'?fmt(TM[it.t].name):fmt(S.title)}${it._re?' (חוזר אחרי טעות)':''}</span></div>
+ <div class="slabel"><b>${esc(label)}</b><span class="mut small">${it.t&&TM[it.t]&&it.type!=='time'?fmt(TM[it.t].name):fmt(S.title)}${it._re?' (חוזר אחרי טעות)':it._m?' (בדיקת זיכרון)':''}</span></div>
  <div class="sess">${body}</div></section>`;
- topBar();if(it.type==='tiles')drawTiles(it);
+ topBar();if(it.type==='tiles')drawTiles(it);if(it.type==='wag')drawWag(it);if(it.type==='chain')drawChain(it,false);
  window.scrollTo(0,0);
  if(S.mode==='speed'&&['meaning','choose','trap','v3'].includes(it.type)){const t0=Date.now(),D=10000;TIMER=setInterval(()=>{const left=Math.max(0,D-(Date.now()-t0));const el=$('#tm');if(el)el.style.width=(100*left/D)+'%';if(left<=0){clearTimer();timeUp(it)}},100)}}
 function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=mcqX(it);if(X){q=X.q;opts=X.opts;ans=X.ans}
@@ -13554,16 +13823,17 @@ function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=mcqX(it);if(
  if(it.type==='v3'){q=`<p class="mut">איזו צורה באה אחרי have? (${esc(s.h)})</p><div class="q ltr">I've <span style="color:var(--sky)">_____</span> &nbsp;<span class="mut">(${esc(s.b)})</span></div>`;opts=v3opts(s);ans=s.pp}
  it._ans=ans;it._done=false;
  return q+`<div class="opts" id="opts">${shuffle(opts.slice()).map(o=>{const v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;return `<button data-act="opt" data-v="${esc(v)}" class="${X?(X.ltr?'ltr':''):it.type==='meaning'?'':'ltr'}">${esc(l)}</button>`}).join('')}</div><div id="fb"></div>`}
-function finish(it,ok){rec(it,ok,{speed:S.mode==='speed'});S.done++;S.log.push(ok?1:0);if(ok)S.ok++;else{S.wrong.push(it.key);if(!['speed','indep'].includes(S.mode)&&!S.re.has(it.key)){S.re.add(it.key);const c=mk(it.key);if(c){c._re=true;if(it.type==='shadow')c.type='shadow';S.items.splice(Math.min(S.items.length,S.i+4),0,c)}}}}
-function answerMCQ(btn){const it=S.items[S.i];if(it._done)return;it._done=true;clearTimer();const ok=btn.dataset.v===it._ans;
+function finish(it,ok){rec(it,ok,{speed:S.mode==='speed'});guidedAnswer(it,ok);S.done++;S.log.push(ok?1:0);if(ok)S.ok++;else{S.wrong.push(it.key);if(!['speed','indep','check'].includes(S.mode)&&!S.re.has(it.key)){S.re.add(it.key);const c=mk(it.key);if(c){c._re=true;if(it.type==='shadow')c.type='shadow';S.items.splice(Math.min(S.items.length,S.i+4),0,c)}}}}
+function answerMCQ(btn){const it=S.items[S.i];if(it._done)return;it._done=true;clearTimer();const ok=btn.dataset.v===it._ans;if(S.mode==='lesson'&&!ok&&!it._try){/* in a lesson the first mistake gets a hint and another try; it still comes back later */it._try=1;it._done=false;btn.disabled=true;btn.classList.add('no');$('#fb').innerHTML=`<div class="whyno"><p style="margin:0 0 4px"><b>לא זה. עוד ניסיון אחד.</b></p>${it.type==='pick'?'<p style="margin:0">שאל את עצמך: יש כאן פעולה, או תיאור ומקום? זה קבוע, קורה עכשיו או כבר קרה?</p>':((TM[it.t]||{}).hint||HINT_OTHER).slice(0,2).map(x=>`<p style="margin:4px 0 0">${fmt(x)}</p>`).join('')}</div>`;return}
  document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok');else if(b===btn)b.classList.add('no')});
- finish(it,ok);$('#fb').innerHTML=fbHTML(it,ok);if(S.mode==='speed'&&ok)S._auto=setTimeout(next,1200)}
+ finish(it,ok&&!it._try);$('#fb').innerHTML=fbHTML(it,ok);if(S.mode==='speed'&&ok)S._auto=setTimeout(next,1200)}
 function timeUp(it){if(it._done)return;it._done=true;document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok')});finish(it,false);$('#fb').innerHTML='<p style="color:var(--coral);margin-top:10px">נגמר הזמן.</p>'+fbHTML(it,false)}
 const nextBtn='<div class="nextbar"><button class="btn wide" data-act="next">הבא</button></div>';
-function fbHTML(it,ok){const s=it.src;let b='';if(['time','chunk','real','word'].includes(it.type))b=fbX(it);
- if(it.type==='meaning')b=`<p>${fmt(s.y)}</p><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1">${esc(s.e)}</div></div>${bdHTML(s.e)}`;
- if(it.type==='choose'){const full=s.o[0]==='(בלי מילה)'?s.s.replace(/___ ?/,''):s.s.replace('___',s.o[0]);b=`<div class="row">${playBtn(full)}<div class="ltr" style="flex:1;font-size:18px">${esc(full)}</div></div><p style="margin-top:8px">${fmt(s.y)}</p>${bdHTML(full)}`}
- if(it.type==='trap')b=`<p class="mut small">המשפט הנכון:</p><div class="row">${playBtn(s.o[0])}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(s.o[0])}</div></div><h3 style="margin-top:12px">למה</h3><p>${fmt(s.y)}</p>${bdHTML(s.o[0])}<button class="btn2 wide" data-act="spoke1">אמרתי את המשפט הנכון בקול</button>`;
+const STEPH={idea:it=>ideaHTML(it),see:it=>seeHTML(it),card:it=>cardHTML(it),pair:it=>pairHTML2(it),bridge:it=>bridgeHTML(it),me:it=>meHTML(it),wag:it=>wagHTML(it),say:it=>sayHTML(it),chain:it=>chainHTML(it)};
+function fbHTML(it,ok){const s=it.src;let b='';if(['time','chunk','real','word','pick'].includes(it.type))b=fbX(it);
+ if(it.type==='meaning')b=`<p>${fmt(s.y)}</p><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1">${esc(s.e)}</div></div>${foldBd(s.e,ok)}`;
+ if(it.type==='choose'){const full=s.o[0]==='(בלי מילה)'?s.s.replace(/___ ?/,''):s.s.replace('___',s.o[0]);b=`<div class="row">${playBtn(full)}<div class="ltr" style="flex:1;font-size:18px">${esc(full)}</div></div><p style="margin-top:8px">${fmt(s.y)}</p>${foldBd(full,ok)}`}
+ if(it.type==='trap')b=`<p class="mut small">המשפט הנכון:</p><div class="row">${playBtn(s.o[0])}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(s.o[0])}</div></div><h3 style="margin-top:12px">למה</h3><p>${fmt(s.y)}</p>${foldBd(s.o[0],ok)}<button class="btn2 wide" data-act="spoke1">אמרתי את המשפט הנכון בקול</button>`;
  if(it.type==='v3'){const f=V3.families.find(x=>x.id===s.f)||{};const p0=s.p;b=`<div class="row">${playBtn(s.b+', '+p0.replace(' / ',', ')+', '+s.pp)}<div class="ltr" style="flex:1;font-size:18px">${esc(s.b)} · ${esc(p0)} · <b style="color:var(--sky)">${esc(s.pp)}</b></div></div><p style="margin-top:8px"><b>${esc(f.t||'')}</b>: ${fmt(f.d||'')}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}<p class="mut small">הצורה השלישית באה אחרי have: I've ${esc(s.pp)}…</p>`}
  return `<div class="fb ${ok?'ok':'no'}"><h3>${ok?'נכון!':'לא בדיוק. הנה ההסבר המלא:'}</h3>${b}${nextBtn}</div>`}
 function tilesHTML(it){const s=it.src;const tk=tileToks(s.e);const ds=distract(it.t,tk);const bank=shuffle(tk.concat(ds).map((w,i)=>({w,i})));it._bank=bank;it._sel=[];it._ans=tk;it._done=false;
@@ -13572,13 +13842,13 @@ function drawTiles(it){const a=$('#ansrow'),b=$('#bank');if(!a||!b)return;a.inne
 function tcheck(){const it=S.items[S.i];if(it._done)return;if(!it._sel.length){$('#err').textContent='בחר מילים קודם.';return}
  const user=it._sel.map(i=>it._bank.find(x=>x.i===i).w).join(' ');const acc=[it.src.e].concat(arr(it.src.a));const ok=acc.some(a=>words(a).join(' ').toLowerCase()===user.toLowerCase());it._done=true;
  document.querySelectorAll('#ansrow button,#bank button').forEach(b=>b.disabled=true);finish(it,ok);
- $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?'נכון!':'הסדר לא מדויק. הנה המשפט וההסבר:'}</h3>${ok?'':diffHTML(user,[it.src.e],true)}<div class="row" style="margin-top:10px">${playBtn(it.src.e)}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(it.src.e)}</div></div>${it.src.n?`<p class="n" style="color:var(--teal);margin-top:6px">${fmt(it.src.n)}</p>`:''}<h3 style="margin-top:12px">פירוק המשפט</h3>${bdHTML(it.src.e)}${ok?'':`<h3 style="margin-top:12px">איך בוחרים את המבנה</h3>${hintHTML(it.t)}`}${nextBtn}</div>`}
-function speakHTML(it){const s=it.src,ind=S.mode==='indep';it._acc=[s.e].concat(arr(s.a));it._done=false;it._said=false;
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?'נכון!':'הסדר לא מדויק. הנה המשפט וההסבר:'}</h3>${ok?'':diffHTML(user,[it.src.e],true)}<div class="row" style="margin-top:10px">${playBtn(it.src.e)}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(it.src.e)}</div></div>${it.src.n?`<p class="n" style="color:var(--teal);margin-top:6px">${fmt(it.src.n)}</p>`:''}${foldBd(it.src.e,ok)}${ok?'':`<h3 style="margin-top:12px">איך בוחרים את המבנה</h3>${hintHTML(it.t)}`}${nextBtn}</div>`}
+function speakHTML(it){const s=it.src,ind=S.mode==='indep'||S.mode==='check'||!!it._m;it._acc=[s.e].concat(arr(s.a));it._done=false;it._said=false;
  return `<p class="mut">אמור את זה באנגלית בקול, ואז כתוב או הכתב:</p><div class="q">${esc(s.h)}</div>${s.c&&CTX[s.c]?`<span class="chip">${esc(CTX[s.c])}</span>`:''}
- ${ind?'<p class="mut small" style="margin-top:8px">מבחן עצמאות: בלי רמזים.</p>':`<div class="row" style="margin:10px 0 0"><button class="ghost small" data-act="hint1">רמז: איזה מבנה?</button><button class="ghost small" data-act="hint2">רמז: אותיות ראשונות</button></div><div id="hint" class="small" style="margin:6px 0"></div>`}
+ ${ind?'<p class="mut small" style="margin-top:8px">'+(S.mode==='check'?'מבחן התחנה':it._m?'בדיקת זיכרון':'מבחן עצמאות')+': בלי רמזים.</p>':`<div class="row" style="margin:10px 0 0"><button class="ghost small" data-act="hint1">רמז: איזה מבנה?</button><button class="ghost small" data-act="hint2">רמז: אותיות ראשונות</button></div><div id="hint" class="small" style="margin:6px 0"></div>`}
  <div class="row" style="align-items:flex-start;margin-top:10px;flex-wrap:nowrap"><textarea id="sp" rows="2" dir="ltr" placeholder="Type or dictate your sentence" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>${micBtn('sp')}</div>
  <p class="mut small" style="margin-top:6px">אין כאן כפתור מיקרופון? אפשר ללחוץ על המיקרופון במקלדת של הטלפון ולדבר.</p>
- <div id="err" class="small" style="color:var(--red)"></div><div class="row"><button class="btn" data-act="scheck">בדוק</button><button class="ghost" data-act="spoke" id="spk">אמרתי בקול</button></div><div id="fb"></div>`}
+ <div id="err" class="small" style="color:var(--red)"></div><div class="row"><button class="btn" data-act="scheck">בדוק</button>${ind?'<button class="ghost" data-act="spoke" id="spk">אמרתי בקול</button>':'<button class="btn2" data-act="sprev" id="spk">אמרתי. הראה לי</button>'}</div><div id="fb"></div>`}
 function markSpoken(it){if(it&&!it._said){it._said=true;addSpoken()}}
 async function scheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp');const val=(f.value||'').trim();if(!val){$('#err').textContent='כתוב או הכתב משפט קודם.';return}$('#err').textContent='';
  if(MICUSED)markSpoken(it);const ok=it._acc.some(a=>same(a,val));it._done=true;f.disabled=true;finish(it,ok);
@@ -13588,7 +13858,7 @@ async function scheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp'
  h+=`<p class="mut small" style="margin-top:10px">${ok?'ככה זה נשמע בדיבור:':'משפט נכון לדוגמה:'}</p><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(s.e)}</div></div>`;
  if(arr(s.a).length)h+=`<p class="mut small">גם נכון: <bdi dir="ltr">${arr(s.a).map(esc).join(' / ')}</bdi></p>`;
  if(s.n)h+=`<p style="color:var(--teal)">${fmt(s.n)}</p>`;
- h+=`<h3 style="margin-top:12px">פירוק המשפט</h3>${bdHTML(s.e)}`;
+ h+=foldBd(s.e,ok);
  if(!ok){h+=`<h3 style="margin-top:12px">איך בוחרים את המבנה</h3>${hintHTML(it.t)}<div id="aibox"><p class="mut small needai">המאמן כותב לך הסבר אישי על המשפט שלך…</p><p class="mut small noai">כשמאמן ה־AI פעיל (מפתח API במסך ההתקדמות וחיבור לאינטרנט), יופיע כאן הסבר אישי מפורט על המשפט שכתבת.</p></div>`;if(canSelf)h+=`<button class="ghost small noai" data-act="selfok" style="margin-top:8px">אני בטוח שגם המשפט שלי נכון (סמן כנכון)</button>`}
  h+=`<button class="btn2 wide" style="margin-top:12px" data-act="spoke1">אמרתי את המשפט הנכון בקול</button>${nextBtn}</div>`;
  $('#fb').innerHTML=h;
@@ -13598,13 +13868,29 @@ function shadowHTML(it){const s=it.src;return `<p class="mut">הקשב, וחזו
  <div class="row"><button class="btn" data-say="${esc(s.e)}">השמע</button><button class="btn2" data-act="slow" data-s="${esc(s.e)}">לאט</button></div>
  <div class="q ltr" style="margin-top:14px">${esc(s.e)}</div>${bdHTML(s.e)}<button class="btn wide" style="margin-top:12px" data-act="shdone">חזרתי בקול, הבא</button>`}
 function next(){clearTimer();if(!S)return;S.i++;renderSession()}
-function summary(){clearTimer();const pct=S.done?Math.round(100*S.ok/S.done):0;let extra='';if(!S._fin){S._fin=1;gameSession(S)}
+function summary(){clearTimer();if(GUIDED.has(S.mode)){guidedSummary();return}const pct=S.done?Math.round(100*S.ok/S.done):0;let extra='';if(!S._fin){S._fin=1;gameSession(S)}
  if(S.mode==='indep'){const pass=S.ok>=5&&S.done>=5;if(pass&&P.tools[S.tool]&&!P.tools[S.tool].indep){const sb=starSnap();P.tools[S.tool].indep=1;addXP(XP.indep);starDiff(sb);achCheck();save()}extra=pass?'<div class="card" style="border-color:var(--teal)"><h3>עברת את מבחן העצמאות</h3><p>בנית ואמרת 5 משפטים חדשים בלי רמזים. זה הכוכב החמישי של הכלי הזה.</p></div>':'<div class="card"><h3>עוד לא 5 מתוך 5</h3><p>כדי לקבל את הכוכב החמישי צריך לבנות 5 משפטים חדשים בלי רמזים, כולם נכונים. המשפטים שטעית בהם נכנסו לחזרה המרווחת. תתאמן עוד קצת ונסה שוב.</p></div>'}
  view.innerHTML=`<section class="band"><div class="kicker">${fmt(S.title)}</div><h1>סיכום הסבב</h1><div class="ticket"><div class="tt"><div><b>${S.mode==='shadow'?'משפטים שחזרת עליהם':'תשובות נכונות'}</b><br><span class="small">${S.mode==='shadow'?'סך הכול בקול: '+P.spoken+' משפטים':'דיוק בסבב: '+pct+'%'}</span></div><span class="sc">${S.ok}/${S.done}</span></div>${S.log.length?`<div class="holes" aria-hidden="true">${S.log.map(x=>`<i class="${x?'ok':''}"></i>`).join('')}</div>`:''}</div>${extra}
  ${S.wrong.length?`<div class="card"><h3>יחזרו אליך בחזרה המרווחת</h3><p class="mut">${S.wrong.length} פריטים. הם יופיעו שוב מחר, ואחרי כל תשובה נכונה המרווח יגדל: 3 ימים, שבוע, ויותר.</p></div>`:''}
  ${(()=>{const su=S.tool&&TU[S.tool]?UM[TU[S.tool]]:curUnit();return `<div class="card"><h3>כוכבי שליטה: ${esc(su.title)}</h3>${su.tools.map(t=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${fmt(t.name)}</span>${starsHTML(t.id)}</div>`).join('')}${su.forms?`<div class="row" style="justify-content:space-between;padding:4px 0"><span>הצורה השלישית</span>${starsHTML('v3')}</div>`:''}</div>`})()}
  <div class="grid2"><button class="btn" data-act="again">עוד סבב</button><button class="btn2" data-act="go" data-h="home">לבית</button></div></section>`;topBar();window.scrollTo(0,0)}
-
+/* the end of a guided session: what was learned, what stays in memory, and one button to the next stop */
+function guidedSummary(){if(!S._fin){S._r=finishGuided();gameSession(S);S._won=CEL.splice(0);S._fin=1}const r=S._r,u=curUnit(),t=S.tool&&TM[S.tool];const pct=S.done?Math.round(100*S.ok/S.done):0;
+ const head={lesson:['השיעור הושלם',t?LES[S.n][0]+': '+t.name:''],check:r.pass?['עברת את מבחן התחנה',t.name]:['עוד לא, וזה בסדר',t?t.name:''],warm:['החימום הושלם','מה שחזר היום נשמר חזק יותר'],talk:['סיימת לדבר',P.daily.spoken+' משפטים בקול היום']}[r.k];
+ let b='';
+ if(r.k==='lesson'){const c=lesCount(S.tool);b=`<div class="card"><h3>${c>=4?'סיימת את ארבעת השיעורים':'שיעור '+c+' מתוך 4'}</h3>${dotsHTML(S.tool)}<p class="mut" style="margin:8px 0 0">${c>=4?'נשאר מבחן התחנה: 8 משפטים חדשים, בלי רמזים.':'השיעור הבא: '+LES[[0,1,2,3].find(i=>!lesDone(S.tool,i))][1]+'.'}</p>${c<4&&pct>=90&&!passed(S.tool)?`<button class="ghost small" style="margin-top:10px" data-act="lesson" data-tool="${S.tool}" data-n="4">ידעת כמעט הכול. לדלג ישר למבחן</button>`:''}</div>`}
+ if(r.k==='check')b=r.pass?`<div class="card" style="border-color:var(--teal)"><h3>הכלי עובר לזיכרון</h3><p style="margin:0">${r.again?'עברת גם הפעם.':'מחר הוא יחזור ב״חימום״, בשלוש שאלות. אחר כך אחרי 3 ימים, שבוע, 16 ימים ו־35 ימים. מה שנשאר גם אחרי 16 ימים הוא שליטה.'}</p></div>`:`<div class="card"><h3>צריך ${r.need} מתוך ${S.done}</h3><p style="margin:0">הטעויות נכנסו לחזרה של מחר. כדאי לעבור שוב על השיעור ״להבחין״ או ״לדבר״, ואז לנסות שוב. המשפטים במבחן מתחלפים בכל פעם.</p></div>`;
+ if(r.k==='warm'&&r.mem.length)b=`<div class="card"><h3>בדיקות זיכרון</h3>${r.mem.map(m=>`<div class="memr"><span class="mk ${m.p?m.info.k:'miss'}">${m.p?m.info.t:'מתרעננים'}</span><span style="flex:1"><b>${fmt(TM[m.id].name)}</b><br><span class="mut small">${m.p?m.info.d:'יחזור מחר, עד שיישב'}</span></span></div>`).join('')}</div>`;
+ /* what was earned is listed here, quietly, and not on top of the lesson */
+ const won=arr(S._won);const more=r.k==='lesson'?nextLesson(UM[TU[S.tool]]):null;
+ const nx=todayStops(u).find(x=>!x.done);const again=r.k==='check'&&!r.pass;
+ const btn=again?`<button class="btn wide" data-act="lesson" data-tool="${S.tool}" data-n="2">לחזור על ״להבחין״</button><button class="btn2 wide" style="margin-top:8px" data-act="lesson" data-tool="${S.tool}" data-n="4">לנסות את המבחן שוב</button>`
+  :nx?`<button class="btn cta" data-act="${nx.st&&nx.st.k!=='lesson'?'go':'stop'}" data-k="${nx.k}" data-h="${nx.st?nx.st.h||'':''}"><span><small>${nx.k==='learn'?(nx.st.s||''):'התחנה הבאה להיום · '+nx.m+' דקות'}</small><b>${fmt(nx.t)}</b></span>${uIcon('go')}</button>`
+  :`<button class="btn wide" data-act="go" data-h="home">סיימת להיום. לבית</button>${(()=>{const s=nextStop(u);return s&&s.k==='lesson'?`<button class="btn2 wide" style="margin-top:8px" data-act="lesson" data-tool="${s.tool}" data-n="${s.n}">יש לי עוד כוח. לשיעור הבא</button>`:''})()}`;
+ view.innerHTML=`<section class="band"><div class="kicker">${fmt(head[1])}</div><h1>${head[0]}</h1><div class="ticket"><div class="tt"><div><b>תשובות נכונות</b><br><span class="small">דיוק בסבב: ${pct}%</span></div><span class="sc">${S.ok}/${S.done}</span></div>${S.log.length?`<div class="holes" aria-hidden="true">${S.log.map(x=>`<i class="${x?'ok':''}"></i>`).join('')}</div>`:''}</div>${b}
+ ${S.wrong.length&&r.k!=='check'?`<p class="mut small">${new Set(S.wrong).size===1?'פריט אחד שטעית בו יחזור':new Set(S.wrong).size+' פריטים שטעית בהם יחזרו'} מחר בחימום.</p>`:''}
+ ${btn}${more&&nx&&nx.k!=='learn'?`<button class="btn2 wide" style="margin-top:8px" data-act="lesson" data-tool="${more.tool}" data-n="${more.n}">להמשיך ישר ל${more.n===4?'מבחן התחנה':'שיעור הבא'}</button>`:''}${nx||again?'<button class="ghost wide" style="margin-top:8px" data-act="go" data-h="home">לבית</button>':''}
+ ${won.length?`<div class="won"><h3>הרווחת</h3>${won.map(o=>`<div class="memr"><span class="wi">${achIcon(o.k==='star'?'star':o.k==='freeze'?'snow':o.k==='quest'?'target':'trophy')}</span><span style="flex:1"><b>${esc(o.t)}</b>${o.d&&o.k!=='level'?`<br><span class="mut small">${esc(o.d)}</span>`:''}</span></div>`).join('')}</div>`:''}</section>`;topBar();window.scrollTo(0,0)}
 
 /* ---- lab.js ---- */
 /* ---------- extra game types inside practice sessions ----------
@@ -13633,7 +13919,7 @@ function mkX(key){const p=String(key).split(':'),ty=p[0];
  if(ty==='trans'){const x=transTask(key);if(!x)return null;return {type:'trans',key,t:ENG_TOOL(x.target)||ENG_TOOL(x.st)||'trans',src:x}}
  if(ty==='real'&&window.REAL[+p[1]])return {type:'real',key,t:'real',src:window.REAL[+p[1]]};
  if(ty==='word'&&window.WORDS[+p[1]])return {type:'word',key,t:'word',src:window.WORDS[+p[1]]};
- return null}
+ return mkL(p,key)}
 const hashS=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)};
 /* question, options ([value, label] or text) and right value of the new multiple-choice types */
 function mcqX(it){const s=it.src;
@@ -13644,11 +13930,13 @@ function mcqX(it){const s=it.src;
  if(it.type==='real')return {q:`<p class="mut">${esc(s.c)}</p><div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div><p class="mut" style="margin-top:10px">מה הוא באמת התכוון?</p>`,opts:s.o,ans:s.o[0],ltr:false};
  if(it.type==='word'){const W=window.WORDS,en=hashS(it.key+(S?S.i:''))%2===0;const same=W.filter(x=>x!==s&&x.g===s.g),other=W.filter(x=>x!==s);const r=seeded(it.key+'x');const o=[s];let g=0;while(o.length<3&&g++<50){const src=o.length===1&&same.length?same:other;const x=src[Math.floor(r()*src.length)];if(!o.includes(x))o.push(x)}
   return en?{q:`<div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div><p class="mut">מה המילה אומרת?</p>`,opts:o.map(x=>x.h),ans:s.h,ltr:false}:{q:`<p class="mut">איך אומרים באנגלית?</p><div class="q">${esc(s.h)}</div>`,opts:o.map(x=>x.e),ans:s.e,ltr:true}}
+ if(it.type==='pick'){const o=s.o.map(k=>[k,window.PICKL[k].n]);return {q:`<p class="mut">רצית להגיד:</p><div class="q">${esc(s.h)}</div><p class="mut">לפני האנגלית: מה המשפט הזה אומר?</p>`,opts:o,ans:s.o[0],ltr:false}}
  return null}
 function fbX(it){const s=it.src;
  if(it.type==='time'){const c=toolTime(TM[it.t]);return `<p><b>${esc(TL[c])}</b></p><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1">${esc(s.e)}</div></div><p class="mut small">${esc(s.h)}</p><p>${fmt(TM[it.t].name+': '+TM[it.t].goal)}</p>${bdHTML(s.e)}`}
  if(it.type==='chunk'){const t=TM[it.t];const ex=t.examples.find(e=>bd(e.e).some(([k])=>k===s.e));return `<div class="row">${playBtn(s.e.replace(/…/g,''))}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(s.e)}</div></div><p>${esc(s.h)}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}${ex?`<p class="mut small">בתוך משפט:</p><div class="row">${playBtn(ex.e)}<div class="ltr" style="flex:1">${esc(ex.e)}</div></div><p class="mut small">${esc(ex.h)}</p>`:''}`}
  if(it.type==='real')return `<p>${fmt(s.y)}</p>`;
+ if(it.type==='pick')return pickFb(s);
  if(it.type==='word')return `<div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:18px">${esc(s.e)}</div></div><p>${esc(s.h)}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}`;
  return ''}
 function dictHTML(it){const s=it.src;it._done=false;setTimeout(()=>{if(S&&S.items[S.i]===it)say(s.e)},350);
@@ -13683,7 +13971,7 @@ function vCompass(){if(CMP.st==='ppc'&&!DURV.includes(CMP.vi))CMP.vi=0;const r=c
  <h3 style="margin-top:20px">מה אתה רוצה להגיד?</h3>${chips('st',ESTR_ORDER.map(k=>[k,ESTR[k].n]))}
  <h3 style="margin-top:14px">איך?</h3>${chips('f',[['+','חיוב'],['-','שלילה'],['?','שאלה']])}
  <h3 style="margin-top:14px">מי?</h3>${chips('si',ESUBJ.map((s,i)=>[i,s.w]))}
- <h3 style="margin-top:14px">איזה פועל?</h3>${chips('vi',EVERB.map((v,i)=>[i,v.b+' · '+v.h]).filter(([i])=>CMP.st!=='ppc'||DURV.includes(i)))}
+ <h3 style="margin-top:14px">${isBeSt(CMP.st)?'מה אומרים עליו?':'איזה פועל?'}</h3>${chips('vi',(isBeSt(CMP.st)?EBE.map((v,i)=>[i,v.r+' · '+v.h]):EVERB.map((v,i)=>[i,v.b+' · '+v.h])).filter(([i])=>CMP.st!=='ppc'||DURV.includes(i)))}
  <div class="card"><h2>למה ככה?</h2><div class="formula">${esc(E.s)}</div><p>${fmt(r.rule)}</p>${bdHTML(r.text)}
  ${u?`<p style="margin:14px 0 0"><a href="#unit-${u.id}">היחידה שמלמדת את זה: ${esc(u.title)}</a></p>`:'<p class="mut small">היחידה שמלמדת את זה עוד בבנייה.</p>'}
  ${tl?`<button class="btn2 wide" style="margin-top:12px" data-act="start" data-mode="trans" data-tool="${tl}" data-title="מכונת ההמרה">תרגל את המבנה הזה במכונת ההמרה</button>`:''}</div></section>`}
@@ -13839,69 +14127,446 @@ function vLadder(){const L=window.LADDER,n=L.filter(r=>P.ladder[r.id]).length;
 let LDF=0;
 function ldSave(id){const n=($('#ldn')&&$('#ldn').value||'').trim().slice(0,300);P.ladder[id]={t:Date.now(),f:LDF||3,n};LD=null;LDF=0;addXP(150);markDay();gameAct('ladder');render();celebrate({k:'quest',t:'עלית שלב בסולם',d:'+150 נקודות. כל שלב כזה שווה יותר מעשרות תרגילים.'})}
 
+/* ---- wagons.js ---- */
+/* ---------- the guided builder: a sentence, wagon by wagon ----------
+   wagonsOf(sentence) cuts an example into wagons. A wagon where a Hebrew speaker really has to decide (which form of be,
+   do or does, work or works, the -ing, the past form…) gets two wrong options that are typical mistakes, and a reason for
+   each one. Every other wagon is coupled by itself. The sentence is read from left to right with a small set of rules:
+   who does it, the helper that comes before or after, and the form of the verb that the helper asks for. */
+const WBASE=new Set(('work live like love want need eat drink go come see watch play read write speak talk call text meet buy sell pay cost make cook bake clean wash open close start finish stop help teach learn study know think feel look listen hear sleep wake get give take bring send show tell ask answer use try wait walk run drive ride fly travel stay visit leave arrive move rent park turn check fix break build design plan join invite celebrate sing dance paint draw swim train exercise rest relax enjoy hate prefer remember forget understand believe hope wish mean matter happen seem sound smell taste belong keep lose find win save spend borrow lend charge print copy sign fill order share post download upload update install test launch present hire quit retire apply promise agree refuse offer decide choose change grow rise fall rain snow wear put set sit stand say cry laugh smile worry miss hurt let have do explain complain book cancel reserve carry hold throw catch cut add mix serve treat touch follow lead manage support suggest recommend require accept reject discuss argue improve practice repeat translate pronounce spell count measure weigh fit suit depend include contain offer own rain close hurry care recycle jog hike camp surf act perform record film edit publish explore discover imagine create develop solve handle deliver pick drop push pull lock knock ring shout whisper breathe cough sneeze die kill bite bark bloom shine burn freeze melt boil fry cater vote attend graduate enroll skip pass fail review prepare organize pack unpack land board declare approve guess notice realize recognize admit deny apologize thank greet hug kiss marry date argue fight yell blame trust doubt respect admire support bother annoy surprise scare shock impress inspire motivate encourage mind wonder allow remind expect invite book happen crash').split(' '));
+V3.verbs.forEach(v=>WBASE.add(v.b));Object.values(PS).forEach(b=>WBASE.add(b));
+const WS={};WBASE.forEach(b=>{WS[s3(b)]=b});
+const WPRON={i:'i',you:'you',we:'pl',they:'pl',he:'he3',she:'he3',it:'he3'};
+const WADV=new Set(['always','usually','often','sometimes','never','really','just','already','still','also','ever','rarely','probably','finally','not','only','almost']);
+const WOBJ=new Set(['me','you','him','her','it','us','them','everyone']),WTO=new Set(['want','ask','tell','need','allow','teach','remind','invite','expect','advise']),WBARE=new Set(['let','make','help']);
+const WNAME=new Set('if when as look maybe yes no sorry then first but and so or because although even though however after before while since until unless by in on at to for from with without please thanks well let let\'s don\'t not only never rarely why what where who how which shall given according imagine take speaking one two three some any there here now today just also really actually'.split(' '));
+const WDET=new Set(['my','your','his','her','our','their','the','this','that','these','those','a','an','every','some','two','three','all']);
+const WBE={am:'i',is:'he3',are:'pl'};
+const WCB={"i'm":['I','am'],"you're":['you','are'],"we're":['we','are'],"they're":['they','are'],"he's":['he','is'],"she's":['she','is'],"it's":['it','is'],"that's":['that','is'],"there's":['there','is']};
+const WQ=['What','Where','When','Why','How','Who'];
+const WMOD={can:['am','do'],could:['can to','did'],should:['am','have'],will:['am','do'],would:['will','did'],must:['must to','am'],may:['am','do'],might:['am','will']};
+const WNEG={"don't":["doesn't","not"],"doesn't":["don't","isn't"],"didn't":["don't","wasn't"],"can't":["don't can","not can"],"couldn't":["didn't could","can't"],"won't":["don't will","not will"],"shouldn't":["don't should","should to not"],"isn't":["aren't","doesn't"],"aren't":["isn't","don't"],"wasn't":["weren't","didn't"],"weren't":["wasn't","didn't"],"haven't":["hasn't","don't"],"hasn't":["haven't","doesn't"],"wouldn't":["don't would","won't"],"mustn't":["don't must","must to not"]};
+const lc=w=>String(w).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9'’-]+/g,'');
+const tailP=w=>(String(w).match(/[.,!?;:…]+$/)||[''])[0];
+const capLike=(w,o)=>/^[A-Z]/.test(w)&&!/^I\b|^I'/.test(w)?o.charAt(0).toUpperCase()+o.slice(1):o;
+/* a decision: the right text, its kind (for the color and the label) and the wrong options with their reasons */
+const dec=(w,k,l,o)=>({w,k,l,o});
+function verbForm(w,L,i,ctx){/* ctx: what the helper before asks for */
+ const x=lc(w);
+ if(ctx.need==='base'){if(!WBASE.has(x))return null;const st=s3(x);return dec(w,'v','הפועל',[[st,`ה־s (או העבר) כבר נמצאת בקרון שלפני: ${ctx.by}. אחריו הפועל חוזר לצורה שבמילון: ${x}.`],ctx.mod?['to '+x,`אחרי ${ctx.by} הפועל בא מיד, בלי to: ${ctx.by} ${x}.`]:[ing(x),`ing בא רק אחרי am, is או are. אחרי ${ctx.by} הפועל כמו במילון: ${x}.`]])}
+ if(ctx.need==='ing'){if(!/ing$/.test(x)||NOTING.has(x))return null;const b=[...WBASE].find(v=>ing(v)===x);if(!b)return null;return dec(w,'ing','הפועל, בתהליך',[[b,`הקרון ${ctx.by} אומר ״באמצע״, ולכן הפועל צריך ing: ${x}.`],[s3(b),`ה־s לא באה אחרי ${ctx.by}. מה שמראה תהליך הוא ing: ${x}.`]])}
+ if(ctx.need==='v3'){if(!isV3(x))return null;const b=PP[x]||([...WBASE].find(v=>v+'ed'===x||v+'d'===x||(/y$/.test(v)&&v.slice(0,-1)+'ied'===x)));if(!b||b===x)return null;const p=Object.keys(PS).find(k=>PS[k]===b&&k!==x);return dec(w,'v3','הצורה השלישית',[[b,`אחרי ${ctx.by} בא הפועל בצורה השלישית, לא כמו במילון: ${x}.`],p?[p,`${p} היא צורת העבר, והיא באה לבד. אחרי ${ctx.by} צריך את הצורה השלישית: ${x}.`]:[ing(b),`ing צריך be לפניו. אחרי ${ctx.by} באה הצורה השלישית: ${x}.`]])}
+ return null}
+function mainVerb(w,subj,who,irr){const x=lc(w),he=who==='he3';
+ const beF=who==='i'?'am':he?'is':'are';
+ if(PS[x]&&!WBASE.has(x)||(/ed$/.test(x)&&!ADJ.has(x)&&!NOTED.has(x)&&!WBASE.has(x))){const b=PS[x]||[...WBASE].find(v=>v+'ed'===x||v+'d'===x||(/y$/.test(v)&&v.slice(0,-1)+'ied'===x)||(v+v.slice(-1)+'ed'===x));if(!b)return null;
+  if(irr)return dec(w,'v2','הפועל, בדמיון',[[he?s3(b):b,`${he?s3(b):b} מתאים לדבר אמיתי. כאן מדמיינים, ובאנגלית דמיון מסמנים בצורת העבר: ${x}.`],['would '+b,`would בא רק בחלק של התוצאה. אחרי if ואחרי wish הפועל בצורת העבר: ${x}.`]]);
+  return dec(w,'v2','הפועל, בעבר',[[he?s3(b):b,`${he?s3(b):b} היא צורת ההווה. זה כבר קרה, ולכן הפועל בצורת העבר: ${x}.`],['was '+b,`was לא בא לפני פועל רגיל. העבר נמצא בפועל עצמו: ${x}.`]])}
+ if(he&&WS[x]){const b=WS[x];if(b==='have')return dec(w,'v','הפועל',[['have',`עם ${subj} הפועל have הופך ל־has.`],['is have',`have הוא פועל בפני עצמו, ולכן is מיותר: ${subj} has.`]]);return dec(w,'v','הפועל',[[b,`עם he, she, it (או אדם אחד, או דבר אחד) הפועל מקבל s: ${x}.`],['is '+b,`is לא בא לפני פועל רגיל. מה שמסמן ״היא״ או ״הוא״ הוא ה־s: ${x}.`]])}
+ if(!he&&WBASE.has(x))return dec(w,'v','הפועל',[[s3(x),`s באה רק עם he, she, it. עם ${subj} הפועל נשאר כמו במילון: ${x}.`],[beF+' '+x,`${beF} לא בא לפני פועל רגיל. ״${subj} ${beF}״ מתאים רק לתיאור, למקום או למקצוע.`]]);
+ return null}
+function wagonsOf(sent){const W=String(sent).split(/\s+/).filter(Boolean),L=W.map(lc),out=[];const IRR=/\b(would|wouldn't|wish|could)\b|'d\b/i.test(sent)&&/\b(if|wish)\b/i.test(sent)&&!/'d have|would have|had [a-z]+(ed|en|wn|t)\b.*(would|could)/i.test(sent);let irr=false,lastV='';let ctx={need:'subj',by:''},subj='',who='',rest=[];
+ const flush=()=>{if(rest.length){out.push({w:rest.join(' '),k:'rest',l:''});rest=[]}};
+ const push=d=>{flush();const p=tailP(d.w);if(p&&d.w.length>p.length){d.p=p;d.w=d.w.slice(0,-p.length)}d.o=d.o.map(([a,y])=>[capLike(d.w,a),y]);out.push(d)};
+ const isV=j=>L[j]&&(BEW.test(L[j])&&!WCB[L[j]]||WS[L[j]]||PS[L[j]]&&!WBASE.has(L[j])||/^(do|does|did|don't|doesn't|didn't|can|can't|could|couldn't|will|won't|should|shouldn't|must|mustn't|might|may|would|wouldn't|has|have|had|hasn't|haven't)$/.test(L[j])||/ed$/.test(L[j])&&[...WBASE].some(v=>v+'ed'===L[j]||v+'d'===L[j])||WBASE.has(L[j])&&/s$|^(kids|people|children|parents)$/.test(L[j-1]));
+ /* who does it: a pronoun, a name, or my / the + one or two words. Returns the number of words, or 0. ask = right after a helper that jumped ahead */
+ const isSubj=(i,ask)=>{const x=L[i];if(!x)return 0;if(/[.,!;:]$/.test(W[i])&&!ask)return 0;
+  if(WPRON[x])return 1;
+  const start=i===0||/[.?!]$/.test(W[i-1]||'');
+  if(/^[A-Z]/.test(W[i])&&!WDET.has(x)&&!WCB[x]&&!/^I\b/.test(W[i])&&!/'/.test(x)&&!WNAME.has(x)){if(/^[A-Z]/.test(W[i+1]||'')&&isV(i+2)&&!/[.,!?]$/.test(W[i+1]))return 2;if(isV(i+1)||!start||ask)return isV(i+1)||ask?1:0;return 0}
+  if(start&&isV(i+1)&&/^(everybody|everyone|nobody|someone|water|english)$/.test(x))return 1;
+  if(WDET.has(x)){if(/^(this|that)$/.test(x)){if(/^(a|an|the|your|my)$/.test(L[i+1]||''))return isV(i+1)||ask?1:0;if(isV(i+1)||/^(what|who|where|when|why|how|for|in|on|at)$/.test(L[i+1]||''))return 1;if(ask&&WBASE.has(L[i+1])&&!WBASE.has(L[i+2]))return 1}
+   for(const n of [2,3])if(isV(i+n)&&!/[,.?!]$/.test(W[i+n-1])&&!W.slice(i,i+n-1).some(z=>/[,.?!]$/.test(z)))return n;if(ask){for(const n of [2,3])if(WBASE.has(L[i+n])&&!WDET.has(L[i+n-1]))return n;return Math.min(2,W.length-i)}}
+  return 0};
+ const whoOf=(i,n)=>n===1&&WPRON[L[i]]?WPRON[L[i]]:/^(are|were|have|don't|aren't|weren't|haven't)$/.test(L[i+n]||'')?'pl':/^(is|was|has|doesn't|isn't|wasn't|hasn't)$/.test(L[i+n]||'')?'he3':n===1?'he3':/^(these|those|two|three|all)$/.test(L[i])||(/s$/.test(L[i+n-1])&&!/(ss|us|is)$/.test(L[i+n-1]))||/^(kids|people|children|parents|men|women)$/.test(L[i+n-1])?'pl':'he3';
+ for(let i=0;i<W.length;i++){const w=W[i],x=L[i],nx=L[i+1]||'',end=/[.?!;]$/.test(w);
+  const done=()=>{if(end||/,$/.test(w)){if(end){ctx={need:'subj',by:''};subj='';who=''}}};
+  /* there is, there are */
+  if(x==='there'&&/^(is|are|was|were)$/.test(nx)){const pl=nx==='are'||nx==='were',past=/^w/.test(nx);push(dec(w+' '+W[i+1],'be','יש',pl?[[w+' '+(past?'was':'is'),`אחריו בא יותר מדבר אחד, ולכן ${nx}.`],[past?'they were':'it is','״יש״ שמציג דבר חדש במקום מסוים הוא there, לא it או they.']]:[[w+' '+(past?'were':'are'),`אחריו בא דבר אחד, ולכן ${nx}.`],['it '+nx,'it מדבר על דבר שכבר הוזכר. ״יש״ שמציג דבר חדש הוא there.']]));ctx={need:'',by:''};i++;done();continue}
+  if(x==="there's"){push(dec(w,'be','יש',[["it's","it's אומר ״זה…״. ״יש״ שמציג דבר חדש הוא there's."],['have','have מתאים רק כשיש מי שמחזיק: I have, she has. כאן אף אחד לא מחזיק, הדבר פשוט נמצא.']]));ctx={need:'',by:''};done();continue}
+  /* a question word at the start, or a helper that jumped ahead */
+  if(ctx.need==='subj'&&!subj){
+   if(x==='which'&&/[?]/.test(sent)){rest.push(w);ctx={need:'subj',by:'q'};continue}
+   if(WQ.map(q=>q.toLowerCase()).includes(x)&&(i===0||/[.?!,]$/.test(W[i-1]))&&/[?]/.test(W.slice(i).join(' ').replace(/[.!].*$/,''))&&nx&&!/[,]$/.test(w)){const how=x==='how'&&/^(much|many|long|often|old|far|big|late|early)$/.test(nx);if(how&&/^(much|many)$/.test(nx)){const ot=nx==='much'?'many':'much';push(dec(w+' '+W[i+1],'q','מילת השאלה',[[w+' '+ot,nx==='many'?'הדבר ששואלים עליו נספר אחד־אחד, ולכן many.':'הדבר ששואלים עליו לא נספר אחד־אחד, ולכן much.'],['What '+nx,'״כמה״ מתחיל תמיד ב־How.']]));i++;ctx={need:'subj',by:'q'};continue}
+    if(how){rest.push(w,W[i+1]);i++;ctx={need:'subj',by:'q'};continue}
+    const QH={what:'מה',where:'איפה, או לאן',when:'מתי',why:'למה',how:'איך',who:'מי'};const ds=WQ.filter(q=>q.toLowerCase()!==x);const a=ds[(W.length+x.length)%ds.length],c=ds[(W.length+x.length+2)%ds.length];push(dec(w,'q','מילת השאלה',[[a,`${a} הוא ״${QH[a.toLowerCase()]}״. כאן שואלים ״${QH[x]}״, ולכן ${capLike('A',x)}.`],[c,`${c} הוא ״${QH[c.toLowerCase()]}״. כאן שואלים ״${QH[x]}״, ולכן ${capLike('A',x)}.`]]));
+    /* Who lives here? the question word is the one who does it */
+    if(!/^(do|does|did|is|are|am|was|were|has|have|had)$/.test(nx)&&(WS[nx]||PS[nx]&&!WBASE.has(nx)||/ed$/.test(nx))){subj=w;who='he3'}ctx={need:'subj',by:'q'};continue}
+   const q=/[?]/.test(W.slice(i).join(' '));
+   if(WNEG[x]&&q&&(i===0||ctx.by==='q')){const n=isSubj(i+1,true);if(n){rest.push(w);flush();const sw=W.slice(i+1,i+1+n).join(' ');out.push({w:sw,k:'subj',l:'מי'});subj=sw;who=whoOf(i+1,n);i+=n;ctx=/^(isn't|aren't|wasn't|weren't)$/.test(x)?{need:'ing?',by:x}:{need:'base',by:x,mod:!/^(don't|doesn't|didn't)$/.test(x)};continue}}
+   if(/^(do|does|did|am|is|are|was|were|have|has|can|could|should|will|would|shall)$/.test(x)&&q&&(i===0||ctx.by==='q'||/,$/.test(W[i-1]||'')||/[.?!]$/.test(W[i-1]||''))){const n=isSubj(i+1,true);if(n){const wh=whoOf(i+1,n),sw=W.slice(i+1,i+1+n).join(' '),he=wh==='he3',be=wh==='i'?'am':he?'is':'are';
+     if(x==='do'||x==='does')push(dec(w,'do','הקרון של השאלה',[[x==='do'?'does':'do',x==='do'?`does בא רק עם he, she, it. עם ${sw} אומרים do.`:`עם ${sw} אומרים does, כי זה he, she או it.`],[be,`${be} פותח שאלה על תיאור, מקום או מקצוע. כאן יש פועל רגיל, ולכן ${x}.`]]));
+     else if(x==='did')push(dec(w,'do','הקרון של השאלה',[[he?'does':'do',`${he?'does':'do'} שואל על הווה. השאלה כאן על משהו שכבר קרה, ולכן did.`],[he||wh==='i'?'was':'were','was ו־were שואלים על תיאור או על מקום. כאן יש פועל רגיל, ולכן did.']]));
+     else if(/^(am|is|are)$/.test(x))push(dec(w,'be','הקרון של השאלה',[[he?'are':'is',`עם ${sw} אומרים ${x}.`],[he?'does':'do',`${he?'does':'do'} בא לפני פועל רגיל. כאן ${/ing[.?!]?$/.test(W.slice(i+1+n).find(z=>/ing/.test(z))||'')?'הפועל עם ing, והוא צריך':'אין פועל רגיל, יש תיאור או מקום, ולכן'} ${x}.`]]));
+     else if(/^(was|were)$/.test(x))push(dec(w,'be','הקרון של השאלה',[[x==='was'?'were':'was',`עם ${sw} אומרים ${x}.`],['did','did בא לפני פועל רגיל. כאן שואלים על תיאור או על מקום, ולכן '+x+'.']]));
+     else if(/^(have|has)$/.test(x)){if(isV3(L[i+1+n])||/^(ever|been|you|already|just)$/.test(L[i+1+n]||''))push(dec(w,'have','הקרון של השאלה',[[x==='have'?'has':'have',`עם ${sw} אומרים ${x}.`],['did','did שואל על רגע מסוים בעבר. כאן שואלים על ״עד עכשיו״, ולכן '+x+'.']]));else rest.push(w)}
+     else{const alt=WMOD[x]||['do','am'];push(dec(w,'have','הקרון של השאלה',[['do '+sw+' '+x,`${x} הוא קרון שקופץ לבד. do מיותר.`],[be,`${be} מתאים לתיאור או למקום. כאן צריך ${x}.`]]));}
+     flush();out.push({w:sw,k:'subj',l:'מי'});subj=sw;who=wh;i+=n;
+     const M=/^(can|could|should|will|would|shall)$/.test(x);ctx=x==='do'||x==='does'||x==='did'||M?{need:'base',by:capLike('A',x),mod:M}:/^(have|has)$/.test(x)?{need:'v3',by:capLike('A',x)}:{need:'ing?',by:x};if(/[.?!;]$/.test(W[i]))ctx={need:'subj',by:''},subj='';continue}}
+   /* a contraction: I'm, she's, I've, I'll, I'd */
+   if(WCB[x]&&x!=="there's"){const [s,b]=WCB[x];const pf=/'s$/.test(x)&&(nx==='been'||WADV.has(nx)&&isV3(L[i+2])&&nx!=='not'||/^(he|she)'s$/.test(x)&&isV3(nx)&&!WBASE.has(nx));if(pf){push(dec(w,'have','מי + has',[[s,`בלי has השומע חושב על רגע מסוים בעבר. ה־'s כאן היא has, והיא אומרת ״עד עכשיו״.`],[s+' have',`עם ${s} אומרים has, ובקיצור ${x}.`]]));subj=s;who='he3';ctx={need:'v3',by:x};done();continue}
+     {const wr=s==='I'?"I is":s+' '+(b==='is'?'are':'is');push(dec(w,'be','מי + be',[[s,`בלי ${b} המשפט חסר. בעברית אין כאן מילה, ובאנגלית היא חובה: ${x.replace(/^i/,'I')}.`],[wr,`עם ${s} אומרים ${b}, ולכן ${x.replace(/^i/,'I')}.`]]));subj=s;who=WPRON[lc(s)]||'he3';ctx={need:'ing?',by:x.replace(/^i/,'I')};done();continue}}
+   {const m=x.match(/^(i|you|we|they|he|she|it)'(ve|ll|d)$/);if(m){const s=m[1]==='i'?'I':m[1],be=s==='I'?"I'm":/^(he|she|it)$/.test(s)?s+"'s":s+"'re";const k=m[2];
+     if(k==='ve'){push(dec(w,'have','מי + have',[[s,`בלי have השומע חושב על רגע מסוים בעבר. הקרון 've אומר ״עד עכשיו״.`],[be,`${be} אומר תיאור, או פעולה שקורית עכשיו. כאן צריך את have: ${x.replace(/^i/,'I')}.`]]));ctx={need:'v3',by:x.replace(/^i/,'I')}}
+     else if(k==='ll'){push(dec(w,'have','מי + will',[[s,`בלי will זה נשמע כמו הרגל קבוע. 'll מסמן את העתיד.`],[be,`${be} לא בא לפני פועל רגיל. החלטה או הבטחה לעתיד באה עם 'll.`]]));ctx={need:'base',by:x.replace(/^i/,'I'),mod:true}}
+     else{rest.push(w);ctx={need:'base',by:x.replace(/^i/,'I'),mod:true}}
+     subj=s;who=WPRON[lc(s)];done();continue}}
+   /* a subject before its verb */
+   {let n=isSubj(i);if(n&&x==='that'&&!BEW.test(nx))n=0;if(n){const sw=W.slice(i,i+n).join(' ').replace(/[,.?!]+$/,'');flush();out.push({w:W.slice(i,i+n).join(' '),k:'subj',l:'מי'});subj=/^[A-Z]/.test(sw)&&!/^I$/.test(sw)&&WDET.has(lc(sw.split(' ')[0]))?sw.charAt(0).toLowerCase()+sw.slice(1):WPRON[lc(sw)]&&sw!=='I'?sw.toLowerCase():sw;who=whoOf(i,n);i+=n-1;ctx={need:'verb',by:''};continue}}
+   if(IRR&&(x==='if'||x==='wish'))irr=true;rest.push(w);if(end)ctx={need:'subj',by:''};continue}
+  if(WADV.has(x)&&!end){rest.push(w);continue}
+  if(ctx.need==='subj'&&subj){ctx={need:'verb',by:''}}
+  if(ctx.need==='verb'){const he=who==='he3',be=who==='i'?'am':he?'is':'are';
+   if(/^(am|is|are)$/.test(x)){push(dec(w,'be','be',[[who==='i'?'is':he?'are':'is',`עם ${subj} אומרים ${x}.`],['(בלי מילה)',`בעברית אין כאן מילה, אבל באנגלית ${x} הוא חובה.`]]));ctx={need:'ing?',by:x};done();continue}
+   if(/^(was|were)$/.test(x)&&irr){irr=false;push(dec(w,'be','be, בדמיון',[[be,`${be} מתאים לדבר אמיתי. כאן מדמיינים, ולכן ${x}.`],['would be',`would בא רק בחלק של התוצאה. אחרי if ואחרי wish אומרים ${x}.`]]));ctx={need:'ing?',by:x};done();continue}
+   if(/^(was|were)$/.test(x)){push(dec(w,'be','be, בעבר',[[x==='was'?'were':'was',`עם ${subj} אומרים ${x}.`],[be,`${be} אומר הווה. כאן מדובר על משהו שהיה, ולכן ${x}.`]]));ctx={need:'ing?',by:x};done();continue}
+   if(irr&&x==="weren't"){irr=false;push(dec(w,'be','be, בדמיון',[["isn't","isn't מתאים לדבר אמיתי. כאן מדמיינים, ולכן weren't."],["didn't","didn't בא לפני פועל רגיל. כאן יש תיאור, ולכן weren't."]]));ctx={need:'ing?',by:x};done();continue}
+   /* had + the third form: before another moment in the past, or an if about the past */
+   if(x==='had'&&isV3(nx)&&!WBASE.has(nx)||x==='had'&&(nx==='been'||WADV.has(nx)&&isV3(L[i+2]))){const c=/\b(if|wish)$/i.test(W.slice(0,i-1).join(' '))||irr;push(dec(w,'have','הקרון had',c?[['would have',`would have בא רק בחלק של התוצאה. אחרי if ואחרי wish אומרים had, ואחריו הצורה השלישית.`],['have','have מגיע עד עכשיו. כאן מדמיינים עבר אחר, ולכן had.']]:[[he?'has':'have',`${he?'has':'have'} מגיע עד עכשיו. כאן זה קרה לפני רגע אחר בעבר, ולכן had.`],[who==='pl'||who==='you'?'were':'was','was ו־were לא באים לפני הצורה השלישית של פעולה כזאת. ״כבר קודם״ הוא had.']]));irr=false;ctx={need:'v3',by:'had'};continue}
+   if(WNEG[x]){push(dec(w,/^(do|did)/.test(x)?'do':/^(is|are|was|were)/.test(x)?'be':'have','הקרון של השלילה',WNEG[x].map(o=>x==="didn't"&&o==="wasn't"&&who!=='he3'&&who!=='i'?"weren't":o).map(o=>[o,o==="doesn't"&&x==="don't"?`doesn't בא רק עם he, she, it. עם ${subj} אומרים don't.`:o==="don't"&&x==="doesn't"?`עם ${subj} אומרים doesn't, כי זה he, she או it.`:o==="isn't"&&x==="aren't"||o==="aren't"&&x==="isn't"||o==="weren't"&&x==="wasn't"||o==="wasn't"&&x==="weren't"||o==="hasn't"&&x==="haven't"||o==="haven't"&&x==="hasn't"?`עם ${subj} אומרים ${x}.`:x==="didn't"?(o==="don't"?"don't אומר שזה לא קורה באופן קבוע. כאן זה כבר עבר, ולכן didn't.":o+" שולל תיאור או מקום. לפני פועל רגיל אומרים didn't."):/^(isn't|aren't|wasn't|weren't)$/.test(o)?`${o} שולל תיאור או מקום. לפני פועל רגיל אומרים ${x}.`:/^(doesn't|don't|didn't)$/.test(o)&&/^(isn't|aren't|wasn't|weren't)$/.test(x)?`${o} בא רק לפני פועל רגיל בצורה שבמילון. כאן השלילה היא ${x}.`:/^(doesn't|don't)$/.test(o)?`${o} מדבר על הרגל. כאן מדובר על ״עד עכשיו״, ולכן ${x}.`:o==='not'?"not לא יכול לבוא לבדו לפני פועל. הוא צריך קרון שיחזיק אותו: don't.":`הקרון שולל את עצמו, בלי תוספות: ${x}.`])));
+    ctx=/^(isn't|aren't|wasn't|weren't)$/.test(x)?{need:'ing?',by:x}:/^ha(ve|s)n't$/.test(x)?{need:'v3',by:x}:{need:'base',by:x,mod:!/^(don't|doesn't|didn't)$/.test(x)};done();continue}
+   if(/^(have|has)$/.test(x)&&(isV3(nx)||WADV.has(nx)&&isV3(L[i+2]))&&nx!=='to'){push(dec(w,'have','הקרון have',[[x==='have'?'has':'have',`עם ${subj} אומרים ${x}.`],[be,`${be} אומר תיאור או פעולה של עכשיו. ״עד עכשיו״ נבנה עם ${x}.`]]));ctx={need:'v3',by:x};continue}
+   if(/^(have|has)$/.test(x)&&nx==='to'){push(dec(w+' '+W[i+1],'have','חובה',[[x==='have'?'has to':'have to',`עם ${subj} אומרים ${x} to.`],[be+' need to','הקרון '+be+' מיותר. חובה היא '+x+' to.']]));ctx={need:'base',by:x+' to'};i++;continue}
+   if(WMOD[x]){push(dec(w,'have','הקרון '+x,[[x+' to',`אחרי ${x} הפועל בא מיד, בלי to.`],[be+' '+x,`${x} הוא קרון בפני עצמו, ולכן ${be} מיותר.`]]));ctx={need:'base',by:x,mod:true};done();continue}
+   if(x==='used'&&nx==='to'){push(dec(w+' '+W[i+1],'v2','פעם, וכבר לא',[['use to','במשפט חיובי כותבים used, עם d. רק אחרי did הוא חוזר ל־use.'],[he||who==='i'?'was':'were','was לא בא לפני פועל כזה. ״פעם הייתי…״ הוא used to.']]));ctx={need:'base',by:'used to',mod:true,nos:true};i++;continue}
+   const v=mainVerb(w,subj,who,irr);if(v){irr=false;lastV=WBASE.has(x)?x:WS[x]||PS[x]||[...WBASE].find(b=>b+'ed'===x||b+'d'===x)||'';if(IRR&&lastV==='wish')irr=true;push(v);if(lastV==='wish'){ctx={need:'subj',by:''};subj='';continue}ctx={need:'',by:''};done();if(end){ctx={need:'subj',by:''};subj=''}continue}
+   rest.push(w);if(x!=='and')ctx={need:'',by:''};if(end){ctx={need:'subj',by:''};subj=''}continue}
+  if(ctx.need==='base'||ctx.need==='v3'||ctx.need==='ing?'){
+   if(x==='have'&&ctx.need==='base'&&ctx.mod&&(isV3(nx)&&nx!=='to'&&!WBASE.has(nx)||nx==='been')){push(dec(w,'have','have',[['of',`בדיבור have נשמע כמעט כמו of, אבל זה תמיד have: ${ctx.by} have.`],['has',`אחרי ${ctx.by} המילה have לא משתנה, גם עם he ו־she.`]]));ctx={need:'v3',by:ctx.by+' have'};continue}
+   if(ctx.need==='ing?'&&x==='used'&&nx==='to'||ctx.need==='ing?'&&/^getting$/.test(x)&&nx==='used'){if(x==='getting'){rest.push(w);ctx={need:'ing?',by:'getting'};continue}push(dec(w+' '+W[i+1],'v2','רגיל ל…',[['use to',`אחרי ${ctx.by} באה תמיד הצורה used to, עם d.`],['using to','using הוא ״משתמש״. ״רגיל ל…״ הוא used to.']]));ctx={need:'usedto',by:'used to'};i++;continue}
+   if(x==='be'&&ctx.need==='base'){push(dec(w,'be','be',[['is',`אחרי ${ctx.by} הפועל כמו במילון, והצורה שבמילון היא be.`],['(בלי מילה)','בעברית אין כאן מילה, אבל באנגלית be הוא חובה.']]));ctx={need:'ing?',by:'be'};done();continue}
+   if(ctx.need==='ing?'&&x==='going'&&nx==='to'&&WBASE.has(L[i+2])){push(dec(w+' '+W[i+1],'ing','תוכנית',[['go to',`אחרי ${ctx.by} צריך ing: going to.`],['will',`${ctx.by} כבר פתח את המבנה של תוכנית, ואחריו going to. will בא בלי be.`]]));ctx={need:'base',by:'going to',mod:true,nos:true};i++;continue}
+   if(x==='been'&&ctx.need==='v3'){push(dec(w,'v3','be, בצורה השלישית',[['be',`אחרי ${ctx.by} באה הצורה השלישית, ושל be היא been.`],['was',`was היא צורת העבר, והיא באה לבד. אחרי ${ctx.by} אומרים been.`]]));ctx={need:'ing?',by:'been'};done();continue}
+   let v=verbForm(w,L,i,ctx.need==='ing?'?{need:'ing',by:ctx.by}:ctx);
+   if(!v&&ctx.need==='ing?'&&isV3(x)&&!WBASE.has(x)&&x!=='been'){const b=PP[x]||[...WBASE].find(y=>y+'ed'===x||y+'d'===x||(/y$/.test(y)&&y.slice(0,-1)+'ied'===x));if(b&&b!==x)v=dec(w,'v3','הצורה השלישית',[[b,`אחרי ${ctx.by} הפועל לא נשאר כמו במילון. כאן אומרים מה נעשה לדבר, ולכן הצורה השלישית: ${x}.`],[ing(b),`${ing(b)} אומר שהדבר עצמו עושה את הפעולה. כאן עשו לו אותה, ולכן ${x}.`]])}
+   if(v){if(v.k==='v'||v.k==='v3')lastV=WBASE.has(lc(w))?lc(w):PP[lc(w)]||'';if(ctx.nos)v.o[0][1]=`אחרי ${ctx.by} הפועל תמיד כמו במילון, גם עם he ו־she: ${lc(w)}.`;else if(ctx.mod&&v.k==='v')v.o[0][1]=`אחרי ${ctx.by} הפועל לא משתנה, גם עם he ו־she: ${lc(w)}.`;push(v);ctx={need:'',by:''};if(end){ctx={need:'subj',by:''};subj=''}continue}
+   rest.push(w);if(!(ctx.need==='base'&&isSubj(i)))ctx={need:'',by:''};if(end){ctx={need:'subj',by:''};subj=''}continue}
+  if(ctx.need==='usedto'){const b=/ing$/.test(x)&&[...WBASE].find(v=>ing(v)===x);ctx={need:'',by:''};if(b){push(dec(w,'ing','הפועל עם ing',[[b,`אחרי used to של ״רגיל ל…״ הפועל מקבל ing: ${x}. ${b} מתאים ל״פעם הייתי…״.`],[s3(b),`אחרי used to של ״רגיל ל…״ הפועל מקבל ing: ${x}.`]]));if(end){ctx={need:'subj',by:''};subj=''}continue}}
+  if(WOBJ.has(x)&&WTO.has(lastV)&&(nx==='to'||nx==='not'&&L[i+2]==='to')){const sb={me:'I',him:'he',her:'she',us:'we',them:'they'}[x];if(sb){const neg=nx==='not',tx=w+(neg?' not to':' to');push(dec(tx,'have','מי שאמור לעשות',[['that '+sb,`״ש…״ לא מתורגם כאן ל־that. אחרי ${lastV} באים האדם ואז to: ${tx}.`],[sb+(neg?' not to':' to'),`מי שמבקשים ממנו בא בצורה של ״אותי, אותו״: ${x}, ולא ${sb}.`]]));i+=neg?2:1;lastV='';ctx={need:'base',by:'to',mod:false,nos:true};continue}}
+  if(WOBJ.has(x)&&WBARE.has(lastV)&&WBASE.has(nx)&&!end){rest.push(w);const v=W[i+1],b=nx,hp=lastV==='help';push(dec(v,'v','הפועל',[hp?[ing(b),`אחרי help הפועל כמו במילון: ${b}.`]:['to '+b,`אחרי ${lastV} הפועל בא בלי to: ${lastV} ${x} ${b}.`],[s3(b),`אחרי ${lastV} הפועל לא משתנה: ${b}.`]]));i++;lastV='';if(/[.?!]$/.test(v)){ctx={need:'subj',by:''};subj=''}continue}
+  /* comparisons */
+  if(CMPR[x]&&nx==='than'){const b=CMPR[x];push(dec(w,'adv','השוואה',[['more '+b,`${b} היא מילה קצרה, ולכן מוסיפים לה er: ${x}. more בא לפני מילים ארוכות.`],[SUPR_OF(b),`${SUPR_OF(b)} הוא ״הכי״. כשמשווים בין שניים אומרים ${x}.`]]));continue}
+  if(x==='than'){push(dec(w,'rest','מ… (בהשוואה)',[['from','״מ…״ בהשוואה הוא than. from הוא ״מ…״ של מקום: from Israel.'],['that','that הוא ״ש…״ או ״ההוא״. בהשוואה אומרים than.']]));continue}
+  if(/^(a|an)$/.test(x)&&nx&&!/^(lot|few|little)$/.test(nx)){push(dec(w,'rest',x,[[x==='a'?'an':'a',x==='a'?`${W[i+1].replace(/[.,!?]+$/,'')} מתחילה בצליל של עיצור, ולכן a.`:`${W[i+1].replace(/[.,!?]+$/,'')} מתחילה בצליל של תנועה, ולכן an.`],['(בלי מילה)',`לפני דבר אחד שאפשר לספור חייבים לשים ${x}, גם אם בעברית אין כאן מילה.`]]));if(end)ctx={need:'subj',by:''};continue}
+  rest.push(w);
+  if(end){ctx={need:'subj',by:''};subj=''}
+  else if(/^(and|but|because|so|if|when|that)$/.test(x)&&(WPRON[nx]||WCB[nx]||/^(i|you|we|they|he|she|it)'(ve|ll)$/.test(nx))){ctx={need:'subj',by:''};subj=''}}
+ flush();
+ /* wagons without a decision that stand next to each other become one */
+ const m=[];out.forEach(x=>{const p=m[m.length-1];if(!x.o&&p&&!p.o&&p.k===x.k&&x.k==='rest')p.w+=' '+x.w;else m.push(x)});
+ /* a wrong wagon is never the same as the right one */
+ m.forEach(x=>{if(x.o)x.o=x.o.map(([o,y])=>o.toLowerCase()===x.w.toLowerCase()&&/^(is|are|was|were)$/i.test(o)?[{is:'are',are:'is',was:'were',were:'was'}[o.toLowerCase()],'is ו־was מתאימים לאחד או לדבר אחד. are ו־were מתאימים ל־you וליותר מאחד.']:[o,y])});
+ return m}
+const SUPR_OF=b=>Object.keys(SUPR).find(k=>SUPR[k]===b)||('most '+b);
+
+/* ---- lesson.js ---- */
+/* ---------- lessons, memory and the daily plan ----------
+   A lesson is a short walk (about 10 steps, 4 to 5 minutes) through one tool: never two reading cards in a row, and
+   every idea is used right after it is read. Each tool has four lessons and a station test:
+     1 meet it     what it means, how it sounds
+     2 build it    wagon by wagon, then from word tiles
+     3 tell apart  typical mistakes, pairs, and "which structure do I need?"
+     4 say it      aloud, with less and less help
+     5 the test    8 new sentences, no hints. 6 right opens the memory of the tool.
+   Memory: a tool that passed comes back after 1, 3, 7, 16 and 35 days, three questions each time. Only a tool that was
+   still there after 16 days counts as mastered. A failed check brings it back tomorrow, one step lower.
+   P.les = {tool: {d: lessons done (a bit for each), t}}, P.mem = {tool: {b: step, d: due day, n: checks passed, u}},
+   P.me = {tool: the learner's own sentence}, P.res = the session to continue, P.daily.plan = today's stops. */
+const LES=[['להכיר','מה זה אומר, ואיך זה נשמע'],['לבנות','משפט, קרון אחר קרון'],['להבחין','מה נכון, ומה רק נשמע נכון'],['לדבר','בקול, עם פחות ופחות עזרה'],['מבחן התחנה','8 משפטים חדשים, בלי רמזים']];
+const MEMI=[1,3,7,16,35,60];
+const lesOf=id=>P.les[id]||{d:0,t:0};
+const lesDone=(id,n)=>!!(lesOf(id).d&(1<<n));
+const lesCount=id=>[0,1,2,3].filter(n=>lesDone(id,n)).length;
+const passed=id=>!!P.mem[id];
+const exposed=id=>{const x=P.tools[id]||{};return passed(id)||lesOf(id).d>0||(x.rec||0)+(x.build||0)+(x.say||0)+(x.fast||0)>=6};
+const learnedTools=()=>T.map(t=>t.id).filter(exposed);
+/* where a tool stands, in words */
+function memInfo(id){const m=P.mem[id],n=dayNum(today());if(!m){const c=lesCount(id);return {k:c?'learn':'new',t:c?'באמצע הלימוד':'חדש',d:c?c+' מתוך 4 שיעורים':''}}
+ const due=m.d-n,when=due<=0?'בדיקת זיכרון היום':due===1?'בדיקת זיכרון מחר':'בדיקת זיכרון בעוד '+due+' ימים';
+ return m.b>=4?{k:'master',t:'שליטה',d:when}:m.b>=3?{k:'remember',t:'זוכר',d:when}:{k:'know',t:'יודע',d:when}}
+const MEMK=['new','learn','know','remember','master'];
+
+/* ---------- which examples suit which step ---------- */
+const sameS=s=>words(s).join(' ').toLowerCase().replace(/[’']m\b/g,' am').replace(/[’']re\b/g,' are').replace(/\b(he|she|it|that|there)[’']s\b/g,'$1 is').replace(/[^a-z0-9 ]/g,'');
+const single1=e=>!e.x&&!/[.?!…]\s+\S/.test(e.e);
+const exScore=e=>{const w=words(e.e);return w.length+w.filter(x=>x.length>7).length*.6+(/,/.test(e.e)?2:0)+(e.n?2.5:0)};/* a sentence with a special note (a trick between the languages) waits for later */
+const EASY={};
+function easyEx(id){if(EASY[id])return EASY[id];const t=TM[id];return EASY[id]=t.examples.map((e,i)=>({e,i,s:exScore(e)})).filter(x=>single1(x.e)&&words(x.e.e).length>=2).sort((a,b)=>a.s-b.s||a.i-b.i)}
+/* the wagons of an example, with at least two decisions: when the grammar gives fewer, the last part or the one who does it is chosen too */
+const WPR=['I','You','He','She','We','They','It'],WPRH={i:'אני',you:'אתה, או אתם',he:'הוא',she:'היא',we:'אנחנו',they:'הם',it:'זה, או הדבר'};
+const WAGC={};
+function wagOf(id,i){const k=id+':'+i;if(WAGC[k]!==undefined)return WAGC[k];const t=TM[id],e=t&&t.examples[i];if(!e||!single1(e)||words(e.e).length>13)return WAGC[k]=null;
+ const W=wagonsOf(e.e).map(x=>Object.assign({},x));let n=W.filter(x=>x.o).length;const r=seeded(k);
+ if(n<2){const su=W.find(x=>!x.o&&x.k==='subj'&&WPR.includes(x.w));if(su){const o=WPR.filter(x=>x!==su.w&&x!=='It'&&!(/^(He|She)$/.test(x)&&/^(He|She)$/.test(su.w)&&false)).sort(()=>r()-.5).slice(0,2);su.l='מי';su.o=o.map(x=>[x,`${x} הוא ״${WPRH[x.toLowerCase()]}״. כאן מדובר על ״${WPRH[su.w.toLowerCase()]}״, ולכן ${su.w}.`]);n++}}
+ if(n<2){const li=W.length-1,la=W[li];if(la&&!la.o&&la.k==='rest'&&W.length>1){const tail=tailP(la.w),core=la.w.slice(0,la.w.length-tail.length);const o=[];easyEx(id).map(x=>x).sort(()=>r()-.5).forEach(x=>{if(o.length>=2||x.i===i)return;const z=wagonsOf(x.e.e);const y=z[z.length-1];if(z.length<2||y.o||y.k!=='rest')return;const c=y.w.slice(0,y.w.length-tailP(y.w).length);if(c&&c!==core&&!o.some(q=>q[0]===c)&&Math.abs(words(c).length-words(core).length)<=2)o.push([c,'החלק הזה שייך למשפט אחר: '+x.e.h])});
+  if(o.length===2){la.o=o;la.l='השאר';la.p=tail;la.w=core;n++}}}
+ return WAGC[k]=n>=2&&n<=6?W:null}
+const wagEx=id=>easyEx(id).filter(x=>wagOf(id,x.i));
+
+/* ---------- item types that live in lessons ---------- */
+const STEPT=new Set(['idea','see','card','pair','bridge','me']);
+function mkL(p,key){const ty=p[0],t=TM[p[1]],i=+p[2];
+ if(ty==='pick'){const s=window.PICKS[+p[1]];return s&&TM[s.t]?{type:ty,key,t:s.t,src:s}:null}
+ if(ty==='chain'){const c=chainOf(key);return c?{type:ty,key,t:p[1],src:c}:null}
+ if(!t)return null;
+ if(ty==='idea'||ty==='me')return {type:ty,key,t:t.id,src:t};
+ if(ty==='see'&&t.examples[i])return {type:ty,key,t:t.id,src:t.examples[i]};
+ if(ty==='card'&&t.sections[i])return {type:ty,key,t:t.id,src:t.sections[i]};
+ if(ty==='pair'&&t.pairs[i])return {type:ty,key,t:t.id,src:t.pairs[i]};
+ if(ty==='bridge'&&t.bridges[i])return {type:ty,key,t:t.id,src:t.bridges.slice(i,i+3)};
+ if(ty==='wag'&&wagOf(t.id,i))return {type:ty,key,t:t.id,src:t.examples[i],w:wagOf(t.id,i)};
+ if(ty==='say'&&t.examples[i])return {type:ty,key,t:t.id,src:t.examples[i],lv:+p[3]||3};
+ return null}
+/* the chain: one sentence, one change at a time (who, not, a question, another time), said aloud.
+   It only asks for forms that were already taught by the time of its tool: the negative joins with the tool that teaches it. */
+const FORMT={be:{'+':'be1','-':'beq','?':'beq'},was:{'+':'pst','-':'pstq','?':'pstq'},ps:{'+':'ps','-':'psn','?':'doq'},past:{'+':'pst','-':'pstq','?':'pstq'},pc:'pc',pastc:'stry',pp:'ever',ppc:'dur',going:'gt',will:'wil',can:'can',should:'shd',must:'must',would:'if2',used:'usd'};
+const tIdx=id=>T.findIndex(x=>x.id===id);
+const formKnown=(st,f,tool)=>{const m=FORMT[st],o=typeof m==='string'?m:m[f];return tIdx(o)<=tIdx(tool)};
+function chainOf(key){const [,tool,si,vi]=String(key).split(':'),st=TOOL_ENG[tool];if(!st||!ESTR[st]||!ESUBJ[+si]||!EVERB[+vi])return null;const K=f=>formKnown(st,f,tool),he=i=>ESUBJ[i].k==='he3';
+ const used=[+si];const who=()=>{const l=used[used.length-1],n=[3,5,2,4,0].find(i=>!used.includes(i)&&he(i)!==he(l));const x=n===undefined?[4,0,1].find(i=>!used.includes(i)):n;used.push(x);return x};
+ const L=[{c:conj(st,'+',+si,+vi)}];let f='+',w=+si;const toWho=()=>{w=who();const c=conj(st,f,w,+vi);L.push({q:'עכשיו על '+ESUBJ[w].w+' ('+WPRH[ESUBJ[w].w.toLowerCase()].split(',')[0]+')',c,y:f==='+'?whoRule(st,w):c.rule})},toForm=(x,q)=>{f=x;const c=conj(st,f,w,+vi);L.push({q,c,y:c.rule})};
+ toWho();if(!K('-'))toWho();else toForm('-','עכשיו לשלילה');if(K('-')&&!K('?'))toWho();if(K('?')){toForm('?','עכשיו לשאלה')}
+ const sh=(ESHIFT[st]||[]).find(x=>formKnown(x,'+',tool));
+ if(sh){const c=conj(sh,'+',w,+vi);L.push({q:'ועכשיו '+ESHIFTH[sh],c,y:c.rule})}else toWho();
+ return {st,L,h:isBeSt(st)?EBE[+vi%EBE.length].h:EVERB[+vi].h}}
+function whoRule(st,si){const S=ESUBJ[si],he=S.k==='he3',w=S.w;
+ return {be:`עם ${w} אומרים ${he?'is':'are'}. התיאור עצמו לא משתנה.`,was:`עם ${w} אומרים ${he?'was':'were'}.`,ps:he?`עם ${w} הפועל מקבל s.`:`עם ${w} הפועל נשאר בלי s, כמו במילון.`,pc:`עם ${w} אומרים ${he?'is':'are'}. ה־ing לא משתנה.`,going:`עם ${w} אומרים ${he?'is':'are'}. going to לא משתנה.`,past:'בעבר הפועל זהה לכולם. לא מוסיפים s גם עם he ו־she.',pastc:`עם ${w} אומרים ${he?'was':'were'}. ה־ing לא משתנה.`,pp:`עם ${w} אומרים ${he?'has':'have'}. הצורה השלישית לא משתנה.`,ppc:`עם ${w} אומרים ${he?'has':'have'} been. ה־ing לא משתנה.`,must:`עם ${w} אומרים ${he?'has to':'have to'}. הפועל אחריו לא משתנה.`,used:'used to זהה לכולם, והפועל אחריו לא משתנה.'}[st]||`${ESTR[st].s} זהה לכולם, והפועל אחריו לא משתנה: בלי s גם עם he ו־she.`}
+const chainKeys=id=>{const st=TOOL_ENG[id];if(!st||!ESTR[st])return [];const vs=st==='ppc'?DURV:EVERB.map((_,i)=>i);return vs.map((v,j)=>'chain:'+id+':'+[0,3,5,1][j%4]+':'+v)};
+/* a choice is fair only when the unit of every option is not ahead of the learner */
+const uIdx=id=>UNITS.findIndex(u=>u.id===id);
+function pickKeys(ok,lim){return window.PICKS.map((s,i)=>[s,i]).filter(([s])=>TM[s.t]&&ok(s.t)&&s.o.every(k=>uIdx(window.PICKL[k].u)<=lim)).map(([,i])=>'pick:'+i)}
+function poolL(type,ok){const k=[];
+ if(type==='pick')return pickKeys(ok,Math.max(uIdx(curUnit().id),...T.filter(t=>ok(t.id)).map(t=>uIdx(TU[t.id]))));
+ if(type==='wag')T.forEach(t=>{if(ok(t.id))wagEx(t.id).forEach(x=>k.push('wag:'+t.id+':'+x.i))});
+ if(type==='chain')T.forEach(t=>{if(ok(t.id))chainKeys(t.id).forEach(x=>{if(!k.includes(x))k.push(x)})});
+ return k}
+
+/* ---------- the plan of a lesson ---------- */
+function lessonKeys(id,n){const t=TM[id],u=UM[TU[id]],E=easyEx(id),WG=wagEx(id).map(x=>x.i);const q=ty=>u[MCQ[ty]].map((m,i)=>m.t===id?mcqKey(ty,u.id,i):null).filter(Boolean);
+ const ch=q('choose'),tr=q('trap'),me=q('meaning'),pk=pickKeys(x=>x===id,uIdx(u.id)),cn=chainKeys(id);const S=t.sections.length,hard=S-2,last=S-1;
+ /* each example is used once along the four lessons; whatever is left is new in the test */
+ const used=new Set();const take=(list,k)=>{const o=[];for(const i of list){if(o.length>=k)break;if(!used.has(i)){used.add(i);o.push(i)}}return o};
+ const idx=E.map(x=>x.i),tileOk=idx.filter(i=>{const c=words(t.examples[i].e).length;return c>=3&&c<=10});
+ const P1={see:take(idx,3),wag:take(WG,2)},P2={wag:take(WG,2),tiles:take(tileOk,3)},P4={sh:take(idx.filter(i=>words(t.examples[i].e).length>=3),1),s1:take(idx,2),s2:take(idx,2),s3:take(idx,2),sp:take(idx,1)};
+ const c=i=>i>=0&&i<S?'card:'+id+':'+i:null,ex=(ty,i,x='')=>i==null?null:ty+':'+id+':'+i+x;
+ const out=n===0?['idea:'+id,ex('see',P1.see[0]),ex('see',P1.see[1]),me[0],c(0),ex('wag',P1.wag[0]),c(1),ch[0],ex('see',P1.see[2]),ex('wag',P1.wag[1]),me[1]]
+  :n===1?[c(2),ex('wag',P2.wag[0]),ex('tiles',P2.tiles[0]),S>7?c(3):null,ch[1],'bridge:'+id+':0',ex('tiles',P2.tiles[1]),tr[0],S>8?c(4):null,ex('wag',P2.wag[1]),ch[2],ex('tiles',P2.tiles[2])]
+  :n===2?['pair:'+id+':0',me[2]||ch[3],...(pk.length?pk.slice(0,2):[]),...(()=>{const mid=[];for(let i=(S>8?5:S>7?4:3);i<hard;i++)mid.push(i);const o=[];mid.forEach((m,j)=>{o.push(c(m),tr[1+j]||ch[3+j])});return o})(),'pair:'+id+':1',tr[2]||ch[4],c(hard),tr[3]||tr[1],pk[2]||ch[3]]
+  :n===3?[ex('speak',P4.sh[0]),ex('say',P4.s1[0],':1'),ex('say',P4.s1[1],':1'),cn[0],ex('say',P4.s2[0],':2'),ex('say',P4.s2[1],':2'),c(last),cn[4]||pk[0],ex('say',P4.s3[0],':3'),ex('say',P4.s3[1],':3'),ex('speak',P4.sp[0]),'me:'+id]
+  :(()=>{/* the test: sentences the lessons did not use come first, in a new order every time */
+   const met=new Set([0,1,2,3].flatMap(k=>lessonKeys(id,k)).filter(k=>/^(choose|trap|meaning|pick):/.test(k)));const no=l=>pick(l.filter(k=>k&&!met.has(k)),99);
+   const fresh=pick(idx.filter(i=>!used.has(i)),99).concat(pick(t.examples.map((e,i)=>i).filter(i=>!idx.includes(i)&&!t.examples[i].x),99),pick([...used],99)),len=i=>words(t.examples[i].e).length;
+   /* the same sentence never shows up twice in one test: one question would give the answer to another */
+   const said=new Set(),o=[],txt=k=>{const x=mk(k);if(!x)return '';const s=x.src;return sameS(x.type==='choose'?String(s.s).replace(/_+/,s.o[0]):x.type==='trap'?s.o[0]:x.type==='meaning'?s.s:s.e)};
+   const add=(list,n)=>{for(const k of list){if(!n)break;const s=txt(k);if(!s||said.has(s))continue;said.add(s);o.push(k);n--}return n};
+   const tl=fresh.filter(i=>tileOk.includes(i)).map(i=>'tiles:'+id+':'+i),sp=fresh.filter(i=>len(i)>=3&&len(i)<=(idx.includes(i)?12:15)).map(i=>'speak:'+id+':'+i);
+   add(no(ch),2);add(no(tr),1);add(no(pk),1);add(tl,2);add([...no(me),...no(ch),...no(tr)],4-o.filter(k=>!/^tiles/.test(k)).length);const A=o.slice();o.length=0;add(sp,2);const B=o.slice();o.length=0;add(tl,6-A.length);
+   const q=A.filter(k=>!/^tiles/.test(k)),b=[...A.filter(k=>/^tiles/.test(k)),...o];return [q[0],b[0],q[1],B[0],q[2],b[1],q[3],...b.slice(2),B[1]]})();
+ const seen=new Set();return out.filter(k=>k&&!seen.has(k)&&seen.add(k)&&mk(k))}
+/* reading cards never come one after another: a question moves up between them */
+const READ=new Set(['idea','card','pair','bridge']);
+function weave(items){const a=items.slice();for(let i=1;i<a.length;i++)if(READ.has(a[i].type)&&READ.has(a[i-1].type)){const j=a.findIndex((x,k)=>k>i&&!READ.has(x.type)&&x.type!=='me');if(j>0)a.splice(i,0,a.splice(j,1)[0])}return a}
+function lessonItems(id,n){const it=lessonKeys(id,n).map(mk);if(n===3&&it[0]&&it[0].type==='speak')it[0].type='shadow';return weave(it)}
+
+/* ---------- today ---------- */
+const memDue=()=>{const n=dayNum(today());return Object.keys(P.mem).filter(id=>TM[id]&&P.mem[id].d<=n).sort((a,b)=>P.mem[a].d-P.mem[b].d||P.mem[a].b-P.mem[b].b)};
+/* warm-up: the memory checks that are due (three questions for a tool), then yesterday's mistakes, then something light from what was learned */
+function warmItems(){const out=[],used=new Set();const add=(k,m)=>{if(!k||used.has(k))return false;const it=mk(k);if(!it)return false;used.add(k);if(m)it._m=m;out.push(it);return true};
+ const one=(tys,id)=>{for(const ty of tys){const pl=pick(pool(ty,id).filter(k=>!RECENT.includes(k)&&!used.has(k)),1);if(pl.length)return pl[0]}return pool(tys[0],id)[0]};
+ memDue().slice(0,3).forEach(id=>{add(one(['choose','trap','meaning'],id),id);add(one(['tiles','wag'],id),id);add(one(['speak'],id),id)});
+ pick(dueKeys(),6).forEach(k=>add(k));
+ const L=learnedTools();let g=0;while(out.length<6&&L.length&&g++<40){const id=L[Math.floor(Math.random()*L.length)];add(one([['choose','meaning'],['pick','choose'],['tiles','wag'],['chunk','choose']][g%4],id))}
+ return spread(out)}
+/* speaking: choose the structure, change it, and say whole sentences, mixed from everything learned so far */
+function talkItems(){const L=learnedTools();if(!L.length)return [];const LS=new Set(L),lim=Math.max(...L.map(id=>uIdx(TU[id])));const rcnt=L.slice().sort((a,b)=>(lesOf(b).t||0)-(lesOf(a).t||0)).slice(0,3);
+ const from=(ty,n)=>{const a=pick(pool(ty,new Set(rcnt)).filter(k=>!RECENT.includes(k)),n),b=pick(pool(ty,LS).filter(k=>!a.includes(k)),n);const o=[];for(let i=0;i<n;i++){const x=(i%2?b:a).shift()||a.shift()||b.shift();if(x)o.push(x)}return o};
+ const sayK=(l,n)=>from('speak',n*2).filter(k=>{const e=mk(k);return e&&words(e.src.e).length<=12}).slice(0,n).map(k=>k.replace('speak:','say:')+':'+l);
+ const pk=pick(pickKeys(id=>LS.has(id),lim),2),cn=from('chain',1),sh=from('speak',1);
+ const sp=from('speak',1).filter(k=>!sh.includes(k));
+ const it=[...sh.map(k=>{const x=mk(k);x.type='shadow';return x}),...[pk[0],...sayK(2,2),cn[0],pk[1],...sayK(3,2),...sp].filter(Boolean).map(mk)];return it.filter(Boolean)}
+/* the next lesson of a unit: the first tool that did not pass its test. A tool that was already practised a lot goes straight to the test. */
+function nextLesson(u){for(const t of u.tools){if(passed(t.id))continue;const n=[0,1,2,3].find(i=>!lesDone(t.id,i));
+  if(n===0&&!lesOf(t.id).d&&stars(t.id)>=3)return {tool:t.id,n:4,skip:true};return {tool:t.id,n:n===undefined?4:n}}return null}
+/* after the tools: the opening scene again, now with everything learned; then the boss or the next unit */
+function nextStop(u){const sc=u.scene?sceneOf(u.id):null,M=MIS[u.mission],nx=nextUnit(u);
+ if(sc&&!sc.first&&!u.tools.some(t=>exposed(t.id)||P.read[t.id]))return {k:'scene',h:'scene-'+u.id,s:'מתחילים כאן · 3 דקות',t:'סצנת הפתיחה',d:'מנסים לענות עוד לפני שלומדים. אין ציון.'};
+ const l=nextLesson(u);if(l)return {k:'lesson',tool:l.tool,n:l.n,s:l.n===4?(l.skip?'כבר תרגלת את זה. בוא נבדוק':'מבחן התחנה · 4 דקות'):'שיעור '+(l.n+1)+' מתוך 4 · 5 דקות',t:TM[l.tool].name,d:LES[l.n][0]+': '+LES[l.n][1]+'.'};
+ if(sc&&sc.first&&!sc.last)return {k:'scene',h:'scene-'+u.id,s:'סיום היחידה · 3 דקות',t:'חוזרים לסצנת הפתיחה',d:'אותן שאלות, אחרי כל מה שלמדת. בסוף תראה את שתי הגרסאות שלך.'};
+ if(nx&&nx.world===u.world)return {k:'go',h:'unit-'+nx.id,s:'היחידה הבאה',t:nx.title,d:'כל הכלים של היחידה הזאת עברו את מבחן התחנה.'};
+ if(M&&!missionOf(M.id).done)return {k:'go',h:'mission-'+M.id,s:'סוף העולם',t:M.title,d:'משימת הבוס: שיחה אחת שמשתמשת בכל מה שלמדת.'};
+ if(nx)return {k:'go',h:'unit-'+nx.id,s:'עולם '+nx.world,t:nx.title,d:'עוברים לעולם הבא.'};
+ return null}
+const planOf=()=>{rollDay();return P.daily.plan=P.daily.plan&&typeof P.daily.plan==='object'?P.daily.plan:{}};
+const planMark=k=>{planOf()[k]=1;save()};
+/* today's stops. Warm-up and speaking join once there is something learned to bring back. */
+function todayStops(u){const pl=planOf(),L=learnedTools(),due=memDue().length,dk=dueKeys().length,st=nextStop(u);const out=[];
+ if(L.length||dk)out.push({k:'warm',done:!!pl.warm,t:'חימום',d:due?`${due===1?'בדיקת זיכרון אחת':due+' בדיקות זיכרון'}${dk?' ו־'+dk+' טעויות לחזרה':''}`:dk?(dk===1?'טעות אחת שחוזרת':Math.min(dk,6)+' טעויות שחוזרות'):'להיזכר במה שכבר למדת',m:3});
+ if(st)out.push({k:'learn',done:!!pl.learn,t:pl.learn?'השיעור של היום':st.k==='lesson'?'השיעור: '+st.t:st.t,d:pl.learn?'הושלם. הבא בתור: '+(st.k==='lesson'?st.t+', '+LES[st.n][0]:st.t):st.k==='lesson'?LES[st.n][0]+' · '+LES[st.n][1]:st.d,m:st.k==='scene'?3:st.k==='lesson'&&st.n===4?4:5,st});
+ if(L.length)out.push({k:'talk',done:!!pl.talk,t:'לדבר',d:'לבחור מבנה, לשנות אותו ולהגיד משפטים בקול',m:4});
+ return out}
+
+/* ---------- sessions: start, save, continue, finish ---------- */
+const GUIDED=new Set(['lesson','check','warm','talk']);
+function startGuided(mode,tool,n){let items,title;
+ if(mode==='warm'){items=warmItems();title='חימום'}
+ else if(mode==='talk'){items=talkItems();title='לדבר'}
+ else{items=lessonItems(tool,n);title=TM[tool].name;mode=n===4?'check':'lesson';if(!P.read[tool])P.read[tool]=1}
+ document.querySelectorAll('.cel').forEach(d=>{clearTimeout(d._t);d.remove()});CELON=false;
+ if(!items.length){toast('אין עדיין מה לתרגל כאן. התחל בשיעור הראשון.');return}
+ S={mode,tool:tool||null,n,title,items,i:0,ok:0,done:0,log:[],re:new Set(),wrong:[],mem:{}};items.forEach(it=>RECENT.push(it.key));while(RECENT.length>45)RECENT.shift();
+ if(location.hash==='#session')renderSession();else location.hash='#session'}
+function keepSession(){if(!S||!GUIDED.has(S.mode))return;P.res={m:S.mode,tool:S.tool,n:S.n,title:S.title,i:S.i,ok:S.ok,done:S.done,log:S.log,wrong:S.wrong,mem:S.mem,re:[...S.re],it:S.items.map(x=>[x.key,x.type,x._m||'',x._re?1:0]),d:today()};save()}
+/* a session that was stopped can be continued for three days */
+function resumable(){const r=P.res;if(!r||typeof r!=='object'||!Array.isArray(r.it)||!(r.i>0)||r.i>=r.it.length||dayNum(today())-dayNum(r.d)>3)return null;return r}
+function resumeSession(){const r=resumable();if(!r)return false;const items=r.it.map(([k,ty,m,re])=>{const x=mk(k);if(!x)return null;if(ty==='shadow')x.type='shadow';if(m)x._m=m;if(re)x._re=true;return x});
+ if(items.some(x=>!x)){P.res=null;save();return false}
+ S={mode:r.m,tool:r.tool,n:r.n,title:r.title,items,i:r.i,ok:r.ok,done:r.done,log:arr(r.log),re:new Set(arr(r.re)),wrong:arr(r.wrong),mem:r.mem||{}};
+ if(location.hash==='#session')renderSession();else location.hash='#session';return true}
+/* called for every graded answer of a guided session */
+function guidedAnswer(it,ok){if(it._m&&!it._re){const m=S.mem[it._m]=S.mem[it._m]||[0,0];m[1]++;if(ok)m[0]++}}
+function memPass(id,ok){const n=dayNum(today()),m=P.mem[id];
+ if(!m){if(ok)P.mem[id]={b:0,d:n+MEMI[0],n:0,u:Date.now()};return}
+ if(ok){m.b=Math.min(m.b+1,MEMI.length-1);m.n=(m.n||0)+1}else m.b=Math.max(0,m.b-1);m.d=n+(ok?MEMI[m.b]:1);m.u=Date.now()}
+/* the end of a guided session: what it changes, and what to show */
+function finishGuided(){const r={};P.res=null;
+ if(S.mode==='lesson'){const was=lesDone(S.tool,S.n);const l=P.les[S.tool]=Object.assign({d:0,t:0},P.les[S.tool]);l.d|=1<<S.n;l.t=Date.now();if(!was)addXP(XP.lesson);planMark('learn');r.k='lesson'}
+ if(S.mode==='check'){const need=Math.ceil(S.done*.75);r.k='check';r.need=need;r.pass=S.done>0&&S.ok>=need;r.again=passed(S.tool);const m=P.mem[S.tool],n=dayNum(today());
+  /* the test again before its day proves nothing about memory: a pass changes nothing, a failure brings the check forward */
+  if(r.pass){if(!r.again)addXP(XP.check);if(!m||m.d<=n)memPass(S.tool,true)}else if(m&&m.d>n+1)m.d=n+1;planMark('learn')}
+ if(S.mode==='warm'){r.k='warm';r.mem=Object.keys(S.mem).map(id=>{const [ok,n]=S.mem[id],p=n>0&&ok>=Math.max(1,n-1),b0=P.mem[id]?P.mem[id].b:0;memPass(id,p);const b=P.mem[id].b;if(p&&b===4&&b0<4)celebrate({k:'level',t:'שליטה: '+TM[id].name,d:'זכרת את זה גם אחרי יותר משבועיים. זה כבר שלך.'});return {id,p,info:memInfo(id)}});planMark('warm')}
+ if(S.mode==='talk'){r.k='talk';planMark('talk')}
+ save();return r}
+
+/* ---------- drawing the steps ---------- */
+const stepNext=(t='הבא')=>`<div class="stepbar"><button class="btn wide" data-act="next">${t}</button></div>`;
+const bigEn=s=>`<div class="seen"><div class="q ltr" style="margin:0">${esc(s)}</div></div>`;
+function ideaHTML(it){const t=it.src;return `<h1 style="margin-top:4px">${fmt(t.name)}</h1><p class="lead2">${fmt(t.goal)}</p><div class="card stage0"><div class="track"><div class="train big">${cars(t.train)}</div></div></div>
+ <div class="card"><h3>מתי בוחרים בזה?</h3><p style="margin:0">${fmt(t.hint[0])}</p></div>${stepNext('מתחילים')}`}
+/* listen first: the main button plays the sentence, and only then it is time to move on */
+function seeHTML(it){const s=it.src;return `<p class="mut">הקשב, וחזור בקול:</p>${bigEn(s.e)}<p class="heb">${esc(s.h)}</p>${s.n?`<p class="note">${fmt(s.n)}</p>`:''}
+ <div class="row" style="margin:14px 0 6px"><button class="btn2" style="flex:1" data-say="${esc(s.e)}">השמע</button><button class="btn2" style="flex:1" data-act="slow" data-s="${esc(s.e)}">לאט</button></div>${bdHTML(s.e)}${stepNext('חזרתי בקול. הבא')}`}
+/* a section as a card: the first ideas are open, the rest is one tap away */
+function cardHTML(it){const s=it.src,H=p=>p.startsWith('§')?formulaHTML(p.slice(1)):paraHTML(p);let n=0,k=0;while(k<s.p.length&&(k===0||n+s.p[k].length<=430)){n+=s.p[k].length;k++}
+ return `<h2 class="cardh">${fmt(s.h)}</h2><div class="secs">${s.p.slice(0,k).map(H).join('')}</div>${k<s.p.length?`<details class="moreb"><summary>עוד על זה</summary><div class="secs">${s.p.slice(k).map(H).join('')}</div></details>`:''}${stepNext('הבנתי. לתרגל')}`}
+function pairHTML2(it){const p=it.src,b=x=>`<div class="card" style="margin:8px 0"><div class="row" style="flex-wrap:nowrap">${playBtn(x[0])}<div style="flex:1"><div class="ltr" style="font-size:20px;font-weight:700;line-height:1.35">${esc(x[0])}</div><div class="mut">${esc(x[1])}</div></div></div></div>`;
+ return `<p class="mut">שני משפטים כמעט זהים. מה ההבדל?</p>${b(p.a)}${b(p.b)}<div id="rev"><button class="btn2 wide" data-act="srev">חשבתי. הראה את ההבדל</button></div><div id="revb" hidden><div class="card accent"><p style="margin:0">${fmt(p.w)}</p></div>${stepNext()}</div>`}
+/* bridges: the Hebrew thought first, then a tap shows the English */
+function bridgeHTML(it){return `<p class="mut">נסה להגיד כל משפט באנגלית, ואז לחץ כדי לבדוק:</p>${it.src.map(b=>`<details class="flip card"><summary><b>${esc(b.h)}</b><span class="mut small">לחץ לבדיקה</span></summary><div class="row" style="flex-wrap:nowrap;margin-top:6px">${playBtn(b.e.replace(/…/g,''))}<div class="ltr" style="flex:1;font-size:20px;font-weight:700;color:var(--sky)">${esc(b.e)}</div></div><p style="margin:8px 0 0">${fmt(b.n)}</p></details>`).join('')}${stepNext()}`}
+function meHTML(it){const t=it.src,m=P.me[t.id]||'';return `<h2 class="cardh">המשפט שלך</h2><p>עכשיו משהו אמיתי עליך. אמור משפט אחד עם המבנה הזה, וכתוב אותו כאן. הוא יישמר בעמוד של הכלי.</p><div class="card"><p class="mut small" style="margin:0 0 4px">להיעזר במבנה:</p><div class="ltr" style="font-weight:700">${esc(t.tag)}</div></div>
+ <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><textarea id="meT" rows="2" dir="ltr" placeholder="Something true about you" autocomplete="off" spellcheck="false">${esc(m)}</textarea>${micBtn('meT')}</div><div class="stepbar"><button class="btn wide" data-act="mesave">שמור וסיים</button><button class="ghost small" style="margin:8px auto 0;display:block" data-act="next">לדלג הפעם</button></div>`}
+/* the guided builder: one wagon at a time; a wrong one says why, and stays out */
+function wagHTML(it){it._p=0;it._err=0;it._done=false;it._bad=[];while(it._p<it.w.length&&!it.w[it._p].o)it._p++;
+ return `<p class="mut">בנה את המשפט, קרון אחר קרון:</p><div class="q">${esc(it.src.h)}</div><div class="card wagc"><div class="track"><div class="train" id="wtr"></div></div></div><div id="wq"></div><div id="fb"></div>`}
+const wagLab=x=>x.l||(x.k==='subj'?'מי':/^(what|where|when|why|who|how|which|whose)\b/i.test(x.w)&&/^[A-Z]/.test(x.w)?'מילת שאלה':'השאר');
+function drawWag(it){const tr=$('#wtr'),q=$('#wq');if(!tr)return;const c=it.w.slice(0,it._p).map(x=>[x.w+(x.p||''),x.k,wagLab(x)]);const x=it.w[it._p];
+ tr.removeAttribute('data-fit');tr.innerHTML=cars(c)+(x?`<div class="car next"><b>?</b><small>${esc(wagLab(x))}</small></div>`:'');
+ if(!x){q.innerHTML='';return}
+ const r=seeded(it.key+it._p);const o=[x.w,...x.o.map(y=>y[0])].map(v=>[v,r()]).sort((a,b)=>a[1]-b[1]).map(y=>y[0]);
+ q.innerHTML=`<p class="wask"><b>הקרון הבא: ${esc(wagLab(x))}</b></p><div class="opts" id="wopts">${o.map(v=>`<button data-act="wag" data-v="${esc(v)}" class="${HEB.test(v)?'':'ltr'}" ${it._bad.includes(v)?'disabled':''}>${esc(v)}</button>`).join('')}</div><div id="wy" aria-live="polite"></div>`}
+function wagTap(btn){const it=S.items[S.i];if(!it||it._done)return;const x=it.w[it._p],v=btn.dataset.v;
+ if(v!==x.w){it._err++;it._bad.push(v);btn.disabled=true;btn.classList.add('no');const y=x.o.find(o=>o[0]===v);$('#wy').innerHTML=`<p class="whyno">${fmt(y?y[1]:'')}</p>`;return}
+ it._bad=[];it._p++;while(it._p<it.w.length&&!it.w[it._p].o)it._p++;drawWag(it);if(it._p>=it.w.length){it._done=true;const ok=it._err===0;finish(it,ok);const s=it.src;
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?'הרכבת מוכנה!':'הרכבת מוכנה. המשפט יחזור פעם נוספת.'}</h3><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:20px;font-weight:700">${esc(s.e)}</div></div>${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${foldBd(s.e,ok)}${nextBtn}</div>`}
+ fitTrains()}
+const foldBd=(s,fold)=>{const b=bdHTML(s);return !b?'':fold?`<details class="moreb"><summary>פירוק המשפט</summary>${b}</details>`:`<h3 style="margin-top:12px">פירוק המשפט</h3>${b}`};
+/* saying a sentence with less and less help: 1 the first letters, 2 only the first word and the number of words, 3 nothing */
+function sayHTML(it){const s=it.src,W=words(s.e);it._done=false;const h=it.lv===1?W.map((w,i)=>i?w[0]+w.slice(1).replace(/[A-Za-z]/g,'_'):w).join(' '):it.lv===2?[W[0],...W.slice(1).map(()=>'▢')].join(' '):'';
+ return `<p class="mut">אמור את זה באנגלית, בקול:</p><div class="q">${esc(s.h)}</div>${h?`<div class="sayh ltr">${esc(h)}</div>`:`<div class="row"><button class="ghost small" data-act="hint1">רמז: איזה מבנה?</button></div><div id="hint" class="small" style="margin:6px 0"></div>`}
+ <div id="rev"><button class="btn wide" style="margin-top:14px" data-act="sayrev">אמרתי. הראה לי</button></div><div id="fb"></div>`}
+const selfBar=(a,b)=>`<p class="selfq" style="margin:12px 0 8px"><b>יצא לך אותו דבר?</b></p><div class="grid2"><button class="btn" data-act="${a}" data-v="1">כן, ככה</button><button class="btn2" data-act="${a}" data-v="0">${b}</button></div>`;
+function sayReveal(){const it=S.items[S.i];if(!it||it._done)return;const s=it.src;$('#rev').remove();addSpoken();
+ $('#fb').innerHTML=`<div class="fb"><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:21px;font-weight:700;color:var(--teal)">${esc(s.e)}</div></div>${arr(s.a).length?`<p class="mut small" style="margin:8px 0 0">גם נכון: <bdi dir="ltr">${arr(s.a).map(esc).join(' / ')}</bdi></p>`:''}${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${foldBd(s.e,true)}${selfBar('sayself','היה שונה')}</div>`;keepSeen('#fb')}
+function saySelf(v){const it=S.items[S.i];if(!it||it._done)return;it._done=true;finish(it,v);if(v)next();else{const f=$('#fb .fb');f.classList.add('no');f.querySelectorAll('.grid2,.selfq').forEach(x=>x.remove());f.insertAdjacentHTML('beforeend',`<p>בסדר גמור. הקשב למשפט, אמור אותו פעם אחת נכון, והוא יחזור אליך עוד מעט.</p><h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}${nextBtn}`);keepSeen('#fb .nextbar')}}
+const keepSeen=q=>{const e=$(q);if(e&&e.scrollIntoView)e.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'})};
+/* the chain */
+function chainHTML(it){it._p=0;it._bad=0;it._done=false;return `<p class="mut">שרשרת: משפט אחד, ובכל פעם שינוי אחד. אמור כל שינוי בקול לפני שאתה חושף אותו.</p><div id="chn"></div><div id="fb"></div>`}
+function diffCars(a,b){const A=a.map(x=>x[0].toLowerCase());return b.map(x=>[x[0],x[1]+(A.includes(x[0].toLowerCase())?'':' new'),x[2]])}
+function drawChain(it,open){const C=it.src.L,p=it._p,base=C[p],nx=C[p+1],el=$('#chn');if(!el)return;
+ el.innerHTML=`<div class="card"><div class="row" style="flex-wrap:nowrap">${playBtn(base.c.text)}<div class="ltr" style="flex:1;font-size:20px;font-weight:700">${esc(base.c.text)}</div></div>${p===0?`<p class="mut small" style="margin:6px 0 0">${esc(it.src.h)}</p>`:''}</div>
+ ${nx?`<div class="cstep"><span class="small mut">שינוי ${p+1} מתוך ${C.length-1}</span><div class="q" style="margin:2px 0 10px">${fmt(nx.q)}</div></div>${open?`<div class="fb"><div class="track" style="margin-top:0"><div class="train">${cars(diffCars(base.c.cars,nx.c.cars))}</div></div><div class="row" style="flex-wrap:nowrap">${playBtn(nx.c.text)}<div class="ltr" style="flex:1;font-size:21px;font-weight:700;color:var(--teal)">${esc(nx.c.text)}</div></div><p style="margin:10px 0 0"><b>מה השתנה:</b> ${fmt(nx.y)}</p>${selfBar('chself','היה שונה')}</div>`:`<button class="btn wide" data-act="chrev">אמרתי. הראה לי</button>`}`:''}`;fitTrains();if(open)keepSeen('#chn .fb')}
+function chainSelf(v){const it=S.items[S.i];if(!it||it._done)return;if(!v)it._bad++;it._p++;const C=it.src.L;
+ if(it._p<C.length-1){drawChain(it,false);window.scrollTo(0,0);return}
+ it._done=true;const ok=it._bad<=1;finish(it,ok);$('#chn').innerHTML='';$('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?'השרשרת הושלמה!':'עברת את כולה. היא תחזור, עד שתצא חלק.'}</h3><p class="mut">כל המשפטים ברצף. אמור אותם שוב, מהר יותר:</p>${C.map(x=>`<div class="row" style="flex-wrap:nowrap;padding:4px 0">${playBtn(x.c.text)}<div class="ltr" style="flex:1;font-size:18px;font-weight:500">${esc(x.c.text)}</div></div>`).join('')}${nextBtn}</div>`;window.scrollTo(0,0)}
+/* after a choice: the sentence, with the words that decided */
+function pickFb(s){const c=s.c.split('…')[0].trim(),i=s.h.indexOf(c);const h=i<0?esc(s.h):esc(s.h.slice(0,i))+'<mark>'+esc(s.h.slice(i,i+c.length))+'</mark>'+esc(s.h.slice(i+c.length)),L=window.PICKL[s.o[0]];
+ return `<p style="font-size:19px;margin-bottom:4px">${h}</p><p class="mut">${esc(L.n)} <bdi dir="ltr" class="en nb">(${esc(L.x)})</bdi></p><div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:20px;font-weight:700;color:var(--teal)">${esc(s.e)}</div></div><p style="margin-top:8px">${fmt(s.y)}</p>${foldBd(s.e,true)}<button class="btn2 wide" style="margin-top:10px" data-act="spoke1">אמרתי את המשפט בקול</button>`}
+
 /* ---- views.js ---- */
 /* ---------- views ---------- */
 const statBox=(v,l)=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
-function unitPath(u){const sc=sceneOf(u.id),M=MIS[u.mission];const work=u.tools.reduce((a,t)=>{const x=P.tools[t.id];return a+x.rec+x.build+x.say+x.fast},0);
+/* the four lessons and the test of a tool, as five dots, with where it stands in memory */
+function dotsHTML(id){const m=memInfo(id),ps=passed(id);return `<span class="dotrow"><span class="dots" role="img" aria-label="${lesCount(id)} מתוך 4 שיעורים${ps?', ומבחן התחנה עבר':''}">${[0,1,2,3].map(n=>`<i class="${lesDone(id,n)?'on':''}"></i>`).join('')}<i class="t${ps?' on':''}"></i></span><span class="mk ${m.k}">${m.t}</span>${ps?`<span class="mut small">${m.d}</span>`:''}</span>`}
+function unitPath(u){const sc=sceneOf(u.id),M=MIS[u.mission],ex=u.tools.some(t=>exposed(t.id));const all=u.tools.every(t=>passed(t.id));
  return [
-  ...(u.scene?[['#scene-'+u.id,'סצנת פתיחה: נסה לפני שלומדים',(u.scene.who||'')+' · בלי ציון',!!sc.first,'']]:[]),
-  ...u.tools.map(t=>['#tool-'+t.id,t.name,t.tag,stars(t.id)>=3,starsHTML(t.id)]),
+  ...(u.scene?[['#scene-'+u.id,'סצנת פתיחה: לנסות לפני שלומדים',(u.scene.who||'')+' · בלי ציון',!!sc.first||ex,'']]:[]),
+  ...u.tools.map(t=>['#tool-'+t.id,t.name,t.tag,passed(t.id),dotsHTML(t.id)]),
   ...(u.forms?[['#forms','הצורה השלישית','משפחות של פעלים, בלי שינון',stars('v3')>=1,starsHTML('v3')]]:[]),
-  ['#practice','אימון מעורב וחזרה','כל סוגי המשחקים, מותאם לרמה',work>=40,''],
-  ...(M?[['#mission-'+M.id,'משימת בוס: '+M.title,M.id===u.id?'שיחה ומשוב מפורט':'סוגרת את עולם '+M.world+': כל היחידות שלו בשיחה אחת',missionOf(M.id).done>0,'']]:[]),
-  ['#practice','מבחני עצמאות','5 משפטים חדשים בלי רמזים, בכל כלי',u.tools.every(t=>P.tools[t.id].indep),'']]}
+  ...(u.scene&&sc.first?[['#scene-'+u.id,'חוזרים לסצנה','אותן שאלות, אחרי מה שלמדת',!!sc.last&&all,'']]:[]),
+  ...(M?[['#mission-'+M.id,'משימת בוס: '+M.title,M.id===u.id?'שיחה ומשוב מפורט':'סוגרת את עולם '+M.world+': כל היחידות שלו בשיחה אחת',missionOf(M.id).done>0,'']]:[])]}
 /* the stations of a unit. The first one that is not done yet is the next stop. */
 function pathHTML(steps,w){const now=steps.findIndex(s=>!s[3]);return `<div class="path" data-w="${w}">${steps.map((s,i)=>`<a href="${s[0]}" class="${s[3]?'done':i===now?'now':''}"><span class="num">${s[3]?achIcon('check'):i+1}</span><span class="pt">${i===now?'<span class="next">התחנה הבאה</span>':''}<b>${fmt(s[1])}</b><span class="mut small">${fmt(s[2])}</span>${s[4]?'<br>'+s[4]:''}</span></a>`).join('')}</div>`}
 function unitKicker(u){const W=worldOf(u.world);const n=(W.units||[]).findIndex(x=>x.u===u.id);return 'עולם '+W.n+': '+W.t+(n>=0?', יחידה '+(n+1)+' מתוך '+W.units.length:'')}
-/* the one thing worth doing now: the opening scene, then the first tool below three stars (read it, then practice it), then the next unit of the world or its boss */
-function nextStep(u){const M=MIS[u.mission],nx=nextUnit(u);const link=(h,k,t)=>`<a href="#${h}" class="btn cta"><span><small>${k}</small><b>${fmt(t)}</b></span>${uIcon('go')}</a>`;
- if(u.scene&&!sceneOf(u.id).first)return link('scene-'+u.id,'מתחילים כאן','סצנת הפתיחה');
- const t=u.tools.find(x=>stars(x.id)<3);
- if(t&&!P.read[t.id])return link('tool-'+t.id,'הצעד הבא: ללמוד את הכלי',t.name);
- if(t)return `<button class="btn cta" data-act="start" data-mode="tool" data-tool="${t.id}" data-title="${esc(t.name)}"><span><small>הצעד הבא: לתרגל</small><b>${fmt(t.name)}</b></span>${uIcon('go')}</button>`;
- if(nx&&nx.world===u.world)return link('unit-'+nx.id,'היחידה הבאה',nx.title);
- if(M&&!missionOf(M.id).done)return link('mission-'+M.id,'משימת הבוס של העולם',M.title);
- if(nx)return link('unit-'+nx.id,'עוברים לעולם '+nx.world,nx.title);
- return `<button class="btn cta" data-act="start" data-mode="mixed" data-title="אימון מעורב"><span><small>להמשיך לחזק</small><b>אימון מעורב</b></span>${uIcon('go')}</button>`}
-const dockHTML=u=>{const due=dueKeys().length;return `<section class="dock">${nextStep(u)}<div class="grid2"><button class="btn2" data-act="start" data-mode="mixed" data-title="אימון של 10 דקות">אימון 10 דקות</button><button class="btn2" data-act="start" data-mode="${due?'review':'quick'}" data-title="${due?'חזרה מרווחת':'אימון של 3 דקות'}">${due?'חזרה ('+due+')':'3 דקות מהירות'}</button></div></section>`};
+/* today: three short stops and one button. The button always leads to the first stop that is still open. */
+const cta=(attr,s,t2)=>`<button class="btn cta" ${attr}><span><small>${s}</small><b>${fmt(t2)}</b></span>${uIcon('go')}</button>`;
+const stopAttr=x=>x.st&&x.st.k!=='lesson'?`data-act="go" data-h="${x.st.h}"`:`data-act="stop" data-k="${x.k}"`;
+function todayBox(u){const r=resumable(),L=todayStops(u),done=L.filter(x=>x.done).length,now=L.findIndex(x=>!x.done);
+ const more=now<0?nextStop(u):null;
+ return `<section class="dock today"><div class="row" style="justify-content:space-between"><h2 style="margin:0">היום</h2><span class="mut small">${now<0?'הכול הושלם':done+' מתוך '+L.length+' · עוד כ־'+L.filter(x=>!x.done).reduce((a,x)=>a+x.m,0)+' דקות'}</span></div>
+ ${r?`<div class="card resume"><b>עצרת באמצע: ${fmt(r.title)}</b><div class="mut small">${r.m==='lesson'?LES[r.n][0]+' · ':''}שלב ${r.i+1} מתוך ${r.it.length}</div><button class="btn wide cta2" style="margin-top:10px" data-act="resume">להמשיך מאותו מקום</button><button class="ghost small" style="margin:6px auto 0;display:block" data-act="resdrop">לוותר ולהתחיל מחדש</button></div>`:''}
+ ${now>=0?cta(stopAttr(L[now]),L[now].k==='learn'?(L[now].st.s||''):(done?'התחנה הבאה':'מתחילים')+' · '+L[now].m+' דקות',L[now].t)
+  :`<p style="margin:0 0 10px">סיימת את שלוש התחנות. מחר תחזור ל״חימום״, ושם נבדוק מה נשאר.</p>${more?cta(more.k==='lesson'?`data-act="lesson" data-tool="${more.tool}" data-n="${more.n}"`:`data-act="go" data-h="${more.h}"`,'יש לך עוד כוח? '+more.s,more.t):cta('data-act="start" data-mode="mixed" data-title="אימון מעורב"','להמשיך לחזק','אימון מעורב')}`}
+ <ol class="stops">${L.map((x,i)=>`<li class="${x.done?'done':i===now?'now':''}"><button ${stopAttr(x)}><span class="sn">${x.done?achIcon('check'):i+1}</span><span class="st"><b>${fmt(x.t)}</b><span class="mut small">${fmt(x.d)}</span></span><span class="mut small">${x.m} דק׳</span></button></li>`).join('')}</ol></section>`}
 const goalsHTML=u=>`<div class="card"><h3>בסוף היחידה תוכל</h3><ul style="margin:0;padding-inline-start:20px">${u.goals.map(g=>`<li>${fmt(g)}</li>`).join('')}</ul></div>`;
-function vHome(){rollDay();const u=curUnit(),M=MIS[u.mission],nx=nextUnit(u);const ready=u.tools.every(t=>stars(t.id)>=3);
- return `<section class="hero scene" data-w="${u.world}"><div class="kicker">${esc(unitKicker(u))}</div><h1>${esc(u.title)}</h1><p class="lead">${fmt(u.story)}</p>${sceneTrack(u.world,u.tools[0].train)}</section>
- ${P.place?'':`<section class="welcome"><h2>בוא נמצא את הרמה שלך</h2><p>מבחן אבחון קצר, כ־8 עד 10 דקות. הוא מראה איפה אתה עומד בזיהוי ובדיבור, ובאיזה עולם כדאי לך לעבוד.</p><a href="#place" class="btn">למבחן האבחון</a></section>`}
- ${dockHTML(u)}
- <section class="band"><p class="caption" style="margin:0 0 14px">כל פועל באנגלית הוא רכבת. המשמעות בוחרת אילו קרונות להוסיף.</p>${todayHTML()}
- <h2 style="margin-top:28px">המסלול של היחידה</h2>${pathHTML(unitPath(u),u.world)}
- ${weakHTML(true)}
- <div class="list">${nx?linkRow('unit-'+nx.id,'line',(ready?'מוכן להמשיך: ':'היחידה הבאה: ')+esc(nx.title),ready?'כל הכלים כאן כבר בשלושה כוכבים ומעלה.':'אפשר לעבור בכל רגע. מומלץ אחרי שלושה כוכבים בכל כלי כאן.'):''}
+const foldBox=(t2,d,body,open)=>`<details class="card foldc"${open?' open':''}><summary class="fold"><b>${t2}</b><span class="mut small">${d}</span></summary>${body}</details>`;
+function vHome(){rollDay();const u=curUnit(),M=MIS[u.mission],nx=nextUnit(u),li=levelInfo(),st=streak(),qd=P.daily.q.filter(q=>P.daily.done[q]).length;
+ return `<section class="hero scene" data-w="${u.world}"><div class="kicker">${esc(unitKicker(u))}</div><h1>${esc(u.title)}</h1>${sceneTrack(u.world,u.tools[0].train)}</section>
+ ${P.place||learnedTools().length?'':`<section class="welcome"><h2>בוא נמצא את הרמה שלך</h2><p>מבחן אבחון קצר, כ־8 עד 10 דקות. הוא מראה איפה אתה עומד בזיהוי ובדיבור, ובאיזה עולם כדאי לך לעבוד.</p><a href="#place" class="btn2">למבחן האבחון</a></section>`}
+ ${todayBox(u)}
+ <section class="band"><h2>המסלול של היחידה</h2>${pathHTML(unitPath(u),u.world)}
+ ${foldBox('עוד דרכים להתאמן','חולשות, מעבדה, מפה',`${weakHTML(true)}<div class="list">${linkRow('practice','target','אימון חופשי','אימון מעורב, לבחור מבנה, שרשרת, סבב מהירות ועוד.')}
+ ${nx?linkRow('unit-'+nx.id,'line','היחידה הבאה: '+esc(nx.title),'אפשר לעבור בכל רגע. מומלץ אחרי שכל הכלים כאן עברו את מבחן התחנה.'):''}
  ${M?linkRow('mission-'+M.id,'trophy',esc(M.label),'שיחה אחת שמשתמשת בכל מה שלמדת.'):''}
  ${(P.recs||[]).some(r=>r.m===monthKey())?'':linkRow('record','rec','ההקלטה החודשית של '+esc(monthName(monthKey())),'דקה אחת. כך תשמע בעוד חודש כמה השתפרת.')}
  ${linkRow('lab','flask','המעבדה','מצפן הדקדוק, האזנה, הגייה, 60 שניות, דיבייט וסולם הביטחון.')}
- ${linkRow('map','map','המפה','אתה בעולם '+u.world+'. שבעה עולמות, '+UNITS.length+' יחידות פתוחות.')}</div>
- ${goalsHTML(u)}</section>`}
+ ${linkRow('map','map','המפה','אתה בעולם '+u.world+'. שבעה עולמות, '+UNITS.length+' יחידות פתוחות.')}</div>`)}
+ ${foldBox('נקודות ומשימות','רמה '+li.L+' · '+qd+' מתוך 3 משימות',playerHTML()+questsHTML())}
+ ${foldBox('בסוף היחידה תוכל',u.goals.length+' דברים',`<p>${fmt(u.story)}</p><ul style="margin:0;padding-inline-start:20px">${u.goals.map(g=>`<li>${fmt(g)}</li>`).join('')}</ul>`)}</section>`}
 function vUnit(id){const u=UM[id]||curUnit();const goal={};u.tools.forEach(t=>goal['#tool-'+t.id]=t);
- const steps=unitPath(u).map(s=>{const t=goal[s[0]];return t?[s[0],s[1],t.goal+(P.read[t.id]?'':' ('+t.examples.length+' דוגמאות)'),s[3],s[4]]:s});
+ const steps=unitPath(u).map(s=>{const t=goal[s[0]];return t?[s[0],s[1],t.goal,s[3],s[4]]:s});
  return `<section class="hero scene" data-w="${u.world}"><div class="kicker"><a href="#map">המפה</a> / ${esc(unitKicker(u))}</div><h1>${esc(u.title)}</h1><p class="lead">${fmt(u.story)}</p>${sceneTrack(u.world,u.tools[0].train)}</section>
- ${dockHTML(u)}
- <section class="band"><h2>המסלול</h2><p class="mut">${u.tools.length===2?'שני כלים':u.tools.length+' כלים'}. בכל כלי: גושים מוכנים, הרכבת, הסבר מלא, גשרים מעברית, זוגות השוואה וקיר דוגמאות.</p>${pathHTML(steps,u.world)}
+ ${todayBox(u)}
+ <section class="band"><h2>המסלול</h2><p class="mut">${u.tools.length===2?'שני כלים':u.tools.length+' כלים'}. לכל כלי ארבעה שיעורים קצרים ומבחן תחנה. ההסבר המלא וכל הדוגמאות נמצאים בעמוד הכלי.</p>${pathHTML(steps,u.world)}
  ${goalsHTML(u)}<div class="list">${linkRow('glossary','words','מילון מונחים','כל מונח שמופיע ביחידות, בעברית פשוטה.')}</div></section>`}
+/* the lessons of a tool, at the top of its page */
+function toolLessons(id){const nx=passed(id)?-1:(()=>{const n=[0,1,2,3].find(i=>!lesDone(id,i));return n===undefined?4:n})(),m=P.mem[id],me=P.me[id];
+ return `<section class="band" style="padding-bottom:0"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">השיעורים</h2>${dotsHTML(id)}</div>
+ <div class="lesl">${LES.map(([a,b],n)=>{const dn=n<4?lesDone(id,n):passed(id);return `<button class="lesr ${dn?'done':n===nx?'now':''}" data-act="lesson" data-tool="${id}" data-n="${n}"><span class="sn">${dn?achIcon('check'):n===4?achIcon('star'):n+1}</span><span class="st"><b>${a}</b><span class="mut small">${b}</span></span>${n===nx?'<span class="go">להתחיל</span>':dn?'<span class="mut small">לחזור</span>':''}</button>`}).join('')}</div>
+ ${!passed(id)&&lesCount(id)<4?`<p class="mut small" style="margin:8px 0 0">כבר יודע את זה? אפשר ללכת ישר למבחן התחנה.</p>`:''}
+ ${m?`<div class="card"><h3>נשאר בזיכרון?</h3><div class="memt">${MEMI.slice(0,5).map((d,i)=>`<span class="${i<m.b||m.b>4?'on':i===m.b?'now':''}"><i></i>${d===1?'יום':d===7?'שבוע':d+' ימים'}</span>`).join('')}</div><p class="mut small" style="margin:8px 0 0">${memInfo(id).d}. הבדיקה מופיעה ב״חימום״, בשלוש שאלות.</p></div>`:''}
+ ${me?`<div class="card"><h3>המשפט שלך</h3><div class="row" style="flex-wrap:nowrap">${playBtn(me)}<div class="ltr" style="flex:1;font-size:18px">${esc(me)}</div></div></div>`:''}</section>`}
+/* progress: every tool that was started, by how well it stays in memory */
+function memBoard(){const ids=T.map(t=>t.id).filter(id=>lesOf(id).d||passed(id));const by=k=>ids.filter(id=>memInfo(id).k===k);const N={learn:['לומדים עכשיו','עוד לא עברו את מבחן התחנה'],know:['יודע','עברו את המבחן. הזיכרון עוד טרי'],remember:['זוכר','נשארו אחרי שבוע'],master:['שליטה','נשארו גם אחרי 16 ימים']};
+ return `<div class="sec" id="p-me"><h2>מה נשאר בזיכרון</h2><p class="mut">תשובה נכונה היום היא התחלה. שליטה היא מה שעדיין נמצא שם אחרי שבועיים.</p><div class="memg">${Object.keys(N).map(k=>`<div class="stat ${k}"><b>${by(k).length}</b><span>${N[k][0]}</span></div>`).join('')}</div>${ids.length?`<div class="list">${Object.keys(N).filter(k=>by(k).length).map(k=>`<details${k==='learn'||k==='know'?' open':''}><summary class="fold"><b>${N[k][0]}</b><span class="mut small">${N[k][1]}</span></summary><div class="dbody">${by(k).map(id=>`<a class="memr" href="#tool-${id}"><span style="flex:1"><b>${fmt(TM[id].name)}</b><br><span class="mut small">${memInfo(id).d}</span></span><span class="lgo">${uIcon('go')}</span></a>`).join('')}</div></details>`).join('')}</div>`:'<p class="mut">אחרי השיעור הראשון יופיעו כאן הכלים שלמדת.</p>'}</div>`}
 const FIL={};
 function exList(id){const t=TM[id],f=FIL[id]||'all';const list=t.examples.map((e,i)=>[e,i]).filter(([e])=>f==='all'||e.c===f);
  return `<p class="mut small">${list.length} דוגמאות. לחץ על ״פירוק״ כדי לראות מה כל חלק במשפט עושה.</p>`+list.map(([e,i])=>`<div class="ex">${playBtn(e.e)}<div class="t"><div class="e">${esc(e.e)}</div><div class="h">${esc(e.h)}</div>${e.n?`<div class="n">${fmt(e.n)}</div>`:''}<button class="ghost small" style="margin-top:8px" data-act="bd" data-s="${esc(e.e)}">פירוק</button><div class="bdslot"></div></div></div>`).join('')}
 function vTool(id){const t=TM[id];if(!P.read[id]){P.read[id]=1;save()}const ctxs=[...new Set(t.examples.map(e=>e.c))];
  const w=UM[TU[id]].world;
- return `<section class="hero scene" data-w="${w}"><div class="kicker"><a href="#unit-${TU[id]}">${esc(UM[TU[id]].title)}</a></div><h1>${fmt(t.name)}</h1><div class="tag">${esc(t.tag)}</div><p class="lead">${fmt(t.goal)}</p><div style="margin-top:10px">${starsHTML(id)}</div>${sceneTrack(w,t.train)}</section>
+ return `<section class="hero scene" data-w="${w}"><div class="kicker"><a href="#unit-${TU[id]}">${esc(UM[TU[id]].title)}</a></div><h1>${fmt(t.name)}</h1><div class="tag">${esc(t.tag)}</div><p class="lead">${fmt(t.goal)}</p>${sceneTrack(w,t.train)}</section>
+ ${toolLessons(id)}
+ <section class="band" style="padding-bottom:8px"><h2 style="margin:0">הספר של הכלי</h2><p class="mut" style="margin:4px 0 0">כל ההסברים, הגשרים ו־${t.examples.length} הדוגמאות, לקריאה ולחיפוש. אין צורך לקרוא הכול לפני שמתחילים.</p></section>
  ${jumpTabs([['s-ch','גושים'],['s-ex','הסבר'],['s-br','גשרים'],['s-pa','זוגות'],['s-wa','דוגמאות'],['s-go','תרגול','btn']],'קפיצה לחלק בכלי')}
- <section class="band"><div class="sec" id="s-ch"><h2>גושים מוכנים</h2><p class="mut">ביטויים שלמים שאפשר להשתמש בהם כבר עכשיו. קודם משתמשים, אחר כך מבינים איך הם בנויים.</p>
+ <section class="band"><details class="sec" id="s-ch"><summary class="fold"><h2>גושים מוכנים</h2></summary><p class="mut">ביטויים שלמים שאפשר להשתמש בהם כבר עכשיו. קודם משתמשים, אחר כך מבינים איך הם בנויים.</p>
  ${t.chunks.map(c=>`<div class="ex">${playBtn(c.e.replace(/…/g,''))}<div class="t"><div class="e">${esc(c.e)}</div><div class="h">${esc(c.h)}</div>${c.n?`<div class="n">${fmt(c.n)}</div>`:''}</div></div>`).join('')}
- </div><div class="sec" id="s-ex"><h2>ההסבר המלא</h2><div class="secs">${t.sections.map(s=>`<h3>${fmt(s.h)}</h3>${s.p.map(p=>p.startsWith('§')?formulaHTML(p.slice(1)):paraHTML(p)).join('')}`).join('')}</div></div>
- <div class="sec" id="s-br"><h2>גשרים מעברית</h2><p class="mut">איך מחשבה בעברית הופכת למשפט באנגלית, בלי לתרגם מילה במילה.</p>
+ </details><details class="sec" id="s-ex"><summary class="fold"><h2>ההסבר המלא</h2></summary><div class="secs">${t.sections.map(s=>`<h3>${fmt(s.h)}</h3>${s.p.map(p=>p.startsWith('§')?formulaHTML(p.slice(1)):paraHTML(p)).join('')}`).join('')}</div></details>
+ <details class="sec" id="s-br"><summary class="fold"><h2>גשרים מעברית</h2></summary><p class="mut">איך מחשבה בעברית הופכת למשפט באנגלית, בלי לתרגם מילה במילה.</p>
  ${t.bridges.map(b=>`<div class="ex"><div class="t"><div>${esc(b.h)}</div><div class="e" style="color:var(--sky);margin:2px 0">${esc(b.e)}</div><div class="n">${fmt(b.n)}</div></div>${playBtn(b.e.replace(/…/g,''))}</div>`).join('')}
- </div><div class="sec" id="s-pa"><h2>זוגות השוואה</h2><p class="mut">אותו רעיון, שינוי קטן, משמעות אחרת.</p>
+ </details><details class="sec" id="s-pa"><summary class="fold"><h2>זוגות השוואה</h2></summary><p class="mut">אותו רעיון, שינוי קטן, משמעות אחרת.</p>
  ${t.pairs.map(p=>`<div class="card"><div class="pair"><div><div class="row" style="flex-wrap:nowrap">${playBtn(p.a[0])}<span class="ltr" style="font-weight:500">${esc(p.a[0])}</span></div><p class="mut small" style="margin:6px 0 0">${esc(p.a[1])}</p></div><div><div class="row" style="flex-wrap:nowrap">${playBtn(p.b[0])}<span class="ltr" style="font-weight:500">${esc(p.b[0])}</span></div><p class="mut small" style="margin:6px 0 0">${esc(p.b[1])}</p></div></div><p style="margin:10px 0 0">${fmt(p.w)}</p></div>`).join('')}
- </div><div class="sec" id="s-wa"><h2>קיר הדוגמאות</h2><div class="filters" role="group" aria-label="סינון לפי נושא"><button data-act="filter" data-id="${id}" data-c="all" aria-pressed="${(FIL[id]||'all')==='all'}">הכול</button>${ctxs.map(c=>`<button data-act="filter" data-id="${id}" data-c="${c}" aria-pressed="${FIL[id]===c}">${esc(CTX[c]||c)}</button>`).join('')}</div>
+ </details><details class="sec" id="s-wa"><summary class="fold"><h2>קיר הדוגמאות</h2></summary><div class="filters" role="group" aria-label="סינון לפי נושא"><button data-act="filter" data-id="${id}" data-c="all" aria-pressed="${(FIL[id]||'all')==='all'}">הכול</button>${ctxs.map(c=>`<button data-act="filter" data-id="${id}" data-c="${c}" aria-pressed="${FIL[id]===c}">${esc(CTX[c]||c)}</button>`).join('')}</div>
  <div id="exlist">${exList(id)}</div>
  <div class="needai" style="margin-top:12px"><button class="btn2 wide" data-act="more" data-id="${id}">עוד 5 דוגמאות חדשות מהמאמן</button><div id="morebox"></div></div>
- </div><div class="sec" id="s-go"><h2>עכשיו תורך</h2><p class="mut">התשובות הנכונות כאן נותנות את כוכבי השליטה של הכלי.</p><div class="grid2"><button class="btn" data-act="start" data-mode="tool" data-tool="${id}" data-title="${esc(t.name)}">תרגל את הכלי</button><button class="btn2" data-act="start" data-mode="shadow" data-tool="${id}" data-title="Shadowing: ${esc(t.name)}">הקשב וחזור</button></div>
+ </details><div class="sec" id="s-go"><h2>תרגול חופשי</h2><p class="mut">כוכבי התרגול של הכלי: ${starsHTML(id)}</p><div class="grid2"><button class="btn" data-act="start" data-mode="tool" data-tool="${id}" data-title="${esc(t.name)}">תרגל את הכלי</button><button class="btn2" data-act="start" data-mode="shadow" data-tool="${id}" data-title="Shadowing: ${esc(t.name)}">הקשב וחזור</button></div>
  <button class="btn2 wide" style="margin-top:10px" data-act="start" data-mode="indep" data-tool="${id}" data-title="מבחן עצמאות: ${esc(t.name)}">מבחן עצמאות (הכוכב החמישי)</button></div></section>`}
 function vForms(){if(!P.read.v3){P.read.v3=1;save()}
  return `<section class="hero scene" data-w="${UM[LEGACY].world}"><div class="kicker"><a href="#unit-${LEGACY}">${esc(UM[LEGACY].title)}</a></div><h1>הצורה השלישית</h1><p class="lead">${fmt('הצורה שבאה אחרי have: been, seen, eaten. לא משננים רשימה. מזהים משפחות, שומעים, ומשתמשים, עד שזה יוצא לבד.')}</p><div style="margin-top:10px">${starsHTML('v3')}</div>${sceneTrack(UM[LEGACY].world,[["I've","have","אני + have"],["seen","v3","הצורה השלישית"],["it","rest","השאר"]])}</section>
@@ -13916,7 +14581,8 @@ function vPractice(){const due=dueKeys().length,u=curUnit(),M=MIS[u.mission];con
  <div class="mainp" data-w="${u.world}"><h2>אימון מעורב</h2><p>כל סוגי המשחקים, מתוך ״${esc(u.title)}״ ומיחידות שכבר התחלת. הקושי מתאים את עצמו לתוצאות שלך, ומה שטעית בו חוזר אליך.</p><div class="grid2"><button class="btn" ${modeAttr('mixed','אימון מעורב')}>15 פריטים</button><button class="btn2" ${modeAttr('quick','אימון קצר')}>6 פריטים</button></div></div>
  <div class="card"><div class="row" style="flex-wrap:nowrap"><div style="flex:1"><h2 style="margin:0">חזרה מרווחת</h2><p class="mut small" style="margin:2px 0 0">${due?'פריטים שמחכים לך היום':'אין כרגע פריטים לחזרה. מה שתטעה בו יחזור לכאן מחר.'}</p></div><b style="font-family:var(--disp);font-size:52px;line-height:.8">${due}</b></div>${due?`<button class="btn2 wide" style="margin-top:12px" ${modeAttr('review','חזרה מרווחת')}>התחל חזרה</button>`:''}</div>
  ${weakHTML(false)}
- <h2 style="margin-top:28px">סבבים מיוחדים</h2><div class="labg">${gTile('bolt','סבב מהירות','20 שאלות, 10 שניות לכל אחת, עד שהתשובה יוצאת בלי לחשוב.',modeAttr('speed','סבב מהירות'))}${gTile('repeat','הקשב וחזור','8 משפטים. שומעים וחוזרים בקול באותו קצב.',modeAttr('shadow','הקשב וחזור'))}${us.some(x=>x.forms)?gTile('forms','הצורה השלישית','been, seen, done: לפי משפחות, בלי לשנן.',modeAttr('v3','הצורה השלישית')):''}${M?gTile('trophy','משימת בוס',esc(M.title),'#mission-'+M.id):''}${gTile('flask','המעבדה','מצפן הדקדוק, האזנה, הגייה, 60 שניות, דיבייט ועוד.','#lab')}</div>
+ <h2 style="margin-top:28px">לבחור ולבנות</h2><div class="labg">${gTile('compass','איזה מבנה?','10 מחשבות בעברית. מה המשפט אומר, ואיזה מבנה צריך?',modeAttr('pick','איזה מבנה?'))}${gTile('line','קרון אחר קרון','8 משפטים. בכל קרון מחליטים על הצורה.',modeAttr('wag','קרון אחר קרון'))}${gTile('swap','שרשרת','3 משפטים שמשתנים צעד אחר צעד: מי, לא, שאלה, זמן.',modeAttr('chain','שרשרת'))}${gTile('write','בונה משפטים','מסדרים מילים למשפט, ואומרים אותו.',modeAttr('tiles','בונה משפטים'))}</div>
+ <h2>סבבים מיוחדים</h2><div class="labg">${gTile('bolt','סבב מהירות','20 שאלות, 10 שניות לכל אחת, עד שהתשובה יוצאת בלי לחשוב.',modeAttr('speed','סבב מהירות'))}${gTile('repeat','הקשב וחזור','8 משפטים. שומעים וחוזרים בקול באותו קצב.',modeAttr('shadow','הקשב וחזור'))}${us.some(x=>x.forms)?gTile('forms','הצורה השלישית','been, seen, done: לפי משפחות, בלי לשנן.',modeAttr('v3','הצורה השלישית')):''}${M?gTile('trophy','משימת בוס',esc(M.title),'#mission-'+M.id):''}${gTile('flask','המעבדה','מצפן הדקדוק, האזנה, הגייה, 60 שניות, דיבייט ועוד.','#lab')}</div>
  <h2>תרגול של כלי אחד</h2><p class="mut">מבחן עצמאות הוא 5 משפטים חדשים בלי רמזים. 5 מתוך 5 נותנים את הכוכב החמישי.</p>
  <div class="list">${us.map((x,i)=>`<details${i?'':' open'}><summary class="fold"><b>${esc(x.title)}</b><span class="mut small">${unitStars(x)}/${unitMax(x)} ★</span></summary><div class="dbody">${x.tools.map(tool).join('')}</div></details>`).join('')}</div></section>`}
 /* the weak-spot card: the three tools, why each one, and a button. On the home screen only when it rests on real data (mistakes or the placement test). */
@@ -13927,15 +14593,15 @@ function weakHTML(home){const w=weakTools();if(home&&w.src==='stars')return '';
 /* ---------- scene & mission ---------- */
 let SCN={uid:'',i:0,ans:[]};
 function vScene(uid){const u=UM[uid]||curUnit(),SC=u.scene;if(!SC)return vUnit(u.id);if(SCN.uid!==u.id)SCN={uid:u.id,i:0,ans:[]};const q=SC.q[SCN.i];if(!q)return sceneEnd(u);
- return `<section class="band"><div class="kicker">סצנת פתיחה · ${esc(u.title)} · ${SCN.i+1} מתוך ${SC.q.length}</div><h1>נסה לפני שלומדים</h1><p class="mut">${fmt(SC.intro||'ענה כמו שאתה יכול עכשיו, גם אם לא בטוח. אין ציון.')}</p>
+ return `<section class="band"><div class="kicker">סצנת פתיחה · ${esc(u.title)} · ${SCN.i+1} מתוך ${SC.q.length}</div><h1>${sceneOf(u.id).first&&!SCN.i&&u.tools.some(t=>passed(t.id))?'אותה סצנה, אחרי הלימוד':'נסה לפני שלומדים'}</h1><p class="mut">${fmt(SC.intro||'ענה כמו שאתה יכול עכשיו, גם אם לא בטוח. אין ציון.')}</p>
  <div class="card"><div class="mut small">${esc(SC.who)}</div><div class="bubble them">${esc(q.e)}</div><div class="row">${playBtn(q.e)}<span class="mut small">${esc(q.h)}</span></div>
  <div class="row" style="align-items:flex-start;margin-top:12px;flex-wrap:nowrap"><textarea id="scA" rows="3" dir="ltr" placeholder="Your answer"></textarea>${micBtn('scA')}</div><div id="err" class="small" style="color:var(--red)"></div>
- <div class="row" style="margin-top:10px"><button class="btn" data-act="scnext">הבא</button><button class="ghost" data-act="scskip">דלג</button></div></div></section>`}
+ <div class="row" style="margin-top:10px"><button class="btn" data-act="scnext">הבא</button><button class="ghost" data-act="scskip">לא יודע. הבא</button></div></div>${!SCN.i&&!sceneOf(u.id).first?`<button class="ghost small" style="display:block;margin:0 auto" data-act="lesson" data-tool="${u.tools[0].id}" data-n="0">לדלג על הסצנה, ישר לשיעור הראשון</button>`:''}</section>`}
 function sceneEnd(u){const sc=sceneOf(u.id),SC=u.scene;const first=!sc.first;if(SCN.ans.length&&!SCN.saved){SCN.saved=true;if(first){sc.first=SCN.ans.slice();sc.ft=Date.now()}else{sc.last=SCN.ans.slice();sc.lt=Date.now()}markDay();achCheck();save()}
  const ans=SCN.ans.length?SCN.ans:(sc.first||[]);
- return `<section class="band"><h1>כל הכבוד שניסית</h1><p>זה הבסיס שלנו. עכשיו אפשר לראות איך דובר שוטף היה עונה. ${fmt(SC.after||'')}</p>
- ${SC.q.map((q,i)=>`<div class="card"><div class="bubble them">${esc(q.e)}</div>${ans[i]?`<p class="mut small">מה שענית:</p><div class="ltr">${esc(ans[i])}</div>`:''}<p class="mut small" style="margin-top:8px">תשובה לדוגמה (אפשר להתאים לחיים שלך):</p><div class="row">${playBtn(q.m)}<div class="ltr" style="flex:1;color:var(--teal)">${esc(q.m)}</div></div>${bdHTML(q.m.split(' / ')[0])}</div>`).join('')}
- <a href="#tool-${u.tools[0].id}" class="btn">לכלי הראשון: ${esc(u.tools[0].name)}</a></section>`}
+ return `<section class="band"><h1>${first||!SCN.ans.length?'כל הכבוד שניסית':'תראה את ההבדל'}</h1><p>${first||!SCN.ans.length?'זה הבסיס שלנו.':'אלה אותן שאלות, לפני היחידה ואחריה.'} עכשיו אפשר לראות איך דובר שוטף היה עונה. ${fmt(SC.after||'')}</p>
+ ${SC.q.map((q,i)=>`<div class="card"><div class="bubble them">${esc(q.e)}</div>${!first&&sc.first&&sc.first[i]&&SCN.ans.length?`<p class="mut small">בפעם הראשונה ענית:</p><div class="ltr mut">${esc(sc.first[i])}</div>`:''}${ans[i]?`<p class="mut small">${!first&&SCN.ans.length?'ועכשיו:':'מה שענית:'}</p><div class="ltr">${esc(ans[i])}</div>`:''}<p class="mut small" style="margin-top:8px">תשובה לדוגמה (אפשר להתאים לחיים שלך):</p><div class="row">${playBtn(q.m)}<div class="ltr" style="flex:1;color:var(--teal)">${esc(q.m)}</div></div>${bdHTML(q.m.split(' / ')[0])}</div>`).join('')}
+ ${(()=>{const s=nextLesson(u);return s?`<button class="btn wide" data-act="lesson" data-tool="${s.tool}" data-n="${s.n}">לשיעור: ${fmt(TM[s.tool].name)}</button>`:'<a href="#home" class="btn">להמשיך</a>'})()}</section>`}
 let MS=null;
 function vMission(mid){const M=MIS[mid]||MIS[curUnit().mission]||MIS[LEGACY];if(!MS||MS.id!==M.id)MS={id:M.id,log:[],msgs:[],n:0,busy:false,fb:null,offline:false,i:0};
  const done=MS.n>=M.turns,st=missionOf(M.id);
@@ -14002,9 +14668,9 @@ function vProgress(){const deckN=Object.keys(P.deck).length,due=dueKeys().length
  const row=(l,v,m)=>`<div style="margin:6px 0"><div class="row" style="justify-content:space-between"><span>${esc(l)}</span><span class="mut small">${v}</span></div><div class="bar"><i style="width:${Math.round(100*v/Math.max(1,m))}%;background:var(--coral)"></i></div></div>`;
  const toolRow=t=>{const x=P.tools[t.id];return `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b style="font-weight:500">${fmt(t.name)}</b>${starsHTML(t.id)}</div>${x.rec+x.build+x.say+x.fast||x.indep?`<div class="mut small">מזהה ${Math.min(x.rec,6)}/6, בונה ${Math.min(x.build,6)}/6, אומר ${Math.min(x.say,6)}/6, מהר ${Math.min(x.fast,8)}/8, מבחן עצמאות ${x.indep?'עבר':'עוד לא'}</div>`:''}</div>`};
  const scenes=UNITS.filter(u=>u.scene&&sceneOf(u.id).first);
- const jump=jumpTabs([['p-st','כוכבים'],['p-er','טעויות'],['p-ba','לפני ואחרי'],['p-ac','הישגים'],['aiset','מאמן AI'],['p-se','הגדרות וגיבוי']],'קפיצה לחלק במסך');
+ const jump=jumpTabs([['p-me','זיכרון'],['p-st','כוכבים'],['p-er','טעויות'],['p-ba','לפני ואחרי'],['p-ac','הישגים'],['aiset','מאמן AI'],['p-se','הגדרות וגיבוי']],'קפיצה לחלק במסך');
  return `<section class="band" style="padding-bottom:12px"><h1>ההתקדמות שלך</h1><div class="card">${playerHTML()}</div><div class="grid3">${statBox(streak(),'ימים ברצף')}${statBox(P.spoken,'משפטים שאמרת בקול')}${statBox(P.answers,'תשובות')}${statBox(accPct(),'דיוק כללי')}${statBox(deckN,'פריטים בחזרה')}${statBox(due,'לחזרה היום')}</div></section>${jump}<section class="band">
- <div class="sec" id="p-st"><h2>כוכבי שליטה</h2><p class="mut">כוכב ראשון: מזהה. שני: בונה. שלישי: אומר. רביעי: אומר מהר. חמישי: עצמאי.</p><div class="list">${window.WORLDS.map(W=>{const wu=UNITS.filter(x=>x.world===W.n);if(!wu.length)return '';return `<details data-w="${W.n}"${W.n===curUnit().world?' open':''}><summary class="fold"><b style="color:var(--wt)">עולם ${W.n}: ${esc(W.t)}</b><span class="mut small">${wu.reduce((a,x)=>a+unitStars(x),0)}/${wu.reduce((a,x)=>a+unitMax(x),0)} ★</span></summary><div class="dbody">${wu.map(u=>`<h3 style="margin:14px 0 2px">${esc(u.title)} <span class="mut small">${unitStars(u)}/${unitMax(u)}</span></h3>${u.tools.map(toolRow).join('')}${u.forms?`<div style="padding:8px 0"><div class="row" style="justify-content:space-between"><b style="font-weight:500">הצורה השלישית</b>${starsHTML('v3')}</div><div class="mut small">נכונות ${Math.min(P.tools.v3.rec,20)}/20 · במהירות ${Math.min(P.tools.v3.fast,15)}/15</div></div>`:''}`).join('')}</div></details>`}).join('')}</div></div>
+ ${memBoard()}<div class="sec" id="p-st"><h2>כוכבי תרגול</h2><p class="mut">כמה תרגלת בכל צורה. כוכב ראשון: מזהה. שני: בונה. שלישי: אומר. רביעי: אומר מהר. חמישי: עצמאי.</p><div class="list">${window.WORLDS.map(W=>{const wu=UNITS.filter(x=>x.world===W.n);if(!wu.length)return '';return `<details data-w="${W.n}"${W.n===curUnit().world?' open':''}><summary class="fold"><b style="color:var(--wt)">עולם ${W.n}: ${esc(W.t)}</b><span class="mut small">${wu.reduce((a,x)=>a+unitStars(x),0)}/${wu.reduce((a,x)=>a+unitMax(x),0)} ★</span></summary><div class="dbody">${wu.map(u=>`<h3 style="margin:14px 0 2px">${esc(u.title)} <span class="mut small">${unitStars(u)}/${unitMax(u)}</span></h3>${u.tools.map(toolRow).join('')}${u.forms?`<div style="padding:8px 0"><div class="row" style="justify-content:space-between"><b style="font-weight:500">הצורה השלישית</b>${starsHTML('v3')}</div><div class="mut small">נכונות ${Math.min(P.tools.v3.rec,20)}/20 · במהירות ${Math.min(P.tools.v3.fast,15)}/15</div></div>`:''}`).join('')}</div></details>`}).join('')}</div></div>
  <div class="sec" id="p-er"><h2>מפת הטעויות</h2><p class="mut small">איפה טעית הכי הרבה, ביחידות שאתה עובד עליהן. משם כדאי להתחיל את האימון הבא.</p>${errT.map(([l,v])=>row(l,v,maxE)).join('')}${errT.some(x=>x[1]>0)?'<button class="btn wide" style="margin-top:10px" data-act="start" data-mode="weak" data-title="אימון נקודות החולשה">אימון על נקודות החולשה (12 פריטים)</button>':''}<h3 style="margin-top:12px">לפי סוג תרגיל</h3>${Object.keys(TYN).map(k=>row(TYN[k],P.err['type_'+k]||0,Math.max(1,...Object.keys(TYN).map(z=>P.err['type_'+z]||0)))).join('')}</div>
  <div class="sec" id="p-ba"><h2>לפני ואחרי</h2>${scenes.length?scenes.map(u=>{const sc=sceneOf(u.id);return `<h3 style="margin:12px 0 4px">${esc(u.title)}</h3>`+u.scene.q.map((q,i)=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="ltr mut small">${esc(q.e)}</div><p class="mut small" style="margin:4px 0 0">בהתחלה:</p><div class="ltr">${esc((sc.first||[])[i]||'—')}</div>${sc.last?`<p class="mut small" style="margin:4px 0 0">עכשיו:</p><div class="ltr" style="color:var(--teal)">${esc((sc.last||[])[i]||'—')}</div>`:''}</div>`).join('')+(sc.last?'':`<p class="mut small" style="margin-top:8px">${u.legacy?'אחרי משימת הראיון':'כשתעשה את סצנת הפתיחה שוב, בסוף היחידה,'} יופיעו כאן גם התשובות החדשות שלך.</p>`)}).join(''):`<p class="mut">עוד לא עשית סצנת פתיחה.</p><a href="#scene-${curUnit().id}" style="color:var(--sky)">לסצנת הפתיחה</a>`}</div>
  ${placeCardHTML()}<div class="sec" id="p-ac">${achHTML()}</div>${settingsHTML()}</section>`}
@@ -14045,7 +14711,7 @@ function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')
  view.innerHTML=html;nav();topBar();aiChip();tabSpy()}
 /* the train rolls in once, when a screen opens, and not when the same screen is drawn again */
 let ENTER=0,ROUTED=false;
-function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;if(changed)labStop();cur=h;const base=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);
+function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;if(changed){labStop();setTimeout(celFlush,0)}cur=h;const base=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);
  if(base==='scene'&&changed)SCN={uid:h.includes('-')?arg:curUnit().id,i:0,ans:[]};
  /* opening a unit makes it the one on the home screen */
  if(base==='unit'&&h.includes('-')&&UM[arg]&&P.cu!==arg){P.cu=arg;save()}
@@ -14057,9 +14723,21 @@ function act(a,el){const it=S&&S.items[S.i];
  switch(a){
  case 'go':location.hash='#'+el.dataset.h;break;
  case 'start':startSession(el.dataset.mode,el.dataset.tool||null,el.dataset.title);break;
- case 'quit':clearTimer();if(S&&S.done)summary();else{S=null;location.hash='#practice'}break;
+ case 'quit':clearTimer();if(S&&GUIDED.has(S.mode)){if(S.i>0&&S.i<S.items.length)toast('השיעור נשמר. בבית מחכה כפתור שמחזיר אותך לאותו מקום.');else P.res=null;save();S=null;location.hash='#home';break}if(S&&S.done)summary();else{S=null;location.hash='#practice'}break;
  case 'again':if(S)startSession(S.mode,S.tool,S.title);break;
  case 'next':next();break;
+ case 'lesson':startGuided('lesson',el.dataset.tool,+el.dataset.n);break;
+ case 'stop':{const u=curUnit();if(el.dataset.k==='learn'){const st=nextStop(u);if(st&&st.k==='lesson')startGuided('lesson',st.tool,st.n);else if(st)location.hash='#'+st.h}else startGuided(el.dataset.k)}break;
+ case 'resume':if(!resumeSession()){toast('לא הצלחתי לשחזר את השיעור. אפשר להתחיל אותו מחדש.');render()}break;
+ case 'resdrop':P.res=null;save();render();break;
+ case 'wag':wagTap(el);break;
+ case 'srev':{const b=$('#revb');if(b)b.hidden=false;el.remove();keepSeen('#revb .stepbar')}break;
+ case 'sayrev':sayReveal();break;
+ case 'sayself':saySelf(el.dataset.v==='1');break;
+ case 'chrev':if(it&&!it._done){addSpoken();drawChain(it,true)}break;
+ case 'chself':chainSelf(el.dataset.v==='1');break;
+ case 'sprev':if(it&&!it._done){const f=$('#sp');if(f)f.disabled=true;document.querySelectorAll('[data-act=scheck],[data-act=sprev]').forEach(b=>b.remove());it._said=true;addSpoken();const s=it.src;$('#fb').innerHTML=`<div class="fb"><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:21px;font-weight:700;color:var(--teal)">${esc(s.e)}</div></div>${arr(s.a).length?`<p class="mut small" style="margin:8px 0 0">גם נכון: <bdi dir="ltr">${arr(s.a).map(esc).join(' / ')}</bdi></p>`:''}${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${foldBd(s.e,true)}${selfBar('sayself','היה שונה')}</div>`;keepSeen('#fb')}break;
+ case 'mesave':{const v=(($('#meT')||{}).value||'').trim();if(!v){toast('כתוב או הכתב משפט אחד, או לחץ ״לדלג הפעם״.');break}P.me[it.t]=v;addSpoken();next()}break;
  case 'opt':answerMCQ(el);break;
  case 'tile':if(it&&!it._done){const i=+el.dataset.i;const k=it._sel.indexOf(i);if(k>=0)it._sel.splice(k,1);else it._sel.push(i);const e=$('#err');if(e)e.textContent='';drawTiles(it)}break;
  case 'treset':if(it&&!it._done){it._sel=[];drawTiles(it)}break;
@@ -14075,7 +14753,7 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'bd':{const slot=el.nextElementSibling;if(slot)slot.innerHTML=slot.innerHTML?'':bdHTML(el.dataset.s)}break;
  case 'filter':FIL[el.dataset.id]=el.dataset.c;$('#exlist').innerHTML=exList(el.dataset.id);document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===el?'true':'false'));break;
  case 'more':moreEx(el);break;
- case 'jump':{const g=document.getElementById(el.dataset.i);if(g)g.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})}break;
+ case 'jump':{const g=document.getElementById(el.dataset.i);if(g){if(g.tagName==='DETAILS')g.open=true;g.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})}}break;
  case 'goai':{const g=()=>{const s=$('#aiset');if(s)s.scrollIntoView({block:'start'})};if(cur==='progress')g();else{location.hash='#progress';setTimeout(g,80)}}break;
  case 'theme':SET.theme=el.dataset.v;saveSet();applyTheme();render();break;
  case 'scnext':case 'scskip':{const f=$('#scA');const v=(f&&f.value||'').trim();if(a==='scnext'&&!v){$('#err').textContent='כתוב או הכתב תשובה, או לחץ ״דלג״.';return}if(MICUSED&&v)addSpoken();MICUSED=false;SCN.ans[SCN.i]=v;SCN.i++;view.innerHTML=vScene(SCN.uid);window.scrollTo(0,0)}break;

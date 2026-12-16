@@ -1,7 +1,7 @@
 /* ---------- game: XP, levels, daily quests, weekly challenge, streak freezes, achievements ----------
    XP comes only from mastery: a right answer, a sentence said aloud, a new star, a finished quest or mission.
    Time on screen earns nothing. */
-const XP={answer:10,spoken:5,star:50,quest:30,allQuests:50,week:200,mission:100,indep:150};
+const XP={lesson:40,check:100,answer:10,spoken:5,star:50,quest:30,allQuests:50,week:200,mission:100,indep:150};
 const STAR_NAMES=['מזהה','בונה','אומר','אומר מהר','עצמאי'];
 const lvlNeed=L=>50*L*(L+1);
 function levelOf(xp){let L=1;while(xp>=lvlNeed(L))L++;return L}
@@ -14,6 +14,9 @@ function starDiff(before){const after=starSnap();for(const id in after){const d=
 function weekKey(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day+3);const y=x.getFullYear();const first=new Date(y,0,4);const w=1+Math.round(((x-first)/864e5-3+((first.getDay()+6)%7))/7);return y+'-W'+String(w).padStart(2,'0')}
 function seeded(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return ()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
 const QUESTS={
+ lesson:{t:'סיים שיעור אחד',n:1,v:d=>(d.sess.lesson||0)+(d.sess.check||0)},
+ talk:{t:'סיים את ״לדבר״ של היום',n:1,v:d=>d.sess.talk||0},
+ pick:{t:'בחר נכון מבנה ל־4 משפטים',n:4,v:d=>d.types.pick||0},
  correct15:{t:'ענה נכון על 15 שאלות',n:15,v:d=>d.correct},
  correct25:{t:'ענה נכון על 25 שאלות',n:25,v:d=>d.correct},
  spoken5:{t:'אמור 5 משפטים בקול',n:5,v:d=>d.spoken},
@@ -33,7 +36,7 @@ const QUESTS={
  listen:{t:'האזן לשיחה וענה נכון',n:1,v:d=>d.sess.listen||0}
 };
 function pickQuests(day){const r=seeded('fq'+day);const pick=a=>a[Math.floor(r()*a.length)];
- const c=['speed','mixed','shadow','tool','trap5','tiles4','trans','sixty','listen'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
+ const c=['lesson','lesson','lesson','talk','talk','pick','speed','mixed','shadow','trap5','tiles4','trans','listen'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
  return [pick(['correct15','correct15','correct25']),pick(['spoken5','spoken10','speak3']),pick(c)]}
 function blankDaily(d){return {d,correct:0,spoken:0,mine:0,sess:{},types:{},q:pickQuests(d),done:{},all:0,clear:0}}
 function rollDay(){const t=today();if(!P.daily||P.daily.d!==t)P.daily=blankDaily(t);
@@ -68,6 +71,11 @@ const ACH=[
  {id:'first',t:'צעד ראשון',d:'סיימת סבב אימון ראשון',ok:()=>P.stat.sessions>=1,ic:'step'},
  {id:'place',t:'יודע איפה אני',d:'סיימת את מבחן האבחון',ok:()=>!!P.place,ic:'map'},
  {id:'scene',t:'ניסיון ראשון',d:'ענית בסצנת פתיחה',ok:()=>!!P.scene.first||Object.keys(P.scenes).some(k=>P.scenes[k].first),ic:'chat'},
+ {id:'les1',t:'התחנה הראשונה',d:'סיימת שיעור ראשון',ok:()=>Object.keys(P.les).some(k=>P.les[k].d),ic:'step'},
+ {id:'chk1',t:'עבר את המבחן',d:'עברת מבחן תחנה של כלי אחד',ok:()=>Object.keys(P.mem).length>=1,ic:'check'},
+ {id:'chk10',t:'עשר תחנות',d:'עברת מבחן תחנה של 10 כלים',ok:()=>Object.keys(P.mem).length>=10,ic:'map'},
+ {id:'mem2',t:'זה נשאר',d:'זכרת כלי גם אחרי שבוע',ok:()=>Object.keys(P.mem).some(k=>P.mem[k].b>=3),ic:'flame'},
+ {id:'mem4',t:'שליטה אמיתית',d:'זכרת כלי גם אחרי יותר משבועיים',ok:()=>Object.keys(P.mem).some(k=>P.mem[k].b>=4),ic:'trophy'},
  {id:'v10',t:'הקול שלי',d:'10 משפטים בקול',ok:()=>P.spoken>=10,ic:'mic'},
  {id:'v100',t:'מאה משפטים',d:'100 משפטים בקול',ok:()=>P.spoken>=100,ic:'mic'},
  {id:'v500',t:'דובר',d:'500 משפטים בקול',ok:()=>P.spoken>=500,ic:'mic'},
@@ -99,10 +107,14 @@ const achIcon=k=>SV+(ACH_IC[k]||ACH_IC.star)+'</svg>';
 /* ---------- celebrations: one at a time, never blocking ---------- */
 let CEL=[],CELON=false;
 function celebrate(o){CEL.push(o);if(CEL.length>6)CEL.splice(1,CEL.length-6);if(!CELON)nextCel()}
-function nextCel(){const o=CEL.shift();if(!o){CELON=false;return}CELON=true;const d=document.createElement('div');d.className='cel cel-'+o.k;d.setAttribute('role','status');
+/* nothing covers a lesson: what was earned waits for its end */
+const celHold=()=>typeof location==='object'&&location.hash==='#session'&&S&&!S._fin&&GUIDED.has(S.mode);
+function nextCel(){if(celHold()){CELON=false;return}const o=CEL.shift();if(!o){CELON=false;return}CELON=true;const d=document.createElement('div');d.className='cel cel-'+o.k;d.setAttribute('role','status');
  const ic=o.k==='level'?'trophy':o.k==='star'?'star':o.k==='freeze'?'snow':o.k==='quest'?'target':'trophy';
  d.innerHTML=`<span class="celic">${achIcon(ic)}</span><span><b>${esc(o.t)}</b>${o.d?`<br><span class="small">${esc(o.d)}</span>`:''}</span>`;
  document.body.appendChild(d);d._t=setTimeout(()=>{d.remove();nextCel()},o.k==='level'?4200:3200)}
+
+const celFlush=()=>{if(CEL.length&&!CELON)nextCel()};
 
 /* ---------- views ---------- */
 /* the level, the points to the next one, the streak and its freezes, in one strip */

@@ -11,8 +11,14 @@ const EVERB=[
  {b:'read',p:'read',pp:'read',r:'a book',h:'לקרוא'},{b:'write',p:'wrote',pp:'written',r:'emails',h:'לכתוב'},
  {b:'drive',p:'drove',pp:'driven',r:'to work',h:'לנהוג'},{b:'meet',p:'met',pp:'met',r:'friends',h:'לפגוש'},
  {b:'buy',p:'bought',pp:'bought',r:'groceries',h:'לקנות'},{b:'make',p:'made',pp:'made',r:'lunch',h:'להכין'}];
+/* what comes after be: there is no verb in these sentences. The same number of entries as EVERB, so a task key works for both. */
+const EBE=[{r:'tired',h:'עייף'},{r:'at home',h:'בבית'},{r:'late',h:'מאחר'},{r:'ready',h:'מוכן'},{r:'hungry',h:'רעב'},{r:'at work',h:'בעבודה'},{r:'busy',h:'עסוק'},{r:'in Tel Aviv',h:'בתל אביב'},
+ {r:'sick',h:'חולה'},{r:'nervous',h:'לחוץ'},{r:'in a meeting',h:'בפגישה'},{r:'happy',h:'שמח'},{r:'outside',h:'בחוץ'},{r:'cold',h:'קר לו'},{r:'at the airport',h:'בשדה התעופה'},{r:'angry',h:'כועס'}];
+const isBeSt=st=>st==='be'||st==='was';
 /* n = what you want to say; t = the time words that go with it; u = the unit that teaches it; tl = its place on the timeline */
 const ESTR={
+ be:{n:'תיאור, מקום או מקצוע: בלי פעולה',s:'am, is, are',t:{'+':'','-':'','?':''},u:'u1a'},
+ was:{n:'תיאור או מקום, בעבר',s:'was, were',t:{'+':'yesterday','-':'yesterday','?':'yesterday'},u:'u2a',tl:'past'},
  ps:{n:'משהו שחוזר, או נכון תמיד',s:'present simple',t:{'+':'every day','-':'every day','?':'every day'},u:'u1b',tl:'habit'},
  pc:{n:'קורה עכשיו, או בתקופה הזאת',s:'present continuous',t:{'+':'right now','-':'right now','?':'right now'},u:'u2b',tl:'now'},
  past:{n:'קרה ונגמר, בזמן מסוים',s:'past simple',t:{'+':'yesterday','-':'yesterday','?':'yesterday'},u:'u2a',tl:'past'},
@@ -26,9 +32,11 @@ const ESTR={
  must:{n:'חובה',s:'have to',t:{'+':'','-':'','?':''},u:'u2f'},
  would:{n:'דמיון: לא באמת, או לא עכשיו',s:'would',t:{'+':'','-':'','?':''},u:'u3d',tl:'unreal'},
  used:{n:'הרגל בעבר, שכבר לא קיים',s:'used to',t:{'+':'','-':'','?':''},u:'u3c',tl:'pasthabit'}};
-const ESTR_ORDER=['ps','pc','past','pastc','pp','ppc','going','will','can','should','must','would','used'];
+const ESTR_ORDER=['be','was','ps','pc','past','pastc','pp','ppc','going','will','can','should','must','would','used'];
 const EFORM={'+':'חיוב','-':'שלילה','?':'שאלה'};
 const ERULE={
+ be:{'+':'am, is או are אחרי מי שמדברים עליו, ואז התיאור או המקום. בעברית אין כאן מילה.','-':'not מיד אחרי am, is או are: I\'m not, she isn\'t, they aren\'t. בלי do.','?':'am, is או are קופצים לפני מי ששואלים עליו. בלי do.'},
+ was:{'+':'was עם I, he, she, it. were עם you, we, they.','-':'not אחרי was או were: wasn\'t, weren\'t. בלי did.','?':'was או were קופצים קדימה. בלי did.'},
  ps:{'+':'הפועל לבד, בלי קרונות. עם he, she, it מוסיפים s.','-':"don't או doesn't, ואחריו הפועל בבסיס. ה־s עוברת ל־does.",'?':'Do או Does קופץ קדימה, והפועל בבסיס.'},
  pc:{'+':'am, is או are, ואחריו הפועל עם ing.','-':'not מיד אחרי be.','?':'be קופץ לפני מי שעושה.'},
  past:{'+':'הפועל בצורת עבר: ed, או צורה חריגה.','-':"didn't ואחריו הפועל בבסיס: did כבר אומר ״עבר״.",'?':'Did קופץ קדימה, והפועל בבסיס.'},
@@ -36,16 +44,16 @@ const ERULE={
  pp:{'+':'have או has, ואחריו הצורה השלישית. בלי זמן מוגדר.','-':'never בין have לבין הצורה השלישית, בלי not.','?':'Have או Has קופץ קדימה, ו־ever לפני הצורה השלישית.'},
  ppc:{'+':'have been ואחריו ing, ומשך הזמן עם for או since.','-':"haven't או hasn't been, ואחריו ing.",'?':'Have או Has קופץ קדימה, ואחריו been ו־ing.'},
  going:{'+':'be + going to, ואחריו הפועל בבסיס.','-':'not אחרי be, לפני going to.','?':'be קופץ קדימה, ואחריו going to.'},
- will:{'+':'will ואחריו הפועל בבסיס. אותו will לכל מי שעושה.',"-":"won't (will not) ואחריו הפועל בבסיס.",'?':'Will קופץ קדימה.'},
- can:{'+':'can ואחריו הפועל בבסיס, בלי to ובלי s.','-':"can't ואחריו הפועל בבסיס.",'?':'Can קופץ קדימה.'},
- should:{'+':'should ואחריו הפועל בבסיס, בלי to.','-':"shouldn't ואחריו הפועל בבסיס.",'?':'Should קופץ קדימה.'},
+ will:{'+':'will ואחריו הפועל בבסיס. אותו will לכל מי שעושה.',"-":"won't (will not) ואחריו הפועל בבסיס.",'?':'Will קופץ קדימה, לפני מי שעושה.'},
+ can:{'+':'can ואחריו הפועל בבסיס, בלי to ובלי s.','-':"can't ואחריו הפועל בבסיס.",'?':'Can קופץ קדימה, לפני מי שעושה.'},
+ should:{'+':'should ואחריו הפועל בבסיס, בלי to.','-':"shouldn't ואחריו הפועל בבסיס.",'?':'Should קופץ קדימה, לפני מי שעושה.'},
  must:{'+':'have to (או has to) ואחריו הפועל בבסיס.','-':"don't או doesn't have to: אין חובה, לא איסור.",'?':'Do או Does קופץ קדימה, ואחריו have to.'},
- would:{'+':'would ואחריו הפועל בבסיס: מצב דמיוני (בדרך כלל עם If + עבר).','-':"wouldn't ואחריו הפועל בבסיס.",'?':'Would קופץ קדימה.'},
+ would:{'+':'would ואחריו הפועל בבסיס: מצב דמיוני (בדרך כלל עם If + עבר).','-':"wouldn't ואחריו הפועל בבסיס.",'?':'Would קופץ קדימה, לפני מי שעושה.'},
  used:{'+':'used to ואחריו הפועל בבסיס: פעם, וכבר לא.','-':"didn't use to: did לוקח את העבר, ולכן use בלי d.",'?':'Did קופץ קדימה, ואחריו use to.'}};
-const ESHIFT={ps:['past','pc','going'],pc:['ps','pastc'],past:['ps','pp'],pastc:['past'],pp:['past'],ppc:['pp'],going:['will'],will:['going'],can:['should'],should:['must'],must:['should'],would:['will'],used:['ps']};
-const ESHIFTH={ps:'כהרגל, שחוזר (every day)',pc:'כמשהו שקורה עכשיו (right now)',past:'כמשהו שקרה אתמול (yesterday)',pastc:"כמשהו שהיה באמצע, ברגע בעבר (at eight o'clock)",pp:'כניסיון בחיים, עד עכשיו (before)',ppc:'כמשהו שעדיין נמשך כבר שעתיים (for two hours)',going:'כתוכנית למחר שכבר החלטת עליה (going to)',will:'כהבטחה או החלטה למחר (tomorrow)',can:'כיכולת (can)',should:'כעצה (should)',must:'כחובה (have to)',would:'כדמיון (would)',used:'כהרגל בעבר שכבר נגמר (used to)'};
+const ESHIFT={be:['was'],was:['be'],ps:['past','pc','going'],pc:['ps','pastc'],past:['ps','pp'],pastc:['past'],pp:['past'],ppc:['pp'],going:['will'],will:['going'],can:['should'],should:['must'],must:['should'],would:['will'],used:['ps']};
+const ESHIFTH={be:'כמשהו שנכון עכשיו',was:'כמשהו שהיה נכון אתמול (yesterday)',ps:'כהרגל, שחוזר (every day)',pc:'כמשהו שקורה עכשיו (right now)',past:'כמשהו שקרה אתמול (yesterday)',pastc:"כמשהו שהיה באמצע, ברגע בעבר (at eight o'clock)",pp:'כניסיון בחיים, עד עכשיו (before)',ppc:'כמשהו שעדיין נמשך כבר שעתיים (for two hours)',going:'כתוכנית למחר שכבר החלטת עליה (going to)',will:'כהבטחה או החלטה למחר (tomorrow)',can:'כיכולת (can)',should:'כעצה (should)',must:'כחובה (have to)',would:'כדמיון (would)',used:'כהרגל בעבר שכבר נגמר (used to)'};
 /* which tool practices which structure, so the transformation game can join that tool's practice */
-const TOOL_ENG={just:'pp',yet:'pp',ps:'ps',psn:'ps',doq:'ps',whq:'ps',pst:'past',pstq:'past',pc:'pc',pcs:'pc',ever:'pp',past:'past',dur:'ppc',gt:'going',wil:'will',can:'can',canr:'can',must:'must',shd:'should',if2:'would',usd:'used',stry:'pastc'};
+const TOOL_ENG={be1:'be',beq:'be',just:'pp',yet:'pp',ps:'ps',psn:'ps',doq:'ps',whq:'ps',pst:'past',pstq:'past',pc:'pc',pcs:'pc',ever:'pp',past:'past',dur:'ppc',gt:'going',wil:'will',can:'can',canr:'can',must:'must',shd:'should',if2:'would',usd:'used',stry:'pastc'};
 const TIME_DEFAULT={ps:'habit',psn:'habit',ever:'life',dur:'dur',past:'past'};
 const TL={habit:'הרגל או עובדה: חוזר, או נכון תמיד',now:'עכשיו, בתהליך (או בתקופה הזאת)',past:'קרה ונגמר, בזמן מסוים בעבר',pastint:'היה באמצע, ברגע מסוים בעבר',life:'מתישהו בחיים, עד עכשיו (בלי זמן)',dur:'התחיל בעבר ועדיין נמשך',future:'בעתיד: תוכנית, החלטה או תחזית',unreal:'דמיון: לא אמיתי, או לא עכשיו',pasthabit:'הרגל בעבר שכבר לא קיים',regret:'חרטה על משהו שלא קרה בעבר'};
 
@@ -56,6 +64,8 @@ function conj(st,form,si,vi){const S=ESUBJ[si],V=EVERB[vi];const he=S.k==='he3',
  const beNeg=I?"I'm not":S.w+(he?" isn't":" aren't");
  let c;
  switch(st){
+  case 'be':c=form==='+'?[[bec,'be','מי + be']]:form==='-'?[[beNeg,'be','מי + be + not']]:[[cap(be),'be','be קפץ'],sub];break;
+  case 'was':c=form==='+'?[sub,[was,'be','be בעבר']]:form==='-'?[sub,[was+"n't",'be','be בעבר + not']]:[[cap(was),'be','be בעבר קפץ'],sub];break;
   case 'ps':c=form==='+'?[sub,[he?s3(V.b):V.b,'v',he?'פועל + s':'הפועל לבד']]:form==='-'?[sub,[he?"doesn't":"don't",'do',he?'does + not':'do + not'],vb]:[[he?'Does':'Do','do','קפץ קדימה'],sub,vb];break;
   case 'pc':c=form==='+'?[[bec,'be','מי + be'],vi_]:form==='-'?[[beNeg,'be','מי + be + not'],vi_]:[[cap(be),'be','be קפץ'],sub,vi_];break;
   case 'past':c=form==='+'?[sub,[V.p,'v2','צורת עבר']]:form==='-'?[sub,["didn't",'do','did + not'],vb]:[['Did','do','did קפץ'],sub,vb];break;
@@ -70,7 +80,7 @@ function conj(st,form,si,vi){const S=ESUBJ[si],V=EVERB[vi];const he=S.k==='he3',
   case 'must':c=form==='+'?[sub,[he?'has to':'have to','have','חובה'],vb]:form==='-'?[sub,[he?"doesn't":"don't",'do','do + not'],['have to','have','חובה'],vb]:[[he?'Does':'Do','do','קפץ קדימה'],sub,['have to','have','חובה'],vb];break;
   case 'used':c=form==='+'?[sub,['used to','v2','פעם'],vb]:form==='-'?[sub,["didn't",'do','did + not'],['use to','v2','פעם (בלי d)'],vb]:[['Did','do','did קפץ'],sub,['use to','v2','פעם (בלי d)'],vb];break;
  }
- const tm=ESTR[st].t[form];c=c.concat([[V.r,'rest','השאר']]).concat(tm?[[tm,'time','זמן']]:[]);
+ const tm=ESTR[st].t[form];c=c.concat([[isBeSt(st)?EBE[vi%EBE.length].r:V.r,'rest',isBeSt(st)?'איך או איפה':'השאר']]).concat(tm?[[tm,'time','זמן']]:[]);
  c[0]=[c[0][0]==='I'||/^I'/.test(c[0][0])?c[0][0]:cap(c[0][0]),c[0][1],c[0][2]];
  const text=c.map(x=>x[0]).join(' ')+(form==='?'?'?':'.');
  return {cars:c,text,rule:ERULE[st][form]}}

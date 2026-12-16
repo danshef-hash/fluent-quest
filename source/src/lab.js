@@ -24,7 +24,7 @@ function mkX(key){const p=String(key).split(':'),ty=p[0];
  if(ty==='trans'){const x=transTask(key);if(!x)return null;return {type:'trans',key,t:ENG_TOOL(x.target)||ENG_TOOL(x.st)||'trans',src:x}}
  if(ty==='real'&&window.REAL[+p[1]])return {type:'real',key,t:'real',src:window.REAL[+p[1]]};
  if(ty==='word'&&window.WORDS[+p[1]])return {type:'word',key,t:'word',src:window.WORDS[+p[1]]};
- return null}
+ return mkL(p,key)}
 const hashS=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)};
 /* question, options ([value, label] or text) and right value of the new multiple-choice types */
 function mcqX(it){const s=it.src;
@@ -35,11 +35,13 @@ function mcqX(it){const s=it.src;
  if(it.type==='real')return {q:`<p class="mut">${esc(s.c)}</p><div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div><p class="mut" style="margin-top:10px">מה הוא באמת התכוון?</p>`,opts:s.o,ans:s.o[0],ltr:false};
  if(it.type==='word'){const W=window.WORDS,en=hashS(it.key+(S?S.i:''))%2===0;const same=W.filter(x=>x!==s&&x.g===s.g),other=W.filter(x=>x!==s);const r=seeded(it.key+'x');const o=[s];let g=0;while(o.length<3&&g++<50){const src=o.length===1&&same.length?same:other;const x=src[Math.floor(r()*src.length)];if(!o.includes(x))o.push(x)}
   return en?{q:`<div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div><p class="mut">מה המילה אומרת?</p>`,opts:o.map(x=>x.h),ans:s.h,ltr:false}:{q:`<p class="mut">איך אומרים באנגלית?</p><div class="q">${esc(s.h)}</div>`,opts:o.map(x=>x.e),ans:s.e,ltr:true}}
+ if(it.type==='pick'){const o=s.o.map(k=>[k,window.PICKL[k].n]);return {q:`<p class="mut">רצית להגיד:</p><div class="q">${esc(s.h)}</div><p class="mut">לפני האנגלית: מה המשפט הזה אומר?</p>`,opts:o,ans:s.o[0],ltr:false}}
  return null}
 function fbX(it){const s=it.src;
  if(it.type==='time'){const c=toolTime(TM[it.t]);return `<p><b>${esc(TL[c])}</b></p><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1">${esc(s.e)}</div></div><p class="mut small">${esc(s.h)}</p><p>${fmt(TM[it.t].name+': '+TM[it.t].goal)}</p>${bdHTML(s.e)}`}
  if(it.type==='chunk'){const t=TM[it.t];const ex=t.examples.find(e=>bd(e.e).some(([k])=>k===s.e));return `<div class="row">${playBtn(s.e.replace(/…/g,''))}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(s.e)}</div></div><p>${esc(s.h)}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}${ex?`<p class="mut small">בתוך משפט:</p><div class="row">${playBtn(ex.e)}<div class="ltr" style="flex:1">${esc(ex.e)}</div></div><p class="mut small">${esc(ex.h)}</p>`:''}`}
  if(it.type==='real')return `<p>${fmt(s.y)}</p>`;
+ if(it.type==='pick')return pickFb(s);
  if(it.type==='word')return `<div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:18px">${esc(s.e)}</div></div><p>${esc(s.h)}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}`;
  return ''}
 function dictHTML(it){const s=it.src;it._done=false;setTimeout(()=>{if(S&&S.items[S.i]===it)say(s.e)},350);
@@ -74,7 +76,7 @@ function vCompass(){if(CMP.st==='ppc'&&!DURV.includes(CMP.vi))CMP.vi=0;const r=c
  <h3 style="margin-top:20px">מה אתה רוצה להגיד?</h3>${chips('st',ESTR_ORDER.map(k=>[k,ESTR[k].n]))}
  <h3 style="margin-top:14px">איך?</h3>${chips('f',[['+','חיוב'],['-','שלילה'],['?','שאלה']])}
  <h3 style="margin-top:14px">מי?</h3>${chips('si',ESUBJ.map((s,i)=>[i,s.w]))}
- <h3 style="margin-top:14px">איזה פועל?</h3>${chips('vi',EVERB.map((v,i)=>[i,v.b+' · '+v.h]).filter(([i])=>CMP.st!=='ppc'||DURV.includes(i)))}
+ <h3 style="margin-top:14px">${isBeSt(CMP.st)?'מה אומרים עליו?':'איזה פועל?'}</h3>${chips('vi',(isBeSt(CMP.st)?EBE.map((v,i)=>[i,v.r+' · '+v.h]):EVERB.map((v,i)=>[i,v.b+' · '+v.h])).filter(([i])=>CMP.st!=='ppc'||DURV.includes(i)))}
  <div class="card"><h2>למה ככה?</h2><div class="formula">${esc(E.s)}</div><p>${fmt(r.rule)}</p>${bdHTML(r.text)}
  ${u?`<p style="margin:14px 0 0"><a href="#unit-${u.id}">היחידה שמלמדת את זה: ${esc(u.title)}</a></p>`:'<p class="mut small">היחידה שמלמדת את זה עוד בבנייה.</p>'}
  ${tl?`<button class="btn2 wide" style="margin-top:12px" data-act="start" data-mode="trans" data-tool="${tl}" data-title="מכונת ההמרה">תרגל את המבנה הזה במכונת ההמרה</button>`:''}</div></section>`}

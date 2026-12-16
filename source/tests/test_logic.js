@@ -23,7 +23,7 @@ function sandbox(stored) {
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
     "curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,unitStars,unitMax," +
-    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE};";
+    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nextLesson,nextStop,todayStops,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
 }
@@ -235,7 +235,7 @@ test("every practice mode builds a full session of valid items", () => {
   for (const mode of Object.keys(want)) {
     const items = t.build(mode, null);
     assert.strictEqual(items.length, want[mode], mode + " built " + items.length);
-    for (const it of items) assert.ok(it && it.src && ["meaning", "choose", "trap", "tiles", "speak", "v3", "shadow", "time", "chunk", "dict", "trans", "real"].includes(it.type), mode + ": " + (it && it.type));
+    for (const it of items) assert.ok(it && it.src && ["meaning", "choose", "trap", "tiles", "speak", "v3", "shadow", "time", "chunk", "dict", "trans", "real", "pick", "wag", "chain"].includes(it.type), mode + ": " + (it && it.type));
   }
   for (const id of toolIds) {
     assert.strictEqual(t.build("indep", id).length, 5);
@@ -508,11 +508,11 @@ test("the verb engine builds the right sentence for every structure, form and su
     ["past", "+", 4, 2, "We went to the gym yesterday."], ["past", "-", 3, 9, "She didn't eat breakfast yesterday."], ["past", "?", 1, 13, "Did you meet friends yesterday?"],
     ["pp", "+", 0, 2, "I've been to the gym before."], ["pp", "-", 2, 9, "He has never eaten breakfast."], ["pp", "?", 1, 11, "Have you ever written emails?"],
     ["ppc", "+", 3, 5, "She has been studying English for two hours."], ["going", "+", 0, 7, "I'm going to call the office tomorrow."], ["will", "-", 5, 12, "They won't drive to work tomorrow."],
-    ["can", "?", 1, 12, "Can you drive to work?"], ["must", "-", 2, 0, "He doesn't have to work from home."], ["must", "+", 3, 0, "She has to work from home."],
+    ["can", "?", 1, 12, "Can you drive to work?"], ["be", "+", 0, 0, "I'm tired."], ["be", "-", 3, 1, "she isn't at home."], ["be", "?", 5, 3, "Are they ready?"], ["was", "+", 4, 2, "We were late yesterday."], ["was", "-", 2, 4, "he wasn't hungry yesterday."], ["was", "?", 1, 5, "Were you at work yesterday?"], ["must", "-", 2, 0, "He doesn't have to work from home."], ["must", "+", 3, 0, "She has to work from home."],
     ["used", "-", 0, 1, "I didn't use to drink coffee."], ["would", "+", 4, 14, "We would buy groceries."], ["pastc", "?", 3, 4, "Was she cooking dinner at eight o'clock?"]];
   for (const [st, f, si, vi, want] of ex) assert.strictEqual(c(st, f, si, vi).toLowerCase(), want.toLowerCase(), st + " " + f);
   for (const st of t.ESTR_ORDER) for (const f of ["+", "-", "?"]) for (let si = 0; si < t.ESUBJ.length; si++) {
-    const r = t.conj(st, f, si, 0); assert.ok(r.text && r.cars.length >= 3 && r.rule, st + f + si);
+    const r = t.conj(st, f, si, 0); assert.ok(r.text && r.cars.length >= (st === "be" ? 2 : 3) && r.rule, st + f + si);
     assert.ok(/^[A-Z]/.test(r.text), "starts with a capital: " + r.text); assert.ok(f === "?" ? /\?$/.test(r.text) : /\.$/.test(r.text), r.text);
   }
 });
@@ -528,7 +528,7 @@ test("the lab's game modes build full rounds for a new learner, and their items 
     if (mode === "dict") continue;
     const items = t.build(mode, null);
     assert.strictEqual(items.length, t.XMODE[mode][1], mode + " built " + items.length);
-    for (const it of items) if (it.type !== "dict" && it.type !== "trans") { const q = t.mcqX(it); assert.ok(q && q.q && q.opts.length === 3, mode); }
+    for (const it of items) if (!["dict", "trans", "wag", "chain", "tiles"].includes(it.type)) { const q = t.mcqX(it); assert.ok(q && q.q && q.opts.length === 3, mode); }
   }
 });
 test("the timeline game only uses sentences that clearly show their time", () => {
@@ -554,6 +554,126 @@ test("merge keeps the lab's progress from both sides", () => {
   assert.strictEqual(m.recs.find(r => r.m === "2026-11").w, 60); assert.strictEqual(m.recs.length, 2);
   assert.strictEqual(m.ladder.aloud.t, 5); assert.ok(m.ladder.ai);
   assert.strictEqual(m.snd.th, 9); assert.strictEqual(m.snd.wv, 5); assert.strictEqual(m.deb, 3);
+});
+
+/* ---------- lessons, choices, memory ---------- */
+const PK = win.PICKS, PL = win.PICKL;
+test("choices: a clue that is really in the Hebrew, three different options, a right one that fits the tool, and a reason", () => {
+  assert.ok(PK.length >= 130, "choices: " + PK.length);
+  const seen = new Set();
+  for (const k of Object.keys(PL)) assert.ok(PL[k].n.length >= 8 && /[A-Za-z]/.test(PL[k].x) && UNITS.some(u => u.id === PL[k].u), "label " + k);
+  for (const s of PK) {
+    assert.ok(t.TM[s.t], s.h + ": no tool " + s.t); assert.ok(!seen.has(s.h), "twice: " + s.h); seen.add(s.h);
+    assert.ok(s.o.length === 3 && new Set(s.o).size === 3 && s.o.every(k => PL[k]), s.h + ": options");
+    assert.ok(new Set(s.o.map(k => PL[k].n)).size === 3, s.h + ": two options say the same");
+    assert.ok(s.h.includes(s.c.split("…")[0].trim()), s.h + ": the clue is not in the sentence: " + s.c);
+    assert.ok(s.y.length >= 50 && !/"/.test(s.y + s.h) && /[A-Za-z]/.test(s.y), s.h + ": explanation");
+    assert.ok(/^[A-Z].*[.?!]$/.test(s.e), s.e);
+  }
+  for (const w of [1, 2]) for (const u of UNITS.filter(x => x.world === w)) for (const tool of u.tools) assert.ok(PK.some(s => s.t === tool.id) || ["the", "art", "sup"].includes(tool.id), "no choice for " + tool.id);
+});
+test("guided building: the wagons give the sentence back, and every wrong wagon has a different text and a reason", () => {
+  let n = 0;
+  for (const tool of TOOLS) tool.examples.forEach((e, i) => {
+    const raw = t.wagonsOf(e.e); assert.strictEqual(raw.map(x => x.w + (x.p || "")).join(" "), e.e);
+    const W = t.wagOf(tool.id, i); if (!W) return; n++;
+    assert.strictEqual(W.map(x => x.w + (x.p || "")).join(" "), e.e);
+    const D = W.filter(x => x.o); assert.ok(D.length >= 2 && D.length <= 6, e.e);
+    for (const x of D) {
+      const o = [x.w, ...x.o.map(y => y[0])].map(y => y.toLowerCase());
+      assert.ok(x.o.length === 2 && new Set(o).size === 3, e.e + ": " + o.join(" / "));
+      assert.ok(x.l, e.e + ": a wagon without a name");
+      for (const [w, y] of x.o) assert.ok(y.length >= 15 && !/undefined|null/.test(w + y), e.e + " / " + w + ": " + y);
+    }
+  });
+  assert.ok(n >= 1500, "sentences: " + n);
+  const of = s => t.wagonsOf(s).filter(x => x.o).map(x => x.w);
+  assert.deepStrictEqual(Array.from(of("Does she work with you?")), ["Does", "work"]);
+  assert.deepStrictEqual(Array.from(of("My sister drinks tea every morning.")), ["drinks"]);
+  assert.deepStrictEqual(Array.from(of("I've been working here for three years.")), ["I've", "been", "working"]);
+});
+test("lessons: every tool has four lessons and a test, nothing repeats, reading is always followed by doing", () => {
+  const P = t.blank(); t.setP(P);
+  for (const tool of TOOLS) {
+    const all = new Set(), cards = new Set();
+    for (let n = 0; n < 4; n++) {
+      const it = t.lessonItems(tool.id, n);
+      assert.ok(it.length >= 8 && it.length <= 16, tool.id + " lesson " + (n + 1) + ": " + it.length + " steps");
+      const graded = it.filter(x => !t.STEPT.has(x.type)).length;
+      assert.ok(graded >= 4, tool.id + " lesson " + (n + 1) + ": only " + graded + " questions");
+      it.forEach((x, i) => {
+        assert.ok(x.t === tool.id || ["chain"].includes(x.type), tool.id + ": " + x.key);
+        if (i && t.READ.has(x.type)) assert.ok(!t.READ.has(it[i - 1].type), tool.id + " lesson " + (n + 1) + ": two reading cards in a row");
+        if (/^(see|wag|tiles|say|speak|card|choose|meaning|trap)/.test(x.key)) { const ex = /^(see|wag|tiles|say|speak)/.test(x.key) ? "ex" + x.key.split(":")[2] : x.key; if (x.type === "card") cards.add(x.key); if (ex.startsWith("ex")) { assert.ok(!all.has(ex), tool.id + ": example used twice " + x.key); all.add(ex); } }
+        const h = t.drawOf(x); assert.ok(!/undefined|\[object/.test(h), tool.id + " " + x.key + ": " + h.slice(0, 200));
+      });
+    }
+    assert.strictEqual(cards.size, tool.sections.length, tool.id + ": sections that no lesson shows");
+    const met = new Set([0, 1, 2, 3].flatMap(n => Array.from(t.lessonKeys(tool.id, n))).map(k => k.replace(/^(see|wag|tiles|say|speak):(\w+):(\d+).*/, "ex:$2:$3")));
+    for (let k = 0; k < 3; k++) { const c = t.lessonItems(tool.id, 4); const old = c.filter(x => met.has(x.key.replace(/^(see|wag|tiles|say|speak):(\w+):(\d+).*/, "ex:$2:$3"))); assert.deepStrictEqual(Array.from(old, x => x.key), [], tool.id + ": the test repeats what the lessons showed"); assert.strictEqual(c.length, 8, tool.id + " test: " + c.map(x => x.key)); assert.strictEqual(c.filter(x => x.type === "speak").length, 2, tool.id); }
+  }
+});
+test("chains: one change at a time, each with its explanation, and only forms that were already taught", () => {
+  const tx = k => Array.from(t.chainOf(k).L, x => x.c.text);
+  assert.deepStrictEqual(tx("chain:be1:0:0"), ["I'm tired.", "She's tired.", "They're tired.", "He's tired."]);
+  assert.deepStrictEqual(tx("chain:beq:0:0").slice(0, 4), ["I'm tired.", "She's tired.", "She isn't tired.", "Is she tired?"]);
+  assert.deepStrictEqual(tx("chain:ps:0:1"), ["I drink coffee every day.", "She drinks coffee every day.", "They drink coffee every day.", "He drinks coffee every day."]);
+  assert.deepStrictEqual(tx("chain:psn:0:1"), ["I drink coffee every day.", "She drinks coffee every day.", "She doesn't drink coffee every day.", "They don't drink coffee every day.", "He doesn't drink coffee every day."]);
+  assert.deepStrictEqual(tx("chain:doq:0:1").slice(2, 4), ["She doesn't drink coffee every day.", "Does she drink coffee every day?"]);
+  assert.deepStrictEqual(tx("chain:pstq:0:1"), ["I drank coffee yesterday.", "She drank coffee yesterday.", "She didn't drink coffee yesterday.", "Did she drink coffee yesterday?", "She drinks coffee every day."]);
+  for (const tool of TOOLS) for (const k of t.chainKeys(tool.id)) { const x = t.chainOf(k); assert.ok(x.L.length >= 4 && x.L.slice(1).every(l => l.q && l.y && l.y.length > 15), k); assert.strictEqual(new Set(x.L.map(l => l.c.text)).size, x.L.length, k + " " + tx(k)); }
+  const early = ["be1", "beq", "ps", "psn", "doq", "whq"].flatMap(id => t.chainKeys(id)).flatMap(tx).join(" "); assert.ok(!/yesterday|ing |right now|tomorrow/.test(early), "a chain of World 1 uses a later time");
+});
+test("memory: a tool comes back after 1, 3, 7, 16 and 35 days, a failure brings it back tomorrow, and mastery needs 16 days", () => {
+  const P = t.blank(); t.setP(P); const n = t.dayNum(t.today());
+  assert.strictEqual(t.memInfo("ps").k, "new"); t.memPass("ps", true); assert.strictEqual(P.mem.ps.d, n + 1); assert.strictEqual(t.memInfo("ps").k, "know");
+  const days = [], names = []; for (let i = 0; i < 4; i++) { P.mem.ps.d = n; t.memPass("ps", true); days.push(P.mem.ps.d - n); names.push(t.memInfo("ps").k); }
+  assert.deepStrictEqual(days, [3, 7, 16, 35]); assert.deepStrictEqual(names, ["know", "know", "remember", "master"]); assert.strictEqual(t.memInfo("ps").k, "master");
+  t.memPass("ps", false); assert.strictEqual(P.mem.ps.d, n + 1); assert.strictEqual(P.mem.ps.b, 3); assert.notStrictEqual(t.memInfo("ps").k, "master");
+});
+test("today: a new learner gets the scene, then lessons in order, a test, memory checks, and the scene again at the end", () => {
+  const P = t.blank(); t.setP(P); P.cu = "u1b"; const u = t.curUnit();
+  let L = t.todayStops(u); assert.deepStrictEqual(Array.from(L, x => x.k), ["learn"]); assert.strictEqual(L[0].st.k, "scene");
+  P.scenes.u1b = { first: ["a"], last: null, ft: 1, lt: 0 };
+  for (const id of u.tools.map(x => x.id)) for (let n = 0; n < 5; n++) {
+    const s = t.nextStop(u); assert.ok(s.k === "lesson" && s.tool === id && s.n === n, id + " " + n + ": " + JSON.stringify(s));
+    t.setS({ mode: n === 4 ? "check" : "lesson", tool: id, n, ok: 7, done: 8, mem: {}, wrong: [], items: [], log: [] }); t.finishGuided();
+  }
+  assert.ok(u.tools.every(x => t.passed(x.id)));
+  assert.strictEqual(t.nextStop(u).h, "scene-u1b"); P.scenes.u1b.last = ["b"]; assert.strictEqual(t.nextStop(u).h, "unit-u1c");
+  L = t.todayStops(u); assert.deepStrictEqual(Array.from(L, x => x.k), ["warm", "learn", "talk"]); assert.ok(L[1].done && !L[0].done);
+  P.mem.ps.d = t.dayNum(t.today()); P.mem.psn.d = P.mem.ps.d;
+  const w = t.warmItems(); assert.strictEqual(w.filter(x => x._m === "ps").length, 3); assert.strictEqual(w.filter(x => x._m === "psn").length, 3);
+  assert.ok(w.some(x => x._m && x.type === "speak"), "a memory check asks for a whole sentence");
+  t.setS({ mode: "warm", tool: null, ok: 5, done: 6, mem: { ps: [3, 3], psn: [1, 3] }, wrong: [], items: [], log: [] }); const r = t.finishGuided();
+  assert.ok(P.mem.ps.b === 1 && P.mem.psn.b === 0 && r.mem.length === 2);
+  for (let k = 0; k < 6; k++) { const q = t.talkItems(); assert.ok(q.length >= 6, "speaking: " + q.length); for (const it of q) if (it.type === "pick") assert.ok(it.src.o.every(o => t.uIdx(PL[o].u) <= t.uIdx("u1b")), "a choice from a unit ahead: " + it.src.h); }
+});
+test("the test again on the same day does not move the memory forward", () => {
+  const P = t.blank(); t.setP(P); const n = t.dayNum(t.today()), run = ok => { t.setS({ mode: "check", tool: "ps", n: 4, ok, done: 8, mem: {}, wrong: [], items: [], log: [] }); t.finishGuided(); };
+  run(8); run(8); run(8); assert.ok(P.mem.ps.b === 0 && P.mem.ps.d === n + 1);
+  P.mem.ps = { b: 3, d: n + 12, n: 3, u: 1 }; run(8); assert.ok(P.mem.ps.b === 3 && P.mem.ps.d === n + 12); run(2); assert.ok(P.mem.ps.b === 3 && P.mem.ps.d === n + 1);
+});
+test("a failed test opens nothing, and practised tools are offered the test directly", () => {
+  const P = t.blank(); t.setP(P); P.cu = "u1b"; t.setS({ mode: "check", tool: "ps", n: 4, ok: 5, done: 8, mem: {}, wrong: [], items: [], log: [] });
+  assert.strictEqual(t.finishGuided().pass, false); assert.ok(!t.passed("ps"));
+  P.tools.ps = { rec: 9, build: 9, say: 9, fast: 0, indep: 0 }; const l = t.nextLesson(t.curUnit()); assert.ok(l.tool === "ps" && l.n === 4 && l.skip);
+});
+test("a lesson that was stopped is saved and can be rebuilt, and old progress gets the new fields", () => {
+  const P = t.blank(); t.setP(P);
+  for (const [id, n] of [["be1", 0], ["beq", 1], ["ps", 2], ["pst", 3], ["hedge", 3]]) {
+    const items = t.lessonItems(id, n); t.setS({ mode: "lesson", tool: id, n, title: "x", items, i: 3, ok: 1, done: 2, log: [1, 0], re: new Set(["a"]), wrong: [], mem: {} }); t.keepSession();
+    const r = t.resumable(); assert.ok(r && r.i === 3 && r.it.length === items.length); assert.ok(r.it.every(x => t.mk(x[0])), id);
+  }
+  P.res.d = t.dayStr(t.dayNum(t.today()) - 9); assert.strictEqual(t.resumable(), null);
+  const old = JSON.parse(fs.readFileSync(path.join(FIX, "progress_v2.json"), "utf8")); const m = t.migrate(JSON.parse(JSON.stringify(old)));
+  assert.ok(m.les && m.mem && m.me && m.res === null); assert.strictEqual(JSON.stringify(m.tools.ever), JSON.stringify(Object.assign({}, m.tools.ever, old.tools.ever)));
+  const bad = t.migrate({ v: 2, les: [1], mem: { ps: { b: "x" }, psn: { b: 2, d: 5 } }, res: 7 }); assert.ok(!bad.mem.ps && bad.mem.psn.b === 2 && bad.res === null);
+});
+test("merge keeps the lessons of both sides and the newer memory", () => {
+  const a = t.blank(), b = t.blank(); a.u = 2; b.u = 1; a.les.ps = { d: 1, t: 5 }; b.les.ps = { d: 6, t: 3 }; b.les.psn = { d: 1, t: 1 };
+  a.mem.ps = { b: 1, d: 10, u: 5 }; b.mem.ps = { b: 3, d: 40, u: 9 }; b.me.ps = "I work."; const m = t.merge(a, b);
+  assert.ok(m.les.ps.d === 7 && m.les.psn.d === 1 && m.mem.ps.b === 3 && m.me.ps === "I work.");
 });
 
 console.log(`${passed} passed, ${failed} failed`);
