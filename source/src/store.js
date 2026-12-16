@@ -13,7 +13,9 @@ const blank=()=>({v:SCHEMA,u:0,days:[],spoken:0,answers:0,correct:0,recent:[],to
  xp:0,ach:{},best:0,freeze:0,fz7:0,fzd:'',frozen:[],daily:null,week:null,place:null,stat:{sessions:0,speedBest:0,reviewClear:0,allQuests:0},
  scenes:{},missions:{},cu:'',
  flu:[],recs:[],ladder:{},snd:{},lst:{},deb:0,
- les:{},mem:{},me:{},res:null});
+ les:{},mem:{},me:{},res:null,
+ /* nd = the stations of the path that are not lessons, voc = words over time {b,d,u}, goal = stations a day */
+ nd:{},voc:{},goal:2});
 function lsGet(k){try{const v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function fix(o){const b=blank();if(!o||typeof o!=='object'||Array.isArray(o))return b;for(const k in b){if(o[k]===undefined||o[k]===null&&b[k]!==null)o[k]=b[k]}
@@ -22,7 +24,8 @@ function fix(o){const b=blank();if(!o||typeof o!=='object'||Array.isArray(o))ret
  ['scenes','missions'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
  for(const k in o.scenes)o.scenes[k]=Object.assign(blankScene(),o.scenes[k]||{});for(const k in o.missions)o.missions[k]=Object.assign(blankMission(),o.missions[k]||{});
  if(typeof o.cu!=='string')o.cu='';
- ['flu','recs'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});['ladder','snd','lst','les','mem','me'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
+ ['flu','recs'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});['ladder','snd','lst','les','mem','me','nd','voc'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
+ for(const k in o.voc){const m=o.voc[k];if(!m||typeof m!=='object'||!isFinite(m.d)){delete o.voc[k];continue}m.b=Math.max(0,+m.b||0)}o.goal=[1,2,4].includes(+o.goal)?+o.goal:2;
  for(const k in o.mem){const m=o.mem[k];if(!m||typeof m!=='object'||!isFinite(m.d)){delete o.mem[k];continue}m.b=Math.max(0,+m.b||0)}for(const k in o.les){const l=o.les[k];if(!l||typeof l!=='object')delete o.les[k];else l.d=+l.d||0}
  if(o.res&&typeof o.res!=='object')o.res=null;o.deb=+o.deb||0;
  if(!Array.isArray(o.days))o.days=[];if(!Array.isArray(o.recent))o.recent=[];if(!Array.isArray(o.frozen))o.frozen=[];
@@ -74,6 +77,7 @@ function merge(a,b){a=migrate(a);b=migrate(b);const newer=a.u>=b.u?a:b,o=newer==
  for(const k in o.les){const x=o.les[k],y=n.les[k];n.les[k]=y?{d:(x.d||0)|(y.d||0),t:Math.max(x.t||0,y.t||0)}:x}
  for(const k in o.mem){const x=o.mem[k],y=n.mem[k];if(!y||(x.u||0)>(y.u||0))n.mem[k]=x}
  for(const k in o.me)if(!n.me[k])n.me[k]=o.me[k];
+ for(const k in o.voc){const x=o.voc[k],y=n.voc[k];if(!y||(x.u||0)>(y.u||0))n.voc[k]=x}for(const k in o.nd)n.nd[k]=Math.max(n.nd[k]||0,o.nd[k]||0);
  if(o.place&&(!n.place||(o.place.t||0)>(n.place.t||0)))n.place=o.place;
  delete n._mig;n.u=Math.max(a.u||0,b.u||0);n.v=SCHEMA;return n}
 function save(){P.u=Date.now();if(!lsSet(LK,P))saveFailed()}

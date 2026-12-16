@@ -73,7 +73,7 @@ def special(pg, step=0):
             pg.wait_for_timeout(20)
         return False
     if pg.locator("[data-act=chrev]").count():
-        while pg.locator("[data-act=chrev]").count():
+        while not pg.locator("[data-act=next]").count():
             pg.click("[data-act=chrev]")
             pg.wait_for_timeout(20)
             pg.locator("[data-act=chself]").first.click()
@@ -86,6 +86,15 @@ def special(pg, step=0):
         pg.click(f"[data-act=sayself][data-v='{1 if good else 0}']")
         pg.wait_for_timeout(40)
         return good
+    if pg.locator(".match").count():
+        for i in range(4):
+            pg.click(f".mcol button[data-k='0'][data-i='{i}']")
+            pg.click(f".mcol button[data-k='1'][data-i='{i}']")
+        return False
+    if pg.locator("[data-act=repdone]").count():
+        pg.click("[data-act=repdone]")
+        pg.wait_for_timeout(30)
+        return True
     if pg.locator("[data-act=srev]").count():
         pg.click("[data-act=srev]")
     elif pg.locator("#meT").count():
@@ -97,12 +106,17 @@ def special(pg, step=0):
 
 
 RIGHT = """() => { const q = [...document.querySelectorAll('#opts button')].map(b => b.dataset.v), same = o => o.length === q.length && o.every(x => q.includes(x));
-    for (const u of window.UNITS) for (const ty of ['choose', 'trap', 'meaning', 'chooses', 'traps', 'meanings']) for (const s of u[ty] || []) if (s.o && same(s.o)) return s.o[0];
-    const h = [...document.querySelectorAll('#view .q')].map(e => e.innerText.trim());
+    const tx = s => [...document.querySelectorAll('#view ' + s)].map(e => e.innerText.trim()), h = tx('.sess .q').concat(tx('.sess .heb0')), T = window.UNITS.flatMap(u => u.tools);
+    const big = document.querySelector('.bigplay'); if (big && q.includes(big.dataset.say)) return big.dataset.say;
+    for (const t of T) for (const e of t.examples) if (h.includes(e.h.trim())) { if (q.includes(e.e)) return e.e; const s = (document.querySelector('.sess .q.ltr') || {}).textContent || '', n = x => x.replace(/\\s+/g, ' ').trim();
+        for (const v of q) if (n(s.replace(/\\u00a0+/, v)) === n(e.e) || /[\\u05d0-\\u05ea]/.test(v) && n(s.replace(/\\u00a0+/, '')) === n(e.e)) return v; }
+    for (const u of window.UNITS) for (const ty of ['choose', 'traps', 'meaning']) for (const s of u[ty] || []) if (same(s.o)) return s.o[0];
     for (const s of window.PICKS) if (h.includes(s.h)) return q.find(v => v === s.o[0] || v === window.PICKL[s.o[0]].n) || null;
-    for (const u of window.UNITS) for (const t of u.tools) for (const c of t.chunks) if (h.includes(c.h.trim()) && q.includes(c.e)) return c.e;
+    for (const t of T) { for (const c of t.chunks) if (h.includes(c.h.trim()) && q.includes(c.e)) return c.e; for (const p of t.pairs) for (const s of [p.a, p.b]) if (h.includes(s[1].trim()) && q.includes(s[0]) && q.includes(s === p.a ? p.b[0] : p.a[0])) return s[0]; }
+    const V = Object.values(window.VOCAB).join('|').split('|').map(x => x.split('=')); for (const [w, he] of V) { if (h.includes(w) && q.includes(he)) return he; if (h.includes(he) && q.includes(w)) return w; }
+    const sen = (document.querySelector('.sess .q.ltr') || {}).textContent || ''; for (const v of q) { const s = sen.replace(/\\u00a0+/, v); if (T.some(t => t.examples.some(e => e.e === s)) || Object.values(window.VOCAB_EX).some(e => e[0] === s)) return v; }
     return null; }"""
-HEB2EN = "() => { const h = document.querySelector('#view .q').innerText.trim(); for (const u of window.UNITS) for (const t of u.tools) for (const e of t.examples) if (e.h.trim() === h) return e.e; return ''; }"
+HEB2EN = "() => { const b = document.querySelector('.bigplay'); if (b) return b.dataset.say; const h = document.querySelector('#view .sess .q').innerText.trim(); for (const u of window.UNITS) for (const t of u.tools) for (const e of t.examples) if (e.h.trim() === h) return e.e; return ''; }"
 
 
 def guided(pg, right=False, steps=60, stop_at=None):
@@ -118,7 +132,9 @@ def guided(pg, right=False, steps=60, stop_at=None):
             v = pg.evaluate(RIGHT) if right else None
             if right:
                 check(bool(v), "no right answer found for " + pg.inner_text("#view")[:120])
-            for k in range(3):
+            for k in range(4):
+                if pg.locator("[data-act=next]").count():
+                    break
                 b = pg.locator("#opts button:not(:disabled)")
                 if not b.count():
                     break
@@ -136,10 +152,6 @@ def guided(pg, right=False, steps=60, stop_at=None):
             pg.fill("#sp", pg.evaluate(HEB2EN) if right else "I work here")
             pg.click("[data-act=scheck]")
             pg.wait_for_timeout(200)
-        elif pg.locator("[data-act=shdone]").count():
-            pg.click("[data-act=shdone]")
-            pg.wait_for_timeout(40)
-            continue
         elif special(pg, 0 if right else step):
             continue
         pg.wait_for_timeout(40)
@@ -152,6 +164,7 @@ def guided(pg, right=False, steps=60, stop_at=None):
 def run_session(pg, mode, steps=45, page="practice"):
     pg.evaluate(f"location.hash='#{page}'")
     pg.wait_for_timeout(150)
+    pg.evaluate("document.querySelectorAll('#view details').forEach(d => { d.open = true })")
     pg.locator(f"[data-act=start][data-mode={mode}]").first.click()
     pg.wait_for_timeout(150)
     for step in range(steps):
@@ -172,9 +185,6 @@ def run_session(pg, mode, steps=45, page="practice"):
                     pg.click(f"[data-act={act}]")
                     break
             pg.wait_for_timeout(250)
-        elif pg.locator("[data-act=shdone]").count():
-            pg.click("[data-act=shdone]")
-            continue
         elif special(pg, step):
             continue
         pg.wait_for_timeout(80)
@@ -212,7 +222,8 @@ def main():
 
         # a new learner starts at the first unit of the map (World 0, the first sentence)
         first = pg.evaluate("[...window.UNITS].sort((a, b) => a.world - b.world || a.order - b.order)[0].title")
-        check(pg.locator(".hero h1").inner_text() == first, "home of a new learner: " + pg.locator(".hero h1").inner_text())
+        check(pg.locator(".uhead h1").inner_text() == first, "home of a new learner: " + pg.locator(".uhead h1").inner_text())
+        check(pg.locator(".welcome").count() == 1 and pg.locator(".gobar .cta").count() == 1, "home of a new learner: no welcome or no button")
 
         # every screen, no sideways scroll: the fixed list, then every unit, tool, scene and mission of the build
         dyn = pg.evaluate("""() => { const o = []; for (const u of window.UNITS) { o.push('unit-' + u.id, 'scene-' + u.id); for (const t of u.tools) o.push('tool-' + t.id); }
@@ -220,18 +231,25 @@ def main():
         for v in [x for x in VIEWS if x not in dyn] + dyn + ["unit-u3"]:
             pg.evaluate(f"location.hash='#{v}'")
             pg.wait_for_timeout(150)
-            check(pg.locator("#view h1, #view .hero h1").count() > 0, f"{v}: no heading")
+            check(pg.locator("#view h1, #view .bubble").count() > 0, f"{v}: no heading")
             check(pg.evaluate("document.documentElement.scrollWidth") <= 361, f"{v}: wider than the screen")
-        check(pg.inner_text("#aiChip") == "מאמן AI: לא מוגדר", "AI chip without a key")
+        check(not pg.locator("#aiChip").is_visible() and pg.evaluate("document.getElementById('aiChip').textContent") == "מאמן AI: לא מוגדר", "AI chip without a key")
         check(pg.locator("body.has-ai").count() == 0, "AI features shown without a key")
         pg.evaluate("location.hash='#home'")
         pg.wait_for_timeout(150)
-        check(pg.locator(".hero h1").inner_text() == "לספר על ניסיון שלי", "the unit opened last (unit-u3 in the list above) is the home unit")
+        check(pg.locator(".uhead h1").inner_text() == "לספר על ניסיון שלי", "the unit opened last (unit-u3 in the list above) is the home unit")
 
         # the look: the world's scene with the train, the next step, the theme choice, and a practice round that takes the whole screen
-        check(pg.locator(".hero.scene[data-w='3'] .car").count() == 4, "home: no scene of World 3 with its train")
-        check(pg.locator(".dock .cta").count() == 1, "home: no next step")
-        check(pg.locator(".path .now").count() == 1, "home: no next station on the path")
+        check(pg.locator(".uhead.scene[data-w='3'] .hz").count() == 1, "home: no scene of World 3")
+        check(pg.locator(".gobar .cta").count() == 1 and pg.locator(".cta").count() == 1, "home: not exactly one main button")
+        check(pg.locator(".line .now").count() == 1, "home: no next station on the path")
+        check(pg.evaluate("(() => { const r = document.querySelector('.line .now').getBoundingClientRect(); return r.top > 100 && r.bottom < innerHeight - 100 })()"), "home: the next station is not on the screen")
+        nodes = pg.locator(".line .nd").count()
+        pg.locator(".line .nd").nth(5).scroll_into_view_if_needed()
+        pg.locator(".line .nd").nth(5).click()
+        check(nodes >= 13 and pg.locator(".modal .btn").count() == 1, "a station does not open its card")
+        pg.click(".modal .x")
+        check(pg.locator(".modal").count() == 0, "the card of a station does not close")
         back0 = pg.evaluate("getComputedStyle(document.body).backgroundColor")
         pg.evaluate("location.hash='#progress'")
         pg.wait_for_timeout(150)
@@ -247,7 +265,7 @@ def main():
         check(pg.evaluate("getComputedStyle(document.body).backgroundColor") == back0, "the automatic theme did not come back")
         pg.evaluate("location.hash='#practice'")
         pg.wait_for_timeout(150)
-        pg.click("[data-act=start][data-mode=quick]")
+        pg.click(".cta")
         pg.wait_for_timeout(150)
         check(not pg.locator("#nav").is_visible() and pg.locator(".srail .loco").count() == 1, "a practice round does not take the whole screen")
         pg.click("[data-act=quit]")
@@ -264,14 +282,14 @@ def main():
         pg.wait_for_timeout(150)
         pg.evaluate("location.hash='#home'")
         pg.wait_for_timeout(150)
-        check(pg.locator(".hero h1").inner_text() == "לשאול שאלות", "the opened unit is not on the home screen")
+        check(pg.locator(".uhead h1").inner_text() == "לשאול שאלות", "the opened unit is not on the home screen")
         pg.evaluate("location.hash='#scene'")
         pg.wait_for_timeout(150)
         for i in range(6):
             pg.fill("#scA", "Where do you live?")
             pg.click("[data-act=scnext]")
             pg.wait_for_timeout(60)
-        check(pg.locator("text=כל הכבוד שניסית").count() == 1, "scene of unit u1c did not end")
+        check(pg.locator("text=ניהלת שיחה שלמה").count() == 1, "scene of unit u1c did not end")
         sc = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).scenes")
         check(sc and sc.get("u1c") and len(sc["u1c"]["first"]) == 6, "scene of unit u1c not saved: " + str(sc))
 
@@ -314,7 +332,7 @@ def main():
         ctx.set_offline(True)
         pg.reload()
         pg.wait_for_timeout(800)
-        check(pg.locator("#nav a").count() == 5, "app did not open offline")
+        check(pg.locator("#nav a").count() == 3, "app did not open offline")
         check(run_session(pg, "quick"), "practice offline did not reach the summary")
         ctx.set_offline(False)
 
@@ -341,7 +359,7 @@ def main():
         pg.fill("#akey", "sk-ant-api03-" + "x" * 40)
         pg.click("[data-act=aisave]")
         pg.wait_for_timeout(800)
-        check(pg.inner_text("#aiChip") == "מאמן AI: לא מוגדר", "a refused key was kept")
+        check(pg.evaluate("document.getElementById('aiChip').textContent") == "מאמן AI: לא מוגדר", "a refused key was kept")
 
         # a working key (fake API): coach explanation, interview, my sentence, more examples
         pg.unroute("https://api.anthropic.com/**")
@@ -352,6 +370,8 @@ def main():
         check(pg.inner_text("#aiChip") == "מאמן AI: פעיל", "AI chip with a working key")
         check("sk-ant" not in pg.evaluate("JSON.stringify(localStorage)"), "the key is in localStorage (it would go into backups)")
         pg.evaluate("location.hash='#practice'")
+        pg.wait_for_timeout(100)
+        pg.evaluate("document.querySelectorAll('#view details').forEach(d => { d.open = true })")
         pg.locator("[data-act=start][data-mode=indep]").first.click()
         pg.fill("#sp", "I work here three years")
         pg.click("[data-act=scheck]")
@@ -389,7 +409,7 @@ def main():
         check(pg.locator("#morebox .ex").count() >= 1, "no new examples from the coach")
 
         # the coach's part ends here; practice modes of the new steps
-        for m in ("pick", "wag", "chain"):
+        for m in ("pick", "wag", "chain", "tiles", "shadow", "weak"):
             check(run_session(pg, m), f"practice mode {m} did not reach the summary")
 
         # phase 3: placement test to the end, the map, XP and achievements
@@ -397,7 +417,9 @@ def main():
         pg.wait_for_timeout(150)
         xp0 = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).xp")
         check(xp0 > 0, "no XP after practice")
-        check(pg.locator(".player").count() == 1 and pg.locator(".quest").count() == 3, "home: no player card or no 3 quests")
+        pg.evaluate("location.hash='#progress'")
+        pg.wait_for_timeout(150)
+        check(pg.locator(".player").count() == 1 and pg.locator(".quest").count() == 3, "progress: no player card or no 3 quests")
         pg.evaluate("location.hash='#place'")
         pg.wait_for_timeout(150)
         pg.click("[data-act=plstart]")
@@ -521,82 +543,114 @@ def main():
         check(not err2, "upgrade: script errors " + " | ".join(err2[:3]))
         b.close()
 
-        # the lessons: a new learner in unit u1b, from the opening scene to a tool that stays in memory
+        # the path: a new learner in unit u1b, from the first lesson to a tool that stays in memory, words and the unit test
         b = p.chromium.launch(**kw)
-        ctx3 = b.new_context(viewport={"width": 340, "height": 700})
+        ctx3 = b.new_context(viewport={"width": 320, "height": 600})
         pg = ctx3.new_page()
         err3 = []
         pg.on("pageerror", lambda e: err3.append(str(e)))
         pg.goto(url)
         pg.wait_for_timeout(700)
         get = lambda: pg.evaluate("JSON.parse(localStorage.getItem('fq:progress'))")
+        has = lambda s: pg.locator("text=" + s).count() >= 1
+        today = pg.evaluate("Math.floor(new Date(new Date().toDateString() + ' UTC').getTime() / 864e5)")
 
         def go(h):
             pg.evaluate("h => { location.hash = h }", "#" + h)
             pg.wait_for_timeout(150)
+
+        def cta():
+            go("home")
+            pg.click(".gobar .cta")
+            pg.wait_for_timeout(200)
         go("unit-u1b")
         go("home")
-        check(pg.locator(".stops li").count() == 1 and pg.locator(".today .cta").count() == 1, "a new learner sees more than one stop")
-        pg.click(".today .cta")
-        pg.wait_for_timeout(150)
-        check(pg.locator("#scA").count() == 1, "the first stop is not the opening scene")
-        pg.click("[data-act=lesson]")
-        pg.wait_for_timeout(150)
-        check(pg.locator("text=הרעיון").count() >= 1, "skipping the scene does not open the first lesson")
-        guided(pg, right=True, stop_at=4)
-        at = pg.inner_text(".shead")
+        cta()
+        check(pg.locator(".tip").count() == 1 and pg.locator(".acts [data-act=next]").is_visible(), "the first lesson does not open with a tip and a button")
+        pg.click("[data-act=next]")
+        pg.wait_for_timeout(60)
+        # a wrong choice says why and lets the learner choose again; the right one opens the sheet
+        v = pg.evaluate(RIGHT)
+        pg.locator(f'#opts button:not([data-v="{v}"])').first.click()
+        pg.wait_for_timeout(60)
+        check(pg.locator(".whyno").count() == 1 and len(pg.inner_text(".whyno")) > 30 and pg.locator(".sheet").count() == 0, "no reason after a first mistake")
+        pg.click(f'#opts button[data-v="{v}"]')
+        pg.wait_for_timeout(300)
+        check(pg.locator(".sheet.ok .btn").is_visible() and pg.evaluate("(() => { const r = document.querySelector('.sheet .btn').getBoundingClientRect(); return r.bottom <= innerHeight && r.top > innerHeight / 2 })()"), "the answer sheet is not at the bottom of the screen")
+        w = pg.locator(".sheet .wd")
+        w.first.click()
+        check(pg.locator(".wpop").count() == 1, "a tapped word does not show its Hebrew")
+        pg.click("[data-act=next]")
+        guided(pg, right=True, stop_at=2)
+        at = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).res.i")
+        check(at >= 3, "the lesson is not saved step by step: " + str(at))
         pg.reload()
         pg.wait_for_timeout(600)
         go("home")
-        check(pg.locator("[data-act=resume]").count() == 1, "a lesson that was stopped is not offered again")
-        pg.click("[data-act=resume]")
+        check(pg.locator(".gobar [data-act=resume]").count() == 1, "a lesson that was stopped is not offered again")
+        pg.click(".gobar [data-act=resume]")
         pg.wait_for_timeout(150)
-        check(pg.inner_text(".shead") == at, "the lesson did not continue from the same step: " + at + " / " + pg.inner_text(".shead"))
+        check(get()["res"]["i"] == at, "the lesson did not continue from the same step")
         guided(pg)
-        check(pg.locator("text=השיעור הושלם").count() == 1 and get()["les"]["ps"]["d"] == 1, "lesson 1 did not end well: " + str(get().get("les")))
+        check(has("השיעור הושלם") and get()["les"]["ps"]["d"] == 1, "lesson 1 did not end well: " + str(get().get("les")))
         check(pg.locator(".cel").count() == 0, "a message covers the end of the lesson")
+        check(pg.locator(".fin .cta").is_visible(), "no button to the next station at the end of a lesson")
+        # the word lesson, straight from the end of the lesson
+        pg.click(".fin .cta")
+        pg.wait_for_timeout(200)
+        guided(pg, right=True)
+        check(has("8 מילים חדשות") and len(get()["voc"]) == 8 and get()["nd"].get("w:u1b:0") == 1, "the word lesson did not add 8 words: " + str(get().get("voc")))
         for n in (1, 2, 3):
-            go("tool-ps")
-            check(pg.locator(".lesr.now").get_attribute("data-n") == str(n), f"the next lesson is not {n + 1}")
-            pg.click(".lesr.now")
-            pg.wait_for_timeout(150)
+            go("home")
+            check(pg.locator(".line .now").get_attribute("aria-label").startswith(["", "לבנות", "להבחין", "לדבר"][n]), f"the next station is not lesson {n + 1}: " + str(pg.locator(".line .now").get_attribute("aria-label")))
+            pg.click(".line .now")
+            pg.wait_for_timeout(200)
             guided(pg, right=n == 3)
-            check(pg.locator("text=השיעור הושלם").count() == 1, f"lesson {n + 1} did not end")
+            check(has("השיעור הושלם"), f"lesson {n + 1} did not end")
         check(get()["me"].get("ps") == "I work near my home.", "my own sentence was not kept")
         # a failed test, then one that passes
-        go("tool-ps")
-        pg.click(".lesr.now")
-        pg.wait_for_timeout(150)
+        cta()
         guided(pg, stop_at=None)
-        check("ps" not in get()["mem"], "a failed test opened the memory of the tool")
+        check(has("עוד לא, וזה בסדר") and "ps" not in get()["mem"], "a failed test opened the memory of the tool")
         pg.click("[data-act=lesson][data-n='4']")
         pg.wait_for_timeout(150)
         guided(pg, right=True)
         m = get()["mem"].get("ps")
-        today = pg.evaluate("Math.floor(new Date(new Date().toDateString() + ' UTC').getTime() / 864e5)")
-        check(pg.locator("text=עברת את מבחן התחנה").count() == 1 and m and m["b"] == 0 and m["d"] == today + 1, "a full test did not open the memory: " + str(m) + " today " + str(today))
+        check(has("עברת את המבחן") and m and m["b"] == 0 and m["d"] == today + 1, "a full test did not open the memory: " + str(m) + " today " + str(today))
         go("tool-ps")
-        check(pg.locator(".memt .now").count() == 1, "the tool page does not show the memory steps")
-        go("home")
-        check(pg.locator(".stops li").count() == 3 and pg.locator(".stops .done").count() == 1, "the three stops of today")
-        # tomorrow: the memory check is in the warm-up
-        pg.evaluate("d => { const P = JSON.parse(localStorage.getItem('fq:progress')); P.mem.ps.d = d; P.daily.plan = {}; P.u = Date.now() + 1; localStorage.setItem('fq:progress', JSON.stringify(P)) }", today)
+        check(pg.locator(".memt .now").count() == 1 and pg.locator(".lesr").count() == 5, "the tool page does not show the lessons and the memory steps")
+        # tomorrow: the memory check and the words come first
+        pg.evaluate("d => { const P = JSON.parse(localStorage.getItem('fq:progress')); P.mem.ps.d = d; for (const w in P.voc) P.voc[w].d = d; P.daily.plan = {}; P.u = Date.now() + 1; localStorage.setItem('fq:progress', JSON.stringify(P)) }", today)
         pg.reload()
         pg.wait_for_timeout(700)
         go("home")
-        check(pg.locator("text=בדיקת זיכרון אחת").count() >= 1, "the memory check is not announced on the home screen")
-        pg.click(".today .cta")
+        check("חימום" in pg.inner_text(".gobar"), "the review does not come first: " + pg.inner_text(".gobar"))
+        cta()
+        guided(pg, right=True)
+        P = get()
+        check(has("החימום הושלם") and P["mem"]["ps"]["b"] == 1 and P["mem"]["ps"]["d"] == today + 3, "the memory check did not move on: " + str(P["mem"]["ps"]))
+        check(sum(1 for x in P["voc"].values() if x["b"] == 1) == 6, "the words did not move on: " + str(P["voc"]))
+        go("practice")
+        check(pg.locator(".cta").count() == 1, "practice: not exactly one main button")
+        pg.click("[data-act=talk]")
+        pg.wait_for_timeout(150)
+        pg.click("[data-act=notalk]")
+        pg.wait_for_timeout(100)
+        check(pg.locator("[data-act=repdone]").count() == 0 and pg.locator("[data-act=sayrev]").count() == 0, "speaking was not replaced by building")
+        guided(pg)
+        check(has("סיימת לדבר"), "the speaking round did not end")
+        # the unit test opens a whole unit
+        go("unit-u1c")
+        pg.locator(".unext [data-act=gate]").click()
         pg.wait_for_timeout(150)
         guided(pg, right=True)
-        m = get()["mem"]["ps"]
-        check(pg.locator("text=החימום הושלם").count() == 1 and m["b"] == 1 and m["d"] == today + 3, "the memory check did not move on: " + str(m))
-        go("home")
-        pg.click(".stops [data-k=talk]")
-        pg.wait_for_timeout(150)
-        guided(pg)
-        check(pg.locator("text=סיימת לדבר").count() == 1, "the speaking round did not end")
+        P = get()
+        check(has("היחידה הושלמה") and P["nd"].get("g:u1c") == 1 and "doq" in P["mem"] and "whq" in P["mem"], "the unit test did not open the unit: " + str(P["nd"]))
         go("progress")
-        check(pg.locator("#p-me .memr").count() == 1, "the memory board does not list the tool")
+        check(pg.locator("#p-me .memr").count() == 3, "the memory board does not list the tools")
+        pg.click("[data-act=goal][data-v='4']")
+        pg.click("[data-act=setb][data-k=snd]")
+        check(get()["goal"] == 4 and pg.evaluate("JSON.parse(localStorage.getItem('fq:settings')).snd") is False, "the daily goal or the sound setting was not saved")
         check(not err3, "lessons: script errors " + " | ".join(err3[:3]))
         b.close()
     srv.shutdown()

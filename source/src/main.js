@@ -1,21 +1,22 @@
 /* ---------- router & events ---------- */
 let cur='home';
-const NAV=[['home','בית',IC.home],['map','מפה',IC.map],['practice','אימון',IC.target],['mine','המשפט שלי',IC.chat],['progress','התקדמות',IC.chart]];
-function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'map',unit:'map',learn:'map',forms:'map',glossary:'map',scene:'map',place:'map',tool:'map',practice:'practice',session:'practice',mission:'practice',lab:'practice',compass:'practice',sounds:'practice',sound:'practice',listen:'practice',words:'practice',sixty:'practice',record:'practice',debate:'practice',ladder:'practice',mine:'mine',progress:'progress'}[base]||'home';
+const NAV=[['home','המסלול',IC.map],['practice','תרגול',IC.target],['progress','אני',IC.chart]];
+function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'home',unit:'home',learn:'home',forms:'home',glossary:'practice',scene:'home',place:'home',tool:'home',practice:'practice',session:'practice',mission:'practice',lab:'practice',compass:'practice',sounds:'practice',sound:'practice',listen:'practice',words:'practice',sixty:'practice',record:'practice',debate:'practice',ladder:'practice',mine:'practice',progress:'progress'}[base]||'home';
  $('#nav').innerHTML=NAV.map(([h,l,i])=>`<a href="#${h}" class="${sec===h?'cur':''}" ${sec===h?'aria-current="page"':''}>${i}<span>${l}</span></a>`).join('')}
 /* Routes: unit-<id>, tool-<id>, scene-<unit id>, mission-<mission id>. unit, learn, scene and mission alone mean the current unit. */
 function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')+1)],has=h.includes('-');
  if(h==='session'){if(!S){location.hash='#practice';return}nav();renderSession();topBar();return}
  let html;
- if(base==='learn'||base==='unit')html=vUnit(has?arg:curUnit().id);else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='lab')html=vLab();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='words')html=vWords();else if(h==='sixty')html=vSixty();else if(h==='record')html=vRecord();else if(h==='debate')html=vDebate();else if(h==='ladder')html=vLadder();else html=vHome();
- view.innerHTML=html;nav();topBar();aiChip();tabSpy()}
+ if(base==='learn'||base==='unit')html=vHome();else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='lab')html=vLab();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='words')html=vWords();else if(h==='sixty')html=vSixty();else if(h==='record')html=vRecord();else if(h==='debate')html=vDebate();else if(h==='ladder')html=vLadder();else html=vHome();
+ view.style.paddingBottom='';view.innerHTML=html;nav();topBar();aiChip();tabSpy()}
 /* the train rolls in once, when a screen opens, and not when the same screen is drawn again */
 let ENTER=0,ROUTED=false;
 function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;if(changed){labStop();setTimeout(celFlush,0)}cur=h;const base=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);
  if(base==='scene'&&changed)SCN={uid:h.includes('-')?arg:curUnit().id,i:0,ans:[]};
  /* opening a unit makes it the one on the home screen */
  if(base==='unit'&&h.includes('-')&&UM[arg]&&P.cu!==arg){P.cu=arg;save()}
- if(h==='place'&&changed&&(!PL||PL.stage==='res')){placeNew();if(P.place)PL.stage='res'}clearTimer();if(h!=='session'&&S&&changed&&S.i>=S.items.length)S=null;if(changed||!ROUTED){view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter');clearTimeout(ENTER);ENTER=setTimeout(()=>view.classList.remove('enter'),1000)}ROUTED=true;render();if(changed)window.scrollTo(0,0)}
+ if(h==='place'&&changed&&(!PL||PL.stage==='res')){placeNew();if(P.place)PL.stage='res'}clearTimer();if(h!=='session'&&S&&changed&&S.i>=S.items.length)S=null;modalOff();document.querySelectorAll('.wpop').forEach(x=>x.remove());if(changed||!ROUTED){view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter');clearTimeout(ENTER);ENTER=setTimeout(()=>view.classList.remove('enter'),1000)}ROUTED=true;const first=!ROUTED0;ROUTED0=true;render();if(changed)window.scrollTo(0,0);if((changed||first)&&(base==='home'||base==='unit'||base==='learn'))pathScroll()}
+let ROUTED0=false;
 window.addEventListener('hashchange',route);
 let undo=null;
 function toast(msg,undoFn,label){const old=document.querySelector('.toast');if(old)old.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');const s=document.createElement('span');s.textContent=msg;d.appendChild(s);if(undoFn){const b=document.createElement('button');b.textContent=label||'בטל';b.className='btn2';b.onclick=()=>{undoFn();d.remove()};d.appendChild(b)}document.body.appendChild(d);setTimeout(()=>d.remove(),undoFn?6000:4500)}
@@ -23,11 +24,27 @@ function act(a,el){const it=S&&S.items[S.i];
  switch(a){
  case 'go':location.hash='#'+el.dataset.h;break;
  case 'start':startSession(el.dataset.mode,el.dataset.tool||null,el.dataset.title);break;
- case 'quit':clearTimer();if(S&&GUIDED.has(S.mode)){if(S.i>0&&S.i<S.items.length)toast('השיעור נשמר. בבית מחכה כפתור שמחזיר אותך לאותו מקום.');else P.res=null;save();S=null;location.hash='#home';break}if(S&&S.done)summary();else{S=null;location.hash='#practice'}break;
+ case 'quit':clearTimer();if(S&&GUIDED.has(S.mode)){if(S.i>0&&S.i<S.items.length)toast('נשמר. הכפתור הצהוב יחזיר אותך לאותו מקום.');else P.res=null;save();S=null;location.hash='#home';break}if(S&&S.done)summary();else{S=null;location.hash='#practice'}break;
  case 'again':if(S)startSession(S.mode,S.tool,S.title);break;
  case 'next':next();break;
  case 'lesson':startGuided('lesson',el.dataset.tool,+el.dataset.n);break;
- case 'stop':{const u=curUnit();if(el.dataset.k==='learn'){const st=nextStop(u);if(st&&st.k==='lesson')startGuided('lesson',st.tool,st.n);else if(st)location.hash='#'+st.h}else startGuided(el.dataset.k)}break;
+ case 'warm':startGuided('warm');break;
+ case 'talk':if(nearTools().length)startGuided('talk',null,0,el.dataset.u||'');else toast('קודם שיעור אחד, ואז מדברים.');break;
+ case 'words':startGuided('vocab',null,+el.dataset.n,el.dataset.u);break;
+ case 'sixty':SXU=el.dataset.u||'';SX=null;location.hash='#sixty';break;
+ case 'gate':startGuided('gate',null,0,el.dataset.u);break;
+ case 'node':nodeSheet(+el.dataset.i);break;
+ case 'mclose':modalOff();break;
+ case 'wd':wordPop(el);break;
+ case 'mt':matchTap(el);break;
+ case 'repmic':repMic(el);break;
+ case 'reptry':$('#fb').innerHTML='';padSheet();break;
+ case 'repdone':repDone(it);break;
+ case 'saymic':sayMic(el);break;
+ case 'notalk':noTalkNow();break;
+ case 'mute':muteNow();break;
+ case 'goal':P.goal=+el.dataset.v;save();render();break;
+ case 'setb':SET[el.dataset.k]=SET[el.dataset.k]===false;saveSet();render();if(el.dataset.k==='snd')sfx('ok');break;
  case 'resume':if(!resumeSession()){toast('לא הצלחתי לשחזר את השיעור. אפשר להתחיל אותו מחדש.');render()}break;
  case 'resdrop':P.res=null;save();render();break;
  case 'wag':wagTap(el);break;
@@ -36,7 +53,7 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'sayself':saySelf(el.dataset.v==='1');break;
  case 'chrev':if(it&&!it._done){addSpoken();drawChain(it,true)}break;
  case 'chself':chainSelf(el.dataset.v==='1');break;
- case 'sprev':if(it&&!it._done){const f=$('#sp');if(f)f.disabled=true;document.querySelectorAll('[data-act=scheck],[data-act=sprev]').forEach(b=>b.remove());it._said=true;addSpoken();const s=it.src;$('#fb').innerHTML=`<div class="fb"><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:21px;font-weight:700;color:var(--teal)">${esc(s.e)}</div></div>${arr(s.a).length?`<p class="mut small" style="margin:8px 0 0">גם נכון: <bdi dir="ltr">${arr(s.a).map(esc).join(' / ')}</bdi></p>`:''}${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${foldBd(s.e,true)}${selfBar('sayself','היה שונה')}</div>`;keepSeen('#fb')}break;
+ case 'sprev':if(it&&!it._done){const f=$('#sp');if(f)f.disabled=true;it._said=true;sayReveal()}break;
  case 'mesave':{const v=(($('#meT')||{}).value||'').trim();if(!v){toast('כתוב או הכתב משפט אחד, או לחץ ״לדלג הפעם״.');break}P.me[it.t]=v;addSpoken();next()}break;
  case 'opt':answerMCQ(el);break;
  case 'tile':if(it&&!it._done){const i=+el.dataset.i;const k=it._sel.indexOf(i);if(k>=0)it._sel.splice(k,1);else it._sel.push(i);const e=$('#err');if(e)e.textContent='';drawTiles(it)}break;
@@ -95,7 +112,7 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'snext':{const s=window.SOUNDS.find(x=>x.id===SND.id);if(SND.n>=10){SND.done=true;SND.cur=null;render()}else{SND.cur=soundRound(s);render();say(SND.cur.w)}}break;
  case 'scheck2':{const i=el.dataset.i,w=el.dataset.w,v=(($('#sy'+i)||{}).value||'').trim(),box=$('#syr'+i);if(!box)break;if(!v){box.textContent='אמור את המילה (עם המיקרופון) או כתוב מה שמעת.';break}const ok=same(w,v)||words(v).map(x=>x.toLowerCase()).includes(w.toLowerCase());box.style.color=ok?'var(--teal)':'var(--coral)';box.textContent=ok?'המכשיר שמע בדיוק את המילה. מצוין!':'המכשיר שמע: '+v+'. הקשב שוב ונסה עוד פעם.';if(ok){addSpoken()}}break;
  case 'lplay':case 'lslow':if(LST)sayLines(window.LISTEN[LST.i].lines,a==='lslow');break;
- case 'lans':if(LST&&LST.ans==null){const x=window.LISTEN[LST.i];LST.ans=el.dataset.v;if(LST.ans===x.o[0]){P.lst[LST.i]=1;addXP(10)}markDay();gameAct('listen');render()}break;
+ case 'lans':if(LST&&LST.ans==null){const x=window.LISTEN[LST.i];LST.ans=el.dataset.v;const ok=LST.ans===x.o[0];if(ok)addXP(10);P.lst[LST.i]=1;sfx(ok?'ok':'no');markDay();gameAct('listen');render()}break;
  case 'frev':{const b=$('#fr'+el.dataset.i);if(b){b.hidden=!b.hidden;el.textContent=b.hidden?'מה נאמר?':'הסתר'}}break;
  case 'sxstart':sxStart();break;
  case 'sxstop':sxStop();break;

@@ -1,0 +1,63 @@
+/* ---------- the path: the home screen ----------
+   One line of stations for the unit that is open, from its first lesson to its last conversation, and one big button
+   that always leads to the next thing. Nothing is locked: every station can be opened.
+   A unit: for every tool four lessons and a test; between them two word lessons and a short dialogue to listen to;
+   then a speaking station, the conversation of the unit (the scene), and the unit test. The boss mission closes a world. */
+const WICO=['bulb','blocks','scales','mic','star'];
+const listenOf=u=>{const L=window.LISTEN.map((x,i)=>[x.lv,i]).filter(x=>x[0]===u.world).map(x=>x[1]),k=UNITS.filter(x=>x.world===u.world).indexOf(u);return k>=0&&k<L.length?L[k]:null};
+function nodesOf(u){const N=[],all=!!P.nd['g:'+u.id],li=listenOf(u),M=MIS[u.mission];
+ const words=r=>({k:'words',n:r,t:'מילים חדשות',d:'8 מילים של היחידה, בשמיעה ובמשפטים.',ic:'words',m:3,done:!!P.nd['w:'+u.id+':'+r],attr:`data-act="words" data-u="${u.id}" data-n="${r}"`});
+ u.tools.forEach((t,j)=>{/* someone who already practised this tool a lot goes to its test */const skip=!passed(t.id)&&!lesOf(t.id).d&&stars(t.id)>=3;
+  LES.forEach(([a,b],n)=>{N.push({k:n===4?'check':'lesson',tool:t.id,n,t:a,d:b+'.',ic:WICO[n],m:n===4?4:3,sign:n===0?t:null,opt:skip&&n<4,done:n===4?passed(t.id):lesDone(t.id,n)||passed(t.id),attr:`data-act="lesson" data-tool="${t.id}" data-n="${n}"`});
+   if(j<2&&n===j)N.push(words(j));
+   if(li!=null&&n===1&&j===Math.min(1,u.tools.length-1))N.push({k:'listen',t:'להקשיב',d:'שיחה קצרה: '+window.LISTEN[li].t+'. שאלה אחת.',ic:'ear',m:2,done:!!P.lst[li],attr:`data-act="go" data-h="listen-${li}"`})})});
+ if(u.forms)N.push({k:'forms',t:'הצורה השלישית',d:'been, seen, done: משפחות של פעלים.',ic:'forms',m:4,sign:{name:'סיום היחידה'},done:stars('v3')>=1,attr:'data-act="start" data-mode="v3" data-title="הצורה השלישית"'});
+ N.push({k:'talk',t:'לדבר',d:'7 משפטים בקול, מכל מה שלמדת כאן.',ic:'mic',m:4,sign:u.forms?null:{name:'סיום היחידה'},done:!!P.nd['t:'+u.id],attr:`data-act="talk" data-u="${u.id}"`});
+ /* from World 2 on: a minute of free speaking */
+ if(u.world>=2)N.push({k:'sixty',t:'דקה לדבר',d:'נושא אחד, 60 שניות, בלי לעצור.',ic:'clock',m:2,done:!!P.nd['s:'+u.id],attr:`data-act="sixty" data-u="${u.id}"`});
+ if(u.scene)N.push({k:'scene',t:'שיחה אמיתית',d:(u.scene.who||'')+'. 6 שאלות, ואתה עונה.',ic:'chat',m:4,done:!!(sceneOf(u.id).last||(sceneOf(u.id).first&&u.tools.every(t=>passed(t.id)))),attr:`data-act="go" data-h="scene-${u.id}"`});
+ N.push({k:'gate',t:'מבחן היחידה',d:'מכל הכלים של היחידה. עוברים עם 80%.',ic:'flag',m:5,done:all,attr:`data-act="gate" data-u="${u.id}"`});
+ if(all)N.forEach(x=>{if(!x.done)x.opt=true});
+ const last=!UNITS.some(x=>x.world===u.world&&UNITS.indexOf(x)>UNITS.indexOf(u));
+ if(M&&(M.id===u.id||last))N.push({k:'boss',t:'משימת בוס',d:M.title+'. שיחה אחת שמשתמשת בכל מה שלמדת בעולם.',ic:'trophy',m:8,done:missionOf(M.id).done>0,attr:`data-act="go" data-h="mission-${M.id}"`});
+ return N}
+/* how much of a unit is done, in stations */
+const unitGo=u=>{const N=nodesOf(u),n=N.filter(x=>x.done||P.nd['g:'+u.id]).length;return {n,of:N.length}};
+const curIdx=N=>N.findIndex(x=>!x.done&&!x.opt);
+const nodeSub=x=>x.tool?TM[x.tool].name:x.d;
+/* a review comes before the next station when memory checks, mistakes or words are waiting, once a day */
+function warmWait(){const m=memDue().length,k=nearDue().length,v=vocDue().length;return m||k>=3||v>=5?{m,k,v}:null}
+/* the one next thing, for the big button and for the end of every lesson */
+function nextUp(){const r=resumable();if(r)return {k:'resume',t:'להמשיך מאיפה שעצרת',s:r.title+', שלב '+(r.i+1)+' מתוך '+r.it.length,attr:'data-act="resume"'};
+ const w=warmWait();if(w&&!planOf().warm)return {k:'warm',t:'חימום קצר',s:(w.m?'לבדוק מה נשאר בזיכרון':w.k?'הטעויות שלך חוזרות':'מילים חוזרות')+' · 2 דקות',attr:'data-act="warm"'};
+ const u=curUnit(),N=nodesOf(u),i=curIdx(N);if(i>=0){const x=N[i];return Object.assign({},x,{t:x.tool?TM[x.tool].name:x.t,s:(x.tool?x.t:'התחנה הבאה')+' · '+x.m+' דקות'})}
+ const nx=nextUnit(u);if(nx)return {k:'unit',t:nx.title,s:'היחידה הבאה',attr:`data-act="go" data-h="unit-${nx.id}"`};
+ return {k:'talk',t:'לדבר',s:'להמשיך לחזק',attr:'data-act="talk"'}}
+/* the daily goal: a number of stations, chosen in the settings */
+const GOALS={1:'קליל',2:'רגיל',4:'רציני'};
+function goalNow(){rollDay();const s=P.daily.sess;return {n:Object.keys(s).reduce((a,k)=>a+s[k],0),of:P.goal||2}}
+function goalRing(){const g=goalNow(),p=Math.min(1,g.n/g.of),c=2*Math.PI*9;return `<svg class="ring${p>=1?' full':''}" viewBox="0 0 24 24" role="img" aria-label="היעד היומי: ${g.n} מתוך ${g.of}"><circle cx="12" cy="12" r="9"/><circle class="v" cx="12" cy="12" r="9" stroke-dasharray="${(p*c).toFixed(1)} 60"/>${p>=1?'<path d="M8.500 12.200l2.500 2.500 4.500-5"/>':''}</svg>`}
+
+/* ---------- drawing ---------- */
+const XO=[0,44,66,44,0,-44,-66,-44];
+function pathRail(N,cur){const P0=[];let y=18,j=0;N.forEach((x,i)=>{if(x.sign)y+=100;else if(i===cur)y+=30;/* room for the bubble above the next station */x.y=y;x.x=XO[j%8];j++;P0.push([x.x,y+34]);y+=106});const H=y+6;
+ const d=k=>P0.slice(0,k).map((p,i)=>i?`C${P0[i-1][0]} ${(P0[i-1][1]+p[1])/2} ${p[0]} ${(P0[i-1][1]+p[1])/2} ${p[0]} ${p[1]}`:`M${p[0]} ${p[1]}`).join('');const full=d(N.length),done=cur<0?full:cur>0?d(cur+1):'';
+ return {H,svg:`<svg class="rails" viewBox="-110 0 220 ${H}" width="220" height="${H}" aria-hidden="true"><path class="tie" d="${full}"/><path class="rl" d="${full}"/><path class="rg" d="${full}"/>${done?`<path class="tie on" d="${done}"/><path class="rl on" d="${done}"/><path class="rg" d="${done}"/>`:''}</svg>`}}
+function signHTML(x){const t=x.sign,m=t.id&&passed(t.id)?memInfo(t.id):null;return `<div class="sign" style="top:${x.y-92}px">${t.id?`<a href="#tool-${t.id}" aria-label="המדריך: ${esc(t.name)}"><b>${fmt(t.name)}</b>${m?`<span class="mk ${m.k}">${m.t}</span>`:uIcon('book')}</a>`:`<span><b>${esc(t.name)}</b></span>`}</div>`}
+function vHome(){rollDay();const u=curUnit(),N=nodesOf(u),cur=curIdx(N),nu=nextUp(),R=pathRail(N,cur),nx=nextUnit(u),fresh=!P.place&&!learnedTools().length&&!Object.keys(P.nd).length;
+ const dn=N.filter(x=>x.done).length;
+ return `<section class="uhead scene" data-w="${u.world}">${horizonHTML(u.world)}<div class="uh"><div style="flex:1"><div class="kicker">${esc(unitKicker(u))}</div><h1>${esc(u.title)}</h1></div><a class="uhb" href="#map" aria-label="כל היחידות">${IC.map}<span>יחידות</span></a></div><div class="ubar" role="img" aria-label="${dn} מתוך ${N.length} תחנות"><i style="width:${Math.round(100*dn/N.length)}%"></i></div></section>
+ ${fresh?`<section class="welcome"><h2>ברוך הבא</h2><p>לוחצים על הכפתור הצהוב, ומתחילים. כבר יודע קצת אנגלית? מבחן קצר ימצא לך את נקודת ההתחלה.</p><a href="#place" class="btn2">לבדוק את הרמה שלי</a></section>`:''}
+ <section class="line" data-w="${u.world}" style="height:${R.H}px">${R.svg}${N.filter(x=>x.sign).map(signHTML).join('')}
+ ${N.map((x,i)=>`<button class="nd ${x.done?'done':i===cur?'now':x.opt?'opt':''} k-${x.k}" style="top:${x.y}px;--x:${x.x}px" data-act="node" data-i="${i}" aria-label="${esc(x.t)}${x.tool?', '+esc(TM[x.tool].name):''}${x.done?', הושלם':''}">${i===cur?`<span class="ndb">${nu.k==='resume'||nu.k==='warm'?'כאן':'התחל'}</span>`:''}<span class="nc">${uIcon(x.done&&x.k!=='check'&&x.k!=='gate'&&x.k!=='boss'?'check':x.ic)}</span><span class="nl">${esc(x.t)}</span></button>`).join('')}</section>
+ <section class="band unext">${nx?`<div class="card" data-w="${nx.world}"><span class="small mut">${cur<0?'מוכן ליחידה הבאה':'בהמשך הדרך'}</span><h2>${esc(nx.title)}</h2><div class="grid2"><a class="btn2" href="#unit-${nx.id}">לעבור אליה</a><button class="btn2" data-act="gate" data-u="${u.id}">${P.nd['g:'+u.id]?'מבחן היחידה שוב':'לדלג עם מבחן'}</button></div></div>`:''}</section>
+ <div class="gobar"><button class="btn cta" ${nu.attr}><span><small>${esc(nu.s)}</small><b>${fmt(nu.t)}</b></span>${uIcon('go')}</button></div>`}
+/* a station that is not the next one: what it is, and a button */
+function nodeSheet(i){const u=curUnit(),N=nodesOf(u),x=N[i];if(!x)return;const cur=curIdx(N);if(i===cur){run(x.attr);return}
+ modal(`<div class="msi">${uIcon(x.ic)}</div><h2>${esc(x.t)}</h2>${x.tool?`<p class="mut" style="margin:0 0 4px">${fmt(TM[x.tool].name)}</p>`:''}<p>${fmt(x.d)}</p><button class="btn wide" ${x.attr}>${x.done?'לעשות שוב':'להתחיל'} · ${x.m} דקות</button>${x.tool?`<button class="btn2 wide" data-act="go" data-h="tool-${x.tool}">המדריך: הסבר ודוגמאות</button>`:''}${!x.done&&cur>=0&&i>cur?'<p class="mut small" style="text-align:center;margin:10px 0 0">מומלץ לפי הסדר, אבל הכול פתוח.</p>':''}`)}
+/* runs the action written in an attribute string, as if its button was pressed */
+function run(attr){const d=document.createElement('div');d.innerHTML=`<button ${attr}></button>`;const b=d.firstChild;act(b.dataset.act,b)}
+function modal(h){modalOff();const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="msheet" role="dialog" aria-modal="true"><button class="x" data-act="mclose" aria-label="סגירה">${uIcon('close')}</button>${h}</div>`;d.addEventListener('click',e=>{if(e.target===d)modalOff()});document.body.appendChild(d);const b=d.querySelector('.btn');if(b)b.focus({preventScroll:true})}
+function modalOff(){document.querySelectorAll('.modal').forEach(x=>x.remove())}
+/* when the path opens, the next station is in the middle of the screen */
+function pathScroll(){const n=document.querySelector('.line .now');if(!n||document.querySelector('.welcome'))return;const y=n.getBoundingClientRect().top+scrollY-innerHeight*.42;if(y>120)window.scrollTo({top:y,behavior:'auto'})}

@@ -19,8 +19,11 @@ function say(text,slow){if(!text)return;if(!HAS_TTS){toast('ההקראה לא ז
   u.onerror=e=>{if(e&&(e.error==='interrupted'||e.error==='canceled'))return;
    const local=VOICES.find(v=>/^en/i.test(v.lang)&&v.localService);
    if(local&&local!==VOICE){try{speechSynthesis.speak(utter(text,local,slow))}catch(x){}}
-   else toast('אין במכשיר קול באנגלית שעובד בלי אינטרנט. אפשר להוריד אחד בהגדרות ההקראה (Text-to-speech) של הטלפון.')};
+   else if(!TTSBAD){TTSBAD=true;toast('אין במכשיר קול באנגלית שעובד בלי אינטרנט. אפשר להוריד אחד בהגדרות ההקראה (Text-to-speech) של הטלפון.')}};
   speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('ההקראה לא זמינה כאן.')}}
+/* true after the phone failed to read aloud: listening questions then change to reading ones */
+let TTSBAD=false;
+addEventListener('online',()=>{TTSBAD=false});
 let REC=null;
 function toggleDict(id,btn){const f=document.getElementById(id);if(!SR||!f)return;
  if(REC){try{REC.stop()}catch(e){}return}

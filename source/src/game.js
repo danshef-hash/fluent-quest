@@ -15,7 +15,7 @@ function weekKey(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());c
 function seeded(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return ()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
 const QUESTS={
  lesson:{t:'סיים שיעור אחד',n:1,v:d=>(d.sess.lesson||0)+(d.sess.check||0)},
- talk:{t:'סיים את ״לדבר״ של היום',n:1,v:d=>d.sess.talk||0},
+ talk:{t:'סיים סבב ״לדבר״',n:1,v:d=>d.sess.talk||0},
  pick:{t:'בחר נכון מבנה ל־4 משפטים',n:4,v:d=>d.types.pick||0},
  correct15:{t:'ענה נכון על 15 שאלות',n:15,v:d=>d.correct},
  correct25:{t:'ענה נכון על 25 שאלות',n:25,v:d=>d.correct},

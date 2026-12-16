@@ -29,13 +29,13 @@ const hashS=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;re
 /* question, options ([value, label] or text) and right value of the new multiple-choice types */
 function mcqX(it){const s=it.src;
  if(it.type==='time'){const c=toolTime(TM[it.t]);const pool=['habit','now','past','life','dur','future','pasthabit','unreal'].filter(x=>x!==c);const r=seeded(it.key);const o=[c];while(o.length<3){const x=pool[Math.floor(r()*pool.length)];if(!o.includes(x))o.push(x)}
-  return {q:`<div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div><p class="mut" style="margin-top:10px">איפה המשפט הזה על ציר הזמן?</p>`,opts:o.map(x=>[x,TL[x]]),ans:c,ltr:false}}
+  return {q:`<div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div>`,opts:o.map(x=>[x,TL[x]]),ans:c,ltr:false}}
  if(it.type==='chunk'){const u=unitOf(it.t);const all=(u?u.tools:T).reduce((a,t)=>a.concat(t.chunks),[]).filter(c=>c.e!==s.e);const r=seeded(it.key);const o=[s.e];let g=0;while(o.length<3&&g++<50){const x=all[Math.floor(r()*all.length)];if(x&&!o.includes(x.e))o.push(x.e)}
-  return {q:`<p class="mut">איך אומרים את זה באנגלית?</p><div class="q">${esc(s.h)}</div>`,opts:o,ans:s.e,ltr:true}}
- if(it.type==='real')return {q:`<p class="mut">${esc(s.c)}</p><div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div><p class="mut" style="margin-top:10px">מה הוא באמת התכוון?</p>`,opts:s.o,ans:s.o[0],ltr:false};
+  return {q:`<div class="q">${esc(s.h)}</div>`,opts:o,ans:s.e,ltr:true}}
+ if(it.type==='real')return {q:`<p class="mut">${esc(s.c)}</p><div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div>`,opts:s.o,ans:s.o[0],ltr:false};
  if(it.type==='word'){const W=window.WORDS,en=hashS(it.key+(S?S.i:''))%2===0;const same=W.filter(x=>x!==s&&x.g===s.g),other=W.filter(x=>x!==s);const r=seeded(it.key+'x');const o=[s];let g=0;while(o.length<3&&g++<50){const src=o.length===1&&same.length?same:other;const x=src[Math.floor(r()*src.length)];if(!o.includes(x))o.push(x)}
-  return en?{q:`<div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div><p class="mut">מה המילה אומרת?</p>`,opts:o.map(x=>x.h),ans:s.h,ltr:false}:{q:`<p class="mut">איך אומרים באנגלית?</p><div class="q">${esc(s.h)}</div>`,opts:o.map(x=>x.e),ans:s.e,ltr:true}}
- if(it.type==='pick'){const o=s.o.map(k=>[k,window.PICKL[k].n]);return {q:`<p class="mut">רצית להגיד:</p><div class="q">${esc(s.h)}</div><p class="mut">לפני האנגלית: מה המשפט הזה אומר?</p>`,opts:o,ans:s.o[0],ltr:false}}
+  return en?{q:`<div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div>`,opts:o.map(x=>x.h),ans:s.h,ltr:false}:{q:`<div class="q">${esc(s.h)}</div>`,opts:o.map(x=>x.e),ans:s.e,ltr:true}}
+ if(it.type==='pick'){const o=s.o.map(k=>[k,window.PICKL[k].n]);return {q:`<div class="q">${esc(s.h)}</div>`,opts:o,ans:s.o[0],ltr:false}}
  return null}
 function fbX(it){const s=it.src;
  if(it.type==='time'){const c=toolTime(TM[it.t]);return `<p><b>${esc(TL[c])}</b></p><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1">${esc(s.e)}</div></div><p class="mut small">${esc(s.h)}</p><p>${fmt(TM[it.t].name+': '+TM[it.t].goal)}</p>${bdHTML(s.e)}`}
@@ -45,7 +45,7 @@ function fbX(it){const s=it.src;
  if(it.type==='word')return `<div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:18px">${esc(s.e)}</div></div><p>${esc(s.h)}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}`;
  return ''}
 function dictHTML(it){const s=it.src;it._done=false;setTimeout(()=>{if(S&&S.items[S.i]===it)say(s.e)},350);
- return `<p class="mut">הקשב, וכתוב בדיוק מה שמעת:</p><div class="row"><button class="btn" data-say="${esc(s.e)}">השמע שוב</button><button class="btn2" data-act="slow" data-s="${esc(s.e)}">לאט</button></div>
+ return `<div class="row"><button class="btn" data-say="${esc(s.e)}">השמע שוב</button><button class="btn2" data-act="slow" data-s="${esc(s.e)}">לאט</button></div>
  <textarea id="sp" rows="2" dir="ltr" placeholder="Type what you heard" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="margin-top:10px"></textarea><div id="err" class="small" style="color:var(--red)"></div><button class="btn" data-act="dcheck">בדוק</button><div id="fb"></div>`}
 function dcheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp'),v=(f.value||'').trim();if(!v){$('#err').textContent='כתוב מה שמעת קודם.';return}
  const acc=[it.src.e].concat(arr(it.src.a));const ok=acc.some(a=>same(a,v));it._done=true;f.disabled=true;finish(it,ok);
@@ -120,7 +120,7 @@ function vListenItem(i){const x=window.LISTEN[i];if(!x)return vListen();if(!LST|
  <div class="row"><button class="btn" data-act="lplay">השמע את השיחה</button><button class="btn2" data-act="lslow">לאט</button></div>
  <div class="card"><p><b>${esc(x.q)}</b></p><div class="opts" id="opts">${LST.opts.map(o=>`<button data-act="lans" data-v="${esc(o)}" ${done?'disabled':''} class="${done&&o===x.o[0]?'ok':done&&o===LST.ans?'no':''}">${esc(o)}</button>`).join('')}</div>
  ${done?`<div class="fb ${LST.ans===x.o[0]?'ok':'no'}"><h3>${LST.ans===x.o[0]?'נכון!':'לא בדיוק. הנה מה שנאמר:'}</h3><p>${fmt(x.y)}</p></div><h3 style="margin-top:12px">מה נאמר</h3>${x.lines.map(l=>`<div class="bubble ${l.w==='A'?'them':'me'}"><div class="ltr">${esc(l.e)}</div><div class="small mut">${esc(l.h)}</div><div style="margin-top:4px">${playBtn(l.e)}</div></div>`).join('')}
- ${(()=>{const L=window.LISTEN,ord=L.map((x,j)=>j).sort((a,b)=>L[a].lv-L[b].lv||a-b),nx=ord[ord.indexOf(i)+1];return nx!=null?`<a href="#listen-${nx}" class="btn" style="margin-top:12px">לשיחה הבאה</a>`:''})()}`:'<p class="mut small">אפשר להשמיע כמה פעמים שצריך. הטקסט יופיע אחרי שתענה.</p>'}</div></section>`}
+ ${(()=>{const L=window.LISTEN,ord=L.map((x,j)=>j).sort((a,b)=>L[a].lv-L[b].lv||a-b),nx=ord[ord.indexOf(i)+1];return `<a href="#home" class="btn" style="margin-top:12px">להמשיך במסלול</a>${nx!=null?`<a href="#listen-${nx}" class="btn2" style="margin-top:8px">לשיחה הבאה</a>`:''}`})()}`:'<p class="mut small">אפשר להשמיע כמה פעמים שצריך. הטקסט יופיע אחרי שתענה.</p>'}</div></section>`}
 
 /* ---------- 100 words ---------- */
 function vWords(){const G=[...new Set(window.WORDS.map(w=>w.g))];
@@ -141,14 +141,15 @@ function fluHTML(m){return `<div class="grid2">${statBox(m.w,'מילים')}${sta
 const fluPrompt=(topic,text,lv)=>coachFor({world:lv,coach:'Free speaking for one minute on the topic: '+topic})+`\n\nTask: The learner spoke for about a minute. Here is the transcript (from speech recognition, so punctuation may be missing): ${JSON.stringify(text)}.\nGive feedback on fluency and grammar. Return JSON: {"summary": "Hebrew, 2-3 warm and honest sentences about how it went", "good": ["Hebrew: specific things done well, quoting the learner's English"], "fixes": [{"said": "what the learner said", "better": "natural version", "why": "Hebrew, detailed: what changed and why", "more": [{"en": "...", "he": "..."}]}], "next": "Hebrew: one concrete tip for the next minute"}. At most 3 fixes, the ones that matter most.`;
 
 /* ---------- 60 seconds ---------- */
-let SX=null,SXT=null;
+/* SXU: the unit whose station opened this screen */
+let SX=null,SXT=null,SXU='';
 function sixtyPool(){const w=curUnit().world;return window.SIXTY.map((x,i)=>[x,i]).filter(([x])=>x.w>=Math.max(0,w-1)&&x.w<=w+1).map(([,i])=>i)}
 function vSixty(){if(!SX){const p=sixtyPool();SX={i:p[Math.floor(Math.random()*p.length)]||0,stage:'pick',txt:'',t0:0,secs:0,fb:null,busy:false}}const x=window.SIXTY[SX.i];
- let h=`<section class="band"><div class="kicker"><a href="#lab">המעבדה</a></div><h1>60 שניות</h1><p class="mut">נושא אחד, דקה אחת. המטרה: לא לעצור. אם חסרה מילה, אמור את זה במילים אחרות והמשך. בסוף רואים כמה מילים אמרת, ועם המאמן AI גם משוב.</p>
+ let h=`<section class="band"><h1>60 שניות</h1><p class="mut">דבר דקה בלי לעצור. חסרה מילה? אמור את זה במילים אחרות.</p>
  <div class="card"><div class="ltr" style="font-size:19px">${esc(x.e)}</div><p class="mut" style="margin:6px 0">${esc(x.h)}</p><p class="small" style="margin:0">רמז לפתיחה: <bdi dir="ltr">${esc(x.tip)}</bdi></p></div>`;
  if(SX.stage==='pick')h+=`<div class="grid2"><button class="btn" data-act="sxstart">התחל דקה</button><button class="btn2" data-act="sxnew">נושא אחר</button></div><p class="mut small" style="margin-top:8px">${HAS_SR?'המכשיר יכתוב את מה שאתה אומר (צריך אינטרנט). אפשר גם להקליד.':'אין כאן זיהוי דיבור: דבר בקול, והקלד בקצרה מה אמרת, או השתמש במיקרופון של המקלדת.'}</p>`;
  if(SX.stage==='run')h+=`<div class="sxclock" id="sxc">60</div><div class="bar"><i id="sxb" style="width:100%"></i></div><textarea id="sxt" rows="6" dir="ltr" placeholder="Speak, or type here" style="margin-top:10px">${esc(SX.txt)}</textarea><button class="btn wide" style="margin-top:8px" data-act="sxstop">סיימתי</button>`;
- if(SX.stage==='done'){const m=fluency(SX.txt,SX.secs);h+=`<h2>התוצאה</h2>${fluHTML(m)}<div class="card"><h3>מה אמרת</h3><div class="ltr">${esc(SX.txt||'—')}</div></div>
+ if(SX.stage==='done'){const m=fluency(SX.txt,SX.secs);h+=`<h2>התוצאה</h2>${fluHTML(m)}${SXU?'<a href="#home" class="btn" style="margin:10px 0">להמשיך במסלול</a>':''}<div class="card"><h3>מה אמרת</h3><div class="ltr">${esc(SX.txt||'—')}</div></div>
   ${SX.fb?missionFbHTML(SX.fb,null):SX.busy?'<p class="mut">המאמן קורא…</p>':`<button class="btn wide needai" data-act="sxfb">קבל משוב מהמאמן</button><p class="mut small noai">עם מאמן AI פעיל תקבל כאן משוב על השטף והדקדוק.</p>`}
   <div class="grid2" style="margin-top:10px"><button class="btn" data-act="sxagain">עוד דקה</button><button class="btn2" data-act="sxnew">נושא אחר</button></div>`}
  const hist=(P.flu||[]).filter(r=>r.k==='60').slice(-5);
@@ -158,7 +159,7 @@ function sxStart(){SX.stage='run';SX.txt='';SX.t0=Date.now();SX.fb=null;render()
  srStart(t=>{SX.txt=t;const g=$('#sxt');if(g)g.value=t});
  if(f)f.addEventListener('input',()=>{SX.txt=f.value});
  clearInterval(SXT);SXT=setInterval(()=>{const left=Math.max(0,60-(Date.now()-SX.t0)/1000);const c=$('#sxc'),b=$('#sxb');if(c)c.textContent=Math.ceil(left);if(b)b.style.width=(100*left/60)+'%';if(left<=0)sxStop()},250)}
-function sxStop(){if(!SX||SX.stage!=='run')return;clearInterval(SXT);SXT=null;srStop();const f=$('#sxt');if(f)SX.txt=f.value.trim();SX.secs=Math.min(60,(Date.now()-SX.t0)/1000);SX.stage='done';
+function sxStop(){if(!SX||SX.stage!=='run')return;clearInterval(SXT);SXT=null;srStop();const f=$('#sxt');if(f)SX.txt=f.value.trim();SX.secs=Math.min(60,(Date.now()-SX.t0)/1000);SX.stage='done';if(SXU&&words(SX.txt).length>=5)P.nd['s:'+SXU]=1;
  const m=fluency(SX.txt,SX.secs);if(m.w>0){P.flu=(P.flu||[]).concat([{t:Date.now(),k:'60',w:m.w,wpm:m.wpm,u:m.u,f:m.f}]).slice(-100);markDay();addXP(30);gameAct('sixty')}render()}
 async function sxFeedback(){const x=window.SIXTY[SX.i];SX.busy=true;render();try{SX.fb=await aiJSON(fluPrompt(x.e,SX.txt,curUnit().world))}catch(e){toast(aiErr(e))}SX.busy=false;render()}
 function labStop(){if(SX&&SX.stage==='run')SX.stage='pick';if(RC&&RC.stage==='run')RC.stage='idle';if(SXT){clearInterval(SXT);SXT=null}srStop();if(RC&&RC.mr&&RC.mr.state==='recording'){try{RC.mr.stop()}catch(e){}}if(RC&&RC.tm){clearInterval(RC.tm);RC.tm=null}}

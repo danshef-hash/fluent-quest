@@ -12,9 +12,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ROOT)
 SRC = os.path.join(ROOT, "src")
 DIST = os.path.join(ROOT, "dist")
-VERSION = "fq-2026-12-16a"
-JS_ORDER = ["content_common.js", "content_u0c.js", "content_u1a.js", "content_u1b.js", "content_u1c.js", "content_u1d.js", "content_u1e.js", "content_u1f.js", "content_u2a.js", "content_u2b.js", "content_u2c.js", "content_u2d.js", "content_u2e.js", "content_u2f.js", "content_u3.js", "content_u3b.js", "content_u3c.js", "content_u3d.js", "content_u3e.js", "content_u3f.js", "content_u3g.js", "content_gloss.js", "content_u4a.js", "content_u4b.js", "content_u4c.js", "content_u4d.js", "content_u4e.js", "content_u4f.js", "content_u5a.js", "content_u5b.js", "content_u5c.js", "content_u5d.js", "content_u5e.js", "content_u6a.js", "content_u6b.js", "content_u6c.js", "content_u6d.js", "content_u6e.js", "content_missions.js", "content_games.js", "content_sounds.js", "content_listen.js", "content_words.js", "content_place.js", "content_picks.js", "content_map.js", "core.js", "engine.js", "store.js", "speech.js", "ai.js", "game.js", "place.js", "art.js",
-            "practice.js", "lab.js", "wagons.js", "lesson.js", "views.js", "main.js"]
+VERSION = "fq-2026-12-16b"
+JS_ORDER = ["content_common.js", "content_u0c.js", "content_u1a.js", "content_u1b.js", "content_u1c.js", "content_u1d.js", "content_u1e.js", "content_u1f.js", "content_u2a.js", "content_u2b.js", "content_u2c.js", "content_u2d.js", "content_u2e.js", "content_u2f.js", "content_u3.js", "content_u3b.js", "content_u3c.js", "content_u3d.js", "content_u3e.js", "content_u3f.js", "content_u3g.js", "content_gloss.js", "content_u4a.js", "content_u4b.js", "content_u4c.js", "content_u4d.js", "content_u4e.js", "content_u4f.js", "content_u5a.js", "content_u5b.js", "content_u5c.js", "content_u5d.js", "content_u5e.js", "content_u6a.js", "content_u6b.js", "content_u6c.js", "content_u6d.js", "content_u6e.js", "content_missions.js", "content_games.js", "content_sounds.js", "content_listen.js", "content_words.js", "content_place.js", "content_picks.js", "content_tips.js", "content_vocab.js", "content_map.js", "core.js", "engine.js", "store.js", "speech.js", "ai.js", "game.js", "place.js", "art.js",
+            "practice.js", "lab.js", "wagons.js", "quick.js", "lesson.js", "path.js", "views.js", "main.js"]
 ICONS = ["icon-192.png", "icon-512.png", "icon-maskable.png"]
 PUBLISHED = ["index.html", "sw.js", "manifest.webmanifest"] + ICONS
 BG = "#0a1324"
@@ -93,7 +93,7 @@ def build_html():
 <script>{THEME_JS}</script>
 </head>
 <body>
-<header id="top"><a class="brand" href="#home">Fluent Quest</a><div class="chips"><a class="tchip" id="stk" href="#progress"></a><a class="tchip" href="#glossary" aria-label="מילון מונחים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6M9 12h4"/></svg></a><button class="tchip" id="aiChip" data-act="goai">מאמן AI</button></div></header>
+<header id="top"><a class="brand" href="#home">Fluent Quest</a><div class="chips"><a class="tchip" id="stk" href="#progress"></a><a class="tchip" id="gol" href="#progress"></a><button class="tchip" id="aiChip" data-act="goai">מאמן AI</button></div></header>
 <main id="view"><p style="padding:24px 16px">טוען…</p></main>
 <nav id="nav" aria-label="ניווט ראשי"></nav>
 <script>{read("dataguard.js")}</script>
