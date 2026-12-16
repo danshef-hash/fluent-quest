@@ -9,7 +9,7 @@ and comes back after localStorage is wiped; the app opens and works offline; the
 Claude loads; and the AI coach (with a fake Claude API) shows its explanations, runs the interview, builds "my sentence",
 and drops a key the API refuses. Set CHROME=/path/to/chrome to use a local browser instead of Playwright's.
 """
-import functools, http.server, json, os, socketserver, sys, threading
+import functools, http.server, json, os, socketserver, sys, threading, time
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -124,7 +124,9 @@ RIGHT = """() => { const q = [...document.querySelectorAll('#opts button')].map(
     const big = document.querySelector('.bigplay'); if (big && q.includes(big.dataset.say)) return big.dataset.say;
     for (const t of T) for (const e of t.examples) if (h.includes(e.h.trim())) { if (q.includes(e.e)) return e.e; const s = (document.querySelector('.sess .q.ltr') || {}).textContent || '', n = x => x.replace(/\\s+/g, ' ').trim();
         for (const v of q) if (n(s.replace(/\\u00a0+/, v)) === n(e.e) || /[\\u05d0-\\u05ea]/.test(v) && n(s.replace(/\\u00a0+/, '')) === n(e.e)) return v; }
-    for (const u of window.UNITS) for (const ty of ['choose', 'traps', 'meaning']) for (const s of u[ty] || []) if (same(s.o)) return s.o[0];
+    /* two questions may have the same options and different answers, so the sentence itself has to match too */
+    const qs = ((document.querySelector('.sess .q.ltr') || {}).textContent || '').replace(/\\u00a0+/g, '_').replace(/\\s+/g, ' ').trim(), one = s => String(s || '').replace(/_+/g, '_').replace(/\\s+/g, ' ').trim();
+    for (const exact of [true, false]) for (const u of window.UNITS) for (const ty of ['choose', 'traps', 'meaning']) for (const s of u[ty] || []) if (same(s.o) && (!exact || one(s.s) === qs || h.includes(String(s.h || '').trim()))) return s.o[0];
     if (document.querySelector('.tripq')) for (const [he, en] of LEGS) { const m = en.split('*')[1]; if (h.includes(he) && q.includes(m)) return m; }
     for (const [he, en] of TURNS) if (h.includes(he) && q.includes(en)) return en;
     for (const s of window.PICKS) if (h.includes(s.h)) return q.find(v => v === s.o[0] || v === window.PICKL[s.o[0]].n) || null;
@@ -736,104 +738,125 @@ def main():
         err5 = []
         pg.on("pageerror", lambda e: err5.append(str(e)))
         pg.clock.install()
+
+        def tick(ms):
+            """The page's clock moves by ms. A moment of real time lets the page handle what is not a timer: a new address, a save."""
+            pg.clock.run_for(ms)
+            time.sleep(0.05)
+
+        def until(cond, what):
+            for _ in range(80):
+                if cond():
+                    return
+                tick(100)
+            check(False, "waited in vain for " + what)
         pg.goto(url)
-        pg.clock.run_for(700)
+        until(lambda: pg.evaluate("!!localStorage.getItem('fq:progress')"), "the first save")
+        tick(300)
         get = lambda: pg.evaluate("JSON.parse(localStorage.getItem('fq:progress'))")
         pg.evaluate("""() => { const P = JSON.parse(localStorage.getItem('fq:progress')); P.cu = 'u1b'; P.hi = 0; P.xp = 500; for (const t of ['be1', 'beq', 'ps', 'psn']) { P.les[t] = { d: 15, t: 1 }; P.mem[t] = { b: 1, d: 999999, n: 1, u: 1 }; }
             P.nd = { 'w:u1b:0': 1, 'w:u1b:1': 1, 'f:ps': 1, 'r:u1b': 1 }; for (let i = 0; i < 12; i++) P.lst[i] = 1; P.u = Date.now() + 1; localStorage.setItem('fq:progress', JSON.stringify(P)) }""")
         pg.reload()
-        pg.clock.run_for(900)
+        until(lambda: pg.locator(".bigm.st-hello").count(), "Trolley")
+        tick(300)
         check(pg.locator(".bigm.st-hello").count() == 1 and get()["tix"] == 70, "Trolley did not introduce himself: " + str(get()["tix"]))
         pg.click("[data-act=stnext]")
-        pg.clock.run_for(300)
+        tick(300)
         check(pg.locator(".bigm").count() == 0 and "מתנה" in pg.inner_text(".gobar"), "no gift after a test: " + pg.inner_text(".gobar"))
         pg.click(".gobar .cta")
-        pg.clock.run_for(1500)
+        tick(1500)
         check(pg.locator(".bigm.st-chest.open").count() == 1 and get()["wear"].get("h") == "cap" and get()["nd"].get("c:ps") == 1, "the gift did not open")
         pg.click("[data-act=stnext]")
-        pg.clock.run_for(3000)
+        tick(3000)
         check(pg.locator(".line .now.k-chest").count() == 1 and pg.locator(".trbtn.onl").evaluate("e => e.style.transform") == "", "Trolley did not arrive at the next station")
         pg.click(".trbtn.onl")
-        pg.clock.run_for(100)
+        tick(100)
         check(len(pg.inner_text(".tsay")) > 10, "Trolley says nothing")
         pg.evaluate("location.hash = '#shop'")
-        pg.clock.run_for(200)
+        tick(200)
+        until(lambda: pg.locator(".good[data-k='c:mint']").count(), "the shop")
         pg.click(".good[data-k='c:mint']")
-        pg.clock.run_for(200)
+        tick(200)
         P = get()
         check(P["tix"] == 40 and P["own"].get("c:mint") == 1 and P["wear"]["c"] == "mint" and pg.locator(".good.on[data-k='c:mint']").count() == 1, "buying a color did not work: " + str(P["tix"]))
         pg.click("[data-act=shtab][data-k=h]")
-        pg.clock.run_for(50)
+        tick(50)
         pg.click(".good[data-k='h:crown']")
-        pg.clock.run_for(100)
+        tick(100)
         check(get()["tix"] == 40 and "h:crown" not in get()["own"] and pg.locator(".toast").count() == 1, "a crown without enough tickets")
         check(pg.evaluate("document.documentElement.scrollWidth") <= 361, "the shop is wider than the screen")
         # the pairs race: a right pair counts, a wrong one does not, and the minute ends by itself
         pg.evaluate("location.hash = '#practice'")
-        pg.clock.run_for(200)
+        tick(200)
+        until(lambda: pg.locator(".gcard[data-act=race]").count(), "the practice screen")
         pg.click(".gcard[data-act=race]")
-        pg.clock.run_for(600)
+        tick(600)
+        until(lambda: pg.locator("[data-act=arcgo]").count(), "the opening of the game")
         pg.click("[data-act=arcgo]")
-        pg.clock.run_for(400)
+        tick(400)
         check(pg.locator(".rboard button").count() == 10, "the board of the race is not full")
         PAIR = """bad => { const V = Object.fromEntries(Object.values(window.VOCAB).join('|').split('|').map(x => x.split('='))), q = k => [...document.querySelectorAll(`.rboard [data-k="${k}"]:not(.ok):not(.ent)`)];
             for (const a of q(0)) { const h = V[a.textContent], y = h && q(1).find(x => bad ? x.textContent !== h : x.textContent === h); if (y) { a.click(); y.click(); return true } } return false }"""
         n = 0
         for _ in range(14):
             n += 1 if pg.evaluate(PAIR, False) else 0
-            pg.clock.run_for(600)
+            tick(600)
         check(n >= 8 and int(pg.inner_text("#rsc")) == n, f"right pairs are not counted: {n}, {pg.inner_text('#rsc')}")
         pg.evaluate(PAIR, True)
-        pg.clock.run_for(300)
+        tick(300)
         check(int(pg.inner_text("#rsc")) == n, "a wrong pair was counted")
-        pg.clock.run_for(62000)
+        tick(62000)
         P = get()
         check(pg.locator(".arce").count() == 1 and P["stat"]["raceBest"] == n and P["nd"].get("r:u1b") == 2 and P["daily"]["sess"].get("race") == 1, "the race did not end well: " + str(P["stat"]))
         # the bridge: a whole sentence lets the train pass, and without an answer it stops three times
         pg.click(".finb .ghost")
-        pg.clock.run_for(300)
+        tick(300)
         while pg.locator(".bigm").count():
             pg.click("[data-act=stnext]")
-            pg.clock.run_for(300)
+            tick(300)
         pg.evaluate("location.hash = '#practice'")
-        pg.clock.run_for(200)
+        tick(200)
+        until(lambda: pg.locator(".gcard[data-act=bridge]").count(), "the practice screen")
         pg.click(".gcard[data-act=bridge]")
-        pg.clock.run_for(600)
+        tick(600)
+        until(lambda: pg.locator("[data-act=arcgo]").count(), "the opening of the game")
         pg.click("[data-act=arcgo]")
-        pg.clock.run_for(300)
+        tick(300)
         for k in range(4):
             en = pg.evaluate("() => { const h = document.querySelector('.bq').innerText.trim(); for (const u of window.UNITS) for (const t of u.tools) for (const e of t.examples) if (e.h.trim() === h) return e.e; }")
             pg.evaluate("en => { for (const w of en.replace(/[.,!?]/g, '').split(/\\s+/)) { const x = [...document.querySelectorAll('#bank button:not(:disabled)')].find(y => y.textContent === w); if (x) x.click(); } }", en)
-            pg.clock.run_for(1700)
+            tick(1700)
         check(pg.inner_text("#rsc") == "4" and pg.locator(".hearts .on").count() == 3, "four sentences did not build four bridges: " + pg.inner_text("#rsc"))
-        pg.clock.run_for(70000)
+        tick(70000)
         P = get()
         check(pg.locator(".arce").count() == 1 and P["stat"]["bridgeBest"] == 4 and P["nd"].get("i:u1b") == 1 and pg.locator(".arce .card .row").count() == 3, "the bridge did not end after three misses: " + str(P["stat"]))
         # the stamp of a unit
         pg.evaluate("location.hash = '#unit-u1b'")
-        pg.clock.run_for(400)
+        tick(400)
+        until(lambda: pg.locator(".unext [data-act=gate]").count(), "the unit screen")
         pg.locator(".unext [data-act=gate]").click()
-        pg.clock.run_for(300)
+        until(lambda: pg.locator(".shead").count(), "the unit test")
         wait = pg.wait_for_timeout
-        pg.wait_for_timeout = lambda ms: pg.clock.run_for(ms)
+        pg.wait_for_timeout = tick
         guided(pg, right=True)
         pg.wait_for_timeout = wait
-        pg.clock.run_for(1500)
+        until(lambda: pg.locator(".finb .cta").count(), "the end of the unit test: " + pg.inner_text("#view")[:200])
+        tick(1500)
         pg.click(".finb .cta")
-        pg.clock.run_for(900)
+        tick(900)
         seen = []
         while pg.locator(".bigm").count():
             seen.append(pg.locator(".bigm").get_attribute("class"))
             pg.click("[data-act=stnext]")
-            pg.clock.run_for(900)
+            tick(900)
         check(any("st-stamp" in x for x in seen) and "u1b" in get()["stp"], "no stamp for a finished unit: " + str(seen))
         pg.evaluate("location.hash = '#shop'")
-        pg.clock.run_for(200)
+        tick(200)
         check(pg.locator(".stampx").count() == 1, "the stamp is not in the passport")
         pg.evaluate("location.hash = '#progress'")
-        pg.clock.run_for(200)
+        tick(200)
         pg.click("[data-act=setb][data-k=fx]")
-        pg.clock.run_for(100)
+        tick(100)
         check(pg.evaluate("JSON.parse(localStorage.getItem('fq:settings')).fx") is False, "the effects cannot be turned off")
         check(not err5, "the fun part: script errors " + " | ".join(err5[:3]))
         b.close()
