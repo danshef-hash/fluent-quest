@@ -92,9 +92,9 @@ function lessonKeys(id,n){const t=TM[id],u=UM[TU[id]],E=easyEx(id),WG=wagEx(id).
  /* the first of these that this tool has */
  const or=(...k)=>k.find(x=>x&&mk(x))||null;
  const out=n===0?['tip:'+id+':0',or(gp(A0[0]),ch[0]),ex('hear',A2[0],':1'),'tip:'+id+':1',or(gp(A0[1]),ch[1]),'match:'+id+':0',me[0],or(ex('best',A0[2]),tr[0]),ex('tiles',A1[0]),ch[0],or(ex('rep',A0[0]),ex('rep',A2[0]))]
-  :n===1?['tip:'+id+':2',or(gp(B0[0]),ch[1]),ex('tiles',B1[0]),tr[0],ex('wag',B2[0]),or(ex('hear',A0[1],':2'),ex('hear',A1[0],':1')),ch[1],ex('tiles',B1[1]),or(ex('best',B0[1]),me[1]),ex('htiles',A1[0]),'match:'+id+':1',ch[2],ex('tiles',B1[2])]
-  :n===2?['tip:'+id+':3','pq:'+id+':0:0',pk[0]||me[2],tr[1],or(gp(C0[0]),ch[3]),'pq:'+id+':1:1',pk[1]||ch[3],me[1],tr[2],ex('wag',C1[0]),ch[3],tr[3],me[2]]
-  :n===3?[ex('rep',B1[1]),ex('say',A1[0],':1'),ex('say',B1[0],':1'),cn[0],ex('say',D0[0],':2'),ex('say',D0[1],':2'),or(ex('htiles',B1[2]),ex('tiles',B1[2])),pk[2]||or(ex('best',B0[0]),me[1]),ex('say',D1[0],':3'),ex('say',D1[1],':3'),'me:'+id]
+  :n===1?['tip:'+id+':2',or(gp(B0[0]),ch[1]),ex('tiles',B1[0]),ex('say',B1[0],':1'),tr[0],ex('wag',B2[0]),or(ex('hear',A0[1],':2'),ex('hear',A1[0],':1')),ch[1],ex('tiles',B1[1]),or(ex('best',B0[1]),me[1]),ex('htiles',A1[0]),ex('say',B1[1],':1'),ex('tiles',B1[2])]
+  :n===2?['tip:'+id+':3','pq:'+id+':0:0',pk[0]||me[2],tr[1],or(gp(C0[0]),ch[3]),'pq:'+id+':1:1',pk[1]||ch[3],ex('say',B1[2],':2'),tr[2],ex('wag',C1[0]),ex('say',C1[0],':2'),ch[3],tr[3]||me[2]]
+  :n===3?[ex('rep',B1[1]),ex('say',A1[0],':2'),ex('say',B1[0],':2'),cn[0],ex('say',D0[0],':2'),ex('say',D0[1],':2'),or(ex('htiles',B1[2]),ex('tiles',B1[2])),pk[2]||or(ex('best',B0[0]),me[1]),ex('say',D1[0],':3'),ex('say',D1[1],':3'),'me:'+id]
   :(()=>{/* the test: sentences the lessons did not use come first, in a new order every time */
    const met=new Set([0,1,2,3].flatMap(k=>lessonKeys(id,k)).filter(k=>/^(choose|trap|meaning|pick):/.test(k)));const no=l=>pick(l.filter(k=>k&&!met.has(k)),99);
    const fresh=pick(idx.filter(i=>!used.has(i)),99).concat(pick(t.examples.map((e,i)=>i).filter(i=>!idx.includes(i)&&!t.examples[i].x),99),pick([...used],99)),len=i=>words(t.examples[i].e).length;
@@ -124,16 +124,18 @@ function lessonItems(id,n){let it=lessonKeys(id,n).map(mk);if(!HAS_TTS)it=it.map
 /* ---------- today ---------- */
 const memDue=()=>{const n=dayNum(today());return Object.keys(P.mem).filter(id=>TM[id]&&P.mem[id].d<=n).sort((a,b)=>P.mem[a].d-P.mem[b].d||P.mem[a].b-P.mem[b].b)};
 /* a short review: the memory checks that are due (three questions for a tool), mistakes, words, then something light */
-function warmItems(){const out=[],used=new Set();const add=(k,m)=>{if(!k||used.has(k))return false;const it=mk(k);if(!it)return false;used.add(k);if(m)it._m=m;out.push(it);return true};
+function warmItems(){const out=[],used=new Set(),tail=[];const add=(k,m)=>{if(!k||used.has(k))return false;const it=mk(k);if(!it)return false;used.add(k);if(m)it._m=m;out.push(it);return true};
  const one=(tys,id)=>{for(const ty of tys){const pl=pick(pool(ty,id).filter(k=>!RECENT.includes(k)&&!used.has(k)),1);if(pl.length)return pl[0]}return pool(tys[0],id)[0]};
  /* the longer a tool is remembered, the longer the sentences it is asked in */
  const far=id=>(P.mem[id]||{b:0}).b>=2;
  const sayOf=id=>{const k=pick(pool('speak',id).filter(k=>{const e=mk(k),n=words(e.src.e).length;return (far(id)?n>=6&&n<=15:n<=11)&&!RECENT.includes('say:'+k.slice(6)+':3')}),1)[0];return k?'say:'+k.slice(6)+':3':one(['tiles'],id)};
  memDue().slice(0,2).forEach(id=>{add(one(far(id)?['trap','choose']:['gap','choose','meaning'],id),id);add(one(far(id)?['tiles']:['best','tiles'],id),id);add(sayOf(id),id)});
- pick(nearDue().filter(k=>!/^v[hesm]:/.test(k)),5).forEach(k=>add(k));
- vocDue().slice(0,6).forEach(w=>add(wordQ(w)));
+ pick(nearDue().filter(k=>!/^v[hesm]:/.test(k)),4).forEach(k=>add(k));
+ vocDue().slice(0,5).forEach(w=>add(wordQ(w)));
  const L=nearTools();let g=0;while(out.length<8&&L.length&&g++<40){const id=L[Math.floor(Math.random()*L.length)];add(one([['gap','meaning'],['best','choose'],['tiles','wag'],['pick','chunk']][g%4],id))}
- return spread(out)}
+ /* and at the end, whole sentences aloud: from what was said least */
+ const sd=id=>(P.tools[id]||{}).say||0;nearTools().filter(id=>!memDue().slice(0,2).includes(id)).sort((a,b)=>sd(a)-sd(b)+Math.random()*6-3).slice(0,3).forEach(id=>tail.push(sayOf(id)));
+ return spread(out).concat(tail.filter(k=>k&&!used.has(k)).map(mk).filter(Boolean))}
 /* speaking: choose the structure, change it, and say whole sentences. From the path: the tools of that unit first. */
 function talkItems(uid){const L=nearTools();if(!L.length)return [];const LS=new Set(L),lim=Math.max(...L.map(id=>uIdx(TU[id])));const own=uid&&UM[uid]?UM[uid].tools.map(t=>t.id).filter(x=>LS.has(x)):[];const rcnt=own.length?own:L.slice().sort((a,b)=>(lesOf(b).t||0)-(lesOf(a).t||0)).slice(0,3);
  const from=(ty,n)=>{const a=pick(pool(ty,new Set(rcnt)).filter(k=>!RECENT.includes(k)),n),b=pick(pool(ty,LS).filter(k=>!a.includes(k)),n);const o=[];for(let i=0;i<n;i++){const x=(i%2?b:a).shift()||a.shift()||b.shift();if(x)o.push(x)}return o};
@@ -156,13 +158,17 @@ function startGuided(mode,tool,n,uid){let items,title;
  else if(mode==='talk'){items=talkItems(uid);title='לדבר'}
  else if(mode==='vocab'){items=wordItems(uid,n);title='מילים חדשות'}
  else if(mode==='gate'){items=gateItems(UM[uid]);title=UM[uid].title}
+ else if(mode==='story'){items=storyItems(uid);title='המזוודה הכחולה'}
+ else if(mode==='trip'){uid=uid||tripFree();items=tripItems(uid);title='מסע של משפט'}
+ else if(mode==='flow'){items=flowItems(tool);title='רכבת מהירה'}
+ else if(mode==='boost'){items=boostItems(tool);title='לחזק: '+TM[tool].name}
  else{items=lessonItems(tool,n);title=TM[tool].name;mode=n===4?'check':'lesson';uid=TU[tool];if(!P.read[tool])P.read[tool]=1}
  document.querySelectorAll('.cel').forEach(d=>{clearTimeout(d._t);d.remove()});CELON=false;
  if(!items.length){toast('אין עדיין מה לתרגל כאן. התחל בשיעור הראשון.');return}
- if(uid&&UM[uid]&&P.cu!==uid){P.cu=uid}
+ if(uid&&UM[uid]&&P.cu!==uid&&!['story','trip'].includes(mode)){P.cu=uid}/* an old episode does not move the path back */
  S={mode,tool:tool||null,n,uid:uid||null,title,items,i:0,ok:0,done:0,log:[],re:new Set(),wrong:[],mem:{},voc:{},combo:0,best:0,t0:Date.now(),x0:P.xp};items.forEach(it=>RECENT.push(it.key));while(RECENT.length>60)RECENT.shift();
  if(location.hash==='#session')renderSession();else location.hash='#session'}
-function keepSession(){if(!S||!GUIDED.has(S.mode))return;P.res={m:S.mode,tool:S.tool,n:S.n,uid:S.uid,title:S.title,i:S.i,ok:S.ok,done:S.done,log:S.log,wrong:S.wrong,mem:S.mem,voc:S.voc,re:[...S.re],it:S.items.map(x=>[x.key,x.type,x._m||'',x._re?1:0,x._old?1:0]),d:today()};save()}
+function keepSession(){if(!S||!GUIDED.has(S.mode)||S.mode==='flow')return;P.res={m:S.mode,tool:S.tool,n:S.n,uid:S.uid,title:S.title,i:S.i,ok:S.ok,done:S.done,log:S.log,wrong:S.wrong,mem:S.mem,voc:S.voc,re:[...S.re],it:S.items.map(x=>[x.key,x.type,x._m||'',x._re?1:0,x._old?1:0]),d:today()};save()}
 /* a session that was stopped can be continued for three days */
 function resumable(){const r=P.res;if(!r||typeof r!=='object'||!Array.isArray(r.it)||!(r.i>0)||r.i>=r.it.length||dayNum(today())-dayNum(r.d)>3)return null;return r}
 function resumeSession(){const r=resumable();if(!r)return false;const items=r.it.map(([k,ty,m,re,old])=>{const x=mk(k);if(!x)return null;if(ty==='shadow')x.type='shadow';if(m)x._m=m;if(re)x._re=true;if(old)x._old=true;return x});
@@ -183,6 +189,8 @@ function finishGuided(){const r={k:S.mode};P.res=null;const n=dayNum(today()),V=
   if(r.pass){if(!r.again)addXP(XP.check);if(!m||m.d<=n)memPass(S.tool,true)}else if(m&&m.d>n+1)m.d=n+1}
  if(S.mode==='warm'){r.mem=Object.keys(S.mem).map(id=>{const [ok,c]=S.mem[id],p=c>0&&ok>=Math.max(1,c-1),b0=P.mem[id]?P.mem[id].b:0;memPass(id,p);const b=P.mem[id]?P.mem[id].b:0;if(p&&b===4&&b0<4)celebrate({k:'level',t:'שליטה: '+TM[id].name,d:'זכרת את זה גם אחרי יותר משבועיים. זה כבר שלך.'});return {id,p,info:memInfo(id)}});planMark('warm')}
  if(S.mode==='talk'&&S.uid)P.nd['t:'+S.uid]=1;
+ {const k=S.mode==='story'?'y:'+S.uid:S.mode==='trip'?'j:'+S.uid:S.mode==='flow'&&S.tool?'f:'+S.tool:'';if(k){if(!P.nd[k])addXP(XP.lesson);P.nd[k]=(P.nd[k]||0)+1}}
+ if(S.mode==='flow')flowEnd();if(S.mode==='boost'){P.rt[S.tool]='';P.nd['b:'+S.tool]=dayNum(today());planMark('boost')}
  if(S.mode==='vocab'){const L=vocPart(S.uid,S.n),k='w:'+S.uid+':'+S.n;r.fresh=L.filter(w=>!P.voc[w]).length;L.forEach(w=>{if(!P.voc[w])vocPass(w,true);if(V[w]===0)P.voc[w].d=n+1});if(!P.nd[k])addXP(XP.lesson);P.nd[k]=1}
  else Object.keys(V).forEach(w=>{if(VOC[w]&&(P.voc[w]||S.mode!=='warm'))vocPass(w,!!V[w])});
  if(S.mode==='gate'){const u=UM[S.uid],need=Math.ceil(S.done*.8);r.need=need;r.pass=S.done>0&&S.ok>=need;r.jump=u.tools.some(t=>!passed(t.id));
@@ -228,11 +236,11 @@ function sayHTML(it){const s=it.src,W=words(s.e);it._done=false;const h=it.lv===
  <div id="fb"></div>${acts((canTalk()&&!S.nomic?micMain('saymic')+'<button class="ghost wide" data-act="sayrev">אמרתי בלי מיקרופון. הראה לי</button>':'<button class="btn wide" data-act="sayrev">אמרתי. הראה לי</button>')+noTalk())}`}
 /* with a microphone: the phone compares. When it is not sure, the learner decides. */
 function sayMic(btn){const it=S.items[S.i];earStart(btn,h=>{if(!S||S.items[S.i]!==it||it._done)return;MICUSED=true;const acc=[it.src.e].concat(arr(it.src.a)),r=Math.max(...h.map(x=>cover(x,acc)));
- if(r>=.85){it._done=true;addSpoken();finish(it,true);putSheet(sheet(true,{t:r===1?'מושלם. שמעתי כל מילה!':'נכון!',en:it.src.e,full:(it.src.n?`<p class="note">${fmt(it.src.n)}</p>`:'')+bdHTML(it.src.e)}),it.src.e)}else sayReveal(h[0])})}
+ if(r>=.85){it._done=true;addSpoken();finish(it,true);putSheet(sheet(true,{t:r===1?'מושלם. שמעתי כל מילה!':'נכון!',en:it.src.e,full:(it.src.n?`<p class="note">${fmt(it.src.n)}</p>`:'')+bdHTML(it.src.e)}),it.src.e);if(it.type==='flow')S._auto=setTimeout(next,1500)}else sayReveal(h[0])})}
 const selfBar=(a,b)=>`<div class="nextbar selfb"><p class="selfq"><b>יצא לך אותו דבר?</b></p><div class="grid2"><button class="btn" data-act="${a}" data-v="1">כן</button><button class="btn2" data-act="${a}" data-v="0">${b}</button></div></div>`;
-function sayReveal(heard){const it=S.items[S.i];if(!it||it._done)return;const s=it.src;earStop();addSpoken();
+function sayReveal(heard){const it=S.items[S.i];if(!it||it._done)return;const s=it.src;if(it.type==='flow'&&it._ms===undefined)it._ms=Date.now()-it._t0;earStop();addSpoken();
  putSheet(sheet(null,{t:'ככה אומרים את זה:',en:s.e,pre:heard?`<p class="mut small" style="margin:0 0 6px">שמעתי: <bdi dir="ltr">${esc(heard)}</bdi></p>`:'',full:`${arr(s.a).length?`<p class="mut small">גם נכון: <bdi dir="ltr">${arr(s.a).map(esc).join(' / ')}</bdi></p>`:''}${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e)}`,btn:selfBar('sayself','לא בדיוק')}),s.e)}
-function saySelf(v){const it=S.items[S.i];if(!it||it._done)return;it._done=true;finish(it,v);if(v)next();else{const s=it.src;putSheet(sheet(false,{t:'בסדר. זה יחזור עוד מעט.',en:s.e,short:'הקשב, ואמור את המשפט פעם אחת נכון.',full:`<h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}${bdHTML(s.e)}`}),s.e)}}
+function saySelf(v){const it=S.items[S.i];if(!it||it._done)return;it._done=true;finish(it,v);if(v)next();else{const s=it.src;putSheet(sheet(false,{t:S.items.slice(S.i+1).some(x=>x.key===it.key)?'בסדר. זה יחזור עוד מעט.':'בסדר. זה יחזור אליך מחר.',en:s.e,short:'הקשב, ואמור את המשפט פעם אחת נכון.',full:`<h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}${bdHTML(s.e)}`}),s.e)}}
 const keepSeen=q=>{const e=$(q);if(e&&e.scrollIntoView)e.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'})};
 /* the chain */
 function chainHTML(it){it._p=0;it._bad=0;it._done=false;return `<div id="chn"></div><div id="fb"></div>${acts('<button class="btn wide" data-act="chrev">אמרתי. הראה לי</button>'+noTalk())}`}

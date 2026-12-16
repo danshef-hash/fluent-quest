@@ -33,10 +33,13 @@ const QUESTS={
  mine:{t:'בנה משפט אחד ב״המשפט שלי״',n:1,v:d=>d.mine},
  trans:{t:'סיים סבב במכונת ההמרה',n:1,v:d=>d.sess.trans||0},
  sixty:{t:'דבר 60 שניות על נושא',n:1,v:d=>d.sess.sixty||0},
+ story:{t:'סיים פרק ב״מזוודה הכחולה״',n:1,v:d=>d.sess.story||0},
+ flow:{t:'סיים נסיעה ברכבת המהירה',n:1,v:d=>d.sess.flow||0},
+ trip:{t:'סיים מסע של משפט',n:1,v:d=>d.sess.trip||0},
  listen:{t:'האזן לשיחה וענה נכון',n:1,v:d=>d.sess.listen||0}
 };
 function pickQuests(day){const r=seeded('fq'+day);const pick=a=>a[Math.floor(r()*a.length)];
- const c=['lesson','lesson','lesson','talk','talk','pick','speed','mixed','shadow','trap5','tiles4','trans','listen'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
+ const c=['lesson','lesson','lesson','talk','talk','pick','speed','mixed','shadow','trap5','tiles4','trans','listen','flow','flow','trip'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
  return [pick(['correct15','correct15','correct25']),pick(['spoken5','spoken10','speak3']),pick(c)]}
 function blankDaily(d){return {d,correct:0,spoken:0,mine:0,sess:{},types:{},q:pickQuests(d),done:{},all:0,clear:0}}
 function rollDay(){const t=today();if(!P.daily||P.daily.d!==t)P.daily=blankDaily(t);
@@ -52,7 +55,7 @@ function streakTick(){const s=streak();if(s>(P.best||0))P.best=s;if(s>=7&&Math.f
 function gameAnswer(it,ok,before){rollDay();P.week.days.includes(today())||P.week.days.push(today());
  if(ok){P.daily.correct++;P.daily.types[it.type]=(P.daily.types[it.type]||0)+1;addXP(XP.answer)}
  streakTick();starDiff(before);questCheck();achCheck()}
-function addSpoken(){rollDay();markDay();P.spoken++;P.daily.spoken++;P.week.spoken++;P.week.days.includes(today())||P.week.days.push(today());addXP(XP.spoken);streakTick();questCheck();achCheck();save()}
+function addSpoken(){rollDay();markDay();P.spoken++;P.daily.spoken++;P.week.spoken++;weekNow().s++;P.week.days.includes(today())||P.week.days.push(today());addXP(XP.spoken);streakTick();questCheck();achCheck();save()}
 function gameSession(s){rollDay();P.stat.sessions++;const m=s.mode;P.daily.sess[m]=(P.daily.sess[m]||0)+1;
  if(m==='speed')P.stat.speedBest=Math.max(P.stat.speedBest||0,s.ok);
  if(m==='review'&&!dueKeys().length){P.daily.clear=1;P.stat.reviewClear++}
@@ -94,6 +97,11 @@ const ACH=[
  {id:'mine5',t:'המשפטים שלי',d:'5 משפטים שבנית ב״המשפט שלי״',ok:()=>MINE.filter(m=>m.en).length>=5,ic:'chat'},
  {id:'clear',t:'שולחן נקי',d:'סיימת את כל החזרה של יום אחד',ok:()=>(P.stat.reviewClear||0)>=1,ic:'check'},
  {id:'q3',t:'יום מלא',d:'כל שלוש המשימות של יום אחד',ok:()=>(P.stat.allQuests||0)>=1,ic:'target'},
+ {id:'ep1',t:'המזוודה הלא נכונה',d:'סיימת את הפרק הראשון בסיפור',ok:()=>Object.keys(P.nd).some(k=>k[0]==='y'&&k[1]===':'),ic:'map'},
+ {id:'ep12',t:'עמוק בתוך הסיפור',d:'12 פרקים של ״המזוודה הכחולה״',ok:()=>Object.keys(P.nd).filter(k=>k.startsWith('y:')).length>=12,ic:'map'},
+ {id:'epall',t:'הסיפור השלם',d:'כל הפרקים של ״המזוודה הכחולה״',ok:()=>EPIS().every(u=>P.nd['y:'+u.id]),ic:'trophy'},
+ {id:'kmh200',t:'רכבת מהירה',d:'200 קמ״ש ברכבת המהירה',ok:()=>(P.stat.flowBest||0)>=200,ic:'bolt'},
+ {id:'fast5',t:'יוצא מעצמו',d:'5 כלים שיוצאים לך מהר, בקול',ok:()=>T.filter(t=>((P.tools[t.id]||{}).fast||0)>=8).length>=5,ic:'bolt'},
  {id:'sixty',t:'דקה שלמה',d:'דיברת 60 שניות על נושא',ok:()=>(P.flu||[]).length>=1,ic:'mic'},
  {id:'sixty10',t:'עשר דקות',d:'עשר פעמים 60 שניות',ok:()=>(P.flu||[]).length>=10,ic:'mic'},
  {id:'rec1',t:'ההקלטה הראשונה',d:'ההקלטה החודשית הראשונה שלך',ok:()=>(P.recs||[]).length>=1,ic:'mic'},

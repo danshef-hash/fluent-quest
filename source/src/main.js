@@ -1,13 +1,13 @@
 /* ---------- router & events ---------- */
 let cur='home';
 const NAV=[['home','המסלול',IC.map],['practice','תרגול',IC.target],['progress','אני',IC.chart]];
-function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'home',unit:'home',learn:'home',forms:'home',glossary:'practice',scene:'home',place:'home',tool:'home',practice:'practice',session:'practice',mission:'practice',lab:'practice',compass:'practice',sounds:'practice',sound:'practice',listen:'practice',words:'practice',sixty:'practice',record:'practice',debate:'practice',ladder:'practice',mine:'practice',progress:'progress'}[base]||'home';
+function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'home',unit:'home',learn:'home',forms:'home',glossary:'practice',scene:'home',place:'home',tool:'home',practice:'practice',session:'practice',mission:'practice',lab:'practice',compass:'practice',sounds:'practice',sound:'practice',listen:'practice',words:'practice',sixty:'practice',story:'practice',record:'practice',debate:'practice',ladder:'practice',mine:'practice',progress:'progress'}[base]||'home';
  $('#nav').innerHTML=NAV.map(([h,l,i])=>`<a href="#${h}" class="${sec===h?'cur':''}" ${sec===h?'aria-current="page"':''}>${i}<span>${l}</span></a>`).join('')}
 /* Routes: unit-<id>, tool-<id>, scene-<unit id>, mission-<mission id>. unit, learn, scene and mission alone mean the current unit. */
 function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')+1)],has=h.includes('-');
  if(h==='session'){if(!S){location.hash='#practice';return}nav();renderSession();topBar();return}
  let html;
- if(base==='learn'||base==='unit')html=vHome();else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='lab')html=vLab();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='words')html=vWords();else if(h==='sixty')html=vSixty();else if(h==='record')html=vRecord();else if(h==='debate')html=vDebate();else if(h==='ladder')html=vLadder();else html=vHome();
+ if(base==='learn'||base==='unit')html=vHome();else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='lab')html=vLab();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='words')html=vWords();else if(h==='sixty')html=vSixty();else if(h==='story')html=vStory();else if(h==='record')html=vRecord();else if(h==='debate')html=vDebate();else if(h==='ladder')html=vLadder();else html=vHome();
  view.style.paddingBottom='';view.innerHTML=html;nav();topBar();aiChip();tabSpy()}
 /* the train rolls in once, when a screen opens, and not when the same screen is drawn again */
 let ENTER=0,ROUTED=false;
@@ -24,12 +24,19 @@ function act(a,el){const it=S&&S.items[S.i];
  switch(a){
  case 'go':location.hash='#'+el.dataset.h;break;
  case 'start':startSession(el.dataset.mode,el.dataset.tool||null,el.dataset.title);break;
- case 'quit':clearTimer();if(S&&GUIDED.has(S.mode)){if(S.i>0&&S.i<S.items.length)toast('נשמר. הכפתור הצהוב יחזיר אותך לאותו מקום.');else P.res=null;save();S=null;location.hash='#home';break}if(S&&S.done)summary();else{S=null;location.hash='#practice'}break;
+ case 'quit':clearTimer();if(S&&GUIDED.has(S.mode)){if(S.i>0&&S.i<S.items.length&&S.mode!=='flow')toast('נשמר. הכפתור הצהוב יחזיר אותך לאותו מקום.');else if(S.mode!=='flow')P.res=null;save();S=null;location.hash='#home';break}if(S&&S.done)summary();else{S=null;location.hash='#practice'}break;
  case 'again':if(S)startSession(S.mode,S.tool,S.title);break;
  case 'next':next();break;
  case 'lesson':startGuided('lesson',el.dataset.tool,+el.dataset.n);break;
  case 'warm':startGuided('warm');break;
  case 'talk':if(nearTools().length)startGuided('talk',null,0,el.dataset.u||'');else toast('קודם שיעור אחד, ואז מדברים.');break;
+ case 'story':startGuided('story',null,0,el.dataset.u);break;
+ case 'trip':if(el.dataset.u||tripFree())startGuided('trip',null,0,el.dataset.u||'');else toast('קודם שיעור אחד, ואז יוצאים למסע.');break;
+ case 'flow':if(nearTools().length||el.dataset.tool)startGuided('flow',el.dataset.tool||null);else toast('קודם שיעור אחד, ואז הרכבת יוצאת.');break;
+ case 'boost':startGuided('boost',el.dataset.tool);break;
+ case 'sfork':forkPick(+el.dataset.i);break;
+ case 'strans':strans(el);break;
+ case 'tellrev':tellRev();break;
  case 'words':startGuided('vocab',null,+el.dataset.n,el.dataset.u);break;
  case 'sixty':SXU=el.dataset.u||'';SX=null;location.hash='#sixty';break;
  case 'gate':startGuided('gate',null,0,el.dataset.u);break;
@@ -40,7 +47,7 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'repmic':repMic(el);break;
  case 'reptry':$('#fb').innerHTML='';padSheet();break;
  case 'repdone':repDone(it);break;
- case 'saymic':sayMic(el);break;
+ case 'saymic':flowLat(it);sayMic(el);break;
  case 'notalk':noTalkNow();break;
  case 'mute':muteNow();break;
  case 'goal':P.goal=+el.dataset.v;save();render();break;
@@ -49,7 +56,7 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'resdrop':P.res=null;save();render();break;
  case 'wag':wagTap(el);break;
  case 'srev':{const b=$('#revb');if(b)b.hidden=false;el.remove();keepSeen('#revb .stepbar')}break;
- case 'sayrev':sayReveal();break;
+ case 'sayrev':flowLat(it,1);sayReveal();break;
  case 'sayself':saySelf(el.dataset.v==='1');break;
  case 'chrev':if(it&&!it._done){addSpoken();drawChain(it,true)}break;
  case 'chself':chainSelf(el.dataset.v==='1');break;

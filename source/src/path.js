@@ -1,8 +1,9 @@
 /* ---------- the path: the home screen ----------
    One line of stations for the unit that is open, from its first lesson to its last conversation, and one big button
    that always leads to the next thing. Nothing is locked: every station can be opened.
-   A unit: for every tool four lessons and a test; between them two word lessons and a short dialogue to listen to;
-   then a speaking station, the conversation of the unit (the scene), and the unit test. The boss mission closes a world. */
+   A unit: for every tool four lessons and a test; between them two word lessons, a short dialogue to listen to and the
+   fast train; then the part where everything is used: the journey of a sentence, an episode of the story, a minute of
+   free speaking, the conversation of the unit (the scene), and the unit test. The boss mission closes a world. */
 const WICO=['bulb','blocks','scales','mic','star'];
 const listenOf=u=>{const L=window.LISTEN.map((x,i)=>[x.lv,i]).filter(x=>x[0]===u.world).map(x=>x[1]),k=UNITS.filter(x=>x.world===u.world).indexOf(u);return k>=0&&k<L.length?L[k]:null};
 function nodesOf(u){const N=[],all=!!P.nd['g:'+u.id],li=listenOf(u),M=MIS[u.mission];
@@ -10,9 +11,12 @@ function nodesOf(u){const N=[],all=!!P.nd['g:'+u.id],li=listenOf(u),M=MIS[u.miss
  u.tools.forEach((t,j)=>{/* someone who already practised this tool a lot goes to its test */const skip=!passed(t.id)&&!lesOf(t.id).d&&stars(t.id)>=3;
   LES.forEach(([a,b],n)=>{N.push({k:n===4?'check':'lesson',tool:t.id,n,t:a,d:b+'.',ic:WICO[n],m:n===4?4:3,sign:n===0?t:null,opt:skip&&n<4,done:n===4?passed(t.id):lesDone(t.id,n)||passed(t.id),attr:`data-act="lesson" data-tool="${t.id}" data-n="${n}"`});
    if(j<2&&n===j)N.push(words(j));
-   if(li!=null&&n===1&&j===Math.min(1,u.tools.length-1))N.push({k:'listen',t:'להקשיב',d:'שיחה קצרה: '+window.LISTEN[li].t+'. שאלה אחת.',ic:'ear',m:2,done:!!P.lst[li],attr:`data-act="go" data-h="listen-${li}"`})})});
- if(u.forms)N.push({k:'forms',t:'הצורה השלישית',d:'been, seen, done: משפחות של פעלים.',ic:'forms',m:4,sign:{name:'סיום היחידה'},done:stars('v3')>=1,attr:'data-act="start" data-mode="v3" data-title="הצורה השלישית"'});
- N.push({k:'talk',t:'לדבר',d:'7 משפטים בקול, מכל מה שלמדת כאן.',ic:'mic',m:4,sign:u.forms?null:{name:'סיום היחידה'},done:!!P.nd['t:'+u.id],attr:`data-act="talk" data-u="${u.id}"`});
+   if(li!=null&&n===1&&j===Math.min(1,u.tools.length-1))N.push({k:'listen',t:'להקשיב',d:'שיחה קצרה: '+window.LISTEN[li].t+'. שאלה אחת.',ic:'ear',m:2,done:!!P.lst[li],attr:`data-act="go" data-h="listen-${li}"`})});
+  /* after the test of the first tool: the fast train, with what was learned so far */
+  if(j===0)N.push({k:'flow',t:'רכבת מהירה',d:'6 משפטים שכבר למדת, בקול, פעמיים. כמה מהר הם יוצאים?',ic:'bolt',m:2,opt:skip,done:!!P.nd['f:'+t.id],attr:`data-act="flow" data-tool="${t.id}"`})});
+ if(u.forms)N.push({k:'forms',t:'הצורה השלישית',d:'been, seen, done: משפחות של פעלים.',ic:'forms',m:4,sign:{name:'להשתמש בזה'},done:stars('v3')>=1,attr:'data-act="start" data-mode="v3" data-title="הצורה השלישית"'});
+ if(tripOf(u.id))N.push({k:'trip',t:'מסע של משפט',d:'רעיון אחד, חמש צורות: '+tripOf(u.id).t+'. בוחרים, ואז אומרים.',ic:'line',m:3,sign:u.forms?null:{name:'להשתמש בזה'},done:!!P.nd['j:'+u.id],attr:`data-act="trip" data-u="${u.id}"`});
+ if(storyOf(u.id))N.push({k:'story',t:'פרק '+epNo(u.id)+' בסיפור',d:'המזוודה הכחולה: '+storyOf(u.id).t+'. הסיפור מתקדם כשאתה מדבר.',ic:'case',m:4,done:!!P.nd['y:'+u.id],attr:`data-act="story" data-u="${u.id}"`});
  /* from World 2 on: a minute of free speaking */
  if(u.world>=2)N.push({k:'sixty',t:'דקה לדבר',d:'נושא אחד, 60 שניות, בלי לעצור.',ic:'clock',m:2,done:!!P.nd['s:'+u.id],attr:`data-act="sixty" data-u="${u.id}"`});
  if(u.scene)N.push({k:'scene',t:'שיחה אמיתית',d:(u.scene.who||'')+'. 6 שאלות, ואתה עונה.',ic:'chat',m:4,done:!!(sceneOf(u.id).last||(sceneOf(u.id).first&&u.tools.every(t=>passed(t.id)))),attr:`data-act="go" data-h="scene-${u.id}"`});
@@ -30,9 +34,11 @@ function warmWait(){const m=memDue().length,k=nearDue().length,v=vocDue().length
 /* the one next thing, for the big button and for the end of every lesson */
 function nextUp(){const r=resumable();if(r)return {k:'resume',t:'להמשיך מאיפה שעצרת',s:r.title+', שלב '+(r.i+1)+' מתוך '+r.it.length,attr:'data-act="resume"'};
  const w=warmWait();if(w&&!planOf().warm)return {k:'warm',t:'חימום קצר',s:(w.m?'לבדוק מה נשאר בזיכרון':w.k?'הטעויות שלך חוזרות':'מילים חוזרות')+' · 2 דקות',attr:'data-act="warm"'};
+ /* a tool that went badly lately is strengthened before going on, once a day */
+ const bt=boostTool();if(bt&&!planOf().boost)return {k:'boost',t:'לחזק: '+TM[bt].name,s:'כאן היו לך טעויות · 3 דקות',attr:`data-act="boost" data-tool="${bt}"`};
  const u=curUnit(),N=nodesOf(u),i=curIdx(N);if(i>=0){const x=N[i];return Object.assign({},x,{t:x.tool?TM[x.tool].name:x.t,s:(x.tool?x.t:'התחנה הבאה')+' · '+x.m+' דקות'})}
  const nx=nextUnit(u);if(nx)return {k:'unit',t:nx.title,s:'היחידה הבאה',attr:`data-act="go" data-h="unit-${nx.id}"`};
- return {k:'talk',t:'לדבר',s:'להמשיך לחזק',attr:'data-act="talk"'}}
+ return {k:'flow',t:'רכבת מהירה',s:'להמשיך לחזק',attr:'data-act="flow"'}}
 /* the daily goal: a number of stations, chosen in the settings */
 const GOALS={1:'קליל',2:'רגיל',4:'רציני'};
 function goalNow(){rollDay();const s=P.daily.sess;return {n:Object.keys(s).reduce((a,k)=>a+s[k],0),of:P.goal||2}}
@@ -49,7 +55,7 @@ function vHome(){rollDay();const u=curUnit(),N=nodesOf(u),cur=curIdx(N),nu=nextU
  return `<section class="uhead scene" data-w="${u.world}">${horizonHTML(u.world)}<div class="uh"><div style="flex:1"><div class="kicker">${esc(unitKicker(u))}</div><h1>${esc(u.title)}</h1></div><a class="uhb" href="#map" aria-label="כל היחידות">${IC.map}<span>יחידות</span></a></div><div class="ubar" role="img" aria-label="${dn} מתוך ${N.length} תחנות"><i style="width:${Math.round(100*dn/N.length)}%"></i></div></section>
  ${fresh?`<section class="welcome"><h2>ברוך הבא</h2><p>לוחצים על הכפתור הצהוב, ומתחילים. כבר יודע קצת אנגלית? מבחן קצר ימצא לך את נקודת ההתחלה.</p><a href="#place" class="btn2">לבדוק את הרמה שלי</a></section>`:''}
  <section class="line" data-w="${u.world}" style="height:${R.H}px">${R.svg}${N.filter(x=>x.sign).map(signHTML).join('')}
- ${N.map((x,i)=>`<button class="nd ${x.done?'done':i===cur?'now':x.opt?'opt':''} k-${x.k}" style="top:${x.y}px;--x:${x.x}px" data-act="node" data-i="${i}" aria-label="${esc(x.t)}${x.tool?', '+esc(TM[x.tool].name):''}${x.done?', הושלם':''}">${i===cur?`<span class="ndb">${nu.k==='resume'||nu.k==='warm'?'כאן':'התחל'}</span>`:''}<span class="nc">${uIcon(x.done&&x.k!=='check'&&x.k!=='gate'&&x.k!=='boss'?'check':x.ic)}</span><span class="nl">${esc(x.t)}</span></button>`).join('')}</section>
+ ${N.map((x,i)=>`<button class="nd ${x.done?'done':i===cur?'now':x.opt?'opt':''} k-${x.k}" style="top:${x.y}px;--x:${x.x}px" data-act="node" data-i="${i}" aria-label="${esc(x.t)}${x.tool?', '+esc(TM[x.tool].name):''}${x.done?', הושלם':''}">${i===cur?`<span class="ndb">${['resume','warm','boost'].includes(nu.k)?'כאן':'התחל'}</span>`:''}<span class="nc">${uIcon(x.done&&x.k!=='check'&&x.k!=='gate'&&x.k!=='boss'?'check':x.ic)}</span><span class="nl">${esc(x.t)}</span></button>`).join('')}</section>
  <section class="band unext">${nx?`<div class="card" data-w="${nx.world}"><span class="small mut">${cur<0?'מוכן ליחידה הבאה':'בהמשך הדרך'}</span><h2>${esc(nx.title)}</h2><div class="grid2"><a class="btn2" href="#unit-${nx.id}">לעבור אליה</a><button class="btn2" data-act="gate" data-u="${u.id}">${P.nd['g:'+u.id]?'מבחן היחידה שוב':'לדלג עם מבחן'}</button></div></div>`:''}</section>
  <div class="gobar"><button class="btn cta" ${nu.attr}><span><small>${esc(nu.s)}</small><b>${fmt(nu.t)}</b></span>${uIcon('go')}</button></div>`}
 /* a station that is not the next one: what it is, and a button */

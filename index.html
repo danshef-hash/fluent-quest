@@ -440,6 +440,35 @@ mark{background:var(--amber);color:var(--onamber);border-radius:5px;padding:0 4p
 .goalr{display:inline-flex;align-items:center;gap:10px;margin:6px 0 10px;font-size:17px}.goalr .ring{width:34px;height:34px}.goalr .ring .v,.goalr .ring path{stroke:var(--star)}
 .fin .won,.fin .card{text-align:start}.fin .won{margin-top:6px}.finb{position:fixed;left:0;right:0;bottom:0;max-width:760px;margin:0 auto;display:grid;gap:8px;padding:22px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 22px);z-index:6}.focus #view:has(.fin){padding-bottom:230px}
 
+/* ---------- the story ---------- */
+.stx{margin:8px 0 0}.snar{font-size:17px;line-height:1.55;margin:10px 0;padding-inline-start:12px;border-inline-start:4px solid var(--amber)}
+.sline{display:flex;direction:ltr;align-items:flex-end;gap:8px;margin:10px 0}.sline .bubble{margin:0;min-width:130px}
+.sav{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:hsl(var(--h) 55% 38%);color:#fff;font-weight:700;font-size:18px}
+.swho{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut);margin:-4px 0 2px}.swho .play{width:34px;height:34px;min-height:34px;background:transparent;border:0}.swho .play svg{width:20px;height:20px}
+.strh{direction:rtl;text-align:right;font-size:16px;color:var(--mut);margin:6px 0 0;line-height:1.4}.strb{margin-inline-start:auto;min-height:34px;padding:2px 6px;border:0;background:transparent;font-size:14px;font-weight:400;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+.sme{margin:6px 0 10px;padding:9px 14px;font-size:17px}
+.sask{font-family:inherit;font-size:17px;font-weight:500;color:var(--mut);margin:16px 0 0}.sask+.q{margin-top:2px}.sask+.opts{margin-top:10px}
+.sopen h1{font-size:50px;line-height:1;margin:2px 0 10px}.srec{font-size:19px;line-height:1.55}
+.sposter{position:relative;height:200px;border-radius:22px;padding:0;margin-top:10px}.sposter .hz{bottom:0;height:170px}.case{position:absolute;bottom:14px;left:50%;width:132px;margin-left:-66px;animation:drop .6s cubic-bezier(.3,1.4,.5,1) both}@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+.scliff{background:var(--wh);color:#fff;border-radius:20px;padding:24px 20px;margin-top:18px;animation:up .5s ease-out}.scliff p{margin:0;font-size:23px;line-height:1.45;font-weight:700;text-wrap:pretty}
+.tellx .ltr{font-size:18px;line-height:1.4}.tellx .play{background:var(--bg2)}
+.eprow{width:100%;border-width:0 0 1px;text-align:start;border-radius:0}.epn{font-family:var(--disp);font-size:24px;font-weight:700;background:var(--card2);color:var(--ink)}.epn.on{background:var(--wc);color:#fff}.eprow.off{opacity:.6}
+/* ---------- the journey of a sentence ---------- */
+.trail{display:flex;align-items:center;margin:16px 10px 0}.trail i{flex:none;width:20px;height:20px;border-radius:50%;border:4px solid var(--rail);background:var(--bg)}.trail i+i{margin-inline-start:calc((100% - 100px)/4);position:relative}.trail i+i::before{content:"";position:absolute;inset-inline-end:16px;top:4px;height:4px;width:calc((100vw - 152px)/4);max-width:161px;background:var(--rail)}
+.trail .on{background:var(--teal);border-color:var(--teal)}.trail .on+i::before{background:var(--teal)}.trail .now{background:var(--amber);border-color:var(--amber2);transform:scale(1.35)}
+.trl{display:flex;align-items:baseline;justify-content:space-between;margin:12px 0 6px;font-size:15px}.trl b{font-size:19px;background:var(--amber);color:var(--onamber);border-radius:9px;padding:1px 12px}
+.tripq{font-size:22px;line-height:1.5;font-weight:500}.tripe .row{padding:6px 0;border-bottom:1px solid var(--line)}.tripe .row:last-child{border-bottom:0}.tripe .ltr{font-size:18px;line-height:1.35}
+/* ---------- the fast train ---------- */
+.frail{position:relative;height:128px;border-radius:20px;padding:0!important;margin-top:8px;overflow:hidden}.frail .hz{bottom:18px;height:96px}
+.frail::after{content:"";position:absolute;left:-60px;right:0;bottom:0;height:18px;background:repeating-linear-gradient(90deg,#0b1330 0 34px,#3a4668 34px 60px);animation:rails var(--v) linear infinite}@keyframes rails{to{transform:translateX(60px)}}
+.frail .ftr{position:absolute;bottom:16px;left:50%;width:112px;margin-left:-56px;z-index:1;transition:margin .5s}.frail .ftr .loco{width:112px;height:48px;display:block}.frail .loco circle{fill:#dfe7f7}
+.fkm{position:absolute;top:8px;inset-inline-start:14px;font-size:15px;z-index:1}.fkm b{font-family:var(--disp);font-size:40px;line-height:1;vertical-align:-3px}
+.frail.fast .ftr{animation:dash .6s ease-out}.frail.fast .fkm b{color:var(--amber);animation:popc .5s}.frail.slow .ftr{animation:shake .4s}@keyframes dash{40%{transform:translateX(-46px)}}
+.frail .loco{--sky:#eef3ff}.frail .loco path:last-of-type{fill:#14213d}.play1:has(.frail) .srail .loco{display:none}.play1:has(.trail) .srail{visibility:hidden}
+.fq{font-size:29px;margin-top:20px}
+.laps{display:flex;align-items:center;justify-content:center;gap:16px;margin:4px 0 8px}.laps div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 20px}.laps span{display:block;font-size:14px;color:var(--mut)}.laps b{font-family:var(--disp);font-size:40px;line-height:1}.laps .up{border-color:var(--teal)}.laps .up b{color:var(--teal)}.laps svg{width:24px;height:24px;color:var(--mut)}
+.talkc .memr b{font-size:17px;white-space:nowrap}
+
 /* ---------- conversation, coach, messages ---------- */
 .ai{border:1.5px solid var(--sky);background:var(--card);border-radius:var(--r);padding:16px;margin-top:14px}
 .ai h4{margin:12px 0 4px;color:var(--sky)}
@@ -895,7 +924,7 @@ if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-schem
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-16b";
+const APP_VERSION="fq-2026-12-16c";
 /* ---- content_common.js ---- */
 /* Shared by every unit file. Loaded first. */
 window.FQ_CTX = {work:"עבודה",tech:"טכנולוגיה",travel:"טיולים",food:"אוכל",home:"בית ומשפחה",friends:"חברים",fun:"פנאי",feel:"רגשות",learn:"לימודים",daily:"יומיום"};
@@ -12733,6 +12762,889 @@ pause:['He paused and looked at us.','הוא עצר רגע והסתכל עלינ
 'gesture':['Use simple gestures.','השתמשו בתנועות ידיים פשוטות.']
 };
 
+/* ---- content_story.js ---- */
+/* The Blue Suitcase: one story along the whole course, an episode for every unit. The learner is the hero, and the story
+   moves only when he speaks. An episode: t = its name, c = what happened before, b = the script, line by line:
+     > narration, in Hebrew                     Name: English|Hebrew       someone speaks
+     * tool|Hebrew|English|also right / also    what the learner says
+     + the same, as one of two things to say (two lines that start with +), and after each of them:
+     ~ Name: English|Hebrew                     how they react to that choice
+     ! the last line                            R: the episode in a few sentences, to tell aloud|Hebrew
+   A sentence uses only tools that were taught up to its unit. New turns go only at the end of an episode
+   (a mistake is remembered by its place). */
+window.STORY={
+u0c:{t:'המזוודה הכחולה',c:'',b:`
+> ערב. אתה יורד מהרכבת בתחנה קטנה, בעיר שאתה לא מכיר. יש שם בית קפה אחד.
+Ruby: Hi! What do you want?|היי! מה אתה רוצה?
+* svo|אני רוצה קפה.|I want coffee.|I want a coffee.
+Ruby: Big or small?|גדול או קטן?
++ adjn|אני רוצה קפה גדול.|I want a big coffee.
+~ Ruby: A big coffee. Good!|קפה גדול. יופי!
++ adjn|אני רוצה קפה קטן.|I want a small coffee.
+~ Ruby: A small coffee. Okay!|קפה קטן. בסדר!
+Ruby: Nice suitcase! I like blue.|מזוודה יפה! אני אוהבת כחול.
+* svo|אני אוהב שחור.|I like black.
+> רגע. המזוודה שלך שחורה. מה זאת?
+* adjn|המזוודה הזאת כחולה.|This suitcase is blue.
+Ruby: Yes, it is blue. So?|כן, היא כחולה. אז?
+* adjn|יש לי מזוודה שחורה.|I have a black suitcase.
+Ruby: Oh no. The train is gone!|אוי לא. הרכבת כבר נסעה!
+* svo|אני צריך עזרה.|I need help.
+Ruby: You need Leo. He works here.|אתה צריך את ליאו. הוא עובד פה.
+! אתה מרים את המזוודה הכחולה. משהו כבד זז בתוכה.`},
+u1a:{t:'אבדות ומציאות',c:'לקחת מהרכבת מזוודה כחולה, והיא לא שלך. רובי מבית הקפה שלחה אותך לליאו.',b:`
+> מאחורי דלת קטנה יושב איש עם תג ועיניים עייפות.
+Leo: Good evening. Are you lost?|ערב טוב. הלכת לאיבוד?
+* be1|אני בסדר, אבל אני חדש פה.|I'm okay, but I'm new here.|I'm fine, but I'm new here. / I'm OK, but I'm new here.
+Leo: Is this your suitcase?|זאת המזוודה שלך?
+* beq|לא, זאת לא המזוודה שלי.|No, this isn't my suitcase.|No, it isn't my suitcase. / No, it's not my suitcase. / No, that isn't my suitcase.
+Leo: And where is your suitcase?|ואיפה המזוודה שלך?
+* be1|היא ברכבת.|It's on the train.|My suitcase is on the train. / It's in the train.
+Leo: What color is it?|באיזה צבע היא?
+* be1|היא קטנה ושחורה.|It's small and black.|It's black and small.
++ beq|אתה המנהל פה?|Are you the manager here?|Are you the manager?
+~ Leo: I'm the manager, the cleaner and the night guard.|אני המנהל, המנקה ושומר הלילה.
++ beq|אתה עייף?|Are you tired?
+~ Leo: I'm always tired. It's a night job.|אני תמיד עייף. זאת עבודת לילה.
+> ליאו פותח את המזוודה הכחולה. בפנים מחברת ישנה, ומפתח עם המספר 17.
+* beq|איפה השם?|Where is the name?
+Leo: No name. No address. That's strange.|אין שם. אין כתובת. זה מוזר.
+! במחברת אין אף מילה. רק קווים ונקודות, עמוד אחרי עמוד.`},
+u1b:{t:'כל יום שישי',c:'במזוודה הכחולה היו מפתח עם המספר 17 ומחברת מלאה בקווים ובנקודות. בלי שם.',b:`
+> בבוקר אתה חוזר לבית הקפה, עם המזוודה הכחולה ביד.
+Ruby: I know this suitcase! A woman brings it here.|אני מכירה את המזוודה הזאת! אישה אחת מביאה אותה לפה.
+* psn|אני לא מכיר אותה.|I don't know her.
+Ruby: She comes every Friday. She sits by the window.|היא באה בכל יום שישי. היא יושבת ליד החלון.
+* ps|אז היא גרה קרוב לפה.|So she lives near here.|So she lives close to here. / So she lives nearby.
+Ruby: Maybe. She drinks tea. She doesn't talk.|אולי. היא שותה תה. היא לא מדברת.
+* ps|היא כותבת במחברת הזאת.|She writes in this notebook.
+Ruby: Then sell the suitcase! It looks expensive.|אז תמכור את המזוודה! היא נראית יקרה.
++ psn|אני לא לוקח דברים של אחרים.|I don't take other people's things.
+~ Ruby: Good. I like you.|יפה. אתה מוצא חן בעיניי.
++ psn|אני לא צריך את הכסף.|I don't need the money.
+~ Ruby: Everybody needs money! But okay, I like you.|כולם צריכים כסף! אבל בסדר, אתה מוצא חן בעיניי.
+Ruby: Come on Friday. She always sits here at six.|תבוא ביום שישי. היא תמיד יושבת פה בשש.
+* ps|אני תמיד מסיים לעבוד בחמש.|I always finish work at five.|I always finish working at five.
+Ruby: Perfect! And the suitcase?|מושלם! והמזוודה?
+* psn|אני לא רוצה למכור אותה.|I don't want to sell it.
+! יום שישי. שש. שבע. שמונה. הכיסא ליד החלון ריק.`},
+u1c:{t:'הרבה שאלות',c:'בכל יום שישי אישה אחת יושבת בבית הקפה, עם המזוודה הכחולה. הפעם היא לא באה.',b:`
+> עובר עוד שבוע, והאישה לא באה. אתה מתחיל לשאול שאלות.
+Ruby: She never misses a Friday. I'm worried.|היא אף פעם לא מפספסת יום שישי. אני דואגת.
+* whq|איפה היא גרה?|Where does she live?
+Ruby: I don't know. Not far, I think.|אני לא יודעת. לא רחוק, נדמה לי.
+* doq|את יודעת מה השם שלה?|Do you know her name?
+Ruby: No! Eight years, and I don't know her name.|לא! שמונה שנים, ואני לא יודעת איך קוראים לה.
+* whq|עם מי היא מדברת?|Who does she talk to?|Who does she talk with? / Who does she speak to?
+Ruby: Only Leo. They talk at night.|רק עם ליאו. הם מדברים בלילה.
+> ליאו עומד בדלת. הוא שמע הכול.
++ doq|אתה מכיר אותה?|Do you know her?
+~ Leo: Me? No. Well, a little.|אני? לא. טוב, קצת.
++ whq|על מה אתם מדברים?|What do you talk about?
+~ Leo: Trains. The weather. Old songs.|רכבות. מזג האוויר. שירים ישנים.
+Leo: Why do you want to know?|למה אתה רוצה לדעת?
+* ps|אני רוצה לעזור לה.|I want to help her.
+* whq|מה המפתח הזה פותח?|What does this key open?
+Leo: Seventeen? Maybe the old lockers, behind the station.|שבע עשרה? אולי את הלוקרים הישנים, מאחורי התחנה.
+! ליאו מסתכל על המפתח רגע אחד יותר מדי.`},
+u1d:{t:'לוקר 17',c:'ליאו מכיר את האישה, ולא רוצה לדבר על זה. המפתח שייך אולי ללוקרים הישנים שמאחורי התחנה.',b:`
+> מסדרון חשוך מאחורי התחנה. אתה שם לבד, ורובי בטלפון.
+Ruby: What do you see?|מה אתה רואה?
+* thr|יש דלת גדולה.|There's a big door.
+Ruby: And the key?|והמפתח?
+* hv|יש לי את המפתח.|I have the key.
+> הדלת נפתחת לאט.
+* thr|יש פה הרבה לוקרים.|There are a lot of lockers here.|There are many lockers here.
+Ruby: Can you see the numbers?|אתה רואה את המספרים?
++ thr|אין פה אור.|There's no light here.|There isn't any light here. / There isn't light here.
+~ Ruby: Use your phone!|תשתמש בטלפון!
++ hv|אין לי אור.|I don't have a light.|I don't have any light. / I have no light.
+~ Ruby: You have a phone. Use it!|יש לך טלפון. תשתמש בו!
+* thr|יש מספר על הקיר.|There's a number on the wall.
+Ruby: Is it seventeen? Are you alone there?|זה שבע עשרה? אתה לבד שם?
+* thr|יש פה מישהו.|There's someone here.|There's somebody here.
+! צעדים. הם נעצרים ממש מאחוריך.`},
+u1e:{t:'מה יש בפנים',c:'מצאת את לוקר 17 במסדרון חשוך. ואז שמעת צעדים מאחוריך.',b:`
+> אור נדלק. זה ליאו, עם פנס ביד.
+Leo: Relax, it's only me. Can you open it?|תירגע, זה רק אני. אתה יכול לפתוח את זה?
+* can|אני לא יכול לפתוח אותו.|I can't open it.
+* canr|אתה יכול לעזור לי?|Can you help me?|Could you help me?
+Leo: Sure. Old doors need two people.|בטח. דלתות ישנות צריכות שני אנשים.
+> אתם מושכים יחד. הלוקר נפתח. בפנים יש קופסה.
++ canr|אפשר לפתוח אותה?|Can I open it?|Could I open it? / Can we open it?
+~ Leo: You have the key. Not me.|המפתח אצלך. לא אצלי.
++ canr|תוכל להחזיק את האור?|Could you hold the light?|Can you hold the light?
+~ Leo: Here. Now open it.|הנה. עכשיו תפתח אותה.
+* can|אני רואה תמונה ישנה.|I can see an old photo.|I see an old photo.
+Leo: Is there a name on it?|יש עליה שם?
+* can|אני יכול לקרוא מילה אחת.|I can read one word.
+> על הגב של התמונה כתוב בעט כחול: Grace.
+* canr|אפשר לקחת אותה?|Can I take it?|Could I take it? / Can I have it? / Could I have it?
+Leo: Take it. But please don't show it to everyone.|קח אותה. אבל בבקשה אל תראה אותה לכולם.
+! בתמונה אישה צעירה יושבת ליד פסנתר. על הרציף של התחנה הזאת.`},
+u1f:{t:'האיש עם הכובע',c:'בלוקר 17 הייתה תמונה ישנה: גרייס, אישה צעירה ליד פסנתר, על הרציף של התחנה.',b:`
+> בוקר. אתה מניח את התמונה על השולחן, מול רובי.
+Ruby: Wait. I know this face!|רגע. אני מכירה את הפנים האלה!
+* the|זאת האישה מהחלון.|It's the woman from the window.|She's the woman from the window. / This is the woman from the window.
+Ruby: She's so young here!|היא כל כך צעירה פה!
+* art|היא מוזיקאית.|She's a musician.
+* the|הפסנתר נמצא בתחנה.|The piano is at the station.|The piano is in the station.
+> איש עם כובע אפור מתיישב לידכם, בלי לשאול.
+Victor: Excuse me. Is that an old photo?|סליחה. זאת תמונה ישנה?
++ art|כן. אתה אספן?|Yes. Are you a collector?
+~ Victor: I'm a man who likes music.|אני אדם שאוהב מוזיקה.
++ the|כן. אתה מכיר את האישה?|Yes. Do you know the woman?
+~ Victor: The woman? No. I like the piano.|את האישה? לא. אני אוהב את הפסנתר.
+Victor: I can pay for the photo. And for the blue suitcase.|אני יכול לשלם על התמונה. וגם על המזוודה הכחולה.
+* the|המזוודה לא למכירה.|The suitcase isn't for sale.
+* art|יש לי שאלה.|I have a question.
+Victor: No questions. Here is my card.|בלי שאלות. הנה הכרטיס שלי.
+! הוא הולך. ורק אז אתה נזכר: לא אמרת לו שום דבר על מזוודה.`},
+u2a:{t:'שלוש לפנות בוקר',c:'איש עם כובע אפור, ויקטור, רצה לקנות את המזוודה. אף אחד לא סיפר לו שהיא אצלך.',b:`
+> בלילה העיר אותך רעש. בבוקר אתה מתקשר לליאו.
+Leo: You sound terrible. What happened?|אתה נשמע נורא. מה קרה?
+* pst|מישהו היה בדירה שלי.|Someone was in my apartment.|Somebody was in my apartment.
+Leo: What? Did you see his face?|מה? ראית את הפנים שלו?
+* pstq|לא, לא ראיתי אותו.|No, I didn't see him.
+* pst|שמעתי רעש והתעוררתי.|I heard a noise and woke up.|I heard a noise and I woke up.
+Leo: Did he take the suitcase?|הוא לקח את המזוודה?
+* pstq|הוא לא לקח כלום.|He didn't take anything.|He took nothing.
+Leo: So where was it?|אז איפה היא הייתה?
++ pst|שמתי אותה מתחת למיטה.|I put it under the bed.|I put it under my bed.
+~ Leo: Smart. Nobody looks under a bed.|חכם. אף אחד לא מחפש מתחת למיטה.
++ pst|השארתי אותה אצל רובי.|I left it with Ruby.|I left it at Ruby's.
+~ Leo: Good. Ruby never sleeps.|טוב. רובי אף פעם לא ישנה.
+* pstq|סיפרת למישהו על המפתח?|Did you tell anyone about the key?|Did you tell anybody about the key? / Did you tell someone about the key?
+Leo: Me? No. I didn't tell anyone.|אני? לא. לא סיפרתי לאף אחד.
+! אתה סוגר את הטלפון. ליד הדלת, על הרצפה, מונח כובע אפור.
+R: Someone was in my apartment last night. I heard a noise and woke up. He didn't take the suitcase, but he left his hat.|מישהו היה בדירה שלי אתמול בלילה. שמעתי רעש והתעוררתי. הוא לא לקח את המזוודה, אבל הוא השאיר את הכובע שלו.`},
+u2b:{t:'מעקב',c:'מישהו נכנס לדירה שלך בלילה. הוא לא מצא את המזוודה, ושכח אצלך כובע אפור.',b:`
+> אתה רואה את ויקטור ברחוב, בלי כובע. אתה הולך אחריו, ורובי בטלפון.
+Ruby: Where are you? Why are you whispering?|איפה אתה? למה אתה לוחש?
+* pc|אני הולך אחרי ויקטור.|I'm following Victor.|I'm walking behind Victor.
+Ruby: What is he doing?|מה הוא עושה?
+* pc|הוא מדבר בטלפון.|He's talking on the phone.|He's speaking on the phone.
+* pcs|בדרך כלל הוא נוהג, אבל היום הוא הולך.|He usually drives, but today he's walking.
+Ruby: Is he looking at you?|הוא מסתכל עליך?
++ pc|לא. אני עומד מאחורי עץ.|No. I'm standing behind a tree.
+~ Ruby: A tree. Very professional.|עץ. מקצועי מאוד.
++ pc|כן! אני קונה עיתון.|Yes! I'm buying a newspaper.
+~ Ruby: Nobody buys newspapers anymore!|אף אחד כבר לא קונה עיתונים!
+* pc|רגע. הוא נכנס לתחנה.|Wait. He's going into the station.|Wait. He's entering the station.
+Ruby: My station? I'm looking for him now.|לתחנה שלי? אני מחפשת אותו עכשיו.
+* pcs|אני לא מאמין. הוא מכיר את ליאו.|I don't believe it. He knows Leo.|I can't believe it. He knows Leo.
+! ויקטור נותן לליאו מעטפה עבה. הם לוחצים ידיים.
+R: I followed Victor in the street. He usually drives, but he walked to the station. He knows Leo! He gave him an envelope.|הלכתי אחרי ויקטור ברחוב. בדרך כלל הוא נוהג, אבל הוא הלך ברגל לתחנה. הוא מכיר את ליאו! הוא נתן לו מעטפה.`},
+u2c:{t:'התוכנית',c:'הלכת אחרי ויקטור וראית אותו נותן לליאו מעטפה. למי עוד אפשר להאמין?',b:`
+> רובי סוגרת את בית הקפה מוקדם. על השולחן: מזוודה, מפתח ותמונה.
+Ruby: So what's the plan?|אז מה התוכנית?
+* gt|אני הולך לדבר עם ליאו.|I'm going to talk to Leo.|I'm going to speak to Leo. / I'm going to talk with Leo.
+Ruby: He won't tell you the truth.|הוא לא יגיד לך את האמת.
+* wil|אז אשאל אותו שוב.|Then I'll ask him again.|So I'll ask him again.
+Ruby: And the suitcase?|והמזוודה?
++ wil|אקח אותה הביתה.|I'll take it home.
+~ Ruby: No! I'll hide it behind the coffee.|לא! אני אחביא אותה מאחורי הקפה.
++ wil|תשמרי עליה בשבילי?|Will you keep it for me?
+~ Ruby: Of course. I'll hide it behind the coffee.|ברור. אני אחביא אותה מאחורי הקפה.
+* gt|ביום שישי אנחנו הולכים לחכות לה.|On Friday we're going to wait for her.|We're going to wait for her on Friday.
+Ruby: Do you really think she'll come?|אתה באמת חושב שהיא תבוא?
+* wil|אני חושב שהיא תבוא.|I think she'll come.
+> בין דפי המחברת אתה מוצא פתק קטן: Mr. Bell, 10:00.
+* gt|אני נפגש עם מישהו מחר בעשר.|I'm meeting someone tomorrow at ten.|I'm meeting somebody tomorrow at ten. / I'm meeting someone at ten tomorrow.
+Ruby: Who?|עם מי?
+* wil|אספר לך מחר.|I'll tell you tomorrow.
+! בלילה מתחיל לרדת גשם. מישהו עומד מול בית הקפה, ולא זז.
+R: We have a plan. I'm going to talk to Leo, and Ruby will hide the suitcase. On Friday we're going to wait for Grace.|יש לנו תוכנית. אני הולך לדבר עם ליאו, ורובי תחביא את המזוודה. ביום שישי אנחנו הולכים לחכות לגרייס.`},
+u2d:{t:'הבית הכי קטן',c:'רובי מחביאה את המזוודה. במחברת מצאת פתק עם שם: מר בל, בעשר.',b:`
+> מר בל היה נהג קטר. הוא בן שמונים ושש, וזוכר הכול. רק לאט.
+Mr. Bell: Grace? She was the best pianist in the city.|גרייס? היא הייתה הפסנתרנית הכי טובה בעיר.
+* cmp|התחנה יותר ישנה ממך?|Is the station older than you?
+Mr. Bell: Ha! Yes. But I'm in better shape.|חה! כן. אבל אני במצב יותר טוב.
+* cmp|גרייס יותר צעירה ממך?|Is Grace younger than you?
+Mr. Bell: Younger, faster and much smarter.|יותר צעירה, יותר מהירה והרבה יותר חכמה.
+> הוא פותח שתי מפות של העיר, אחת חדשה ואחת ישנה.
++ sup|איזו מפה הכי טובה?|Which map is the best?|Which map is best?
+~ Mr. Bell: The old one. New maps forget things.|הישנה. מפות חדשות שוכחות דברים.
++ cmp|המפה הזאת יותר ברורה.|This map is clearer.|This map is more clear.
+~ Mr. Bell: Clearer, yes. But the old one is more honest.|יותר ברורה, כן. אבל הישנה יותר כנה.
+* cmp|הרחוב הזה יותר ארוך במפה הישנה.|This street is longer on the old map.|This street is longer in the old map.
+Mr. Bell: Exactly. She lives at the end of it.|בדיוק. היא גרה בסוף שלו.
+* sup|זה הבית הכי קטן ברחוב.|It's the smallest house on the street.|It's the smallest house in the street. / This is the smallest house on the street.
+* cmp|זה יותר קל ממה שחשבתי.|It's easier than I thought.|This is easier than I thought.
+! על הדלת של הבית הכי קטן תלוי שלט: ״למכירה״.
+R: Mr. Bell is older than Grace. He has two maps, and the old one is better. Grace's house is the smallest one on the street.|מר בל יותר מבוגר מגרייס. יש לו שתי מפות, והישנה יותר טובה. הבית של גרייס הוא הכי קטן ברחוב.`},
+u2e:{t:'תה חם',c:'מר בל עזר לך למצוא את הבית של גרייס. הוא הכי קטן ברחוב, ויש עליו שלט ״למכירה״.',b:`
+> הדלת לא נעולה. אתה ורובי נכנסים. שקט, ואבק על הכול.
+Ruby: Hello? Is there anyone here?|הלו? יש פה מישהו?
+* qty|אין פה אף אחד.|There isn't anyone here.|There's nobody here. / There's no one here. / There isn't anybody here.
+Ruby: How many rooms are there?|כמה חדרים יש?
+* mm|רק כמה חדרים.|Only a few rooms.|Just a few rooms.
+* mm|אין פה הרבה אור.|There isn't much light here.|There's not much light here.
+Ruby: Look, there's some tea. It's still hot!|תראה, יש פה תה. הוא עדיין חם!
+* qty|מישהו היה פה היום.|Someone was here today.|Somebody was here today.
++ qty|יש משהו מתחת לשולחן.|There's something under the table.
+~ Ruby: Letters! They're all from the city.|מכתבים! כולם מהעירייה.
++ mm|יש פה יותר מדי מכתבים.|There are too many letters here.
+~ Ruby: And they're all from the city.|וכולם מהעירייה.
+Ruby: How much time do we have?|כמה זמן יש לנו?
+* mm|לא הרבה. אני שומע מכונית.|Not much. I can hear a car.|Not much. I hear a car.
+* mm|יש לנו מספיק זמן למכתב אחד.|We have enough time for one letter.
+! אתה קורא את המכתב, ואז קורא שוב. ב־1 ביוני העירייה הורסת את התחנה.
+R: There wasn't anyone in the house, but the tea was hot. There were a lot of letters. The city is going to destroy the station.|לא היה אף אחד בבית, אבל התה היה חם. היו הרבה מכתבים. העירייה הולכת להרוס את התחנה.`},
+u2f:{t:'שבוע אחד',c:'בבית של גרייס לא היה אף אחד, אבל התה היה חם. ובמכתב מהעירייה כתוב שהתחנה תיהרס ביוני.',b:`
+> אתה ורובי בבית הקפה. המכתב על השולחן ביניכם.
+Ruby: June first! That's in three months.|ה־1 ביוני! זה עוד שלושה חודשים.
+* must|אנחנו חייבים למצוא את גרייס.|We have to find Grace.|We must find Grace. / We need to find Grace.
+Ruby: What about the police?|מה עם המשטרה?
++ shd|כדאי לנו להתקשר למשטרה.|We should call the police.
+~ Ruby: And say what? That we have a suitcase?|ולהגיד מה? שיש לנו מזוודה?
++ shd|לא כדאי לנו להתקשר למשטרה.|We shouldn't call the police.
+~ Ruby: I agree. Not yet.|אני מסכימה. עוד לא.
+* must|אסור לנו לאבד את המחברת.|We mustn't lose the notebook.|We can't lose the notebook.
+Ruby: You look awful. Go home and sleep.|אתה נראה נורא. לך הביתה לישון.
+* must|אני לא חייב לעבוד מחר.|I don't have to work tomorrow.|I don't need to work tomorrow.
+Ruby: And what about Leo?|ומה עם ליאו?
+* shd|כדאי לנו לשאול אותו ישר.|We should ask him directly.
+> הטלפון שלך מצלצל. מספר חסום.
+Voice: Put the suitcase back. You have one week.|תחזיר את המזוודה. יש לך שבוע.
+* shd|מה כדאי לי לעשות?|What should I do?
+! רובי מסתכלת עליך. ״קודם כול״, היא אומרת, ״קפה״.
+R: The city is going to destroy the station in three months. We have to find Grace. Someone called and said that I should put the suitcase back.|העירייה הולכת להרוס את התחנה בעוד שלושה חודשים. אנחנו חייבים למצוא את גרייס. מישהו התקשר ואמר שכדאי לי להחזיר את המזוודה.`},
+u3:{t:'קווים ונקודות',c:'קול בטלפון נתן לך שבוע להחזיר את המזוודה. והתחנה עומדת להיהרס.',b:`
+> אתה מחייג למספר שעל הכרטיס. ויקטור עונה אחרי צלצול אחד.
+Victor: I've been expecting your call.|חיכיתי לשיחה שלך.
+* past|היית בדירה שלי בשבוע שעבר.|You were in my apartment last week.
+Victor: That's a serious thing to say.|זה דבר רציני להגיד.
+* dur|כמה זמן אתה מחפש את המחברת?|How long have you been looking for the notebook?
+Victor: For twenty years. I've never wanted anything so much.|עשרים שנה. אף פעם לא רציתי משהו כל כך.
++ ever|אף פעם לא פתחתי אותה.|I've never opened it.
+~ Victor: You're a bad liar. Everyone opens a notebook.|אתה שקרן גרוע. כולם פותחים מחברת.
++ past|פתחתי אותה לפני חודש.|I opened it a month ago.
+~ Victor: Then you've seen the lines. And the dots.|אז ראית את הקווים. ואת הנקודות.
+* ever|אף פעם לא ראיתי דבר כזה.|I've never seen anything like it.|I've never seen anything like that. / I've never seen anything like this.
+Victor: How long have you lived in this city?|כמה זמן אתה גר בעיר הזאת?
+* dur|אני גר פה כבר שלושה חודשים.|I've lived here for three months.|I've been living here for three months.
+Victor: Then nobody has told you. It's music, my friend.|אז אף אחד לא סיפר לך. זאת מוזיקה, ידידי.
+* ever|שמעת פעם את השירים?|Have you ever heard the songs?
+Victor: Nobody has ever heard them. That's the point.|אף אחד לא שמע אותם מעולם. זה כל העניין.
+! קווים ונקודות. אלה תווים. המחברת מלאה בשירים.
+R: I called Victor. He's been looking for the notebook for twenty years. It's full of songs, and nobody has ever heard them.|התקשרתי לוויקטור. הוא מחפש את המחברת כבר עשרים שנה. היא מלאה בשירים, ואף אחד לא שמע אותם מעולם.`},
+u3b:{t:'המעטפה',c:'הקווים והנקודות במחברת הם תווים: שירים שגרייס כתבה, ואף אחד לא שמע.',b:`
+> אתה נכנס בריצה לבית הקפה.
+Ruby: What's wrong? You're all red.|מה קרה? אתה כולך אדום.
+* just|הרגע דיברתי עם ויקטור.|I've just talked to Victor.|I've just spoken to Victor. / I just talked to Victor. / I've just talked with Victor.
+* just|אני כבר יודע מה יש במחברת.|I already know what's in the notebook.
+Ruby: Songs? Have you told Mr. Bell yet?|שירים? כבר סיפרת למר בל?
+* yet|עוד לא התקשרתי אליו.|I haven't called him yet.
++ yet|כבר דיברת עם ליאו?|Have you talked to Leo yet?|Have you spoken to Leo yet? / Have you already talked to Leo?
+~ Ruby: I've tried. He still hasn't answered.|ניסיתי. הוא עדיין לא ענה.
++ yet|ליאו כבר הגיע?|Has Leo arrived yet?|Has Leo come yet? / Has Leo already arrived?
+~ Ruby: No. He still hasn't come to work.|לא. הוא עדיין לא הגיע לעבודה.
+Ruby: But he has left something for you.|אבל הוא השאיר לך משהו.
+* just|כבר ראיתי את המעטפה הזאת.|I've already seen this envelope.|I've seen this envelope already.
+Ruby: It's heavy. I haven't opened it.|היא כבדה. לא פתחתי אותה.
+* yet|הוא עדיין לא הסביר כלום.|He still hasn't explained anything.
+! זאת המעטפה של ויקטור. כל הכסף עוד בפנים, ולידו מפתח שני.
+R: I've just talked to Victor. Leo has left an envelope for me. I've already seen it: it's from Victor. The money is still there, and there's a second key.|הרגע דיברתי עם ויקטור. ליאו השאיר לי מעטפה. כבר ראיתי אותה: היא מוויקטור. הכסף עוד שם, ויש מפתח שני.`},
+u3c:{t:'מה שהיה פעם',c:'ליאו לא לקח את הכסף של ויקטור. הוא השאיר לך את המעטפה, ובתוכה מפתח שני.',b:`
+> מר בל מחזיק את המפתח השני, ושותק הרבה זמן.
+Mr. Bell: I haven't seen this key for forty years.|לא ראיתי את המפתח הזה ארבעים שנה.
+* usd|מה הוא היה פותח פעם?|What did it use to open?
+Mr. Bell: The hall. There used to be a piano there.|את האולם. פעם היה שם פסנתר.
+* usd|גרייס הייתה מנגנת שם?|Did Grace use to play there?
+Mr. Bell: Every night. People used to miss their trains.|כל לילה. אנשים היו מפספסים את הרכבת.
++ usd|פעם לא אהבתי פסנתר.|I didn't use to like the piano.|I didn't use to like piano.
+~ Mr. Bell: Then you never heard her.|אז אף פעם לא שמעת אותה.
++ usd|פעם גם אני ניגנתי.|I used to play too.|I used to play, too.
+~ Mr. Bell: Really? Then you'll understand.|באמת? אז אתה תבין.
+Mr. Bell: They closed the hall in 1984. She never played again.|סגרו את האולם ב־1984. היא לא ניגנה יותר.
+* beus|היא התרגלה לשקט.|She got used to the silence.|She got used to the quiet.
+Mr. Bell: Maybe. And you? Do you like it here?|אולי. ואתה? טוב לך פה?
+* beus|אני עוד לא רגיל לעיר הזאת.|I'm not used to this city yet.|I'm still not used to this city.
+* beus|אבל אני מתרגל אליה.|But I'm getting used to it.
+! מתחת לתחנה יש אולם סגור. אף אחד לא ירד לשם ארבעים שנה.
+R: There used to be a piano under the station. Grace used to play there every night. They closed the hall in 1984, and she never played again.|פעם היה פסנתר מתחת לתחנה. גרייס הייתה מנגנת שם כל לילה. סגרו את האולם ב־1984, והיא לא ניגנה יותר.`},
+u3d:{t:'חמישים אלף דולר',c:'גרייס הייתה מנגנת כל לילה באולם שמתחת לתחנה. ב־1984 סגרו אותו, והיא הפסיקה.',b:`
+> מכונית שחורה עוצרת לידך. החלון יורד.
+Victor: Fifty thousand dollars for the notebook. Think about it.|חמישים אלף דולר על המחברת. תחשוב על זה.
+* if1|אם אמכור אותה, גרייס תפסיד הכול.|If I sell it, Grace will lose everything.
+Victor: If you don't, nobody will ever hear those songs.|אם לא, אף אחד לא ישמע את השירים האלה לעולם.
+* if2|אם היא הייתה שלי, אולי הייתי מסכים.|If it were mine, maybe I'd agree.|If it was mine, maybe I'd agree. / If it were mine, I might agree.
++ if2|מה היית עושה עם השירים?|What would you do with the songs?
+~ Victor: I'd put my name on them, of course.|הייתי שם עליהם את השם שלי, כמובן.
++ if2|במקומך הייתי מבקש יפה.|If I were you, I'd ask nicely.
+~ Victor: If I asked nicely, people would say no.|אם הייתי מבקש יפה, אנשים היו אומרים לא.
+Victor: The station will close anyway. Take the money.|התחנה תיסגר בכל מקרה. קח את הכסף.
+* if1|אם נמצא את גרייס, היא תחליט.|If we find Grace, she'll decide.
+* if1|אתקשר אליך כשאהיה מוכן.|I'll call you when I'm ready.|When I'm ready, I'll call you.
+> המכונית נוסעת. אתה מתקשר לרובי.
+* if2|הלוואי שידעתי איפה היא.|I wish I knew where she was.|I wish I knew where she is.
+! רובי לוחשת: ״תחזור מהר. מישהי יושבת ליד החלון״.
+R: Victor offered me fifty thousand dollars. If the notebook were mine, maybe I'd agree. But if I sell it, Grace will lose everything.|ויקטור הציע לי חמישים אלף דולר. אם המחברת הייתה שלי, אולי הייתי מסכים. אבל אם אמכור אותה, גרייס תפסיד הכול.`},
+u3e:{t:'נינה',c:'ויקטור הציע לך חמישים אלף דולר. ובדיוק אז, מישהי התיישבה ליד החלון של רובי.',b:`
+> ליד החלון יושבת אישה צעירה. זאת לא גרייס.
+Nina: I'm Nina. Grace is my grandmother. She asked me to come.|אני נינה. גרייס היא סבתא שלי. היא ביקשה ממני לבוא.
+* wantto|מה היא רוצה שאעשה?|What does she want me to do?
+Nina: She wants you to keep the notebook safe.|היא רוצה שתשמור על המחברת.
+* letmake|תני לי לדבר איתה.|Let me talk to her.|Let me speak to her. / Let me talk with her.
+Nina: I can't. She made me promise.|אני לא יכולה. היא הכריחה אותי להבטיח.
++ wantto|תגידי לה לא לדאוג.|Tell her not to worry.
+~ Nina: I'll tell her. She worries about everything.|אני אגיד לה. היא דואגת מכל דבר.
++ wantto|תבקשי ממנה להתקשר אליי.|Ask her to call me.
+~ Nina: She hates phones. But I'll ask.|היא שונאת טלפונים. אבל אני אבקש.
+Nina: And Victor? Has he talked to you?|ומה עם ויקטור? הוא דיבר איתך?
+* wantto|הוא רוצה שאמכור אותה.|He wants me to sell it.
+Nina: Don't let him see it! Please.|אל תיתן לו לראות אותה! בבקשה.
+* letmake|לא אתן לו לקחת אותה.|I won't let him take it.
+* wantto|אני רוצה שתפגשי את רובי.|I want you to meet Ruby.
+! נינה מדפדפת במחברת, ופתאום עוצרת. ״חסר פה עמוד״.
+R: Nina is Grace's granddaughter. Grace wants me to keep the notebook safe. Victor wants me to sell it, but I won't let him take it.|נינה היא הנכדה של גרייס. גרייס רוצה שאשמור על המחברת. ויקטור רוצה שאמכור אותה, אבל לא אתן לו לקחת אותה.`},
+u3f:{t:'האולם',c:'נינה, הנכדה של גרייס, גילתה שחסר עמוד במחברת. והמפתח השני פותח את האולם הסגור.',b:`
+> אתם יורדים במדרגות. המפתח השני מסתובב, והדלת נפתחת.
+Nina: This hall was built in 1921.|האולם הזה נבנה ב־1921.
+* pas|הוא נסגר לפני ארבעים שנה.|It was closed forty years ago.|It was closed 40 years ago.
+Nina: Look, the piano! It's covered with dust.|תראה, הפסנתר! הוא מכוסה באבק.
+* pas|הוא נבנה בשביל גרייס?|Was it made for Grace?|Was it built for Grace?
+Nina: Yes. Her name is written inside.|כן. השם שלה כתוב בפנים.
++ pasm|צריך לתקן אותו.|It has to be fixed.|It needs to be fixed. / It must be fixed. / It should be fixed.
+~ Nina: It can be fixed. Mr. Bell knows someone.|אפשר לתקן אותו. מר בל מכיר מישהו.
++ pasm|אפשר לתקן אותו?|Can it be fixed?|Can it be repaired?
+~ Nina: I think so. Mr. Bell knows someone.|נראה לי שכן. מר בל מכיר מישהו.
+* pas|השירים הוקלטו פעם?|Were the songs ever recorded?
+Nina: Never. They have never been played for anyone.|אף פעם. הם מעולם לא נוגנו בשביל אף אחד.
+* pasm|הכול ייהרס ביוני.|Everything will be destroyed in June.|It will all be destroyed in June.
+Nina: And the missing page?|והעמוד החסר?
+* pas|הוא נתלש מהמחברת.|It was torn out of the notebook.|It was torn from the notebook. / It has been torn out of the notebook.
+! מאחורי הפסנתר כתובה מילה אחת, בגיר לבן: WAIT.
+R: The hall was built in 1921, and it was closed forty years ago. The piano can be fixed. But everything will be destroyed in June.|האולם נבנה ב־1921, ונסגר לפני ארבעים שנה. אפשר לתקן את הפסנתר. אבל הכול ייהרס ביוני.`},
+u3g:{t:'מי שכתבה את השירים',c:'מצאתם את האולם ואת הפסנתר. על הקיר מאחוריו הייתה כתובה מילה אחת: לחכות.',b:`
+> בערב אתם רושמים על מפית את כל מה שאתם יודעים.
+Nina: Start with my grandmother. Who is she?|תתחיל מסבתא שלי. מי היא?
+* rel|היא האישה שכתבה את השירים.|She's the woman who wrote the songs.|She's the woman that wrote the songs.
+Ruby: And Victor?|ומה עם ויקטור?
+* rel|הוא האיש שרוצה אותם.|He's the man who wants them.|He's the man that wants them.
+Nina: So why did she leave the suitcase on a train?|אז למה היא השאירה את המזוודה ברכבת?
++ conn|אולי כי היא פחדה.|Maybe because she was afraid.|Maybe because she was scared.
+~ Nina: My grandmother isn't afraid of anything.|סבתא שלי לא מפחדת מכלום.
++ conn|אולי כדי שמישהו ימצא אותה.|Maybe so that someone would find it.|Maybe so someone would find it.
+~ Nina: Huh. That sounds like her.|אה. זה נשמע כמוה.
+* conn|סגרו את האולם, אז היא הפסיקה לנגן.|They closed the hall, so she stopped playing.
+* rel|זה המקום שבו היא ניגנה.|This is the place where she played.|This is where she played. / It's the place where she played.
+Ruby: It's too late. We have two months.|מאוחר מדי. יש לנו חודשיים.
+* conn|למרות שזה קשה, אנחנו לא עוצרים.|Although it's hard, we're not stopping.|Although it's difficult, we're not stopping. / Even though it's hard, we're not stopping. / Although it's hard, we aren't stopping.
+Nina: Then let's do a concert. In the hall.|אז בואו נעשה קונצרט. באולם.
+! בלילה אתה חוזר הביתה, שמח. ואז אתה רואה: המזוודה איננה.
+R: Grace is the woman who wrote the songs. She stopped playing because they closed the hall. It's the place where she used to play, so we want to do a concert there.|גרייס היא האישה שכתבה את השירים. היא הפסיקה לנגן כי סגרו את האולם. זה המקום שבו היא הייתה מנגנת, אז אנחנו רוצים לעשות שם קונצרט.`},
+u4a:{t:'נעלמה',c:'החלטתם לעשות קונצרט באולם הישן. ובאותו לילה המזוודה נעלמה מהדירה שלך.',b:`
+> נינה עומדת בסלון שלך, ומסתכלת על המקום הריק.
+Nina: Tell me it isn't true.|תגיד לי שזה לא נכון.
+* shh|הייתי צריך להשאיר אותה אצל רובי.|I should have left it with Ruby.|I should've left it with Ruby.
+Nina: You couldn't have known.|לא יכולת לדעת.
+* shh|לא הייתי צריך להשאיר אותה לבד.|I shouldn't have left it alone.
+* if3|אם הייתי נועל את הדלת, זה לא היה קורה.|If I had locked the door, this wouldn't have happened.|If I'd locked the door, it wouldn't have happened.
+Nina: You did lock it. Look. Someone had a key.|אתה כן נעלת. תראה. למישהו היה מפתח.
++ if3|הלוואי שהייתי מצלם את העמודים.|I wish I had taken photos of the pages.|I wish I'd photographed the pages.
+~ Nina: I took a photo of one page. Only one.|אני צילמתי עמוד אחד. רק אחד.
++ shh|היינו צריכים לצלם את העמודים.|We should have taken photos of the pages.|We should've taken photos of the pages. / We should have photographed the pages.
+~ Nina: I took a photo of one page. Only one.|אני צילמתי עמוד אחד. רק אחד.
+Nina: Who knew that the suitcase was here?|מי ידע שהמזוודה פה?
+* shh|מישהו היה יכול להזהיר אותי.|Someone could have warned me.|Someone could've warned me. / Somebody could have warned me.
+* if3|אם ליאו היה מדבר, היינו יודעים.|If Leo had talked, we would have known.|If Leo had spoken, we would have known. / If Leo had talked, we'd have known.
+! במקום שבו עמדה המזוודה מונח כרטיס רכבת. מחר, שמונה בבוקר.
+R: The suitcase is gone. I should have left it with Ruby. If I had taken photos of the pages, we would have had a copy.|המזוודה נעלמה. הייתי צריך להשאיר אותה אצל רובי. אם הייתי מצלם את העמודים, היה לנו עותק.`},
+u4b:{t:'בלשים',c:'מישהו עם מפתח לקח את המזוודה, והשאיר במקומה כרטיס רכבת לשמונה בבוקר.',b:`
+> שש בבוקר. שלוש כוסות קפה ושאלה אחת.
+Ruby: So who did it?|אז מי עשה את זה?
+* mh|זה בטח היה ויקטור.|It must have been Victor.
+Nina: Victor was at the theater last night. I saw him.|ויקטור היה אתמול בתיאטרון. ראיתי אותו.
+* mh|אז לא יכול להיות שהוא לקח אותה.|Then he can't have taken it.|So he can't have taken it. / Then he couldn't have taken it.
+Ruby: Who else had a key to your place?|למי עוד היה מפתח אליך?
+* mgh|אולי ליאו הכין עותק.|Leo might have made a copy.|Leo may have made a copy. / Leo could have made a copy.
++ mgh|אולי הוא ניסה לעזור לנו.|He might have tried to help us.|He may have tried to help us. / He could have tried to help us.
+~ Ruby: By taking the suitcase?|בזה שהוא לקח את המזוודה?
++ mgh|אולי ויקטור שילם לו.|Victor might have paid him.|Victor may have paid him. / Victor could have paid him.
+~ Nina: But he gave the money back. Remember?|אבל הוא החזיר את הכסף. זוכר?
+Nina: And why did he leave a ticket?|ולמה הוא השאיר כרטיס?
+* mh|הוא בטח השאיר אותו בכוונה.|He must have left it on purpose.
+* mgh|אולי טעיתי לגביו.|I might have been wrong about him.|I may have been wrong about him. / I could have been wrong about him.
+Ruby: Eight o'clock. That's in twenty minutes!|שמונה. זה עוד עשרים דקות!
+* mh|הוא בטח כבר הגיע.|He must have arrived already.|He must have already arrived. / He must have arrived by now.
+! ברציף, עם המזוודה הכחולה ביד, עומד ליאו.
+R: Victor can't have taken the suitcase, because he was at the theater. Leo might have made a copy of the key. He must have left the ticket on purpose.|לא יכול להיות שוויקטור לקח את המזוודה, כי הוא היה בתיאטרון. אולי ליאו הכין עותק של המפתח. הוא בטח השאיר את הכרטיס בכוונה.`},
+u4c:{t:'מה ליאו אמר',c:'ליאו חיכה לך ברציף, עם המזוודה ביד. דיברתם שעה.',b:`
+> רובי ונינה מחכות לך. הן רוצות לשמוע כל מילה.
+Ruby: What did he say? Tell us everything!|מה הוא אמר? תספר לנו הכול!
+* rep|הוא אמר שהמזוודה בטוחה.|He said the suitcase was safe.|He said that the suitcase was safe. / He said the suitcase is safe.
+Nina: Did you ask him about the key?|שאלת אותו על המפתח?
+* repq|שאלתי אותו מאיפה המפתח.|I asked him where the key was from.|I asked him where the key came from.
+* rep|הוא אמר לי שגרייס נתנה לו אותו.|He told me Grace had given it to him.|He told me that Grace had given it to him. / He told me Grace gave it to him.
+Ruby: So he knows where she is!|אז הוא יודע איפה היא!
++ repq|שאלתי אותו אם היא בסדר.|I asked him if she was okay.|I asked him if she was OK. / I asked him whether she was okay.
+~ Nina: And? Is she?|נו? היא בסדר?
++ repq|שאלתי אותו איפה היא.|I asked him where she was.
+~ Nina: And? Where is she?|נו? איפה היא?
+* rep|הוא אמר שהיא מחכה לנו.|He said she was waiting for us.|He said that she was waiting for us.
+Ruby: Do you believe him?|אתה מאמין לו?
+* repq|אני לא יודע למה הוא חיכה כל כך הרבה.|I don't know why he waited so long.
+* rep|הוא אמר שהוא יעזור לנו.|He said he would help us.|He said that he would help us. / He said he'd help us.
+! ליאו נתן לך דף מקופל. זה העמוד החסר. למעלה כתוב: ״לתחנה״.
+R: Leo told me that Grace had given him the key. I asked him if she was okay. He said she was waiting for us, and that he would help.|ליאו סיפר לי שגרייס נתנה לו את המפתח. שאלתי אותו אם היא בסדר. הוא אמר שהיא מחכה לנו, ושהוא יעזור.`},
+u4d:{t:'קיר של כובעים',c:'ליאו בצד שלכם, והעמוד החסר אצלך. עכשיו ויקטור מזמין אתכם לפגישה.',b:`
+> המשרד של ויקטור. קיר שלם של כובעים, ומקום אחד ריק.
+Victor: Sell me the notebook, and I'll build you a new hall.|תמכרו לי את המחברת, ואני אבנה לכם אולם חדש.
+* pol|אני מבין אותך, אבל היא לא שלנו.|I see your point, but it isn't ours.|I see your point, but it's not ours. / I understand your point, but it isn't ours.
+Victor: The station is old, cold and empty.|התחנה ישנה, קרה וריקה.
+* pol|אני לא בטוח שאני מסכים.|I'm not sure I agree.|I'm not sure that I agree.
+* pol|מה אם נעשה שם קונצרט אחד?|What if we did one concert there?|What if we do one concert there? / What if we had one concert there?
+Victor: A concert? Nobody would come.|קונצרט? אף אחד לא יבוא.
++ sft|אכפת לך לחכות חודש?|Would you mind waiting a month?|Would you mind waiting for a month? / Would you mind waiting one month?
+~ Victor: A month? That's a lot to ask.|חודש? זה הרבה לבקש.
++ sft|רציתי לשאול אם תוכל לעזור לנו.|I was wondering if you could help us.
+~ Victor: Help you? That's a new one.|לעזור לכם? את זה עוד לא שמעתי.
+* sft|לצערי, אנחנו לא יכולים למכור אותה.|I'm afraid we can't sell it.
+Victor: You're very polite for a thief.|אתה מנומס מאוד בשביל גנב.
+* pol|אולי זאת קצת אי הבנה.|Maybe it's a bit of a misunderstanding.|Maybe this is a bit of a misunderstanding.
+! ביציאה אתה רואה תמונה קטנה על הקיר. ילד בן עשר ליד פסנתר, ולידו גרייס.
+R: Victor wanted to buy the notebook. I said I wasn't sure I agreed. I asked him if he would mind waiting a month.|ויקטור רצה לקנות את המחברת. אמרתי שאני לא בטוח שאני מסכים. שאלתי אותו אם אכפת לו לחכות חודש.`},
+u4e:{t:'המייל לעירייה',c:'ויקטור היה פעם הילד שישב ליד גרייס בפסנתר. ובשביל הקונצרט צריך אישור מהעירייה.',b:`
+> נינה מקלידה. אתה מכתיב.
+Nina: Dear Ms. Ortiz. And now?|גברת אורטיז היקרה. ועכשיו?
+* eml|אני כותב בנוגע לתחנה הישנה.|I'm writing about the old station.|I'm writing regarding the old station.
+Nina: Good. What do we want?|יפה. מה אנחנו רוצים?
+* eml|היינו רוצים לערוך שם קונצרט.|We would like to hold a concert there.|We'd like to have a concert there. / We would like to do a concert there.
+* eml|מצורפת התוכנית שלנו.|Please find attached our plan.|Please find our plan attached. / I've attached our plan. / Our plan is attached.
+> עובר שבוע. אין תשובה.
+Nina: Nothing. Should we call them?|כלום. להתקשר אליהם?
++ emf|אני רק חוזר לגבי המייל שלי.|I'm just following up on my email.
+~ Nina: Polite. I like it.|מנומס. אני אוהבת את זה.
++ emf|רק תזכורת קטנה לגבי הקונצרט.|Just a quick reminder about the concert.|Just a small reminder about the concert.
+~ Nina: Short. They might even read it.|קצר. אולי הם אפילו יקראו את זה.
+Nina: Let's give them a date.|בוא ניתן להם תאריך.
+* emf|נעריך תשובה עד יום שישי.|We'd appreciate a reply by Friday.|We'd appreciate an answer by Friday.
+* eml|תודה מראש על העזרה.|Thank you in advance for your help.|Thanks in advance for your help.
+! התשובה מגיעה אחרי שעה: ״יום שלישי. עשר דקות, לא יותר״.
+R: We wrote to the city about the old station. We would like to hold a concert there. They didn't answer, so I followed up. Now we have ten minutes on Tuesday.|כתבנו לעירייה בנוגע לתחנה הישנה. היינו רוצים לערוך שם קונצרט. הם לא ענו, אז שלחתי תזכורת. עכשיו יש לנו עשר דקות ביום שלישי.`},
+u4f:{t:'עשר דקות',c:'העירייה הסכימה לשמוע אתכם. עשר דקות, לא יותר.',b:`
+> אולם הישיבות. חמישה אנשים ושעון אחד על הקיר.
+Ms. Ortiz: You have ten minutes. Please begin.|יש לכם עשר דקות. בבקשה תתחילו.
+* sig|היום אני הולך לדבר על התחנה שלנו.|Today I'm going to talk about our station.|Today, I'm going to speak about our station.
+* sig|בואו נתחיל מהמספרים.|Let's start with the numbers.|Let's begin with the numbers.
+Ms. Ortiz: Nobody uses that station.|אף אחד לא משתמש בתחנה הזאת.
+* data|מספר הנוסעים עלה בעשרים אחוז.|The number of passengers rose by twenty percent.|The number of passengers rose by 20 percent. / The number of passengers increased by twenty percent. / The number of passengers went up by twenty percent.
++ data|הוא עלה בחדות בשנה שעברה.|It rose sharply last year.|It increased sharply last year. / It went up sharply last year.
+~ Ms. Ortiz: Interesting. I didn't know that.|מעניין. לא ידעתי את זה.
++ sig|כמו שאתם רואים, זה קרה בשנה שעברה.|As you can see, it happened last year.|As you can see, this happened last year.
+~ Ms. Ortiz: Interesting. I didn't know that.|מעניין. לא ידעתי את זה.
+Ms. Ortiz: And the costs?|והעלויות?
+* data|העלויות ירדו לאט.|The costs fell slowly.|Costs fell slowly. / The costs fell gradually. / The costs went down slowly.
+* sig|בואו נעבור לתוכנית שלנו.|Let's move on to our plan.
+Ms. Ortiz: You have one minute.|יש לכם דקה אחת.
+* sig|לסיכום, אנחנו מבקשים ערב אחד.|To sum up, we're asking for one evening.|In short, we're asking for one evening.
+! גברת אורטיז מסתכלת בשעון. ״ערב אחד״, היא אומרת. ״ואחריו נצביע״.
+R: I talked to the city about the station. The number of passengers rose by twenty percent, and costs fell slowly. They gave us one evening.|דיברתי עם העירייה על התחנה. מספר הנוסעים עלה בעשרים אחוז, והעלויות ירדו לאט. הם נתנו לנו ערב אחד.`},
+u5a:{t:'ערב אחד',c:'העירייה נתנה לכם ערב אחד לקונצרט. אחריו היא תצביע על גורל התחנה.',b:`
+> בית הקפה מלא ברשימות, כוסות ריקות ואנשים עייפים.
+Ruby: One evening! What do we need?|ערב אחד! מה אנחנו צריכים?
+* cleft|מה שאנחנו צריכים זה פסנתרנית.|What we need is a pianist.|What we need is a piano player.
+Nina: My grandmother hasn't played for forty years.|סבתא שלי לא ניגנה ארבעים שנה.
+* cleft|גרייס היא זאת שצריכה לנגן.|It's Grace who needs to play.|It's Grace who has to play. / It's Grace that needs to play.
+Nina: She thinks that everyone has forgotten her.|היא חושבת שכולם שכחו אותה.
+* cleft|אבל אנשים כן זוכרים אותה.|But people do remember her.
++ inv|אף פעם לא ראיתי עיר כזאת.|Never have I seen a city like this.
+~ Ruby: Very dramatic. Say that on the radio.|דרמטי מאוד. תגיד את זה ברדיו.
++ inv|לא רק שהיא ניגנה, היא גם כתבה.|Not only did she play, but she also wrote.|Not only did she play, she also wrote.
+~ Ruby: Very dramatic. Say that on the radio.|דרמטי מאוד. תגיד את זה ברדיו.
+Nina: So why doesn't she come?|אז למה היא לא באה?
+* cleft|העניין הוא שהיא מחכה למשהו.|The thing is, she's waiting for something.
+* inv|רק עכשיו אני מבין את זה.|Only now do I understand it.|Only now do I understand that.
+! ליאו נכנס. ״היא רוצה לראות אותך״, הוא אומר. ״רק אותך״.
+R: What we need is a pianist, and it's Grace who needs to play. She thinks that everyone has forgotten her, but people do remember her. The thing is, she's waiting for something.|מה שאנחנו צריכים זה פסנתרנית, וגרייס היא זאת שצריכה לנגן. היא חושבת שכולם שכחו אותה, אבל אנשים כן זוכרים אותה. העניין הוא שהיא מחכה למשהו.`},
+u5b:{t:'שתי חתימות',c:'גרייס ביקשה לפגוש אותך. אבל לפני זה נינה מצאה חוזה ישן, ובו השם של ויקטור.',b:`
+> עורכת הדין קוראת את החוזה פעמיים, ומורידה את המשקפיים.
+Lawyer: Victor says that the songs are his.|ויקטור אומר שהשירים שלו.
+* hedge|נראה שיש פה טעות.|It seems that there's a mistake here.|It seems there's a mistake here.
+Lawyer: Possibly. The date looks strange.|ייתכן. התאריך נראה מוזר.
+* polite|התאריך לא לגמרי מדויק.|The date isn't entirely accurate.|The date is not entirely accurate. / The date isn't completely accurate.
+* hedge|אנשים נוטים לשכוח תאריכים.|People tend to forget dates.
+Lawyer: So what do you want to do?|אז מה אתם רוצים לעשות?
++ polite|לא כדאי שנשאל אותו קודם?|Shouldn't we ask him first?
+~ Lawyer: Good idea. Ask before you accuse.|רעיון טוב. תשאלו לפני שאתם מאשימים.
++ polite|נעשתה טעות, וזה הכול.|A mistake was made, that's all.
+~ Lawyer: Nicely said. No names, no blame.|נאמר יפה. בלי שמות ובלי אשמה.
+Lawyer: And who owns the songs?|ושל מי השירים?
+* hedge|סביר שהם של גרייס.|They're likely to be Grace's.|They are likely to belong to Grace. / They're likely to belong to Grace. / It's likely that they're Grace's.
+Lawyer: And Victor? Are you angry with him?|ומה עם ויקטור? אתה כועס עליו?
+* hedge|במידה מסוימת, אני מבין אותו.|To some extent, I understand him.
+! בתחתית החוזה יש שתי חתימות. אחת של גרייס. השנייה, בכתב של ילד: ויקטור.
+R: It seems that there's a mistake in the contract, and the date isn't entirely accurate. The songs are likely to be Grace's. To some extent, I understand Victor.|נראה שיש טעות בחוזה, והתאריך לא לגמרי מדויק. סביר שהשירים של גרייס. במידה מסוימת, אני מבין את ויקטור.`},
+u5c:{t:'שתי שפות',c:'ויקטור חתם על החוזה כשהיה ילד. השירים כנראה של גרייס. והקונצרט מתקרב.',b:`
+> אתה כותב לעירייה במילים גבוהות, ומדבר עם רובי כרגיל.
+Ruby: You write the letter. I'll make the cake.|אתה תכתוב את המכתב. אני אכין את העוגה.
+* frm|אנחנו זקוקים לזמן נוסף.|We require additional time.
+Ruby: Who talks like that?|מי מדבר ככה?
+* phr|אל תדאגי, אנחנו נסתדר.|Don't worry, we'll figure it out.
+Ruby: The piano man can't come on Monday.|מתקן הפסנתרים לא יכול לבוא ביום שני.
++ phr|אז נדחה את זה ליום שלישי.|Then we'll put it off until Tuesday.|So we'll put it off until Tuesday. / Then let's put it off until Tuesday.
+~ Ruby: Tuesday. I'll call him.|יום שלישי. אני אתקשר אליו.
++ phr|אז נמצא רעיון אחר.|Then we'll come up with another idea.|So we'll come up with another idea. / Then we'll come up with something else.
+~ Ruby: You always do.|אתה תמיד מוצא.
+* phr|הזמן הולך ונגמר לנו.|We're running out of time.
+Ruby: Then ask the city for help. Nicely.|אז תבקש עזרה מהעירייה. יפה.
+* frm|נהיה אסירי תודה על עזרתכם.|We would be grateful for your assistance.|We would be grateful for your help.
+Ruby: Beautiful. And in normal English?|יפהפה. ובאנגלית רגילה?
+* phr|תעזרו לנו להתמודד עם זה.|Help us deal with this.|Help us deal with it.
+! המכתב שחוזר קצר מאוד: מר הייל מתנגד לקונצרט.
+R: In the letter I wrote: we require additional time. To Ruby I said: we're running out of time, but we'll figure it out. Then Victor said no to the concert.|במכתב כתבתי: אנחנו זקוקים לזמן נוסף. לרובי אמרתי: הזמן הולך ונגמר לנו, אבל נסתדר. ואז ויקטור אמר לא לקונצרט.`},
+u5d:{t:'גרייס',c:'ויקטור מתנגד לקונצרט. וליאו לוקח אותך, סוף סוף, אל גרייס.',b:`
+> בית קטן ליד הים. האישה מהתמונה פותחת את הדלת.
+Grace: You're late. Forty years late. Tea?|איחרת. בארבעים שנה. תה?
+* col|אנחנו צריכים לקבל החלטה היום.|We need to make a decision today.|We have to make a decision today.
+Grace: And if I say no?|ואם אגיד לא?
+* idm|אז חזרנו לנקודת ההתחלה.|Then we're back to square one.|So we're back to square one.
+Grace: My hands are old. I don't play anymore.|הידיים שלי זקנות. אני כבר לא מנגנת.
++ idm|השיר הראשון הוא קלי קלות.|The first song is a piece of cake.
+~ Grace: Ha! You have never tried to play it.|חה! אף פעם לא ניסית לנגן אותו.
++ col|לפעמים צריך לקחת סיכון.|Sometimes you have to take a risk.|Sometimes you need to take a risk.
+~ Grace: I took risks before you were born.|אני לקחתי סיכונים לפני שנולדת.
+Grace: Does anyone really care about these songs?|למישהו באמת אכפת מהשירים האלה?
+* col|אנשים התחילו לשים לב.|People have started to pay attention.|People started to pay attention. / People have started paying attention.
+Grace: And Victor?|ומה עם ויקטור?
+* idm|אנחנו עוד לא באותו ראש.|We're not on the same page yet.|We aren't on the same page yet.
+* idm|עכשיו הכדור אצלך.|Now the ball is in your court.|The ball is in your court now.
+! גרייס שותקת. ואז היא מחייכת: ״אז תביא לי את ויקטור״.
+R: I met Grace. She needs to make a decision. If she says no, we're back to square one. Now the ball is in her court.|פגשתי את גרייס. היא צריכה לקבל החלטה. אם היא תגיד לא, חזרנו לנקודת ההתחלה. עכשיו הכדור אצלה.`},
+u5e:{t:'העיתונאי',c:'פגשת את גרייס. היא תנגן רק אם ויקטור יבוא. ובינתיים הסיפור יצא החוצה.',b:`
+> עיתונאי מחכה לך ליד התחנה, עם מצלמה ומיקרופון.
+Reporter: Is it true that you stole the suitcase?|נכון שגנבת את המזוודה?
+* qa|אני שמח ששאלת את זה.|I'm glad you asked that.|I'm glad you asked.
+* brg|מה שאני יכול להגיד זה שהיא בטוחה.|What I can tell you is that it's safe.
+Reporter: How much money are you going to make?|כמה כסף אתם הולכים להרוויח?
++ qa|אם הבנתי נכון, אתה שואל על הרווח.|If I understand correctly, you're asking about the profit.|If I understand correctly, you're asking about profit.
+~ Reporter: Exactly. Who gets the money?|בדיוק. מי מקבל את הכסף?
++ qa|זאת שאלה טובה. תן לי לחשוב רגע.|That's a good question. Let me think for a moment.|That's a good question. Let me think for a second. / That's a great question. Let me think for a moment.
+~ Reporter: Take your time.|קח את הזמן.
+* brg|תן לי לשים את זה בהקשר.|Let me put that in context.|Let me put this in context. / Let me put it in context.
+* qa|אחזור אליך עם המספרים.|I'll get back to you with the numbers.|I'll get back to you on the numbers.
+Reporter: People say that the station is dangerous.|אנשים אומרים שהתחנה מסוכנת.
+* brg|זה חשש מוצדק, ובדקנו את זה.|That's a fair concern, and we checked it.|That's a fair concern, and we've checked it.
+* qa|זה עונה על השאלה שלך?|Does that answer your question?
+! מאחורי העיתונאי עומד ויקטור, בלי כובע. הוא שמע כל מילה.
+R: A reporter asked me some hard questions. I told him that the suitcase was safe. I said it was a fair concern, and that I'd get back to him with the numbers.|עיתונאי שאל אותי כמה שאלות קשות. אמרתי לו שהמזוודה בטוחה. אמרתי שזה חשש מוצדק, ושאחזור אליו עם המספרים.`},
+u6a:{t:'תשכנע אותי',c:'גרייס תנגן רק אם ויקטור יבוא. והוא עומד עכשיו מולך, בתחנה.',b:`
+> ויקטור מתיישב על הספסל ברציף.
+Victor: You have until the next train. Convince me.|יש לך עד הרכבת הבאה. תשכנע אותי.
+* prs|דמיין תחנה מלאה באנשים.|Imagine a station full of people.|Imagine a station that is full of people.
+Victor: I stopped imagining things a long time ago.|הפסקתי לדמיין דברים לפני הרבה זמן.
+* prs|זה לא עניין של כסף, זה עניין של זיכרון.|It's not about money, it's about memory.|It isn't about money, it's about memory.
+Victor: Do people even want this?|אנשים בכלל רוצים את זה?
+* evd|לפי הסקר, הם רוצים.|According to the survey, they do.
+* evd|אחד מכל שלושה אנשים זוכר אותה.|One in three people remembers her.|One in three people remember her.
++ evd|למעשה, כל הכרטיסים נמכרו.|In fact, all the tickets are sold.|In fact, all the tickets have been sold. / In fact, all the tickets were sold.
+~ Victor: All of them? In this city?|כולם? בעיר הזאת?
++ prs|מה אם תנגנו יחד?|What if you played together?|What if you play together?
+~ Victor: Together? She won't even look at me.|יחד? היא אפילו לא תסתכל עליי.
+* prs|הגיע הזמן לחזור הביתה.|It's time to come home.|It's time to go home. / It's time to come back home.
+! ויקטור מוציא מהכיס דף ישן, מקופל לארבע. ״היא כתבה לי את זה כשהייתי בן עשר״.
+R: I asked Victor to imagine a station full of people. According to the survey, one in three people remembers Grace. It's not about money, it's about memory.|ביקשתי מוויקטור לדמיין תחנה מלאה באנשים. לפי הסקר, אחד מכל שלושה אנשים זוכר את גרייס. זה לא עניין של כסף, זה עניין של זיכרון.`},
+u6b:{t:'שידור חי',c:'ויקטור היה התלמיד של גרייס, והוא שמר את השיר שלה כל השנים. עכשיו כל העיר רוצה לשמוע.',b:`
+> אולפן רדיו. נורה אדומה נדלקת: שידור חי.
+Kim: So, how did it all begin?|אז איך הכול התחיל?
+* stry|חיכיתי לקפה כשראיתי את המזוודה.|I was waiting for coffee when I saw the suitcase.|I was waiting for my coffee when I saw the suitcase.
+* hook|פתאום הבנתי שהיא לא שלי.|Suddenly, I realized it wasn't mine.|Suddenly, I realized that it wasn't mine.
+Kim: And what was inside?|ומה היה בפנים?
+* stry|מישהי כתבה שם שירים, שנים קודם.|Someone had written songs there, years before.|Someone had written songs in it, years before. / Somebody had written songs there, years before.
++ hook|אז הייתי שם, לבד, עם מפתח אחד.|So there I was, alone, with one key.
+~ Kim: Don't stop now!|אל תפסיק עכשיו!
++ hook|ואז שמעתי צעדים.|And that's when I heard footsteps.|That's when I heard footsteps.
+~ Kim: Stop it, I'm scared!|די, אני מפחדת!
+Kim: And the man with the hat?|והאיש עם הכובע?
+* hook|התברר שהוא היה התלמיד שלה.|It turned out that he had been her student.|It turned out that he was her student. / It turned out he was her student. / It turned out he had been her student.
+* stry|כל ערב היא הייתה מלמדת אותו.|Every evening she would teach him.|She would teach him every evening.
+Kim: What did you learn from all this?|מה למדת מכל זה?
+* hook|במבט לאחור, רק שאלתי שאלות.|Looking back, I just asked questions.|Looking back, I only asked questions.
+! הטלפונים באולפן לא מפסיקים לצלצל.
+R: I was waiting for coffee when I saw the blue suitcase. Someone had written songs in the notebook, years before. It turned out that the man with the hat had been her student.|חיכיתי לקפה כשראיתי את המזוודה הכחולה. מישהי כתבה שירים במחברת, שנים קודם. התברר שהאיש עם הכובע היה התלמיד שלה.`},
+u6c:{t:'מאחורי הקלעים',c:'סיפרת את הסיפור ברדיו. כל הכרטיסים נמכרו. ועכשיו, שעה לקונצרט.',b:`
+> העוגה נפלה. האור כבה פעמיים. חתול ישן על הפסנתר.
+Ruby: The cake is on the floor.|העוגה על הרצפה.
+* iron|נו, זה הלך מצוין.|Well, that went well.
+Ruby: And we still have an hour.|ויש לנו עוד שעה.
+* wit|מה כבר יכול להשתבש?|What could possibly go wrong?
+Leo: The mayor is sitting in the first row.|ראש העיר יושב בשורה הראשונה.
++ wit|בלי לחץ.|No pressure.
+~ Leo: I'm sweating. Is that normal?|אני מזיע. זה נורמלי?
++ iron|נהדר. בדיוק מה שהיה חסר לי.|Great. Just what I needed.|Great. Exactly what I needed.
+~ Leo: I know. I'm sweating too.|אני יודע. גם אני מזיע.
+* iron|בוא נגיד שזאת לא השעה היפה שלנו.|Let's just say it's not our finest hour.|Let's just say this isn't our finest hour. / Let's just say it isn't our finest hour.
+> ויקטור נכנס. בלי כובע, עם חליפה ישנה.
+Victor: You look terrible in that tie.|אתה נראה נורא בעניבה הזאת.
+* wit|אקח את זה כמחמאה.|I'll take that as a compliment.|I'll take it as a compliment.
+* wit|בלי בדיחות, אני שמח שבאת.|Jokes aside, I'm glad you came.|All jokes aside, I'm glad you came.
+! גברת אורטיז עולה לבמה עם תיק שחור. ״לפני המוזיקה״, היא אומרת, ״יש דיון״.
+R: The cake fell and the lights went out twice. Well, that went well. Jokes aside, I'm glad that everyone came, even Victor.|העוגה נפלה והאור כבה פעמיים. נו, זה הלך מצוין. בלי בדיחות, אני שמח שכולם באו, אפילו ויקטור.`},
+u6d:{t:'הדיון',c:'האולם מלא. לפני הקונצרט, גברת אורטיז רוצה דיון פתוח על התחנה. מולך.',b:`
+> שני מיקרופונים. מאות אנשים. גברת אורטיז פותחת.
+Ms. Ortiz: This station costs the city too much.|התחנה הזאת עולה לעיר יותר מדי.
+* reb|ייתכן שזה נכון, אבל היא שווה יותר.|That may be true, but it's worth more.
+* arg|יש שלוש סיבות להשאיר אותה.|There are three reasons to keep it.
+Ms. Ortiz: I'm listening.|אני מקשיבה.
++ arg|אמנם היא ישנה, אבל היא בטוחה.|Admittedly, it's old, but it's safe.
+~ Ms. Ortiz: Safe, yes. I have read the report.|בטוחה, כן. קראתי את הדוח.
++ arg|אנשים באו, וכתוצאה מכך נפתחו חנויות.|People came, and as a result, shops opened.|People came, and as a result, stores opened.
+~ Ms. Ortiz: The shops are a fair point.|החנויות הן נקודה הוגנת.
+Ms. Ortiz: A parking lot would help more people.|חניון יעזור ליותר אנשים.
+* reb|את מניחה שכולם נוהגים.|You're assuming that everyone drives.|You're assuming everyone drives. / You're assuming that everybody drives.
+* reb|גם אם זה היה נכון, חניונים לא שרים.|Even if that were true, parking lots don't sing.|Even if that was true, parking lots don't sing.
+Ms. Ortiz: Your last word?|מילה אחרונה?
+* arg|בסך הכול, כדאי לנו להשאיר אותה.|On balance, we should keep it.
+! שקט באולם. ואז, מאחורי המסך, מישהו מנגן צליל אחד.
+R: Ms. Ortiz said that the station cost too much. I said that might be true, but it was worth more. There are three reasons to keep it, and on balance, we should.|גברת אורטיז אמרה שהתחנה עולה יותר מדי. אמרתי שייתכן שזה נכון, אבל היא שווה יותר. יש שלוש סיבות להשאיר אותה, ובסך הכול, כדאי לנו.`},
+u6e:{t:'הקונצרט',c:'ניצחת בדיון. עכשיו הבמה שלך, לפני שהמוזיקה מתחילה.',b:`
+> אלף איש. זרקור אחד. הוא עליך.
+* open|ערב טוב, ותודה שהזמנתם אותי.|Good evening, and thank you for having me.|Good evening and thank you for inviting me.
+* open|הרימו יד אם פספסתם פעם רכבת.|Raise your hand if you've ever missed a train.
+> כל האולם מרים יד. מישהו צוחק.
++ open|עד סוף הערב תכירו אישה מיוחדת.|By the end of the evening, you'll know a special woman.|By the end of this evening, you'll know a special woman.
+~ Crowd: Who is she?|מי היא?
++ open|הגעתי לפה עם המזוודה הלא נכונה.|I came here with the wrong suitcase.|I arrived here with the wrong suitcase.
+~ Crowd: Tell us!|תספר לנו!
+> אתה מספר את כל הסיפור. אף אחד לא זז.
+* clos|אם תזכרו דבר אחד, תזכרו לשאול.|If you remember one thing, remember to ask.
+* clos|לסיום, אני רוצה להזמין את גרייס.|To wrap up, I'd like to invite Grace.|To wrap up, I want to invite Grace.
+> גרייס עולה לבמה. ויקטור מתיישב לידה. ארבע ידיים על פסנתר אחד.
+Grace: You know that I left the suitcase on purpose, right?|אתה יודע שהשארתי את המזוודה בכוונה, נכון?
+* stry|אז כל הזמן הזה חיכית לי?|So you were waiting for me all this time?|So all this time you were waiting for me?
+Grace: I was waiting for someone who asks questions.|חיכיתי למישהו ששואל שאלות.
+* clos|תודה רבה שהקשבתם.|Thank you so much for listening.|Thank you very much for listening.
+! התחנה נשארת. ובבית הקפה של רובי, ליד החלון, יש תמיד כיסא אחד פנוי.
+R: I came to this city with the wrong suitcase. I asked questions, I made friends, and I found Grace. We saved the station. And I told the whole story in English.|הגעתי לעיר הזאת עם המזוודה הלא נכונה. שאלתי שאלות, מצאתי חברים, ומצאתי את גרייס. הצלנו את התחנה. וסיפרתי את כל הסיפור באנגלית.`}
+};
+
+/* ---- content_trips.js ---- */
+/* The journey of a sentence: one idea that goes through five stations, and changes at each one (who, not, a question,
+   another time, another style). One journey for every unit. A station, one line:
+     label|tool|Hebrew|English, with *the part that changes*|why it is this one|wrong / wrong
+   Without wrong answers, they are taken from the other stations of the same journey.
+   In the first half the learner chooses the part, and in the second half he says all five aloud. */
+window.TRIPS={
+u0c:{t:'קפה',s:`
+אני|svo|אני שותה קפה.|*I drink* coffee.|מי, ואז הפועל. בלי שום מילה באמצע.|I am drink / Drink I
+איזה|adjn|אני שותה קפה חם.|I drink *hot coffee*.|התיאור בא לפני הדבר.|coffee hot / hot the coffee
+איך הוא|adjn|הקפה טוב.|The coffee *is good*.|כשאומרים איך משהו, צריך is.|good / good is
+אנחנו|svo|אנחנו אוהבים את הקפה הזה.|*We like* this coffee.|מי, ואז הפועל. עם we הפועל לא משתנה.|We are like / Like we
+איפה|svo|אני שותה קפה בבית.|I *drink coffee at home*.|קודם מה עושים ומה, והמקום בסוף.|at home drink coffee / coffee drink at home`},
+u1a:{t:'עייף',s:`
+אני|be1|אני עייף.|*I'm* tired.|תיאור צריך am. בעברית אין כאן מילה.|I / I have
+היא|be1|היא עייפה.|*She's* tired.|עם she אומרים is.|She / She are
+לא|beq|אני לא עייף.|*I'm not* tired.|not בא מיד אחרי am.|I don't / I no
+שאלה|beq|אתה עייף?|*Are you* tired?|בשאלה are קופץ להתחלה.|Do you / You
+למה|beq|למה אתה עייף?|Why *are you* tired?|מילת השאלה ראשונה, ואחריה are.|you are / do you`},
+u1b:{t:'לעבוד',s:`
+אני|ps|אני עובד מהבית.|*I work* from home.|הרגל: הפועל לבד, בלי am.|I'm work / I works
+היא|ps|היא עובדת מהבית.|*She works* from home.|עם she הפועל מקבל s.|She work / She is work
+אני לא|psn|אני לא עובד בשבת.|*I don't work* on Saturday.|פעולה, ולכן don't לפני הפועל.|I not work / I'm not work
+היא לא|psn|היא לא עובדת בשבת.|*She doesn't work* on Saturday.|ה־s עברה ל־doesn't, והפועל נשאר נקי.|She doesn't works / She don't work
+בדרך כלל|ps|אני בדרך כלל עובד עד חמש.|*I usually work* until five.|כמה פעמים? המילה באה לפני הפועל.|I work usually / I'm usually work`},
+u1c:{t:'לגור',s:`
+אני|ps|אני גר פה.|*I live* here.|נכון תמיד: הפועל לבד.|I'm live / I lives
+אתה?|doq|אתה גר פה?|*Do you live* here?|שואלים על פעולה, ולכן Do בהתחלה.|Are you live / You live
+היא?|doq|היא גרה פה?|*Does she live* here?|עם she אומרים Does, והפועל בלי s.|Do she live / Does she lives
+איפה|whq|איפה אתה גר?|*Where do you live*?|מילת שאלה, אחריה do, אחריו מי.|Where you live / Where are you live
+מי|whq|מי גר פה?|*Who lives* here?|שואלים מי עושה, ולכן בלי do.|Who does live / Who live`},
+u1d:{t:'בעיה',s:`
+יש|thr|יש בעיה.|*There's* a problem.|״יש״ במקום מסוים: There is.|It has / Is
+יש לי|hv|יש לי בעיה.|*I have* a problem.|״יש לי״: באנגלית אני מחזיק.|There's me / To me is
+אין|thr|אין בעיות.|*There aren't* any problems.|״אין״, ובעיות הן כמה: aren't.|There isn't / It isn't
+אין לי|hv|אין לי בעיה.|*I don't have* a problem.|״אין לי״ הוא ״אני לא מחזיק״.|There isn't me / I not have
+יש לך?|hv|יש לך בעיה?|*Do you have* a problem?|have הוא פועל, ולכן Do בהתחלה.|Is there you / You do have`},
+u1e:{t:'לעזור',s:`
+יכול|can|אני יכול לעזור.|*I can help*.|אחרי can הפועל נקי, בלי to.|I can to help / I'm can help
+לא יכולה|can|היא לא יכולה לעזור.|*She can't help*.|can't זהה לכולם, גם עם she.|She doesn't can help / She can't helps
+רשות|canr|אפשר לעזור לך?|*Can I help* you?|מבקשים רשות: Can I.|I can help / Do I can help
+בקשה|canr|אתה יכול לעזור לי?|*Can you help* me?|מבקשים שמישהו יעשה: Can you.|You can help / Do you can help
+בנימוס|canr|תוכל לעזור לי, בבקשה?|*Could you help* me, please?|Could יותר מנומס. הפועל אחריו נקי.|Could you to help / Do you could help`},
+u1f:{t:'מכונית',s:`
+אחת|art|אני צריך מכונית.|I need *a car*.|מכונית אחת, לא מסוימת: a.|car / the car
+הזאת|the|המכונית בחוץ.|*The car* is outside.|שנינו יודעים איזו מכונית: the.|A car / Car
+ישנה|art|זאת מכונית ישנה.|It's *an old car*.|old מתחיל בצליל של o, ולכן an.|a old car / old car
+בכלל|the|אני אוהב מכוניות.|I like *cars*.|מכוניות באופן כללי: בלי שום מילה.|the cars / a cars
+איפה הן|the|איפה המפתחות?|Where are *the keys*?|המפתחות שלנו, אלה ששנינו מכירים: the.|a keys / keys`},
+u2a:{t:'סרט',s:`
+כל שבוע|ps|אני רואה סרט כל שבוע.|*I watch* a movie every week.|חוזר כל שבוע: הפועל לבד.
+אתמול|pst|ראיתי סרט אתמול.|*I watched* a movie yesterday.|קרה ונגמר אתמול: הפועל בעבר.
+לא|pstq|לא ראיתי את הסוף.|*I didn't watch* the end.|didn't כבר אומר עבר, והפועל חוזר לבסיס.|I didn't watched / I not watched
+שאלה|pstq|ראית את הסרט אתמול?|*Did you watch* the movie yesterday?|Did בהתחלה, והפועל בבסיס.|Did you watched / Do you watched
+איך היה|pst|הסרט היה ארוך.|The movie *was* long.|תיאור בעבר: was.|were / did`},
+u2b:{t:'לבשל',s:`
+בדרך כלל|pcs|אני בדרך כלל מבשל בערב.|*I usually cook* in the evening.|בדרך כלל: הפועל לבד.
+עכשיו|pc|אני מבשל עכשיו.|*I'm cooking* now.|קורה ממש עכשיו: am ועוד ing.
+שאלה|pc|מה אתה מבשל?|What *are you cooking*?|שואלים על עכשיו: are קופץ לפני you.|you cooking / do you cooking
+אתמול|pst|בישלתי אתמול.|*I cooked* yesterday.|נגמר אתמול: הפועל בעבר.
+צריך|pcs|אני צריך מלח עכשיו.|*I need* salt now.|need הוא מצב, ולא פעולה. לכן בלי ing.|I'm needing / I needing`},
+u2c:{t:'להתקשר',s:`
+כל יום|ps|אני מתקשר לאמא כל יום.|*I call* my mom every day.|הרגל: הפועל לבד.
+עכשיו|pc|אני מתקשר לאמא עכשיו.|*I'm calling* my mom now.|קורה עכשיו: am ועוד ing.|I call / I called
+אתמול|pst|התקשרתי לאמא אתמול.|*I called* my mom yesterday.|קרה ונגמר.
+תוכנית|gt|אני מתכנן להתקשר לאמא הערב.|*I'm going to call* my mom tonight.|יש תוכנית מראש: going to.|I call / I called
+החלטה|wil|רעיון טוב. אתקשר אליה.|Good idea. *I'll call* her.|החלטת ברגע זה: will.|I call / I called`},
+u2d:{t:'דירה',s:`
+איך היא|adjn|הדירה הזאת גדולה.|This apartment is *big*.|רק תיאור, בלי השוואה.|bigger / the biggest
+יותר|cmp|הדירה הזאת יותר גדולה.|This apartment is *bigger*.|מילה קצרה מקבלת er.|more big / biggest
+ממה|cmp|היא יותר גדולה מהדירה שלי.|It's *bigger than* my apartment.|ה־״מ״ של ההשוואה היא than.|bigger from / more big than
+אותו דבר|cmp|היא גדולה כמו הדירה שלי.|It's *as big as* my apartment.|שוות: as משני הצדדים.|big like / as bigger as
+הכי|sup|היא הכי גדולה ברחוב.|It's *the biggest* on the street.|״הכי״: the ועוד est.|the most big / the bigger`},
+u2e:{t:'זמן',s:`
+יש קצת|qty|יש לי קצת זמן.|I have *some time*.|קצת, ובמשפט חיובי: some.|a time / any time
+אין|qty|אין לי זמן.|I don't have *any time*.|אחרי don't בא any.|some time / no time
+כמה|mm|כמה זמן יש לך?|*How much time* do you have?|זמן לא סופרים: much.|How many time / How time
+הרבה|mm|יש לי הרבה זמן.|I have *a lot of time*.|במשפט רגיל: a lot of.|many time / a lot time
+מספיק|mm|אין לנו מספיק זמן.|We don't have *enough time*.|enough בא לפני שם של דבר.|time enough / too time`},
+u2f:{t:'לשלם',s:`
+חייב|must|אתה חייב לשלם.|*You have to pay*.|חובה: have to.
+לא חייב|must|אתה לא חייב לשלם.|*You don't have to pay*.|אין חובה, אבל מותר.
+אסור|must|אסור לך לשלם במזומן.|*You mustn't pay* in cash.|אסור: mustn't.
+כדאי|shd|כדאי לך לשלם עכשיו.|*You should pay* now.|עצה: should.
+שאלה|shd|כדאי לי לשלם עכשיו?|*Should I pay* now?|בשאלה Should קופץ להתחלה.|Do I should pay / I should pay`},
+u3:{t:'העבודה',s:`
+תמיד|ps|אני עובד פה.|*I work* here.|עובדה על היום: הפועל לבד.
+מתי|past|עבדתי שם לפני שנתיים.|*I worked* there two years ago.|אמרת מתי, ולכן עבר פשוט.
+אף פעם|ever|אף פעם לא עבדתי עם ילדים.|*I've never worked* with children.|ניסיון בחיים, בלי לומר מתי: have.
+כבר שנתיים|dur|אני עובד פה כבר שנתיים.|*I've been working* here for two years.|התחיל בעבר ועדיין נמשך: have been ועוד ing.|I'm working / I work
+כמה זמן|dur|כמה זמן אתה עובד פה?|How long *have you been working* here?|שואלים על משהו שעדיין נמשך.|do you work / are you working`},
+u3b:{t:'הדוח',s:`
+הרגע|just|הרגע שלחתי את הדוח.|*I've just sent* the report.|קרה לפני רגע: just בין have לפועל.
+כבר|just|כבר שלחתי את הדוח.|*I've already sent* the report.|״כבר״ הוא already, באותו מקום.
+עוד לא|yet|עוד לא שלחתי את הדוח.|*I haven't sent* the report yet.|״עוד לא״: haven't, ו־yet בסוף.
+שאלה|yet|כבר שלחת את הדוח?|*Have you sent* the report yet?|Have בהתחלה, ו־yet בסוף.|Have you send / Do you have sent
+מתי|past|שלחתי את הדוח אתמול.|*I sent* the report yesterday.|אמרת מתי, ולכן עבר פשוט.`},
+u3c:{t:'קפה, פעם והיום',s:`
+פעם|usd|פעם שתיתי הרבה קפה.|*I used to drink* a lot of coffee.|הרגל של פעם, שכבר לא קיים.
+פעם לא|usd|פעם לא שתיתי קפה.|*I didn't use to drink* coffee.|did לוקח את העבר, ולכן use בלי d.|I didn't used to drink / I don't used to drink
+רגיל|beus|אני רגיל לשתות קפה בלי סוכר.|*I'm used to drinking* coffee without sugar.|״רגיל ל...״: am used to ועוד ing.|I used to drink / I'm used to drink
+מתרגל|beus|אני מתרגל לשתות פחות קפה.|*I'm getting used to drinking* less coffee.|עוד בדרך להתרגל: getting used to.|I used to drink / I'm getting used to drink
+פעם אחת|past|אתמול שתיתי חמש כוסות קפה.|*I drank* five cups of coffee yesterday.|קרה פעם אחת, ולא הרגל.`},
+u3d:{t:'אם',s:`
+אמיתי|if1|אם יהיה לי זמן, אבוא.|*If I have* time, I'll come.|זה יכול לקרות: אחרי if הווה, בלי will.|If I will have / If I had
+כש...|if1|אבוא כשאסיים.|I'll come *when I finish*.|גם אחרי when אין will.|when I will finish / when I finished
+דמיון|if2|אם היה לי זמן, הייתי בא.|*If I had* time, I'd come.|אין לך זמן. הדמיון מסומן בעבר.|If I have / If I would have
+במקומך|if2|במקומך הייתי בא.|*If I were you*, I'd come.|״במקומך״ הוא If I were you.|If I am you / If I would be you
+הלוואי|if2|הלוואי שהיה לי זמן.|*I wish I had* time.|אחרי I wish בא עבר.|I wish I have / I wish I would have`},
+u3e:{t:'לחכות',s:`
+אני|ps|אני רוצה לחכות.|*I want to wait*.|אתה רוצה, ואתה מחכה: want to.|I want wait / I want that I wait
+שהוא|wantto|אני רוצה שהוא יחכה.|*I want him to wait*.|want, אחריו מי, אחריו to ופועל.|I want that he waits / I want he to wait
+לבקש|wantto|ביקשתי ממנו לחכות.|*I asked him to wait*.|asked, אחריו מי, אחריו to ופועל.|I asked from him to wait / I asked him wait
+לתת|letmake|תן לו לחכות בפנים.|*Let him wait* inside.|אחרי let בא מי, ופועל נקי בלי to.|Let him to wait / Give him to wait
+לגרום|letmake|הוא גרם לי לחכות שעה.|*He made me wait* for an hour.|אחרי make בא מי, ופועל נקי בלי to.|He made me to wait / He did me wait`},
+u3f:{t:'החבילה',s:`
+מי עשה|pst|דנה שלחה את החבילה.|Dana *sent* the package.|חשוב מי עשה, ולכן משפט רגיל.|was sent / is sent
+מה קרה לה|pas|החבילה נשלחה אתמול.|The package *was sent* yesterday.|חשוב מה קרה לחבילה: was ועוד הצורה השלישית.|sent / was send
+מחר|pasm|החבילה תישלח מחר.|The package *will be sent* tomorrow.|אותו דבר בעתיד: will be.|will send / will sent
+כבר|pasm|החבילה כבר נשלחה.|The package *has already been sent*.|כבר קרה: has been, ו־already באמצע.|has already sent / already was send
+אפשר|pasm|אפשר לשלוח את החבילה היום.|The package *can be sent* today.|אחרי can שמים be.|can sent / can to be sent`},
+u3g:{t:'הספר',s:`
+הדבר ש...|rel|זה הספר שקניתי.|This is *the book that I bought*.|that מחבר. בלי it בסוף.|the book that I bought it / the book what I bought
+האדם ש...|rel|זאת האישה שכתבה אותו.|This is *the woman who wrote it*.|על אדם אומרים who.|the woman which wrote it / the woman wrote it
+כי|conn|קניתי אותו כי הוא היה זול.|I bought it *because it was cheap*.|because אומר למה.|so it was cheap / because of it was cheap
+אז|conn|הוא היה זול, אז קניתי אותו.|It was cheap, *so I bought it*.|so אומר מה יצא מזה.|because I bought it / although I bought it
+למרות|conn|למרות שהוא ארוך, סיימתי אותו.|*Although it's long*, I finished it.|״למרות ש״ הוא although.|But it's long / Because it's long`},
+u4a:{t:'היה צריך',s:`
+צריך היה|shh|הייתי צריך להתקשר.|*I should have called*.|לא עשית, וחבל: should have.
+לא היה צריך|shh|לא הייתי צריך להתקשר.|*I shouldn't have called*.|עשית, וחבל: shouldn't have.
+יכולתי|shh|יכולתי להתקשר.|*I could have called*.|הייתה אפשרות, ולא השתמשת בה.
+אם|if3|אם הייתי יודע, הייתי מתקשר.|If I had known, *I would have called*.|עבר שלא קרה: would have.|I will have called / I would had called
+הלוואי|if3|הלוואי שהייתי מתקשר.|*I wish I had called*.|חרטה על העבר: I wish I had.|I wish I have called / I wish I would call`},
+u4b:{t:'מה קרה לו?',s:`
+בטוח|mh|הוא בטח שכח.|*He must have forgotten*.|כמעט בטוח: must have.
+לא יכול להיות|mh|לא יכול להיות שהוא שכח.|*He can't have forgotten*.|בטוח שלא: can't have.
+אולי|mgh|אולי הוא שכח.|*He might have forgotten*.|רק אפשרות: might have.
+אולי לא|mgh|אולי הוא לא שמע.|*He might not have heard*.|not בא אחרי might.|He might have not hear / He doesn't might have heard
+ידוע|pst|הוא שכח. הוא אמר לי.|*He forgot*. He told me.|זה ידוע, אז לא מנחשים: עבר פשוט.`},
+u4c:{t:'מה היא אמרה',s:`
+אמרה|rep|היא אמרה שהיא עייפה.|*She said she was* tired.|say לבד, בלי מי. הזמן זז אחורה.|She told she was / She said me she was
+אמרה לי|rep|היא אמרה לי שהיא עייפה.|*She told me she was* tired.|tell תמיד עם מי.|She said me she was / She told to me she was
+תבוא|rep|היא אמרה שהיא תבוא.|She said *she would come*.|will הופך ל־would.|she will came / she would came
+אם|repq|היא שאלה אם אני עייף.|She asked *if I was tired*.|שאלת כן או לא: if, וסדר רגיל.|if was I tired / am I tired
+איפה|repq|היא שאלה איפה אני גר.|She asked *where I lived*.|שאלה בתוך משפט: סדר רגיל, בלי do.|where did I live / where do I live`},
+u4d:{t:'לא מסכים',s:`
+ישר|psn|אני לא מסכים.|*I don't agree*.|agree הוא פועל, ולכן don't.|I'm not agree / I not agree
+רך|pol|אני לא בטוח שאני מסכים.|*I'm not sure I agree*.|״לא בטוח״ מרכך את ה״לא״.|I don't sure I agree / I'm not sure to agree
+קודם להבין|pol|אני מבין אותך, אבל זה יקר.|*I see your point, but* it's expensive.|קודם מכירים בנקודה, ואז but.|I see your point, because / I'm seeing your point, but
+להציע|pol|מה אם נחכה?|*What if we waited*?|במקום להתנגד, מציעים.|What if we to wait / What we wait
+לבקש|sft|אכפת לך לחכות?|*Would you mind waiting*?|אחרי mind בא ing.|Would you mind to wait / Do you mind wait`},
+u4e:{t:'הדוח, במייל',s:`
+פתיחה|eml|אני כותב בנוגע לדוח.|*I'm writing about* the report.|המשפט הראשון אומר למה אתה כותב.|I write you for / I'm writing on about
+קובץ|eml|מצורף הדוח.|*Please find attached* the report.|ביטוי שלם. לא משנים בו כלום.|Please find attach / Attached you find
+תזכורת|emf|אני רק חוזר לגבי הדוח.|*I'm just following up on* the report.|תזכורת עדינה, בלי להאשים.|I just follow after / I'm just returning on
+בקשה|emf|אעריך אם תוכל לשלוח את הדוח.|*I'd appreciate it if you could* send the report.|ה־it באמצע הוא חובה.|I'd appreciate if you / I will appreciate you to
+מועד|emf|אני צריך את הדוח עד יום שני.|I need the report *by Monday*.|תאריך אחרון הוא by.|until Monday / to Monday`},
+u4f:{t:'המכירות',s:`
+עלו|data|המכירות עלו.|Sales *rose*.|העבר של rise הוא rose.|raised / rised
+בכמה|data|המכירות עלו בעשרה אחוזים.|Sales rose *by ten percent*.|בכמה עלו? by.|in ten percent / with ten percent
+לכמה|data|המכירות ירדו ל־50.|Sales fell *to fifty*.|לאן הגיעו? to.|by fifty / in fifty
+יש עלייה|data|יש עלייה חדה במכירות.|There's *a sharp increase in* sales.|לפני שם של דבר: sharp, בלי ly.|a sharply increase in / a sharp increase of
+בשקף|sig|כמו שאתם רואים, המכירות עלו.|*As you can see*, sales rose.|ביטוי קבוע שמפנה לשקף.|How you can see / Like you see can`},
+u5a:{t:'אנחנו צריכים זמן',s:`
+רגיל|svo|אנחנו צריכים זמן.|*We need* time.|משפט רגיל, בלי הדגשה.|We are need / We needs
+זרקור|cleft|מה שאנחנו צריכים זה זמן.|*What we need is* time.|הזרקור על הדבר שצריך.|What we need it's / That we need is
+מי|cleft|דנה היא זאת שביקשה זמן.|*It was Dana who* asked for time.|הזרקור על מי שעשתה.|Was Dana that / It was Dana which
+באמת|cleft|אנחנו באמת צריכים זמן.|*We do need* time.|do לפני הפועל מחזק אותו.|We are need / We does need
+אף פעם|inv|אף פעם לא היה לנו פחות זמן.|*Never have we had* less time.|Never בהתחלה, ולכן הסדר מתהפך.|Never we have had / Never had have we`},
+u5b:{t:'יש טעות',s:`
+ישר|be1|המספר לא נכון.|The number *is wrong*.|משפט ישר, בלי ריכוך.|wrong / does wrong
+בזהירות|hedge|נראה שהמספר לא נכון.|*It seems that* the number is wrong.|משאירים מקום לטעות שלך.|It's seem that / It seems like is
+בעדינות|polite|המספר לא לגמרי מדויק.|The number *isn't entirely accurate*.|במקום ״לא נכון״: לא לגמרי מדויק.|isn't entire accurate / entirely isn't accurate
+נוטה|hedge|מספרים נוטים להשתנות.|Numbers *tend to change*.|בדרך כלל, לא תמיד.|tend changing / are tend to change
+להציע|polite|לא כדאי שנבדוק את המספר?|*Shouldn't we check* the number?|ביקורת שנשמעת כמו שאלה.|Don't we should check / Shouldn't we to check`},
+u5c:{t:'לדחות ולעזור',s:`
+בשיחה|phr|בוא נדחה את זה.|Let's *put it off*.|it נכנס באמצע.|put off it / put it away
+רשמי|frm|אנחנו צריכים לדחות את הפגישה.|We have to *postpone* the meeting.|המילה הרשמית ל־put off.|put away / late
+בשיחה|phr|אני אבדוק את זה.|I'll *look into it*.|look into לא נפרד. it בא אחריו.|look it into / look it
+רשמי|frm|נהיה אסירי תודה על תשובה.|*We would be grateful for* a reply.|בקשה רשמית.|We will grateful for / We would be thanks for
+בשיחה|phr|הזמן הולך ונגמר לנו.|We're *running out of time*.|run out of: משהו הולך ונגמר.|finishing the time / running from time`},
+u5d:{t:'מילים שהולכות יחד',s:`
+החלטה|col|צריך לקבל החלטה.|We need to *make a decision*.|החלטה הולכת עם make.|do a decision / get a decision
+סיכון|col|אני מוכן לקחת סיכון.|I'm ready to *take a risk*.|סיכון הולך עם take.|make a risk / do a risk
+מחקר|col|עשיתי קצת מחקר.|I *did some research*.|מחקר הולך עם do.|made some research / took some research
+מסכימים|idm|אנחנו באותו ראש.|We're *on the same page*.|ניב שלם. לא משנים בו מילה.|in the same page / on the same paper
+מחדש|idm|חזרנו לנקודת ההתחלה.|We're *back to square one*.|ניב שלם: חזרה למשבצת הראשונה.|back to place one / again in square one`},
+u5e:{t:'שאלה על המחיר',s:`
+לוודא|qa|אם הבנתי נכון, אתה שואל על המחיר.|*If I understand correctly*, you're asking about the price.|קודם מוודאים מה נשאל.|If I understand right you / If I'm understand correctly
+להכיר|brg|זה חשש מוצדק.|*That's a fair concern*.|מכירים בחשש לפני שעונים.|That's a justice concern / It's fair concern
+לגשר|brg|מה שאני יכול להגיד זה שהמחיר לא השתנה.|*What I can tell you is that* the price hasn't changed.|עוברים למה שאתה כן יכול להגיד.|What I can tell you it's / That I can tell you is
+לדחות|qa|אחזור אליך לגבי המחיר.|*I'll get back to you on* the price.|לא יודעים? מבטיחים לחזור.|I'll return you on / I'll get you back on
+לבדוק|qa|זה עונה על השאלה שלך?|*Does that answer* your question?|answer הוא פועל, ולכן Does.|Is that answer / Does that answers`},
+u6a:{t:'בית ספר',s:`
+תמונה|prs|דמיינו בית ספר בלי מבחנים.|*Imagine a school* without tests.|פותחים בתמונה. בלי to אחרי imagine.|Imagine to a school / Imagining a school
+מה אם|prs|מה אם כל ילד היה אוהב ללמוד?|*What if* every child loved learning?|שאלה שלא מחכה לתשובה.|What would / If what
+לא זה|prs|זה לא עניין של ציונים, זה עניין של סקרנות.|*It's not about* grades, it's about curiosity.|לא זה, אלא זה: שני חצאים.|It's not on / It doesn't about
+מקור|evd|לפי המחקר, זה עובד.|*According to the study*, it works.|אומרים מאיפה הנתון. בלי לוותר על to.|By the study / According the study
+מספר|evd|אחד מכל חמישה תלמידים מסכים.|*One in five students* agrees.|״אחד מכל חמישה״ הוא one in five.|One from five students / One of five student`},
+u6b:{t:'באמצע הסיפור',s:`
+הרקע|stry|נהגתי הביתה כשהטלפון צלצל.|*I was driving home* when the phone rang.|היית באמצע נסיעה: was ועוד ing.|I have driven home / I drive home
+עוד קודם|stry|הרכבת כבר יצאה כשהגעתי.|The train *had already left* when I arrived.|קרה לפני שהגעת: had.|has already left / already leaves
+הרגל|stry|כל ערב היינו הולכים לים.|Every evening *we would walk* to the beach.|הרגל בתוך סיפור: would.|we will walk / we have walked
+מתח|hook|אז הייתי שם, לבד.|*So there I was*, alone.|מכניסים את השומע לרגע עצמו.|So I there was / So there was I
+הגילוי|hook|התברר שהוא צדק.|*It turned out that* he was right.|מגלים את האמת.|It was turned that / It turned that`},
+u6c:{t:'לצחוק על זה',s:`
+הפוך|iron|נו, זה הלך מצוין.|*Well, that went well*.|אומרים הפוך, והטון עושה את הבדיחה.|Well, that gone well / Good, that goes good
+להקטין|iron|זאת לא הייתה השעה היפה שלי.|It wasn't *my finest hour*.|מקטינים משהו שהלך רע מאוד.|my beautiful hour / my most fine hour
+לרמוז|iron|בוא נגיד שזה היה ארוך.|*Let's just say* it was long.|רומזים, ולא מפרטים.|Let's say only that / Let just say
+לעקיצה|wit|אקח את זה כמחמאה.|*I'll take that as* a compliment.|לוקחים עקיצה והופכים אותה.|I'll take that for / I'll get that like
+ברצינות|wit|בלי בדיחות, זה חשוב.|*Jokes aside*, it's important.|חוזרים לרצינות.|Without joke / Jokes beside`},
+u6d:{t:'לנצח בוויכוח',s:`
+סיבות|arg|יש שלוש סיבות לזה.|*There are three reasons* for that.|מכריזים כמה, והשומע עוקב.|There is three reasons / Are three reasons
+להודות|arg|אמנם זה יקר, אבל זה עובד.|*Admittedly*, it's expensive, but it works.|מודים בנקודה חלשה, וממשיכים.|Although / Admitting
+תוצאה|arg|כתוצאה מכך, המחיר ירד.|*As a result*, the price fell.|סיבה ותוצאה. עם a באמצע.|As result / In a result
+להפריך|reb|ייתכן שזה נכון, אבל זה לא מספיק.|*That may be true, but* it's not enough.|קודם ״ייתכן״, ואז ״אבל״.|That maybe true, but / That can true, but
+ההנחה|reb|אתה מניח שכולם מסכימים.|*You're assuming that* everyone agrees.|מצביעים על מה שהוא לקח כמובן מאליו.|You assuming that / You're assume that`},
+u6e:{t:'על הבמה',s:`
+תודה|open|תודה שהזמנתם אותי.|*Thank you for having me*.|ביטוי קבוע לפתיחה.|Thank you that you had me / Thanks to have me
+הקהל|open|הרימו יד אם אתם עייפים.|*Raise your hand if* you're tired.|raise: להרים משהו.|Rise your hand if / Up your hand if
+הבטחה|open|עד סוף ההרצאה תדעו איך.|*By the end of this talk*, you'll know how.|״עד הסוף״ הוא by.|Until the end of this talk / In the end of this talk
+לסיום|clos|לסיום, תתחילו בקטן.|*To wrap up*, start small.|מסמנים שזה הסוף.|To close it / For wrap up
+מסר אחד|clos|אם תזכרו דבר אחד, תזכרו את זה.|*If you remember one thing*, remember this.|משאירים מסר אחד. בלי will אחרי if.|If you will remember one thing / If you remember in one thing`}
+};
+
 /* ---- content_map.js ---- */
 /* The world map: 7 worlds from absolute zero to professional. Every unit is something you want to say, and the grammar
    arrives as the tool for it. u = the unit id when the unit is built; href = a page of the app that teaches it (sounds, words); units without u or href are planned. m = the boss mission id when it is built. */
@@ -12854,8 +13766,8 @@ const accuracy=()=>{const r=P.recent.slice(-20);return r.length<5?0.75:r.reduce(
 const accPct=()=>P.answers?Math.round(100*P.correct/P.answers)+'%':'—';
 function rec(it,ok,o={}){const sb=starSnap();P.answers++;if(ok)P.correct++;P.recent.push(ok?1:0);if(P.recent.length>30)P.recent.shift();markDay();
  const tt=P.tools[it.t];
- if(ok&&tt){if(o.speed)tt.fast=(tt.fast||0)+1;else if(it.type==='tiles'||it.type==='htiles'||it.type==='wag')tt.build++;else if(['speak','trans','say','chain'].includes(it.type))tt.say++;else tt.rec++}
- if(!ok){P.err[it.t]=(P.err[it.t]||0)+1;P.err['type_'+it.type]=(P.err['type_'+it.type]||0)+1}
+ if(ok&&tt){if(o.quick)tt.fast=(tt.fast||0)+1;if(o.speed)tt.fast=(tt.fast||0)+1;else if(it.type==='tiles'||it.type==='htiles'||it.type==='wag')tt.build++;else if(['speak','trans','say','chain','flow'].includes(it.type))tt.say++;else tt.rec++}
+ rtNote(it,ok);if(!ok){P.err[it.t]=(P.err[it.t]||0)+1;P.err['type_'+it.type]=(P.err['type_'+it.type]||0)+1}
  it._prev=P.deck[it.key]?JSON.parse(JSON.stringify(P.deck[it.key])):null;
  deckUpdate(it.key,ok);gameAnswer(it,ok,sb);save()}
 function stars(id){const t=P.tools[id];if(!t)return 0;if(id==='v3')return (t.rec>=20?1:0)+(t.fast>=15?1:0);return (t.rec>=6?1:0)+(t.build>=6?1:0)+(t.say>=6?1:0)+(t.fast>=8?1:0)+(t.indep?1:0)}
@@ -13083,7 +13995,7 @@ const PHR=[
 ['go home tonight','ציווי בסוף נאום: פועל בבסיס, בלי you. קריאה לפעולה שהקהל לוקח איתו הביתה.'],
 ['try it for','ציווי: Try it for one week = נסו את זה שבוע. פועל בבסיס בהתחלה, בלי you: קריאה לפעולה.']
 ].map(([p,h])=>({p:p.split(' ').map(x=>new Set(x.split('|'))),h}));
-function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'")),Lc=L.map(x=>x.replace(/[:;"]+$/,''));const out=[],seen=new Set();let perf=false;
+function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'")),Lc=L.map(x=>x.replace(/[:;"]+$/,''));const out=[],seen=new Set();let perf=false;/* CM: the words that a comma follows */const CM=new Set();String(s).split(/\s+/).filter(x=>x.replace(/[.,!?]/g,'')).forEach((x,k)=>{if(/,$/.test(x))CM.add(k)});const cut=(a,b)=>{for(let k=a;k<b;k++)if(CM.has(k))return true;return false};
  const add=(k,t)=>{const kk=k.toLowerCase();if(!seen.has(kk)){seen.add(kk);out.push([k,t])}};
  const ahead=i=>{for(let j=i+1;j<Math.min(L.length,i+5);j++){if(isV3(L[j]))return true;if(!SKIP.has(L[j])&&!(isQ&&i<=1&&j<=i+3&&!BASEV.includes(L[j])&&!S3B[L[j]]&&!PS[L[j]]&&!/^(a|an|any|some|lunch|time)$/.test(L[j])))return false}return false};
  /* 's + V3: has (perfect) or is (passive)? */
@@ -13103,7 +14015,7 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   const PASJ=new Set(),PSKIP=new Set(['not','being','also','still','just','already','never','always','usually','often','sometimes','really','all','both']);
   const pasAhead=i=>{for(let j=i+1;j<Math.min(L.length,i+5);j++){const x=L[j];if(isV3(x)&&x!=='been'&&!ADJ.has(x)&&!/^(born|used|gone|cost)$/.test(x))return j;if(j>i+1&&/^(i|you|he|she|we|they)$/.test(x))return -1;if(PSKIP.has(x)||(isQ&&j<=i+3&&!BASEV.includes(x)&&!S3B[x]&&!PS[x]&&!/ing$/.test(x)))continue;return -1}return -1};
   /* if / wish + past = imagining; will / 'll in the sentence = a real future */
-  const IFI=L.findIndex((x,k)=>x==='if'&&!(/^(asked|ask|asks|wonder|wondered|wondering|check|sure|see|know|knew)$/.test(L[k-1]||'')&&!(L[k-2]==='me'&&L[k-3]==='let'))&&!(/^(me|you|him|her|us|them)$/.test(L[k-1]||'')&&/^(asked|ask)$/.test(L[k-2]||''))),WISHI=L.findIndex(x=>/^wish(es)?$/.test(x)),WOULDI=(()=>{const a=L.findIndex((x,k)=>x==='would'||x==="wouldn't"||(/^[a-z]+'d$/.test(x)&&(!isV3(L[k+1]||'')||['put','cut','hit','hurt','let','set','cost','quit','spread','shut','read'].includes(L[k+1]))&&L[k+1]!=='better'));if(a>=0)return a;const IF0=L.indexOf('if');if(IF0<0)return -1;const b=L.findIndex((x,k)=>k>IF0+2&&/^(could|might)$/.test(x));return b>0&&L.slice(IF0+1,b).some(x=>(PS[x]&&!BASEV.includes(x))||x==='were'||x==="didn't")?b:-1})();
+  const IFI=L.findIndex((x,k)=>x==='if'&&!(/^(asked|ask|asks|wonder|wondered|wondering|check|sure|see|know|knew)$/.test(L[k-1]||'')&&!(L[k-2]==='me'&&L[k-3]==='let'))&&!(/^(me|you|him|her|us|them)$/.test(L[k-1]||'')&&/^(asked|ask)$/.test(L[k-2]||''))),WISHI=L.findIndex(x=>/^wish(es)?$/.test(x)),WOULDI=(()=>{const a=L.findIndex((x,k)=>x==='would'||x==="wouldn't"||(/^[a-z]+'d$/.test(x)&&(!isV3(L[k+1]||'')||['put','cut','hit','hurt','let','set','cost','quit','spread','shut','read','come','become','run'].includes(L[k+1]))&&L[k+1]!=='better'));if(a>=0)return a;const IF0=L.indexOf('if');if(IF0<0)return -1;const b=L.findIndex((x,k)=>k>IF0+2&&/^(could|might)$/.test(x));return b>0&&L.slice(IF0+1,b).some(x=>(PS[x]&&!BASEV.includes(x))||x==='were'||x==="didn't")?b:-1})();
   const UNREAL=(IFI>=0&&WOULDI>=0)||WISHI>=0;
   const IF3V=(()=>{const k=L.findIndex((x,k)=>IFI>=0&&k>IFI&&(x==='had'||x==="hadn't"||/^[a-z]+'d$/.test(x))&&isV3(L[k+1]||''));return k>=0?k+1:-1})();
   const unrealZone=i=>UNREAL&&!(IF3V>=0&&i>IF3V&&(WOULDI<IFI||i<WOULDI))&&((IFI>=0&&i>IFI&&(WOULDI<IFI||i<WOULDI))||(WISHI>=0&&i>WISHI));
@@ -13220,7 +14132,7 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
    if(ve||(L[k]==='have'&&(isV3(L[k+1]||'')||(/ly$/.test(L[k+1]||'')&&isV3(L[k+2]||''))))){const m=ve?w.replace(/'ve$/,''):MODC[w]?'would':w==="can't"||w==='cannot'?'can':w==="won't"?'will':w.replace(/n't$/,'');const isNeg=neg||/n't$/.test(w)||w==='cannot';
     const T={should:isNeg?'״לא הייתי צריך…״: עשיתי, וחבל.':'״הייתי צריך…״, ולא עשיתי: חרטה או ביקורת על העבר.',could:isNeg?'לא ייתכן ש…: בטוח שלא קרה.':'הייתה אפשרות, ולא קרתה. או: ״אולי קרה״.',would:isNeg?'״לא הייתי…״, בדמיון על העבר.':'״הייתי…״, בדמיון על העבר (אחרי If + had + V3).',must:'״בטח…״: מסקנה בטוחה על העבר, לפי סימנים.',can:'לא ייתכן ש…: בטוח שלא קרה.',might:isNeg?'״אולי לא…״, על העבר.':'״אולי…״, על העבר.',may:isNeg?'״אולי לא…״, על העבר.':'״ייתכן ש…״, על העבר.'}[m]||'מודאל + have + צורה שלישית: על העבר.';
     const key=ve?W:raw.slice(i,k+1).join(' ');add(key,(ve?W.replace(/'ve$/i,' have')+'. ':'')+key.replace(/'ve$/i,' have')+' + צורה שלישית: '+T+' have לא משתנה, גם עם he או she.');if(!ve)i=k;perf=true;continue}}
-  if(((w==='had'||w==="hadn't")||(/^[a-z]+'d$/.test(w)&&L[i+1]!=='better'&&!(['put','cut','hit','hurt','let','set','cost','quit','spread','shut','read'].includes(L[i+1])&&!(IFI>=0&&i>IFI)&&WISHI<0)))&&ahead(i)){const ifc=(IFI>=0&&i>IFI)||(WISHI>=0&&i>WISHI)||L[i-1]==='only';add(W,(/'d$/.test(w)?'קיצור של '+W.replace(/['’]d$/i,'')+' had. ':'')+'had + צורה שלישית: '+(ifc?'דמיון על העבר (״אילו…״). בחלק השני would have + צורה שלישית.':'משהו שקרה עוד לפני רגע אחר בעבר.'));perf=true;continue}
+  if(((w==='had'||w==="hadn't")||(/^[a-z]+'d$/.test(w)&&L[i+1]!=='better'&&!(['put','cut','hit','hurt','let','set','cost','quit','spread','shut','read','come','become','run'].includes(L[i+1])&&!(IFI>=0&&i>IFI&&!cut(IFI,i))&&WISHI<0)))&&ahead(i)){const ifc=(IFI>=0&&i>IFI)||(WISHI>=0&&i>WISHI)||L[i-1]==='only';add(W,(/'d$/.test(w)?'קיצור של '+W.replace(/['’]d$/i,'')+' had. ':'')+'had + צורה שלישית: '+(ifc?'דמיון על העבר (״אילו…״). בחלק השני would have + צורה שלישית.':'משהו שקרה עוד לפני רגע אחר בעבר.'));perf=true;continue}
   if(REPV>=0&&REPV<i&&!unrealZone(i)&&!UNREAL&&!(IFI>=0&&IFI<REPV)&&L[i+1]!=='have'&&(/^(would|could|couldn't|wouldn't)$/.test(w)||(/^[a-z]+'d$/.test(w)&&!ahead(i)&&L[i+1]!=='better'))){add(W,(/could/.test(w)?'can':'will')+' שזז אחורה אחרי '+L[REPV]+': כך מוסרים מה שנאמר.'+(/^[a-z]+'d$/.test(w)?' (\'d = would)':'')+' אחריו הפועל בבסיס.');continue}
   if(w==='did'&&INDQ>=0&&i>INDQ&&!SUBJ.has(L[i+1]||'')){add(W,'did כאן הוא הפועל עצמו (עשה), בעבר. בשאלה עקיפה אין did של שאלה.');continue}
   if(w==='got'&&i>0&&/^(i've|you've|we've|they've|have|has|he's|she's|it's|haven't|hasn't)$/.test(L[i-1])&&!(i>1&&(MODALS[L[i-2]]||MODC[L[i-2]]))){add(W,L[i+1]==='to'?'have got to = have to: ״חייב״, בדיבור.':'have got = ״יש לי״, בדיבור (בעיקר באנגליה). got כאן הוא הצורה השלישית של get, אבל המשמעות היא בעלות, לא פעולה.');if(L[i+1]==='to')i++;continue}
@@ -13371,7 +14283,7 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   /* World 3: just, still, conditions, asking others, let / make / help, relative clauses, connectors */
   if(w==='just'){const nx=L[i+1]||'';add(W,PERF&&!isQ?'just: הרגע. נכנס בין have לבין הצורה השלישית.':PERF?'just: הרגע.':(PS[nx]&&!BASEV.includes(nx))?'just + עבר פשוט: הרגע (נפוץ בדיבור אמריקאי).':'just: רק, פשוט.');continue}
   if(w==='still'){add(W,/^(haven't|hasn't)$/.test(L[i+1]||'')?'still haven\'t: עדיין לא, ומתחיל להיות מאוחר. still בא לפני haven\'t.':'still: עדיין, משהו שנמשך. בא לפני הפועל הרגיל, ואחרי be.');continue}
-  if(w==='if'&&IFI===i&&L.slice(i+1,i+5).some((x,k)=>(x==='had'||x==="hadn't"||/^[a-z]+'d$/.test(x))&&isV3(L[i+2+k]||''))){add(W,'If + had + צורה שלישית: דמיון על העבר, שכבר לא ישתנה. בחלק השני would have + צורה שלישית.');continue}
+  if(w==='if'&&IFI===i&&L.slice(i+1,i+5).some((x,k)=>(x==='had'||x==="hadn't"||/^[a-z]+'d$/.test(x))&&isV3(L[i+2+k]||'')&&!cut(i,i+1+k))){add(W,'If + had + צורה שלישית: דמיון על העבר, שכבר לא ישתנה. בחלק השני would have + צורה שלישית.');continue}
   if(w==='if'){add(W,UNREAL?'If + עבר: דמיון, לא אמיתי עכשיו. בחלק השני would (\'d) + בסיס. אחרי if בלי would.':FUTW?'If + הווה: תנאי אמיתי. בחלק השני will (או ציווי). אחרי if בלי will, גם כשמדברים על העתיד.':'if: אם. אחרי if בא הווה, גם כשמדברים על העתיד.');continue}
   if(w==='unless'){add(W,'unless = if not: ״אלא אם כן״. אחריו הווה, בלי will ובלי not.');continue}
   if(w==='wish'||w==='wishes'){add(W,'wish: הלוואי. אחריו עבר (I wish I had…): משהו שלא קיים עכשיו. לתקווה אמיתית: hope.');continue}
@@ -13403,10 +14315,10 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
   if(BASEV.includes(w)&&L.slice(Math.max(0,i-3),i).some(x=>x==='did'||x==="didn't")){add(W,'הפועל כמו במילון. did כבר אומר ״עבר״, ולכן לא משנים גם את הפועל.');continue}
   if(STATEV[w]||(S3B[w]&&STATEV[S3B[w]])){const b=STATEV[w]?w:S3B[w];add(W,b+' ('+STATEV[b]+'): מצב, ולא פעולה שרואים. לכן הוא בא בלי ing, גם כשמדברים על עכשיו'+(b!==w?', ועם he, she, it מקבל s.':'.'));continue}
   if(w==='have'&&!ahead(i)){add(W,'״יש ל…״: מי שיש לו בא לפני have (I have, we have). עם he, she, it אומרים has.');continue}
-  if(BASEV.includes(w)&&/^(i|you|we|they)$/.test(L[i-1]||'')&&!DOQ){add(W,'הפועל של המשפט. עם I, you, we, they הוא נשאר בדיוק כמו במילון, בלי s.');continue}
-  if(BASEV.includes(w)&&i>0&&/[^s']s$/.test(L[i-1])&&!S3B[L[i-1]]&&!DOQ){add(W,'הפועל של המשפט. מי שעושה הוא יותר מאחד (כמו they), ולכן הפועל בלי s.');continue}
+  if(BASEV.includes(w)&&(/^(i|you|we|they)$/.test(L[i-1]||'')||(/^(always|usually|never|often|sometimes|rarely|also|really)$/.test(L[i-1]||'')&&/^(i|you|we|they)$/.test(L[i-2]||'')))&&!DOQ){add(W,'הפועל של המשפט. עם I, you, we, they הוא נשאר בדיוק כמו במילון, בלי s.');continue}
+  if(BASEV.includes(w)&&i>0&&/[^s']s$/.test(L[i-1])&&!['always','sometimes','perhaps','nowadays','besides','this','as','us','yes','plus'].includes(L[i-1])&&!S3B[L[i-1]]&&!DOQ){add(W,'הפועל של המשפט. מי שעושה הוא יותר מאחד (כמו they), ולכן הפועל בלי s.');continue}
   if(w==='left'&&L.slice(0,i).some(x=>/^(there|there's|no|any|much|many|nothing|some|little|few|anything)$/.test(x))){add(W,'left כאן: נשאר (There\'s no milk left = לא נשאר חלב).');continue}
-  if(!perf&&!DOQ&&PS[w]&&!['read','put','cut','let','hit','set','shut','cost','hurt'].includes(w)&&!['to','did',"didn't",'will','can','the','a','an','my','your','his','her','our','their'].includes(L[i-1]||'')){add(W,'העבר של '+PS[w]+' (״הצורה השנייה״). פועל חריג, ולכן בלי ed. מספר על משהו שקרה ונגמר.');continue}
+  if(!perf&&!DOQ&&PS[w]&&!['read','put','cut','let','hit','set','shut','cost','hurt'].includes(w)&&!['to','did',"didn't",'will','can','the','a','an','my','your','his','her','our','their'].includes(L[i-1]||'')){const b=PS[w],rg=[b+'ed',b+'d',b.slice(0,-1)+'ied',b+b.slice(-1)+'ed'].includes(w);add(W,rg?'פועל רגיל בעבר: מוסיפים לו ed. מספר על משהו שקרה ונגמר.':'העבר של '+b+' (״הצורה השנייה״). פועל חריג, ולכן בלי ed. מספר על משהו שקרה ונגמר.');continue}
   if(!perf&&/ed$/.test(w)&&w.length>4&&!PS[w]&&!ADJ.has(w)&&!NOTED.has(w)&&!['need','feed','speed'].includes(w)&&i>0&&!['to','the','a','so','very','really','felt','feel','am','is','are','was','were','get','got'].includes(L[i-1])){add(W,'פועל רגיל בעבר: מוסיפים לו ed. מספר על משהו שקרה ונגמר.');continue}
   if(w==='for'){const nx=L.slice(i+1,i+4).join(' ');if(L[i+1]!=='the'&&!/^(next|this|last|that|every)$/.test(L[i+1]||'')&&/\b(years?|hours?|minutes?|days?|weeks?|months?|ages|while|time|decades?)\b/.test(nx))add('for','משך: כמה זמן זה נמשך.');continue}
   if(w==='since'){add('since','נקודת ההתחלה (״מאז״). המשך מגיע עד עכשיו, ולכן have.');continue}
@@ -13470,7 +14382,7 @@ function distract(t,tk){const L=tk.map(w=>w.toLowerCase().replace(/[’]/g,"'"))
   else if(t==='pstq'){const j=L.findIndex(x=>x==='did'||x==="didn't");const b=j>=0?L.slice(j+1,j+4).find(x=>BASEV.includes(x)):null;const v=b&&V3.verbs.find(x=>x.b===b);if(v)ds.push(v.p.split(' / ')[0]);else if(b)ds.push(b+(b.endsWith('e')?'d':'ed'));else if(L.some(x=>/^(was|were|wasn't|weren't)$/.test(x)))ds.push('did')}
   else if(t==='pc'||t==='pcs'){const g=L.find(x=>/ing$/.test(x)&&x.length>4&&!NOTING.has(x));if(g&&/^(i'm|you're|we're|they're|he's|she's|it's|am|is|are)$/.test(L.find(x=>BEW.test(x))||''))ds.push(L.includes('are')||L.includes('is')?'do':'am');else{const s=L.find(x=>S3B[x]&&x!=='does');if(s)ds.push(ing(S3B[s]))}}
   ds.push(...((tl&&tl.dis)||['did']))}
- let out=ds.filter(d=>!L.includes(d.toLowerCase()));
+ let out=[...new Set(ds)].filter(d=>!L.includes(d.toLowerCase()));
  if(!out.length&&TM[t]&&TM[t].dis)out=TM[t].dis.filter(d=>!L.includes(d)).slice(0,1);
  return out}
 
@@ -13586,12 +14498,14 @@ const LK='fq:progress',MK='fq:mine',SK='fq:settings';
 const blankTools=()=>{const o={};T.forEach(t=>o[t.id]={rec:0,build:0,say:0,fast:0,indep:0});o.v3={rec:0,fast:0};return o};
 const blankScene=()=>({first:null,last:null,ft:0,lt:0}),blankMission=()=>({done:0,fb:null,t:0});
 const blank=()=>({v:SCHEMA,u:0,days:[],spoken:0,answers:0,correct:0,recent:[],tools:blankTools(),deck:{},scene:blankScene(),mission:blankMission(),read:{},err:{},rate:1,
- xp:0,ach:{},best:0,freeze:0,fz7:0,fzd:'',frozen:[],daily:null,week:null,place:null,stat:{sessions:0,speedBest:0,reviewClear:0,allQuests:0},
+ xp:0,ach:{},best:0,freeze:0,fz7:0,fzd:'',frozen:[],daily:null,week:null,place:null,stat:{sessions:0,speedBest:0,reviewClear:0,allQuests:0,flowBest:0},
  scenes:{},missions:{},cu:'',
  flu:[],recs:[],ladder:{},snd:{},lst:{},deb:0,
  les:{},mem:{},me:{},res:null,
  /* nd = the stations of the path that are not lessons, voc = words over time {b,d,u}, goal = stations a day */
- nd:{},voc:{},goal:2});
+ nd:{},voc:{},goal:2,
+ /* rt = the last answers of every tool, wk = sentences aloud and the time to start, week by week */
+ rt:{},wk:{}});
 function lsGet(k){try{const v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function fix(o){const b=blank();if(!o||typeof o!=='object'||Array.isArray(o))return b;for(const k in b){if(o[k]===undefined||o[k]===null&&b[k]!==null)o[k]=b[k]}
@@ -13600,8 +14514,8 @@ function fix(o){const b=blank();if(!o||typeof o!=='object'||Array.isArray(o))ret
  ['scenes','missions'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
  for(const k in o.scenes)o.scenes[k]=Object.assign(blankScene(),o.scenes[k]||{});for(const k in o.missions)o.missions[k]=Object.assign(blankMission(),o.missions[k]||{});
  if(typeof o.cu!=='string')o.cu='';
- ['flu','recs'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});['ladder','snd','lst','les','mem','me','nd','voc'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
- for(const k in o.voc){const m=o.voc[k];if(!m||typeof m!=='object'||!isFinite(m.d)){delete o.voc[k];continue}m.b=Math.max(0,+m.b||0)}o.goal=[1,2,4].includes(+o.goal)?+o.goal:2;
+ ['flu','recs'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});['ladder','snd','lst','les','mem','me','nd','voc','rt','wk'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
+ for(const k in o.voc){const m=o.voc[k];if(!m||typeof m!=='object'||!isFinite(m.d)){delete o.voc[k];continue}m.b=Math.max(0,+m.b||0)}for(const k in o.wk){const w=o.wk[k];if(!w||typeof w!=='object')delete o.wk[k];else ['s','l','c'].forEach(f=>{w[f]=+w[f]||0})}for(const k in o.rt)if(typeof o.rt[k]!=='string')delete o.rt[k];o.goal=[1,2,4].includes(+o.goal)?+o.goal:2;
  for(const k in o.mem){const m=o.mem[k];if(!m||typeof m!=='object'||!isFinite(m.d)){delete o.mem[k];continue}m.b=Math.max(0,+m.b||0)}for(const k in o.les){const l=o.les[k];if(!l||typeof l!=='object')delete o.les[k];else l.d=+l.d||0}
  if(o.res&&typeof o.res!=='object')o.res=null;o.deb=+o.deb||0;
  if(!Array.isArray(o.days))o.days=[];if(!Array.isArray(o.recent))o.recent=[];if(!Array.isArray(o.frozen))o.frozen=[];
@@ -13653,6 +14567,7 @@ function merge(a,b){a=migrate(a);b=migrate(b);const newer=a.u>=b.u?a:b,o=newer==
  for(const k in o.les){const x=o.les[k],y=n.les[k];n.les[k]=y?{d:(x.d||0)|(y.d||0),t:Math.max(x.t||0,y.t||0)}:x}
  for(const k in o.mem){const x=o.mem[k],y=n.mem[k];if(!y||(x.u||0)>(y.u||0))n.mem[k]=x}
  for(const k in o.me)if(!n.me[k])n.me[k]=o.me[k];
+ n.rt=Object.assign({},o.rt,n.rt);for(const k in o.wk)if(!n.wk[k]||o.wk[k].s>n.wk[k].s)n.wk[k]=o.wk[k];
  for(const k in o.voc){const x=o.voc[k],y=n.voc[k];if(!y||(x.u||0)>(y.u||0))n.voc[k]=x}for(const k in o.nd)n.nd[k]=Math.max(n.nd[k]||0,o.nd[k]||0);
  if(o.place&&(!n.place||(o.place.t||0)>(n.place.t||0)))n.place=o.place;
  delete n._mig;n.u=Math.max(a.u||0,b.u||0);n.v=SCHEMA;return n}
@@ -13785,10 +14700,13 @@ const QUESTS={
  mine:{t:'בנה משפט אחד ב״המשפט שלי״',n:1,v:d=>d.mine},
  trans:{t:'סיים סבב במכונת ההמרה',n:1,v:d=>d.sess.trans||0},
  sixty:{t:'דבר 60 שניות על נושא',n:1,v:d=>d.sess.sixty||0},
+ story:{t:'סיים פרק ב״מזוודה הכחולה״',n:1,v:d=>d.sess.story||0},
+ flow:{t:'סיים נסיעה ברכבת המהירה',n:1,v:d=>d.sess.flow||0},
+ trip:{t:'סיים מסע של משפט',n:1,v:d=>d.sess.trip||0},
  listen:{t:'האזן לשיחה וענה נכון',n:1,v:d=>d.sess.listen||0}
 };
 function pickQuests(day){const r=seeded('fq'+day);const pick=a=>a[Math.floor(r()*a.length)];
- const c=['lesson','lesson','lesson','talk','talk','pick','speed','mixed','shadow','trap5','tiles4','trans','listen'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
+ const c=['lesson','lesson','lesson','talk','talk','pick','speed','mixed','shadow','trap5','tiles4','trans','listen','flow','flow','trip'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
  return [pick(['correct15','correct15','correct25']),pick(['spoken5','spoken10','speak3']),pick(c)]}
 function blankDaily(d){return {d,correct:0,spoken:0,mine:0,sess:{},types:{},q:pickQuests(d),done:{},all:0,clear:0}}
 function rollDay(){const t=today();if(!P.daily||P.daily.d!==t)P.daily=blankDaily(t);
@@ -13804,7 +14722,7 @@ function streakTick(){const s=streak();if(s>(P.best||0))P.best=s;if(s>=7&&Math.f
 function gameAnswer(it,ok,before){rollDay();P.week.days.includes(today())||P.week.days.push(today());
  if(ok){P.daily.correct++;P.daily.types[it.type]=(P.daily.types[it.type]||0)+1;addXP(XP.answer)}
  streakTick();starDiff(before);questCheck();achCheck()}
-function addSpoken(){rollDay();markDay();P.spoken++;P.daily.spoken++;P.week.spoken++;P.week.days.includes(today())||P.week.days.push(today());addXP(XP.spoken);streakTick();questCheck();achCheck();save()}
+function addSpoken(){rollDay();markDay();P.spoken++;P.daily.spoken++;P.week.spoken++;weekNow().s++;P.week.days.includes(today())||P.week.days.push(today());addXP(XP.spoken);streakTick();questCheck();achCheck();save()}
 function gameSession(s){rollDay();P.stat.sessions++;const m=s.mode;P.daily.sess[m]=(P.daily.sess[m]||0)+1;
  if(m==='speed')P.stat.speedBest=Math.max(P.stat.speedBest||0,s.ok);
  if(m==='review'&&!dueKeys().length){P.daily.clear=1;P.stat.reviewClear++}
@@ -13846,6 +14764,11 @@ const ACH=[
  {id:'mine5',t:'המשפטים שלי',d:'5 משפטים שבנית ב״המשפט שלי״',ok:()=>MINE.filter(m=>m.en).length>=5,ic:'chat'},
  {id:'clear',t:'שולחן נקי',d:'סיימת את כל החזרה של יום אחד',ok:()=>(P.stat.reviewClear||0)>=1,ic:'check'},
  {id:'q3',t:'יום מלא',d:'כל שלוש המשימות של יום אחד',ok:()=>(P.stat.allQuests||0)>=1,ic:'target'},
+ {id:'ep1',t:'המזוודה הלא נכונה',d:'סיימת את הפרק הראשון בסיפור',ok:()=>Object.keys(P.nd).some(k=>k[0]==='y'&&k[1]===':'),ic:'map'},
+ {id:'ep12',t:'עמוק בתוך הסיפור',d:'12 פרקים של ״המזוודה הכחולה״',ok:()=>Object.keys(P.nd).filter(k=>k.startsWith('y:')).length>=12,ic:'map'},
+ {id:'epall',t:'הסיפור השלם',d:'כל הפרקים של ״המזוודה הכחולה״',ok:()=>EPIS().every(u=>P.nd['y:'+u.id]),ic:'trophy'},
+ {id:'kmh200',t:'רכבת מהירה',d:'200 קמ״ש ברכבת המהירה',ok:()=>(P.stat.flowBest||0)>=200,ic:'bolt'},
+ {id:'fast5',t:'יוצא מעצמו',d:'5 כלים שיוצאים לך מהר, בקול',ok:()=>T.filter(t=>((P.tools[t.id]||{}).fast||0)>=8).length>=5,ic:'bolt'},
  {id:'sixty',t:'דקה שלמה',d:'דיברת 60 שניות על נושא',ok:()=>(P.flu||[]).length>=1,ic:'mic'},
  {id:'sixty10',t:'עשר דקות',d:'עשר פעמים 60 שניות',ok:()=>(P.flu||[]).length>=10,ic:'mic'},
  {id:'rec1',t:'ההקלטה הראשונה',d:'ההקלטה החודשית הראשונה שלך',ok:()=>(P.recs||[]).length>=1,ic:'mic'},
@@ -13985,7 +14908,7 @@ const sceneTrack=(n,tr)=>`<div class="track">${horizonHTML(n)}<div class="train 
 const LOCO='<svg class="loco" viewBox="0 0 52 22" aria-hidden="true"><path d="M11 3h14v14H2c0-8 3-14 9-14z" fill="var(--amber)"/><path d="M29 3h19a2 2 0 0 1 2 2v12H29z" fill="var(--sky)"/><path d="M25 13h4v2h-4z" fill="var(--rail)"/><path d="M11 6h4v5H6c1-3 2.5-5 5-5zM18 6h4v5h-4z" fill="#14213d"/><path d="M32 6h6v5h-6zM41 6h6v5h-6z" fill="#fff"/><circle cx="8" cy="18.5" r="3" /><circle cx="20" cy="18.5" r="3"/><circle cx="34" cy="18.5" r="3"/><circle cx="45" cy="18.5" r="3"/></svg>';
 
 /* ---------- icons of the tools and games ---------- */
-const UIC={bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/>',blocks:'<rect x="3" y="13" width="8" height="8" rx="1.500"/><rect x="13" y="13" width="8" height="8" rx="1.500"/><rect x="8" y="3" width="8" height="8" rx="1.500"/>',scales:'<path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',flag:'<path d="M6 21V4M6 4h12l-3 4 3 4H6"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6M9 12h4"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.500l-2 5-5 2 2-5z"/>',swap:'<path d="M4 8h14l-4-4M20 16H6l4 4"/>',line:'<path d="M2 12h20"/><circle cx="7" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/><path d="M7 5v3M16 16v3"/>',chunk:'<path d="M3 8h8v8H3zM13 8h8v8h-8zM11 12h2"/>',ear:'<path d="M7 9a5 5 0 0 1 10 0c0 4-4 4-4 8a3 3 0 0 1-5 2"/><path d="M10 10a2 2 0 0 1 4 0"/>',write:'<path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/>',wave:'<path d="M3 12h2M7 8v8M11 4v16M15 8v8M19 10v4"/>',mask:'<path d="M4 5c5 2 11 2 16 0v7c0 5-4 8-8 8s-8-3-8-8z"/><path d="M8 11h2M14 11h2M9 15c2 1.5 4 1.5 6 0"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',talk:'<path d="M3 4h12v8H8l-5 4zM18 9h3v11l-4-3h-7v-2"/>',rec:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>',ladder:'<path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10"/>',words:'<path d="M4 6h16M4 12h10M4 18h13"/>',repeat:'<path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/>',flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>',forms:'<path d="M4 5h6v6H4zM14 5h6v6h-6zM9 14h6v6H9z"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',go:'<path d="M15 5l-7 7 7 7"/>'};
+const UIC={case:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/>',blocks:'<rect x="3" y="13" width="8" height="8" rx="1.500"/><rect x="13" y="13" width="8" height="8" rx="1.500"/><rect x="8" y="3" width="8" height="8" rx="1.500"/>',scales:'<path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',flag:'<path d="M6 21V4M6 4h12l-3 4 3 4H6"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6M9 12h4"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.500l-2 5-5 2 2-5z"/>',swap:'<path d="M4 8h14l-4-4M20 16H6l4 4"/>',line:'<path d="M2 12h20"/><circle cx="7" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/><path d="M7 5v3M16 16v3"/>',chunk:'<path d="M3 8h8v8H3zM13 8h8v8h-8zM11 12h2"/>',ear:'<path d="M7 9a5 5 0 0 1 10 0c0 4-4 4-4 8a3 3 0 0 1-5 2"/><path d="M10 10a2 2 0 0 1 4 0"/>',write:'<path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/>',wave:'<path d="M3 12h2M7 8v8M11 4v16M15 8v8M19 10v4"/>',mask:'<path d="M4 5c5 2 11 2 16 0v7c0 5-4 8-8 8s-8-3-8-8z"/><path d="M8 11h2M14 11h2M9 15c2 1.5 4 1.5 6 0"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',talk:'<path d="M3 4h12v8H8l-5 4zM18 9h3v11l-4-3h-7v-2"/>',rec:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>',ladder:'<path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10"/>',words:'<path d="M4 6h16M4 12h10M4 18h13"/>',repeat:'<path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/>',flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>',forms:'<path d="M4 5h6v6H4zM14 5h6v6h-6zM9 14h6v6H9z"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',go:'<path d="M15 5l-7 7 7 7"/>'};
 const uIcon=k=>SV+(UIC[k]||ACH_IC[k]||UIC.go)+'</svg>';
 /* a row that leads to another screen */
 const linkRow=(h,ic,t,d)=>`<a href="#${h}" class="lrow"><span class="lic">${uIcon(ic)}</span><span class="lt"><b>${t}</b><span class="mut small">${d}</span></span><span class="lgo">${uIcon('go')}</span></a>`;
@@ -14020,7 +14943,7 @@ function mk(key){const p=String(key).split(':'),ty=p[0];
  if((ty==='tiles'||ty==='speak'||ty==='shadow')&&TM[a]&&TM[a].examples[+b])return {type:ty,key,t:a,src:TM[a].examples[+b]};
  if(ty==='v3'&&V3.verbs[+a])return {type:ty,key,t:'v3',src:V3.verbs[+a]};
  if(ty==='mine'){const m=MINE.find(x=>x.id===a);if(m&&m.en)return {type:'speak',key,t:TM[m.tool]?m.tool:'other',src:{e:m.en,h:m.he,a:arr(m.alts),c:''}}}
- return mkX(key)}
+ const z=mkS(p,key);return z!==undefined?z:mkX(key)}
 /* tool: null (every unit), one tool id, or a Set of tool ids. */
 function pool(type,tool){const k=[];const ok=id=>!tool||(typeof tool==='string'?id===tool:tool.has(id));
  if(['time','chunk','dict','trans','real','word'].includes(type))return poolX(type,ok);
@@ -14081,17 +15004,17 @@ function renderSession(){clearTimer();earStop();document.querySelectorAll('.wpop
  const it=S.items[S.i];MICUSED=false;keepSession();view.style.paddingBottom='';
  const pct=Math.round(100*S.i/S.items.length);
  const body=MCQT.has(it.type)?mcqHTML(it):STEPH[it.type]?STEPH[it.type](it):it.type==='dict'?dictHTML(it):it.type==='trans'?transHTML(it):it.type==='tiles'||it.type==='htiles'?tilesHTML(it):it.type==='speak'?speakHTML(it):it.type==='shadow'?shadowHTML(it):'';
- const tag=it._re?'עוד ניסיון':it._m?'בדיקת זיכרון':it._old?'ממה שכבר למדת':'';
+ const own=S.mode==='story'&&it.st,tag=own?'':it._re?'עוד ניסיון':it._m?'בדיקת זיכרון':it._old?'ממה שכבר למדת':'';
  view.innerHTML=`<section class="play1"><div class="shead"><button class="x" data-act="quit" aria-label="יציאה">${uIcon('close')}</button><div class="srail" role="img" aria-label="${S.i+1} מתוך ${S.items.length}"><i style="width:${pct}%"></i><span style="position:absolute;bottom:0;inset-inline-start:${Math.max(9,Math.min(88,pct))}%;width:0;height:22px">${LOCO}</span></div><span id="combo" class="combo" aria-label="תשובות נכונות ברצף"></span></div>
  ${S.mode==='speed'?'<div style="margin-top:8px" class="bar"><i id="tm" class="timer" style="width:100%"></i></div>':''}
- ${tag||ASK[it.type]?`<div class="askh">${tag?`<span class="tagq">${tag}</span>`:''}<h1 class="ask">${ASK[it.type]||''}</h1></div>`:''}
- <div class="sess">${body}</div></section>`;
+ ${!own&&!it.trip&&(tag||ASK[it.type])?`<div class="askh">${tag?`<span class="tagq">${tag}</span>`:''}<h1 class="ask">${ASK[it.type]||''}</h1></div>`:''}
+ <div class="sess">${own&&it.x?storyCtx(it)+`<h2 class="sask">${SASK[it.type]}</h2>`:it.trip?tripRail(it):''}${body}</div></section>`;
  topBar();comboChip();if(it.type==='tiles'||it.type==='htiles')drawTiles(it);if(it.type==='wag')drawWag(it);if(it.type==='chain')drawChain(it,false);
  if((it.aud||it.type==='hear')&&TTSBAD&&!S.mute){muteNow();return}
  if(it.aud||it.type==='hear')setTimeout(()=>{if(S&&S.items[S.i]===it&&!it._done)say(it.src.e)},350);
- window.scrollTo(0,0);
+ window.scrollTo(0,0);if(own&&it.type!=='sopen')storyScroll();
  if(S.mode==='speed'&&['meaning','choose','trap','v3'].includes(it.type)){const t0=Date.now(),D=10000;TIMER=setInterval(()=>{const left=Math.max(0,D-(Date.now()-t0));const el=$('#tm');if(el)el.style.width=(100*left/D)+'%';if(left<=0){clearTimer();timeUp(it)}},100)}}
-function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=mcqQ(it)||mcqX(it);if(X){q=X.q;opts=X.opts;ans=X.ans}
+function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=it.type==='leg'?legQ(it):mcqQ(it)||mcqX(it);if(X){q=X.q;opts=X.opts;ans=X.ans}
  if(it.type==='meaning'){q=`<div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${enW(s.e)}</div></div>`;opts=s.o;ans=s.o[0]}
  if(it.type==='choose'){q=`<div class="q ltr">${esc(s.s).replace(/_+/,`<span class="blank">${'&nbsp;'.repeat(6)}</span>`)}</div>`;opts=s.o;ans=s.o[0]}
  if(it.type==='trap'){q=heQ(s.h);opts=s.o;ans=s.o[0]}
@@ -14099,12 +15022,12 @@ function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=mcqQ(it)||mc
  it._ans=ans;it._done=false;const L=opts.map(o=>Array.isArray(o)?o:[o,o]);const row=(X?X.row:it.type==='choose'||it.type==='v3')&&L.every(o=>String(o[1]).length<=10);
  const ltr=X?X.ltr:it.type!=='meaning';if(!it._ord)it._ord=shuffle(L.map(o=>o[0]));
  return q+`<div class="opts${row?' orow'+(L.some(o=>String(o[1]).length>7)?' osm':''):''}" id="opts">${it._ord.map(v=>{const l=(L.find(o=>o[0]===v)||[v,v])[1];return `<button data-act="opt" data-v="${esc(v)}" class="${ltr&&!(it.type==='choose'&&HEB.test(l))?'ltr':''}">${esc(l)}</button>`}).join('')}</div>${it.type==='hear'?'<button class="link" data-act="mute">לא יכול לשמוע עכשיו</button>':''}<div id="fb"></div>`}
-function finish(it,ok){S.combo=ok?(S.combo||0)+1:0;S.best=Math.max(S.best||0,S.combo);sfx(ok?'ok':'no',S.combo-1);buzz(ok?15:[40,40,40]);comboChip();rec(it,ok,{speed:S.mode==='speed'});guidedAnswer(it,ok);S.done++;S.log.push(ok?1:0);if(ok)S.ok++;else{S.wrong.push(it.key);if(!['speed','indep','check','gate'].includes(S.mode)&&!S.re.has(it.key)){S.re.add(it.key);const c=mk(it.key);if(c){c._re=true;if(it.type==='shadow')c.type='shadow';S.items.splice(Math.min(S.items.length,S.i+4),0,c)}}}}
+function finish(it,ok){S.combo=ok?(S.combo||0)+1:0;S.best=Math.max(S.best||0,S.combo);sfx(ok?'ok':'no',S.combo-1);buzz(ok?15:[40,40,40]);comboChip();{const quick=it.type==='flow'&&flowMark(it,ok);rec(it,ok,{speed:S.mode==='speed',quick})}guidedAnswer(it,ok);S.done++;S.log.push(ok?1:0);if(ok)S.ok++;else{S.wrong.push(it.key);if(!['speed','indep','check','gate','story','trip','flow'].includes(S.mode)&&!S.re.has(it.key)){S.re.add(it.key);const c=mk(it.key);if(c){c._re=true;if(it.type==='shadow')c.type='shadow';S.items.splice(Math.min(S.items.length,S.i+4),0,c)}}}}
 /* a wrong choice with a known reason: say why, and let the learner choose again */
 const RETRY=new Set(['gap','best','choose','trap','pick']);
 function tryHint(it,v){if(it._why&&it._why[v])return it._why[v];if(it.type==='pick')return 'יש כאן פעולה, או תיאור ומקום? זה קורה תמיד, עכשיו, או שכבר קרה?';return ''}
 function answerMCQ(btn){const it=S.items[S.i];if(it._done)return;clearTimer();const v=btn.dataset.v,ok=v===it._ans;
- if(S.mode==='lesson'&&!ok&&!it._try&&RETRY.has(it.type)){it._try=1;btn.disabled=true;btn.classList.add('no');sfx('no');buzz(40);S.combo=0;comboChip();$('#fb').innerHTML=`<div class="whyno" role="status"><b>לא זה. נסה שוב.</b>${tryHint(it,v)?`<p>${fmt(tryHint(it,v))}</p>`:''}</div>`;return}
+ if(['lesson','story','trip','boost'].includes(S.mode)&&!ok&&!it._try&&RETRY.has(it.type)){it._try=1;btn.disabled=true;btn.classList.add('no');sfx('no');buzz(40);S.combo=0;comboChip();$('#fb').innerHTML=`<div class="whyno" role="status"><b>לא זה. נסה שוב.</b>${tryHint(it,v)?`<p>${fmt(tryHint(it,v))}</p>`:''}</div>`;return}
  it._done=true;it._pick=v;document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok');else if(b===btn)b.classList.add('no')});
  finish(it,ok&&!it._try);putSheet(fbHTML(it,ok),fbEn(it));if(S.mode==='speed'&&ok)S._auto=setTimeout(next,1200)}
 function timeUp(it){if(it._done)return;it._done=true;document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok')});finish(it,false);putSheet(fbHTML(it,false,'נגמר הזמן. התשובה:'),fbEn(it))}
@@ -14117,7 +15040,7 @@ function fbHTML(it,ok,t){const s=it.src,en=fbEn(it),o={t,en};const why=it._why&&
  else if(it.type==='pick'){const c=s.c.split('…')[0].trim();o.short=ok?'':short1(s.y);o.full=pickFb(s)}
  else if(it.type==='gap'||it.type==='best'){o.he=it.type==='gap'?'':'';o.short=ok?'':why||'';o.full=`${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e)}${ok?'':`<h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}`}`}
  else if(it.type==='hear'){o.he=s.h;o.full=bdHTML(s.e)}
- else if(it.type==='pq'){o.short=s.y}
+ else if(it.type==='pq'||it.type==='leg'){o.short=s.y;if(it.type==='leg')o.full=bdHTML(s.e)}
  else if(it.type==='vh'||it.type==='ve'){o.he=s.h;o.sum='בתוך משפט';if(it.ex)o.full=`<div class="row" style="flex-wrap:nowrap">${playBtn(it.ex.e)}<div class="ltr" style="flex:1">${enW(it.ex.e)}</div></div><p class="heb0">${esc(it.ex.h)}</p>`}
  else if(it.type==='vs'){o.he=it.ex.h;o.short=ok?'':s.w+' = '+s.h}
  else if(it.type==='v3'){const f=V3.families.find(x=>x.id===s.f)||{};o.full=`<p><b>${esc(f.t||'')}</b>: ${fmt(f.d||'')}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}<p class="mut small">הצורה השלישית באה אחרי have: I've ${esc(s.pp)}…</p>`}
@@ -14155,18 +15078,19 @@ function summary(){clearTimer();view.style.paddingBottom='';if(GUIDED.has(S.mode
 const mmss=ms=>{const s=Math.max(1,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function guidedSummary(){if(!S._fin){S._r=finishGuided();gameSession(S);S._won=CEL.splice(0);S._xp=P.xp-(S.x0??P.xp);S._ms=Date.now()-(S.t0||Date.now());S._fin=1;sfx('end');buzz([30,60,30])}const r=S._r,t=S.tool&&TM[S.tool],u=S.uid&&UM[S.uid]||curUnit();const pct=S.done?Math.round(100*S.ok/S.done):100;
  const bad=(r.k==='check'||r.k==='gate')&&!r.pass,wr=new Set(S.wrong).size;
- const head={lesson:['השיעור הושלם!',t?LES[S.n][0]+': '+t.name:''],check:bad?['עוד לא, וזה בסדר',t?t.name:'']:['עברת את המבחן!',t?t.name:''],warm:['החימום הושלם!','מה שחזר היום נשמר חזק יותר'],talk:['סיימת לדבר!',P.daily.spoken+' משפטים בקול היום'],vocab:['8 מילים חדשות!',vocKnown()+' מילים כבר אצלך'],gate:bad?['עוד לא, וזה בסדר',u.title]:['היחידה הושלמה!',u.title]}[r.k]||['סיימת!',''];
+ const head={lesson:['השיעור הושלם!',t&&LES[S.n]?LES[S.n][0]+': '+t.name:''],check:bad?['עוד לא, וזה בסדר',t?t.name:'']:['עברת את המבחן!',t?t.name:''],warm:['החימום הושלם!','מה שחזר היום נשמר חזק יותר'],talk:['סיימת לדבר!',P.daily.spoken+' משפטים בקול היום'],story:['סוף הפרק!',S.mode==='story'?storyOf(S.uid).t:''],trip:['המסע הושלם!',S.mode==='trip'?tripOf(S.uid).t:''],flow:['הגעת לתחנה!','רכבת מהירה'],boost:['זה חזק יותר!',t?t.name:''],vocab:['8 מילים חדשות!',vocKnown()+' מילים כבר אצלך'],gate:bad?['עוד לא, וזה בסדר',u.title]:['היחידה הושלמה!',u.title]}[r.k]||['סיימת!',''];
  let b='';
  if(bad)b=`<p>צריך ${r.need} מתוך ${S.done}. השאלות מתחלפות בכל פעם, והטעויות יחזרו אליך בחימום.</p>`;
  else if(r.k==='check')b=`<p>${r.again?'עברת גם הפעם.':'מחר נבדוק שזה נשאר, בשלוש שאלות קצרות.'}</p>`;
  else if(r.k==='gate')b=`<p>${r.jump?'הכלים של היחידה סומנו כנלמדו, והם יחזרו אליך לבדיקות קצרות.':'כל הכלים של היחידה אצלך.'}</p>`;
  else if(r.k==='warm'&&r.mem.length)b=`<div class="card">${r.mem.map(m=>`<div class="memr"><span class="mk ${m.p?m.info.k:'miss'}">${m.p?m.info.t:'עוד קצת'}</span><span style="flex:1"><b>${fmt(TM[m.id].name)}</b><br><span class="mut small">${m.p?m.info.d:'יחזור מחר'}</span></span></div>`).join('')}</div>`;
+ else if(['story','trip','flow'].includes(r.k))b=storyNote(r);
  else if(wr)b=`<p class="mut">${wr===1?'טעות אחת תחזור':wr+' טעויות יחזרו'} אליך מחר, בחימום.</p>`;
  const won=arr(S._won),goal=goalNow(),nx=nextUp();
  const btn=bad?(r.k==='check'?`<button class="btn wide" data-act="lesson" data-tool="${S.tool}" data-n="2">לתרגל שוב את ״להבחין״</button><button class="btn2 wide" data-act="lesson" data-tool="${S.tool}" data-n="4">לנסות את המבחן שוב</button>`:`<button class="btn wide" data-act="gate" data-u="${u.id}">לנסות שוב</button>`)
   :`<button class="btn cta" ${nx.attr}><span><small>${esc(nx.s)}</small><b>${fmt(nx.t)}</b></span>${uIcon('go')}</button>`;
  const jump=r.k==='lesson'&&pct>=90&&S.n<3&&!passed(S.tool)?`<button class="btn2 wide" data-act="lesson" data-tool="${S.tool}" data-n="4">ידעת כמעט הכול. לדלג למבחן</button>`:'';
- view.innerHTML=`<section class="band fin"><div class="finic ${bad?'bad':''}">${uIcon(bad?'repeat':r.k==='gate'?'trophy':r.k==='vocab'?'words':'star')}</div><h1>${head[0]}</h1><p class="mut">${fmt(head[1])}</p>
+ view.innerHTML=`<section class="band fin"><div class="finic ${bad?'bad':''}">${uIcon(bad?'repeat':r.k==='gate'?'trophy':r.k==='vocab'?'words':r.k==='story'?'case':r.k==='flow'?'bolt':r.k==='trip'?'line':'star')}</div><h1>${head[0]}</h1><p class="mut">${fmt(head[1])}</p>
  <div class="fin3"><div><b>+${S._xp}</b><span>נקודות</span></div><div><b>${pct}%</b><span>דיוק</span></div><div><b>${mmss(S._ms)}</b><span>זמן</span></div></div>${b}
  <div class="goalr">${goalRing()}<span>${goal.n>=goal.of?'<b>היעד היומי הושלם!</b>':`<b>${goal.n} מתוך ${goal.of}</b> ביעד היומי`}</span></div>
  ${won.length?`<div class="won">${won.slice(0,2).map(o=>`<div class="memr"><span class="wi">${achIcon(o.k==='star'?'star':o.k==='freeze'?'snow':o.k==='quest'?'target':'trophy')}</span><b style="flex:1">${esc(o.t)}</b></div>`).join('')}</div>`:''}
@@ -14686,7 +15610,8 @@ function repMic(btn){const it=S.items[S.i];earStart(btn,h=>{if(!S||S.items[S.i]!
 function repDone(it,r){if(!it||it._done)return;it._done=true;earStop();addSpoken();S.ok++;S.done++;S.log.push(1);if(r===undefined){next();return}S.combo=(S.combo||0)+1;sfx('ok',S.combo-1);comboChip();putSheet(sheet(true,{t:r>=.9?'נשמע מצוין!':'יפה, זה ברור!'}))}
 /* the learner cannot speak, or cannot listen, right now: the rest of the round changes to building and choosing */
 function swapItems(map){if(!S)return;const L=S.items.slice(0,S.i);S.items.slice(S.i).forEach(x=>{const k=map(x);if(k===undefined)L.push(x);else if(k){const y=mk(k);if(y){if(x._re)y._re=true;if(x._m)y._m=x._m;L.push(y)}else L.push(x)}});S.items=L;renderSession()}
-function noTalkNow(){S.notalk=true;swapItems(x=>{const p=x.key.split(':');if(x.type==='say')return mk('best:'+p[1]+':'+p[2])?'best:'+p[1]+':'+p[2]:'tiles:'+p[1]+':'+p[2];if(x.type==='chain'||x.type==='rep'||x.type==='shadow')return null;return undefined})}
+function noTalkNow(){S.notalk=true;if(S.mode==='flow'){const k=[...new Set(S.items.slice(S.i).filter(x=>x.type==='flow').map(x=>x.key.split(':').slice(1,3).join(':')))];S.items=S.items.slice(0,S.i).concat(k.map(x=>mk('tiles:'+x)||mk('best:'+x)).filter(Boolean));S.quiet=true;renderSession();return}
+ swapItems(x=>{const p=x.key.split(':');if(p[0]==='st')return x.type!=='say'?undefined:['t','b'].map(m=>p.slice(0,3).join(':')+':'+m).find(k=>mk(k))||undefined;if(p[0]==='ts')return p.slice(0,3).join(':')+':t';if(x.type==='stell')return null;if(x.type==='say')return mk('best:'+p[1]+':'+p[2])?'best:'+p[1]+':'+p[2]:'tiles:'+p[1]+':'+p[2];if(x.type==='chain'||x.type==='rep'||x.type==='shadow')return null;return undefined})}
 function muteNow(){S.mute=true;swapItems(x=>{const p=x.key.split(':');if(x.type==='hear'){const b='best:'+p[1]+':'+p[2];return mk(b)?b:'tiles:'+p[1]+':'+p[2]}if(x.type==='htiles')return 'tiles:'+p[1]+':'+p[2];return undefined})}
 
 /* ---------- the answer sheet at the bottom ---------- */
@@ -14806,9 +15731,9 @@ function lessonKeys(id,n){const t=TM[id],u=UM[TU[id]],E=easyEx(id),WG=wagEx(id).
  /* the first of these that this tool has */
  const or=(...k)=>k.find(x=>x&&mk(x))||null;
  const out=n===0?['tip:'+id+':0',or(gp(A0[0]),ch[0]),ex('hear',A2[0],':1'),'tip:'+id+':1',or(gp(A0[1]),ch[1]),'match:'+id+':0',me[0],or(ex('best',A0[2]),tr[0]),ex('tiles',A1[0]),ch[0],or(ex('rep',A0[0]),ex('rep',A2[0]))]
-  :n===1?['tip:'+id+':2',or(gp(B0[0]),ch[1]),ex('tiles',B1[0]),tr[0],ex('wag',B2[0]),or(ex('hear',A0[1],':2'),ex('hear',A1[0],':1')),ch[1],ex('tiles',B1[1]),or(ex('best',B0[1]),me[1]),ex('htiles',A1[0]),'match:'+id+':1',ch[2],ex('tiles',B1[2])]
-  :n===2?['tip:'+id+':3','pq:'+id+':0:0',pk[0]||me[2],tr[1],or(gp(C0[0]),ch[3]),'pq:'+id+':1:1',pk[1]||ch[3],me[1],tr[2],ex('wag',C1[0]),ch[3],tr[3],me[2]]
-  :n===3?[ex('rep',B1[1]),ex('say',A1[0],':1'),ex('say',B1[0],':1'),cn[0],ex('say',D0[0],':2'),ex('say',D0[1],':2'),or(ex('htiles',B1[2]),ex('tiles',B1[2])),pk[2]||or(ex('best',B0[0]),me[1]),ex('say',D1[0],':3'),ex('say',D1[1],':3'),'me:'+id]
+  :n===1?['tip:'+id+':2',or(gp(B0[0]),ch[1]),ex('tiles',B1[0]),ex('say',B1[0],':1'),tr[0],ex('wag',B2[0]),or(ex('hear',A0[1],':2'),ex('hear',A1[0],':1')),ch[1],ex('tiles',B1[1]),or(ex('best',B0[1]),me[1]),ex('htiles',A1[0]),ex('say',B1[1],':1'),ex('tiles',B1[2])]
+  :n===2?['tip:'+id+':3','pq:'+id+':0:0',pk[0]||me[2],tr[1],or(gp(C0[0]),ch[3]),'pq:'+id+':1:1',pk[1]||ch[3],ex('say',B1[2],':2'),tr[2],ex('wag',C1[0]),ex('say',C1[0],':2'),ch[3],tr[3]||me[2]]
+  :n===3?[ex('rep',B1[1]),ex('say',A1[0],':2'),ex('say',B1[0],':2'),cn[0],ex('say',D0[0],':2'),ex('say',D0[1],':2'),or(ex('htiles',B1[2]),ex('tiles',B1[2])),pk[2]||or(ex('best',B0[0]),me[1]),ex('say',D1[0],':3'),ex('say',D1[1],':3'),'me:'+id]
   :(()=>{/* the test: sentences the lessons did not use come first, in a new order every time */
    const met=new Set([0,1,2,3].flatMap(k=>lessonKeys(id,k)).filter(k=>/^(choose|trap|meaning|pick):/.test(k)));const no=l=>pick(l.filter(k=>k&&!met.has(k)),99);
    const fresh=pick(idx.filter(i=>!used.has(i)),99).concat(pick(t.examples.map((e,i)=>i).filter(i=>!idx.includes(i)&&!t.examples[i].x),99),pick([...used],99)),len=i=>words(t.examples[i].e).length;
@@ -14838,16 +15763,18 @@ function lessonItems(id,n){let it=lessonKeys(id,n).map(mk);if(!HAS_TTS)it=it.map
 /* ---------- today ---------- */
 const memDue=()=>{const n=dayNum(today());return Object.keys(P.mem).filter(id=>TM[id]&&P.mem[id].d<=n).sort((a,b)=>P.mem[a].d-P.mem[b].d||P.mem[a].b-P.mem[b].b)};
 /* a short review: the memory checks that are due (three questions for a tool), mistakes, words, then something light */
-function warmItems(){const out=[],used=new Set();const add=(k,m)=>{if(!k||used.has(k))return false;const it=mk(k);if(!it)return false;used.add(k);if(m)it._m=m;out.push(it);return true};
+function warmItems(){const out=[],used=new Set(),tail=[];const add=(k,m)=>{if(!k||used.has(k))return false;const it=mk(k);if(!it)return false;used.add(k);if(m)it._m=m;out.push(it);return true};
  const one=(tys,id)=>{for(const ty of tys){const pl=pick(pool(ty,id).filter(k=>!RECENT.includes(k)&&!used.has(k)),1);if(pl.length)return pl[0]}return pool(tys[0],id)[0]};
  /* the longer a tool is remembered, the longer the sentences it is asked in */
  const far=id=>(P.mem[id]||{b:0}).b>=2;
  const sayOf=id=>{const k=pick(pool('speak',id).filter(k=>{const e=mk(k),n=words(e.src.e).length;return (far(id)?n>=6&&n<=15:n<=11)&&!RECENT.includes('say:'+k.slice(6)+':3')}),1)[0];return k?'say:'+k.slice(6)+':3':one(['tiles'],id)};
  memDue().slice(0,2).forEach(id=>{add(one(far(id)?['trap','choose']:['gap','choose','meaning'],id),id);add(one(far(id)?['tiles']:['best','tiles'],id),id);add(sayOf(id),id)});
- pick(nearDue().filter(k=>!/^v[hesm]:/.test(k)),5).forEach(k=>add(k));
- vocDue().slice(0,6).forEach(w=>add(wordQ(w)));
+ pick(nearDue().filter(k=>!/^v[hesm]:/.test(k)),4).forEach(k=>add(k));
+ vocDue().slice(0,5).forEach(w=>add(wordQ(w)));
  const L=nearTools();let g=0;while(out.length<8&&L.length&&g++<40){const id=L[Math.floor(Math.random()*L.length)];add(one([['gap','meaning'],['best','choose'],['tiles','wag'],['pick','chunk']][g%4],id))}
- return spread(out)}
+ /* and at the end, whole sentences aloud: from what was said least */
+ const sd=id=>(P.tools[id]||{}).say||0;nearTools().filter(id=>!memDue().slice(0,2).includes(id)).sort((a,b)=>sd(a)-sd(b)+Math.random()*6-3).slice(0,3).forEach(id=>tail.push(sayOf(id)));
+ return spread(out).concat(tail.filter(k=>k&&!used.has(k)).map(mk).filter(Boolean))}
 /* speaking: choose the structure, change it, and say whole sentences. From the path: the tools of that unit first. */
 function talkItems(uid){const L=nearTools();if(!L.length)return [];const LS=new Set(L),lim=Math.max(...L.map(id=>uIdx(TU[id])));const own=uid&&UM[uid]?UM[uid].tools.map(t=>t.id).filter(x=>LS.has(x)):[];const rcnt=own.length?own:L.slice().sort((a,b)=>(lesOf(b).t||0)-(lesOf(a).t||0)).slice(0,3);
  const from=(ty,n)=>{const a=pick(pool(ty,new Set(rcnt)).filter(k=>!RECENT.includes(k)),n),b=pick(pool(ty,LS).filter(k=>!a.includes(k)),n);const o=[];for(let i=0;i<n;i++){const x=(i%2?b:a).shift()||a.shift()||b.shift();if(x)o.push(x)}return o};
@@ -14870,13 +15797,17 @@ function startGuided(mode,tool,n,uid){let items,title;
  else if(mode==='talk'){items=talkItems(uid);title='לדבר'}
  else if(mode==='vocab'){items=wordItems(uid,n);title='מילים חדשות'}
  else if(mode==='gate'){items=gateItems(UM[uid]);title=UM[uid].title}
+ else if(mode==='story'){items=storyItems(uid);title='המזוודה הכחולה'}
+ else if(mode==='trip'){uid=uid||tripFree();items=tripItems(uid);title='מסע של משפט'}
+ else if(mode==='flow'){items=flowItems(tool);title='רכבת מהירה'}
+ else if(mode==='boost'){items=boostItems(tool);title='לחזק: '+TM[tool].name}
  else{items=lessonItems(tool,n);title=TM[tool].name;mode=n===4?'check':'lesson';uid=TU[tool];if(!P.read[tool])P.read[tool]=1}
  document.querySelectorAll('.cel').forEach(d=>{clearTimeout(d._t);d.remove()});CELON=false;
  if(!items.length){toast('אין עדיין מה לתרגל כאן. התחל בשיעור הראשון.');return}
- if(uid&&UM[uid]&&P.cu!==uid){P.cu=uid}
+ if(uid&&UM[uid]&&P.cu!==uid&&!['story','trip'].includes(mode)){P.cu=uid}/* an old episode does not move the path back */
  S={mode,tool:tool||null,n,uid:uid||null,title,items,i:0,ok:0,done:0,log:[],re:new Set(),wrong:[],mem:{},voc:{},combo:0,best:0,t0:Date.now(),x0:P.xp};items.forEach(it=>RECENT.push(it.key));while(RECENT.length>60)RECENT.shift();
  if(location.hash==='#session')renderSession();else location.hash='#session'}
-function keepSession(){if(!S||!GUIDED.has(S.mode))return;P.res={m:S.mode,tool:S.tool,n:S.n,uid:S.uid,title:S.title,i:S.i,ok:S.ok,done:S.done,log:S.log,wrong:S.wrong,mem:S.mem,voc:S.voc,re:[...S.re],it:S.items.map(x=>[x.key,x.type,x._m||'',x._re?1:0,x._old?1:0]),d:today()};save()}
+function keepSession(){if(!S||!GUIDED.has(S.mode)||S.mode==='flow')return;P.res={m:S.mode,tool:S.tool,n:S.n,uid:S.uid,title:S.title,i:S.i,ok:S.ok,done:S.done,log:S.log,wrong:S.wrong,mem:S.mem,voc:S.voc,re:[...S.re],it:S.items.map(x=>[x.key,x.type,x._m||'',x._re?1:0,x._old?1:0]),d:today()};save()}
 /* a session that was stopped can be continued for three days */
 function resumable(){const r=P.res;if(!r||typeof r!=='object'||!Array.isArray(r.it)||!(r.i>0)||r.i>=r.it.length||dayNum(today())-dayNum(r.d)>3)return null;return r}
 function resumeSession(){const r=resumable();if(!r)return false;const items=r.it.map(([k,ty,m,re,old])=>{const x=mk(k);if(!x)return null;if(ty==='shadow')x.type='shadow';if(m)x._m=m;if(re)x._re=true;if(old)x._old=true;return x});
@@ -14897,6 +15828,8 @@ function finishGuided(){const r={k:S.mode};P.res=null;const n=dayNum(today()),V=
   if(r.pass){if(!r.again)addXP(XP.check);if(!m||m.d<=n)memPass(S.tool,true)}else if(m&&m.d>n+1)m.d=n+1}
  if(S.mode==='warm'){r.mem=Object.keys(S.mem).map(id=>{const [ok,c]=S.mem[id],p=c>0&&ok>=Math.max(1,c-1),b0=P.mem[id]?P.mem[id].b:0;memPass(id,p);const b=P.mem[id]?P.mem[id].b:0;if(p&&b===4&&b0<4)celebrate({k:'level',t:'שליטה: '+TM[id].name,d:'זכרת את זה גם אחרי יותר משבועיים. זה כבר שלך.'});return {id,p,info:memInfo(id)}});planMark('warm')}
  if(S.mode==='talk'&&S.uid)P.nd['t:'+S.uid]=1;
+ {const k=S.mode==='story'?'y:'+S.uid:S.mode==='trip'?'j:'+S.uid:S.mode==='flow'&&S.tool?'f:'+S.tool:'';if(k){if(!P.nd[k])addXP(XP.lesson);P.nd[k]=(P.nd[k]||0)+1}}
+ if(S.mode==='flow')flowEnd();if(S.mode==='boost'){P.rt[S.tool]='';P.nd['b:'+S.tool]=dayNum(today());planMark('boost')}
  if(S.mode==='vocab'){const L=vocPart(S.uid,S.n),k='w:'+S.uid+':'+S.n;r.fresh=L.filter(w=>!P.voc[w]).length;L.forEach(w=>{if(!P.voc[w])vocPass(w,true);if(V[w]===0)P.voc[w].d=n+1});if(!P.nd[k])addXP(XP.lesson);P.nd[k]=1}
  else Object.keys(V).forEach(w=>{if(VOC[w]&&(P.voc[w]||S.mode!=='warm'))vocPass(w,!!V[w])});
  if(S.mode==='gate'){const u=UM[S.uid],need=Math.ceil(S.done*.8);r.need=need;r.pass=S.done>0&&S.ok>=need;r.jump=u.tools.some(t=>!passed(t.id));
@@ -14942,11 +15875,11 @@ function sayHTML(it){const s=it.src,W=words(s.e);it._done=false;const h=it.lv===
  <div id="fb"></div>${acts((canTalk()&&!S.nomic?micMain('saymic')+'<button class="ghost wide" data-act="sayrev">אמרתי בלי מיקרופון. הראה לי</button>':'<button class="btn wide" data-act="sayrev">אמרתי. הראה לי</button>')+noTalk())}`}
 /* with a microphone: the phone compares. When it is not sure, the learner decides. */
 function sayMic(btn){const it=S.items[S.i];earStart(btn,h=>{if(!S||S.items[S.i]!==it||it._done)return;MICUSED=true;const acc=[it.src.e].concat(arr(it.src.a)),r=Math.max(...h.map(x=>cover(x,acc)));
- if(r>=.85){it._done=true;addSpoken();finish(it,true);putSheet(sheet(true,{t:r===1?'מושלם. שמעתי כל מילה!':'נכון!',en:it.src.e,full:(it.src.n?`<p class="note">${fmt(it.src.n)}</p>`:'')+bdHTML(it.src.e)}),it.src.e)}else sayReveal(h[0])})}
+ if(r>=.85){it._done=true;addSpoken();finish(it,true);putSheet(sheet(true,{t:r===1?'מושלם. שמעתי כל מילה!':'נכון!',en:it.src.e,full:(it.src.n?`<p class="note">${fmt(it.src.n)}</p>`:'')+bdHTML(it.src.e)}),it.src.e);if(it.type==='flow')S._auto=setTimeout(next,1500)}else sayReveal(h[0])})}
 const selfBar=(a,b)=>`<div class="nextbar selfb"><p class="selfq"><b>יצא לך אותו דבר?</b></p><div class="grid2"><button class="btn" data-act="${a}" data-v="1">כן</button><button class="btn2" data-act="${a}" data-v="0">${b}</button></div></div>`;
-function sayReveal(heard){const it=S.items[S.i];if(!it||it._done)return;const s=it.src;earStop();addSpoken();
+function sayReveal(heard){const it=S.items[S.i];if(!it||it._done)return;const s=it.src;if(it.type==='flow'&&it._ms===undefined)it._ms=Date.now()-it._t0;earStop();addSpoken();
  putSheet(sheet(null,{t:'ככה אומרים את זה:',en:s.e,pre:heard?`<p class="mut small" style="margin:0 0 6px">שמעתי: <bdi dir="ltr">${esc(heard)}</bdi></p>`:'',full:`${arr(s.a).length?`<p class="mut small">גם נכון: <bdi dir="ltr">${arr(s.a).map(esc).join(' / ')}</bdi></p>`:''}${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e)}`,btn:selfBar('sayself','לא בדיוק')}),s.e)}
-function saySelf(v){const it=S.items[S.i];if(!it||it._done)return;it._done=true;finish(it,v);if(v)next();else{const s=it.src;putSheet(sheet(false,{t:'בסדר. זה יחזור עוד מעט.',en:s.e,short:'הקשב, ואמור את המשפט פעם אחת נכון.',full:`<h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}${bdHTML(s.e)}`}),s.e)}}
+function saySelf(v){const it=S.items[S.i];if(!it||it._done)return;it._done=true;finish(it,v);if(v)next();else{const s=it.src;putSheet(sheet(false,{t:S.items.slice(S.i+1).some(x=>x.key===it.key)?'בסדר. זה יחזור עוד מעט.':'בסדר. זה יחזור אליך מחר.',en:s.e,short:'הקשב, ואמור את המשפט פעם אחת נכון.',full:`<h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}${bdHTML(s.e)}`}),s.e)}}
 const keepSeen=q=>{const e=$(q);if(e&&e.scrollIntoView)e.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'})};
 /* the chain */
 function chainHTML(it){it._p=0;it._bad=0;it._done=false;return `<div id="chn"></div><div id="fb"></div>${acts('<button class="btn wide" data-act="chrev">אמרתי. הראה לי</button>'+noTalk())}`}
@@ -14962,12 +15895,166 @@ function chainSelf(v){const it=S.items[S.i];if(!it||it._done)return;if(!v)it._ba
 function pickFb(s){const c=s.c.split('…')[0].trim(),i=s.h.indexOf(c);const h=i<0?esc(s.h):esc(s.h.slice(0,i))+'<mark>'+esc(s.h.slice(i,i+c.length))+'</mark>'+esc(s.h.slice(i+c.length)),L=window.PICKL[s.o[0]];
  return `<p style="font-size:19px;margin-bottom:4px">${h}</p><p class="mut">${esc(L.n)} <bdi dir="ltr" class="en nb">(${esc(L.x)})</bdi></p><div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:20px;font-weight:700;color:var(--teal)">${esc(s.e)}</div></div><p style="margin-top:8px">${fmt(s.y)}</p>${foldBd(s.e,true)}`}
 
+/* ---- story.js ---- */
+/* ---------- practice that is a story, a journey and a race ----------
+   story  an episode of The Blue Suitcase (content_story.js): it moves on only when the learner speaks
+   trip   the journey of a sentence (content_trips.js): one idea at five stations; choose, then say all five
+   flow   the fast train: six sentences that were learned, twice. A quick answer speeds the train up, and the second
+          time is compared with the first one. Saying the same thing again, faster, is how speech becomes automatic.
+   boost  a short round on one tool that went badly lately. nextUp() offers it before the next station.
+   Keys: so, se, sr:<unit> the opening, the end and the retelling; sf:<unit>:<beat> a choice of what to say;
+   st:<unit>:<turn>:<b choose, t build, s1-s3 say with less and less help>; ty, ts:<unit>:<station> choose and say.
+   P.nd: y:<unit> an episode, j:<unit> a journey, f:<tool> a fast train, b:<tool> the day it was strengthened. P.rt = {tool: the last ten answers, 1 and 0}.
+   P.wk = {week: {s: sentences aloud, l: the sum of the times to start, c: how many}}. */
+['story','trip','flow','boost'].forEach(m=>GUIDED.add(m));
+['sopen','sfork','send','stell','fopen','flap'].forEach(x=>STEPT.add(x));
+MCQT.add('leg');RETRY.add('leg');
+
+/* ---------- the script ---------- */
+const STO={};
+function storyOf(u){if(STO[u]!==undefined)return STO[u];const s=(window.STORY||{})[u];if(!s)return STO[u]=null;
+ const turns=[],beats=[];let pre=[],fork=null,end='',tell=null;
+ const speech=x=>{const i=x.indexOf(':'),p=x.slice(i+1).split('|');return {w:x.slice(0,i).trim(),e:p[0].trim(),h:(p[1]||'').trim()}};
+ const turn=x=>{const p=x.slice(1).split('|').map(y=>y.trim());turns.push({t:p[0],h:p[1],e:p[2],a:(p[3]||'').split(' / ').map(y=>y.trim()).filter(Boolean),n:'',c:'',re:[]});return turns.length-1};
+ s.b.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>{const c=x[0];
+  if(c==='+'){const i=turn(x);if(fork)fork.f.push(i);else{fork={pre,f:[i]};beats.push(fork);pre=[]}return}
+  if(c==='~'){turns[turns.length-1].re.push(speech(x.slice(1)));return}
+  fork=null;
+  if(c==='*'){beats.push({pre,i:turn(x)});pre=[]}
+  else if(c==='>')pre.push({n:x.slice(1).trim()});
+  else if(c==='!')end=x.slice(1).trim();
+  else if(x.startsWith('R:')){const r=speech(x);tell={e:r.e,h:r.h}}
+  else pre.push(speech(x))});
+ return STO[u]={u,t:s.t,c:s.c,turns,beats,post:pre,end,tell}}
+const EPIS=()=>UNITS.filter(u=>storyOf(u.id));
+const epNo=u=>EPIS().findIndex(x=>x.id===u)+1;
+const TRI={};
+function tripOf(u){if(TRI[u]!==undefined)return TRI[u];const s=(window.TRIPS||{})[u];if(!s)return TRI[u]=null;
+ const L=s.s.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const p=x.split('|').map(y=>y.trim()),m=p[3];const i=m.indexOf('*'),j=m.lastIndexOf('*');
+  return {l:p[0],t:p[1],h:p[2],e:m.replace(/\*/g,''),p0:m.slice(0,i),m:m.slice(i+1,j),p1:m.slice(j+1),y:p[4],a:[],n:'',o:(p[5]||'').split(' / ').map(y=>y.trim()).filter(Boolean)}});
+ const who=x=>x.m.toLowerCase().match(/^[a-z]+/)[0];
+ L.forEach(x=>{if(!x.o.length)x.o=L.filter(y=>y!==x&&who(y)===who(x)&&y.m!==x.m).map(y=>y.m).slice(0,2)});
+ return TRI[u]={u,t:s.t,s:L}}
+
+/* ---------- the items ---------- */
+const SMODE={b:'best',t:'tiles',s1:'say',s2:'say',s3:'say'};
+function mkS(p,key){const ty=p[0],u=p[1];if(!/^(so|se|sr|sf|st|ty|ts|fo|fl)$/.test(ty))return undefined;const step=(type,o)=>Object.assign({type,key,t:'',src:{e:''}},o);
+ if(ty==='fo'||ty==='fl')return step(ty==='fo'?'fopen':'flap');
+ if(ty==='ty'||ty==='ts'){const T1=tripOf(u),x=T1&&T1.s[+p[2]];if(!x)return null;return Object.assign({type:ty==='ty'?'leg':p[3]==='t'?'tiles':'say',key,t:x.t,src:x,trip:u,leg:+p[2],lv:3})}
+ const s=storyOf(u);if(!s)return null;
+ if(ty==='so')return step('sopen',{st:u});if(ty==='se')return step('send',{st:u});if(ty==='sr')return s.tell?step('stell',{st:u,src:s.tell}):null;
+ if(ty==='sf'){const b=s.beats[+p[2]];return b&&b.f?step('sfork',{st:u,b}):null}
+ const x=s.turns[+p[2]],m=p[3];if(!x||!SMODE[m])return null;
+ const it={type:SMODE[m],key,t:x.t,src:x,st:u,x};
+ if(m==='b'){it.w=wagonsOf(x.e);it.o=variants(it.w,'st:'+u+':'+p[2]);if(!it.o||sentOf(it.w,-1)!==x.e||it.o.some(o=>x.a.some(y=>same(y,o[0]))))return null}
+ if(m==='t'){const n=words(x.e).length;if(n<3||n>11)return null}
+ if(m[0]==='s')it.lv=+m[1];return it}
+/* how a turn is answered: from choosing and building to saying it alone, and the second time everything is said */
+const SWAY=[['b','t','t','s1'],['b','t','s1','t'],['b','t','s1','t','s2'],['t','s2','b','t','s2']];
+function turnKey(u,i,n){const k=m=>'st:'+u+':'+i+':'+m;if(P.nd['y:'+u])return k('s3');const W=SWAY[Math.min(3,UM[u].world)],m=W[n%W.length];
+ return k([m,'t','s1'].find(y=>mk(k(y))))}
+function storyItems(u){const s=storyOf(u);if(!s)return [];let n=0;return ['so:'+u,...s.beats.map((b,i)=>b.f?'sf:'+u+':'+i:turnKey(u,b.i,n++)),'se:'+u,'sr:'+u].map(mk).filter(Boolean)}
+function forkPick(i){const it=S.items[S.i];if(!it||it.type!=='sfork')return;const u=it.st,k=m=>mk('st:'+u+':'+i+':'+m);const again=!!P.nd['y:'+u];sfx('tap');
+ S.items.splice(S.i+1,0,S.notalk?k('t')||k('b')||k('s1'):again?k('s3'):(UM[u].world>1&&k('s1'))||k('t')||k('s1'));next()}
+function tripItems(u){const x=tripOf(u);if(!x)return [];return x.s.map((_,i)=>'ty:'+u+':'+i).concat(x.s.map((_,i)=>'ts:'+u+':'+i)).map(mk).filter(Boolean)}
+/* the journeys of the units that were reached; the one that was least played first */
+function tripFree(){const L=UNITS.filter(u=>tripOf(u.id)&&u.tools.some(t=>exposed(t.id))&&uIdx(u.id)<=reach()).map(u=>u.id);return L.length?L.sort((a,b)=>(P.nd['j:'+a]||0)-(P.nd['j:'+b]||0)||Math.random()-.5)[0]:null}
+/* six sentences that were learned: two of the tool of this station, and the others from what is slow or shaky */
+const flowN=h=>2600+words(h).length*330;/* time to read the Hebrew and to start */
+function flowItems(tool){const L=nearTools().slice();if(tool&&TM[tool]&&!L.includes(tool))L.push(tool);if(!L.length)return [];
+ const can=id=>pick(easyEx(id).filter(x=>{const n=words(x.e.e).length;return n>=3&&n<=(UM[TU[id]].world>3?10:8)}).slice(0,18).map(x=>'say:'+id+':'+x.i+':3'),6).sort((a,b)=>RECENT.includes(a)-RECENT.includes(b));
+ const need=id=>(shaky(id)?3:0)+Math.max(0,8-((P.tools[id]||{}).fast||0))/4+Math.random()*2;const by=L.filter(id=>id!==tool).sort((a,b)=>need(b)-need(a));
+ const out=tool&&TM[tool]?can(tool).slice(0,2):[];for(let r=0;out.length<6&&r<6;r++)for(const id of by.concat(tool&&TM[tool]?[tool]:[])){const k=can(id).find(x=>!out.includes(x));if(k&&out.length<6)out.push(k)}
+ const lap=(a,n)=>a.map(k=>Object.assign(mk(k),{type:'flow',lap:n}));const A=shuffle(out.slice());let B=shuffle(out.slice());if(B.length>1&&B[0]===A[A.length-1])B=B.slice(1).concat(B[0]);
+ return [mk('fo'),...lap(A,1),mk('fl'),...lap(B,2)]}
+/* from an idea to a whole sentence, all on one tool */
+function boostItems(id){const n=Math.min(3,Math.max(0,lesCount(id)-1)),used=new Set();const one=(...tys)=>{for(const ty of tys){const k=pick(pool(ty,id).filter(x=>!used.has(x)&&!RECENT.includes(x)),1)[0]||pick(pool(ty,id).filter(x=>!used.has(x)),1)[0];if(k){used.add(k);return k}}return null};
+ const due=pick(Object.keys(P.deck).filter(k=>{const x=mk(k);return x&&x.t===id&&!STEPT.has(x.type)&&P.deck[k].b<2}),2);due.forEach(k=>used.add(k));const sy=l=>{const k=one('speak');return k?'say:'+k.slice(6)+':'+l:null};
+ return ['tip:'+id+':0',one('gap','choose'),one('best','choose'),one('tiles'),'tip:'+id+':'+(n||1),due[0]||one('trap','choose'),one('tiles','wag'),due[1]||one('choose','trap'),sy(1),sy(2)].filter(Boolean).map(mk).filter(Boolean)}
+
+/* ---------- what is shaky ---------- */
+const rtNote=(it,ok)=>{if(it._re||!TM[it.t])return;P.rt[it.t]=((P.rt[it.t]||'')+(ok?1:0)).slice(-10)};
+/* half of the last ten answers, or less: not bad luck, something is missing */
+const rtOf=id=>{const r=String(P.rt[id]||'').slice(-10);return r.length<8?1:[...r].filter(x=>x==='1').length/r.length};
+const shaky=id=>rtOf(id)<=.55&&(lesCount(id)>=2||passed(id));
+/* the tool to strengthen now: the weakest one among what was learned, and the open unit first; the same tool at most once in three days */
+function boostTool(){const n=dayNum(today()),L=nearTools().filter(id=>shaky(id)&&n-(P.nd['b:'+id]||0)>=3);if(!L.length)return null;const here=id=>curUnit().tools.some(t=>t.id===id)?0:1;return L.sort((a,b)=>here(a)-here(b)||rtOf(a)-rtOf(b))[0]}
+
+/* ---------- speed ---------- */
+/* said = after speaking (no microphone): the time of the sentence itself does not count */
+function flowLat(it,said){if(!it||it.type!=='flow'||it._lat!==undefined)return;const d=Date.now()-it._t0;if(said)it._ms=d;it._lat=Math.max(300,said?d-words(it.src.e).length*380:d)}
+const weekNow=()=>{const k=weekKey(new Date());return P.wk[k]=P.wk[k]||{s:0,l:0,c:0}};
+function flowMark(it,ok){flowLat(it);const q=ok&&it._lat<=flowN(it.src.h);S.kmh=Math.max(40,Math.min(300,(S.kmh||60)+(ok?q?20:8:-15)));S.top=Math.max(S.top||0,S.kmh);S.laps=S.laps||{1:0,2:0};S.laps[it.lap]+=it._ms||Date.now()-it._t0;
+ if(ok){const w=weekNow();w.l+=Math.min(it._lat,20000);w.c++}
+ const k=$('#kmh');if(k){k.textContent=S.kmh;const r=k.closest('.frail');r.style.setProperty('--v',flowV());r.classList.remove('fast','slow');void r.offsetWidth;r.classList.add(q?'fast':ok?'':'slow')}return q}
+const flowV=()=>Math.max(.35,3.4-(S.kmh||60)/100)+'s';
+
+/* ---------- drawing: the story ---------- */
+const hueOf=w=>({Ruby:12,Leo:205,Victor:265,'Mr. Bell':32,Nina:165,Grace:330,Kim:290,'Ms. Ortiz':190})[w]??(hashS(w)%360);
+const PITCH={Ruby:1.2,Leo:.8,Victor:.65,'Mr. Bell':.7,Nina:1.3,Grace:1.05,Kim:1.25,'Ms. Ortiz':1.1,Lawyer:1,Reporter:.9,Voice:.5};
+/* the people of the story speak one after the other, each in his own pitch */
+function sayLines2(L){if(SET.auto===false||!HAS_TTS||!L.length||(S&&S.mute))return;try{pickVoice();if(!VOICES.length&&TTSBAD)return;speechSynthesis.cancel();L.forEach(x=>{const u=utter(x.e,VOICE,false);u.pitch=PITCH[x.w]||1;speechSynthesis.speak(u)})}catch(e){}}
+const lineHTML=(x,he)=>x.n?`<p class="snar">${fmt(x.n)}</p>`:`<div class="sline" style="--h:${hueOf(x.w)}"><span class="sav" aria-hidden="true">${esc(x.w.replace(/^M[rs]+\. /,'')[0])}</span><div class="bubble them"><div class="swho"><b>${esc(x.w)}</b>${he?'':'<button data-act="strans" class="strb" aria-expanded="false">תרגום</button>'}${playBtn(x.e)}</div>${enW(x.e)}<p class="strh"${he?'':' hidden'}>${esc(x.h)}</p></div></div>`;
+const strans=b=>{const p=b.closest('.bubble').querySelector('.strh');p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden);b.textContent=p.hidden?'תרגום':'להסתיר'};
+/* like in a chat, what the learner has to do now is at the bottom of the screen; on a small one the older lines move up */
+function storyScroll(){const a=document.querySelector('.acts'),s=document.querySelector('.sess');if(!s)return;const L=[...s.children].filter(x=>!x.classList.contains('acts')&&x.id!=='fb'&&x.offsetHeight),z=L[L.length-1];if(!z)return;const d=z.getBoundingClientRect().bottom+12-(a?a.getBoundingClientRect().top+14:innerHeight);if(d>0)window.scrollTo(0,scrollY+d)}
+/* what was said since the last turn: the learner's sentence, the reaction to it, and what comes next */
+function storyCtx(it){const s=storyOf(it.st),pv=S.items.slice(0,S.i).reverse().find(x=>x.st&&x.type!=='sfork'),me=pv&&pv.x?pv.x:null,before=S.items[S.i-1]||{};let L;
+ if(it.type==='send')L=s.post;else{const b=it.b||s.beats.find(y=>y.i===s.turns.indexOf(it.x)||(y.f||[]).includes(s.turns.indexOf(it.x)));L=b.f&&it.type!=='sfork'?b.pre.filter(x=>x.w).slice(-1):b.pre}
+ const fresh=before.type==='sfork'?[]:(me?me.re:[]).concat(L).filter(x=>x.w);
+ if(fresh.length&&it.type!=='send')setTimeout(()=>{if(S&&S.items[S.i]===it&&!it._done)sayLines2(fresh)},350);
+ const he=UM[it.st].world<=1,old=before.type==='sfork';
+ /* two lines in a row of the same person are one bubble */
+ const A=[];(me&&!old?me.re:[]).concat(L).forEach(x=>{const z=A[A.length-1];if(z&&z.w&&z.w===x.w)A[A.length-1]={w:x.w,e:z.e+' '+x.e,h:z.h+' '+x.h};else A.push(x)});
+ return `<div class="stx">${me&&!old?`<div class="bubble me sme">${esc(me.e)}</div>`:''}${A.map(x=>lineHTML(x,he)).join('')}</div>`}
+const SASK={best:'מה נכון להגיד?',tiles:'בנה את התשובה שלך:',say:'ענה בקול:'};
+function sopenHTML(it){const s=storyOf(it.st),w=UM[it.st].world,n=epNo(it.st);return `<div class="sopen"><div class="scene sposter" data-w="${w}">${horizonHTML(w)}<svg class="case" viewBox="0 0 120 90" aria-hidden="true"><path d="M44 22v-8a8 8 0 0 1 8-8h16a8 8 0 0 1 8 8v8" fill="none" stroke="#0b1330" stroke-width="6"/><rect x="8" y="22" width="104" height="64" rx="10" fill="#3f83f0"/><path d="M8 46h104" stroke="#0b1330" stroke-width="4" opacity=".45"/><path d="M30 22v64M90 22v64" stroke="#a9cbff" stroke-width="5"/><rect x="50" y="40" width="20" height="14" rx="3" fill="var(--amber)"/></svg></div>
+ <p class="mut" style="margin:14px 0 0">המזוודה הכחולה · פרק ${n}</p><h1>${esc(s.t)}</h1><p class="srec">${s.c?`<b>בפרק הקודם:</b> ${fmt(s.c)}`:'סיפור אחד לאורך כל הדרך, ואתה הגיבור. הוא מתקדם רק כשאתה מדבר.'}</p></div>${acts('<button class="btn wide" data-act="next">להתחיל</button>')}`}
+function sforkHTML(it){const s=storyOf(it.st);return `${storyCtx(it)}<h2 class="sask">מה תגיד?</h2><div class="opts" id="forks">${it.b.f.map(i=>`<button data-act="sfork" data-i="${i}">${esc(s.turns[i].h)}</button>`).join('')}</div>`}
+function sendHTML(it){const s=storyOf(it.st);setTimeout(()=>{if(S&&S.items[S.i]===it)sfx('end')},250);return `${storyCtx(it)}<div class="scliff" data-w="${UM[it.st].world}"><p>${fmt(s.end)}</p></div>${acts(`<button class="btn wide" data-act="next">${s.tell?'המשך':'סיום הפרק'}</button>`)}`}
+const sents=s=>String(s).match(/[^.?!]+[.?!]+/g).map(x=>x.trim());
+function stellHTML(it){it._done=false;return `<h1 class="ask" style="margin:14px 0 8px">ספר את הפרק בקול</h1><p style="font-size:18px">שלושה משפטים או ארבעה, במילים שלך. כמו שהיית מספר לחבר. לא חייב לצאת מושלם.</p><details class="moreb"><summary>תזכורת בעברית</summary><p>${esc(it.src.h)}</p></details><div id="fb"></div>${acts('<button class="btn wide" data-act="tellrev">סיפרתי. להשוות לדוגמה</button><button class="ghost wide" data-act="next">לדלג</button>')}`}
+function tellRev(){const it=S.items[S.i];if(!it||it.type!=='stell'||it._done)return;it._done=true;addSpoken();putSheet(sheet(null,{t:'אפשר לספר את זה ככה:',pre:`<div class="tellx">${sents(it.src.e).map(x=>`<div class="row" style="flex-wrap:nowrap">${playBtn(x)}<div class="ltr" style="flex:1">${enW(x)}</div></div>`).join('')}</div>`,btn:'<div class="nextbar"><button class="btn wide" data-act="next">סיום הפרק</button></div>'}))}
+
+/* ---------- drawing: the journey and the fast train ---------- */
+const tripRail=it=>{const x=tripOf(it.trip),say2=it.type!=='leg';return `<div class="trail" role="img" aria-label="תחנה ${it.leg+1} מתוך ${x.s.length}">${x.s.map((_,i)=>`<i class="${i<it.leg?'on':i===it.leg?'now':''}"></i>`).join('')}</div><p class="trl"><b>${esc(x.s[it.leg].l)}</b><span class="mut">${say2?'עכשיו בקול':esc(x.t)}</span></p>`};
+function legQ(it){const s=it.src;it._why={};s.o.forEach(v=>it._why[v]=s.y);return {q:`<p class="q">${esc(s.h)}</p><div class="ltr tripq">${esc(s.p0)}<span class="blank">${'&nbsp;'.repeat(6)}</span>${esc(s.p1)}</div>`,opts:[s.m,...s.o],ans:s.m,ltr:true}}
+const frail=()=>{const w=S.items.slice(0,S.i+1).map(x=>UM[TU[x.t]]).filter(Boolean).pop();return `<div class="frail scene" data-w="${w?w.world:1}" style="--v:${flowV()}">${horizonHTML(w?w.world:1)}<div class="fkm"><b id="kmh">${S.kmh||60}</b> קמ״ש</div><div class="ftr">${LOCO}</div></div>`};
+function fopenHTML(){return `${frail()}<h1 class="ask" style="margin:18px 0 8px">רכבת מהירה</h1><p style="font-size:18px">שישה משפטים שכבר למדת. קרא בעברית, ותגיד מיד באנגלית. תשובה מהירה מאיצה את הרכבת.</p><p class="mut">אחר כך עושים את אותם משפטים שוב, ורואים כמה השתפרת.</p>${P.stat.flowBest?`<p><b>השיא שלך: ${P.stat.flowBest} קמ״ש</b></p>`:''}${acts('<button class="btn wide" data-act="next">יוצאים</button>')}`}
+function flapHTML(){return `${frail()}<h1 class="ask" style="margin:18px 0 8px">סיבוב 1: ${mmss((S.laps||{})[1]||0)}</h1><p style="font-size:18px">עכשיו אותם שישה משפטים, בסדר אחר. נסה להיות מהיר יותר.</p>${acts('<button class="btn wide" data-act="next">סיבוב 2</button>')}`}
+function flowHTML(it){it._done=false;it._lat=undefined;it._t0=Date.now();return `${frail()}<div class="q fq">${esc(it.src.h)}</div><div id="fb"></div>${acts((canTalk()&&!S.nomic?micMain('saymic')+'<button class="ghost wide" data-act="sayrev">אמרתי בלי מיקרופון</button>':'<button class="btn wide" data-act="sayrev">אמרתי. הראה לי</button>')+noTalk())}`}
+Object.assign(STEPH,{sopen:it=>sopenHTML(it),sfork:it=>sforkHTML(it),send:it=>sendHTML(it),stell:it=>stellHTML(it),fopen:()=>fopenHTML(),flap:()=>flapHTML(),flow:it=>flowHTML(it)});
+Object.assign(ASK,{sopen:'',sfork:'',send:'',stell:'',fopen:'',flap:'',flow:'',leg:''});
+
+/* ---------- the end of a round ---------- */
+function flowEnd(){if(S.quiet)return;const a=(S.laps||{})[1]||0,b=(S.laps||{})[2]||0,was=P.stat.flowBest||0;S._rec=(S.top||0)>was;P.stat.flowBest=Math.max(was,S.top||0);S._lap=[a,b]}
+/* the line under the title, for each kind of round */
+function storyNote(r){if(r.k==='story'){const L=EPIS(),i=L.findIndex(x=>x.id===S.uid),nx=L[i+1];return nx?`<p class="mut">הפרק הבא, ״${esc(storyOf(nx.id).t)}״, מחכה ביחידה ״${esc(nx.title)}״.</p>`:'<p>סיימת את הסיפור, והוא כולו באנגלית. כל הפרקים פתוחים לך לחזרה.</p>'}
+ if(r.k==='trip')return `<div class="card tripe">${tripOf(S.uid).s.map(x=>`<div class="row" style="flex-wrap:nowrap">${playBtn(x.e)}<div class="ltr" style="flex:1">${esc(x.p0)}<mark>${esc(x.m)}</mark>${esc(x.p1)}</div></div>`).join('')}</div><p class="mut">אותו רעיון, חמש צורות. עכשיו נסה להגיד את כולן ברצף, בלי לקרוא.</p>`;
+ if(r.k==='flow'&&S.quiet)return '<p class="mut">הפעם בנית בשקט. הרכבת המהירה מודדת רק דיבור, אז כשתוכל לדבר, שווה לחזור אליה.</p>';
+ if(r.k==='flow'){const [a,b]=S._lap||[0,0],d=a?Math.round(100*(a-b)/a):0;return `<div class="laps"><div><span>סיבוב 1</span><b>${mmss(a)}</b></div>${uIcon('go')}<div class="${b<a?'up':''}"><span>סיבוב 2</span><b>${mmss(b)}</b></div></div><p>${d>=5?`אותם משפטים, ${d}% מהר יותר. ככה משפט יוצא מעצמו.`:'עוד סיבוב מחר, והמשפטים האלה ייצאו לך מהר יותר.'}</p><p class="mut">מהירות שיא בנסיעה הזאת: ${S.top||60} קמ״ש${S._rec?'. שיא חדש!':''}</p>`}
+ return ''}
+
+/* ---------- the story screen: every episode ---------- */
+function vStory(){const L=EPIS(),lim=reach(),dn=L.filter(u=>P.nd['y:'+u.id]).length,nx=L.find(u=>!P.nd['y:'+u.id]&&uIdx(u.id)<=lim),lk=L.filter(u=>!P.nd['y:'+u.id]&&uIdx(u.id)>lim);
+ return `<section class="band"><h1>המזוודה הכחולה</h1><p class="mut">סיפור אחד לאורך כל הקורס, פרק בכל יחידה. ${dn} מתוך ${L.length} פרקים מאחוריך. בפעם השנייה עונים על הכול בקול, בלי עזרה.</p>
+ ${window.WORLDS.map(W=>{const E=L.filter(u=>u.world===W.n&&(uIdx(u.id)<=lim||P.nd['y:'+u.id]));return E.length?`<h2 class="sect">${esc(W.t)}</h2><div class="list" data-w="${W.n}">${E.map(u=>{const d=P.nd['y:'+u.id],s=storyOf(u.id);return `<button class="lrow eprow" data-act="story" data-u="${u.id}"><span class="lic epn${d?' on':''}">${epNo(u.id)}</span><span class="lt"><b>${esc(s.t)}</b><span class="mut small">${d?'לשמוע ולספר שוב':u===nx?'הפרק הבא שלך':esc(u.title)}</span></span><span class="lgo">${uIcon(d?'repeat':'go')}</span></button>`}).join('')}</div>`:''}).join('')}
+ ${lk.length?`<p class="mut" style="margin-top:18px">פרק ${epNo(lk[0].id)} נפתח ביחידה ״${esc(lk[0].title)}״${lk.length>1?`, ואחריו עוד ${lk.length-1}`:''}.</p>`:''}</section>`}
+
+/* ---------- how the speech itself changes: this week next to the first one ---------- */
+function talkCard(){const K=Object.keys(P.wk).sort(),w=P.wk[weekKey(new Date())]||{s:0,l:0,c:0},F=K.filter(k=>P.wk[k].c>=6),sec=x=>(x.l/x.c/1000).toFixed(1),a=F[0]&&P.wk[F[0]],b=F.length&&P.wk[F[F.length-1]],fast=T.filter(t=>((P.tools[t.id]||{}).fast||0)>=8).length;
+ return `<div class="card talkc"><h3>הדיבור שלך</h3><div class="memr"><span style="flex:1">משפטים בקול השבוע</span><b>${w.s}</b></div>
+ <div class="memr"><span style="flex:1">כמה זמן עד שהמשפט יוצא${a&&a!==b?'<br><span class="mut small">בהתחלה, ועכשיו</span>':''}</span><b>${a?a!==b?`${sec(a)} ← ${sec(b)} שניות`:sec(a)+' שניות':'עוד לא נמדד'}</b></div>
+ <div class="memr"><span style="flex:1">כלים שיוצאים לך מהר</span><b>${fast}</b></div>${P.stat.flowBest?`<div class="memr"><span style="flex:1">שיא ברכבת המהירה</span><b>${P.stat.flowBest} קמ״ש</b></div>`:''}
+ <button class="btn2 wide" style="margin-top:10px" data-act="flow">${a?'עוד רכבת מהירה':'למדוד עם רכבת מהירה'} · 2 דקות</button></div>`}
+
 /* ---- path.js ---- */
 /* ---------- the path: the home screen ----------
    One line of stations for the unit that is open, from its first lesson to its last conversation, and one big button
    that always leads to the next thing. Nothing is locked: every station can be opened.
-   A unit: for every tool four lessons and a test; between them two word lessons and a short dialogue to listen to;
-   then a speaking station, the conversation of the unit (the scene), and the unit test. The boss mission closes a world. */
+   A unit: for every tool four lessons and a test; between them two word lessons, a short dialogue to listen to and the
+   fast train; then the part where everything is used: the journey of a sentence, an episode of the story, a minute of
+   free speaking, the conversation of the unit (the scene), and the unit test. The boss mission closes a world. */
 const WICO=['bulb','blocks','scales','mic','star'];
 const listenOf=u=>{const L=window.LISTEN.map((x,i)=>[x.lv,i]).filter(x=>x[0]===u.world).map(x=>x[1]),k=UNITS.filter(x=>x.world===u.world).indexOf(u);return k>=0&&k<L.length?L[k]:null};
 function nodesOf(u){const N=[],all=!!P.nd['g:'+u.id],li=listenOf(u),M=MIS[u.mission];
@@ -14975,9 +16062,12 @@ function nodesOf(u){const N=[],all=!!P.nd['g:'+u.id],li=listenOf(u),M=MIS[u.miss
  u.tools.forEach((t,j)=>{/* someone who already practised this tool a lot goes to its test */const skip=!passed(t.id)&&!lesOf(t.id).d&&stars(t.id)>=3;
   LES.forEach(([a,b],n)=>{N.push({k:n===4?'check':'lesson',tool:t.id,n,t:a,d:b+'.',ic:WICO[n],m:n===4?4:3,sign:n===0?t:null,opt:skip&&n<4,done:n===4?passed(t.id):lesDone(t.id,n)||passed(t.id),attr:`data-act="lesson" data-tool="${t.id}" data-n="${n}"`});
    if(j<2&&n===j)N.push(words(j));
-   if(li!=null&&n===1&&j===Math.min(1,u.tools.length-1))N.push({k:'listen',t:'להקשיב',d:'שיחה קצרה: '+window.LISTEN[li].t+'. שאלה אחת.',ic:'ear',m:2,done:!!P.lst[li],attr:`data-act="go" data-h="listen-${li}"`})})});
- if(u.forms)N.push({k:'forms',t:'הצורה השלישית',d:'been, seen, done: משפחות של פעלים.',ic:'forms',m:4,sign:{name:'סיום היחידה'},done:stars('v3')>=1,attr:'data-act="start" data-mode="v3" data-title="הצורה השלישית"'});
- N.push({k:'talk',t:'לדבר',d:'7 משפטים בקול, מכל מה שלמדת כאן.',ic:'mic',m:4,sign:u.forms?null:{name:'סיום היחידה'},done:!!P.nd['t:'+u.id],attr:`data-act="talk" data-u="${u.id}"`});
+   if(li!=null&&n===1&&j===Math.min(1,u.tools.length-1))N.push({k:'listen',t:'להקשיב',d:'שיחה קצרה: '+window.LISTEN[li].t+'. שאלה אחת.',ic:'ear',m:2,done:!!P.lst[li],attr:`data-act="go" data-h="listen-${li}"`})});
+  /* after the test of the first tool: the fast train, with what was learned so far */
+  if(j===0)N.push({k:'flow',t:'רכבת מהירה',d:'6 משפטים שכבר למדת, בקול, פעמיים. כמה מהר הם יוצאים?',ic:'bolt',m:2,opt:skip,done:!!P.nd['f:'+t.id],attr:`data-act="flow" data-tool="${t.id}"`})});
+ if(u.forms)N.push({k:'forms',t:'הצורה השלישית',d:'been, seen, done: משפחות של פעלים.',ic:'forms',m:4,sign:{name:'להשתמש בזה'},done:stars('v3')>=1,attr:'data-act="start" data-mode="v3" data-title="הצורה השלישית"'});
+ if(tripOf(u.id))N.push({k:'trip',t:'מסע של משפט',d:'רעיון אחד, חמש צורות: '+tripOf(u.id).t+'. בוחרים, ואז אומרים.',ic:'line',m:3,sign:u.forms?null:{name:'להשתמש בזה'},done:!!P.nd['j:'+u.id],attr:`data-act="trip" data-u="${u.id}"`});
+ if(storyOf(u.id))N.push({k:'story',t:'פרק '+epNo(u.id)+' בסיפור',d:'המזוודה הכחולה: '+storyOf(u.id).t+'. הסיפור מתקדם כשאתה מדבר.',ic:'case',m:4,done:!!P.nd['y:'+u.id],attr:`data-act="story" data-u="${u.id}"`});
  /* from World 2 on: a minute of free speaking */
  if(u.world>=2)N.push({k:'sixty',t:'דקה לדבר',d:'נושא אחד, 60 שניות, בלי לעצור.',ic:'clock',m:2,done:!!P.nd['s:'+u.id],attr:`data-act="sixty" data-u="${u.id}"`});
  if(u.scene)N.push({k:'scene',t:'שיחה אמיתית',d:(u.scene.who||'')+'. 6 שאלות, ואתה עונה.',ic:'chat',m:4,done:!!(sceneOf(u.id).last||(sceneOf(u.id).first&&u.tools.every(t=>passed(t.id)))),attr:`data-act="go" data-h="scene-${u.id}"`});
@@ -14995,9 +16085,11 @@ function warmWait(){const m=memDue().length,k=nearDue().length,v=vocDue().length
 /* the one next thing, for the big button and for the end of every lesson */
 function nextUp(){const r=resumable();if(r)return {k:'resume',t:'להמשיך מאיפה שעצרת',s:r.title+', שלב '+(r.i+1)+' מתוך '+r.it.length,attr:'data-act="resume"'};
  const w=warmWait();if(w&&!planOf().warm)return {k:'warm',t:'חימום קצר',s:(w.m?'לבדוק מה נשאר בזיכרון':w.k?'הטעויות שלך חוזרות':'מילים חוזרות')+' · 2 דקות',attr:'data-act="warm"'};
+ /* a tool that went badly lately is strengthened before going on, once a day */
+ const bt=boostTool();if(bt&&!planOf().boost)return {k:'boost',t:'לחזק: '+TM[bt].name,s:'כאן היו לך טעויות · 3 דקות',attr:`data-act="boost" data-tool="${bt}"`};
  const u=curUnit(),N=nodesOf(u),i=curIdx(N);if(i>=0){const x=N[i];return Object.assign({},x,{t:x.tool?TM[x.tool].name:x.t,s:(x.tool?x.t:'התחנה הבאה')+' · '+x.m+' דקות'})}
  const nx=nextUnit(u);if(nx)return {k:'unit',t:nx.title,s:'היחידה הבאה',attr:`data-act="go" data-h="unit-${nx.id}"`};
- return {k:'talk',t:'לדבר',s:'להמשיך לחזק',attr:'data-act="talk"'}}
+ return {k:'flow',t:'רכבת מהירה',s:'להמשיך לחזק',attr:'data-act="flow"'}}
 /* the daily goal: a number of stations, chosen in the settings */
 const GOALS={1:'קליל',2:'רגיל',4:'רציני'};
 function goalNow(){rollDay();const s=P.daily.sess;return {n:Object.keys(s).reduce((a,k)=>a+s[k],0),of:P.goal||2}}
@@ -15014,7 +16106,7 @@ function vHome(){rollDay();const u=curUnit(),N=nodesOf(u),cur=curIdx(N),nu=nextU
  return `<section class="uhead scene" data-w="${u.world}">${horizonHTML(u.world)}<div class="uh"><div style="flex:1"><div class="kicker">${esc(unitKicker(u))}</div><h1>${esc(u.title)}</h1></div><a class="uhb" href="#map" aria-label="כל היחידות">${IC.map}<span>יחידות</span></a></div><div class="ubar" role="img" aria-label="${dn} מתוך ${N.length} תחנות"><i style="width:${Math.round(100*dn/N.length)}%"></i></div></section>
  ${fresh?`<section class="welcome"><h2>ברוך הבא</h2><p>לוחצים על הכפתור הצהוב, ומתחילים. כבר יודע קצת אנגלית? מבחן קצר ימצא לך את נקודת ההתחלה.</p><a href="#place" class="btn2">לבדוק את הרמה שלי</a></section>`:''}
  <section class="line" data-w="${u.world}" style="height:${R.H}px">${R.svg}${N.filter(x=>x.sign).map(signHTML).join('')}
- ${N.map((x,i)=>`<button class="nd ${x.done?'done':i===cur?'now':x.opt?'opt':''} k-${x.k}" style="top:${x.y}px;--x:${x.x}px" data-act="node" data-i="${i}" aria-label="${esc(x.t)}${x.tool?', '+esc(TM[x.tool].name):''}${x.done?', הושלם':''}">${i===cur?`<span class="ndb">${nu.k==='resume'||nu.k==='warm'?'כאן':'התחל'}</span>`:''}<span class="nc">${uIcon(x.done&&x.k!=='check'&&x.k!=='gate'&&x.k!=='boss'?'check':x.ic)}</span><span class="nl">${esc(x.t)}</span></button>`).join('')}</section>
+ ${N.map((x,i)=>`<button class="nd ${x.done?'done':i===cur?'now':x.opt?'opt':''} k-${x.k}" style="top:${x.y}px;--x:${x.x}px" data-act="node" data-i="${i}" aria-label="${esc(x.t)}${x.tool?', '+esc(TM[x.tool].name):''}${x.done?', הושלם':''}">${i===cur?`<span class="ndb">${['resume','warm','boost'].includes(nu.k)?'כאן':'התחל'}</span>`:''}<span class="nc">${uIcon(x.done&&x.k!=='check'&&x.k!=='gate'&&x.k!=='boss'?'check':x.ic)}</span><span class="nl">${esc(x.t)}</span></button>`).join('')}</section>
  <section class="band unext">${nx?`<div class="card" data-w="${nx.world}"><span class="small mut">${cur<0?'מוכן ליחידה הבאה':'בהמשך הדרך'}</span><h2>${esc(nx.title)}</h2><div class="grid2"><a class="btn2" href="#unit-${nx.id}">לעבור אליה</a><button class="btn2" data-act="gate" data-u="${u.id}">${P.nd['g:'+u.id]?'מבחן היחידה שוב':'לדלג עם מבחן'}</button></div></div>`:''}</section>
  <div class="gobar"><button class="btn cta" ${nu.attr}><span><small>${esc(nu.s)}</small><b>${fmt(nu.t)}</b></span>${uIcon('go')}</button></div>`}
 /* a station that is not the next one: what it is, and a button */
@@ -15043,7 +16135,7 @@ function toolLessons(id){const nx=passed(id)?-1:(()=>{const n=[0,1,2,3].find(i=>
  ${me?`<div class="card"><h3>המשפט שלך</h3><div class="row" style="flex-wrap:nowrap">${playBtn(me)}<div class="ltr" style="flex:1;font-size:18px">${esc(me)}</div></div></div>`:''}</section>`}
 /* progress: every tool that was started, by how well it stays in memory */
 function memBoard(){const ids=T.map(t=>t.id).filter(id=>lesOf(id).d||passed(id));const by=k=>ids.filter(id=>memInfo(id).k===k);const N={learn:['לומדים עכשיו','עוד לא עברו את מבחן התחנה'],know:['יודע','עברו את המבחן. הזיכרון עוד טרי'],remember:['זוכר','נשארו אחרי שבוע'],master:['שליטה','נשארו גם אחרי 16 ימים']};
- return `<div class="sec" id="p-me"><h2>מה נשאר בזיכרון</h2><p class="mut">תשובה נכונה היום היא התחלה. שליטה היא מה שעדיין נמצא שם אחרי שבועיים.</p><div class="memg">${Object.keys(N).map(k=>`<div class="stat ${k}"><b>${by(k).length}</b><span>${N[k][0]}</span></div>`).join('')}</div>${ids.length?`<div class="list">${Object.keys(N).filter(k=>by(k).length).map(k=>`<details${k==='learn'||k==='know'?' open':''}><summary class="fold"><b>${N[k][0]}</b><span class="mut small">${N[k][1]}</span></summary><div class="dbody">${by(k).map(id=>`<a class="memr" href="#tool-${id}"><span style="flex:1"><b>${fmt(TM[id].name)}</b><br><span class="mut small">${memInfo(id).d}</span></span><span class="lgo">${uIcon('go')}</span></a>`).join('')}</div></details>`).join('')}</div>`:'<p class="mut">אחרי השיעור הראשון יופיעו כאן הכלים שלמדת.</p>'}</div>`}
+ return `<div class="sec" id="p-me"><h2>מה נשאר בזיכרון</h2><p class="mut">תשובה נכונה היום היא התחלה. שליטה היא מה שעדיין נמצא שם אחרי שבועיים.</p><div class="memg">${Object.keys(N).map(k=>`<div class="stat ${k}"><b>${by(k).length}</b><span>${N[k][0]}</span></div>`).join('')}</div>${ids.length?`<div class="list">${Object.keys(N).filter(k=>by(k).length).map(k=>`<details${k==='learn'||k==='know'?' open':''}><summary class="fold"><b>${N[k][0]}</b><span class="mut small">${N[k][1]}</span></summary><div class="dbody">${by(k).map(id=>`<a class="memr" href="#tool-${id}"><span style="flex:1"><b>${fmt(TM[id].name)}</b><br><span class="mut small">${memInfo(id).d}${((P.tools[id]||{}).fast||0)>=8?' · יוצא מהר':''}</span></span><span class="lgo">${uIcon('go')}</span></a>`).join('')}</div></details>`).join('')}</div>`:'<p class="mut">אחרי השיעור הראשון יופיעו כאן הכלים שלמדת.</p>'}</div>`}
 const FIL={};
 function exList(id){const t=TM[id],f=FIL[id]||'all';const list=t.examples.map((e,i)=>[e,i]).filter(([e])=>f==='all'||e.c===f);
  return `<p class="mut small">${list.length} דוגמאות. לחץ על ״פירוק״ כדי לראות מה כל חלק במשפט עושה.</p>`+list.map(([e,i])=>`<div class="ex">${playBtn(e.e)}<div class="t"><div class="e">${esc(e.e)}</div><div class="h">${esc(e.h)}</div>${e.n?`<div class="n">${fmt(e.n)}</div>`:''}<button class="ghost small" style="margin-top:8px" data-act="bd" data-s="${esc(e.e)}">פירוק</button><div class="bdslot"></div></div></div>`).join('')}
@@ -15076,8 +16168,8 @@ function vPractice(){const due=dueKeys().length+vocDue().length,u=curUnit(),M=MI
  const tool=t=>`<div class="trow"><b>${fmt(t.name)}</b>${starsHTML(t.id)}<div class="two"><button class="btn2" data-act="start" data-mode="tool" data-tool="${t.id}" data-title="${esc(t.name)}">תרגול</button><button class="ghost" data-act="start" data-mode="indep" data-tool="${t.id}" data-title="מבחן עצמאות: ${esc(t.name)}">${P.tools[t.id].indep?'מבחן עצמאות ✓':'מבחן עצמאות'}</button></div></div>`;
  return `<section class="band"><h1>תרגול</h1>
  <button class="btn cta" ${due?modeAttr('review','חזרה'):modeAttr('mixed','אימון מעורב')}><span><small>${due?due+' דברים מחכים לך':'קצת מהכול, לפי הרמה שלך'}</small><b>${due?'חזרה על מה שקשה לך':'אימון מעורב'}</b></span>${uIcon('go')}</button>
- <div class="labg" style="margin-top:14px">${gTile('mic','לדבר','7 משפטים בקול','data-act="talk"')}${gTile('words','מילים',vk?vk+' מילים אצלך':'המילים שפגשת',vk>=4?modeAttr('voc','המילים שלי'):'#words')}${gTile('ear','להקשיב','שיחות קצרות','#listen')}${gTile('compass','איזה מבנה?','מה רוצים להגיד?',modeAttr('pick','איזה מבנה?'))}${gTile('target','נקודות חולשה','מה שהכי קשה לך',modeAttr('weak','אימון נקודות החולשה'))}${gTile('chat','המשפט שלי','משפט מהיום שלך','#mine')}</div>
- ${foldBox('עוד משחקים','מהירות, שרשרת, רכבת',`<div class="labg" style="margin:8px 0 0">${due?gTile('repeat','אימון מעורב','קצת מהכול',modeAttr('mixed','אימון מעורב')):''}${gTile('clock','אימון קצר','6 שאלות',modeAttr('quick','אימון קצר'))}${gTile('bolt','סבב מהירות','10 שניות לשאלה',modeAttr('speed','סבב מהירות'))}${gTile('swap','שרשרת','משפט שמשתנה',modeAttr('chain','שרשרת'))}${gTile('line','קרון אחר קרון','בונים רכבת',modeAttr('wag','קרון אחר קרון'))}${gTile('write','בונה משפטים','מסדרים מילים',modeAttr('tiles','בונה משפטים'))}${gTile('repeat','הקשב וחזור','8 משפטים',modeAttr('shadow','הקשב וחזור'))}${us.some(x=>x.forms)?gTile('forms','הצורה השלישית','been, seen, done',modeAttr('v3','הצורה השלישית')):''}${M?gTile('trophy','משימת בוס',esc(M.title),'#mission-'+M.id):''}</div>`)}
+ <div class="labg" style="margin-top:14px">${gTile('bolt','רכבת מהירה','כמה מהר זה יוצא לך?','data-act="flow"')}${gTile('case','הסיפור','פרקים שאתה מדבר בהם','#story')}${gTile('line','מסע של משפט','רעיון אחד, חמש צורות','data-act="trip"')}${gTile('mic','לדבר','7 משפטים בקול','data-act="talk"')}${gTile('words','מילים',vk?vk+' מילים אצלך':'המילים שפגשת',vk>=4?modeAttr('voc','המילים שלי'):'#words')}${gTile('ear','להקשיב','שיחות קצרות','#listen')}${gTile('target','נקודות חולשה','מה שהכי קשה לך',modeAttr('weak','אימון נקודות החולשה'))}${gTile('chat','המשפט שלי','משפט מהיום שלך','#mine')}</div>
+ ${foldBox('עוד משחקים','מהירות, שרשרת, רכבת',`<div class="labg" style="margin:8px 0 0">${gTile('compass','איזה מבנה?','מה רוצים להגיד?',modeAttr('pick','איזה מבנה?'))}${due?gTile('repeat','אימון מעורב','קצת מהכול',modeAttr('mixed','אימון מעורב')):''}${gTile('clock','אימון קצר','6 שאלות',modeAttr('quick','אימון קצר'))}${gTile('bolt','סבב מהירות','10 שניות לשאלה',modeAttr('speed','סבב מהירות'))}${gTile('swap','שרשרת','משפט שמשתנה',modeAttr('chain','שרשרת'))}${gTile('line','קרון אחר קרון','בונים רכבת',modeAttr('wag','קרון אחר קרון'))}${gTile('write','בונה משפטים','מסדרים מילים',modeAttr('tiles','בונה משפטים'))}${gTile('repeat','הקשב וחזור','8 משפטים',modeAttr('shadow','הקשב וחזור'))}${us.some(x=>x.forms)?gTile('forms','הצורה השלישית','been, seen, done',modeAttr('v3','הצורה השלישית')):''}${M?gTile('trophy','משימת בוס',esc(M.title),'#mission-'+M.id):''}</div>`)}
  <div class="list">${linkRow('lab','flask','המעבדה','מצפן הדקדוק, הגייה, 60 שניות, דיבייט')}${linkRow('glossary','book','מילון מונחים','כל מונח של האפליקציה, בעברית פשוטה')}</div>
  ${foldBox('תרגול של כלי אחד','לפי יחידה',`<p class="mut small">מבחן עצמאות הוא 5 משפטים חדשים בלי רמזים.</p><div class="list">${us.map((x,i)=>`<details${i?'':' open'}><summary class="fold"><b>${esc(x.title)}</b><span class="mut small">${unitStars(x)}/${unitMax(x)} ★</span></summary><div class="dbody">${x.tools.map(tool).join('')}</div></details>`).join('')}</div>`)}</section>`}
 /* ---------- scene & mission ---------- */
@@ -15162,7 +16254,7 @@ function vProgress(){const us=practiceTools();
  const scenes=UNITS.filter(u=>u.scene&&sceneOf(u.id).first);
  const jump=jumpTabs([['p-me','זיכרון'],['p-st','כוכבים'],['p-er','טעויות'],['p-ba','לפני ואחרי'],['p-ac','הישגים'],['aiset','מאמן AI'],['p-se','הגדרות וגיבוי']],'קפיצה לחלק במסך');
  return `<section class="band" style="padding-bottom:12px"><h1>אני</h1><div class="card">${playerHTML()}</div><div class="grid3">${statBox(vocKnown(),'מילים אצלך')}${statBox(P.spoken,'משפטים בקול')}${statBox(accPct(),'דיוק')}</div>
- <div class="card"><h3>היעד היומי</h3><div class="grid3">${Object.keys(GOALS).map(g=>`<button data-act="goal" data-v="${g}" class="${P.goal===+g?'btn':''}" style="padding-inline:6px" aria-pressed="${P.goal===+g}">${GOALS[g]}<br><span class="small">${g==='1'?'תחנה אחת':g+' תחנות'}</span></button>`).join('')}</div></div></section>${jump}<section class="band">
+ <div class="card"><h3>היעד היומי</h3><div class="grid3">${Object.keys(GOALS).map(g=>`<button data-act="goal" data-v="${g}" class="${P.goal===+g?'btn':''}" style="padding-inline:6px" aria-pressed="${P.goal===+g}">${GOALS[g]}<br><span class="small">${g==='1'?'תחנה אחת':g+' תחנות'}</span></button>`).join('')}</div></div>${talkCard()}</section>${jump}<section class="band">
  ${memBoard()}<details class="card foldc"><summary class="fold"><b>המשימות של היום</b><span class="mut small">${P.daily&&P.daily.q?P.daily.q.filter(q=>P.daily.done[q]).length+' מתוך 3':''}</span></summary>${questsHTML()}</details><details class="sec" id="p-st"><summary class="fold"><h2>כוכבי תרגול</h2></summary><p class="mut">כמה תרגלת בכל צורה. כוכב ראשון: מזהה. שני: בונה. שלישי: אומר. רביעי: אומר מהר. חמישי: עצמאי.</p><div class="list">${window.WORLDS.map(W=>{const wu=UNITS.filter(x=>x.world===W.n);if(!wu.length)return '';return `<details data-w="${W.n}"${W.n===curUnit().world?' open':''}><summary class="fold"><b style="color:var(--wt)">עולם ${W.n}: ${esc(W.t)}</b><span class="mut small">${wu.reduce((a,x)=>a+unitStars(x),0)}/${wu.reduce((a,x)=>a+unitMax(x),0)} ★</span></summary><div class="dbody">${wu.map(u=>`<h3 style="margin:14px 0 2px">${esc(u.title)} <span class="mut small">${unitStars(u)}/${unitMax(u)}</span></h3>${u.tools.map(toolRow).join('')}${u.forms?`<div style="padding:8px 0"><div class="row" style="justify-content:space-between"><b style="font-weight:500">הצורה השלישית</b>${starsHTML('v3')}</div><div class="mut small">נכונות ${Math.min(P.tools.v3.rec,20)}/20 · במהירות ${Math.min(P.tools.v3.fast,15)}/15</div></div>`:''}`).join('')}</div></details>`}).join('')}</div></details>
  <details class="sec" id="p-er"><summary class="fold"><h2>מפת הטעויות</h2></summary><p class="mut small">איפה טעית הכי הרבה, ביחידות שאתה עובד עליהן. משם כדאי להתחיל את האימון הבא.</p>${errT.map(([l,v])=>row(l,v,maxE)).join('')}${errT.some(x=>x[1]>0)?'<button class="btn wide" style="margin-top:10px" data-act="start" data-mode="weak" data-title="אימון נקודות החולשה">אימון על נקודות החולשה (12 פריטים)</button>':''}<h3 style="margin-top:12px">לפי סוג תרגיל</h3>${Object.keys(TYN).map(k=>row(TYN[k],P.err['type_'+k]||0,Math.max(1,...Object.keys(TYN).map(z=>P.err['type_'+z]||0)))).join('')}</details>
  <details class="sec" id="p-ba"><summary class="fold"><h2>לפני ואחרי</h2></summary>${scenes.length?scenes.map(u=>{const sc=sceneOf(u.id);return `<h3 style="margin:12px 0 4px">${esc(u.title)}</h3>`+u.scene.q.map((q,i)=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="ltr mut small">${esc(q.e)}</div><p class="mut small" style="margin:4px 0 0">בהתחלה:</p><div class="ltr">${esc((sc.first||[])[i]||'—')}</div>${sc.last?`<p class="mut small" style="margin:4px 0 0">עכשיו:</p><div class="ltr" style="color:var(--teal)">${esc((sc.last||[])[i]||'—')}</div>`:''}</div>`).join('')+(sc.last?'':`<p class="mut small" style="margin-top:8px">${u.legacy?'אחרי משימת הראיון':'כשתעשה את סצנת הפתיחה שוב, בסוף היחידה,'} יופיעו כאן גם התשובות החדשות שלך.</p>`)}).join(''):`<p class="mut">עוד לא ניהלת שיחה של יחידה.</p><a href="#scene-${curUnit().id}" style="color:var(--sky)">לשיחה של היחידה</a>`}</details>
@@ -15194,13 +16286,13 @@ function vGloss(){const G=window.GLOSS_GROUPS||[['',Object.keys(GL)]],seen=new S
 /* ---------- router & events ---------- */
 let cur='home';
 const NAV=[['home','המסלול',IC.map],['practice','תרגול',IC.target],['progress','אני',IC.chart]];
-function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'home',unit:'home',learn:'home',forms:'home',glossary:'practice',scene:'home',place:'home',tool:'home',practice:'practice',session:'practice',mission:'practice',lab:'practice',compass:'practice',sounds:'practice',sound:'practice',listen:'practice',words:'practice',sixty:'practice',record:'practice',debate:'practice',ladder:'practice',mine:'practice',progress:'progress'}[base]||'home';
+function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'home',unit:'home',learn:'home',forms:'home',glossary:'practice',scene:'home',place:'home',tool:'home',practice:'practice',session:'practice',mission:'practice',lab:'practice',compass:'practice',sounds:'practice',sound:'practice',listen:'practice',words:'practice',sixty:'practice',story:'practice',record:'practice',debate:'practice',ladder:'practice',mine:'practice',progress:'progress'}[base]||'home';
  $('#nav').innerHTML=NAV.map(([h,l,i])=>`<a href="#${h}" class="${sec===h?'cur':''}" ${sec===h?'aria-current="page"':''}>${i}<span>${l}</span></a>`).join('')}
 /* Routes: unit-<id>, tool-<id>, scene-<unit id>, mission-<mission id>. unit, learn, scene and mission alone mean the current unit. */
 function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')+1)],has=h.includes('-');
  if(h==='session'){if(!S){location.hash='#practice';return}nav();renderSession();topBar();return}
  let html;
- if(base==='learn'||base==='unit')html=vHome();else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='lab')html=vLab();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='words')html=vWords();else if(h==='sixty')html=vSixty();else if(h==='record')html=vRecord();else if(h==='debate')html=vDebate();else if(h==='ladder')html=vLadder();else html=vHome();
+ if(base==='learn'||base==='unit')html=vHome();else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='lab')html=vLab();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='words')html=vWords();else if(h==='sixty')html=vSixty();else if(h==='story')html=vStory();else if(h==='record')html=vRecord();else if(h==='debate')html=vDebate();else if(h==='ladder')html=vLadder();else html=vHome();
  view.style.paddingBottom='';view.innerHTML=html;nav();topBar();aiChip();tabSpy()}
 /* the train rolls in once, when a screen opens, and not when the same screen is drawn again */
 let ENTER=0,ROUTED=false;
@@ -15217,12 +16309,19 @@ function act(a,el){const it=S&&S.items[S.i];
  switch(a){
  case 'go':location.hash='#'+el.dataset.h;break;
  case 'start':startSession(el.dataset.mode,el.dataset.tool||null,el.dataset.title);break;
- case 'quit':clearTimer();if(S&&GUIDED.has(S.mode)){if(S.i>0&&S.i<S.items.length)toast('נשמר. הכפתור הצהוב יחזיר אותך לאותו מקום.');else P.res=null;save();S=null;location.hash='#home';break}if(S&&S.done)summary();else{S=null;location.hash='#practice'}break;
+ case 'quit':clearTimer();if(S&&GUIDED.has(S.mode)){if(S.i>0&&S.i<S.items.length&&S.mode!=='flow')toast('נשמר. הכפתור הצהוב יחזיר אותך לאותו מקום.');else if(S.mode!=='flow')P.res=null;save();S=null;location.hash='#home';break}if(S&&S.done)summary();else{S=null;location.hash='#practice'}break;
  case 'again':if(S)startSession(S.mode,S.tool,S.title);break;
  case 'next':next();break;
  case 'lesson':startGuided('lesson',el.dataset.tool,+el.dataset.n);break;
  case 'warm':startGuided('warm');break;
  case 'talk':if(nearTools().length)startGuided('talk',null,0,el.dataset.u||'');else toast('קודם שיעור אחד, ואז מדברים.');break;
+ case 'story':startGuided('story',null,0,el.dataset.u);break;
+ case 'trip':if(el.dataset.u||tripFree())startGuided('trip',null,0,el.dataset.u||'');else toast('קודם שיעור אחד, ואז יוצאים למסע.');break;
+ case 'flow':if(nearTools().length||el.dataset.tool)startGuided('flow',el.dataset.tool||null);else toast('קודם שיעור אחד, ואז הרכבת יוצאת.');break;
+ case 'boost':startGuided('boost',el.dataset.tool);break;
+ case 'sfork':forkPick(+el.dataset.i);break;
+ case 'strans':strans(el);break;
+ case 'tellrev':tellRev();break;
  case 'words':startGuided('vocab',null,+el.dataset.n,el.dataset.u);break;
  case 'sixty':SXU=el.dataset.u||'';SX=null;location.hash='#sixty';break;
  case 'gate':startGuided('gate',null,0,el.dataset.u);break;
@@ -15233,7 +16332,7 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'repmic':repMic(el);break;
  case 'reptry':$('#fb').innerHTML='';padSheet();break;
  case 'repdone':repDone(it);break;
- case 'saymic':sayMic(el);break;
+ case 'saymic':flowLat(it);sayMic(el);break;
  case 'notalk':noTalkNow();break;
  case 'mute':muteNow();break;
  case 'goal':P.goal=+el.dataset.v;save();render();break;
@@ -15242,7 +16341,7 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'resdrop':P.res=null;save();render();break;
  case 'wag':wagTap(el);break;
  case 'srev':{const b=$('#revb');if(b)b.hidden=false;el.remove();keepSeen('#revb .stepbar')}break;
- case 'sayrev':sayReveal();break;
+ case 'sayrev':flowLat(it,1);sayReveal();break;
  case 'sayself':saySelf(el.dataset.v==='1');break;
  case 'chrev':if(it&&!it._done){addSpoken();drawChain(it,true)}break;
  case 'chself':chainSelf(el.dataset.v==='1');break;

@@ -423,6 +423,35 @@ mark{background:var(--amber);color:var(--onamber);border-radius:5px;padding:0 4p
 .goalr{display:inline-flex;align-items:center;gap:10px;margin:6px 0 10px;font-size:17px}.goalr .ring{width:34px;height:34px}.goalr .ring .v,.goalr .ring path{stroke:var(--star)}
 .fin .won,.fin .card{text-align:start}.fin .won{margin-top:6px}.finb{position:fixed;left:0;right:0;bottom:0;max-width:760px;margin:0 auto;display:grid;gap:8px;padding:22px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 22px);z-index:6}.focus #view:has(.fin){padding-bottom:230px}
 
+/* ---------- the story ---------- */
+.stx{margin:8px 0 0}.snar{font-size:17px;line-height:1.55;margin:10px 0;padding-inline-start:12px;border-inline-start:4px solid var(--amber)}
+.sline{display:flex;direction:ltr;align-items:flex-end;gap:8px;margin:10px 0}.sline .bubble{margin:0;min-width:130px}
+.sav{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:hsl(var(--h) 55% 38%);color:#fff;font-weight:700;font-size:18px}
+.swho{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut);margin:-4px 0 2px}.swho .play{width:34px;height:34px;min-height:34px;background:transparent;border:0}.swho .play svg{width:20px;height:20px}
+.strh{direction:rtl;text-align:right;font-size:16px;color:var(--mut);margin:6px 0 0;line-height:1.4}.strb{margin-inline-start:auto;min-height:34px;padding:2px 6px;border:0;background:transparent;font-size:14px;font-weight:400;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+.sme{margin:6px 0 10px;padding:9px 14px;font-size:17px}
+.sask{font-family:inherit;font-size:17px;font-weight:500;color:var(--mut);margin:16px 0 0}.sask+.q{margin-top:2px}.sask+.opts{margin-top:10px}
+.sopen h1{font-size:50px;line-height:1;margin:2px 0 10px}.srec{font-size:19px;line-height:1.55}
+.sposter{position:relative;height:200px;border-radius:22px;padding:0;margin-top:10px}.sposter .hz{bottom:0;height:170px}.case{position:absolute;bottom:14px;left:50%;width:132px;margin-left:-66px;animation:drop .6s cubic-bezier(.3,1.4,.5,1) both}@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+.scliff{background:var(--wh);color:#fff;border-radius:20px;padding:24px 20px;margin-top:18px;animation:up .5s ease-out}.scliff p{margin:0;font-size:23px;line-height:1.45;font-weight:700;text-wrap:pretty}
+.tellx .ltr{font-size:18px;line-height:1.4}.tellx .play{background:var(--bg2)}
+.eprow{width:100%;border-width:0 0 1px;text-align:start;border-radius:0}.epn{font-family:var(--disp);font-size:24px;font-weight:700;background:var(--card2);color:var(--ink)}.epn.on{background:var(--wc);color:#fff}.eprow.off{opacity:.6}
+/* ---------- the journey of a sentence ---------- */
+.trail{display:flex;align-items:center;margin:16px 10px 0}.trail i{flex:none;width:20px;height:20px;border-radius:50%;border:4px solid var(--rail);background:var(--bg)}.trail i+i{margin-inline-start:calc((100% - 100px)/4);position:relative}.trail i+i::before{content:"";position:absolute;inset-inline-end:16px;top:4px;height:4px;width:calc((100vw - 152px)/4);max-width:161px;background:var(--rail)}
+.trail .on{background:var(--teal);border-color:var(--teal)}.trail .on+i::before{background:var(--teal)}.trail .now{background:var(--amber);border-color:var(--amber2);transform:scale(1.35)}
+.trl{display:flex;align-items:baseline;justify-content:space-between;margin:12px 0 6px;font-size:15px}.trl b{font-size:19px;background:var(--amber);color:var(--onamber);border-radius:9px;padding:1px 12px}
+.tripq{font-size:22px;line-height:1.5;font-weight:500}.tripe .row{padding:6px 0;border-bottom:1px solid var(--line)}.tripe .row:last-child{border-bottom:0}.tripe .ltr{font-size:18px;line-height:1.35}
+/* ---------- the fast train ---------- */
+.frail{position:relative;height:128px;border-radius:20px;padding:0!important;margin-top:8px;overflow:hidden}.frail .hz{bottom:18px;height:96px}
+.frail::after{content:"";position:absolute;left:-60px;right:0;bottom:0;height:18px;background:repeating-linear-gradient(90deg,#0b1330 0 34px,#3a4668 34px 60px);animation:rails var(--v) linear infinite}@keyframes rails{to{transform:translateX(60px)}}
+.frail .ftr{position:absolute;bottom:16px;left:50%;width:112px;margin-left:-56px;z-index:1;transition:margin .5s}.frail .ftr .loco{width:112px;height:48px;display:block}.frail .loco circle{fill:#dfe7f7}
+.fkm{position:absolute;top:8px;inset-inline-start:14px;font-size:15px;z-index:1}.fkm b{font-family:var(--disp);font-size:40px;line-height:1;vertical-align:-3px}
+.frail.fast .ftr{animation:dash .6s ease-out}.frail.fast .fkm b{color:var(--amber);animation:popc .5s}.frail.slow .ftr{animation:shake .4s}@keyframes dash{40%{transform:translateX(-46px)}}
+.frail .loco{--sky:#eef3ff}.frail .loco path:last-of-type{fill:#14213d}.play1:has(.frail) .srail .loco{display:none}.play1:has(.trail) .srail{visibility:hidden}
+.fq{font-size:29px;margin-top:20px}
+.laps{display:flex;align-items:center;justify-content:center;gap:16px;margin:4px 0 8px}.laps div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 20px}.laps span{display:block;font-size:14px;color:var(--mut)}.laps b{font-family:var(--disp);font-size:40px;line-height:1}.laps .up{border-color:var(--teal)}.laps .up b{color:var(--teal)}.laps svg{width:24px;height:24px;color:var(--mut)}
+.talkc .memr b{font-size:17px;white-space:nowrap}
+
 /* ---------- conversation, coach, messages ---------- */
 .ai{border:1.5px solid var(--sky);background:var(--card);border-radius:var(--r);padding:16px;margin-top:14px}
 .ai h4{margin:12px 0 4px;color:var(--sky)}

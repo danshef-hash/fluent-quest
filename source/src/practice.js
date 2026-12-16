@@ -7,7 +7,7 @@ function mk(key){const p=String(key).split(':'),ty=p[0];
  if((ty==='tiles'||ty==='speak'||ty==='shadow')&&TM[a]&&TM[a].examples[+b])return {type:ty,key,t:a,src:TM[a].examples[+b]};
  if(ty==='v3'&&V3.verbs[+a])return {type:ty,key,t:'v3',src:V3.verbs[+a]};
  if(ty==='mine'){const m=MINE.find(x=>x.id===a);if(m&&m.en)return {type:'speak',key,t:TM[m.tool]?m.tool:'other',src:{e:m.en,h:m.he,a:arr(m.alts),c:''}}}
- return mkX(key)}
+ const z=mkS(p,key);return z!==undefined?z:mkX(key)}
 /* tool: null (every unit), one tool id, or a Set of tool ids. */
 function pool(type,tool){const k=[];const ok=id=>!tool||(typeof tool==='string'?id===tool:tool.has(id));
  if(['time','chunk','dict','trans','real','word'].includes(type))return poolX(type,ok);
@@ -68,17 +68,17 @@ function renderSession(){clearTimer();earStop();document.querySelectorAll('.wpop
  const it=S.items[S.i];MICUSED=false;keepSession();view.style.paddingBottom='';
  const pct=Math.round(100*S.i/S.items.length);
  const body=MCQT.has(it.type)?mcqHTML(it):STEPH[it.type]?STEPH[it.type](it):it.type==='dict'?dictHTML(it):it.type==='trans'?transHTML(it):it.type==='tiles'||it.type==='htiles'?tilesHTML(it):it.type==='speak'?speakHTML(it):it.type==='shadow'?shadowHTML(it):'';
- const tag=it._re?'עוד ניסיון':it._m?'בדיקת זיכרון':it._old?'ממה שכבר למדת':'';
+ const own=S.mode==='story'&&it.st,tag=own?'':it._re?'עוד ניסיון':it._m?'בדיקת זיכרון':it._old?'ממה שכבר למדת':'';
  view.innerHTML=`<section class="play1"><div class="shead"><button class="x" data-act="quit" aria-label="יציאה">${uIcon('close')}</button><div class="srail" role="img" aria-label="${S.i+1} מתוך ${S.items.length}"><i style="width:${pct}%"></i><span style="position:absolute;bottom:0;inset-inline-start:${Math.max(9,Math.min(88,pct))}%;width:0;height:22px">${LOCO}</span></div><span id="combo" class="combo" aria-label="תשובות נכונות ברצף"></span></div>
  ${S.mode==='speed'?'<div style="margin-top:8px" class="bar"><i id="tm" class="timer" style="width:100%"></i></div>':''}
- ${tag||ASK[it.type]?`<div class="askh">${tag?`<span class="tagq">${tag}</span>`:''}<h1 class="ask">${ASK[it.type]||''}</h1></div>`:''}
- <div class="sess">${body}</div></section>`;
+ ${!own&&!it.trip&&(tag||ASK[it.type])?`<div class="askh">${tag?`<span class="tagq">${tag}</span>`:''}<h1 class="ask">${ASK[it.type]||''}</h1></div>`:''}
+ <div class="sess">${own&&it.x?storyCtx(it)+`<h2 class="sask">${SASK[it.type]}</h2>`:it.trip?tripRail(it):''}${body}</div></section>`;
  topBar();comboChip();if(it.type==='tiles'||it.type==='htiles')drawTiles(it);if(it.type==='wag')drawWag(it);if(it.type==='chain')drawChain(it,false);
  if((it.aud||it.type==='hear')&&TTSBAD&&!S.mute){muteNow();return}
  if(it.aud||it.type==='hear')setTimeout(()=>{if(S&&S.items[S.i]===it&&!it._done)say(it.src.e)},350);
- window.scrollTo(0,0);
+ window.scrollTo(0,0);if(own&&it.type!=='sopen')storyScroll();
  if(S.mode==='speed'&&['meaning','choose','trap','v3'].includes(it.type)){const t0=Date.now(),D=10000;TIMER=setInterval(()=>{const left=Math.max(0,D-(Date.now()-t0));const el=$('#tm');if(el)el.style.width=(100*left/D)+'%';if(left<=0){clearTimer();timeUp(it)}},100)}}
-function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=mcqQ(it)||mcqX(it);if(X){q=X.q;opts=X.opts;ans=X.ans}
+function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=it.type==='leg'?legQ(it):mcqQ(it)||mcqX(it);if(X){q=X.q;opts=X.opts;ans=X.ans}
  if(it.type==='meaning'){q=`<div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${enW(s.e)}</div></div>`;opts=s.o;ans=s.o[0]}
  if(it.type==='choose'){q=`<div class="q ltr">${esc(s.s).replace(/_+/,`<span class="blank">${'&nbsp;'.repeat(6)}</span>`)}</div>`;opts=s.o;ans=s.o[0]}
  if(it.type==='trap'){q=heQ(s.h);opts=s.o;ans=s.o[0]}
@@ -86,12 +86,12 @@ function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=mcqQ(it)||mc
  it._ans=ans;it._done=false;const L=opts.map(o=>Array.isArray(o)?o:[o,o]);const row=(X?X.row:it.type==='choose'||it.type==='v3')&&L.every(o=>String(o[1]).length<=10);
  const ltr=X?X.ltr:it.type!=='meaning';if(!it._ord)it._ord=shuffle(L.map(o=>o[0]));
  return q+`<div class="opts${row?' orow'+(L.some(o=>String(o[1]).length>7)?' osm':''):''}" id="opts">${it._ord.map(v=>{const l=(L.find(o=>o[0]===v)||[v,v])[1];return `<button data-act="opt" data-v="${esc(v)}" class="${ltr&&!(it.type==='choose'&&HEB.test(l))?'ltr':''}">${esc(l)}</button>`}).join('')}</div>${it.type==='hear'?'<button class="link" data-act="mute">לא יכול לשמוע עכשיו</button>':''}<div id="fb"></div>`}
-function finish(it,ok){S.combo=ok?(S.combo||0)+1:0;S.best=Math.max(S.best||0,S.combo);sfx(ok?'ok':'no',S.combo-1);buzz(ok?15:[40,40,40]);comboChip();rec(it,ok,{speed:S.mode==='speed'});guidedAnswer(it,ok);S.done++;S.log.push(ok?1:0);if(ok)S.ok++;else{S.wrong.push(it.key);if(!['speed','indep','check','gate'].includes(S.mode)&&!S.re.has(it.key)){S.re.add(it.key);const c=mk(it.key);if(c){c._re=true;if(it.type==='shadow')c.type='shadow';S.items.splice(Math.min(S.items.length,S.i+4),0,c)}}}}
+function finish(it,ok){S.combo=ok?(S.combo||0)+1:0;S.best=Math.max(S.best||0,S.combo);sfx(ok?'ok':'no',S.combo-1);buzz(ok?15:[40,40,40]);comboChip();{const quick=it.type==='flow'&&flowMark(it,ok);rec(it,ok,{speed:S.mode==='speed',quick})}guidedAnswer(it,ok);S.done++;S.log.push(ok?1:0);if(ok)S.ok++;else{S.wrong.push(it.key);if(!['speed','indep','check','gate','story','trip','flow'].includes(S.mode)&&!S.re.has(it.key)){S.re.add(it.key);const c=mk(it.key);if(c){c._re=true;if(it.type==='shadow')c.type='shadow';S.items.splice(Math.min(S.items.length,S.i+4),0,c)}}}}
 /* a wrong choice with a known reason: say why, and let the learner choose again */
 const RETRY=new Set(['gap','best','choose','trap','pick']);
 function tryHint(it,v){if(it._why&&it._why[v])return it._why[v];if(it.type==='pick')return 'יש כאן פעולה, או תיאור ומקום? זה קורה תמיד, עכשיו, או שכבר קרה?';return ''}
 function answerMCQ(btn){const it=S.items[S.i];if(it._done)return;clearTimer();const v=btn.dataset.v,ok=v===it._ans;
- if(S.mode==='lesson'&&!ok&&!it._try&&RETRY.has(it.type)){it._try=1;btn.disabled=true;btn.classList.add('no');sfx('no');buzz(40);S.combo=0;comboChip();$('#fb').innerHTML=`<div class="whyno" role="status"><b>לא זה. נסה שוב.</b>${tryHint(it,v)?`<p>${fmt(tryHint(it,v))}</p>`:''}</div>`;return}
+ if(['lesson','story','trip','boost'].includes(S.mode)&&!ok&&!it._try&&RETRY.has(it.type)){it._try=1;btn.disabled=true;btn.classList.add('no');sfx('no');buzz(40);S.combo=0;comboChip();$('#fb').innerHTML=`<div class="whyno" role="status"><b>לא זה. נסה שוב.</b>${tryHint(it,v)?`<p>${fmt(tryHint(it,v))}</p>`:''}</div>`;return}
  it._done=true;it._pick=v;document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok');else if(b===btn)b.classList.add('no')});
  finish(it,ok&&!it._try);putSheet(fbHTML(it,ok),fbEn(it));if(S.mode==='speed'&&ok)S._auto=setTimeout(next,1200)}
 function timeUp(it){if(it._done)return;it._done=true;document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok')});finish(it,false);putSheet(fbHTML(it,false,'נגמר הזמן. התשובה:'),fbEn(it))}
@@ -104,7 +104,7 @@ function fbHTML(it,ok,t){const s=it.src,en=fbEn(it),o={t,en};const why=it._why&&
  else if(it.type==='pick'){const c=s.c.split('…')[0].trim();o.short=ok?'':short1(s.y);o.full=pickFb(s)}
  else if(it.type==='gap'||it.type==='best'){o.he=it.type==='gap'?'':'';o.short=ok?'':why||'';o.full=`${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e)}${ok?'':`<h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}`}`}
  else if(it.type==='hear'){o.he=s.h;o.full=bdHTML(s.e)}
- else if(it.type==='pq'){o.short=s.y}
+ else if(it.type==='pq'||it.type==='leg'){o.short=s.y;if(it.type==='leg')o.full=bdHTML(s.e)}
  else if(it.type==='vh'||it.type==='ve'){o.he=s.h;o.sum='בתוך משפט';if(it.ex)o.full=`<div class="row" style="flex-wrap:nowrap">${playBtn(it.ex.e)}<div class="ltr" style="flex:1">${enW(it.ex.e)}</div></div><p class="heb0">${esc(it.ex.h)}</p>`}
  else if(it.type==='vs'){o.he=it.ex.h;o.short=ok?'':s.w+' = '+s.h}
  else if(it.type==='v3'){const f=V3.families.find(x=>x.id===s.f)||{};o.full=`<p><b>${esc(f.t||'')}</b>: ${fmt(f.d||'')}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}<p class="mut small">הצורה השלישית באה אחרי have: I've ${esc(s.pp)}…</p>`}
@@ -142,18 +142,19 @@ function summary(){clearTimer();view.style.paddingBottom='';if(GUIDED.has(S.mode
 const mmss=ms=>{const s=Math.max(1,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function guidedSummary(){if(!S._fin){S._r=finishGuided();gameSession(S);S._won=CEL.splice(0);S._xp=P.xp-(S.x0??P.xp);S._ms=Date.now()-(S.t0||Date.now());S._fin=1;sfx('end');buzz([30,60,30])}const r=S._r,t=S.tool&&TM[S.tool],u=S.uid&&UM[S.uid]||curUnit();const pct=S.done?Math.round(100*S.ok/S.done):100;
  const bad=(r.k==='check'||r.k==='gate')&&!r.pass,wr=new Set(S.wrong).size;
- const head={lesson:['השיעור הושלם!',t?LES[S.n][0]+': '+t.name:''],check:bad?['עוד לא, וזה בסדר',t?t.name:'']:['עברת את המבחן!',t?t.name:''],warm:['החימום הושלם!','מה שחזר היום נשמר חזק יותר'],talk:['סיימת לדבר!',P.daily.spoken+' משפטים בקול היום'],vocab:['8 מילים חדשות!',vocKnown()+' מילים כבר אצלך'],gate:bad?['עוד לא, וזה בסדר',u.title]:['היחידה הושלמה!',u.title]}[r.k]||['סיימת!',''];
+ const head={lesson:['השיעור הושלם!',t&&LES[S.n]?LES[S.n][0]+': '+t.name:''],check:bad?['עוד לא, וזה בסדר',t?t.name:'']:['עברת את המבחן!',t?t.name:''],warm:['החימום הושלם!','מה שחזר היום נשמר חזק יותר'],talk:['סיימת לדבר!',P.daily.spoken+' משפטים בקול היום'],story:['סוף הפרק!',S.mode==='story'?storyOf(S.uid).t:''],trip:['המסע הושלם!',S.mode==='trip'?tripOf(S.uid).t:''],flow:['הגעת לתחנה!','רכבת מהירה'],boost:['זה חזק יותר!',t?t.name:''],vocab:['8 מילים חדשות!',vocKnown()+' מילים כבר אצלך'],gate:bad?['עוד לא, וזה בסדר',u.title]:['היחידה הושלמה!',u.title]}[r.k]||['סיימת!',''];
  let b='';
  if(bad)b=`<p>צריך ${r.need} מתוך ${S.done}. השאלות מתחלפות בכל פעם, והטעויות יחזרו אליך בחימום.</p>`;
  else if(r.k==='check')b=`<p>${r.again?'עברת גם הפעם.':'מחר נבדוק שזה נשאר, בשלוש שאלות קצרות.'}</p>`;
  else if(r.k==='gate')b=`<p>${r.jump?'הכלים של היחידה סומנו כנלמדו, והם יחזרו אליך לבדיקות קצרות.':'כל הכלים של היחידה אצלך.'}</p>`;
  else if(r.k==='warm'&&r.mem.length)b=`<div class="card">${r.mem.map(m=>`<div class="memr"><span class="mk ${m.p?m.info.k:'miss'}">${m.p?m.info.t:'עוד קצת'}</span><span style="flex:1"><b>${fmt(TM[m.id].name)}</b><br><span class="mut small">${m.p?m.info.d:'יחזור מחר'}</span></span></div>`).join('')}</div>`;
+ else if(['story','trip','flow'].includes(r.k))b=storyNote(r);
  else if(wr)b=`<p class="mut">${wr===1?'טעות אחת תחזור':wr+' טעויות יחזרו'} אליך מחר, בחימום.</p>`;
  const won=arr(S._won),goal=goalNow(),nx=nextUp();
  const btn=bad?(r.k==='check'?`<button class="btn wide" data-act="lesson" data-tool="${S.tool}" data-n="2">לתרגל שוב את ״להבחין״</button><button class="btn2 wide" data-act="lesson" data-tool="${S.tool}" data-n="4">לנסות את המבחן שוב</button>`:`<button class="btn wide" data-act="gate" data-u="${u.id}">לנסות שוב</button>`)
   :`<button class="btn cta" ${nx.attr}><span><small>${esc(nx.s)}</small><b>${fmt(nx.t)}</b></span>${uIcon('go')}</button>`;
  const jump=r.k==='lesson'&&pct>=90&&S.n<3&&!passed(S.tool)?`<button class="btn2 wide" data-act="lesson" data-tool="${S.tool}" data-n="4">ידעת כמעט הכול. לדלג למבחן</button>`:'';
- view.innerHTML=`<section class="band fin"><div class="finic ${bad?'bad':''}">${uIcon(bad?'repeat':r.k==='gate'?'trophy':r.k==='vocab'?'words':'star')}</div><h1>${head[0]}</h1><p class="mut">${fmt(head[1])}</p>
+ view.innerHTML=`<section class="band fin"><div class="finic ${bad?'bad':''}">${uIcon(bad?'repeat':r.k==='gate'?'trophy':r.k==='vocab'?'words':r.k==='story'?'case':r.k==='flow'?'bolt':r.k==='trip'?'line':'star')}</div><h1>${head[0]}</h1><p class="mut">${fmt(head[1])}</p>
  <div class="fin3"><div><b>+${S._xp}</b><span>נקודות</span></div><div><b>${pct}%</b><span>דיוק</span></div><div><b>${mmss(S._ms)}</b><span>זמן</span></div></div>${b}
  <div class="goalr">${goalRing()}<span>${goal.n>=goal.of?'<b>היעד היומי הושלם!</b>':`<b>${goal.n} מתוך ${goal.of}</b> ביעד היומי`}</span></div>
  ${won.length?`<div class="won">${won.slice(0,2).map(o=>`<div class="memr"><span class="wi">${achIcon(o.k==='star'?'star':o.k==='freeze'?'snow':o.k==='quest'?'target':'trophy')}</span><b style="flex:1">${esc(o.t)}</b></div>`).join('')}</div>`:''}
