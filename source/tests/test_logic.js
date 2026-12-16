@@ -24,7 +24,7 @@ function sandbox(stored, tts) {
     "\nglobalThis.__t={canon,same,bd,fmt,formulaHTML,paraHTML,exRuns,distract,v3opts,merge,migrate,blank,fix,deckUpdate,build,pool,mk,transferCode,loadTransfer," +
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
-    "curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,unitStars,unitMax," +
+    "curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,unitStars,unitMax," +
     "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
@@ -771,6 +771,13 @@ test("Trolley: every mood and everything that can be worn is drawn, and has a pr
   t.setP(t.blank()); for (const m of ["happy", "joy", "star", "wow", "sad", "think", "sleep"]) { const h = t.trolley(m); assert.ok(h.includes("m-" + m) && !/undefined|NaN/.test(h), m); }
   for (const a in t.GOODS) { const [name, G, ni] = t.GOODS[a]; assert.ok(/[\u0590-\u05FF]/.test(name)); for (const b in G) { const h = t.trolley("happy", { wear: { [a]: b } }); assert.ok(!/undefined|NaN/.test(h), a + b); assert.ok(/[\u0590-\u05FF]/.test(G[b][ni]), a + b); assert.ok(a + ":" + b === "c:orange" || t.PRICE[a + ":" + b] > 0, "no price: " + a + ":" + b); } }
   assert.ok(!/undefined/.test(t.trolley("nothing", { wear: { c: "x", h: "y" } })));
+});
+test("the shop: prices go up along the shelf, what was bought before stays, and only the button in the sheet buys", () => {
+  const keys = []; for (const a in t.GOODS) { const S = t.shelf(a).filter(b => a + b !== "corange"); assert.ok(S.length >= 6, a); S.forEach((b, i) => { keys.push(a + ":" + b); assert.ok(t.PRICE[a + ":" + b] >= 90, a + b); assert.ok(!i || t.PRICE[a + ":" + b] >= t.PRICE[a + ":" + S[i - 1]], a + b); }); }
+  assert.deepStrictEqual([...keys].sort(), Object.keys(t.PRICE).sort());
+  for (const k of ["c:mint", "c:sky", "c:pink", "c:purple", "c:red", "c:night", "c:gold", "h:cap", "h:beret", "h:straw", "h:party", "h:phones", "h:top", "h:crown", "g:round", "g:sun", "g:star", "n:bow", "n:scarf", "n:camera", "n:medal"]) assert.ok(t.PRICE[k], "an item that may already be owned is gone: " + k);
+  const P = t.blank(); P.tix = 100; P.own = { "h:crown": 1 }; t.setP(P); assert.ok(t.owned("h:crown") && !t.owned("a:wand"));
+  for (const a in t.GOODS) for (const b in t.GOODS[a][1]) { const h = t.trolley("happy", { wear: { [a]: b } }), o = (h.match(/<g[ >]/g) || []).length; assert.strictEqual(o, (h.match(/<\/g>/g) || []).length, "a group is not closed: " + a + b); assert.ok(!/\bid=/.test(h), a + b); }
 });
 test("gifts: the first one is a hat, the others are tickets or a freeze, and every unit has its stamp", () => {
   const P = t.blank(); t.setP(P); assert.strictEqual(t.chestGift("ps").own, "h:cap"); P.own["h:cap"] = 1; for (const id of toolIds) { const g = t.chestGift(id); assert.ok(g.fz || (g.tix >= 15 && g.tix <= 30), id); assert.deepStrictEqual(JSON.stringify(g), JSON.stringify(t.chestGift(id))); }

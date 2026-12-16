@@ -70,6 +70,7 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'chest':openChest(el.dataset.c);break;
  case 'shtab':SHT=el.dataset.k;sfx('tap');render();break;
  case 'buy':shopTap(el.dataset.k);break;
+ case 'pay':shopPay(el.dataset.k);break;
  case 'race':case 'bridge':arcOpen(a,el.dataset.u||'');break;
  case 'arcgo':if(el.dataset.k==='race')raceGo();else bridgeGo();break;
  case 'arcre':if(ARC){const k=ARC.k,u=ARC.u,f=ARC.from;arcStop();ARC={k,u,st:'in',from:f};if(k==='race')raceGo();else bridgeGo()}break;

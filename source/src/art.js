@@ -59,5 +59,5 @@ function lookInit(){applyTheme();try{matchMedia('(prefers-color-scheme: light)')
 /* the top bar: the streak, and the color of the world while a scene is at the top of the screen */
 function topBar(){const s=$('#stk');if(s){const n=streak();s.innerHTML=`${achIcon('flame')}<b>${n}</b><span class="vh"> ימים ברצף</span>`;s.classList.toggle('on',P.days.includes(today()))}
  const g=$('#gol');if(g){const x=goalNow();g.innerHTML=goalRing()+`<b>${Math.min(x.n,x.of)}/${x.of}</b>`}
- const tx=$('#tix');if(tx)tx.innerHTML=tixIcon()+`<b>${P.tix||0}</b>`;
+ const tx=$('#tix');if(tx)tx.innerHTML=tixIcon()+`<b>${tnum(P.tix)}</b>`;
  const sc=view.querySelector('.scene'),b=document.body;b.classList.toggle('inscene',!!sc);b.classList.toggle('focus',!!view.querySelector('.shead,.fin'));if(sc)b.dataset.w=sc.dataset.w;else delete b.dataset.w;barColor()}
