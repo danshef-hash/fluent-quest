@@ -12,10 +12,10 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ROOT)
 SRC = os.path.join(ROOT, "src")
 DIST = os.path.join(ROOT, "dist")
-VERSION = "fq-2026-12-16d"
+VERSION = "fq-2026-12-16e"
 JS_ORDER = ["content_common.js", "content_u0c.js", "content_u1a.js", "content_u1b.js", "content_u1c.js", "content_u1d.js", "content_u1e.js", "content_u1f.js", "content_u2a.js", "content_u2b.js", "content_u2c.js", "content_u2d.js", "content_u2e.js", "content_u2f.js", "content_u3.js", "content_u3b.js", "content_u3c.js", "content_u3d.js", "content_u3e.js", "content_u3f.js", "content_u3g.js", "content_gloss.js", "content_u4a.js", "content_u4b.js", "content_u4c.js", "content_u4d.js", "content_u4e.js", "content_u4f.js", "content_u5a.js", "content_u5b.js", "content_u5c.js", "content_u5d.js", "content_u5e.js", "content_u6a.js", "content_u6b.js", "content_u6c.js", "content_u6d.js", "content_u6e.js", "content_missions.js", "content_games.js", "content_sounds.js", "content_listen.js", "content_words.js", "content_place.js", "content_picks.js", "content_tips.js", "content_vocab.js", "content_story.js", "content_trips.js", "content_map.js", "core.js", "engine.js", "store.js", "speech.js", "ai.js", "game.js", "place.js", "art.js",
             "troll.js", "fx.js", "practice.js", "lab.js", "wagons.js", "quick.js", "lesson.js", "story.js", "shop.js", "arcade.js", "path.js", "views.js", "main.js"]
-ICONS = ["icon-192.png", "icon-512.png", "icon-maskable.png"]
+ICONS = ["trolley-192.png", "trolley-512.png", "trolley-maskable.png"]
 PUBLISHED = ["index.html", "sw.js", "manifest.webmanifest"] + ICONS
 BG = "#0a1324"
 
@@ -86,8 +86,8 @@ def build_html():
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fluent Quest">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="trolley-192.png">
+<link rel="apple-touch-icon" href="trolley-192.png">
 <style>{css}</style>
 <script>{read("guard.js")}</script>
 <script>{THEME_JS}</script>
@@ -106,7 +106,7 @@ def build_html():
 def build_sw():
     return f"""/* Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. */
 const VERSION = {json.dumps(VERSION)};
-const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable.png"];
+const FILES = ["./", "./index.html", "./manifest.webmanifest", "./trolley-192.png", "./trolley-512.png", "./trolley-maskable.png"];
 self.addEventListener("install", e => {{
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(u => new Request(u, {{ cache: "reload" }})))).then(() => self.skipWaiting()));
 }});
@@ -139,9 +139,9 @@ def build_manifest():
         "background_color": BG, "theme_color": BG,
         "categories": ["education"],
         "icons": [
-            {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-            {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-            {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+            {"src": "trolley-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "trolley-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": "trolley-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
         ],
     }, ensure_ascii=False, indent=2) + "\n"
 

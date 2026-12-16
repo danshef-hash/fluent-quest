@@ -214,7 +214,7 @@
 
 - `source/src/`: `content_u1a.js`, `content_u1b.js`, `content_u1c.js`, `content_u3.js` (כל יחידה דוחפת את עצמה ל־`window.UNITS`), `content_missions.js` (משימות הבוס), `content_place.js` (מבחן האבחון), `content_map.js` (המפה), `content_gloss.js` (מילון המונחים של עולם 0, עולמות 2 עד 6 ומונחי האפליקציה, והסדר שלו לפי עולמות; לצד `GLOSS_W1` ו־`GLOSS`, ובלי מפתח כפול), `game.js` (נקודות, משימות, הישגים), `place.js` (מבחן האבחון והמפה), `core.js` (כלים, חזרה מרווחת, התאמת תשובות, פירוק משפטים, נקודות החולשה, ו־`fmt`: אנגלית בתוך עברית הופכת לאיים משמאל לימין, ובטקסט עברי האי נחתך במקום שבו נקודה סוגרת משפט עברי, למשל ״התשובה: went. yesterday הוא…״. פסיק שסוגר משפט עברי בין שתי מילים באנגלית מקבל בתוכן U+200F אחריו), `store.js`, `speech.js`, `ai.js`, `practice.js` (סבבי האימון), `views.js` (המסכים), `art.js` (העיצוב: תצוגה, רכבות, נופים ואייקונים), `main.js` (ניתוב ואירועים), `style.css`, `guard.js`, `dataguard.js`, `fonts/` (Rubik ו־Karantina), `icons/`.
 - `source/build.py`: בונה `source/dist/` (קובץ `index.html` אחד עם הגופנים והקוד בפנים, `sw.js`, `manifest.webmanifest` והאייקונים). `--publish` מעתיק לשורש המאגר, שממנו GitHub Pages מגיש.
-- `source/tools/icons.py`: מצייר את האייקונים (שלושה קרונות על מסילה).
+- `source/tools/icons.py`: מצייר את סמל האפליקציה (טרולי עם כובע כרטיסן) מתוך `troll.js`. ציור חדש מקבל שמות קבצים חדשים, כדי שהטלפון ידע להחליף את הסמל.
 
 ### איך כותבים הסבר
 
@@ -241,7 +241,7 @@
 
 ## שחרור גרסה
 
-1. מעלים את `VERSION` ב־`source/build.py` (למשל `fq-2026-12-16d`). ה־service worker שומר את הקבצים הישנים עד שהוא רואה גרסה חדשה.
+1. מעלים את `VERSION` ב־`source/build.py` (למשל `fq-2026-12-16e`). ה־service worker שומר את הקבצים הישנים עד שהוא רואה גרסה חדשה.
 2. `python source/build.py --publish`
 3. מריצים את הבדיקות, ודוחפים ל־`main`. הבדיקות ב־GitHub צריכות לעבור.
 

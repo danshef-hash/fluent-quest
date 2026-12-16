@@ -1,45 +1,34 @@
 #!/usr/bin/env python3
-"""Draw the app icons (the verb train: three wagons on a rail) into source/src/icons/. Needs Pillow."""
+"""Draw the app icons into source/src/icons/: Trolley with the conductor's cap, the same drawing the app uses (src/troll.js).
+
+    python source/tools/icons.py        needs Playwright with Chromium, and Pillow
+
+trolley-192 and trolley-512 fill the whole square. In trolley-maskable everything that matters stays inside the middle
+circle (80%), because Android cuts the icon to the shape of the phone. A new drawing gets new file names: an installed
+app asks for the icon again only when something in the manifest changed.
+"""
 import os
-from PIL import Image, ImageDraw
+from PIL import Image
+from playwright.sync_api import sync_playwright
 
-OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "icons")
-BG, RAIL, WHEEL = (10, 19, 36), (58, 84, 134), (10, 19, 36)
-CARS = [((58, 214, 176), (16, 58, 58)), ((94, 200, 255), (15, 47, 77)), ((255, 132, 97), (64, 38, 31))]
+SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
+DRAW = """([size, scale, x, y]) => {
+  const body = trolley('happy', { wear: { h: 'cap' } }).match(/<g class="tbody">[\\s\\S]*<\\/g>(?=<\\/svg>)/)[0];
+  let rays = ''; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, b = a + Math.PI / 12, p = t => (256 + 700 * Math.cos(t)) + ' ' + (300 + 700 * Math.sin(t)); rays += `M256 300L${p(a)}L${p(b)}Z`; }
+  document.body.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 512 512" style="display:block"><rect width="512" height="512" fill="#1d5fd6"/><path d="${rays}" fill="#fff" opacity=".1"/><g transform="translate(${x} ${y}) scale(${scale})">${body}</g></svg>`;
+}"""
 
-
-def draw(size, safe):
-    S = size * 4
-    im = Image.new("RGB", (S, S), BG)
-    d = ImageDraw.Draw(im)
-    pad = S * (1 - safe) / 2
-    W = S - 2 * pad
-    gap = W * 0.045
-    cw = (W - 2 * gap) / 3
-    ch = cw * 0.86
-    top = pad + W * 0.34
-    for i, (edge, fill) in enumerate(CARS):
-        x = pad + i * (cw + gap)
-        h = ch * (1.0 if i != 1 else 1.12)
-        y = top + ch - h
-        r = cw * 0.16
-        d.rounded_rectangle([x, y, x + cw, top + ch], radius=r, fill=fill, outline=edge, width=int(S * 0.018))
-        # window
-        wx, wy = x + cw * 0.22, y + h * 0.2
-        d.rounded_rectangle([wx, wy, x + cw * 0.78, wy + h * 0.32], radius=r * 0.5, fill=edge)
-        # wheels
-        for fx in (0.28, 0.72):
-            cx, cy, rr = x + cw * fx, top + ch + cw * 0.02, cw * 0.13
-            d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=WHEEL, outline=edge, width=int(S * 0.012))
-        if i < 2:  # coupler
-            d.rectangle([x + cw, top + ch * 0.62, x + cw + gap, top + ch * 0.7], fill=edge)
-    ry = top + ch + cw * 0.2
-    d.rounded_rectangle([pad - W * 0.02, ry, pad + W * 1.02, ry + S * 0.022], radius=S * 0.01, fill=RAIL)
-    return im.resize((size, size), Image.LANCZOS)
-
-
-os.makedirs(OUT, exist_ok=True)
-draw(192, 0.86).save(os.path.join(OUT, "icon-192.png"))
-draw(512, 0.86).save(os.path.join(OUT, "icon-512.png"))
-draw(512, 0.66).save(os.path.join(OUT, "icon-maskable.png"))
-print("icons written to", OUT)
+with sync_playwright() as p:
+    browser = p.chromium.launch(args=["--no-sandbox"])
+    page = browser.new_page()
+    page.set_content("<style>body{margin:0}</style>")
+    with open(os.path.join(SRC, "troll.js"), encoding="utf8") as f:
+        page.add_script_tag(content="var P={wear:{}};" + f.read() + ";window.trolley=trolley;")
+    for name, size, place in (("trolley-192.png", 192, [4.2, 4, 60]), ("trolley-512.png", 512, [4.2, 4, 60]), ("trolley-maskable.png", 512, [3.3, 58, 92])):
+        page.set_viewport_size({"width": size, "height": size})
+        page.evaluate(DRAW, [size, *place])
+        out = os.path.join(SRC, "icons", name)
+        page.screenshot(path=out)
+        Image.open(out).convert("RGB").quantize(128, dither=0).save(out)  # flat colors: a third of the size
+    browser.close()
+print("icons written to", os.path.join(SRC, "icons"))

@@ -23,7 +23,7 @@ jobs:
         run: python source/build.py
       - name: Published files match the source
         run: |
-          for f in index.html sw.js manifest.webmanifest icon-192.png icon-512.png icon-maskable.png; do
+          for f in index.html sw.js manifest.webmanifest trolley-192.png trolley-512.png trolley-maskable.png; do
             cmp "source/dist/$f" "$f" || { echo "::error::$f at the root is not the build of source/. Run: python source/build.py --publish"; exit 1; }
           done
       - name: Install browser
