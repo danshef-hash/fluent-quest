@@ -22,6 +22,10 @@ VIEWS = ["home", "map", "unit", "place", "learn", "tool-ever", "tool-past", "too
 FAILS = []
 
 
+# presses "continue" on every full-screen moment (the streak, the goal, a new level), where they are not what is tested
+AUTO = "setInterval(() => { const b = document.querySelector('.bigm [data-act=stnext]'); if (b) b.click(); }, 30);"
+
+
 def check(cond, msg):
     if not cond:
         FAILS.append(msg)
@@ -221,6 +225,7 @@ def main():
             kw["executable_path"] = os.environ["CHROME"]
         b = p.chromium.launch(**kw)
         ctx = b.new_context(viewport={"width": 360, "height": 780})
+        ctx.add_init_script(AUTO)
         # a wipe from outside the app (before any of its scripts run), like the browser clearing site data
         ctx.add_init_script("if(sessionStorage.getItem('__wipe')){sessionStorage.removeItem('__wipe');localStorage.removeItem('fq:progress')}")
         pg = ctx.new_page()
@@ -541,6 +546,7 @@ def main():
         b.close()
         b = p.chromium.launch(**kw)
         ctx2 = b.new_context(viewport={"width": 360, "height": 780})
+        ctx2.add_init_script(AUTO)
         v1 = open(os.path.join(FIX, "progress_v1.json"), encoding="utf8").read()
         ctx2.add_init_script("if(!localStorage.getItem('fq:progress'))localStorage.setItem('fq:progress'," + json.dumps(v1) + ")")
         pg2 = ctx2.new_page()
@@ -607,9 +613,15 @@ def main():
         check(has("השיעור הושלם") and get()["les"]["ps"]["d"] == 1, "lesson 1 did not end well: " + str(get().get("les")))
         check(pg.locator(".cel").count() == 0, "a message covers the end of the lesson")
         check(pg.locator(".fin .cta").is_visible(), "no button to the next station at the end of a lesson")
-        # the word lesson, straight from the end of the lesson
+        # the word lesson, straight from the end of the lesson. The first station of the day shows the streak on the way
+        check(pg.locator(".fin .trol").count() == 1 and pg.locator(".fin .cta b").inner_text() == "מילים חדשות", "the end of the lesson: " + pg.inner_text(".fin"))
         pg.click(".fin .cta")
         pg.wait_for_timeout(200)
+        check(pg.locator(".bigm.st-streak .wkr .on").count() == 1, "the streak is not celebrated after the first station of the day")
+        while pg.locator(".bigm").count():
+            pg.click("[data-act=stnext]")
+            pg.wait_for_timeout(200)
+        check(pg.locator(".shead").count() == 1, "the next station did not open after the streak")
         guided(pg, right=True)
         check(has("8 מילים חדשות") and len(get()["voc"]) == 8 and get()["nd"].get("w:u1b:0") == 1, "the word lesson did not add 8 words: " + str(get().get("voc")))
         for n in (1, 2, 3):
@@ -717,9 +729,119 @@ def main():
         check(not err3, "lessons: script errors " + " | ".join(err3[:3]))
         b.close()
 
+        # the fun part: a gift, the shop, the two games, the stamp of a unit, and effects that can be turned off
+        b = p.chromium.launch(**kw)
+        ctx5 = b.new_context(viewport={"width": 360, "height": 640})
+        pg = ctx5.new_page()
+        err5 = []
+        pg.on("pageerror", lambda e: err5.append(str(e)))
+        pg.clock.install()
+        pg.goto(url)
+        pg.clock.run_for(700)
+        get = lambda: pg.evaluate("JSON.parse(localStorage.getItem('fq:progress'))")
+        pg.evaluate("""() => { const P = JSON.parse(localStorage.getItem('fq:progress')); P.cu = 'u1b'; P.hi = 0; P.xp = 500; for (const t of ['be1', 'beq', 'ps', 'psn']) { P.les[t] = { d: 15, t: 1 }; P.mem[t] = { b: 1, d: 999999, n: 1, u: 1 }; }
+            P.nd = { 'w:u1b:0': 1, 'w:u1b:1': 1, 'f:ps': 1, 'r:u1b': 1 }; for (let i = 0; i < 12; i++) P.lst[i] = 1; P.u = Date.now() + 1; localStorage.setItem('fq:progress', JSON.stringify(P)) }""")
+        pg.reload()
+        pg.clock.run_for(900)
+        check(pg.locator(".bigm.st-hello").count() == 1 and get()["tix"] == 70, "Trolley did not introduce himself: " + str(get()["tix"]))
+        pg.click("[data-act=stnext]")
+        pg.clock.run_for(300)
+        check(pg.locator(".bigm").count() == 0 and "מתנה" in pg.inner_text(".gobar"), "no gift after a test: " + pg.inner_text(".gobar"))
+        pg.click(".gobar .cta")
+        pg.clock.run_for(1500)
+        check(pg.locator(".bigm.st-chest.open").count() == 1 and get()["wear"].get("h") == "cap" and get()["nd"].get("c:ps") == 1, "the gift did not open")
+        pg.click("[data-act=stnext]")
+        pg.clock.run_for(3000)
+        check(pg.locator(".line .now.k-chest").count() == 1 and pg.locator(".trbtn.onl").evaluate("e => e.style.transform") == "", "Trolley did not arrive at the next station")
+        pg.click(".trbtn.onl")
+        pg.clock.run_for(100)
+        check(len(pg.inner_text(".tsay")) > 10, "Trolley says nothing")
+        pg.evaluate("location.hash = '#shop'")
+        pg.clock.run_for(200)
+        pg.click(".good[data-k='c:mint']")
+        pg.clock.run_for(200)
+        P = get()
+        check(P["tix"] == 40 and P["own"].get("c:mint") == 1 and P["wear"]["c"] == "mint" and pg.locator(".good.on[data-k='c:mint']").count() == 1, "buying a color did not work: " + str(P["tix"]))
+        pg.click("[data-act=shtab][data-k=h]")
+        pg.clock.run_for(50)
+        pg.click(".good[data-k='h:crown']")
+        pg.clock.run_for(100)
+        check(get()["tix"] == 40 and "h:crown" not in get()["own"] and pg.locator(".toast").count() == 1, "a crown without enough tickets")
+        check(pg.evaluate("document.documentElement.scrollWidth") <= 361, "the shop is wider than the screen")
+        # the pairs race: a right pair counts, a wrong one does not, and the minute ends by itself
+        pg.evaluate("location.hash = '#practice'")
+        pg.clock.run_for(200)
+        pg.click(".gcard[data-act=race]")
+        pg.clock.run_for(600)
+        pg.click("[data-act=arcgo]")
+        pg.clock.run_for(400)
+        check(pg.locator(".rboard button").count() == 10, "the board of the race is not full")
+        PAIR = """bad => { const V = Object.fromEntries(Object.values(window.VOCAB).join('|').split('|').map(x => x.split('='))), q = k => [...document.querySelectorAll(`.rboard [data-k="${k}"]:not(.ok):not(.ent)`)];
+            for (const a of q(0)) { const h = V[a.textContent], y = h && q(1).find(x => bad ? x.textContent !== h : x.textContent === h); if (y) { a.click(); y.click(); return true } } return false }"""
+        n = 0
+        for _ in range(14):
+            n += 1 if pg.evaluate(PAIR, False) else 0
+            pg.clock.run_for(600)
+        check(n >= 8 and int(pg.inner_text("#rsc")) == n, f"right pairs are not counted: {n}, {pg.inner_text('#rsc')}")
+        pg.evaluate(PAIR, True)
+        pg.clock.run_for(300)
+        check(int(pg.inner_text("#rsc")) == n, "a wrong pair was counted")
+        pg.clock.run_for(62000)
+        P = get()
+        check(pg.locator(".arce").count() == 1 and P["stat"]["raceBest"] == n and P["nd"].get("r:u1b") == 2 and P["daily"]["sess"].get("race") == 1, "the race did not end well: " + str(P["stat"]))
+        # the bridge: a whole sentence lets the train pass, and without an answer it stops three times
+        pg.click(".finb .ghost")
+        pg.clock.run_for(300)
+        while pg.locator(".bigm").count():
+            pg.click("[data-act=stnext]")
+            pg.clock.run_for(300)
+        pg.evaluate("location.hash = '#practice'")
+        pg.clock.run_for(200)
+        pg.click(".gcard[data-act=bridge]")
+        pg.clock.run_for(600)
+        pg.click("[data-act=arcgo]")
+        pg.clock.run_for(300)
+        for k in range(4):
+            en = pg.evaluate("() => { const h = document.querySelector('.bq').innerText.trim(); for (const u of window.UNITS) for (const t of u.tools) for (const e of t.examples) if (e.h.trim() === h) return e.e; }")
+            pg.evaluate("en => { for (const w of en.replace(/[.,!?]/g, '').split(/\\s+/)) { const x = [...document.querySelectorAll('#bank button:not(:disabled)')].find(y => y.textContent === w); if (x) x.click(); } }", en)
+            pg.clock.run_for(1700)
+        check(pg.inner_text("#rsc") == "4" and pg.locator(".hearts .on").count() == 3, "four sentences did not build four bridges: " + pg.inner_text("#rsc"))
+        pg.clock.run_for(70000)
+        P = get()
+        check(pg.locator(".arce").count() == 1 and P["stat"]["bridgeBest"] == 4 and P["nd"].get("i:u1b") == 1 and pg.locator(".arce .card .row").count() == 3, "the bridge did not end after three misses: " + str(P["stat"]))
+        # the stamp of a unit
+        pg.evaluate("location.hash = '#unit-u1b'")
+        pg.clock.run_for(400)
+        pg.locator(".unext [data-act=gate]").click()
+        pg.clock.run_for(300)
+        wait = pg.wait_for_timeout
+        pg.wait_for_timeout = lambda ms: pg.clock.run_for(ms)
+        guided(pg, right=True)
+        pg.wait_for_timeout = wait
+        pg.clock.run_for(1500)
+        pg.click(".finb .cta")
+        pg.clock.run_for(900)
+        seen = []
+        while pg.locator(".bigm").count():
+            seen.append(pg.locator(".bigm").get_attribute("class"))
+            pg.click("[data-act=stnext]")
+            pg.clock.run_for(900)
+        check(any("st-stamp" in x for x in seen) and "u1b" in get()["stp"], "no stamp for a finished unit: " + str(seen))
+        pg.evaluate("location.hash = '#shop'")
+        pg.clock.run_for(200)
+        check(pg.locator(".stampx").count() == 1, "the stamp is not in the passport")
+        pg.evaluate("location.hash = '#progress'")
+        pg.clock.run_for(200)
+        pg.click("[data-act=setb][data-k=fx]")
+        pg.clock.run_for(100)
+        check(pg.evaluate("JSON.parse(localStorage.getItem('fq:settings')).fx") is False, "the effects cannot be turned off")
+        check(not err5, "the fun part: script errors " + " | ".join(err5[:3]))
+        b.close()
+
         # the fast train with a microphone: a fake recognizer that hears what the test tells it
         b = p.chromium.launch(**kw)
         ctx4 = b.new_context(viewport={"width": 360, "height": 640})
+        ctx4.add_init_script(AUTO)
         ctx4.add_init_script("""window.__say = ''; class R { start() { setTimeout(() => { const x = [{ transcript: window.__say }]; x.isFinal = true; this.onresult && this.onresult({ results: [x], resultIndex: 0 }); this.onend && this.onend(); }, 40); } stop() {} abort() {} }
             window.SpeechRecognition = window.webkitSpeechRecognition = R;""")
         pg = ctx4.new_page()

@@ -24,7 +24,7 @@ function sandbox(stored, tts) {
     "\nglobalThis.__t={canon,same,bd,fmt,formulaHTML,paraHTML,exRuns,distract,v3opts,merge,migrate,blank,fix,deckUpdate,build,pool,mk,transferCode,loadTransfer," +
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
-    "curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,unitStars,unitMax," +
+    "curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,unitStars,unitMax," +
     "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
@@ -687,13 +687,14 @@ test("the path: one next station at a time, lessons and words in order, up to th
     P.daily && (P.daily.plan = { warm: 1 }); const x = t.nextUp(); if (x.k === "unit") break; kinds.push(x.k + (x.k === "lesson" ? x.tool + x.n : "")); assert.ok(x.t && x.s && /data-act=/.test(x.attr), JSON.stringify(x));
     if (x.k === "lesson" || x.k === "check") t.setS(round({ mode: x.k, tool: x.tool, n: x.n, uid: "u1b" }));
     else if (["words", "gate", "story", "trip"].includes(x.k)) t.setS(round({ mode: x.k === "words" ? "vocab" : x.k, n: x.n || 0, uid: "u1b" }));
+    else if (x.k === "chest") { P.nd["c:" + x.attr.match(/data-c="(\w+)"/)[1]] = 1; continue; } else if (x.k === "race" || x.k === "bridge") { P.nd[(x.k === "race" ? "r:" : "i:") + "u1b"] = 1; continue; }
     else if (x.k === "flow") t.setS(round({ mode: "flow", tool: "ps" }));
     else if (x.k === "listen") { P.lst[+x.attr.match(/listen-(\d+)/)[1]] = 1; continue; } else if (x.k === "scene") { P.scenes.u1b = { first: ["a"], last: null, ft: 1, lt: 0 }; continue; } else assert.fail(x.k);
     const res = t.finishGuided(); if (x.k === "check" || x.k === "gate") assert.ok(res.pass);
   }
-  assert.deepStrictEqual(kinds, ["lessonps0", "words", "lessonps1", "lessonps2", "lessonps3", "check", "flow", "lessonpsn0", "lessonpsn1", "words", "listen", "lessonpsn2", "lessonpsn3", "check", "trip", "story", "scene", "gate"]);
+  assert.deepStrictEqual(kinds, ["lessonps0", "words", "lessonps1", "lessonps2", "lessonps3", "check", "flow", "chest", "lessonpsn0", "lessonpsn1", "words", "listen", "lessonpsn2", "race", "lessonpsn3", "check", "chest", "bridge", "trip", "story", "scene", "gate"]);
   const nx = t.nextUp(); assert.ok(nx.k === "unit" && /unit-u1c/.test(nx.attr)); assert.strictEqual(Object.keys(P.voc).length, 16);
-  for (const v of UNITS) { const N = t.nodesOf(v); assert.ok(N.length >= 13 && N.length <= 26, v.id + ": " + N.length); assert.strictEqual(N.filter(x => x.k === "check").length, v.tools.length); assert.ok(N.every(x => x.t && x.d && x.ic && x.m && x.attr), v.id); }
+  for (const v of UNITS) { const N = t.nodesOf(v); assert.ok(N.length >= 15 && N.length <= 31, v.id + ": " + N.length); assert.strictEqual(N.filter(x => x.k === "check").length, v.tools.length); assert.ok(N.every(x => x.t && x.d && x.ic && (x.m || x.k === "chest") && x.attr), v.id); }
   for (let w = 0; w < 7; w++) assert.strictEqual(UNITS.filter(v => v.world === w).filter(v => t.nodesOf(v).some(x => x.k === "boss")).length >= 1, true, "no boss at the end of world " + w);
 });
 test("review: memory checks, mistakes and words come back once a day, before the next station", () => {
@@ -765,6 +766,25 @@ test("the speech week by week and the last answers: old progress gets them empty
   const bad = t.migrate({ v: 2, rt: { ps: 7 }, wk: { a: 3, b: { s: "4" } } }); assert.ok(!("ps" in bad.rt) && !("a" in bad.wk) && bad.wk.b.s === 4 && bad.wk.b.c === 0);
   const a = t.blank(), b = t.blank(); a.u = 2; b.u = 1; a.wk = { w1: { s: 5, l: 1, c: 1 } }; b.wk = { w1: { s: 9, l: 2, c: 2 }, w2: { s: 1, l: 0, c: 0 } }; a.nd["y:u1a"] = 1; b.nd["j:u1a"] = 2; b.stat.flowBest = 180;
   const n = t.merge(a, b); assert.ok(n.wk.w1.s === 9 && n.wk.w2.s === 1 && n.nd["y:u1a"] === 1 && n.nd["j:u1a"] === 2 && n.stat.flowBest === 180);
+});
+test("Trolley: every mood and everything that can be worn is drawn, and has a price and a Hebrew name", () => {
+  t.setP(t.blank()); for (const m of ["happy", "joy", "star", "wow", "sad", "think", "sleep"]) { const h = t.trolley(m); assert.ok(h.includes("m-" + m) && !/undefined|NaN/.test(h), m); }
+  for (const a in t.GOODS) { const [name, G, ni] = t.GOODS[a]; assert.ok(/[\u0590-\u05FF]/.test(name)); for (const b in G) { const h = t.trolley("happy", { wear: { [a]: b } }); assert.ok(!/undefined|NaN/.test(h), a + b); assert.ok(/[\u0590-\u05FF]/.test(G[b][ni]), a + b); assert.ok(a + ":" + b === "c:orange" || t.PRICE[a + ":" + b] > 0, "no price: " + a + ":" + b); } }
+  assert.ok(!/undefined/.test(t.trolley("nothing", { wear: { c: "x", h: "y" } })));
+});
+test("gifts: the first one is a hat, the others are tickets or a freeze, and every unit has its stamp", () => {
+  const P = t.blank(); t.setP(P); assert.strictEqual(t.chestGift("ps").own, "h:cap"); P.own["h:cap"] = 1; for (const id of toolIds) { const g = t.chestGift(id); assert.ok(g.fz || (g.tix >= 15 && g.tix <= 30), id); assert.deepStrictEqual(JSON.stringify(g), JSON.stringify(t.chestGift(id))); }
+  for (const u of UNITS) assert.ok(t.stampHTML(u).includes(u.title.slice(0, 4)), u.id);
+  const a = t.blank(), b = t.blank(); a.u = 2; a.tix = 5; a.own = { "c:mint": 1 }; b.tix = 40; b.own = { "h:cap": 1 }; b.wear = { h: "cap" }; b.stp = { u1a: 9 }; const n = t.merge(a, b); assert.ok(n.tix === 40 && n.own["c:mint"] && n.own["h:cap"] && n.wear.h === "cap" && n.stp.u1a === 9);
+  const bad = t.migrate({ v: 2, tix: "x", own: [1], wear: 5 }); assert.ok(bad.tix === 0 && !Array.isArray(bad.own) && typeof bad.wear === "object");
+});
+test("the games: enough pairs without two that look alike, and sentences that were learned, from short to long", () => {
+  const P = t.blank(); t.setP(P); for (const u of UNITS) { P.cu = u.id; u.tools.forEach(x => { P.les[x.id] = { d: 15, t: 1 }; P.mem[x.id] = { b: 0, d: 1e6, n: 0, u: 1 }; });
+    const W = t.racePool(u.id); assert.ok(W.length >= 16, u.id + ": " + W.length); assert.strictEqual(new Set(W.map(x => x.h)).size, W.length, u.id); assert.strictEqual(new Set(W.map(x => x.e.toLowerCase())).size, W.length, u.id); assert.ok(W.every(x => x.e.length <= 24 && x.h.length <= 40), u.id);
+    const B = t.bridgeItems(); assert.ok(B.length >= 8 && B.length <= 12, u.id + ": " + B.length); assert.strictEqual(new Set(B.map(x => x.key)).size, B.length); const L = B.map(x => t.words(x.src.e).length); assert.ok(L.every((x, i) => !i || x >= L[i - 1]), u.id); assert.ok(B.every(x => t.uIdx(t.unitOf(x.t).id) <= t.uIdx(u.id))); }
+});
+test("the end of a round: the streak and the goal are celebrated once a day, and tickets come with them", () => {
+  const P = t.blank(); t.setP(P); P.goal = 2; t.rollDay(); P.days = [t.today()]; P.daily.sess.lesson = 1; let L = t.posts([]); assert.strictEqual(L.map(x => x.k).join(), "streak"); P.daily.sess.lesson = 2; const n = P.tix; L = t.posts([{ k: "level", t: "x", d: "y" }]); assert.strictEqual(L.map(x => x.k).join(), "goal,level"); assert.strictEqual(P.tix, n + 10); assert.strictEqual(t.posts([]).length, 0);
 });
 test("the unit test covers every tool, opens the unit for someone who knows it, and needs 80%", () => {
   for (const u of UNITS) { t.setP(t.blank()); const g = t.gateItems(u); assert.ok(g.length >= 8 && g.length <= 13, u.id + ": " + g.length); for (const x of u.tools) assert.ok(g.filter(y => y.t === x.id).length >= 3, u.id + " " + x.id); assert.ok(g.filter(y => y.type === "speak").length === u.tools.length, u.id); }

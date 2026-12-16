@@ -35,11 +35,13 @@ const QUESTS={
  sixty:{t:'דבר 60 שניות על נושא',n:1,v:d=>d.sess.sixty||0},
  story:{t:'סיים פרק ב״מזוודה הכחולה״',n:1,v:d=>d.sess.story||0},
  flow:{t:'סיים נסיעה ברכבת המהירה',n:1,v:d=>d.sess.flow||0},
+ race:{t:'שחק ב״מרוץ הזוגות״',n:1,v:d=>d.sess.race||0},
+ bridge:{t:'שחק ב״גשר״',n:1,v:d=>d.sess.bridge||0},
  trip:{t:'סיים מסע של משפט',n:1,v:d=>d.sess.trip||0},
  listen:{t:'האזן לשיחה וענה נכון',n:1,v:d=>d.sess.listen||0}
 };
 function pickQuests(day){const r=seeded('fq'+day);const pick=a=>a[Math.floor(r()*a.length)];
- const c=['lesson','lesson','lesson','talk','talk','pick','speed','mixed','shadow','trap5','tiles4','trans','listen','flow','flow','trip'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
+ const c=['lesson','lesson','lesson','talk','talk','pick','speed','mixed','shadow','trap5','tiles4','trans','listen','flow','flow','trip','race','bridge','bridge'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
  return [pick(['correct15','correct15','correct25']),pick(['spoken5','spoken10','speak3']),pick(c)]}
 function blankDaily(d){return {d,correct:0,spoken:0,mine:0,sess:{},types:{},q:pickQuests(d),done:{},all:0,clear:0}}
 function rollDay(){const t=today();if(!P.daily||P.daily.d!==t)P.daily=blankDaily(t);
@@ -64,7 +66,7 @@ function gameMission(){addXP(XP.mission);achCheck();save()}
 /* an activity outside the practice sessions (60 seconds, listening, the ladder…) counts toward today's quests */
 function gameAct(kind){rollDay();P.daily.sess[kind]=(P.daily.sess[kind]||0)+1;questCheck();achCheck();save()}
 function gameMine(){rollDay();P.daily.mine++;questCheck();achCheck();save()}
-function questCheck(){const d=P.daily;if(!d)return;for(const q of d.q){const Q=QUESTS[q];if(Q&&!d.done[q]&&Q.v(d)>=Q.n){d.done[q]=Date.now();addXP(XP.quest);celebrate({k:'quest',t:'משימה הושלמה: '+Q.t,d:'+'+XP.quest+' נקודות'})}}
+function questCheck(){const d=P.daily;if(!d)return;for(const q of d.q){const Q=QUESTS[q];if(Q&&!d.done[q]&&Q.v(d)>=Q.n){d.done[q]=Date.now();addXP(XP.quest);addTix(5);celebrate({k:'quest',t:'משימה הושלמה: '+Q.t,d:'+'+XP.quest+' נקודות, ועוד 5 כרטיסים'})}}
  if(!d.all&&d.q.every(q=>d.done[q])){d.all=1;P.stat.allQuests++;addXP(XP.allQuests);celebrate({k:'quest',t:'כל המשימות של היום',d:'+'+XP.allQuests+' נקודות בונוס'})}
  const w=P.week;if(w&&!w.done&&w.spoken>=WEEK.spoken&&w.days.length>=WEEK.days){w.done=1;addXP(XP.week);celebrate({k:'quest',t:'האתגר השבועי הושלם',d:'+'+XP.week+' נקודות'})}}
 const WEEK={spoken:30,days:4};
@@ -102,6 +104,9 @@ const ACH=[
  {id:'epall',t:'הסיפור השלם',d:'כל הפרקים של ״המזוודה הכחולה״',ok:()=>EPIS().every(u=>P.nd['y:'+u.id]),ic:'trophy'},
  {id:'kmh200',t:'רכבת מהירה',d:'200 קמ״ש ברכבת המהירה',ok:()=>(P.stat.flowBest||0)>=200,ic:'bolt'},
  {id:'fast5',t:'יוצא מעצמו',d:'5 כלים שיוצאים לך מהר, בקול',ok:()=>T.filter(t=>((P.tools[t.id]||{}).fast||0)>=8).length>=5,ic:'bolt'},
+ {id:'race20',t:'מהיר עם מילים',d:'20 זוגות במרוץ הזוגות',ok:()=>(P.stat.raceBest||0)>=20,ic:'bolt'},
+ {id:'bridge12',t:'בונה גשרים',d:'כל 12 המשפטים בגשר',ok:()=>(P.stat.bridgeBest||0)>=12,ic:'trophy'},
+ {id:'stamp5',t:'דרכון מלא',d:'חותמות של 5 יחידות',ok:()=>UNITS.filter(stamped).length>=5,ic:'map'},
  {id:'sixty',t:'דקה שלמה',d:'דיברת 60 שניות על נושא',ok:()=>(P.flu||[]).length>=1,ic:'mic'},
  {id:'sixty10',t:'עשר דקות',d:'עשר פעמים 60 שניות',ok:()=>(P.flu||[]).length>=10,ic:'mic'},
  {id:'rec1',t:'ההקלטה הראשונה',d:'ההקלטה החודשית הראשונה שלך',ok:()=>(P.recs||[]).length>=1,ic:'mic'},
@@ -116,7 +121,7 @@ const achIcon=k=>SV+(ACH_IC[k]||ACH_IC.star)+'</svg>';
 let CEL=[],CELON=false;
 function celebrate(o){CEL.push(o);if(CEL.length>6)CEL.splice(1,CEL.length-6);if(!CELON)nextCel()}
 /* nothing covers a lesson: what was earned waits for its end */
-const celHold=()=>typeof location==='object'&&location.hash==='#session'&&S&&!S._fin&&GUIDED.has(S.mode);
+const celHold=()=>(ARC&&ARC.hold)||typeof location==='object'&&location.hash==='#session'&&S&&!S._fin&&GUIDED.has(S.mode);
 function nextCel(){if(celHold()){CELON=false;return}const o=CEL.shift();if(!o){CELON=false;return}CELON=true;const d=document.createElement('div');d.className='cel cel-'+o.k;d.setAttribute('role','status');
  const ic=o.k==='level'?'trophy':o.k==='star'?'star':o.k==='freeze'?'snow':o.k==='quest'?'target':'trophy';
  d.innerHTML=`<span class="celic">${achIcon(ic)}</span><span><b>${esc(o.t)}</b>${o.d?`<br><span class="small">${esc(o.d)}</span>`:''}</span>`;

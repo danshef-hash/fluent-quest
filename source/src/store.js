@@ -10,14 +10,16 @@ const LK='fq:progress',MK='fq:mine',SK='fq:settings';
 const blankTools=()=>{const o={};T.forEach(t=>o[t.id]={rec:0,build:0,say:0,fast:0,indep:0});o.v3={rec:0,fast:0};return o};
 const blankScene=()=>({first:null,last:null,ft:0,lt:0}),blankMission=()=>({done:0,fb:null,t:0});
 const blank=()=>({v:SCHEMA,u:0,days:[],spoken:0,answers:0,correct:0,recent:[],tools:blankTools(),deck:{},scene:blankScene(),mission:blankMission(),read:{},err:{},rate:1,
- xp:0,ach:{},best:0,freeze:0,fz7:0,fzd:'',frozen:[],daily:null,week:null,place:null,stat:{sessions:0,speedBest:0,reviewClear:0,allQuests:0,flowBest:0},
+ xp:0,ach:{},best:0,freeze:0,fz7:0,fzd:'',frozen:[],daily:null,week:null,place:null,stat:{sessions:0,speedBest:0,reviewClear:0,allQuests:0,flowBest:0,raceBest:0,bridgeBest:0},
  scenes:{},missions:{},cu:'',
  flu:[],recs:[],ladder:{},snd:{},lst:{},deb:0,
  les:{},mem:{},me:{},res:null,
  /* nd = the stations of the path that are not lessons, voc = words over time {b,d,u}, goal = stations a day */
  nd:{},voc:{},goal:2,
  /* rt = the last answers of every tool, wk = sentences aloud and the time to start, week by week */
- rt:{},wk:{}});
+ rt:{},wk:{},
+ /* the fun part: tickets, what was bought, what Trolley wears, the days of the stamps, and whether he introduced himself */
+ tix:0,own:{},wear:{},stp:{},hi:0});
 function lsGet(k){try{const v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function fix(o){const b=blank();if(!o||typeof o!=='object'||Array.isArray(o))return b;for(const k in b){if(o[k]===undefined||o[k]===null&&b[k]!==null)o[k]=b[k]}
@@ -26,8 +28,8 @@ function fix(o){const b=blank();if(!o||typeof o!=='object'||Array.isArray(o))ret
  ['scenes','missions'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
  for(const k in o.scenes)o.scenes[k]=Object.assign(blankScene(),o.scenes[k]||{});for(const k in o.missions)o.missions[k]=Object.assign(blankMission(),o.missions[k]||{});
  if(typeof o.cu!=='string')o.cu='';
- ['flu','recs'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});['ladder','snd','lst','les','mem','me','nd','voc','rt','wk'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
- for(const k in o.voc){const m=o.voc[k];if(!m||typeof m!=='object'||!isFinite(m.d)){delete o.voc[k];continue}m.b=Math.max(0,+m.b||0)}for(const k in o.wk){const w=o.wk[k];if(!w||typeof w!=='object')delete o.wk[k];else ['s','l','c'].forEach(f=>{w[f]=+w[f]||0})}for(const k in o.rt)if(typeof o.rt[k]!=='string')delete o.rt[k];o.goal=[1,2,4].includes(+o.goal)?+o.goal:2;
+ ['flu','recs'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});['ladder','snd','lst','les','mem','me','nd','voc','rt','wk','own','wear','stp'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
+ for(const k in o.voc){const m=o.voc[k];if(!m||typeof m!=='object'||!isFinite(m.d)){delete o.voc[k];continue}m.b=Math.max(0,+m.b||0)}for(const k in o.wk){const w=o.wk[k];if(!w||typeof w!=='object')delete o.wk[k];else ['s','l','c'].forEach(f=>{w[f]=+w[f]||0})}for(const k in o.rt)if(typeof o.rt[k]!=='string')delete o.rt[k];o.tix=Math.max(0,+o.tix||0);o.goal=[1,2,4].includes(+o.goal)?+o.goal:2;
  for(const k in o.mem){const m=o.mem[k];if(!m||typeof m!=='object'||!isFinite(m.d)){delete o.mem[k];continue}m.b=Math.max(0,+m.b||0)}for(const k in o.les){const l=o.les[k];if(!l||typeof l!=='object')delete o.les[k];else l.d=+l.d||0}
  if(o.res&&typeof o.res!=='object')o.res=null;o.deb=+o.deb||0;
  if(!Array.isArray(o.days))o.days=[];if(!Array.isArray(o.recent))o.recent=[];if(!Array.isArray(o.frozen))o.frozen=[];
@@ -79,6 +81,7 @@ function merge(a,b){a=migrate(a);b=migrate(b);const newer=a.u>=b.u?a:b,o=newer==
  for(const k in o.les){const x=o.les[k],y=n.les[k];n.les[k]=y?{d:(x.d||0)|(y.d||0),t:Math.max(x.t||0,y.t||0)}:x}
  for(const k in o.mem){const x=o.mem[k],y=n.mem[k];if(!y||(x.u||0)>(y.u||0))n.mem[k]=x}
  for(const k in o.me)if(!n.me[k])n.me[k]=o.me[k];
+ n.tix=Math.max(a.tix||0,b.tix||0);n.hi=a.hi||b.hi?1:0;n.own=Object.assign({},a.own,b.own);n.stp=Object.assign({},o.stp,n.stp);if(!Object.keys(n.wear).length)n.wear=o.wear||{};
  n.rt=Object.assign({},o.rt,n.rt);for(const k in o.wk)if(!n.wk[k]||o.wk[k].s>n.wk[k].s)n.wk[k]=o.wk[k];
  for(const k in o.voc){const x=o.voc[k],y=n.voc[k];if(!y||(x.u||0)>(y.u||0))n.voc[k]=x}for(const k in o.nd)n.nd[k]=Math.max(n.nd[k]||0,o.nd[k]||0);
  if(o.place&&(!n.place||(o.place.t||0)>(n.place.t||0)))n.place=o.place;

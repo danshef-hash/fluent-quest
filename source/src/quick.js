@@ -11,13 +11,6 @@
    The wrong answers come from wagons.js, so each of them has its own reason. */
 const QT=new Set(['tip','gap','best','hear','htiles','match','pq','rep','vf','vh','ve','vs','vm']);
 
-/* ---------- sounds and vibration (Settings can turn them off) ---------- */
-let AC=null;
-function sfx(k,up){if(SET.snd===false)return;try{const X=window.AudioContext||window.webkitAudioContext;if(!X)return;AC=AC||new X();if(AC.state==='suspended')AC.resume();const t=AC.currentTime;
- const note=(f,at,d,ty,g)=>{const o=AC.createOscillator(),v=AC.createGain();o.type=ty||'sine';o.frequency.value=f;v.gain.setValueAtTime(0,t+at);v.gain.linearRampToValueAtTime(g||.12,t+at+.012);v.gain.exponentialRampToValueAtTime(.0001,t+at+d);o.connect(v);v.connect(AC.destination);o.start(t+at);o.stop(t+at+d+.02)};
- const s=Math.pow(2,Math.min(up||0,5)*2/12);
- if(k==='ok'){note(659*s,0,.16);note(988*s,.09,.26)}else if(k==='no'){note(220,0,.16,'triangle',.14);note(175,.1,.24,'triangle',.14)}else if(k==='tap')note(520,0,.05,'sine',.05);else if(k==='end')[523,659,784,1047].forEach((f,i)=>note(f,i*.1,.34))}catch(e){}}
-function buzz(p){if(SET.snd===false)return;try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 /* reads the right sentence after an answer. Quiet: when the phone has no English voice, nothing happens. */
 function autoSay(s){if(SET.auto===false||!HAS_TTS||!s||(S&&S.mute))return;try{pickVoice();if(!VOICES.length&&TTSBAD)return;speechSynthesis.cancel();speechSynthesis.speak(utter(String(s).replace(/…/g,''),VOICE,false))}catch(e){}}
 
@@ -110,7 +103,7 @@ function mcqQ(it){const s=it.src;it._why={};
 /* ---------- drawing ---------- */
 const hiEx=m=>esc(m).replace(/\*(.+?)\*/g,'<mark>$1</mark>');
 function tipHTML(it){const s=it.src,sec=TM[it.t].sections[s.s];const H=p=>p.startsWith('§')?formulaHTML(p.slice(1)):paraHTML(p);setTimeout(()=>{if(S&&S.items[S.i]===it)autoSay(s.e)},450);
- return `<div class="tip"><span class="tipi">${uIcon('bulb')}</span><p class="tipt">${fmt(s.t)}</p><div class="tipx"><div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="ltr tipe">${hiEx(s.m)}</div></div><p class="heb0">${esc(s.h)}</p></div>${sec?`<details class="moreb"><summary>להסבר המלא</summary><h3>${fmt(sec.h)}</h3><div class="secs">${sec.p.map(H).join('')}</div></details>`:''}</div>${acts('<button class="btn wide" data-act="next">הבנתי</button>')}`}
+ return `<div class="tip"><div class="tiptr">${trolley('happy',{cls:'peek'})}<span class="tipi">${uIcon('bulb')}</span></div><p class="tipt">${fmt(s.t)}</p><div class="tipx"><div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="ltr tipe">${hiEx(s.m)}</div></div><p class="heb0">${esc(s.h)}</p></div>${sec?`<details class="moreb"><summary>להסבר המלא</summary><h3>${fmt(sec.h)}</h3><div class="secs">${sec.p.map(H).join('')}</div></details>`:''}</div>${acts('<button class="btn wide" data-act="next">הבנתי</button>')}`}
 const acts=b=>`<div class="acts">${b}</div>`;
 function vfHTML(it){const s=it.src,x=it.ex;setTimeout(()=>{if(S&&S.items[S.i]===it)autoSay(s.w)},350);
  return `<div class="tip"><div class="row" style="flex-wrap:nowrap">${playBtn(s.w)}<div class="ltr vw">${esc(s.w)}</div></div><p class="vhe">${esc(s.h)}</p>${x?`<div class="tipx"><div class="row" style="flex-wrap:nowrap">${playBtn(x.e)}<div class="ltr tipe">${esc(x.e.slice(0,x.at))}<mark>${esc(x.f)}</mark>${esc(x.e.slice(x.at+x.f.length))}</div></div><p class="heb0">${esc(x.h)}</p></div>`:''}</div>${acts('<button class="btn wide" data-act="next">הבנתי</button>')}`}
@@ -120,7 +113,7 @@ function matchHTML(it){it._done=false;it._err=0;it._left=4;it._sel=null;const r=
  return `<div class="match">${col(1,'')}${col(0,'ltr')}</div><div id="fb"></div>`}
 function matchTap(b){const it=S.items[S.i];if(!it||it._done)return;const k=b.dataset.k,i=b.dataset.i,s=it._sel;if(k==='0')autoSay(it.pairs[+i][0]);
  if(!s||s.dataset.k===k){if(s)s.classList.remove('on');if(s===b){it._sel=null;return}b.classList.add('on');it._sel=b;sfx('tap');return}
- it._sel=null;s.classList.remove('on');if(s.dataset.i===i){[s,b].forEach(x=>{x.classList.add('ok');x.disabled=true});it._left--;if(it._left)sfx('tap');else{it._done=true;const ok=it._err<=1;finish(it,ok);putSheet(sheet(ok,{t:ok?null:'סיימת. הזוגות יחזרו עוד פעם.'}))}}
+ it._sel=null;s.classList.remove('on');if(s.dataset.i===i){[s,b].forEach(x=>{x.classList.add('ok');x.disabled=true;sparkEl(x,8,180)});it._left--;if(it._left)sfx('tap');else{it._done=true;const ok=it._err<=1;finish(it,ok);putSheet(sheet(ok,{t:ok?null:'סיימת. הזוגות יחזרו עוד פעם.'}))}}
  else{it._err++;[s,b].forEach(x=>{x.classList.remove('no');void x.offsetWidth;x.classList.add('no');setTimeout(()=>x.classList.remove('no'),450)});buzz(40)}}
 
 /* ---------- speaking: the phone listens, compares, and shows which words it caught ---------- */
@@ -153,10 +146,10 @@ const ICOK=SV+'<path d="M5 12.500l4.500 4.500L19 7.500"/></svg>',ICNO=SV+'<path 
 /* the first sentence of an explanation: enough for now, the rest is one tap away */
 function short1(y){y=String(y||'');const m=y.match(/^[\s\S]{24,}?[.?!](?=\s|$)/);return m?m[0]:y}
 function sheet(ok,o={}){const t=o.t||(ok?PRAISE[(S?S.i:0)%PRAISE.length]:'התשובה הנכונה:');
- return `<div class="fb sheet ${ok===null?'':ok?'ok':'no'}"><h3>${ok===null?'':`<span class="fi">${ok?ICOK:ICNO}</span>`}${esc(t)}</h3><div class="fbin">${o.pre||''}${o.en?`<div class="row fben">${playBtn(o.en)}<div class="ltr">${enW(o.en)}</div></div>`:''}${o.he?`<p class="heb0">${esc(o.he)}</p>`:''}${o.short?`<p class="why1">${fmt(o.short)}</p>`:''}${o.full?`<details class="moreb"><summary>${o.sum||(ok?'למה?':'הסבר מלא')}</summary><div class="full">${o.full}</div></details>`:''}${o.post||''}</div>${o.btn===undefined?nextBtn:o.btn}</div>`}
+ return `<div class="fb sheet ${ok===null?'':ok?'ok':'no'}"><span class="shtr">${trolley(ok===null?'think':ok?(S&&S.combo>=5?'star':'joy'):'sad',{cls:ok===null?'peek':ok?'hop':'nod'})}</span><h3>${ok===null?'':`<span class="fi">${ok?ICOK:ICNO}</span>`}${esc(t)}</h3><div class="fbin">${o.pre||''}${o.en?`<div class="row fben">${playBtn(o.en)}<div class="ltr">${enW(o.en)}</div></div>`:''}${o.he?`<p class="heb0">${esc(o.he)}</p>`:''}${o.short?`<p class="why1">${fmt(o.short)}</p>`:''}${o.full?`<details class="moreb"><summary>${o.sum||(ok?'למה?':'הסבר מלא')}</summary><div class="full">${o.full}</div></details>`:''}${o.post||''}</div>${o.btn===undefined?nextBtn:o.btn}</div>`}
 function putSheet(h,en){const f=$('#fb');if(!f)return;f.innerHTML=h;padSheet();if(en)autoSay(en)}
 /* the question stays reachable above the sheet */
-function padSheet(){const b=document.querySelector('#fb .sheet,#chn .sheet');view.style.paddingBottom=b?b.offsetHeight+20+'px':'';if(!b)return;const a=document.querySelector('.opts .ok,#ansrow,.sess .q');if(!a)return;const d=a.getBoundingClientRect().bottom+12-(innerHeight-b.offsetHeight);if(d>0)scrollBy({top:d,behavior:calm()?'auto':'smooth'})}
+function padSheet(){const b=document.querySelector('#fb .sheet,#chn .sheet');view.style.paddingBottom=b?b.offsetHeight+20+'px':'';if(!b)return;const a=document.querySelector('.opts .ok,#ansrow,.sess .q');if(!a)return;const d=a.getBoundingClientRect().bottom+30-(innerHeight-b.offsetHeight);if(d>0)scrollBy({top:d,behavior:calm()?'auto':'smooth'})}
 const comboChip=()=>{const c=$('#combo');if(c){const n=S.combo||0;c.innerHTML=n>=3?achIcon('flame')+'<b>'+n+'</b>':'';c.classList.toggle('on',n>=3);if(n>=3&&n%5===0){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}};
 
 /* ---------- words over time: the same steps as the tools (1, 3, 7, 16, 35 days) ---------- */

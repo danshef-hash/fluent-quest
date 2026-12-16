@@ -226,7 +226,7 @@ function drawWag(it){const tr=$('#wtr'),q=$('#wq');if(!tr)return;const c=it.w.sl
  q.innerHTML=`<div class="opts" id="wopts">${o.map(v=>`<button data-act="wag" data-v="${esc(v)}" class="${HEB.test(v)?'':'ltr'}" ${it._bad.includes(v)?'disabled':''}>${esc(v)}</button>`).join('')}</div><div id="wy" aria-live="polite"></div>`}
 function wagTap(btn){const it=S.items[S.i];if(!it||it._done)return;const x=it.w[it._p],v=btn.dataset.v;
  if(v!==x.w){it._err++;sfx('no');buzz(40);it._bad.push(v);btn.disabled=true;btn.classList.add('no');const y=x.o.find(o=>o[0]===v);$('#wy').innerHTML=`<p class="whyno">${fmt(y?y[1]:'')}</p>`;return}
- it._bad=[];sfx('tap');it._p++;while(it._p<it.w.length&&!it.w[it._p].o)it._p++;drawWag(it);if(it._p>=it.w.length){it._done=true;const ok=it._err===0;finish(it,ok);const s=it.src;
+ it._bad=[];sfx('clack');it._p++;while(it._p<it.w.length&&!it.w[it._p].o)it._p++;drawWag(it);if(it._p>=it.w.length){it._done=true;const ok=it._err===0;finish(it,ok);const s=it.src;
   putSheet(sheet(ok,{t:ok?null:'הרכבת מוכנה. היא תחזור עוד פעם.',en:s.e,full:`${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e)}`}),s.e);return}
  fitTrains()}
 const foldBd=(s,fold)=>{const b=bdHTML(s);return !b?'':fold?`<details class="moreb"><summary>פירוק המשפט</summary>${b}</details>`:`<h3 style="margin-top:12px">פירוק המשפט</h3>${b}`};
