@@ -11,8 +11,11 @@
    The wrong answers come from wagons.js, so each of them has its own reason. */
 const QT=new Set(['tip','gap','best','hear','htiles','match','pq','rep','vf','vh','ve','vs','vm']);
 
-/* reads the right sentence after an answer. Quiet: when the phone has no English voice, nothing happens. */
-function autoSay(s){if(SET.auto===false||!HAS_TTS||!s||(S&&S.mute))return;ttsPlay([{e:String(s).replace(/…/g,''),r:slowR()}],{quiet:true})}
+/* "cannot listen now" is only for the round where it was pressed */
+const muted=()=>cur==='session'&&!!S&&!!S.mute;
+/* tapSay: the learner tapped a word or Trolley. autoSay: the app reads by itself, and the settings can turn it off. Quiet: when the phone has no English voice, nothing happens. */
+function tapSay(s){if(!HAS_TTS||!s||muted())return;ttsPlay([{e:String(s).replace(/…/g,''),r:slowR()}],{quiet:true})}
+function autoSay(s){if(SET.auto!==false)tapSay(s)}
 
 /* ---------- words: the list of every unit, and the Hebrew of a word that is tapped ---------- */
 const VOC={},VOCU={};
@@ -44,7 +47,7 @@ const wKey=t=>t.toLowerCase().replace(/’/g,"'").replace(/^[^a-z']+|[^a-z']+$/g
 /* an English sentence whose words can be tapped */
 function enW(s){const D=DX();return String(s).split(/(\s+)/).map(t=>/^\s*$/.test(t)?t:D[wKey(t)]?`<span class="wd" data-act="wd" data-w="${esc(wKey(t))}">${esc(t)}</span>`:esc(t)).join('')}
 function wordPop(el){document.querySelectorAll('.wpop').forEach(x=>x.remove());const x=DX()[el.dataset.w];if(!x)return;const d=document.createElement('div');d.className='wpop';d.setAttribute('role','status');d.innerHTML=`<b dir="ltr">${esc(x[0])}</b><span>${esc(x[1])}</span>`;document.body.appendChild(d);
- const r=el.getBoundingClientRect(),w=d.offsetWidth;d.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';d.style.top=(r.top>64?r.top-d.offsetHeight-8:r.bottom+8)+'px';clearTimeout(wordPop.t);wordPop.t=setTimeout(()=>d.remove(),3500);autoSay(el.dataset.w)}
+ const r=el.getBoundingClientRect(),w=d.offsetWidth;d.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';d.style.top=(r.top>64?r.top-d.offsetHeight-8:r.bottom+8)+'px';clearTimeout(wordPop.t);wordPop.t=setTimeout(()=>d.remove(),3500);tapSay(el.dataset.w)}
 
 /* ---------- the items ---------- */
 const gramK=x=>x.o&&x.k!=='subj'&&x.k!=='rest';
@@ -103,16 +106,16 @@ function mcqQ(it){const s=it.src;it._why={};
 
 /* ---------- drawing ---------- */
 const hiEx=m=>esc(m).replace(/\*(.+?)\*/g,'<mark>$1</mark>');
-function tipHTML(it){const s=it.src,sec=TM[it.t].sections[s.s];const H=p=>p.startsWith('§')?formulaHTML(p.slice(1)):paraHTML(p);setTimeout(()=>{if(S&&S.items[S.i]===it)autoSay(s.e)},450);
+function tipHTML(it){const s=it.src,sec=TM[it.t].sections[s.s];const H=p=>p.startsWith('§')?formulaHTML(p.slice(1)):paraHTML(p);ttsSoon(it,450,()=>autoSay(s.e));
  return `<div class="tip"><div class="tiptr">${trolley('happy',{cls:'peek'})}<span class="tipi">${uIcon('bulb')}</span></div><p class="tipt">${fmt(s.t)}</p><div class="tipx"><div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="ltr tipe">${hiEx(s.m)}</div></div><p class="heb0">${esc(s.h)}</p></div>${sec?`<details class="moreb"><summary>להסבר המלא</summary><h3>${fmt(sec.h)}</h3><div class="secs">${sec.p.map(H).join('')}</div></details>`:''}</div>${acts('<button class="btn wide" data-act="next">הבנתי</button>')}`}
 const acts=b=>`<div class="acts">${b}</div>`;
-function vfHTML(it){const s=it.src,x=it.ex;setTimeout(()=>{if(S&&S.items[S.i]===it)autoSay(s.w)},350);
+function vfHTML(it){const s=it.src,x=it.ex;ttsSoon(it,350,()=>autoSay(s.w));
  return `<div class="tip"><div class="row" style="flex-wrap:nowrap">${playBtn(s.w)}<div class="ltr vw">${esc(s.w)}</div></div><p class="vhe">${esc(s.h)}</p>${x?`<div class="tipx"><div class="row" style="flex-wrap:nowrap">${playBtn(x.e)}<div class="ltr tipe">${esc(x.e.slice(0,x.at))}<mark>${esc(x.f)}</mark>${esc(x.e.slice(x.at+x.f.length))}</div></div><p class="heb0">${esc(x.h)}</p></div>`:''}</div>${acts('<button class="btn wide" data-act="next">הבנתי</button>')}`}
 /* four pairs: tap one on each side */
 function matchHTML(it){it._done=false;it._err=0;it._left=4;it._sel=null;const r=seeded(it.key+'r'),mix=a=>a.map(x=>[x,r()]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);const I=[0,1,2,3];
  const col=(k,c)=>`<div class="mcol">${mix(I).map(i=>`<button class="${c}" data-act="mt" data-k="${k}" data-i="${i}">${esc(it.pairs[i][k])}</button>`).join('')}</div>`;
  return `<div class="match">${col(1,'')}${col(0,'ltr')}</div><div id="fb"></div>`}
-function matchTap(b){const it=S.items[S.i];if(!it||it._done)return;const k=b.dataset.k,i=b.dataset.i,s=it._sel;if(k==='0')autoSay(it.pairs[+i][0]);
+function matchTap(b){const it=S.items[S.i];if(!it||it._done)return;const k=b.dataset.k,i=b.dataset.i,s=it._sel;if(k==='0')tapSay(it.pairs[+i][0]);
  if(!s||s.dataset.k===k){if(s)s.classList.remove('on');if(s===b){it._sel=null;return}b.classList.add('on');it._sel=b;sfx('tap');return}
  it._sel=null;s.classList.remove('on');if(s.dataset.i===i){[s,b].forEach(x=>{x.classList.add('ok');x.disabled=true;sparkEl(x,8,180)});it._left--;if(it._left)sfx('tap');else{it._done=true;const ok=it._err<=1;finish(it,ok);putSheet(sheet(ok,{t:ok?null:'סיימת. הזוגות יחזרו עוד פעם.'}))}}
  else{it._err++;[s,b].forEach(x=>{x.classList.remove('no');void x.offsetWidth;x.classList.add('no');setTimeout(()=>x.classList.remove('no'),450)});buzz(40)}}
@@ -129,7 +132,7 @@ function earStart(btn,done){if(EAR){try{EAR.stop()}catch(e){}return}if(!SR)retur
  r.onend=()=>{if(EAR===r)EAR=null;if(btn.isConnected){btn.classList.remove('rec');if(lab)lab.textContent='לחץ ודבר'}if(fin&&fin.length)done(fin)};
  try{r.start()}catch(e){EAR=null;btn.classList.remove('rec')}}
 const micMain=a=>`<button class="btn wide micb" data-act="${a}">${IC.mic}<b>לחץ ודבר</b></button><div id="heard" class="ltr mut small" aria-live="polite"></div>`;
-function repHTML(it){const s=it.src;it._done=false;setTimeout(()=>{if(S&&S.items[S.i]===it)autoSay(s.e)},400);
+function repHTML(it){const s=it.src;it._done=false;ttsSoon(it,400,()=>autoSay(s.e));
  return `<div class="seen"><div class="q ltr">${enW(s.e)}</div><p class="heb0">${esc(s.h)}</p></div>${bigPlay(s.e)}<div id="fb"></div>${acts((canTalk()&&!S.nomic?micMain('repmic')+'<button class="ghost wide" data-act="repdone">אמרתי בלי מיקרופון</button>':'<button class="btn wide" data-act="repdone">אמרתי בקול</button>')+noTalk())}`}
 const noTalk=()=>S&&(S.mode==='check'||S.mode==='gate')?'':'<button class="link" data-act="notalk">לא יכול לדבר עכשיו</button>';
 function repMic(btn){const it=S.items[S.i];earStart(btn,h=>{if(!S||S.items[S.i]!==it||it._done)return;const r=Math.max(...h.map(x=>cover(x,[it.src.e].concat(arr(it.src.a)))));MICUSED=true;if(r>=.6){repDone(it,r);return}
@@ -139,7 +142,8 @@ function repDone(it,r){if(!it||it._done)return;it._done=true;earStop();addSpoken
 function swapItems(map){if(!S)return;const L=S.items.slice(0,S.i);S.items.slice(S.i).forEach(x=>{const k=map(x);if(k===undefined)L.push(x);else if(k){const y=mk(k);if(y){if(x._re)y._re=true;if(x._m)y._m=x._m;L.push(y)}else L.push(x)}});S.items=L;renderSession()}
 function noTalkNow(){S.notalk=true;if(S.mode==='flow'){const k=[...new Set(S.items.slice(S.i).filter(x=>x.type==='flow').map(x=>x.key.split(':').slice(1,3).join(':')))];S.items=S.items.slice(0,S.i).concat(k.map(x=>mk('tiles:'+x)||mk('best:'+x)).filter(Boolean));S.quiet=true;renderSession();return}
  swapItems(x=>{const p=x.key.split(':');if(p[0]==='st')return x.type!=='say'?undefined:['t','b'].map(m=>p.slice(0,3).join(':')+':'+m).find(k=>mk(k))||undefined;if(p[0]==='ts')return p.slice(0,3).join(':')+':t';if(x.type==='stell')return null;if(x.type==='say')return mk('best:'+p[1]+':'+p[2])?'best:'+p[1]+':'+p[2]:'tiles:'+p[1]+':'+p[2];if(x.type==='chain'||x.type==='rep'||x.type==='shadow')return null;return undefined})}
-function muteNow(){S.mute=true;swapItems(x=>{const p=x.key.split(':');if(x.type==='hear'){const b='best:'+p[1]+':'+p[2];return mk(b)?b:'tiles:'+p[1]+':'+p[2]}if(x.type==='htiles')return 'tiles:'+p[1]+':'+p[2];return undefined})}
+function muteNow(){S.mute=true;hearOff()}
+function hearOff(){swapItems(x=>{const p=x.key.split(':');if(x.type==='hear'){const b='best:'+p[1]+':'+p[2];return mk(b)?b:'tiles:'+p[1]+':'+p[2]}if(x.type==='htiles')return 'tiles:'+p[1]+':'+p[2];return undefined})}
 
 /* ---------- the answer sheet at the bottom ---------- */
 const PRAISE=['נכון!','מעולה!','בדיוק!','יפה מאוד!','מצוין!'];

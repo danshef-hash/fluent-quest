@@ -962,7 +962,8 @@ def main():
             for _ in range(2):
                 pg.evaluate("window.__said.length = 0")
                 pg.click("[data-act=lplay]")
-                pg.wait_for_timeout({"net": 3400, "dead": 8600, "empty": 1200}.get(mode, 500))
+                # after 0.8 seconds another tap starts the reading over; before that it lets the first one go on
+                pg.wait_for_timeout({"net": 4200, "dead": 10600, "empty": 1500}.get(mode, 1100))
             said = pg.evaluate("[window.__said.length, window.LISTEN[2].lines.every(l => window.__said.includes(l.e))]")
             if mode == "dead":
                 check(said[0] == 0 and pg.locator(".toast button").count() == 1, "a phone without a voice is silent and says nothing")
@@ -975,6 +976,53 @@ def main():
                 pg.click("[data-act=novoice]")
                 check(pg.locator(".vtip li").count() == 3, "the voice check gives no advice")
             c6.close()
+        # a phone like Chrome on Android: a sentence that comes less than 0.45 seconds after a stop is lost without a word, every
+        # voice says that it is local, and the Australian one is listed but not installed
+        PHONE = """(() => { const V = ['en_AU', 'en_US'].map(l => ({ name: l, lang: l, localService: true })), log = window.__heard = []; let q = [], cur = null, cut = -1e9;
+            class U { constructor(t) { this.text = t; this.voice = null } } const ev = (u, k, o) => u['on' + k] && u['on' + k](o || {}), end = (u, k, o) => { cur = null; q.shift(); ev(u, k, o); if (q.length) start(q[0]) };
+            const start = u => { const id = cur = {}; setTimeout(() => { if (cur !== id || performance.now() - cut < 450) return; const l = (u.voice || u).lang.replace('-', '_'); if (l !== 'en_US') { end(u, 'error', { error: 'synthesis-failed' }); return }
+                ev(u, 'start'); setTimeout(() => { if (cur !== id) return; log.push(u.text); end(u, 'end') }, 900) }, 60) };
+            const S = { get speaking() { return q.length > 0 }, get pending() { return q.length > 1 }, paused: false, getVoices: () => V, addEventListener() { }, resume() { }, speak(u) { q.push(u); if (q.length === 1) start(u) }, cancel() { if (cur) cut = performance.now(); q = []; cur = null } };
+            Object.defineProperty(window, 'speechSynthesis', { value: S, configurable: true }); window.SpeechSynthesisUtterance = U })()"""
+        c7 = b.new_context(viewport={"width": 360, "height": 740}, service_workers="block")
+        c7.add_init_script(AUTO)
+        c7.add_init_script(PHONE)
+        pg = c7.new_page()
+        pg.goto(url2)
+        pg.wait_for_timeout(500)
+        pg.evaluate("location.hash = '#practice'")
+        pg.wait_for_timeout(200)
+        pg.evaluate("document.querySelector('[data-act=ptab][data-k=ear]').click()")
+        pg.wait_for_timeout(100)
+        pg.evaluate("document.querySelector('[data-act=start][data-mode=hear]').click()")
+        pg.wait_for_timeout(200)
+        for taps in (0, 1, 4):
+            # on to the next question while the answer of the last one is still being read
+            if taps:
+                pg.locator("#opts button").first.click()
+                pg.wait_for_timeout(700)
+                pg.evaluate("document.querySelector('[data-act=next]').click()")
+                pg.wait_for_timeout(100)
+            pg.evaluate("window.__heard.length = 0")
+            say = pg.locator(".bigplay").get_attribute("data-say")
+            for _ in range(taps):
+                pg.click(".bigplay")
+                pg.wait_for_timeout(350)
+            pg.wait_for_timeout(1900)
+            check(say in pg.evaluate("window.__heard"), f"'what did you hear' is silent after {taps} taps")
+        pg.evaluate("document.querySelector('[data-act=mute]').click()")
+        pg.evaluate("location.hash = '#home'")
+        pg.wait_for_timeout(300)
+        pg.evaluate("window.__heard.length = 0; document.querySelector('[data-act=trol]').click()")
+        pg.wait_for_timeout(1700)
+        check(len(pg.evaluate("window.__heard")) == 1, "'cannot listen now' is still on after the round")
+        pg.evaluate("location.hash = '#listen-2'")
+        pg.wait_for_timeout(200)
+        pg.evaluate("window.__heard.length = 0")
+        pg.click("[data-act=lplay]")
+        pg.wait_for_timeout(1300 * pg.evaluate("window.LISTEN[2].lines.length"))
+        check(pg.evaluate("window.LISTEN[2].lines.every(l => window.__heard.includes(l.e))"), "a speaker in the conversation has a voice that is not installed")
+        c7.close()
         b.close()
         srv2.shutdown()
     srv.shutdown()

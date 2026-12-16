@@ -71,8 +71,9 @@ function renderSession(){clearTimer();earStop();document.querySelectorAll('.wpop
  ${!own&&!it.trip&&(tag||ASK[it.type])?`<div class="askh">${tag?`<span class="tagq">${tag}</span>`:''}<h1 class="ask">${ASK[it.type]||''}</h1></div>`:''}
  <div class="sess">${own&&it.x?storyCtx(it)+`<h2 class="sask">${SASK[it.type]}</h2>`:it.trip?tripRail(it):''}${body}</div></section>`;
  topBar();comboChip();if(it.type==='tiles'||it.type==='htiles')drawTiles(it);if(it.type==='wag')drawWag(it);if(it.type==='chain')drawChain(it,false);
- if((it.aud||it.type==='hear')&&TTSBAD&&!S.mute){muteNow();return}
- if(it.aud||it.type==='hear')setTimeout(()=>{if(S&&S.items[S.i]===it&&!it._done)say(it.src.e)},350);
+ /* the phone cannot read right now: these questions change, but the round is not muted, so the voice can come back */
+ if((it.aud||it.type==='hear')&&TTSBAD&&!S.mute&&!it._deaf){it._deaf=true;hearOff();return}
+ if(it.aud||it.type==='hear')ttsSoon(it,350,()=>say(it.src.e));
  window.scrollTo(0,0);if(own&&it.type!=='sopen')storyScroll();}
 const noHear='<div class="nohear"><button class="link" data-act="voice">לא שומע? בדיקת קול</button><button class="link" data-act="mute">לא יכול לשמוע עכשיו</button></div>';
 function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=it.type==='leg'?legQ(it):mcqQ(it)||mcqX(it);if(X){q=X.q;opts=X.opts;ans=X.ans}

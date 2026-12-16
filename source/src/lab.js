@@ -44,7 +44,7 @@ function fbX(it){const s=it.src;
  if(it.type==='pick')return pickFb(s);
  if(it.type==='word')return `<div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:18px">${esc(s.e)}</div></div><p>${esc(s.h)}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}`;
  return ''}
-function dictHTML(it){const s=it.src;it._done=false;setTimeout(()=>{if(S&&S.items[S.i]===it)say(s.e)},350);
+function dictHTML(it){const s=it.src;it._done=false;ttsSoon(it,350,()=>say(s.e));
  return `<div class="row"><button class="btn" data-say="${esc(s.e)}">השמע שוב</button><button class="btn2" data-act="slow" data-s="${esc(s.e)}">לאט</button></div>
  <textarea id="sp" rows="2" dir="ltr" placeholder="Type what you heard" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="margin-top:10px"></textarea><div id="err" class="small" style="color:var(--red)"></div><button class="btn" data-act="dcheck">בדוק</button><div id="fb"></div>`}
 function dcheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp'),v=(f.value||'').trim();if(!v){$('#err').textContent='כתוב מה שמעת קודם.';return}
@@ -107,8 +107,8 @@ function vListen(){const w=Math.max(1,curUnit().world);const L=window.LISTEN;
  <h2>שיחות קצרות</h2><div class="list">${[1,2,3,4,5,6].map(lv=>{const items=L.map((x,i)=>[x,i]).filter(([x])=>x.lv===lv);return `<details${lv===w?' open':''}><summary class="fold"><b>עולם ${lv}${lv>w+1?' <span class="mut small">(מתקדם בשבילך כרגע)</span>':''}</b><span class="mut small">${items.filter(([,i])=>P.lst[i]).length}/${items.length}</span></summary><div class="dbody plain">${items.map(([x,i])=>`<a href="#listen-${i}" class="unit${P.lst[i]?' ready':''}"><b>${esc(x.t)}</b><span class="us">${P.lst[i]?'✓':''}</span></a>`).join('')}</div></details>`}).join('')}</div>
  <h2 style="margin-top:20px">דיבור מהיר</h2><p class="mut">ככה מילים נדבקות זו לזו בשיחה אמיתית. הקשב, נסה לזהות מה נאמר, ואז לחץ ״מה נאמר?״.</p>
  ${window.FAST.map((x,i)=>`<div class="ex">${playBtn(x.e)}<div class="t"><div class="e">${esc(x.r)}</div><div class="fastrev" id="fr${i}" hidden><div class="ltr">${esc(x.e)}</div><div class="ltr mut small">= ${esc(x.f)}</div><div class="h">${esc(x.h)}</div><div class="n">${fmt(x.n)}</div></div><button class="ghost small" style="margin-top:6px" data-act="frev" data-i="${i}">מה נאמר?</button></div></div>`).join('')}</section>`}
-function engVoices(){if(!HAS_TTS)return [];let v=[];try{v=speechSynthesis.getVoices()||[]}catch(e){}const on=navigator.onLine!==false;const en=v.filter(x=>/^en/i.test(x.lang)&&(on||x.localService));const us=en.filter(x=>/^en[-_]US/i.test(x.lang));const o=us.concat(en.filter(x=>!us.includes(x)));return o}
-function sayLines(lines,slow){if(!HAS_TTS){toast('ההקראה לא זמינה בדפדפן הזה.');return}const vs=engVoices();ttsPlay(lines.map(l=>({e:l.e,v:vs.length?vs[l.w==='A'?0:Math.min(1,vs.length-1)]:null,r:slow||rate<1?.75:1,p:l.w!=='A'&&vs.length<2?.75:1})))}
+/* both speakers use the one voice that everything else uses, and the second one is lower. Another voice from the list may not be installed, and the list does not tell */
+function sayLines(lines,slow){if(!HAS_TTS){toast('ההקראה לא זמינה בדפדפן הזה.');return}ttsPlay(lines.map(l=>({e:l.e,r:slow||rate<1?.75:1,p:l.w==='A'?1:.75})))}
 function vListenItem(i){const x=window.LISTEN[i];if(!x)return vListen();if(!LST||LST.i!==i)LST={i,ans:null,opts:shuffle(x.o.slice())};const done=LST.ans!=null,ok=LST.ans===x.o[0];
  return `<section class="play1">${shead(done?100:0)}<div class="askh"><h1 class="ask">${esc(x.t)}</h1></div>
  <div class="lsnh">${trolley(done?ok?'joy':'happy':'happy',{cls:done?'hop':'idle',wear:earOn()})}<div class="bigp"><button class="bigplay" data-act="lplay" aria-label="להשמיע את השיחה">${IC.vol}</button><button class="ghost small" data-act="lslow">לאט</button></div></div>

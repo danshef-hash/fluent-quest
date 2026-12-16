@@ -95,7 +95,7 @@ const flowV=()=>Math.max(.35,3.4-(S.kmh||60)/100)+'s';
 const hueOf=w=>({Ruby:12,Leo:205,Victor:265,'Mr. Bell':32,Nina:165,Grace:330,Kim:290,'Ms. Ortiz':190})[w]??(hashS(w)%360);
 const PITCH={Ruby:1.2,Leo:.8,Victor:.65,'Mr. Bell':.7,Nina:1.3,Grace:1.05,Kim:1.25,'Ms. Ortiz':1.1,Lawyer:1,Reporter:.9,Voice:.5};
 /* the people of the story speak one after the other, each in his own pitch */
-function sayLines2(L){if(SET.auto===false||!HAS_TTS||!L.length||(S&&S.mute))return;ttsPlay(L.map(x=>({e:x.e,r:slowR(),p:PITCH[x.w]||1})),{quiet:true})}
+function sayLines2(L){if(SET.auto===false||!HAS_TTS||!L.length||muted())return;ttsPlay(L.map(x=>({e:x.e,r:slowR(),p:PITCH[x.w]||1})),{quiet:true})}
 const lineHTML=(x,he)=>x.n?`<p class="snar">${fmt(x.n)}</p>`:`<div class="sline" style="--h:${hueOf(x.w)}"><span class="sav" aria-hidden="true">${esc(x.w.replace(/^M[rs]+\. /,'')[0])}</span><div class="bubble them"><div class="swho"><b>${esc(x.w)}</b>${he?'':'<button data-act="strans" class="strb" aria-expanded="false">תרגום</button>'}${playBtn(x.e)}</div>${enW(x.e)}<p class="strh"${he?'':' hidden'}>${esc(x.h)}</p></div></div>`;
 const strans=b=>{const p=b.closest('.bubble').querySelector('.strh');p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden);b.textContent=p.hidden?'תרגום':'להסתיר'};
 /* like in a chat, what the learner has to do now is at the bottom of the screen; on a small one the older lines move up */
@@ -104,7 +104,7 @@ function storyScroll(){const a=document.querySelector('.acts'),s=document.queryS
 function storyCtx(it){const s=storyOf(it.st),pv=S.items.slice(0,S.i).reverse().find(x=>x.st&&x.type!=='sfork'),me=pv&&pv.x?pv.x:null,before=S.items[S.i-1]||{};let L;
  if(it.type==='send')L=s.post;else{const b=it.b||s.beats.find(y=>y.i===s.turns.indexOf(it.x)||(y.f||[]).includes(s.turns.indexOf(it.x)));L=b.f&&it.type!=='sfork'?b.pre.filter(x=>x.w).slice(-1):b.pre}
  const fresh=before.type==='sfork'?[]:(me?me.re:[]).concat(L).filter(x=>x.w);
- if(fresh.length&&it.type!=='send')setTimeout(()=>{if(S&&S.items[S.i]===it&&!it._done)sayLines2(fresh)},350);
+ if(fresh.length&&it.type!=='send')ttsSoon(it,350,()=>sayLines2(fresh));
  const he=UM[it.st].world<=1,old=before.type==='sfork';
  /* two lines in a row of the same person are one bubble */
  const A=[];(me&&!old?me.re:[]).concat(L).forEach(x=>{const z=A[A.length-1];if(z&&z.w&&z.w===x.w)A[A.length-1]={w:x.w,e:z.e+' '+x.e,h:z.h+' '+x.h};else A.push(x)});
