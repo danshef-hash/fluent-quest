@@ -18,16 +18,21 @@ if(HAS_TTS){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pic
    read, a short break after it, and if nothing starts, another try with another voice. Only when all three fail, TTSBAD is
    true: listening questions change to reading ones until something is heard again.
    L = [{e: text, v: voice, r: rate, p: pitch}], o.quiet = nobody asked for it, so a failure shows nothing, o.on(true or false) */
-let TTSBAD=false,TTSN=0,TTST=0,TTSU=[];
-function ttsStop(){TTSN++;clearTimeout(TTST);TTSU=[];try{if(HAS_TTS)speechSynthesis.cancel()}catch(e){}}
-function ttsPlay(L,o={}){if(!HAS_TTS||!L.length)return;const s=speechSynthesis,n=++TTSN;let t=0;clearTimeout(TTST);
- const fail=()=>{TTSN++;TTSBAD=true;if(o.on)o.on(false);else if(!o.quiet)toast('הטלפון לא מצליח להקריא באנגלית כרגע.',()=>voiceCheck(),'מה עושים?')};
+let TTSBAD=false,TTSN=0,TTST=0,TTSU=[],TTSB=null,TTSE=0;
+/* what is heard is also seen: the speaker button blinks while the phone is trying, and beats while it reads. A button that
+   beats in silence means that the volume is down; k = try, on or nothing */
+function ttsShow(k){document.querySelectorAll('.tts-try,.tts-on').forEach(b=>b.classList.remove('tts-try','tts-on'));clearTimeout(TTSE);if(!k)return;const b=TTSB&&TTSB.isConnected?TTSB:document.querySelector('.bigplay');if(b)b.classList.add('tts-'+k)}
+function ttsStop(){TTSN++;clearTimeout(TTST);TTSU=[];ttsShow();try{if(HAS_TTS)speechSynthesis.cancel()}catch(e){}}
+function ttsPlay(L,o={}){if(!HAS_TTS||!L.length)return;const s=speechSynthesis,n=++TTSN;let t=0;clearTimeout(TTST);ttsShow('try');
+ const fail=()=>{TTSN++;TTSBAD=true;ttsShow();if(o.on)o.on(false);else if(!o.quiet)toast('הטלפון לא מצליח להקריא באנגלית כרגע.',()=>voiceCheck(),'מה עושים?')};
  const again=a=>{if(n!==TTSN||a!==t)return;clearTimeout(TTST);if(++t>2){fail();return}try{s.cancel()}catch(e){}TTST=setTimeout(run,250)};
- function run(){if(n!==TTSN)return;const a=t;let on=false;try{pickVoice();if(s.paused)s.resume();const loc=VOICES.find(v=>/^en/i.test(v.lang)&&v.localService);
+ function run(){if(n!==TTSN)return;const a=t;let on=false,t0=0;try{pickVoice();if(s.paused)s.resume();const loc=VOICES.find(v=>/^en/i.test(v.lang)&&v.localService);
    /* kept in TTSU: a sentence that nothing points to can disappear in the middle */
    TTSU=L.map((x,i)=>{const u=new SpeechSynthesisUtterance(x.e),v=a===0?x.v||VOICE:a===1?loc||VOICE:null;u.lang=v?v.lang:'en-US';if(v)u.voice=v;u.rate=x.r||.95;u.pitch=x.p||1;
-    u.onstart=()=>{if(n!==TTSN||a!==t)return;/* the first line was skipped: its voice is silent */if(i&&!on){again(a);return}on=true;TTSBAD=false;clearTimeout(TTST);if(!i&&o.on)o.on(true)};u.onend=()=>{on=true};
-    u.onerror=e=>{if(on||n!==TTSN)return;/* the browser waits for the first tap on the screen: not a fault of the voice */if(e&&e.error==='not-allowed'){clearTimeout(TTST);if(o.on)o.on(false);return}again(a)};return u});
+    u.onstart=()=>{if(n!==TTSN||a!==t)return;/* the first line was skipped: its voice is silent */if(i&&!on){again(a);return}if(!i)t0=Date.now();on=true;TTSBAD=false;clearTimeout(TTST);ttsShow('on');TTSE=setTimeout(()=>ttsShow(),4000+x.e.length*130);if(!i&&o.on)o.on(true)};
+    /* a sentence that ends the moment it starts was not read: the voice is listed, but it is not on the phone */
+    u.onend=()=>{if(n!==TTSN||a!==t)return;if(!i&&t0&&x.e.length>8&&Date.now()-t0<90){on=false;again(a);return}on=true;if(i===L.length-1)ttsShow()};
+    u.onerror=e=>{if(on||n!==TTSN)return;/* the browser waits for the first tap on the screen: not a fault of the voice */if(e&&e.error==='not-allowed'){clearTimeout(TTST);ttsShow();if(o.on)o.on(false);return}again(a)};return u});
    TTSU.forEach(u=>s.speak(u));if(s.paused)s.resume();clearTimeout(TTST);TTST=setTimeout(()=>{if(!on)again(a)},2500)}catch(e){again(a)}}
  if(s.speaking||s.pending){try{s.cancel()}catch(e){}TTST=setTimeout(run,150)}else run()}
 const slowR=slow=>slow||rate<1?.8:.95;

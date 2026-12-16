@@ -946,12 +946,12 @@ def main():
     MOCK = """(() => { const MODE = '%s'; window.__said = []; class U { constructor(t) { this.text = t; this.voice = null } } let last = -1e9, paused = MODE === 'paused';
         const V = [{ name: 'net', lang: 'en-US', localService: false }, { name: 'loc', lang: 'en-US', localService: true }];
         const S = { speaking: false, pending: false, get paused() { return paused }, getVoices: () => V, addEventListener() { }, cancel() { last = performance.now() }, resume() { paused = false },
-            speak(u) { if (MODE === 'dead' || paused || MODE === 'net' && u.voice && !u.voice.localService) return; if (MODE === 'stuck') { S.speaking = true; if (performance.now() - last < 60) return } window.__said.push(u.text); setTimeout(() => u.onstart && u.onstart({}), 5) } };
+            speak(u) { if (MODE === 'dead' || paused || MODE === 'net' && u.voice && !u.voice.localService) return; if (MODE === 'stuck') { S.speaking = true; if (performance.now() - last < 60) return } if (MODE === 'empty' && u.voice) { setTimeout(() => u.onstart && u.onstart({}), 5); setTimeout(() => u.onend && u.onend({}), 12); return } window.__said.push(u.text); setTimeout(() => u.onstart && u.onstart({}), 5) } };
         Object.defineProperty(window, 'speechSynthesis', { value: S, configurable: true }); window.SpeechSynthesisUtterance = U })()"""
     with sync_playwright() as p:
         srv2, url2 = serve()
         b = p.chromium.launch(**kw)
-        for mode in ("ok", "stuck", "paused", "net", "dead"):
+        for mode in ("ok", "stuck", "paused", "net", "empty", "dead"):
             c6 = b.new_context(viewport={"width": 360, "height": 740}, service_workers="block")
             c6.add_init_script(MOCK % mode)
             pg = c6.new_page()
@@ -962,12 +962,13 @@ def main():
             for _ in range(2):
                 pg.evaluate("window.__said.length = 0")
                 pg.click("[data-act=lplay]")
-                pg.wait_for_timeout({"net": 3400, "dead": 8600}.get(mode, 500))
+                pg.wait_for_timeout({"net": 3400, "dead": 8600, "empty": 1200}.get(mode, 500))
             said = pg.evaluate("[window.__said.length, window.LISTEN[2].lines.every(l => window.__said.includes(l.e))]")
             if mode == "dead":
                 check(said[0] == 0 and pg.locator(".toast button").count() == 1, "a phone without a voice is silent and says nothing")
             else:
                 check(said[1], f"the conversation is not read whole ({mode}): {said}")
+                check(pg.locator(".bigplay.tts-on").count() == 1, f"the button does not show that the phone is reading ({mode})")
             if mode == "ok":
                 pg.click("[data-act=voice]")
                 pg.wait_for_timeout(300)

@@ -74,6 +74,7 @@ function renderSession(){clearTimer();earStop();document.querySelectorAll('.wpop
  if((it.aud||it.type==='hear')&&TTSBAD&&!S.mute){muteNow();return}
  if(it.aud||it.type==='hear')setTimeout(()=>{if(S&&S.items[S.i]===it&&!it._done)say(it.src.e)},350);
  window.scrollTo(0,0);if(own&&it.type!=='sopen')storyScroll();}
+const noHear='<div class="nohear"><button class="link" data-act="voice">לא שומע? בדיקת קול</button><button class="link" data-act="mute">לא יכול לשמוע עכשיו</button></div>';
 function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=it.type==='leg'?legQ(it):mcqQ(it)||mcqX(it);if(X){q=X.q;opts=X.opts;ans=X.ans}
  if(it.type==='meaning'){q=`<div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${enW(s.e)}</div></div>`;opts=s.o;ans=s.o[0]}
  if(it.type==='choose'){q=`<div class="q ltr">${esc(s.s).replace(/_+/,`<span class="blank">${'&nbsp;'.repeat(6)}</span>`)}</div>`;opts=s.o;ans=s.o[0]}
@@ -81,7 +82,7 @@ function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=it.type==='l
  if(it.type==='v3'){q=`<p class="heb0">${esc(s.h)}</p><div class="q ltr">I've <span class="blank">${'&nbsp;'.repeat(6)}</span> &nbsp;<span class="mut">(${esc(s.b)})</span></div>`;opts=v3opts(s);ans=s.pp}
  it._ans=ans;it._done=false;const L=opts.map(o=>Array.isArray(o)?o:[o,o]);const row=(X?X.row:it.type==='choose'||it.type==='v3')&&L.every(o=>String(o[1]).length<=10);
  const ltr=X?X.ltr:it.type!=='meaning';if(!it._ord)it._ord=shuffle(L.map(o=>o[0]));
- return q+`<div class="opts${row?' orow'+(L.some(o=>String(o[1]).length>7)?' osm':''):''}" id="opts">${it._ord.map(v=>{const l=(L.find(o=>o[0]===v)||[v,v])[1];return `<button data-act="opt" data-v="${esc(v)}" class="${ltr&&!(it.type==='choose'&&HEB.test(l))?'ltr':''}">${esc(l)}</button>`}).join('')}</div>${it.type==='hear'?'<button class="link" data-act="mute">לא יכול לשמוע עכשיו</button>':''}<div id="fb"></div>`}
+ return q+`<div class="opts${row?' orow'+(L.some(o=>String(o[1]).length>7)?' osm':''):''}" id="opts">${it._ord.map(v=>{const l=(L.find(o=>o[0]===v)||[v,v])[1];return `<button data-act="opt" data-v="${esc(v)}" class="${ltr&&!(it.type==='choose'&&HEB.test(l))?'ltr':''}">${esc(l)}</button>`}).join('')}</div>${it.type==='hear'?noHear:''}<div id="fb"></div>`}
 function finish(it,ok){S.combo=ok?(S.combo||0)+1:0;S.best=Math.max(S.best||0,S.combo);P.stat.comboBest=Math.max(P.stat.comboBest||0,S.combo);sfx(ok?'ok':'no',S.combo-1);buzz(ok?15:[40,40,40]);comboChip();fxAnswer(ok);{const quick=it.type==='flow'&&flowMark(it,ok);rec(it,ok,{quick})}guidedAnswer(it,ok);S.done++;S.log.push(ok?1:0);if(ok)S.ok++;else{S.wrong.push(it.key);if(!['indep','check','gate','story','trip','flow'].includes(S.mode)&&!S.re.has(it.key)){S.re.add(it.key);const c=mk(it.key);if(c){c._re=true;if(it.type==='shadow')c.type='shadow';S.items.splice(Math.min(S.items.length,S.i+4),0,c)}}}}
 /* a wrong choice with a known reason: say why, and let the learner choose again */
 const RETRY=new Set(['gap','best','choose','trap','pick']);
@@ -106,7 +107,7 @@ function fbHTML(it,ok,t){const s=it.src,en=fbEn(it),o={t,en};const why=it._why&&
  else{o.en='';o.post=fbX(it)}
  return sheet(ok,o)}
 function tilesHTML(it){const s=it.src;const tk=tileToks(s.e);const ds=distract(it.t,tk).slice(0,S&&S.mode==='lesson'?(S.n>1?2:1):3);const bank=shuffle(tk.concat(ds).map((w,i)=>({w,i})));it._bank=bank;it._sel=[];it._ans=tk;it._done=false;
- return `${it.aud?bigPlay(s.e):heQ(s.h)}<div class="tiles" id="ansrow" aria-label="המשפט שלך"></div><div class="tiles" id="bank" aria-label="המילים"></div>${it.aud?'<button class="link" data-act="mute">לא יכול לשמוע עכשיו</button>':''}<div id="err" class="small" style="color:var(--red)"></div><div id="fb"></div>${acts('<button class="btn wide" data-act="tcheck">בדוק</button>')}`}
+ return `${it.aud?bigPlay(s.e):heQ(s.h)}<div class="tiles" id="ansrow" aria-label="המשפט שלך"></div><div class="tiles" id="bank" aria-label="המילים"></div>${it.aud?noHear:''}<div id="err" class="small" style="color:var(--red)"></div><div id="fb"></div>${acts('<button class="btn wide" data-act="tcheck">בדוק</button>')}`}
 /* a word that was used leaves its place empty, so nothing jumps under the finger */
 function drawTiles(it){const a=$('#ansrow'),b=$('#bank');if(!a||!b)return;a.innerHTML=it._sel.map(i=>{const t=it._bank.find(x=>x.i===i);return `<button data-act="tile" data-i="${i}">${esc(t.w)}</button>`}).join('');b.innerHTML=it._bank.map(x=>it._sel.includes(x.i)?`<span class="tgap">${esc(x.w)}</span>`:`<button data-act="tile" data-i="${x.i}">${esc(x.w)}</button>`).join('')}
 function tileTap(it,i,el){const r=el.getBoundingClientRect(),k=it._sel.indexOf(i);if(k>=0)it._sel.splice(k,1);else it._sel.push(i);const e=$('#err');if(e)e.textContent='';drawTiles(it);sfx(k>=0?'tap':'clack');buzz(6);flyFrom(r,document.querySelector(`${k>=0?'#bank':'#ansrow'} [data-i="${i}"]`))}

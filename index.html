@@ -518,7 +518,7 @@ mark{background:var(--amber);color:var(--onamber);border-radius:5px;padding:0 4p
 .bossh{position:relative;display:grid;place-items:end center;height:210px;margin:6px 0 16px;border-radius:22px;background:var(--wc);overflow:hidden}.bossh .hz{bottom:0;height:130px}.bossh .trol{position:relative;z-index:1}.bossh .trol.big{width:130px}
 .plrul{padding:4px 16px}.plrul p{margin:0;padding:12px 0;border-top:1px solid var(--line)}.plrul p:first-child{border:0}
 .unit.on .us{display:flex;align-items:center;gap:6px}.unit .us .trol{width:40px;margin:-8px 0}.ustp{display:inline-flex;align-items:center;gap:4px;color:var(--teal);font-weight:700}.ustp svg{width:16px;height:16px}
-ol.vtip{margin:6px 0 18px;padding-inline-start:26px}ol.vtip li{padding:6px 0;line-height:1.5}.gsh #vbt{width:100%}a.shtix{color:#fff;text-decoration:none}a.shtix b{font-size:17px}a.shtix svg{width:22px;height:22px}.play1>h1{margin-top:16px}.st-level .trol{width:110px;margin-top:10px}.shlink .lic{flex:none}
+.tts-try{animation:ttst .5s ease-in-out infinite alternate}@keyframes ttst{to{opacity:.45}}.tts-on{animation:ttso .55s ease-in-out infinite alternate}@keyframes ttso{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--sky) 60%,transparent)}to{box-shadow:0 0 0 10px color-mix(in srgb,var(--sky) 22%,transparent)}}.nohear{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:6px}ol.vtip{margin:6px 0 18px;padding-inline-start:26px}ol.vtip li{padding:6px 0;line-height:1.5}.gsh #vbt{width:100%}a.shtix{color:#fff;text-decoration:none}a.shtix b{font-size:17px}a.shtix svg{width:22px;height:22px}.play1>h1{margin-top:16px}.st-level .trol{width:110px;margin-top:10px}.shlink .lic{flex:none}
 
 /* ---------- the games ---------- */
 .gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 10px}.gcard{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:14px;min-height:148px;border:0;border-radius:20px;color:#fff;text-align:start}.gcard.r{background:#7a3fb5;box-shadow:0 5px 0 #532482}.gcard.b{background:#0b7381;box-shadow:0 5px 0 #064b55}.gcard:active{transform:translateY(4px);box-shadow:none}.gcard b{font-family:var(--disp);font-size:28px;line-height:1.05;margin-top:auto}.gcard small{font-size:14px}.gci{display:flex;gap:6px;align-items:center;min-height:52px}.gci i{font-style:normal;font-weight:700;background:#fff;color:#14213d;border-radius:9px;padding:4px 10px;font-size:15px}.gci i+i{transform:rotate(5deg)}.gci i:first-child{transform:rotate(-5deg)}.gci .loco{width:96px;--sky:#eef3ff}.gci .loco path:last-of-type{fill:#14213d}
@@ -987,7 +987,7 @@ if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-schem
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-16h";
+const APP_VERSION="fq-2026-12-16i";
 /* ---- content_common.js ---- */
 /* Shared by every unit file. Loaded first. */
 window.FQ_CTX = {work:"עבודה",tech:"טכנולוגיה",travel:"טיולים",food:"אוכל",home:"בית ומשפחה",friends:"חברים",fun:"פנאי",feel:"רגשות",learn:"לימודים",daily:"יומיום"};
@@ -14667,16 +14667,21 @@ if(HAS_TTS){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pic
    read, a short break after it, and if nothing starts, another try with another voice. Only when all three fail, TTSBAD is
    true: listening questions change to reading ones until something is heard again.
    L = [{e: text, v: voice, r: rate, p: pitch}], o.quiet = nobody asked for it, so a failure shows nothing, o.on(true or false) */
-let TTSBAD=false,TTSN=0,TTST=0,TTSU=[];
-function ttsStop(){TTSN++;clearTimeout(TTST);TTSU=[];try{if(HAS_TTS)speechSynthesis.cancel()}catch(e){}}
-function ttsPlay(L,o={}){if(!HAS_TTS||!L.length)return;const s=speechSynthesis,n=++TTSN;let t=0;clearTimeout(TTST);
- const fail=()=>{TTSN++;TTSBAD=true;if(o.on)o.on(false);else if(!o.quiet)toast('הטלפון לא מצליח להקריא באנגלית כרגע.',()=>voiceCheck(),'מה עושים?')};
+let TTSBAD=false,TTSN=0,TTST=0,TTSU=[],TTSB=null,TTSE=0;
+/* what is heard is also seen: the speaker button blinks while the phone is trying, and beats while it reads. A button that
+   beats in silence means that the volume is down; k = try, on or nothing */
+function ttsShow(k){document.querySelectorAll('.tts-try,.tts-on').forEach(b=>b.classList.remove('tts-try','tts-on'));clearTimeout(TTSE);if(!k)return;const b=TTSB&&TTSB.isConnected?TTSB:document.querySelector('.bigplay');if(b)b.classList.add('tts-'+k)}
+function ttsStop(){TTSN++;clearTimeout(TTST);TTSU=[];ttsShow();try{if(HAS_TTS)speechSynthesis.cancel()}catch(e){}}
+function ttsPlay(L,o={}){if(!HAS_TTS||!L.length)return;const s=speechSynthesis,n=++TTSN;let t=0;clearTimeout(TTST);ttsShow('try');
+ const fail=()=>{TTSN++;TTSBAD=true;ttsShow();if(o.on)o.on(false);else if(!o.quiet)toast('הטלפון לא מצליח להקריא באנגלית כרגע.',()=>voiceCheck(),'מה עושים?')};
  const again=a=>{if(n!==TTSN||a!==t)return;clearTimeout(TTST);if(++t>2){fail();return}try{s.cancel()}catch(e){}TTST=setTimeout(run,250)};
- function run(){if(n!==TTSN)return;const a=t;let on=false;try{pickVoice();if(s.paused)s.resume();const loc=VOICES.find(v=>/^en/i.test(v.lang)&&v.localService);
+ function run(){if(n!==TTSN)return;const a=t;let on=false,t0=0;try{pickVoice();if(s.paused)s.resume();const loc=VOICES.find(v=>/^en/i.test(v.lang)&&v.localService);
    /* kept in TTSU: a sentence that nothing points to can disappear in the middle */
    TTSU=L.map((x,i)=>{const u=new SpeechSynthesisUtterance(x.e),v=a===0?x.v||VOICE:a===1?loc||VOICE:null;u.lang=v?v.lang:'en-US';if(v)u.voice=v;u.rate=x.r||.95;u.pitch=x.p||1;
-    u.onstart=()=>{if(n!==TTSN||a!==t)return;/* the first line was skipped: its voice is silent */if(i&&!on){again(a);return}on=true;TTSBAD=false;clearTimeout(TTST);if(!i&&o.on)o.on(true)};u.onend=()=>{on=true};
-    u.onerror=e=>{if(on||n!==TTSN)return;/* the browser waits for the first tap on the screen: not a fault of the voice */if(e&&e.error==='not-allowed'){clearTimeout(TTST);if(o.on)o.on(false);return}again(a)};return u});
+    u.onstart=()=>{if(n!==TTSN||a!==t)return;/* the first line was skipped: its voice is silent */if(i&&!on){again(a);return}if(!i)t0=Date.now();on=true;TTSBAD=false;clearTimeout(TTST);ttsShow('on');TTSE=setTimeout(()=>ttsShow(),4000+x.e.length*130);if(!i&&o.on)o.on(true)};
+    /* a sentence that ends the moment it starts was not read: the voice is listed, but it is not on the phone */
+    u.onend=()=>{if(n!==TTSN||a!==t)return;if(!i&&t0&&x.e.length>8&&Date.now()-t0<90){on=false;again(a);return}on=true;if(i===L.length-1)ttsShow()};
+    u.onerror=e=>{if(on||n!==TTSN)return;/* the browser waits for the first tap on the screen: not a fault of the voice */if(e&&e.error==='not-allowed'){clearTimeout(TTST);ttsShow();if(o.on)o.on(false);return}again(a)};return u});
    TTSU.forEach(u=>s.speak(u));if(s.paused)s.resume();clearTimeout(TTST);TTST=setTimeout(()=>{if(!on)again(a)},2500)}catch(e){again(a)}}
  if(s.speaking||s.pending){try{s.cancel()}catch(e){}TTST=setTimeout(run,150)}else run()}
 const slowR=slow=>slow||rate<1?.8:.95;
@@ -15273,6 +15278,7 @@ function renderSession(){clearTimer();earStop();document.querySelectorAll('.wpop
  if((it.aud||it.type==='hear')&&TTSBAD&&!S.mute){muteNow();return}
  if(it.aud||it.type==='hear')setTimeout(()=>{if(S&&S.items[S.i]===it&&!it._done)say(it.src.e)},350);
  window.scrollTo(0,0);if(own&&it.type!=='sopen')storyScroll();}
+const noHear='<div class="nohear"><button class="link" data-act="voice">לא שומע? בדיקת קול</button><button class="link" data-act="mute">לא יכול לשמוע עכשיו</button></div>';
 function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=it.type==='leg'?legQ(it):mcqQ(it)||mcqX(it);if(X){q=X.q;opts=X.opts;ans=X.ans}
  if(it.type==='meaning'){q=`<div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${enW(s.e)}</div></div>`;opts=s.o;ans=s.o[0]}
  if(it.type==='choose'){q=`<div class="q ltr">${esc(s.s).replace(/_+/,`<span class="blank">${'&nbsp;'.repeat(6)}</span>`)}</div>`;opts=s.o;ans=s.o[0]}
@@ -15280,7 +15286,7 @@ function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=it.type==='l
  if(it.type==='v3'){q=`<p class="heb0">${esc(s.h)}</p><div class="q ltr">I've <span class="blank">${'&nbsp;'.repeat(6)}</span> &nbsp;<span class="mut">(${esc(s.b)})</span></div>`;opts=v3opts(s);ans=s.pp}
  it._ans=ans;it._done=false;const L=opts.map(o=>Array.isArray(o)?o:[o,o]);const row=(X?X.row:it.type==='choose'||it.type==='v3')&&L.every(o=>String(o[1]).length<=10);
  const ltr=X?X.ltr:it.type!=='meaning';if(!it._ord)it._ord=shuffle(L.map(o=>o[0]));
- return q+`<div class="opts${row?' orow'+(L.some(o=>String(o[1]).length>7)?' osm':''):''}" id="opts">${it._ord.map(v=>{const l=(L.find(o=>o[0]===v)||[v,v])[1];return `<button data-act="opt" data-v="${esc(v)}" class="${ltr&&!(it.type==='choose'&&HEB.test(l))?'ltr':''}">${esc(l)}</button>`}).join('')}</div>${it.type==='hear'?'<button class="link" data-act="mute">לא יכול לשמוע עכשיו</button>':''}<div id="fb"></div>`}
+ return q+`<div class="opts${row?' orow'+(L.some(o=>String(o[1]).length>7)?' osm':''):''}" id="opts">${it._ord.map(v=>{const l=(L.find(o=>o[0]===v)||[v,v])[1];return `<button data-act="opt" data-v="${esc(v)}" class="${ltr&&!(it.type==='choose'&&HEB.test(l))?'ltr':''}">${esc(l)}</button>`}).join('')}</div>${it.type==='hear'?noHear:''}<div id="fb"></div>`}
 function finish(it,ok){S.combo=ok?(S.combo||0)+1:0;S.best=Math.max(S.best||0,S.combo);P.stat.comboBest=Math.max(P.stat.comboBest||0,S.combo);sfx(ok?'ok':'no',S.combo-1);buzz(ok?15:[40,40,40]);comboChip();fxAnswer(ok);{const quick=it.type==='flow'&&flowMark(it,ok);rec(it,ok,{quick})}guidedAnswer(it,ok);S.done++;S.log.push(ok?1:0);if(ok)S.ok++;else{S.wrong.push(it.key);if(!['indep','check','gate','story','trip','flow'].includes(S.mode)&&!S.re.has(it.key)){S.re.add(it.key);const c=mk(it.key);if(c){c._re=true;if(it.type==='shadow')c.type='shadow';S.items.splice(Math.min(S.items.length,S.i+4),0,c)}}}}
 /* a wrong choice with a known reason: say why, and let the learner choose again */
 const RETRY=new Set(['gap','best','choose','trap','pick']);
@@ -15305,7 +15311,7 @@ function fbHTML(it,ok,t){const s=it.src,en=fbEn(it),o={t,en};const why=it._why&&
  else{o.en='';o.post=fbX(it)}
  return sheet(ok,o)}
 function tilesHTML(it){const s=it.src;const tk=tileToks(s.e);const ds=distract(it.t,tk).slice(0,S&&S.mode==='lesson'?(S.n>1?2:1):3);const bank=shuffle(tk.concat(ds).map((w,i)=>({w,i})));it._bank=bank;it._sel=[];it._ans=tk;it._done=false;
- return `${it.aud?bigPlay(s.e):heQ(s.h)}<div class="tiles" id="ansrow" aria-label="המשפט שלך"></div><div class="tiles" id="bank" aria-label="המילים"></div>${it.aud?'<button class="link" data-act="mute">לא יכול לשמוע עכשיו</button>':''}<div id="err" class="small" style="color:var(--red)"></div><div id="fb"></div>${acts('<button class="btn wide" data-act="tcheck">בדוק</button>')}`}
+ return `${it.aud?bigPlay(s.e):heQ(s.h)}<div class="tiles" id="ansrow" aria-label="המשפט שלך"></div><div class="tiles" id="bank" aria-label="המילים"></div>${it.aud?noHear:''}<div id="err" class="small" style="color:var(--red)"></div><div id="fb"></div>${acts('<button class="btn wide" data-act="tcheck">בדוק</button>')}`}
 /* a word that was used leaves its place empty, so nothing jumps under the finger */
 function drawTiles(it){const a=$('#ansrow'),b=$('#bank');if(!a||!b)return;a.innerHTML=it._sel.map(i=>{const t=it._bank.find(x=>x.i===i);return `<button data-act="tile" data-i="${i}">${esc(t.w)}</button>`}).join('');b.innerHTML=it._bank.map(x=>it._sel.includes(x.i)?`<span class="tgap">${esc(x.w)}</span>`:`<button data-act="tile" data-i="${x.i}">${esc(x.w)}</button>`).join('')}
 function tileTap(it,i,el){const r=el.getBoundingClientRect(),k=it._sel.indexOf(i);if(k>=0)it._sel.splice(k,1);else it._sel.push(i);const e=$('#err');if(e)e.textContent='';drawTiles(it);sfx(k>=0?'tap':'clack');buzz(6);flyFrom(r,document.querySelector(`${k>=0?'#bank':'#ansrow'} [data-i="${i}"]`))}
@@ -15480,7 +15486,7 @@ function vListenItem(i){const x=window.LISTEN[i];if(!x)return vListen();if(!LST|
  return `<section class="play1">${shead(done?100:0)}<div class="askh"><h1 class="ask">${esc(x.t)}</h1></div>
  <div class="lsnh">${trolley(done?ok?'joy':'happy':'happy',{cls:done?'hop':'idle',wear:earOn()})}<div class="bigp"><button class="bigplay" data-act="lplay" aria-label="להשמיע את השיחה">${IC.vol}</button><button class="ghost small" data-act="lslow">לאט</button></div></div>
  <div class="q">${esc(x.q)}</div><div class="opts" id="opts">${LST.opts.map(o=>`<button data-act="lans" data-v="${esc(o)}" ${done?'disabled':''} class="${HEB.test(o)?'':'ltr '}${done&&o===x.o[0]?'ok':done&&o===LST.ans?'no':''}">${esc(o)}</button>`).join('')}</div>
- ${done?`<div id="lsn" class="fb ${ok?'ok':'no'}"><h3>${ok?'נכון!':'לא בדיוק. הנה מה שנאמר:'}</h3><p>${fmt(x.y)}</p></div><h2>מה נאמר</h2>${x.lines.map(l=>`<div class="bubble ${l.w==='A'?'them':'me'}"><div class="ltr">${esc(l.e)}</div><div class="small mut">${esc(l.h)}</div><div style="margin-top:4px">${playBtn(l.e)}</div></div>`).join('')}${finBtn()}`:'<p class="mut">אפשר להשמיע כמה פעמים שצריך. הטקסט מופיע אחרי התשובה.</p><button class="link" data-act="voice">לא שומע כלום?</button>'}</section>`}
+ ${done?`<div id="lsn" class="fb ${ok?'ok':'no'}"><h3>${ok?'נכון!':'לא בדיוק. הנה מה שנאמר:'}</h3><p>${fmt(x.y)}</p></div><h2>מה נאמר</h2>${x.lines.map(l=>`<div class="bubble ${l.w==='A'?'them':'me'}"><div class="ltr">${esc(l.e)}</div><div class="small mut">${esc(l.h)}</div><div style="margin-top:4px">${playBtn(l.e)}</div></div>`).join('')}${finBtn()}`:'<p class="mut">אפשר להשמיע כמה פעמים שצריך. הטקסט מופיע אחרי התשובה.</p><button class="link" data-act="voice">לא שומע? בדיקת קול</button>'}</section>`}
 
 /* ---------- 100 words ---------- */
 function vWords(){const G=[...new Set(window.WORDS.map(w=>w.g))];
@@ -16890,7 +16896,7 @@ function regSW(){if(!('serviceWorker' in navigator)||location.protocol==='file:'
 async function moreEx(el){const id=el.dataset.id,t=TM[id],u=unitOf(id),box=$('#morebox');const c=FIL[id]&&FIL[id]!=='all'?CTX[FIL[id]]:'';el.disabled=true;box.innerHTML='<p class="mut small">המאמן כותב דוגמאות…</p>';
  try{const r=await aiJSON(coachFor(u)+`\n\nTask: Write 5 new, varied, natural example sentences for this structure: ${t.tag} (${t.goal}). Context: ${c?'Hebrew topic '+JSON.stringify(c):'mixed everyday situations'}. Vary the subject (I, you, he, she, we, they) and the length${/[?]|n't|not/.test(t.tag)?'':', and the form (statement, question, negative)'}. ${worldOf(u.world).lv||'B1'} level, American English. Return JSON: {"examples": [{"en": "...", "he": "natural Hebrew translation", "note": "Hebrew, one short sentence on what to notice"}]}`);
   box.innerHTML='<h3 style="margin-top:12px">דוגמאות חדשות מהמאמן</h3>'+exRows(r.examples)}catch(e){box.innerHTML=`<p class="mut small">${esc(aiErr(e))}</p>`}el.disabled=false}
-document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say);return}const m=e.target.closest('[data-mic]');if(m){toggleDict(m.dataset.mic,m);return}const a=e.target.closest('[data-act]');if(a&&!a.disabled)act(a.dataset.act,a)});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){TTSB=s;say(s.dataset.say);return}const m=e.target.closest('[data-mic]');if(m){toggleDict(m.dataset.mic,m);return}const a=e.target.closest('[data-act]');if(a&&!a.disabled){TTSB=a.classList.contains('bigplay')?a:null;act(a.dataset.act,a)}});
 document.addEventListener('input',e=>{if(e.target&&e.target.id){const er=$('#err');if(er)er.textContent='';const er2=$('#err2');if(er2)er2.textContent=''}});
 document.addEventListener('visibilitychange',ttsWake);
 try{history.scrollRestoration='manual'}catch(e){}
