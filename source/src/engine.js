@@ -33,7 +33,6 @@ const ESTR={
  would:{n:'דמיון: לא באמת, או לא עכשיו',s:'would',t:{'+':'','-':'','?':''},u:'u3d',tl:'unreal'},
  used:{n:'הרגל בעבר, שכבר לא קיים',s:'used to',t:{'+':'','-':'','?':''},u:'u3c',tl:'pasthabit'}};
 const ESTR_ORDER=['be','was','ps','pc','past','pastc','pp','ppc','going','will','can','should','must','would','used'];
-const EFORM={'+':'חיוב','-':'שלילה','?':'שאלה'};
 const ERULE={
  be:{'+':'am, is או are אחרי מי שמדברים עליו, ואז התיאור או המקום. בעברית אין כאן מילה.','-':'not מיד אחרי am, is או are: I\'m not, she isn\'t, they aren\'t. בלי do.','?':'am, is או are קופצים לפני מי ששואלים עליו. בלי do.'},
  was:{'+':'was עם I, he, she, it. were עם you, we, they.','-':'not אחרי was או were: wasn\'t, weren\'t. בלי did.','?':'was או were קופצים קדימה. בלי did.'},

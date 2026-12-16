@@ -18,7 +18,8 @@ function autoSay(s){if(SET.auto===false||!HAS_TTS||!s||(S&&S.mute))return;try{pi
 const VOC={},VOCU={};
 (function(){for(const u in window.VOCAB||{}){VOCU[u]=[];window.VOCAB[u].split('|').forEach(x=>{const [w,h]=x.split('=');VOCU[u].push(w);if(!VOC[w])VOC[w]={w,h,u}})}})();
 const vocOf=u=>VOCU[u]||[];
-const WROUNDS=2,WPR8=8;/* two word lessons in a unit, eight words in each */
+/* two word lessons in a unit, eight words in each */
+const WPR8=8;
 const vocPart=(u,r)=>vocOf(u).slice(r*WPR8,r*WPR8+WPR8);
 const IRR={};V3.verbs.forEach(v=>{IRR[v.b]=[...v.p.split(' / '),...String(v.pp).split(' / ')]});
 Object.entries({get:'got gotten',bring:'brought',meet:'met',run:'ran',grow:'grew grown',hide:'hid hidden',steal:'stole stolen',lend:'lent',quit:'quit',win:'won',mean:'meant',deal:'dealt',rise:'rose risen'}).forEach(([b,f])=>{if(!IRR[b])IRR[b]=f.split(' ')});

@@ -139,7 +139,7 @@ function storyNote(r){if(r.k==='story'){const L=EPIS(),i=L.findIndex(x=>x.id===S
 
 /* ---------- the story screen: every episode ---------- */
 function vStory(){const L=EPIS(),lim=reach(),dn=L.filter(u=>P.nd['y:'+u.id]).length,nx=L.find(u=>!P.nd['y:'+u.id]&&uIdx(u.id)<=lim),lk=L.filter(u=>!P.nd['y:'+u.id]&&uIdx(u.id)>lim);
- return `<section class="band"><h1>המזוודה הכחולה</h1><p class="mut">סיפור אחד לאורך כל הקורס, פרק בכל יחידה. ${dn} מתוך ${L.length} פרקים מאחוריך. בפעם השנייה עונים על הכול בקול, בלי עזרה.</p>
+ return `<section class="band"><div class="kicker"><a href="#practice">תרגול</a></div><h1>המזוודה הכחולה</h1>${hostHTML(dn?dn+' מתוך '+L.length+' פרקים מאחוריך. בפעם השנייה עונים על הכול בקול, בלי עזרה.':'סיפור אחד לאורך כל הקורס, פרק בכל יחידה. ולא, המזוודה מהסיפור היא לא אני.')}
  ${window.WORLDS.map(W=>{const E=L.filter(u=>u.world===W.n&&(uIdx(u.id)<=lim||P.nd['y:'+u.id]));return E.length?`<h2 class="sect">${esc(W.t)}</h2><div class="list" data-w="${W.n}">${E.map(u=>{const d=P.nd['y:'+u.id],s=storyOf(u.id);return `<button class="lrow eprow" data-act="story" data-u="${u.id}"><span class="lic epn${d?' on':''}">${epNo(u.id)}</span><span class="lt"><b>${esc(s.t)}</b><span class="mut small">${d?'לשמוע ולספר שוב':u===nx?'הפרק הבא שלך':esc(u.title)}</span></span><span class="lgo">${uIcon(d?'repeat':'go')}</span></button>`}).join('')}</div>`:''}).join('')}
  ${lk.length?`<p class="mut" style="margin-top:18px">פרק ${epNo(lk[0].id)} נפתח ביחידה ״${esc(lk[0].title)}״${lk.length>1?`, ואחריו עוד ${lk.length-1}`:''}.</p>`:''}</section>`}
 

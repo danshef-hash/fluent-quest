@@ -1,17 +1,19 @@
 /* ---------- router & events ---------- */
 let cur='home';
 const NAV=[['home','המסלול',IC.map],['practice','תרגול',IC.target],['progress','אני',IC.chart]];
-function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'home',unit:'home',learn:'home',forms:'home',glossary:'practice',scene:'home',place:'home',tool:'home',practice:'practice',session:'practice',mission:'practice',lab:'practice',compass:'practice',sounds:'practice',sound:'practice',listen:'practice',words:'practice',sixty:'practice',story:'practice',race:'practice',bridge:'practice',shop:'progress',record:'practice',debate:'practice',ladder:'practice',mine:'practice',progress:'progress'}[base]||'home';
+function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'home',unit:'home',learn:'home',forms:'home',glossary:'practice',scene:'home',place:'home',tool:'home',practice:'practice',session:'practice',mission:'practice',lab:'practice',compass:'practice',sounds:'practice',sound:'practice',listen:'practice',words:'practice',sixty:'practice',story:'practice',race:'practice',bridge:'practice',shop:'progress',end:'home',record:'practice',debate:'practice',ladder:'practice',mine:'practice',progress:'progress'}[base]||'home';
  $('#nav').innerHTML=NAV.map(([h,l,i])=>`<a href="#${h}" class="${sec===h?'cur':''}" ${sec===h?'aria-current="page"':''}>${i}<span>${l}</span></a>`).join('')}
 /* Routes: unit-<id>, tool-<id>, scene-<unit id>, mission-<mission id>. unit, learn, scene and mission alone mean the current unit. */
 function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')+1)],has=h.includes('-');
  if(h==='session'){if(!S){location.hash='#practice';return}nav();renderSession();topBar();return}
+ /* the old lab is part of the practice screen now; #end without an activity has nothing to show */
+ if(h==='lab'){location.replace('#practice');return}if(h==='end'&&!FIN){location.replace('#home');return}
  let html;
- if(base==='learn'||base==='unit')html=vHome();else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='lab')html=vLab();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='words')html=vWords();else if(h==='sixty')html=vSixty();else if(h==='story')html=vStory();else if(h==='shop')html=vShop();else if(h==='race')html=vRace();else if(h==='bridge')html=vBridge();else if(h==='record')html=vRecord();else if(h==='debate')html=vDebate();else if(h==='ladder')html=vLadder();else html=vHome();
+ if(base==='learn'||base==='unit')html=vHome();else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='end')html=vEnd();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='words')html=vWords();else if(h==='sixty')html=vSixty();else if(h==='story')html=vStory();else if(h==='shop')html=vShop();else if(h==='race')html=vRace();else if(h==='bridge')html=vBridge();else if(h==='record')html=vRecord();else if(h==='debate')html=vDebate();else if(h==='ladder')html=vLadder();else html=vHome();
  view.style.paddingBottom='';view.innerHTML=html;nav();topBar();aiChip();tabSpy();if(html&&view.querySelector('.line'))homeRide()}
 /* the train rolls in once, when a screen opens, and not when the same screen is drawn again */
 let ENTER=0,ROUTED=false;
-function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;if(changed){labStop();stageOff();POST=[];if(ARC&&h!==ARC.k)arcStop();setTimeout(celFlush,0)}cur=h;const base=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);
+function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;if(changed){if(BACKRX.test(cur))BACK=cur;labStop();stageOff();POST=[];if(ARC&&h!==ARC.k)arcStop();setTimeout(celFlush,0)}cur=h;const base=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);
  if(base==='scene'&&changed)SCN={uid:h.includes('-')?arg:curUnit().id,i:0,ans:[]};
  /* opening a unit makes it the one on the home screen */
  if(base==='unit'&&h.includes('-')&&UM[arg]&&P.cu!==arg){P.cu=arg;save()}
@@ -25,7 +27,8 @@ function act(a,el){const it=S&&S.items[S.i];
  switch(a){
  case 'go':location.hash='#'+el.dataset.h;break;
  case 'start':startSession(el.dataset.mode,el.dataset.tool||null,el.dataset.title);break;
- case 'quit':clearTimer();if(S&&GUIDED.has(S.mode)){if(S.i>0&&S.i<S.items.length&&S.mode!=='flow')toast('נשמר. הכפתור הצהוב יחזיר אותך לאותו מקום.');else if(S.mode!=='flow')P.res=null;save();S=null;location.hash='#home';break}if(S&&S.done)summary();else{S=null;location.hash='#practice'}break;
+ case 'quit':clearTimer();if(S&&GUIDED.has(S.mode)){if(S.i>0&&S.i<S.items.length&&S.mode!=='flow')toast('נשמר. הכפתור הצהוב יחזיר אותך לאותו מקום.');else if(S.mode!=='flow')P.res=null;save();S=null;location.hash='#home';break}if(S&&S.done)summary();else{S=null;location.hash='#'+(inPath()?'home':BACK)}break;
+ case 'leave':if(SND)SND.cur=null;location.hash='#'+(inPath()?'home':BACK);break;
  case 'again':if(S)startSession(S.mode,S.tool,S.title);break;
  case 'next':next();break;
  case 'lesson':startGuided('lesson',el.dataset.tool,+el.dataset.n);break;
@@ -54,7 +57,6 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'goal':P.goal=+el.dataset.v;save();render();break;
  case 'setb':SET[el.dataset.k]=SET[el.dataset.k]===false;saveSet();render();if(el.dataset.k==='snd')sfx('ok');if(el.dataset.k==='fx'&&SET.fx)party(60);break;
  case 'resume':if(!resumeSession()){toast('לא הצלחתי לשחזר את השיעור. אפשר להתחיל אותו מחדש.');render()}break;
- case 'resdrop':P.res=null;save();render();break;
  case 'wag':wagTap(el);break;
  case 'srev':{const b=$('#revb');if(b)b.hidden=false;el.remove();keepSeen('#revb .stepbar')}break;
  case 'sayrev':flowLat(it,1);sayReveal();break;
@@ -69,6 +71,7 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'trol':trolTap(el);break;
  case 'chest':openChest(el.dataset.c);break;
  case 'shtab':SHT=el.dataset.k;sfx('tap');render();break;
+ case 'ptab':PTAB=el.dataset.k;sfx('tap');render();break;
  case 'buy':shopTap(el.dataset.k);break;
  case 'pay':shopPay(el.dataset.k);break;
  case 'race':case 'bridge':arcOpen(a,el.dataset.u||'');break;
@@ -77,16 +80,12 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'arcq':arcQuit();break;
  case 'rct':raceTap(el);break;
  case 'brt':bridgeTap(el);break;
- case 'treset':if(it&&!it._done){it._sel=[];drawTiles(it)}break;
  case 'tcheck':tcheck();break;
  case 'scheck':scheck();break;
- case 'hint1':{const hb=$('#hint');if(hb)hb.innerHTML=hintHTML(it.t)}break;
  case 'hint2':{const hb=$('#hint');if(hb)hb.innerHTML=`<p class="ltr" style="margin:0;font-size:18px;letter-spacing:1px">${esc(words(it.src.e).map(w=>w[0]+w.slice(1).replace(/[A-Za-z]/g,'_')).join(' '))}</p>`}break;
- case 'spoke':markSpoken(it);el.textContent='נספר ✓';el.disabled=true;break;
  case 'spoke1':addSpoken();el.textContent='נספר ✓';el.disabled=true;break;
  case 'selfok':if(it&&!it._flipped){flip(it);el.remove()}break;
  case 'slow':say(el.dataset.s,true);break;
- case 'shdone':if(it){addSpoken();S.ok++;S.done++}next();break;
  case 'bd':{const slot=el.nextElementSibling;if(slot)slot.innerHTML=slot.innerHTML?'':bdHTML(el.dataset.s)}break;
  case 'filter':FIL[el.dataset.id]=el.dataset.c;$('#exlist').innerHTML=exList(el.dataset.id);document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===el?'true':'false'));break;
  case 'more':moreEx(el);break;
@@ -97,7 +96,7 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'mstart':mStart();break;
  case 'msend':mSend();break;
  case 'mfb':mFeedback();break;
- case 'mreset':MS=null;render();break;
+ case 'mreset':MS=null;location.hash='#mission-'+el.dataset.m;break;
  case 'mlast':{const M=curM();MS.fb=missionOf(M.id).fb;MS.n=M.turns;render()}break;
  case 'mbuild':{const v=($('#mHe').value||'').trim();if(!v){$('#err').textContent='כתוב משפט בעברית קודם.';return}mBuild(v)}break;
  case 'msave':{const v=($('#mHe').value||'').trim();if(!v){$('#err').textContent='כתוב משפט בעברית קודם.';return}const x={id:'m'+Date.now().toString(36),he:v,en:'',ts:Date.now(),pending:true};MINE.unshift(x);saveMine();render();toast('המשפט נשמר. הוא יעובד כשהמאמן יהיה זמין.')}break;
@@ -126,18 +125,19 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'dcheck':dcheck();break;
  case 'trcheck':trcheck();break;
  case 'cmp':{const k=el.dataset.k;CMP[k]=k==='st'||k==='f'?el.dataset.v:+el.dataset.v;render()}break;
- case 'sdrill':{const s=window.SOUNDS.find(x=>x.id===SND.id);SND={id:s.id,n:0,ok:0,cur:soundRound(s),done:false};render();say(SND.cur.w)}break;
+ case 'sdrill':{const s=window.SOUNDS.find(x=>x.id===(el.dataset.id||SND&&SND.id));SND={id:s.id,n:0,ok:0,cur:soundRound(s),done:false};if(cur==='sound-'+s.id)render();else location.hash='#sound-'+s.id;window.scrollTo(0,0);say(SND.cur.w)}break;
+ case 'sdquit':SND.cur=null;render();break;
  case 'splay':if(SND&&SND.cur)say(SND.cur.w);break;
  case 'sans':soundAns(el.dataset.v);break;
- case 'snext':{const s=window.SOUNDS.find(x=>x.id===SND.id);if(SND.n>=10){SND.done=true;SND.cur=null;render()}else{SND.cur=soundRound(s);render();say(SND.cur.w)}}break;
+ case 'snext':{const s=window.SOUNDS.find(x=>x.id===SND.id);if(SND.n>=10){SND.cur=null;location.hash='#end'}else{SND.cur=soundRound(s);render();say(SND.cur.w)}}break;
  case 'scheck2':{const i=el.dataset.i,w=el.dataset.w,v=(($('#sy'+i)||{}).value||'').trim(),box=$('#syr'+i);if(!box)break;if(!v){box.textContent='אמור את המילה (עם המיקרופון) או כתוב מה שמעת.';break}const ok=same(w,v)||words(v).map(x=>x.toLowerCase()).includes(w.toLowerCase());box.style.color=ok?'var(--teal)':'var(--coral)';box.textContent=ok?'המכשיר שמע בדיוק את המילה. מצוין!':'המכשיר שמע: '+v+'. הקשב שוב ונסה עוד פעם.';if(ok){addSpoken()}}break;
  case 'lplay':case 'lslow':if(LST)sayLines(window.LISTEN[LST.i].lines,a==='lslow');break;
- case 'lans':if(LST&&LST.ans==null){const x=window.LISTEN[LST.i];LST.ans=el.dataset.v;const ok=LST.ans===x.o[0];if(ok)addXP(10);P.lst[LST.i]=1;sfx(ok?'ok':'no');markDay();gameAct('listen');render()}break;
+ case 'lans':if(LST&&LST.ans==null){const x=window.LISTEN[LST.i];LST.ans=el.dataset.v;const ok=LST.ans===x.o[0],x0=P.xp,was=P.lst[LST.i],nx=nextTalk(LST.i);if(ok)addXP(10);if(!was)addXP(XP.lesson/2);P.lst[LST.i]=1;sfx(ok?'ok':'no');buzz(ok?15:[40,40,40]);markDay();gameAct('listen');const n=Object.keys(P.lst).length;wrapUp({h:ok?'הבנת את השיחה!':'עכשיו האוזן מכירה אותה',sub:x.t,n:[[n,'שיחות ששמעת']],tix:was?1:ok?5:3,x0,mood:ok?'joy':'happy',again:['לעוד שיחה',`data-act="go" data-h="listen-${nx}"`]});render();if(ok)sparkEl(document.querySelector('.opts .ok'),14,260);const f=$('#lsn');if(f)f.scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'})}break;
  case 'frev':{const b=$('#fr'+el.dataset.i);if(b){b.hidden=!b.hidden;el.textContent=b.hidden?'מה נאמר?':'הסתר'}}break;
  case 'sxstart':sxStart();break;
  case 'sxstop':sxStop();break;
  case 'sxnew':SX=null;render();break;
- case 'sxagain':SX.stage='pick';SX.fb=null;render();break;
+ case 'sxagain':SX.stage='pick';SX.fb=null;if(cur==='sixty')render();else location.hash='#sixty';break;
  case 'sxfb':sxFeedback();break;
  case 'rcstart':rcStart();break;
  case 'rcstop':rcStop();break;
@@ -146,10 +146,10 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'rcplay':rcPlay(el.dataset.m,el);break;
  case 'dbpick':DB={i:+el.dataset.i,stage:'side',log:[],msgs:[],n:0,mine:[],shown:false,offline:false,busy:false,fb:null};render();window.scrollTo(0,0);break;
  case 'dbside':DB.side=el.dataset.v;DB.stage='run';if(hasAI())dbStartAI();else{DB.offline=true;render()}break;
- case 'dbback':DB=null;render();break;
+ case 'dbback':DB=null;if(cur==='debate')render();else location.hash='#debate';break;
  case 'dbsend':dbSend();break;
  case 'dbfb':dbFeedback();break;
- case 'dbsave':DB.mine=[0,1,2].map(k=>(($('#db'+k)||{}).value||'').trim());if(!DB.mine.some(Boolean)){toast('כתוב או אמור לפחות חלק אחד של הטיעון.');break}DB.shown=true;P.deb=(P.deb||0)+1;addXP(60);markDay();gameAct('debate');render();break;
+ case 'dbsave':DB.mine=[0,1,2].map(k=>(($('#db'+k)||{}).value||'').trim());if(!DB.mine.some(Boolean)){toast('כתוב או אמור לפחות חלק אחד של הטיעון.');break}DB.shown=true;{const x0=P.xp;P.deb=(P.deb||0)+1;addXP(60);markDay();gameAct('debate');dbWrap(x0)}render();break;
  case 'ldopen':LD=el.dataset.id;LDF=0;render();break;
  case 'ldfeel':LDF=+el.dataset.v;document.querySelectorAll('[data-act=ldfeel]').forEach(b=>b.classList.toggle('on',b===el));break;
  case 'ldsave':if(!LDF){toast('בחר איך זה הרגיש.');break}ldSave(el.dataset.id);break;

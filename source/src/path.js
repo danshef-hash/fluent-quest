@@ -18,7 +18,7 @@ function nodesOf(u){const N=[],all=!!P.nd['g:'+u.id],li=listenOf(u),M=MIS[u.miss
   /* a gift after every test, and a game after the second one */
   N.push({k:'chest',t:'מתנה',d:passed(t.id)?'עברת את המבחן, והיא שלך.':'נפתחת אחרי מבחן התחנה של ״'+t.name+'״.',ic:'gift',m:0,lock:!passed(t.id),done:!!P.nd['c:'+t.id],attr:`data-act="chest" data-c="${t.id}"`});
   if(j===1)N.push({k:'bridge',t:'הגשר',d:'משחק: לבנות משפט לפני שהרכבת מגיעה.',ic:'bridge',m:3,done:!!P.nd['i:'+u.id],attr:`data-act="bridge" data-u="${u.id}"`})});
- if(u.forms)N.push({k:'forms',t:'הצורה השלישית',d:'been, seen, done: משפחות של פעלים.',ic:'forms',m:4,sign:{name:'להשתמש בזה'},done:stars('v3')>=1,attr:'data-act="start" data-mode="v3" data-title="הצורה השלישית"'});
+ if(u.forms)N.push({k:'forms',t:'הצורה השלישית',d:'been, seen, done: משפחות של פעלים.',ic:'forms',m:4,sign:{name:'להשתמש בזה'},done:!!P.nd.v3||stars('v3')>=1,attr:'data-act="start" data-mode="v3" data-title="הצורה השלישית"'});
  if(tripOf(u.id))N.push({k:'trip',t:'מסע של משפט',d:'רעיון אחד, חמש צורות: '+tripOf(u.id).t+'. בוחרים, ואז אומרים.',ic:'line',m:3,sign:u.forms?null:{name:'להשתמש בזה'},done:!!P.nd['j:'+u.id],attr:`data-act="trip" data-u="${u.id}"`});
  if(storyOf(u.id))N.push({k:'story',t:'פרק '+epNo(u.id)+' בסיפור',d:'המזוודה הכחולה: '+storyOf(u.id).t+'. הסיפור מתקדם כשאתה מדבר.',ic:'case',m:4,done:!!P.nd['y:'+u.id],attr:`data-act="story" data-u="${u.id}"`});
  /* from World 2 on: a minute of free speaking */
@@ -32,7 +32,6 @@ function nodesOf(u){const N=[],all=!!P.nd['g:'+u.id],li=listenOf(u),M=MIS[u.miss
 /* how much of a unit is done, in stations */
 const unitGo=u=>{const N=nodesOf(u),n=N.filter(x=>x.done||P.nd['g:'+u.id]).length;return {n,of:N.length}};
 const curIdx=N=>N.findIndex(x=>!x.done&&!x.opt);
-const nodeSub=x=>x.tool?TM[x.tool].name:x.d;
 /* a review comes before the next station when memory checks, mistakes or words are waiting, once a day */
 function warmWait(){const m=memDue().length,k=nearDue().length,v=vocDue().length;return m||k>=3||v>=5?{m,k,v}:null}
 /* the one next thing, for the big button and for the end of every lesson */
@@ -64,7 +63,7 @@ function vHome(){rollDay();const u=curUnit(),N=nodesOf(u),cur=curIdx(N),nu=nextU
  <div class="gobar"><button class="btn cta" ${nu.attr}><span><small>${esc(nu.s)}</small><b>${fmt(nu.t)}</b></span>${uIcon('go')}</button></div>`}
 /* a station that is not the next one: what it is, and a button */
 function nodeSheet(i){const u=curUnit(),N=nodesOf(u),x=N[i];if(!x)return;const cur=curIdx(N);if(i===cur){run(x.attr);return}
- modal(`<div class="msi">${uIcon(x.ic)}</div><h2>${esc(x.t)}</h2>${x.tool?`<p class="mut" style="margin:0 0 4px">${fmt(TM[x.tool].name)}</p>`:''}<p>${fmt(x.d)}</p>${x.lock?'':x.k==='chest'?(x.done?'<p class="mut">כבר פתחת אותה.</p>':`<button class="btn wide" ${x.attr}>לפתוח</button>`):`<button class="btn wide" ${x.attr}>${x.done?'לעשות שוב':'להתחיל'} · ${x.m===1?'דקה':x.m+' דקות'}</button>`}${x.tool?`<button class="btn2 wide" data-act="go" data-h="tool-${x.tool}">המדריך: הסבר ודוגמאות</button>`:''}${!x.done&&cur>=0&&i>cur?'<p class="mut small" style="text-align:center;margin:10px 0 0">מומלץ לפי הסדר, אבל הכול פתוח.</p>':''}`)}
+ modal(`<div class="msi">${uIcon(x.ic)}</div><h2>${esc(x.t)}</h2>${x.tool?`<p class="mut" style="margin:0 0 4px">${fmt(TM[x.tool].name)}</p>`:''}<p>${fmt(x.d)}</p>${x.lock?'':x.k==='chest'?(x.done?'<p class="mut">כבר פתחת אותה.</p>':`<button class="btn wide" ${x.attr}>לפתוח</button>`):`<button class="btn wide" ${x.attr}>${x.done?'לעשות שוב':'להתחיל'} · ${x.m===1?'דקה':x.m+' דקות'}</button>`}${x.tool?`<button class="btn2 wide" data-act="go" data-h="tool-${x.tool}">המדריך: הסבר ודוגמאות</button>`:x.k==='forms'?'<button class="btn2 wide" data-act="go" data-h="forms">המדריך: כל הצורות</button>':''}${!x.done&&cur>=0&&i>cur?'<p class="mut small" style="text-align:center;margin:10px 0 0">מומלץ לפי הסדר, אבל הכול פתוח.</p>':''}`)}
 /* runs the action written in an attribute string, as if its button was pressed */
 function run(attr){const d=document.createElement('div');d.innerHTML=`<button ${attr}></button>`;const b=d.firstChild;act(b.dataset.act,b)}
 function modal(h){modalOff();const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="msheet" role="dialog" aria-modal="true"><button class="x" data-act="mclose" aria-label="סגירה">${uIcon('close')}</button>${h}</div>`;d.addEventListener('click',e=>{if(e.target===d)modalOff()});document.body.appendChild(d);const b=d.querySelector('.btn');if(b)b.focus({preventScroll:true})}

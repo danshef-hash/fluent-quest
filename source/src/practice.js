@@ -28,7 +28,6 @@ function build(mode,tool){let keys=[];let act=activeTools();
  const v3on=tool?tool==='ever':[...AS].some(id=>{const u=unitOf(id);return u&&u.forms});
  if(mode==='review'){keys=[...shuffle(dueKeys()).slice(0,12),...vocDue().slice(0,8).map(wordQ)]}
  else if(mode==='voc'){const L=pick(Object.keys(P.voc).filter(w=>VOC[w]),12);keys=[...new Set([...vocDue().slice(0,12),...L])].slice(0,12).map(wordQ)}
- else if(mode==='speed'){keys=pick([...pool('meaning',tool||AS),...pool('choose',tool||AS),...(v3on?pick(pool('v3'),12):[])],20)}
  else if(mode==='v3'){keys=pick(pool('v3'),15)}
  else if(mode==='indep'){keys=pick(pool('speak',tool||AS),5)}
  else if(mode==='shadow'){keys=pick(pool('shadow',tool||AS),8)}
@@ -39,7 +38,7 @@ function build(mode,tool){let keys=[];let act=activeTools();
   const wk=weakTools().ids,WS=new Set(wk);keys=pick(dueKeys().filter(k=>{const it=mk(k);return it&&WS.has(it.t)}),4);
   const tw={};wk.forEach((id,i)=>tw[id]=wk.length-i+1);
   fill(keys,12,{gap:2,best:2,choose:1,trap:3,tiles:2,speak:2,pick:2,wag:1,chain:1},tw)}
- else{const n=mode==='quick'?6:15;if(!tool)keys=pick(dueKeys(),mode==='quick'?2:4);
+ else{const n=15;if(!tool)keys=pick(dueKeys(),4);
   const acc=accuracy();const W=acc>=.85?{meaning:1,choose:1,tiles:2,trap:3,speak:4,v3:1,best:2,htiles:2}:(acc<=.6&&P.answers>=10)?{meaning:2,choose:2,tiles:2,trap:1,speak:1,v3:2,gap:4,best:2,match:2}:{meaning:1,choose:2,tiles:3,trap:3,speak:2,v3:1,gap:2,best:2,hear:1,match:1};
   Object.assign(W,{time:1,chunk:1,dict:HAS_TTS?1:0,trans:2,real:tool?0:1,pick:2,wag:acc<=.6?3:1,chain:1});
   if(!v3on)W.v3=0;
@@ -47,7 +46,7 @@ function build(mode,tool){let keys=[];let act=activeTools();
  let items=keys.map(mk).filter(Boolean);
  if(mode==='shadow')items.forEach(it=>it.type='shadow');
  if(tool)items.forEach(it=>{if(it.type==='trans')it.t=tool});
- return ['review','mixed','quick','tool','weak','voc'].includes(mode)?spread(items):items}
+ return ['review','mixed','tool','weak','voc'].includes(mode)?spread(items):items}
 /* adds n-keys.length new keys: an item type by the weights W, a tool by the weights tw, avoiding the last sessions' items when it can */
 function fill(keys,n,W,tw){const used=new Set(keys);let g=0;
  while(keys.length<n&&g++<600){const ty=wpick(W);const tl=wpick(tw);const pl=pool(ty,ty==='v3'?null:tl).filter(k=>!used.has(k)&&(g>300||!RECENT.includes(k)));if(!pl.length)continue;const k=pl[Math.floor(Math.random()*pl.length)];used.add(k);keys.push(k)}
@@ -58,8 +57,7 @@ let S=null;
 function startSession(mode,tool,title){const items=build(mode,tool);if(!items.length){toast(mode==='review'?'אין כרגע פריטים לחזרה. מה שתטעה בו יחזור לכאן מחר.':'אין פריטים זמינים כרגע.');return}
  S={mode,tool,title:title||'אימון',items,i:0,ok:0,done:0,log:[],re:new Set(),wrong:[],mem:{},voc:{},combo:0,best:0,t0:Date.now(),x0:P.xp};items.forEach(it=>RECENT.push(it.key));while(RECENT.length>45)RECENT.shift();
  if(location.hash==='#session')renderSession();else location.hash='#session'}
-let TIMER=null;
-function clearTimer(){if(TIMER){clearInterval(TIMER);TIMER=null}if(S&&S._auto){clearTimeout(S._auto);S._auto=null}}
+function clearTimer(){if(S&&S._auto){clearTimeout(S._auto);S._auto=null}}
 /* what to do on this screen, in a few words */
 const ASK={meaning:'מה זה אומר?',choose:'מה חסר?',gap:'מה חסר?',trap:'איך אומרים את זה נכון?',best:'איך אומרים את זה?',v3:'איזו צורה באה אחרי have?',tiles:'בנה את המשפט',htiles:'בנה את מה שאתה שומע',speak:'אמור את זה באנגלית',shadow:'הקשב וחזור בקול',rep:'הקשב וחזור בקול',time:'מתי זה קורה?',chunk:'איך אומרים את זה?',dict:'כתוב את מה שאתה שומע',trans:'שנה את המשפט',real:'מה הוא באמת התכוון?',word:'מה זה אומר?',idea:'הרעיון',see:'הקשב וחזור בקול',card:'הסבר קצר',pair:'מה ההבדל?',bridge:'מעברית לאנגלית',me:'משפט עליך',wag:'בנה את המשפט, חלק אחרי חלק',say:'אמור את זה באנגלית',chain:'שנה את המשפט, בקול',pick:'מה המשפט הזה אומר?',tip:'',hear:'מה שמעת?',match:'חבר זוגות',pq:'איזה משפט מתאים?',vf:'מילה חדשה',vh:'מה זה אומר?',ve:'איך אומרים את זה?',vs:'איזו מילה חסרה?',vm:'חבר זוגות'};
 const MCQT=new Set(['meaning','choose','trap','v3','time','chunk','real','word','pick','gap','best','hear','pq','vh','ve','vs']);
@@ -70,14 +68,12 @@ function renderSession(){clearTimer();earStop();document.querySelectorAll('.wpop
  const body=MCQT.has(it.type)?mcqHTML(it):STEPH[it.type]?STEPH[it.type](it):it.type==='dict'?dictHTML(it):it.type==='trans'?transHTML(it):it.type==='tiles'||it.type==='htiles'?tilesHTML(it):it.type==='speak'?speakHTML(it):it.type==='shadow'?shadowHTML(it):'';
  const own=S.mode==='story'&&it.st,tag=own?'':it._re?'עוד ניסיון':it._m?'בדיקת זיכרון':it._old?'ממה שכבר למדת':'';
  view.innerHTML=`<section class="play1"><div class="shead"><button class="x" data-act="quit" aria-label="יציאה">${uIcon('close')}</button><div class="srail" role="img" aria-label="${S.i+1} מתוך ${S.items.length}"><i style="width:${pct}%"></i><span style="position:absolute;bottom:0;inset-inline-start:${Math.max(9,Math.min(88,pct))}%;width:0;height:22px">${LOCO}</span></div><span id="combo" class="combo" aria-label="תשובות נכונות ברצף"></span></div>
- ${S.mode==='speed'?'<div style="margin-top:8px" class="bar"><i id="tm" class="timer" style="width:100%"></i></div>':''}
  ${!own&&!it.trip&&(tag||ASK[it.type])?`<div class="askh">${tag?`<span class="tagq">${tag}</span>`:''}<h1 class="ask">${ASK[it.type]||''}</h1></div>`:''}
  <div class="sess">${own&&it.x?storyCtx(it)+`<h2 class="sask">${SASK[it.type]}</h2>`:it.trip?tripRail(it):''}${body}</div></section>`;
  topBar();comboChip();if(it.type==='tiles'||it.type==='htiles')drawTiles(it);if(it.type==='wag')drawWag(it);if(it.type==='chain')drawChain(it,false);
  if((it.aud||it.type==='hear')&&TTSBAD&&!S.mute){muteNow();return}
  if(it.aud||it.type==='hear')setTimeout(()=>{if(S&&S.items[S.i]===it&&!it._done)say(it.src.e)},350);
- window.scrollTo(0,0);if(own&&it.type!=='sopen')storyScroll();
- if(S.mode==='speed'&&['meaning','choose','trap','v3'].includes(it.type)){const t0=Date.now(),D=10000;TIMER=setInterval(()=>{const left=Math.max(0,D-(Date.now()-t0));const el=$('#tm');if(el)el.style.width=(100*left/D)+'%';if(left<=0){clearTimer();timeUp(it)}},100)}}
+ window.scrollTo(0,0);if(own&&it.type!=='sopen')storyScroll();}
 function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=it.type==='leg'?legQ(it):mcqQ(it)||mcqX(it);if(X){q=X.q;opts=X.opts;ans=X.ans}
  if(it.type==='meaning'){q=`<div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${enW(s.e)}</div></div>`;opts=s.o;ans=s.o[0]}
  if(it.type==='choose'){q=`<div class="q ltr">${esc(s.s).replace(/_+/,`<span class="blank">${'&nbsp;'.repeat(6)}</span>`)}</div>`;opts=s.o;ans=s.o[0]}
@@ -86,15 +82,14 @@ function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=it.type==='l
  it._ans=ans;it._done=false;const L=opts.map(o=>Array.isArray(o)?o:[o,o]);const row=(X?X.row:it.type==='choose'||it.type==='v3')&&L.every(o=>String(o[1]).length<=10);
  const ltr=X?X.ltr:it.type!=='meaning';if(!it._ord)it._ord=shuffle(L.map(o=>o[0]));
  return q+`<div class="opts${row?' orow'+(L.some(o=>String(o[1]).length>7)?' osm':''):''}" id="opts">${it._ord.map(v=>{const l=(L.find(o=>o[0]===v)||[v,v])[1];return `<button data-act="opt" data-v="${esc(v)}" class="${ltr&&!(it.type==='choose'&&HEB.test(l))?'ltr':''}">${esc(l)}</button>`}).join('')}</div>${it.type==='hear'?'<button class="link" data-act="mute">לא יכול לשמוע עכשיו</button>':''}<div id="fb"></div>`}
-function finish(it,ok){S.combo=ok?(S.combo||0)+1:0;S.best=Math.max(S.best||0,S.combo);sfx(ok?'ok':'no',S.combo-1);buzz(ok?15:[40,40,40]);comboChip();fxAnswer(ok);{const quick=it.type==='flow'&&flowMark(it,ok);rec(it,ok,{speed:S.mode==='speed',quick})}guidedAnswer(it,ok);S.done++;S.log.push(ok?1:0);if(ok)S.ok++;else{S.wrong.push(it.key);if(!['speed','indep','check','gate','story','trip','flow'].includes(S.mode)&&!S.re.has(it.key)){S.re.add(it.key);const c=mk(it.key);if(c){c._re=true;if(it.type==='shadow')c.type='shadow';S.items.splice(Math.min(S.items.length,S.i+4),0,c)}}}}
+function finish(it,ok){S.combo=ok?(S.combo||0)+1:0;S.best=Math.max(S.best||0,S.combo);P.stat.comboBest=Math.max(P.stat.comboBest||0,S.combo);sfx(ok?'ok':'no',S.combo-1);buzz(ok?15:[40,40,40]);comboChip();fxAnswer(ok);{const quick=it.type==='flow'&&flowMark(it,ok);rec(it,ok,{quick})}guidedAnswer(it,ok);S.done++;S.log.push(ok?1:0);if(ok)S.ok++;else{S.wrong.push(it.key);if(!['indep','check','gate','story','trip','flow'].includes(S.mode)&&!S.re.has(it.key)){S.re.add(it.key);const c=mk(it.key);if(c){c._re=true;if(it.type==='shadow')c.type='shadow';S.items.splice(Math.min(S.items.length,S.i+4),0,c)}}}}
 /* a wrong choice with a known reason: say why, and let the learner choose again */
 const RETRY=new Set(['gap','best','choose','trap','pick']);
 function tryHint(it,v){if(it._why&&it._why[v])return it._why[v];if(it.type==='pick')return 'יש כאן פעולה, או תיאור ומקום? זה קורה תמיד, עכשיו, או שכבר קרה?';return ''}
 function answerMCQ(btn){const it=S.items[S.i];if(it._done)return;clearTimer();const v=btn.dataset.v,ok=v===it._ans;
  if(['lesson','story','trip','boost'].includes(S.mode)&&!ok&&!it._try&&RETRY.has(it.type)){it._try=1;btn.disabled=true;btn.classList.add('no');sfx('no');buzz(40);S.combo=0;comboChip();$('#fb').innerHTML=`<div class="whyno" role="status"><b>לא זה. נסה שוב.</b>${tryHint(it,v)?`<p>${fmt(tryHint(it,v))}</p>`:''}</div>`;return}
  it._done=true;it._pick=v;document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok');else if(b===btn)b.classList.add('no')});
- finish(it,ok&&!it._try);putSheet(fbHTML(it,ok),fbEn(it));if(S.mode==='speed'&&ok)S._auto=setTimeout(next,1200)}
-function timeUp(it){if(it._done)return;it._done=true;document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok')});finish(it,false);putSheet(fbHTML(it,false,'נגמר הזמן. התשובה:'),fbEn(it))}
+ finish(it,ok&&!it._try);putSheet(fbHTML(it,ok),fbEn(it))}
 const nextBtn='<div class="nextbar"><button class="btn wide" data-act="next">המשך</button></div>';
 const STEPH={idea:it=>ideaHTML(it),see:it=>seeHTML(it),card:it=>cardHTML(it),pair:it=>pairHTML2(it),bridge:it=>bridgeHTML(it),me:it=>meHTML(it),wag:it=>wagHTML(it),say:it=>sayHTML(it),chain:it=>chainHTML(it),tip:it=>tipHTML(it),vf:it=>vfHTML(it),match:it=>matchHTML(it),vm:it=>matchHTML(it),rep:it=>repHTML(it)};
 /* the English sentence that the answer is about */
@@ -134,13 +129,15 @@ async function scheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp'
 function flip(it){it._flipped=true;P.correct++;addXP(XP.answer);if(P.daily){P.daily.correct++;P.daily.types.speak=(P.daily.types.speak||0)+1;questCheck()}if(P.recent.length)P.recent[P.recent.length-1]=1;const tt=P.tools[it.t];if(tt)tt.say++;if(P.err[it.t])P.err[it.t]--;if(P.err['type_'+it.type])P.err['type_'+it.type]--;if(it._prev)P.deck[it.key]=it._prev;else delete P.deck[it.key];S.ok++;S.log[S.log.length-1]=1;const wi=S.wrong.lastIndexOf(it.key);if(wi>=0)S.wrong.splice(wi,1);save();const h=$('#fb h3');if(h)h.innerHTML='<span class="fi">'+ICOK+'</span>המשפט שלך נכון!';const fbx=$('#fb .fb');if(fbx){fbx.classList.remove('no');fbx.classList.add('ok')}}
 function shadowHTML(it){return repHTML(it)}
 function next(){clearTimer();if(!S)return;try{if(HAS_TTS)speechSynthesis.cancel()}catch(e){}S.i++;renderSession()}
-function summary(){clearTimer();view.style.paddingBottom='';if(GUIDED.has(S.mode)){guidedSummary();return}const pct=S.done?Math.round(100*S.ok/S.done):0;let extra='';if(!S._fin){S._fin=1;gameSession(S)}
- if(S.mode==='indep'){const pass=S.ok>=5&&S.done>=5;if(pass&&P.tools[S.tool]&&!P.tools[S.tool].indep){const sb=starSnap();P.tools[S.tool].indep=1;addXP(XP.indep);starDiff(sb);achCheck();save()}extra=pass?'<div class="card" style="border-color:var(--teal)"><h3>עברת את מבחן העצמאות</h3><p>בנית ואמרת 5 משפטים חדשים בלי רמזים. זה הכוכב החמישי של הכלי הזה.</p></div>':'<div class="card"><h3>עוד לא 5 מתוך 5</h3><p>כדי לקבל את הכוכב החמישי צריך לבנות 5 משפטים חדשים בלי רמזים, כולם נכונים. המשפטים שטעית בהם נכנסו לחזרה המרווחת. תתאמן עוד קצת ונסה שוב.</p></div>'}
- if(!S._pt){S._pt=1;const n=addTix(pct>=80&&S.done>=5?4:2);S._tix=n;save();sfx('end');if(pct>=80&&S.done>=5)setTimeout(()=>party(80),60)}
- view.innerHTML=`<section class="band sumr"><div class="row" style="flex-wrap:nowrap">${trolley(pct>=80?'joy':'happy',{cls:'hop'})}<div style="flex:1"><div class="kicker">${fmt(S.title)}</div><h1>סיכום הסבב</h1><p class="tixw" style="margin:0">${tixIcon()}<b>+${S._tix}</b></p></div></div><div class="ticket"><div class="tt"><div><b>${S.mode==='shadow'?'משפטים שחזרת עליהם':'תשובות נכונות'}</b><br><span class="small">${S.mode==='shadow'?'סך הכול בקול: '+P.spoken+' משפטים':'דיוק בסבב: '+pct+'%'}</span></div><span class="sc">${S.ok}/${S.done}</span></div>${S.log.length?`<div class="holes" aria-hidden="true">${S.log.map(x=>`<i class="${x?'ok':''}"></i>`).join('')}</div>`:''}</div>${extra}
- ${S.wrong.length?`<div class="card"><h3>יחזרו אליך בחזרה המרווחת</h3><p class="mut">${S.wrong.length} פריטים. הם יופיעו שוב מחר, ואחרי כל תשובה נכונה המרווח יגדל: 3 ימים, שבוע, ויותר.</p></div>`:''}
- ${(()=>{const su=S.tool&&TU[S.tool]?UM[TU[S.tool]]:curUnit();return `<div class="card"><h3>כוכבי שליטה: ${esc(su.title)}</h3>${su.tools.map(t=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${fmt(t.name)}</span>${starsHTML(t.id)}</div>`).join('')}${su.forms?`<div class="row" style="justify-content:space-between;padding:4px 0"><span>הצורה השלישית</span>${starsHTML('v3')}</div>`:''}</div>`})()}
- <div class="grid2"><button class="btn" data-act="again">עוד סבב</button><button class="btn2" data-act="go" data-h="home">לבית</button></div></section>`;topBar();window.scrollTo(0,0)}
+function summary(){clearTimer();view.style.paddingBottom='';if(GUIDED.has(S.mode)){guidedSummary();return}const pct=S.done?Math.round(100*S.ok/S.done):0,first=!S._fin,M=S.mode;
+ if(first){const good=pct>=80&&S.done>=5,all=S.done>=8&&S.ok===S.done&&M!=='shadow',ind=M==='indep'&&S.ok>=5&&S.done>=5,tl=P.tools[S.tool];let n=(good?5:2)+(all?3:0);
+  if(ind){S._ind=1;if(tl&&!tl.indep){tl.indep=1;addXP(XP.indep);n+=15}}
+  if(M==='v3'&&S.done>=10)P.nd.v3=1;if(M==='words'&&good)P.nd.wd=1;
+  gameSession(S);S._good=good||M==='shadow';S._all=all;S._tix=addTix(n);S._won=CEL.splice(0);POST=posts(S._won);S._xp=P.xp-(S.x0??P.xp);S._fin=1;save();sfx('end');buzz([30,60,30])}
+ const wr=new Set(S.wrong).size,b=M==='indep'?(S._ind?'<p>חמישה משפטים חדשים, בלי אף רמז. הכלי הזה כבר שלך.</p>':'<p>האתגר הוא 5 מתוך 5, בלי רמזים. המשפטים שלא יצאו יחזרו אליך מחר בחימום, ואז שווה לנסות שוב.</p>'):wr?`<p class="mut">${wr===1?'טעות אחת תחזור':wr+' טעויות יחזרו'} אליך מחר, בחימום.</p>`:'';
+ view.innerHTML=`<section class="band fin">${trolley(S._all||S._ind?'star':S._good?'joy':'happy',{cls:'big '+(S._good?'dance':'peek')})}${S._all?'<div><span class="perf">בלי אף טעות!</span></div>':''}<h1>${M==='indep'?(S._ind?'עברת בלי רמזים!':'כמעט, וזה בסדר'):'הסבב הושלם!'}</h1><p class="mut">${fmt(S.title)}</p>
+ ${num3([[S._xp,'נקודות','+'],M==='shadow'?[S.ok,'משפטים בקול']:[pct,'דיוק','%'],[S._tix,'כרטיסים','+',1]])}${b}${goalLine()}${wonHTML(arr(S._won))}
+ <div class="finb">${ctaHTML(nextUp())}<button class="btn2 wide" data-act="again">עוד סבב</button>${backBtn()}</div></section>`;topBar();window.scrollTo(0,0);if(first){countUp();if(S._good)party(S._all?150:90)}}
 /* the end of a guided session: one line about what happened, three numbers, and one button to the next station */
 const mmss=ms=>{const s=Math.max(1,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 /* the big moments that wait for the button at the end of a round: the streak, the goal, a new level, a stamp */
@@ -158,12 +155,12 @@ function guidedSummary(){const first=!S._fin;if(first){S._r=finishGuided();gameS
  else if(r.k==='warm'&&r.mem.length)b=`<div class="card">${r.mem.map(m=>`<div class="memr"><span class="mk ${m.p?m.info.k:'miss'}">${m.p?m.info.t:'עוד קצת'}</span><span style="flex:1"><b>${fmt(TM[m.id].name)}</b><br><span class="mut small">${m.p?m.info.d:'יחזור מחר'}</span></span></div>`).join('')}</div>`;
  else if(['story','trip','flow'].includes(r.k))b=storyNote(r);
  else if(wr)b=`<p class="mut">${wr===1?'טעות אחת תחזור':wr+' טעויות יחזרו'} אליך מחר, בחימום.</p>`;
- const won=arr(S._won),goal=goalNow(),nx=nextUp();
+ const won=arr(S._won),nx=nextUp();
  const btn=bad?(r.k==='check'?`<button class="btn wide" data-act="lesson" data-tool="${S.tool}" data-n="2">לתרגל שוב את ״להבחין״</button><button class="btn2 wide" data-act="lesson" data-tool="${S.tool}" data-n="4">לנסות את המבחן שוב</button>`:`<button class="btn wide" data-act="gate" data-u="${u.id}">לנסות שוב</button>`)
-  :`<button class="btn cta" ${nx.attr}><span><small>${esc(nx.s)}</small><b>${fmt(nx.t)}</b></span>${uIcon('go')}</button>`;
+  :ctaHTML(nx);
  const jump=r.k==='lesson'&&pct>=90&&S.n<3&&!passed(S.tool)?`<button class="btn2 wide" data-act="lesson" data-tool="${S.tool}" data-n="4">ידעת כמעט הכול. לדלג למבחן</button>`:'';
  view.innerHTML=`<section class="band fin">${trolley(bad?'happy':S._all?'star':'joy',{cls:'big '+(bad?'peek':'dance')})}${S._all&&!bad?'<div><span class="perf">בלי אף טעות!</span></div>':''}<h1>${head[0]}</h1><p class="mut">${fmt(head[1])}</p>
  <div class="fin3"><div><b data-cu="${S._xp}" data-p="+">+${S._xp}</b><span>נקודות</span></div><div><b data-cu="${pct}" data-q="%">${pct}%</b><span>דיוק</span></div><div><b class="tn"><span data-cu="${S._tix}" data-p="+">+${S._tix}</span>${tixIcon()}</b><span>כרטיסים</span></div></div>${b}
- <div class="goalr">${goalRing()}<span>${goal.n>=goal.of?'<b>היעד היומי הושלם!</b>':`<b>${goal.n} מתוך ${goal.of}</b> ביעד היומי`}</span></div>
- ${won.length?`<div class="won">${won.slice(0,2).map(o=>`<div class="memr"><span class="wi">${achIcon(o.k==='star'?'star':o.k==='freeze'?'snow':o.k==='quest'?'target':'trophy')}</span><b style="flex:1">${esc(o.t)}</b></div>`).join('')}</div>`:''}
+ ${goalLine()}
+ ${wonHTML(won)}
  <div class="finb">${btn}${jump}<button class="ghost wide" data-act="go" data-h="home">למסלול</button></div></section>`;view.style.paddingBottom='';topBar();window.scrollTo(0,0);if(first){countUp();if(!bad)party(S._all?150:90)}}

@@ -89,10 +89,6 @@ function rec(it,ok,o={}){const sb=starSnap();P.answers++;if(ok)P.correct++;P.rec
  it._prev=P.deck[it.key]?JSON.parse(JSON.stringify(P.deck[it.key])):null;
  deckUpdate(it.key,ok);gameAnswer(it,ok,sb);save()}
 function stars(id){const t=P.tools[id];if(!t)return 0;if(id==='v3')return (t.rec>=20?1:0)+(t.fast>=15?1:0);return (t.rec>=6?1:0)+(t.build>=6?1:0)+(t.say>=6?1:0)+(t.fast>=8?1:0)+(t.indep?1:0)}
-function starsHTML(id){const n=id==='v3'?2:5,s=stars(id);return `<span class="stars" role="img" aria-label="${s} מתוך ${n} כוכבים">${'<i>★</i>'.repeat(s)}${'☆'.repeat(n-s)}</span>`}
-const unitStars=u=>u.tools.reduce((a,t)=>a+stars(t.id),0)+(u.forms?stars('v3'):0);
-const unitMax=u=>u.tools.length*5+(u.forms?2:0);
-const unitDone=u=>u.tools.every(t=>stars(t.id)>=5);
 /* The unit on the home screen: the one the learner opened last, or the first built unit of the world the placement chose. */
 function curUnit(){if(P.cu&&UM[P.cu])return UM[P.cu];const w=P.place?P.place.world:-1;return UNITS.find(u=>u.world>=w)||UNITS[UNITS.length-1]}
 const nextUnit=u=>UNITS[UNITS.indexOf(u)+1]||null;

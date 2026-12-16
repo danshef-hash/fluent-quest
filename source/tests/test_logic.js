@@ -4,7 +4,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm"), assert = require("assert");
 const SRC = path.join(__dirname, "..", "src"), FIX = path.join(__dirname, "fixtures");
 /* the same files and order as the build, without the two that drive the page (views, main) */
-const FILES = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "build.py"), "utf8").match(/JS_ORDER = (\[[^\]]*\])/)[1]).filter(f => !["views.js", "main.js"].includes(f));
+const FILES = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "build.py"), "utf8").match(/JS_ORDER = (\[[^\]]*\])/)[1]).filter(f => !["main.js"].includes(f));
 
 /* tts: a phone that can read aloud, so the listening questions join */
 function sandbox(stored, tts) {
@@ -24,7 +24,7 @@ function sandbox(stored, tts) {
     "\nglobalThis.__t={canon,same,bd,fmt,formulaHTML,paraHTML,exRuns,distract,v3opts,merge,migrate,blank,fix,deckUpdate,build,pool,mk,transferCode,loadTransfer," +
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
-    "curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,unitStars,unitMax," +
+    "curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
     "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
@@ -233,7 +233,7 @@ test("spaced review: a mistake comes back tomorrow, then the gap grows", () => {
 });
 test("every practice mode builds a full session of valid items", () => {
   const P = t.blank(); t.setP(P);
-  const want = { mixed: 15, quick: 6, speed: 20, v3: 15, shadow: 8 };
+  const want = { mixed: 15, v3: 15, shadow: 8, tiles: 8, pick: 10, wag: 8 };
   for (const mode of Object.keys(want)) {
     const items = t.build(mode, null);
     assert.strictEqual(items.length, want[mode], mode + " built " + items.length);
@@ -247,7 +247,7 @@ test("every practice mode builds a full session of valid items", () => {
   P.deck["trap:2"] = { b: 0, d: t.dayNum(t.today()), u: 1, w: 1 };
   assert.strictEqual(t.build("review", null).length, 1);
 });
-test("mastery stars follow the thresholds", () => {
+test("how much a tool was practised: the hidden steps that choose what to practise", () => {
   const P = t.blank(); t.setP(P);
   P.tools.ever = { rec: 6, build: 6, say: 5, fast: 8, indep: 0 };
   assert.strictEqual(t.stars("ever"), 3);
@@ -446,8 +446,6 @@ test("practice: a new learner practices only the current unit; a started unit jo
   w = t.activeTools();
   assert.ok(w.ps > w.ever && w.psn > w.dur && w.dur >= 1, JSON.stringify(w));
   assert.ok(!w.be1, "an unstarted unit stays out");
-  const speed = t.build("speed", null);
-  assert.strictEqual(speed.length, 20);
 });
 test("card keys: unit 3 keeps type:index, later units use type:unit:index, and both load", () => {
   assert.strictEqual(t.mcqKey("trap", "u3", 2), "trap:2");
@@ -792,6 +790,29 @@ test("the games: enough pairs without two that look alike, and sentences that we
 });
 test("the end of a round: the streak and the goal are celebrated once a day, and tickets come with them", () => {
   const P = t.blank(); t.setP(P); P.goal = 2; t.rollDay(); P.days = [t.today()]; P.daily.sess.lesson = 1; let L = t.posts([]); assert.strictEqual(L.map(x => x.k).join(), "streak"); P.daily.sess.lesson = 2; const n = P.tix; L = t.posts([{ k: "level", t: "x", d: "y" }]); assert.strictEqual(L.map(x => x.k).join(), "goal,level"); assert.strictEqual(P.tix, n + 10); assert.strictEqual(t.posts([]).length, 0);
+});
+test("every activity has the same ending, and it brings tickets, points and the next station", () => {
+  const P = t.blank(); t.setP(P); t.rollDay(); P.days = [t.today()]; P.tix = 10; const x0 = P.xp; t.addXP(40); t.takeCel();
+  const F = t.wrapUp({ h: "סוף", sub: "נושא", n: [[6, "תשובות"]], tix: 8, x0, again: ["שוב", 'data-act="sixty"'] }); assert.ok(F.tix === 8 && F.xp === 40 && P.tix === 18);
+  P.daily.sess.scene = 2; const h = t.vEnd(); assert.ok(/class="trol/.test(h) && /class="btn cta"/.test(h) && h.includes('data-cu="8"') && !/undefined|NaN/.test(h), h.slice(0, 300));
+  assert.strictEqual(t.getPOST().map(x => x.k).join(), "streak,goal", "a conversation that completes the daily goal is celebrated"); const n = P.tix; t.vEnd(); assert.strictEqual(P.tix, n, "drawn again, it gives nothing again");
+});
+test("every button on every screen has an action", () => {
+  const src = FILES.concat("main.js").map(f => fs.readFileSync(path.join(SRC, f), "utf8")).join("\n"), main = fs.readFileSync(path.join(SRC, "main.js"), "utf8");
+  const acts = new Set([...src.matchAll(/data-act=\\?"([a-z0-9]+)/g)].map(m => m[1])), cases = new Set([...main.matchAll(/case '([a-z0-9]+)'/g)].map(m => m[1]));
+  assert.deepStrictEqual([...acts].filter(a => !cases.has(a)), []); assert.ok(acts.size > 80);
+});
+test("quests: every one opens what it asks for, and counts what the lessons really use", () => {
+  const P = t.blank(); t.setP(P); for (const q in t.QUESTS) { const Q = t.QUESTS[q]; assert.ok(/data-act="/.test(Q.go()), q); assert.strictEqual(Q.v(Object.assign({ correct: 0, spoken: 0, mine: 0, clear: 0 }, { types: {}, sess: {} })), 0, q); }
+  assert.strictEqual(t.QUESTS.speak3.v({ types: { say: 2, flow: 1 }, sess: {} }), 3); assert.strictEqual(t.QUESTS.tiles4.v({ types: { tiles: 1, htiles: 1, wag: 2 }, sess: {} }), 4);
+  t.rollDay(); P.daily.q = ["correct15", "spoken5", "speed"]; t.rollDay(); assert.strictEqual(P.daily.q.join(), "correct15,spoken5", "a quest of an old version does not block the day");
+  P.daily.q = ["talk"]; P.daily.sess.talk = 1; const n = P.tix; t.achCheck(true); t.rollDay(); t.addXP(0); assert.ok(t.questsHTML().includes('data-act="talk"')); assert.strictEqual(P.tix, n);
+});
+test("the practice screen holds everything that was in the lab, once, and nothing that was replaced", () => {
+  const P = t.blank(); t.setP(P); P.cu = "u3"; P.read.dur = 1; const all = Object.keys(t.PSHELF).map(k => t.PSHELF[k][1]().join("")).join("");
+  for (const x of ["#sounds", "#listen", "#compass", "#debate", "#record", "#ladder", "#story", "#mine", "#glossary", 'data-act="sixty"', 'data-act="talk"', 'data-mode="trans"', 'data-mode="timeline"', 'data-mode="chunks"', 'data-mode="real"', 'data-mode="weak"']) assert.strictEqual(all.split(x).length - 1, 1, x); assert.ok(all.includes("#words"));
+  const h = t.vPractice(); assert.ok(!/undefined|NaN|כוכב|עצמאות/.test(h) && !h.includes('data-mode="speed"') && !h.includes("#lab"), "an old part is still on the screen");
+  P.lst = {}; const a = t.nextTalk(); P.lst[a] = 1; assert.notStrictEqual(t.nextTalk(), a);
 });
 test("the unit test covers every tool, opens the unit for someone who knows it, and needs 80%", () => {
   for (const u of UNITS) { t.setP(t.blank()); const g = t.gateItems(u); assert.ok(g.length >= 8 && g.length <= 13, u.id + ": " + g.length); for (const x of u.tools) assert.ok(g.filter(y => y.t === x.id).length >= 3, u.id + " " + x.id); assert.ok(g.filter(y => y.type === "speak").length === u.tools.length, u.id); }

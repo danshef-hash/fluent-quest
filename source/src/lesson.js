@@ -24,7 +24,6 @@ const learnedTools=()=>T.map(t=>t.id).filter(exposed);
 function memInfo(id){const m=P.mem[id],n=dayNum(today());if(!m){const c=lesCount(id);return {k:c?'learn':'new',t:c?'באמצע הלימוד':'חדש',d:c?c+' מתוך 4 שיעורים':''}}
  const due=m.d-n,when=due<=0?'בדיקת זיכרון היום':due===1?'בדיקת זיכרון מחר':'בדיקת זיכרון בעוד '+due+' ימים';
  return m.b>=4?{k:'master',t:'שליטה',d:when}:m.b>=3?{k:'remember',t:'זוכר',d:when}:{k:'know',t:'יודע',d:when}}
-const MEMK=['new','learn','know','remember','master'];
 
 /* ---------- which examples suit which step ---------- */
 const sameS=s=>words(s).join(' ').toLowerCase().replace(/[’']m\b/g,' am').replace(/[’']re\b/g,' are').replace(/\b(he|she|it|that|there)[’']s\b/g,'$1 is').replace(/[^a-z0-9 ]/g,'');

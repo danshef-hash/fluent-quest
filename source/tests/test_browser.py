@@ -179,14 +179,16 @@ def guided(pg, right=False, steps=60, stop_at=None):
     return steps
 
 
-def run_session(pg, mode, steps=45, page="practice"):
+def run_session(pg, mode, steps=45, page="practice", shelf="build"):
     pg.evaluate(f"location.hash='#{page}'")
     pg.wait_for_timeout(150)
+    if page == "practice":
+        pg.click(f"[data-act=ptab][data-k={shelf}]")
     pg.evaluate("document.querySelectorAll('#view details').forEach(d => { d.open = true })")
     pg.locator(f"[data-act=start][data-mode={mode}]").first.click()
     pg.wait_for_timeout(150)
     for step in range(steps):
-        if pg.locator("text=סיכום הסבב").count():
+        if pg.locator(".fin h1").count():
             return True
         if pg.locator("#opts").count():
             b = pg.locator("#opts button")
@@ -209,7 +211,7 @@ def run_session(pg, mode, steps=45, page="practice"):
         if pg.locator("[data-act=next]").count():
             pg.click("[data-act=next]")
         pg.wait_for_timeout(80)
-    return pg.locator("text=סיכום הסבב").count() > 0
+    return pg.locator(".fin h1").count() > 0
 
 
 def idb_copy(pg):
@@ -311,6 +313,18 @@ def main():
         check(pg.locator("text=ניהלת שיחה שלמה").count() == 1, "scene of unit u1c did not end")
         sc = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).scenes")
         check(sc and sc.get("u1c") and len(sc["u1c"]["first"]) == 6, "scene of unit u1c not saved: " + str(sc))
+        t0 = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress'))")
+        check(t0["tix"] >= 10 and t0["daily"]["sess"].get("scene") == 1, "a conversation brings no tickets or does not count for the day")
+        pg.click(".acts .btn")
+        pg.wait_for_timeout(250)
+        check(pg.locator(".fin .trol").count() == 1 and pg.locator(".fin .cta").count() == 1 and pg.locator(".cel").count() == 0, "a conversation does not end like a station")
+        pg.click(".fin .ghost")
+        pg.wait_for_timeout(250)
+        check(pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).daily.sk") == 1, "the first station of the day was a conversation, and the streak was not celebrated")
+        while pg.locator("[data-act=stnext]").count():
+            pg.click("[data-act=stnext]")
+            pg.wait_for_timeout(100)
+        check(pg.locator(".uhead h1").count() == 1, "the end of a conversation does not lead back to the path")
 
         # the World 1 boss mission without the coach: the fixed route of 8 questions, then the model answers
         pg.evaluate("location.hash='#mission'")
@@ -328,10 +342,13 @@ def main():
         check(pg.locator("text=השוואה לתשובות לדוגמה").count() == 1 and pg.locator("#view .card .bubble").count() == 8, "offline mission w1: no comparison of 8 answers")
         ms = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).missions")
         check(ms and ms.get("w1", {}).get("done") == 1, "mission w1 not saved: " + str(ms))
+        pg.click(".acts .btn")
+        pg.wait_for_timeout(250)
+        check(pg.locator(".fin .trol").count() == 1 and pg.locator(".fin .cta").count() == 1, "a boss mission does not end like a station")
 
         # practice to the summary, progress saved in both copies
         check(run_session(pg, "mixed"), "mixed session did not reach the summary")
-        check(run_session(pg, "speed"), "speed session did not reach the summary")
+        check(run_session(pg, "tiles"), "building sentences did not reach the summary")
         pg.wait_for_timeout(700)
         saved = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress'))")
         check(saved and saved["answers"] >= 20, "progress not saved")
@@ -352,7 +369,7 @@ def main():
         pg.reload()
         pg.wait_for_timeout(800)
         check(pg.locator("#nav a").count() == 3, "app did not open offline")
-        check(run_session(pg, "quick"), "practice offline did not reach the summary")
+        check(run_session(pg, "mixed"), "practice offline did not reach the summary")
         ctx.set_offline(False)
 
         # transfer code from the version inside Claude
@@ -388,9 +405,8 @@ def main():
         pg.wait_for_timeout(800)
         check(pg.inner_text("#aiChip") == "מאמן AI: פעיל", "AI chip with a working key")
         check("sk-ant" not in pg.evaluate("JSON.stringify(localStorage)"), "the key is in localStorage (it would go into backups)")
-        pg.evaluate("location.hash='#practice'")
+        pg.evaluate("location.hash='#tool-dur'")
         pg.wait_for_timeout(100)
-        pg.evaluate("document.querySelectorAll('#view details').forEach(d => { d.open = true })")
         pg.locator("[data-act=start][data-mode=indep]").first.click()
         pg.fill("#sp", "I work here three years")
         pg.click("[data-act=scheck]")
@@ -429,7 +445,7 @@ def main():
 
         # the coach's part ends here; practice modes of the new steps
         for m in ("pick", "wag", "chain", "tiles", "shadow", "weak"):
-            check(run_session(pg, m), f"practice mode {m} did not reach the summary")
+            check(run_session(pg, m, shelf="talk" if m == "shadow" else "build"), f"practice mode {m} did not reach the summary")
 
         # phase 3: placement test to the end, the map, XP and achievements
         pg.evaluate("location.hash='#home'")
@@ -438,7 +454,10 @@ def main():
         check(xp0 > 0, "no XP after practice")
         pg.evaluate("location.hash='#progress'")
         pg.wait_for_timeout(150)
-        check(pg.locator(".player").count() == 1 and pg.locator(".quest").count() == 3, "progress: no player card or no 3 quests")
+        check(pg.locator(".player").count() == 1 and pg.locator(".shst .trol").count() == 1, "progress: no player card or no Trolley")
+        pg.evaluate("location.hash='#practice'")
+        pg.wait_for_timeout(150)
+        check(pg.locator("button.quest").count() == 3 and pg.locator(".host .trol").count() == 1, "practice: no 3 quests or no Trolley")
         pg.evaluate("location.hash='#place'")
         pg.wait_for_timeout(150)
         pg.click("[data-act=plstart]")
@@ -470,7 +489,7 @@ def main():
 
         # phase 5 lab: game modes, compass, sounds, listening, 60 seconds, recording, debate, ladder
         for m in ["trans", "timeline", "chunks", "real", "dict"]:
-            check(run_session(pg, m, page="lab"), f"lab mode {m} did not reach the summary")
+            check(run_session(pg, m, shelf="ear" if m in ("real", "dict") else "build"), f"lab mode {m} did not reach the summary")
         pg.evaluate("location.hash='#practice'")
         pg.wait_for_timeout(150)
         check(run_session(pg, "words", page="words"), "words did not reach the summary")
@@ -488,12 +507,15 @@ def main():
             pg.locator("#opts button").first.click()
             pg.click("[data-act=snext]")
             pg.wait_for_timeout(40)
-        check(pg.locator("[data-act=sdrill]", has_text="סבב חדש").count() == 1, "sound drill did not end")
+        check(pg.locator(".fin [data-act=sdrill]").count() == 1 and pg.locator(".fin .trol").count() == 1 and pg.locator(".fin .cta").count() == 1, "sound drill did not end")
         pg.evaluate("location.hash='#listen-0'")
         pg.wait_for_timeout(150)
         pg.locator("[data-act=lans]").first.click()
         pg.wait_for_timeout(100)
         check(pg.locator(".bubble").count() >= 2, "listening: transcript not shown after the answer")
+        pg.click(".acts .btn")
+        pg.wait_for_timeout(200)
+        check(pg.locator(".fin .trol").count() == 1 and pg.locator(".fin .cta").count() == 1 and not pg.locator("#nav").is_visible(), "listening does not end like a station")
         pg.evaluate("location.hash='#sixty'")
         pg.wait_for_timeout(150)
         pg.click("[data-act=sxstart]")
@@ -501,6 +523,9 @@ def main():
         pg.click("[data-act=sxstop]")
         pg.wait_for_timeout(150)
         check(pg.locator("text=מילים בדקה").count() >= 1, "60 seconds: no fluency numbers")
+        pg.click(".acts .btn")
+        pg.wait_for_timeout(200)
+        check(pg.locator(".fin .trol").count() == 1, "60 seconds does not end like a station")
         pg.evaluate("location.hash='#record'")
         pg.wait_for_timeout(150)
         pg.click("[data-act=rcstart]")
@@ -696,7 +721,7 @@ def main():
         check(has("המסע הושלם") and pg.locator(".tripe .row").count() == 5, "the journey did not end")
         # the fast train without speaking: building, and it still counts
         go("practice")
-        pg.click(".gtile[data-act=flow]")
+        pg.click(".gcard[data-act=flow]")
         pg.wait_for_timeout(150)
         pg.click("[data-act=next]")
         pg.wait_for_timeout(80)
@@ -781,13 +806,13 @@ def main():
         pg.click(".gsh [data-act=pay]")
         tick(200)
         P = get()
-        check(P["tix"] == 30 and P["own"].get("c:mint") == 1 and P["wear"]["c"] == "mint" and pg.locator(".good.on[data-k='c:mint']").count() == 1, "buying a color did not work: " + str(P["tix"]))
+        check(P["tix"] == 40 and P["own"].get("c:mint") == 1 and P["wear"]["c"] == "mint" and pg.locator(".good.on[data-k='c:mint']").count() == 1, "buying a color did not work: " + str(P["tix"]))
         pg.click(".gsh [data-act=mclose]")
         pg.click("[data-act=shtab][data-k=h]")
         tick(50)
         pg.click(".good[data-k='h:crown']")
         tick(100)
-        check(get()["tix"] == 30 and "h:crown" not in get()["own"] and pg.locator(".gsh .bar").count() == 1 and pg.locator("[data-act=pay]").count() == 0, "a crown without enough tickets")
+        check(get()["tix"] == 40 and "h:crown" not in get()["own"] and pg.locator(".gsh .bar").count() == 1 and pg.locator("[data-act=pay]").count() == 0, "a crown without enough tickets")
         pg.click(".gsh [data-act=mclose]")
         for shelf in "chgnab":
             pg.click(f"[data-act=shtab][data-k={shelf}]")
@@ -885,7 +910,7 @@ def main():
         pg.wait_for_timeout(700)
         pg.evaluate("location.hash = '#practice'")
         pg.wait_for_timeout(150)
-        pg.click(".gtile[data-act=flow]")
+        pg.click(".gcard[data-act=flow]")
         pg.wait_for_timeout(150)
         said = 0
         for k in range(40):

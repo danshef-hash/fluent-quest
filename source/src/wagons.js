@@ -11,7 +11,6 @@ const WADV=new Set(['always','usually','often','sometimes','never','really','jus
 const WOBJ=new Set(['me','you','him','her','it','us','them','everyone']),WTO=new Set(['want','ask','tell','need','allow','teach','remind','invite','expect','advise']),WBARE=new Set(['let','make','help']);
 const WNAME=new Set('if when as look maybe yes no sorry then first but and so or because although even though however after before while since until unless by in on at to for from with without please thanks well let let\'s don\'t not only never rarely why what where who how which shall given according imagine take speaking one two three some any there here now today just also really actually'.split(' '));
 const WDET=new Set(['my','your','his','her','our','their','the','this','that','these','those','a','an','every','some','two','three','all']);
-const WBE={am:'i',is:'he3',are:'pl'};
 const WCB={"i'm":['I','am'],"you're":['you','are'],"we're":['we','are'],"they're":['they','are'],"he's":['he','is'],"she's":['she','is'],"it's":['it','is'],"that's":['that','is'],"there's":['there','is']};
 const WQ=['What','Where','When','Why','How','Who'];
 const WMOD={can:['am','do'],could:['can to','did'],should:['am','have'],will:['am','do'],would:['will','did'],must:['must to','am'],may:['am','do'],might:['am','will']};
