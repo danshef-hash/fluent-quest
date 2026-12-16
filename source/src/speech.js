@@ -13,17 +13,35 @@ function pickVoice(){if(!HAS_TTS)return;try{VOICES=speechSynthesis.getVoices()||
  const on=navigator.onLine!==false;const pool=on?us.concat(en):us.filter(v=>v.localService).concat(en.filter(v=>v.localService));
  VOICE=pool[0]||null}
 if(HAS_TTS){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
-function utter(text,voice,slow){const u=new SpeechSynthesisUtterance(text);u.lang=voice?voice.lang:'en-US';if(voice)u.voice=voice;u.rate=(slow||rate<1)?0.8:0.95;return u}
-function say(text,slow){if(!text)return;if(!HAS_TTS){toast('ההקראה לא זמינה בדפדפן הזה.');return}
- try{pickVoice();const u=utter(text,VOICE,slow);
-  u.onerror=e=>{if(e&&(e.error==='interrupted'||e.error==='canceled'))return;
-   const local=VOICES.find(v=>/^en/i.test(v.lang)&&v.localService);
-   if(local&&local!==VOICE){try{speechSynthesis.speak(utter(text,local,slow))}catch(x){}}
-   else if(!TTSBAD){TTSBAD=true;toast('אין במכשיר קול באנגלית שעובד בלי אינטרנט. אפשר להוריד אחד בהגדרות ההקראה (Text-to-speech) של הטלפון.')}};
-  speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('ההקראה לא זמינה כאן.')}}
-/* true after the phone failed to read aloud: listening questions then change to reading ones */
-let TTSBAD=false;
+/* One door to the phone's voice. A phone can get stuck without saying so: a sentence that comes right after a stop is dropped,
+   the queue stays paused after the app was in the background, or one voice is silent. So: a stop only when something is being
+   read, a short break after it, and if nothing starts, another try with another voice. Only when all three fail, TTSBAD is
+   true: listening questions change to reading ones until something is heard again.
+   L = [{e: text, v: voice, r: rate, p: pitch}], o.quiet = nobody asked for it, so a failure shows nothing, o.on(true or false) */
+let TTSBAD=false,TTSN=0,TTST=0,TTSU=[];
+function ttsStop(){TTSN++;clearTimeout(TTST);TTSU=[];try{if(HAS_TTS)speechSynthesis.cancel()}catch(e){}}
+function ttsPlay(L,o={}){if(!HAS_TTS||!L.length)return;const s=speechSynthesis,n=++TTSN;let t=0;clearTimeout(TTST);
+ const fail=()=>{TTSN++;TTSBAD=true;if(o.on)o.on(false);else if(!o.quiet)toast('הטלפון לא מצליח להקריא באנגלית כרגע.',()=>voiceCheck(),'מה עושים?')};
+ const again=a=>{if(n!==TTSN||a!==t)return;clearTimeout(TTST);if(++t>2){fail();return}try{s.cancel()}catch(e){}TTST=setTimeout(run,250)};
+ function run(){if(n!==TTSN)return;const a=t;let on=false;try{pickVoice();if(s.paused)s.resume();const loc=VOICES.find(v=>/^en/i.test(v.lang)&&v.localService);
+   /* kept in TTSU: a sentence that nothing points to can disappear in the middle */
+   TTSU=L.map((x,i)=>{const u=new SpeechSynthesisUtterance(x.e),v=a===0?x.v||VOICE:a===1?loc||VOICE:null;u.lang=v?v.lang:'en-US';if(v)u.voice=v;u.rate=x.r||.95;u.pitch=x.p||1;
+    u.onstart=()=>{if(n!==TTSN||a!==t)return;/* the first line was skipped: its voice is silent */if(i&&!on){again(a);return}on=true;TTSBAD=false;clearTimeout(TTST);if(!i&&o.on)o.on(true)};u.onend=()=>{on=true};
+    u.onerror=e=>{if(on||n!==TTSN)return;/* the browser waits for the first tap on the screen: not a fault of the voice */if(e&&e.error==='not-allowed'){clearTimeout(TTST);if(o.on)o.on(false);return}again(a)};return u});
+   TTSU.forEach(u=>s.speak(u));if(s.paused)s.resume();clearTimeout(TTST);TTST=setTimeout(()=>{if(!on)again(a)},2500)}catch(e){again(a)}}
+ if(s.speaking||s.pending){try{s.cancel()}catch(e){}TTST=setTimeout(run,150)}else run()}
+const slowR=slow=>slow||rate<1?.8:.95;
+function say(text,slow){if(!text)return;if(!HAS_TTS){toast('ההקראה לא זמינה בדפדפן הזה.');return}ttsPlay([{e:text,r:slowR(slow)}])}
 addEventListener('online',()=>{TTSBAD=false});
+/* back from the background: the queue of the phone starts clean */
+const ttsWake=()=>{if(!HAS_TTS)return;ttsStop();if(document.visibilityState==='visible')try{speechSynthesis.resume();TTSBAD=false}catch(e){}};
+
+/* ---------- "I can't hear": reads one sentence, and says what to do by what happened ---------- */
+const VTIP={vol:['הטלפון מקריא, אבל הקול לא מגיע אליך',['הגבר את עוצמת **המדיה**. לוחצים על כפתור הווליום, ואם מופיע רק הצלצול, פותחים את התפריט שלידו.','בדוק שהטלפון לא מחובר ב־Bluetooth לאוזניות, לרמקול או לרכב.','אם יש אוזניות בחוט, הוצא אותן ונסה שוב.']],
+ eng:['הטלפון לא הצליח להקריא',['סגור את האפליקציה לגמרי מרשימת האפליקציות האחרונות, ופתח אותה שוב.','בהגדרות הטלפון חפש **המרת טקסט לדיבור**. בחר במנוע של Google, והורד את הקול English (United States).','אם זה עדיין לא עובד, הפעל את הטלפון מחדש.']]};
+function voiceTips(k){const [t,L]=VTIP[k];modal(`<div class="gsh">${trolley('think',{cls:'big peek',wear:Object.assign({},wearNow(),{h:'phones'})})}<h2>${t}</h2></div><ol class="vtip">${L.map(x=>`<li>${esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</li>`).join('')}</ol><button class="btn wide" data-act="voice">לבדוק שוב</button>`)}
+function voiceCheck(){if(!HAS_TTS){voiceTips('eng');return}modal(`<div class="gsh">${trolley('happy',{cls:'big idle',wear:Object.assign({},wearNow(),{h:'phones'})})}<h2>בדיקת קול</h2><p id="vst" role="status">אני מנסה להקריא משפט…</p><div id="vbt"></div></div>`);
+ ttsPlay([{e:'Hello! Can you hear me?'}],{on:ok=>{const a=$('#vst'),b=$('#vbt');if(!a||!b)return;if(!ok){voiceTips('eng');return}a.innerHTML='הטלפון הקריא: <bdi dir="ltr"><b>Hello! Can you hear me?</b></bdi>';b.innerHTML='<button class="btn wide" data-act="mclose">שמעתי</button><button class="btn2 wide" data-act="novoice">לא שמעתי</button>'}})}
 let REC=null;
 function toggleDict(id,btn){const f=document.getElementById(id);if(!SR||!f)return;
  if(REC){try{REC.stop()}catch(e){}return}

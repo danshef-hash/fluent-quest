@@ -95,7 +95,7 @@ const flowV=()=>Math.max(.35,3.4-(S.kmh||60)/100)+'s';
 const hueOf=w=>({Ruby:12,Leo:205,Victor:265,'Mr. Bell':32,Nina:165,Grace:330,Kim:290,'Ms. Ortiz':190})[w]??(hashS(w)%360);
 const PITCH={Ruby:1.2,Leo:.8,Victor:.65,'Mr. Bell':.7,Nina:1.3,Grace:1.05,Kim:1.25,'Ms. Ortiz':1.1,Lawyer:1,Reporter:.9,Voice:.5};
 /* the people of the story speak one after the other, each in his own pitch */
-function sayLines2(L){if(SET.auto===false||!HAS_TTS||!L.length||(S&&S.mute))return;try{pickVoice();if(!VOICES.length&&TTSBAD)return;speechSynthesis.cancel();L.forEach(x=>{const u=utter(x.e,VOICE,false);u.pitch=PITCH[x.w]||1;speechSynthesis.speak(u)})}catch(e){}}
+function sayLines2(L){if(SET.auto===false||!HAS_TTS||!L.length||(S&&S.mute))return;ttsPlay(L.map(x=>({e:x.e,r:slowR(),p:PITCH[x.w]||1})),{quiet:true})}
 const lineHTML=(x,he)=>x.n?`<p class="snar">${fmt(x.n)}</p>`:`<div class="sline" style="--h:${hueOf(x.w)}"><span class="sav" aria-hidden="true">${esc(x.w.replace(/^M[rs]+\. /,'')[0])}</span><div class="bubble them"><div class="swho"><b>${esc(x.w)}</b>${he?'':'<button data-act="strans" class="strb" aria-expanded="false">תרגום</button>'}${playBtn(x.e)}</div>${enW(x.e)}<p class="strh"${he?'':' hidden'}>${esc(x.h)}</p></div></div>`;
 const strans=b=>{const p=b.closest('.bubble').querySelector('.strh');p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden);b.textContent=p.hidden?'תרגום':'להסתיר'};
 /* like in a chat, what the learner has to do now is at the bottom of the screen; on a small one the older lines move up */

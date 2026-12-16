@@ -12,7 +12,7 @@
 const QT=new Set(['tip','gap','best','hear','htiles','match','pq','rep','vf','vh','ve','vs','vm']);
 
 /* reads the right sentence after an answer. Quiet: when the phone has no English voice, nothing happens. */
-function autoSay(s){if(SET.auto===false||!HAS_TTS||!s||(S&&S.mute))return;try{pickVoice();if(!VOICES.length&&TTSBAD)return;speechSynthesis.cancel();speechSynthesis.speak(utter(String(s).replace(/…/g,''),VOICE,false))}catch(e){}}
+function autoSay(s){if(SET.auto===false||!HAS_TTS||!s||(S&&S.mute))return;ttsPlay([{e:String(s).replace(/…/g,''),r:slowR()}],{quiet:true})}
 
 /* ---------- words: the list of every unit, and the Hebrew of a word that is tapped ---------- */
 const VOC={},VOCU={};
@@ -122,7 +122,7 @@ const canTalk=()=>HAS_SR&&navigator.onLine!==false&&!(S&&S.notalk);
 function cover(heard,list){let best={r:0,A:[],hit:new Set()};for(const e of list)for(const a of canon(e))for(const b of canon(heard)){const A=a.split(' '),B=b.split(' ');const l=lcs(A,B).len,r=l/Math.max(A.length,B.length);if(r>best.r)best={r}}return best.r}
 let EAR=null;
 function earStop(){if(EAR){try{EAR.abort()}catch(e){}EAR=null}}
-function earStart(btn,done){if(EAR){try{EAR.stop()}catch(e){}return}if(!SR)return;let r;try{r=new SR();speechSynthesis&&speechSynthesis.cancel()}catch(e){if(!r)return}
+function earStart(btn,done){if(EAR){try{EAR.stop()}catch(e){}return}if(!SR)return;let r;ttsStop();try{r=new SR()}catch(e){return}
  EAR=r;r.lang='en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=4;let fin=null;const lab=btn.querySelector('b');btn.classList.add('rec');if(lab)lab.textContent='מקשיב…';
  r.onresult=e=>{const x=e.results[e.results.length-1];const h=$('#heard');if(h)h.textContent=x[0].transcript;if(x.isFinal){fin=[];for(let i=0;i<x.length;i++)fin.push(x[i].transcript)}};
  r.onerror=e=>{const c=e&&e.error;if(c==='not-allowed'||c==='service-not-allowed'){toast('המיקרופון לא אושר. אפשר לאשר בהגדרות האתר בדפדפן. בינתיים אמור בקול ולחץ ״אמרתי״.');if(S)S.nomic=true}else if(c==='network')toast('זיהוי דיבור צריך אינטרנט. אמור בקול ולחץ ״אמרתי״.');else if(c==='no-speech')toast('לא שמעתי כלום. נסה שוב, קרוב יותר לטלפון.')};

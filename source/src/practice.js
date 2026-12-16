@@ -128,7 +128,7 @@ async function scheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp'
  if(!ok&&hasAI()){try{const r=await aiJSON(checkPrompt(s.h,it._acc,val,unitOf(it.t)||curUnit()));if(S&&S.items[S.i]===it){const box=$('#aibox');if(box)box.innerHTML=aiCheckHTML(r);padSheet();if(r.correct===true&&!it._flipped)flip(it)}}catch(e){const box=$('#aibox');if(box)box.innerHTML=`<p class="mut small">${esc(aiErr(e))}</p>`}}}
 function flip(it){it._flipped=true;P.correct++;addXP(XP.answer);if(P.daily){P.daily.correct++;P.daily.types.speak=(P.daily.types.speak||0)+1;questCheck()}if(P.recent.length)P.recent[P.recent.length-1]=1;const tt=P.tools[it.t];if(tt)tt.say++;if(P.err[it.t])P.err[it.t]--;if(P.err['type_'+it.type])P.err['type_'+it.type]--;if(it._prev)P.deck[it.key]=it._prev;else delete P.deck[it.key];S.ok++;S.log[S.log.length-1]=1;const wi=S.wrong.lastIndexOf(it.key);if(wi>=0)S.wrong.splice(wi,1);save();const h=$('#fb h3');if(h)h.innerHTML='<span class="fi">'+ICOK+'</span>המשפט שלך נכון!';const fbx=$('#fb .fb');if(fbx){fbx.classList.remove('no');fbx.classList.add('ok')}}
 function shadowHTML(it){return repHTML(it)}
-function next(){clearTimer();if(!S)return;try{if(HAS_TTS)speechSynthesis.cancel()}catch(e){}S.i++;renderSession()}
+function next(){clearTimer();if(!S)return;ttsStop();S.i++;renderSession()}
 function summary(){clearTimer();view.style.paddingBottom='';if(GUIDED.has(S.mode)){guidedSummary();return}const pct=S.done?Math.round(100*S.ok/S.done):0,first=!S._fin,M=S.mode;
  if(first){const good=pct>=80&&S.done>=5,all=S.done>=8&&S.ok===S.done&&M!=='shadow',ind=M==='indep'&&S.ok>=5&&S.done>=5,tl=P.tools[S.tool];let n=(good?5:2)+(all?3:0);
   if(ind){S._ind=1;if(tl&&!tl.indep){tl.indep=1;addXP(XP.indep);n+=15}}

@@ -85,6 +85,8 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'hint2':{const hb=$('#hint');if(hb)hb.innerHTML=`<p class="ltr" style="margin:0;font-size:18px;letter-spacing:1px">${esc(words(it.src.e).map(w=>w[0]+w.slice(1).replace(/[A-Za-z]/g,'_')).join(' '))}</p>`}break;
  case 'spoke1':addSpoken();el.textContent='נספר ✓';el.disabled=true;break;
  case 'selfok':if(it&&!it._flipped){flip(it);el.remove()}break;
+ case 'voice':voiceCheck();break;
+ case 'novoice':voiceTips('vol');break;
  case 'slow':say(el.dataset.s,true);break;
  case 'bd':{const slot=el.nextElementSibling;if(slot)slot.innerHTML=slot.innerHTML?'':bdHTML(el.dataset.s)}break;
  case 'filter':FIL[el.dataset.id]=el.dataset.c;$('#exlist').innerHTML=exList(el.dataset.id);document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===el?'true':'false'));break;
@@ -168,5 +170,6 @@ async function moreEx(el){const id=el.dataset.id,t=TM[id],u=unitOf(id),box=$('#m
   box.innerHTML='<h3 style="margin-top:12px">דוגמאות חדשות מהמאמן</h3>'+exRows(r.examples)}catch(e){box.innerHTML=`<p class="mut small">${esc(aiErr(e))}</p>`}el.disabled=false}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say);return}const m=e.target.closest('[data-mic]');if(m){toggleDict(m.dataset.mic,m);return}const a=e.target.closest('[data-act]');if(a&&!a.disabled)act(a.dataset.act,a)});
 document.addEventListener('input',e=>{if(e.target&&e.target.id){const er=$('#err');if(er)er.textContent='';const er2=$('#err2');if(er2)er2.textContent=''}});
+document.addEventListener('visibilitychange',ttsWake);
 try{history.scrollRestoration='manual'}catch(e){}
 lookInit();boot();route();meetTrolley();aiChip();loadKey();regSW();
