@@ -227,8 +227,8 @@ She keeps {her} documents on a cloud drive.|היא שומרת את המסמכי�
 +I keep {my} passport in a drawer.|אני שומר את הדרכון שלי במגירה.|travel
 +We update {our} software every month.|אנחנו מעדכנים את התוכנה שלנו כל חודש.|tech
 +Most people don't change {their} habits easily.|רוב האנשים לא משנים את ההרגלים שלהם בקלות.|feel
-+The umbrella by the door is {hers}.|המטרייה ליד הדלת שלה.|daily
-+The house with the red door is {ours}.|הבית עם הדלת האדומה הוא שלנו.|home
++That black umbrella is {hers}.|המטרייה השחורה ההיא שלה.|daily
++The last two seats are {ours}.|שני המקומות האחרונים שלנו.|travel
 +{Dana's} flight lands at noon.|הטיסה של דנה נוחתת בצהריים.|travel
 +My {brother's} wife teaches music.|אשתו של אחי מלמדת מוזיקה.|friends
 +The restaurant changes {its} menu every season.|המסעדה משנה את התפריט שלה בכל עונה.|food|המסעדה היא דבר אחד, ולכן its, בלי גרש. עם גרש, it's פירושו it is.`)

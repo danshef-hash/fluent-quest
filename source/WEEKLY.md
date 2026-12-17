@@ -25,6 +25,7 @@ ps, psn, obj, own, ths ← next, doq, whq, plc, tim, thr, hv, can, canr, art, th
 - The Hebrew is natural Hebrew, not a word-by-word copy. Use ״ and ׳ (never `"` or `'` inside Hebrew), and never the long dash `—`.
 - The context `c` is one of: work, tech, travel, food, home, friends, fun, feel, learn, daily. Spread the 8 sentences over at least 4 of them.
 - A note `n` is optional. When there is one, it is a full Hebrew sentence of at least 35 characters that says why the decision is what it is, in plain words (no מושא, מודאל, תואר הפועל, הווה מושלם, V2, V3).
+- No describing phrase between who and `is`, `are` or `has` (`The umbrella by the door is hers`): the app takes the word just before them as who, and its reason then names the wrong thing (`with the door we say is`). Write `That black umbrella is hers`.
 - **Only add, at the very end of the tool's `examples`.** Progress is saved by the place of a sentence in the list, so never edit, move or delete an existing example.
 
 **In a regular unit file** the examples are objects. Add them after the last one, with `r:1`:
