@@ -64,14 +64,14 @@ window.UNITS.push({
         "some, any, no מתחברים ל־thing (דבר), one או body (אדם), ו־where (מקום).",
         "בחיוב: something, someone, somewhere. בשאלה ובשלילה: anything, anyone, anywhere. עם פועל חיובי, במשמעות שלילית: nothing, nobody (no one), nowhere.",
         "I didn't see anyone = I saw nobody (לא ראיתי אף אחד). Nobody knows (אף אחד לא יודע): nobody מתנהג כמו he, ולכן knows עם s.",
-        "גם כאן, בהצעה: Do you want something to drink? (something, כי מצפים ל״כן״)."
+        "אותו כלל עובד עם something: Do you want something to drink? (ולא anything, כי מצפים ל״כן״)."
       ]},
       {h:"any במשפט חיובי: ״כל … שהוא״", p:[
         "You can call me any time (בכל שעה שתרצה). Take any seat (שב איפה שתרצה). Anyone can learn this (כל אחד יכול).","בעברית זה ״כל״: בכל זמן, כל אחד, כל דבר. אבל every שונה מ־any: every day הוא כל הימים, אחד אחרי השני, ו־any day הוא יום אחד, לא משנה איזה. You can come any day: תבחר יום אחד שנוח לך."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית שלילה כפולה רגילה: ״אין לי שום זמן״, ״לא ראיתי אף אחד״. לכן יוצא I don't have no time ו־I didn't see nobody.",
-        "בעברית ״עצה״ ו״מידע״ אפשר לספור (עצה אחת, שתי עצות), ולכן יוצא an advice ו־informations.",
+        "בעברית שלילה כפולה היא דבר רגיל: ״לא ראיתי אף אחד״, ״אין שום דבר״. לכן קל לשים שתי מילות שלילה במשפט אחד, ויוצא I didn't see nobody.",
+        "״כמה״ בעברית משמשת גם לשאלה וגם למשפט רגיל: ״כמה חברים יש לך?״, ״באו כמה חברים״. באנגלית אלה שתי מילים שונות: How many friends do you have? מול Some friends came.",
         "בעברית ״יש לך שאלות?״ בלי מילה נוספת. באנגלית Do you have questions? נכון, אבל Do you have any questions? הרבה יותר נפוץ."
       ]}
     ],
@@ -184,7 +184,7 @@ window.UNITS.push({
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ״הרבה״ אחד לכל דבר, ולכן יוצא much people, ו־a lot people בלי of.",
         "בעברית יש ״כמה״ אחד לכל דבר, ולכן יוצא How much people. אנשים סופרים, ולכן How many people.",
-        "״יותר מדי יקר״ הופך ל־too much expensive, ו״מספיק גדול״ ל־enough big."
+        "״כמה״ בעברית משמשת גם להתפעלות: ״כמה יפה!״. באנגלית זה לא How much אלא So: It's so beautiful!"
       ]}
     ],
     bridges: [

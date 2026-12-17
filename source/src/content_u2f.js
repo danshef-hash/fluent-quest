@@ -47,7 +47,7 @@ window.UNITS.push({
       {h:"have to או must?", p:[
         "have to: חובה שבאה מבחוץ: כלל, בוס, לוח זמנים, מצב. זו הצורה הכי נפוצה בדיבור: I have to leave at seven.",
         "must: חובה חזקה שאתה מרגיש בעצמך (I must call my mom), ובשלטים, בהוראות ובחוקים כתובים (Passengers must show their tickets).",
-        "אם אתה מתלבט בין השניים, בחר have to. הוא מתאים כמעט לכל מצב, ונשמע תמיד טבעי."
+        "בשיחה רגילה must נשמע לפעמים תקיף. You must try this cake! מתאים כשממליצים בהתלהבות לחבר. כשמבקשים משהו מעמית, עדיף Can you…? או Could you…?"
       ]},
       {h:"don't have to מול mustn't", p:[
         "בחיוב must ו־have to כמעט זהים. בשלילה הם כמעט הפוכים, וזה ההבדל החשוב ביותר ביחידה.",
@@ -68,7 +68,7 @@ window.UNITS.push({
         "בעברית ״חייב ללכת״ עם ל׳, ולכן יוצא must to go. אחרי must אין to: I must go. אחרי have הוא דווקא חובה: I have to go.",
         "״לא חייב״ מתורגם ל־don't must או ל־mustn't, ו־mustn't פירושו בעצם ״אסור״. זו טעות שמשנה את המשמעות לגמרי.",
         "בשאלה יוצא Do I must go?, או Must I go? שנשמע ישן ורשמי. הדרך הרגילה היא Do I have to go?",
-        "ובעברית ״חייב״ לא משתנה לפי הגוף, ולכן She have to במקום She has to."
+        "ובעברית ״צריך״ מתאים גם לדבר וגם לפעולה: ״אני צריך עזרה״, ״אני צריך ללכת״. באנגלית לפני דבר בא רק need: I need help. לפני פעולה אפשר I have to go, או I need to go."
       ]}
     ],
     bridges: [

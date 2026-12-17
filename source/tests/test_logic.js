@@ -25,7 +25,7 @@ function sandbox(stored, tts) {
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
     "curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
-    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipWhy,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
+    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
 }
@@ -629,10 +629,47 @@ test("tips: one short idea each, with an example, its Hebrew and the part to loo
   assert.strictEqual(Object.keys(win.TIPS).length, TOOLS.length);
 });
 test("the explanation under every idea is open, and is more than one line", () => {
-  for (const tool of TOOLS) win.TIPS[tool.id].forEach(([s, x], i) => {
-    const w = win.TIP_WHY[tool.id][i], sec = tool.sections[s]; assert.ok(typeof w === "string" || [].concat(w).every(j => sec.p[j] && sec.p[j][0] !== "§"), tool.id + " " + i + ": no paragraph " + w);
-    const p = t.tipWhy(tool.id, { t: x }, sec).join(" "); assert.ok(p.length >= 90 && !/§|undefined/.test(p), tool.id + " " + i + ": " + p);
-  });
+  assert.strictEqual(Object.keys(win.TIP_BOOK).length, TOOLS.length);
+  for (const tool of TOOLS) { assert.strictEqual(win.TIP_BOOK[tool.id].length, 4, tool.id); win.TIPS[tool.id].forEach((_, i) => {
+    const p = t.tipParts(tool.id, i).body.join(" "); assert.ok(p.length >= 90 && p.length <= 600 && !/§|undefined/.test(p), tool.id + " " + i + ": " + p);
+  }); }
+});
+test("what opens under an idea never repeats what is already on the screen, and no paragraph of a tool is left out", () => {
+  /* a sentence in Hebrew of 25 letters and more says something; a shorter one can come back */
+  const sent = p => p.replace(/^§.*/, "").split(/(?<=[.?!:])\s+/).map(x => x.replace(/[\u200f.?!:,״"]/g, "").trim()).filter(x => /[\u05d0-\u05ea]/.test(x) && x.length >= 25);
+  for (const tool of TOOLS) {
+    const all = tool.sections.flatMap(s => s.p), seen = [];
+    win.TIPS[tool.id].forEach((_, i) => {
+      const w = t.tipParts(tool.id, i), open = new Set(w.body.flatMap(sent)), more = w.more.flatMap(g => g.p), why = w.x.map(c => c[c.length - 1]); seen.push(...w.body.filter(p => all.includes(p)), ...more);
+      for (const x of more.concat(why).flatMap(sent)) assert.ok(!open.has(x), tool.id + " " + i + " says it twice: " + x);
+    });
+    assert.strictEqual(seen.slice().sort().join("\n"), all.slice().sort().join("\n"), tool.id);
+    const n = {}; for (const x of all.concat(t.whyNot(tool.id).map(c => c[c.length - 1])).flatMap(sent)) { assert.ok(!n[x], tool.id + ", the same sentence twice: " + x); n[x] = 1; }
+  }
+});
+test("every idea says why this way and not another, with a wrong sentence or with a close one", () => {
+  const key = s => s.toLowerCase().replace(/[^a-z'., ]/g, "").replace(/\s+/g, " ").trim(), used = {};
+  for (const tool of TOOLS) {
+    const good = new Set(tool.examples.map(e => key(e.e)).concat(win.TIPS[tool.id].map(x => key(x[2])))); let wrong = 0;
+    win.TIP_BOOK[tool.id].forEach((w, i) => { const at = tool.id + " " + i; assert.ok(w.x.length >= 1 && w.x.length <= 2, at); for (const c of w.x) {
+      assert.ok(c.length === 3 || c.length === 5, at); const [a, b, why] = c.length === 3 ? c : [c[0], c[2], c[4]]; assert.ok(a !== b && !/[\u05d0-\u05ea]/.test(a + b) && a.length <= 70 && b.length <= 70, at + ": " + a); assert.ok(why.length >= 60 && why.length <= 330 && !/[—–"]/.test(why), at + ": " + why);
+      if (c.length === 3) { wrong++; assert.ok(!good.has(key(a)), at + ", a good sentence is marked wrong: " + a); } else assert.ok([c[1], c[3]].every(h => /[\u05d0-\u05ea]/.test(h)), at);
+      assert.ok(!used[a + b], at + ", again: " + a); used[a + b] = 1; const h = t.vsHTML(c); assert.ok(!/undefined|§/.test(h) && (h.match(/class="cv /g) || []).length === 2, at);
+    } });
+    if (!/^(prs|arg|reb|wit)$/.test(tool.id)) assert.ok(wrong, tool.id + ": no wrong sentence");
+  }
+  /* the question that this page was made for */
+  assert.ok(win.TIP_BOOK.ps[2].x.some(c => c[0] === "We are love pizza." && c[1] === "We love pizza."));
+});
+test("the full explanation of an answer goes on from the short one, and does not say it again", () => {
+  const S = h => h.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); let n = 0;
+  for (const u of UNITS) for (const k of ["choose", "trap", "meaning"]) for (let i = 0; i < u[{ choose: "choose", trap: "traps", meaning: "meaning" }[k]].length; i++) {
+    const it = t.mk(k + ":" + u.id + ":" + i); for (const ok of [true, false]) { const h = t.fbHTML(it, ok), a = h.match(/<p class="why1">([\s\S]*?)<\/p>/), b = h.split("<details")[1]; if (!a || !b) continue; n++; assert.ok(!S("<" + b).includes(S(a[1])), k + ":" + u.id + ":" + i + " " + S(a[1])); } }
+  for (const tool of TOOLS) tool.examples.forEach((e, i) => { const it = t.mk("gap:" + tool.id + ":" + i + ":1") || t.mk("best:" + tool.id + ":" + i); if (!it) return; const h = t.fbHTML(it, true), a = h.match(/<p class="why1">([\s\S]*?)<\/p>/); if (!a) return; n++; const x = S(a[1]);
+    for (const m of h.matchAll(/<li><b dir="ltr">(.*?)<\/b> ([\s\S]*?)<\/li>/g)) assert.ok(S(m[1]) + ": " + S(m[2]) !== x && (S(m[2]) !== x || !x.toLowerCase().startsWith(S(m[1]).toLowerCase())), tool.id + " " + i + ": " + x); });
+  assert.ok(n > 2000, n);
+  /* "She has just left" is not "she has something" */
+  assert.ok(!t.bd("She has just left.").concat(t.bd("I've already had lunch.")).some(x => /יש ל/.test(x[1])));
 });
 test("every English word on the screen has Hebrew, and its forms and phrases are found", () => {
   /* what the learner sees: without the codes of the tools, the notes for the coach and the phonetic signs */
@@ -640,7 +677,7 @@ test("every English word on the screen has Hebrew, and its forms and phrases are
   const say = (s, at) => { for (const w of String(s).match(/['’]?[A-Za-zé][A-Za-zé'’-]*(?![0-9])/g) || []) if (!t.dxFind(w)) miss[w] = at; };
   const walk = (o, at, k) => { if (o == null || skip.has(k) && !(k === "t" && /[ ֐-׿]/.test(String(o)))) return; if (typeof o === "string") { if (!ids.has(o) && k !== "p") say(o, at + "." + k); return; } if (typeof o === "object") for (const x in o) walk(o[x], at, x); };
   for (const u of UNITS) { for (const tool of u.tools) { for (const k of ["name", "tag", "goal", "hint", "chunks", "sections", "bridges", "pairs", "examples"]) walk(tool[k], tool.id, k); tool.train.forEach(x => say(x[0], tool.id)); } for (const k of ["title", "goals", "traps", "choose", "meaning", "scene"]) walk(u[k], u.id, k); }
-  for (const k of ["TIPS", "TIP_WHY", "GLOSS", "GLOSS_W1", "GLOSS_MORE", "LISTEN", "WORDS", "FAST", "REAL", "SIXTY", "DEBATE", "DEBATE_PHRASES", "LADDER", "MISSIONS", "VOCAB_EX", "PLACE", "CANDO"]) walk(win[k], k, "x");
+  for (const k of ["TIPS", "TIP_BOOK", "GLOSS", "GLOSS_W1", "GLOSS_MORE", "LISTEN", "WORDS", "FAST", "REAL", "SIXTY", "DEBATE", "DEBATE_PHRASES", "LADDER", "MISSIONS", "VOCAB_EX", "PLACE", "CANDO"]) walk(win[k], k, "x");
   win.SOUNDS.forEach(x => { walk(x.pairs, "sound " + x.id, "x"); walk(x.say, "sound " + x.id, "x"); say(x.tw, "sound " + x.id); }); V3.verbs.forEach(v => say([v.b, v.p, v.pp].join(" "), "verbs")); Object.keys(t.VOC).forEach(w => say(w, "vocabulary"));
   for (const u in win.STORY) say(win.STORY[u].b.replace(/^([*+]) [a-z0-9]+\|/gm, "").replace(/^([*+~!>]).*?\|/gm, m => m), "story " + u);
   for (const u in win.TRIPS) win.TRIPS[u].s.trim().split("\n").forEach(l => say(l.split("|").slice(2).join(" "), "trip " + u));

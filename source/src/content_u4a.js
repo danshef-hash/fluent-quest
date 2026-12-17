@@ -66,7 +66,7 @@ window.UNITS.push({
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "״הייתי צריך להתקשר״ יוצא הרבה פעמים I needed to call. זה משפט נכון, אבל הוא אומר רק שהיה צורך להתקשר. השומע לא יודע אם התקשרת, ולא שומע חרטה. יוצא גם I should called, שבו חסר have.",
-        "לחרטה יש תבנית אחת, זהה לכולם: should have + הצורה השלישית. I should have called. She should have called. They should have called."
+        "״הייתי צריך״ הוא לפעמים דווקא ״נאלצתי״: ״הייתי צריך לעבוד אתמול״, ובאמת עבדתי. זה לא should have אלא had to: I had to work yesterday."
       ]}
     ],
     bridges: [

@@ -166,7 +166,7 @@ window.UNITS.push({
         "get הוא פועל רגיל, ולכן בשאלה צריך did: Did you get used to the food? ״אני לא מצליח להתרגל״ הוא I can't get used to it."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית אומרים ״אני רגיל לעבוד״, ו״לעבוד״ נראה כמו to work. לכן יוצא I'm used to work. באנגלית אחרי used to של ״רגיל״ הפועל מקבל ing: I'm used to working.",
+        "״רגיל״ בעברית מתאים לשני דברים. ״אני רגיל לקום בשש״, במובן שזה לא קשה לי, הוא I'm used to getting up at six. אם רק רוצים לספר מה קורה בדרך כלל, אומרים I usually get up at six.",
         "הטעות השנייה היא לשכוח את am: I used to the heat. בלי am השומע שומע ״פעם הייתי…״, ומחכה לפועל שלא מגיע. אומרים I'm used to the heat."
       ]}
     ],

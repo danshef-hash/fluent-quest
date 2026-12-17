@@ -69,7 +69,7 @@ window.UNITS.push({
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "מיילים בעברית קצרים וישירים. כשמתרגמים אותם כמו שהם, יוצא מייל בלי פתיחה, בלי please ובלי סגירה, והקורא עלול לחשוב שאתה כועס.",
-        "״מחכה לשמוע ממך״ יוצא I look forward to hear, כי ״לשמוע״ נראה כמו to hear. הצורה הנכונה היא to hearing."
+        "״בנוגע ל…״ יוצא regarding to. המילה regarding כבר כוללת את ה״ל״: I'm writing regarding the order, בלי to. פשוט יותר: about the order."
       ]}
     ],
     bridges: [

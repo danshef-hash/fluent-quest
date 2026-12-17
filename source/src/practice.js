@@ -104,9 +104,9 @@ function pqHTML(key){const k=key.split(':'),p=TM[k[1]].pairs[+k[2]];return `<ul 
 /* what was chosen and what was heard. The words are marked only when the two sentences are close */
 function hearDiff(a,b){const A=words(a).map(lc),B=words(b).map(lc),near=lcs(A,B).len>=Math.max(A.length,B.length)/2;return near?diffHTML(a,[b],true).replace('מה כתבת','מה בחרת').replace('שהיה חסר אצלך','ששמעת ולא היה בבחירה שלך'):`<p class="mut small">בחרת: <bdi dir="ltr">${esc(a)}</bdi></p>`}
 function fbHTML(it,ok,t){const s=it.src,en=fbEn(it),o={t,en};const why=it._why&&it._pick&&it._why[it._pick];
- if(['meaning','choose','trap'].includes(it.type)){o.short=short1(s.y);o.full=`<p>${fmt(s.y)}</p>${bdHTML(en)}`}
- else if(it.type==='pick'){const c=s.c.split('…')[0].trim();o.short=short1(s.y);o.full=pickFb(s)}
- else if(it.type==='gap'||it.type==='best'){o.short=ok?whyRight(it):why||whyRight(it);o.full=`${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e)}${ok?'':`<h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}`}`}
+ if(['meaning','choose','trap'].includes(it.type)){o.short=short1(s.y);o.full=rest1(s.y)+bdHTML(en,s.y)}
+ else if(it.type==='pick'){o.short=short1(s.y);o.full=pickFb(s)}
+ else if(it.type==='gap'||it.type==='best'){o.short=!ok&&why||whyRight(it);o.full=`${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e,o.short)}${ok?'':`<h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}`}`}
  else if(it.type==='hear'){o.he=s.h;o.full=(ok||!it._pick?'':hearDiff(it._pick,s.e))+bdHTML(s.e)}
  else if(it.type==='pq')o.post=pqHTML(it.key);
  else if(it.type==='leg'){o.short=s.y;o.full=bdHTML(s.e);o.open=true}

@@ -69,7 +69,7 @@ window.UNITS.push({
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ״הרגע סיימתי״, ״כבר שילמתי״ ו״איבדתי מפתחות״ הם עבר רגיל, ושום דבר לא מסמן שהתוצאה חשובה עכשיו. לכן קל לשכוח שבאנגלית יש לזה קרון מיוחד, have.",
-        "יש גם טעות הפוכה: מי שהתרגל ל־have משאיר אותו גם כשיש זמן מדויק, כמו I've lost my keys yesterday. עם yesterday, last week או at nine אומרים רק עבר פשוט: I lost my keys yesterday."
+        "עוד טעות היא לתרגם ״הרגע״ ל־now: I now arrived. המילה now מדברת על ההווה: I'm arriving now (אני מגיע עכשיו). ״הרגע הגעתי״ הוא I've just arrived."
       ]}
     ],
     bridges: [
@@ -151,7 +151,7 @@ window.UNITS.push({
       ]},
       {h:"already, yet, still", p:[
         "already הוא ״כבר״ במשפט חיובי: I've already paid (כבר שילמתי). אם הוא מופיע בשאלה, הוא מביע הפתעה.",
-        "yet הוא ״כבר?״ בשאלה ו״עוד לא״ בשלילה: Have you paid yet? I haven't paid yet. במשפט חיובי רגיל הוא לא מופיע.",
+        "yet באה רק בשאלה ובשלילה: Have you paid yet? I haven't paid yet. במשפט חיובי רגיל היא לא מופיעה, ו־I've paid yet שגוי.",
         "still הוא ״עדיין״. still haven't אומר ״עדיין לא״, עם רמז שזה כבר היה צריך לקרות: He still hasn't answered (הוא עדיין לא ענה, וזה מעצבן). He hasn't answered yet רגוע יותר: ״הוא עוד לא ענה״."
       ]},
       {h:"תשובות קצרות", p:[
@@ -173,7 +173,7 @@ window.UNITS.push({
         "״אני עדיין מחכה״ יוצא לפעמים I'm yet waiting. ״עדיין״ במשפט חיובי הוא still: I'm still waiting."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "I didn't finish yet: אמריקאי לא יניד עפעף. בבריטניה, או בכתיבה, זה יישמע פחות מדויק מ־I haven't finished yet.",
+        "Yet, I haven't finished: כש־yet פותחת משפט היא אומרת ״ובכל זאת״. ״עוד לא״ הוא yet בסוף המשפט: I haven't finished yet.",
         "I don't finished yet: טעות ברורה. התערבבו כאן don't של ההווה ו־finished של העבר. מתקנים ל־I haven't finished yet.",
         "I already didn't pay: השומע לא יבין אם שילמת או לא, כי already אומר ״זה נעשה״ ו־didn't אומר ״זה לא״. אומרים I haven't paid yet."
       ]}

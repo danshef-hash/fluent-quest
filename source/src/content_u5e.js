@@ -63,7 +63,7 @@ window.UNITS.push({
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "No, you're wrong, it's safe (לא, אתה טועה, זה מוגן): נשמע מתגונן, והקהל מתחיל לחשוד.",
-        "That's a fair question. If I understand correctly, you're asking whether the data is safe. The short answer is yes, and here's why (שאלה הוגנת. אם הבנתי נכון, אתה שואל אם הנתונים מוגנים. התשובה הקצרה היא כן, והנה הסיבה): נשמע בטוח ושקול."
+        "That's a fair question. Yes, the data is safe, and here's why (שאלה הוגנת. כן, הנתונים מוגנים, והנה הסיבה): נשמע בטוח ושקול."
       ]}
     ],
     bridges: [

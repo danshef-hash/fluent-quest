@@ -172,10 +172,18 @@ function mcqQ(it){const s=it.src;it._why={};
 
 /* ---------- drawing ---------- */
 const hiEx=m=>esc(m).replace(/\*(.+?)\*/g,'<mark>$1</mark>');
-/* the paragraph that explains the idea (TIP_WHY), and when it is short, also the one next to it */
-function tipWhy(id,s,sec){const w=((window.TIP_WHY||{})[id]||[])[(window.TIPS[id]||[]).findIndex(x=>x[1]===s.t)];const P=sec.p;if(typeof w==='string')return [w];if(Array.isArray(w))return w.map(j=>P[j]);const k=w||0,ok=j=>P[j]&&!P[j].startsWith('§'),o=ok(k)?[k]:[];if(!o.length||P[k].length<130){const j=[k+1,k-1].find(ok);if(j!==undefined)o.push(j)}return o.sort((x,y)=>x-y).map(j=>P[j])}
-function tipHTML(it){const s=it.src,sec=TM[it.t].sections[s.s];const H=p=>p.startsWith('§')?formulaHTML(p.slice(1)):paraHTML(p);ttsSoon(it,450,()=>autoSay(s.e));
- return `<div class="tip"><div class="tiptr">${trolley('happy',{cls:'peek'})}<span class="tipi">${uIcon('bulb')}</span></div><p class="tipt">${fmt(s.t)}</p><div class="tipx"><div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="ltr tipe">${hiEx(s.m)}</div></div><p class="heb0">${esc(s.h)}</p></div>${sec?`<div class="secs tipw">${tipWhy(it.t,s,sec).map(H).join('')}</div><details class="moreb"><summary>להסבר המלא, עם עוד דוגמאות</summary><h3>${fmt(sec.h)}</h3><div class="secs">${sec.p.map(H).join('')}</div></details>`:''}</div>${acts('<button class="btn wide" data-act="next">הבנתי</button>')}`}
+/* what is said about an idea (TIP_BOOK): the open paragraphs, why this way and not another, and the rest of the explanation by sections.
+   Nothing comes twice: a paragraph is open, or it is inside, in one idea of the four. */
+const bookRefs=(T,r)=>r.trim().split(/\s+/).filter(Boolean).flatMap(x=>{const [s,p]=x.split('.');return p===undefined?T.sections[parseInt(x)].p.map((_,j)=>[parseInt(x),j]):[[+s,+p]]});
+function tipParts(id,i){const T=TM[id],w=window.TIP_BOOK[id][i],P=([s,p])=>T.sections[s].p[p],[r,own]=w.b.split('|'),more=[];
+ bookRefs(T,w.m).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).forEach(z=>{const l=more[more.length-1];if(l&&l.s===z[0])l.p.push(P(z));else more.push({s:z[0],h:T.sections[z[0]].h,p:[P(z)]})});
+ return {body:bookRefs(T,r).map(P).concat(own?[own.trim()]:[]),x:w.x,more}}
+/* a wrong sentence next to the right one, or two right sentences that mean different things, and the reason */
+const cvRow=(e,k,h)=>`<div class="cv ${k}">${k==='df'?'':`<span class="fi" role="img" aria-label="${k==='ok'?'נכון':'לא נכון'}">${k==='ok'?ICOK:ICNO}</span>`}<div class="cvt"><div class="ltr">${esc(e)}</div>${h?`<p class="mut">${fmt(h)}</p>`:''}</div>${k==='no'?'':playBtn(e.replace(/…/g,''))}</div>`;
+const vsHTML=c=>`<div class="cvs">${c.length===3?cvRow(c[0],'no')+cvRow(c[1],'ok'):cvRow(c[0],'df',c[1])+cvRow(c[2],'df',c[3])}${paraHTML(c[c.length-1])}</div>`;
+const whyNot=id=>window.TIP_BOOK[id].flatMap(w=>w.x);
+function tipHTML(it){const s=it.src,w=tipParts(it.t,+it.key.split(':')[2]);const H=p=>p.startsWith('§')?formulaHTML(p.slice(1)):paraHTML(p);ttsSoon(it,450,()=>autoSay(s.e));
+ return `<div class="tip"><div class="tiptr">${trolley('happy',{cls:'peek'})}<span class="tipi">${uIcon('bulb')}</span></div><p class="tipt">${fmt(s.t)}</p><div class="tipx"><div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="ltr tipe">${hiEx(s.m)}</div></div><p class="heb0">${esc(s.h)}</p></div><div class="secs tipw">${w.body.map(H).join('')}</div><details class="moreb"><summary>למה ככה, ולא אחרת?</summary><div class="secs">${w.x.map(vsHTML).join('')}${w.more.map(g=>`<h3>${fmt(g.h)}</h3>${g.p.map(H).join('')}`).join('')}</div></details></div>${acts('<button class="btn wide" data-act="next">הבנתי</button>')}`}
 const acts=b=>`<div class="acts">${b}</div>`;
 function vfHTML(it){const s=it.src,x=it.ex;ttsSoon(it,350,()=>autoSay(s.w));
  return `<div class="tip"><div class="row" style="flex-wrap:nowrap">${playBtn(s.w)}<div class="ltr vw">${esc(s.w)}</div></div><p class="vhe">${esc(s.h)}</p>${x?`<div class="tipx"><div class="row" style="flex-wrap:nowrap">${playBtn(x.e)}<div class="ltr tipe">${esc(x.e.slice(0,x.at))}<mark>${esc(x.f)}</mark>${esc(x.e.slice(x.at+x.f.length))}</div></div><p class="heb0">${esc(x.h)}</p></div>`:''}</div>${acts('<button class="btn wide" data-act="next">הבנתי</button>')}`}
@@ -218,6 +226,8 @@ const PRAISE=['נכון!','מעולה!','בדיוק!','יפה מאוד!','מצו
 const ICOK=SV+'<path d="M5 12.500l4.500 4.500L19 7.500"/></svg>',ICNO=SV+'<path d="M6 6l12 12M18 6L6 18"/></svg>';
 /* the first sentence of an explanation: enough for now, the rest is one tap away */
 function short1(y){y=String(y||'');const m=y.match(/^[\s\S]{24,}?[.?!](?=\s|$)/);return m?m[0]:y}
+/* what is left to say after short1, for the full explanation */
+const rest1=y=>{const r=String(y||'').slice(short1(y).length).trim();return r?`<p>${fmt(r)}</p>`:''};
 function sheet(ok,o={}){const t=o.t||(ok?PRAISE[(S?S.i:0)%PRAISE.length]:'התשובה הנכונה:');
  return `<div class="fb sheet ${ok===null?'':ok?'ok':'no'}"><span class="shtr">${trolley(ok===null?'think':ok?(S&&S.combo>=5?'star':'joy'):'sad',{cls:ok===null?'peek':ok?'hop':'nod'})}</span><h3>${ok===null?'':`<span class="fi">${ok?ICOK:ICNO}</span>`}${esc(t)}</h3><div class="fbin">${o.pre||''}${o.en?`<div class="row fben">${playBtn(o.en)}<div class="ltr">${enW(o.en)}</div></div>`:''}${o.he?`<p class="heb0">${esc(o.he)}</p>`:''}${o.short?`<p class="why1">${fmt(o.short)}</p>`:''}${o.full?`<details class="moreb"${o.open===undefined?ok===false?' open':'':o.open?' open':''}><summary>${o.sum||'הסבר מלא'}</summary><div class="full">${o.full}</div></details>`:''}${o.post||''}</div>${o.btn===undefined?nextBtn:o.btn}</div>`}
 function putSheet(h,en){const f=$('#fb');if(!f)return;f.innerHTML=h;padSheet();if(en)autoSay(en)}

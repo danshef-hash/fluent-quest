@@ -165,7 +165,7 @@ window.UNITS.push({
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "״עלה ב־20 אחוז״ יוצא rose in 20%, כי ״ב״ נראית כמו in. כשמדובר בגודל השינוי, ״ב״ הוא by: rose by 20%.",
-        "״העלייה של המכירות״ יוצא increase of sales. חשוב על ״עלייה במכירות״, ותגיע ל־increase in sales.",
+        "״עשרים אחוזים״ ברבים, ולכן יוצא twenty percents. באנגלית percent אף פעם לא מקבלת s: twenty percent.",
         "rise ו־raise נשמעים דומה, אבל rise הוא לעלות לבד, ו־raise הוא להעלות משהו: Prices rose (המחירים עלו). They raised prices (הם העלו את המחירים)."
       ]}
     ],

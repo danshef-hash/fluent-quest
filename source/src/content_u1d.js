@@ -62,7 +62,7 @@ window.UNITS.push({
         "It's a pharmacy (זה בית מרקחת: מה זה) שונה מ־There's a pharmacy (יש פה בית מרקחת: שהוא קיים)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "״יש״ בעברית לא משתנה ליחיד ולרבים, ואין לו נושא. לכן יוצא There is two beds, Is a pool?, או In the hotel have a pool, שהוא תרגום מילה במילה של ״במלון יש בריכה״.",
+        "״יש״ בעברית לא משתנה ליחיד ולרבים, ואין לו נושא. לכן קשה לזכור גם את there וגם את הבחירה בין is ל־are. לפעמים יוצא In the hotel have a pool, שהוא תרגום מילה במילה של ״במלון יש בריכה״.",
         "דובר אנגלית יבין את In the hotel have a pool בקושי: have צריך מישהו שמחזיק, ו־in the hotel הוא מקום, לא מי שעושה."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
@@ -165,12 +165,12 @@ window.UNITS.push({
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ״יש לי״ בנוי עם ״יש״, ולכן הראש מתרגם There is to me או To me is. באנגלית מי שיש לו הוא מי שעושה: I have.",
-        "ועוד: She have במקום She has, ו־Do you has במקום Do you have (ה־s כבר עברה ל־does, ועם you אין s בכלל)."
+        "שתי טעויות נפוצות: She have במקום She has, ו־Do you has במקום Do you have (ה־s כבר עברה ל־does, ועם you אין s בכלל)."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "There is to me a question: תרגום של ״יש לי״ מילה במילה, והשומע לא יבין. אומרים I have a question.",
+        "Have a question: נשמע כמו הודעה קצרה, כי חסר מי. אומרים I have a question.",
         "I not have time: השומע יבין, אבל חסר do. אומרים I don't have time.",
-        "She have two kids: השומע יבין, אבל הטעות בולטת. עם she אומרים has: She has two kids."
+        "My phone have a problem: קל לשכוח שגם דבר הוא it. אומרים My phone has a problem."
       ]}
     ],
     bridges: [

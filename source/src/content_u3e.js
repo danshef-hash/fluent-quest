@@ -65,7 +65,7 @@ window.UNITS.push({
         "אחרי tell האדם חייב לבוא, ובלי to לפניו: He told me he was busy. לא He told to me."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "״אני רוצה שתבוא״ בנוי מ״ש״ ומפועל בעתיד. לכן יוצאות שתי טעויות במשפט אחד: I want that you will come. גם that וגם will מיותרים, ואומרים I want you to come.",
+        "לא כל ״ש״ נעלמת. אחרי think, know, hope ו־say אפשר לומר that, ואפשר גם לוותר עליה: I think that you're right, או I think you're right. רק אחרי want, ask ו־tell (במובן של לבקש ולהורות) בונים עם to.",
         "בעברית אומרים ״ביקשתי ממנו״, ולכן יוצא I asked from him. באנגלית האדם בא מיד אחרי ask, בלי מילה באמצע: I asked him to help."
       ]}
     ],
@@ -168,7 +168,7 @@ window.UNITS.push({
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית יש ל׳ לפני הפועל: ״תן לי לעזור״, ״זה גורם לי לצחוק״. ל׳ נראית כמו to, ולכן יוצא Let me to help ו־It makes me to laugh.",
-        "אחרי let ו־make משמיטים את to ואומרים Let me help ו־It makes me laugh. כדאי לשנן את שני המשפטים האלה, ולבנות לפיהם משפטים חדשים."
+        "״תן לי״ בעברית הוא גם ״תרשה לי״ וגם ״תמסור לי״. באנגלית אלה שני פעלים: Let me see (תן לי לראות), אבל Give me the phone (תן לי את הטלפון)."
       ]}
     ],
     bridges: [

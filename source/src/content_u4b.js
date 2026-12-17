@@ -40,7 +40,7 @@ window.UNITS.push({
       {h:"איך בונים את זה", p:[
         "§must have + V3 (בטוח שכן, על העבר)",
         "§can't have / couldn't have + V3 (בטוח שלא, על העבר)",
-        "§must be / can't be + תיאור או ing (על עכשיו)","דוגמה לכל שורה: She must have left (היא בטח כבר הלכה). He can't have finished already (לא יכול להיות שהוא כבר סיים). You must be tired (אתה בטח עייף). They can't be serious (לא יכול להיות שהם רציניים). שים לב שבשתי השורות הראשונות יש have, והוא זה שמעביר את הניחוש לעבר."
+        "§must be / can't be + תיאור או ing (על עכשיו)","דוגמה לכל שורה: She must have left (היא בטח כבר הלכה). He can't have finished already (לא יכול להיות שהוא כבר סיים). You must be hungry (אתה בטח רעב). They can't be serious (לא יכול להיות שהם רציניים). שים לב שבשתי השורות הראשונות יש have, והוא זה שמעביר את הניחוש לעבר."
       ]},
       {h:"ההפך: can't have", p:[
         "״בטוח שלא קרה״ הוא can't have או couldn't have: He can't have seen it. He was in London (לא ייתכן שהוא ראה את זה. הוא היה בלונדון).",
@@ -52,7 +52,7 @@ window.UNITS.push({
       ]},
       {h:"must: חובה או מסקנה?", p:[
         "ל־must יש שתי משמעויות. הראשונה היא חובה: You must wear a seatbelt (חייבים לחגור חגורה).",
-        "השנייה היא מסקנה: You must be tired (אתה בטח עייף). גם בעברית אומרים ״אתה חייב להיות עייף״ בלי להתכוון לפקודה.",
+        "השנייה היא מסקנה: She must be at home (היא בטח בבית). גם בעברית אומרים ״היא חייבת להיות בבית״ בלי להתכוון לפקודה.",
         "לפי ההקשר תדע באיזו משמעות מדובר. אם אחרי must בא have עם צורה שלישית, למשל must have left, זו כמעט תמיד מסקנה."
       ]},
       {h:"מהסימן למסקנה", p:[

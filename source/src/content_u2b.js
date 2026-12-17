@@ -72,9 +72,8 @@ window.UNITS.push({
         "בעברית ״יורד גשם״ הוא משפט שלם. באנגלית חייבים It: It's raining."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "I working: השומע יבין, אבל חסר am. אומרים I'm working.",
-        "I work now: יבין, אבל זה נשמע כמו ״מעכשיו אני עובד (באופן קבוע)״, ולא כמו ״אני באמצע לעבוד״.",
-        "I'm knowing: צורם מאוד, כי לדעת הוא מצב ולא פעולה. אומרים I know."
+        "She is cook: השומע ישמע ״היא טבחית״ עם a שנפלה, ולא ״היא מבשלת עכשיו״. אומרים She's cooking.",
+        "I work now: יבין, אבל זה נשמע כמו ״מעכשיו אני עובד (באופן קבוע)״, ולא כמו ״אני באמצע לעבוד״."
       ]}
     ],
     bridges: [
@@ -174,12 +173,12 @@ window.UNITS.push({
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית אין צורך לבחור, ולכן הבחירה באנגלית מרגישה כמו כלל דקדוקי מיותר. אבל לדובר אנגלית זה משנה משמעות: I'm working in a bank נשמע זמני (עבודה לתקופה), ו־I work in a bank נשמע קבוע.",
-        "הטעויות הנפוצות: He's playing basketball on Fridays (הרגל עם ing, נשמע מוזר), I'm knowing, I'm needing, ו־I am understand."
+        "שתי טעויות נפוצות: He's playing basketball on Fridays, עם ing על הרגל, ו־I am understand, עם am לפני פועל שעומד לבד."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "I'm working every day: נשמע כאילו זה זמני, לתקופה הזאת בלבד.",
         "I'm wanting a coffee: השומע יבין, אבל זה נשמע לא טבעי. אומרים I want a coffee, או I'd like a coffee.",
-        "I work now (במקום I'm working now): נשמע כמו ״מעכשיו אני עובד״."
+        "What are you doing? בשיחת היכרות: השומע יספר מה הוא עושה ברגע זה. על עבודה שואלים What do you do?"
       ]}
     ],
     bridges: [

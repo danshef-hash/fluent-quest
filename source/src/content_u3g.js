@@ -68,7 +68,7 @@ window.UNITS.push({
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית יש ״ש״ אחת לכל דבר, ולכן קל לבחור את המילה הלא מתאימה: a friend which lives here, או the book who I read. which היא לדברים ו־who לאנשים.",
-        "בעברית גם חוזרים על הדבר בסוף (״שאני משתמש בה״, ״שאני עובד איתם״). לכן יוצא the app that I use it. באנגלית פשוט עוצרים אחרי הפועל: the app that I use."
+        "יש גם ״ש״ אחרת, שבאה אחרי פועל: ״אני חושב ש…״, ״הוא אמר ש…״. היא לא מתארת אדם או דבר, ולכן היא תמיד that, ואף פעם לא which או who: I think that he's right."
       ]}
     ],
     bridges: [
@@ -173,7 +173,7 @@ window.UNITS.push({
         "הוא יכול גם להשוות בין שני דברים, כמו ״ואילו״: I like tea, while my wife likes coffee (אני אוהב תה, ואילו אשתי אוהבת קפה)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "״למרות שהיה קר, אבל יצאנו״ נשמע כמעט טבעי בדיבור בעברית, ולכן יוצא Although it was cold, but we went out. באנגלית בוחרים רק אחד מהשניים.",
+        "״אז״ בעברית הוא גם ״ולכן״ וגם ״אחר כך״. באנגלית אלה שתי מילים: I was sick, so I stayed home (ולכן). We had dinner, then we went home (ואחר כך).",
         "״כדי לעזור״ יוצא for to help, ו״בגלל הגשם״ יוצא because the rain. בראשון מוחקים את for ונשאר to help. בשני מוסיפים of ונשאר because of the rain."
       ]}
     ],

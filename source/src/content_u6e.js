@@ -165,7 +165,7 @@ window.UNITS.push({
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "So… that's it. Any questions? (אז… זהו. שאלות?): הקהל לא בטוח אם למחוא כפיים.",
-        "If you remember one thing from today, let it be this: every child deserves to be seen. Thank you: עצירה, שקט קצר, ומחיאות כפיים."
+        "ההפך: נואם שאומר את המסר שלו במשפט אחד קצר, מוסיף Thank you, ועוצר. שקט של שנייה, ואחריו מחיאות כפיים."
       ]}
     ],
     bridges: [

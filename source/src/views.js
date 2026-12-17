@@ -21,10 +21,11 @@ function vTool(id){const t=TM[id];if(!P.read[id]){P.read[id]=1;save()}const ctxs
  return `<section class="hero scene" data-w="${w}"><div class="kicker"><a href="#unit-${TU[id]}">${esc(UM[TU[id]].title)}</a></div><h1>${fmt(t.name)}</h1><div class="tag">${esc(t.tag)}</div><p class="lead">${fmt(t.goal)}</p>${sceneTrack(w,t.train)}</section>
  ${toolLessons(id)}
  <section class="band" style="padding-bottom:8px"><h2 style="margin:0">הספר של הכלי</h2><p class="mut" style="margin:4px 0 0">כל ההסברים, הגשרים ו־${t.examples.length} הדוגמאות, לקריאה ולחיפוש. אין צורך לקרוא הכול לפני שמתחילים.</p></section>
- ${jumpTabs([['s-ch','גושים'],['s-ex','הסבר'],['s-br','גשרים'],['s-pa','זוגות'],['s-wa','דוגמאות'],['s-go','תרגול','btn']],'קפיצה לחלק בכלי')}
+ ${jumpTabs([['s-ch','גושים'],['s-ex','הסבר'],['s-wy','למה ככה'],['s-br','גשרים'],['s-pa','זוגות'],['s-wa','דוגמאות'],['s-go','תרגול','btn']],'קפיצה לחלק בכלי')}
  <section class="band"><details class="sec" id="s-ch"><summary class="fold"><h2>גושים מוכנים</h2></summary><p class="mut">ביטויים שלמים שאפשר להשתמש בהם כבר עכשיו. קודם משתמשים, אחר כך מבינים איך הם בנויים.</p>
  ${t.chunks.map(c=>`<div class="ex">${playBtn(c.e.replace(/…/g,''))}<div class="t"><div class="e">${esc(c.e)}</div><div class="h">${esc(c.h)}</div>${c.n?`<div class="n">${fmt(c.n)}</div>`:''}</div></div>`).join('')}
  </details><details class="sec" id="s-ex"><summary class="fold"><h2>ההסבר המלא</h2></summary><div class="secs">${t.sections.map(s=>`<h3>${fmt(s.h)}</h3>${s.p.map(p=>p.startsWith('§')?formulaHTML(p.slice(1)):paraHTML(p)).join('')}`).join('')}</div></details>
+ <details class="sec" id="s-wy"><summary class="fold"><h2>למה ככה, ולא אחרת</h2></summary><p class="mut">טעויות שנראות הגיוניות בעברית, ומבנים דומים שקל להתבלבל ביניהם.</p><div class="secs">${whyNot(id).map(vsHTML).join('')}</div></details>
  <details class="sec" id="s-br"><summary class="fold"><h2>גשרים מעברית</h2></summary><p class="mut">איך מחשבה בעברית הופכת למשפט באנגלית, בלי לתרגם מילה במילה.</p>
  ${t.bridges.map(b=>`<div class="ex"><div class="t"><div>${esc(b.h)}</div><div class="e" style="color:var(--sky);margin:2px 0">${esc(b.e)}</div><div class="n">${fmt(b.n)}</div></div>${playBtn(b.e.replace(/…/g,''))}</div>`).join('')}
  </details><details class="sec" id="s-pa"><summary class="fold"><h2>זוגות השוואה</h2></summary><p class="mut">אותו רעיון, שינוי קטן, משמעות אחרת.</p>

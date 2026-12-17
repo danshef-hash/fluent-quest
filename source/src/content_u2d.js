@@ -45,7 +45,7 @@ window.UNITS.push({
       ]},
       {h:"כתיב", p:[
         "תיאור שנגמר ב־e מקבל רק r: nice ← nicer, large ← larger.",
-        "תיאור שנגמר בעיצור ואחריו y: ה־y מתחלפת ב־ier: easy ← easier.",
+        "יש גם מילים בנות שתי הברות שלא נגמרות ב־y. רובן מקבלות more ולא משתנות: more modern (יותר מודרני), more famous (יותר מפורסם).",
         "תיאור קצר שנגמר בתנועה אחת ואחריה עיצור אחד: מכפילים את העיצור: big ← bigger, hot ← hotter, thin ← thinner."
       ]},
       {h:"חריגים", p:[
@@ -158,17 +158,17 @@ window.UNITS.push({
       ]},
       {h:"one of the …: ברבים", p:[
         "״אחד הכי טובים״: one of the best restaurants, עם s. מתוך הרבה מסעדות, זו אחת.",
-        "one of the best restaurant בלי s היא טעות נפוצה מאוד.","ההיגיון: קודם יש קבוצה של המסעדות הכי טובות, ולכן רבים. אחר כך בוחרים אחת מתוכה. הפועל מתאים לאחת: One of the best restaurants is near my house (אחת המסעדות הכי טובות נמצאת ליד הבית שלי)."
+        "אותו כלל עובד גם בלי ״הכי״: one of my friends (אחד החברים שלי), one of the questions (אחת השאלות).","ההיגיון: קודם יש קבוצה של המסעדות הכי טובות, ולכן רבים. אחר כך בוחרים אחת מתוכה. הפועל מתאים לאחת: One of the best restaurants is near my house (אחת המסעדות הכי טובות נמצאת ליד הבית שלי)."
       ]},
       {h:"the least: הכי פחות", p:[
         "ההפך של the most הוא the least, ״הכי פחות״: the least expensive (הכי פחות יקר), the least interesting (הכי פחות מעניין).","בשיחה אפשר גם להשתמש בהפך: במקום the least expensive אומרים לרוב the cheapest. הביטוי at least הוא משהו אחר, ״לפחות״: It costs at least fifty shekels (זה עולה לפחות חמישים שקל)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית ״הכי״ בא לפני כל תיאור, בלי שינוי, ולכן יוצא the most big, the most good.",
-        "״הכי טוב בעולם״ מתורגם ל־best of the world, ו״אחת המסעדות הכי טובות״ ל־one of the best restaurant."
+        "בעברית ״הכי״ בא לפני כל תיאור, בלי שינוי, ולכן יוצא the most big.",
+        "״הכי״ בעברית בא גם לפני פועל: ״אני הכי אוהב שוקולד״. באנגלית הוא עובר לסוף: I like chocolate the most, או I like chocolate best."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "the most big: השומע יבין, אבל הטעות בולטת. big היא מילה קצרה, ולכן the biggest.",
+        "the most cheapest: השומע ישמע ״הכי״ פעמיים. או est או most, ואף פעם לא שניהם: the cheapest.",
         "the most good: נשמע כמו ילד שעוד לומד לדבר. ל־good יש צורה משלו: the best.",
         "the best of the world: השומע יבין, אבל זה נשמע זר. עם מקום אומרים in: the best in the world."
       ]}

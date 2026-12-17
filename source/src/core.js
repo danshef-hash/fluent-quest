@@ -663,10 +663,13 @@ function bd(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,"'
  /* chunks used in the sentence, after the grammar notes */
  const NS=' '+L.join(' ')+' ';let ch=0;const INVQ=!isQ&&out.some(o=>/\(היפוך\)/.test(o[1]));
  for(const c of chunkIndex()){if(ch>=2)break;let pos=0,ok=true;for(const sg of c.segs){const k=NS.indexOf(' '+sg+' ',pos);if(k<0){ok=false;break}pos=k+sg.length}
-  if(ok){const last=c.segs[c.segs.length-1],nw=(NS.slice(pos+1).trim().split(' ')[0]||'');if(/(have|has|had)$/.test(last)&&/(יש|היה) ל/.test(c.h)&&(nw==='to'||nw==='got'||isV3(nw)))ok=false;if(/look$/.test(last)&&/נראה/.test(c.h)&&/^(at|for|after|forward|into|up)$/.test(nw))ok=false;if(INVQ&&/\?\s*$/.test(c.e))ok=false;if(/^as … as/.test(c.e)&&/ as (far|good) as /.test(NS))ok=false;if(/^a little/i.test(c.e)&&seen.has('a little + תיאור'))ok=false}
+  if(ok){const last=c.segs[c.segs.length-1],nw=(NS.slice(pos+1).trim().split(' ')[0]||'');if(/(have|has|had)$/.test(last)&&/(יש|היה) ל/.test(c.h)){/* She has just left: the adverb stands between have and the third form */const n2=NS.slice(pos+1).trim().split(' ').find(x=>!/^(just|already|never|ever|always|also|still|only|not|recently|finally|really|probably)$/.test(x))||'';if(nw==='to'||nw==='got'||isV3(n2)||/\b(can|could|may) (i|we|you) have\b/i.test(s))ok=false}if(/look$/.test(last)&&/נראה/.test(c.h)&&/^(at|for|after|forward|into|up)$/.test(nw))ok=false;if(INVQ&&/\?\s*$/.test(c.e))ok=false;if(/^as … as/.test(c.e)&&/ as (far|good) as /.test(NS))ok=false;if(/^a little/i.test(c.e)&&seen.has('a little + תיאור'))ok=false}
   if(ok&&!seen.has(c.e.toLowerCase())){seen.add(c.e.toLowerCase());out.push([c.e,'גוש מוכן: '+c.h]);ch++}}
  return out}
-function bdHTML(s){const b=bd(s);if(!b.length)return '';return `<ul class="bd" aria-label="פירוק המשפט">${b.map(([k,t])=>`<li><b dir="ltr">${esc(k)}</b> ${fmt(t)}</li>`).join('')}</ul>`}
+/* the pieces of a sentence, one by one. said: what is already on the screen above. A line that is there does not come again, a line that goes on
+   from it says only the rest, and a line that says the same in almost the same words is left out */
+const heW=s=>String(s).replace(/[^\u05d0-\u05ea]+/g,' ').split(' ').filter(x=>x.length>1);
+function bdHTML(s,said){let b=bd(s);if(said){const N=new Set(heW(said)),f=short1(said);b=b.map(([k,t])=>{const z=[k+': '+t,t].find(x=>x.startsWith(f));return [k,z?z.slice(f.length).trim():t]}).filter(([k,t])=>{const W=heW(t);return t&&!said.includes(t)&&(W.length<4||W.filter(w=>N.has(w)).length<W.length*.7)})}if(!b.length)return '';return `<ul class="bd" aria-label="פירוק המשפט">${b.map(([k,t])=>`<li><b dir="ltr">${esc(k)}</b> ${fmt(t)}</li>`).join('')}</ul>`}
 const HINT_OTHER=["חשוב קודם על המשמעות: מתי זה קרה? זה קבוע או עכשיו? זו שאלה או שלילה? יש פועל, או רק תיאור (be)? ואז בחר את הקרונות."];
 const hintHTML=t=>`<ul class="bd" aria-label="איך לבחור מבנה">${((TM[t]&&TM[t].hint)||HINT_OTHER).map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`;
 const DOUBLE=new Set(['let','quit','chat','jog','stop','swim','run','begin','win','get','sit','put','cut','shop','plan']);

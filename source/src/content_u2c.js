@@ -36,7 +36,7 @@ window.UNITS.push({
     sections: [
       {h:"מה זה אומר", p:[
         "going to ואחריו פועל מתאר תוכנית או כוונה שכבר החלטת עליה, לפני הרגע הזה: I'm going to visit my parents this weekend. She's going to start a new job.",
-        "ומתאר גם משהו שעומד לקרות לפי מה שרואים עכשיו: Look at those clouds. It's going to rain."
+        "going to מתאר גם משהו שעומד לקרות לפי מה שרואים עכשיו: Look at those clouds. It's going to rain."
       ]},
       {h:"איך בונים את זה", p:[
         "§מי + am / is / are + going to + פועל בבסיס",
@@ -62,12 +62,11 @@ window.UNITS.push({
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית יש עתיד אחד (״אבקר״) לכל מצב, ולכן ישראלים בוחרים will לכל דבר. אבל I will visit my parents this weekend, על משהו שכבר תכננת, נשמע כמו החלטה שהתקבלה עכשיו, או כמו הבטחה.",
-        "שתי טעויות נוספות: I going to visit, בלי am, ו־I'm going to visiting, עם ing מיותר. הצורה הנכונה: I'm going to visit."
+        "ועוד: going to נראה כמו ״הולך ל…״, ולכן מפתה להשתמש בו רק כשבאמת הולכים לאן שהוא. אבל ב־I'm going to sleep well tonight (אני אישן טוב הלילה) אין שום הליכה. זו כוונה או תחזית."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "I going to visit: השומע יבין, אבל חסר am. אומרים I'm going to visit.",
-        "I will visit my parents this weekend (על תוכנית ישנה): מובן, אבל נשמע רשמי או מוזר.",
-        "We're moving after two months: יחשוב שמדובר בחודשיים אחרי משהו אחר."
+        "I'm going to home: השומע יבין, אבל לפני home אין to. אומרים I'm going home.",
+        "Tomorrow I go to the doctor: נשמע כמו לוח זמנים של רכבת. על תוכנית אישית אומרים I'm going to the doctor tomorrow."
       ]}
     ],
     bridges: [
@@ -169,12 +168,12 @@ window.UNITS.push({
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ״אתקשר אליך״ זו מילה אחת. באנגלית יש שני חלקים: 'll ו־call, ולכן יוצא I will to call (כמו ״הולך ל…״) או I'll calling.",
-        "ובנוסף, ״אני לא חושב שהוא יבוא״ מתורגם מילה במילה ל־I think he won't come."
+        "ועוד: בעברית משתמשים בעתיד גם כדי לבקש: ״תתקשר אליי״. באנגלית זה לא will אלא הוראה, בלי מי שעושה: Call me. ובנימוס: Can you call me?"
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "I will to call you: השומע יבין, אבל to מיותר. אחרי will בא הפועל לבדו: I'll call you.",
-        "I want the pasta: השומע יבין, אבל מול מלצר זה נשמע חד. אומרים I'll have the pasta (אני אקח את הפסטה).",
-        "I will visit my parents this weekend (על תוכנית ישנה): נשמע כמו החלטה פתאומית."
+        "I'll call you when I will arrive: השומע יבין, אבל אחרי when אין will, גם כשמדברים על העתיד. אומרים I'll call you when I arrive (אתקשר כשאגיע).",
+        "I'll be there: השומע ישמע הבטחה ויסמוך עליה. אם אתה לא בטוח, אמור I'll try to be there.",
+        "Will you go out tonight?: נשמע כמו בקשה או הזמנה. אם רק רוצים לדעת מה התוכניות, אומרים Are you going out tonight?"
       ]}
     ],
     bridges: [

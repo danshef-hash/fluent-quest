@@ -228,7 +228,7 @@ function wagTap(btn){const it=S.items[S.i];if(!it||it._done)return;const x=it.w[
  it._bad=[];sfx('clack');it._p++;while(it._p<it.w.length&&!it.w[it._p].o)it._p++;drawWag(it);if(it._p>=it.w.length){it._done=true;const ok=it._err===0;finish(it,ok);const s=it.src;
   putSheet(sheet(ok,{t:ok?null:'הרכבת מוכנה. היא תחזור עוד פעם.',en:s.e,full:`${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e)}`}),s.e);return}
  fitTrains()}
-const foldBd=(s,fold)=>{const b=bdHTML(s);return !b?'':fold?`<details class="moreb"><summary>פירוק המשפט</summary>${b}</details>`:`<h3 style="margin-top:12px">פירוק המשפט</h3>${b}`};
+const foldBd=(s,fold,said)=>{const b=bdHTML(s,said);return !b?'':fold?`<details class="moreb"><summary>פירוק המשפט</summary>${b}</details>`:`<h3 style="margin-top:12px">פירוק המשפט</h3>${b}`};
 /* saying a sentence with less and less help: 1 the first letters, 2 only the first word and the number of words, 3 nothing */
 function sayHTML(it){const s=it.src,W=words(s.e);it._done=false;const h=it.lv===1?W.map((w,i)=>i?w[0]+w.slice(1).replace(/[A-Za-z]/g,'_'):w).join(' '):it.lv===2?[W[0],...W.slice(1).map(()=>'▢')].join(' '):'';
  return `<div class="q">${esc(s.h)}</div>${h?`<div class="sayh ltr">${esc(h)}</div>`:`<div class="row"><button class="ghost small" data-act="hint2">רמז</button></div><div id="hint" class="small" style="margin:6px 0"></div>`}
@@ -253,4 +253,4 @@ function chainSelf(v){const it=S.items[S.i];if(!it||it._done)return;if(!v)it._ba
  it._done=true;const ok=it._bad<=1;finish(it,ok);$('#chn').innerHTML=`<div class="seen">${C.map(x=>`<div class="row" style="flex-wrap:nowrap;padding:4px 0">${playBtn(x.c.text)}<div class="ltr" style="flex:1;font-size:18px;font-weight:500">${esc(x.c.text)}</div></div>`).join('')}</div>`;putSheet(sheet(ok,{t:ok?'השרשרת הושלמה!':'עברת את כולה. היא תחזור.',short:'אמור את כולם ברצף, מהר יותר.'}));window.scrollTo(0,0)}
 /* after a choice: the sentence, with the words that decided */
 function pickFb(s){const c=s.c.split('…')[0].trim(),i=s.h.indexOf(c);const h=i<0?esc(s.h):esc(s.h.slice(0,i))+'<mark>'+esc(s.h.slice(i,i+c.length))+'</mark>'+esc(s.h.slice(i+c.length)),L=window.PICKL[s.o[0]];
- return `<p style="font-size:19px;margin-bottom:4px">${h}</p><p class="mut">${esc(L.n)} <bdi dir="ltr" class="en nb">(${esc(L.x)})</bdi></p><div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:20px;font-weight:700;color:var(--teal)">${esc(s.e)}</div></div><p style="margin-top:8px">${fmt(s.y)}</p>${foldBd(s.e,true)}`}
+ return `<p style="font-size:19px;margin-bottom:4px">${h}</p><p class="mut">${esc(L.n)} <bdi dir="ltr" class="en nb">(${esc(L.x)})</bdi></p><div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:20px;font-weight:700;color:var(--teal)">${esc(s.e)}</div></div>${rest1(s.y)}${foldBd(s.e,true,s.y)}`}

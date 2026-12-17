@@ -63,7 +63,7 @@ window.UNITS.push({
       ]},
       {h:"״יש לך?״: Do you have", p:[
         "בעברית ״יש לך עט?״. באנגלית זו שאלה עם הפועל have: Do you have a pen? עם he ו־she: Does she have a car?",
-        "עונים: Yes, I do. או No, I don't. בבריטניה שומעים גם Have you got a pen?, וגם זה נכון.",
+        "גם התשובה היא עם do, ולא עם have: ל־Do you have a pen? עונים Yes, I do. בבריטניה שומעים גם Have you got a pen?, ועליה עונים Yes, I have.",
         "״יש לך?״ מילה במילה, Is there to you…?, לא קיים באנגלית. אומרים Do you have…?"
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
@@ -71,9 +71,9 @@ window.UNITS.push({
         "בשיחה חברית שומעים את זה לפעמים, אבל אז זה נשמע כמו הפתעה או בדיקה (״רגע, אתה אוהב קפה?״), ולא כמו שאלה רגילה."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "You speak English?: מובן, נשמע כמו הפתעה או כמו אנגלית של תיירים.",
-        "Does she works?: טעות שמזהים מיד. אומרים Does she work?",
-        "Are you like coffee?: מבלבל, נשמע כמו ״אתה דומה לקפה?״."
+        "Speak English?: נשמע קצר ופקודתי, כמו ״מדבר אנגלית?״ של שוטר. Do you speak English? נשמע מנומס.",
+        "Do she work here?: הטעות בולטת, כי ה־s לא מופיעה בשום מקום. אומרים Does she work here?",
+        "Do you like a coffee?: השומע לא בטוח אם שאלת מה הוא אוהב או הצעת לו קפה. הצעה היא Would you like a coffee?"
       ]}
     ],
     bridges: [
@@ -155,7 +155,7 @@ window.UNITS.push({
         "§מילת שאלה + do / does + מי + פועל בבסיס + השאר?",
         "זו בדיוק שאלה של כן או לא, עם מילת שאלה לפניה. כל השאר נשאר במקום: Do you live here? ← Where do you live?",
         "עם he, she, it אומרים does, והפועל בלי s: Where does she live? (איפה היא גרה?) What does it mean? (מה זה אומר?)",
-        "ואם יש be ואין פועל אחר, be קופץ במקום do, כמו ביחידה הראשונה: Where are you from? How old is he?"
+        "אם יש be ואין פועל אחר, be קופץ במקום do, כמו ביחידה הראשונה: Where are you from? How old is he?"
       ]},
       {h:"מילות השאלה", p:[
         "where: איפה, וגם לאן (Where does this train go?). what: מה. when: מתי. what time: באיזו שעה. why: למה. how: איך. who: מי. which: איזה, מתוך כמה אפשרויות (Which bus do I take?).",
@@ -182,8 +182,8 @@ window.UNITS.push({
         "טעות נוספת: What means this word?, בסדר של עברית (״מה אומרת המילה הזאת?״). באנגלית: What does this word mean?"
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "Where you live?: השומע יבין, אבל המשפט נשמע שבור, כי חסר do. אומרים Where do you live?",
-        "What means this word?: השומע יבין, אבל זה נשמע זר מאוד. אומרים What does this word mean?",
+        "How you say this in English?: השומע יבין, אבל חסר do. אומרים How do you say this in English?",
+        "How it works?: שומעים את זה הרבה מישראלים, כי בעברית זה ״איך זה עובד?״. השאלה היא How does it work?",
         "Where does she lives?: ה־s מופיעה פעמיים. אומרים Where does she live?",
         "How much languages: מובן, אבל much עם דברים שסופרים צורם."
       ]}

@@ -61,7 +61,7 @@ window.UNITS.push({
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ״כולם אוהבים את זה״ או ״זה תמיד עובד״ נשמעים רגיל וחיובי. באנגלית של עבודה everyone (כולם), always (תמיד) ו־never (אף פעם) מזמינים את השאלה ״באמת כולם?״.",
-        "״נראה לי ש…״ יוצא It seems me that, כי ל״לי״ אין בעברית מילה נפרדת של ״ל״. באנגלית צריך to: It seems to me that, או פשוט It seems that."
+        "״נראה לי ש…״ הוא לרוב פשוט דעה, ואז מספיק I think: I think it's the price. כשבאמת מסיקים ממשהו שראיתם, אומרים It seems to me that…."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "Our app will double your sales (האפליקציה תכפיל לך את המכירות) נשמע כמו פרסומת. Our data suggests that schools using the app tend to see better results (הנתונים שלנו מרמזים שבתי ספר שמשתמשים בה נוטים להשיג תוצאות טובות יותר) נשמע כמו מישהו שאפשר לסמוך עליו.",
