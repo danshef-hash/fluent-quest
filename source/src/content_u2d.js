@@ -138,7 +138,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "״הכי״ מתוך קבוצה: the biggest city (העיר הכי גדולה), the best day (היום הכי טוב), the most expensive phone (הטלפון הכי יקר)."
+        "״הכי״ מתוך קבוצה: the biggest city (העיר הכי גדולה), the best day (היום הכי טוב), the most expensive phone (הטלפון הכי יקר).","כשמשווים שני דברים אומרים bigger, ״יותר גדול״. כשמשווים אחד לכל השאר אומרים the biggest, ״הכי גדול״. בעברית שתי המילים, ״יותר״ ו״הכי״, באות ליד תואר שלא משתנה. באנגלית התואר עצמו משתנה, ותמיד בא לפניו the."
       ]},
       {h:"איך בונים את זה", p:[
         "§the + תיאור עם est",
@@ -158,10 +158,10 @@ window.UNITS.push({
       ]},
       {h:"one of the …: ברבים", p:[
         "״אחד הכי טובים״: one of the best restaurants, עם s. מתוך הרבה מסעדות, זו אחת.",
-        "one of the best restaurant בלי s היא טעות נפוצה מאוד."
+        "one of the best restaurant בלי s היא טעות נפוצה מאוד.","ההיגיון: קודם יש קבוצה של המסעדות הכי טובות, ולכן רבים. אחר כך בוחרים אחת מתוכה. הפועל מתאים לאחת: One of the best restaurants is near my house (אחת המסעדות הכי טובות נמצאת ליד הבית שלי)."
       ]},
       {h:"the least: הכי פחות", p:[
-        "ההפך של the most הוא the least, ״הכי פחות״: the least expensive (הכי פחות יקר), the least interesting (הכי פחות מעניין)."
+        "ההפך של the most הוא the least, ״הכי פחות״: the least expensive (הכי פחות יקר), the least interesting (הכי פחות מעניין).","בשיחה אפשר גם להשתמש בהפך: במקום the least expensive אומרים לרוב the cheapest. הביטוי at least הוא משהו אחר, ״לפחות״: It costs at least fifty shekels (זה עולה לפחות חמישים שקל)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ״הכי״ בא לפני כל תיאור, בלי שינוי, ולכן יוצא the most big, the most good.",
@@ -182,7 +182,7 @@ window.UNITS.push({
       {h:"החבר הכי טוב שלי", e:"my best friend", n:"my כבר אומר איזה חבר, ולכן אין the. בעברית יש שם ה׳, ולכן מתבלבלים."}
     ],
     pairs: [
-      {a:["the best restaurant","המסעדה הכי טובה"], b:["a better restaurant","מסעדה טובה יותר"], w:"better משווה לעוד מסעדה אחת. the best מנצחת את כולן."},
+      {a:["the best restaurant","המסעדה הכי טובה"], b:["a better restaurant","מסעדה טובה יותר"], w:"better משווה בין שני דברים: המסעדה הזו טובה יותר ממסעדה אחרת אחת. the best מנצחת את כולן, ולכן היא תמיד עם the. אם אפשר להוסיף ״מ…״ (טובה יותר מהקודמת), צריך better. אם אפשר להוסיף ״מכולן״, צריך the best."},
       {a:["the most expensive","הכי יקר"], b:["the least expensive","הכי פחות יקר (הכי זול)"], w:"least הוא ההפך של most. the least expensive הוא בפועל הזול ביותר, רק בניסוח עדין."},
       {a:["the biggest city in Israel","העיר הכי גדולה בישראל"], b:["one of the biggest cities in Israel","אחת הערים הכי גדולות בישראל"], w:"the biggest city היא רק אחת. one of the biggest cities אומר שיש כמה גדולות, וזו אחת מהן. לכן cities ברבים."},
       {a:["She has the most experience.","יש לה הכי הרבה ניסיון."], b:["Most people like it.","רוב האנשים אוהבים את זה."], w:"ה־the משנה את המשמעות. the most experience: יותר מכולם. most people, בלי the: רוב האנשים."}

@@ -76,9 +76,9 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["I will return to you.","(נשמע כמו חזרה פיזית)"], b:["I'll get back to you.","אחזור אליך (עם תשובה)."], w:"get back to you הוא הביטוי הקבוע לחזרה עם תשובה. return מדבר על מקום."},
-      {a:["You're asking how much does it cost?","(סדר של שאלה, שגוי)"], b:["You're asking how much it costs?","אתה שואל כמה זה עולה?"], w:"אחרי you're asking השאלה עקיפה, ולכן סדר רגיל, בלי does."},
-      {a:["I think it's about two million.","אני חושב שזה בערך שני מיליון. (ניחוש)"], b:["I don't have the exact figures with me, but I'll get back to you.","אין לי את המספרים המדויקים, אבל אחזור אליך."], w:"ניחוש שמתגלה כלא נכון פוגע באמון. השני כן ומקצועי."},
-      {a:["You didn't understand.","לא הבנת."], b:["Let me put it another way.","תן לי לנסח את זה אחרת."], w:"הראשון מאשים את השואל. השני לוקח אחריות על ההסבר."}
+      {a:["You're asking how much does it cost?","(סדר של שאלה, שגוי)"], b:["You're asking how much it costs?","אתה שואל כמה זה עולה?"], w:"אחרי you're asking השאלה נמצאת בתוך משפט, ולכן הסדר רגיל: how much it costs, קודם מי ואחריו הפועל. does נעלם, וה־s חוזרת לפועל. אותו דבר קורה אחרי I don't know ואחרי Can you tell me."},
+      {a:["I think it's about two million.","אני חושב שזה בערך שני מיליון. (ניחוש)"], b:["I don't have the exact figures with me, but I'll get back to you.","אין לי את המספרים המדויקים, אבל אחזור אליך."], w:"הראשון הוא ניחוש, ואם הוא יתגלה כלא נכון, יפקפקו גם בשאר המספרים שלך. השני כן ומקצועי: אין לי כאן את המספר המדויק, ואני אחזור אליך. get back to you היא הבטחה, ולכן חשוב לקיים אותה."},
+      {a:["You didn't understand.","לא הבנת."], b:["Let me put it another way.","תן לי לנסח את זה אחרת."], w:"הראשון מאשים את השואל, והקהל כולו מרגיש את זה. השני לוקח אחריות על ההסבר: ״תן לי לומר את זה אחרת״. גם אם השואל באמת לא הקשיב, אתה נשאר רגוע ומקבל הזדמנות נוספת להעביר את המסר."}
     ],
     examples: [
       {e:"That's a great question.", h:"זו שאלה מצוינת.", c:"work"},
@@ -175,10 +175,10 @@ window.UNITS.push({
       {h:"הייתי מנסח את זה קצת אחרת", e:"I'd put it slightly differently.", n:"put כאן הוא ״לנסח״. אתה חולק, אבל רק על הניסוח, ולכן זה נשמע עדין."}
     ],
     pairs: [
-      {a:["That's not true!","זה לא נכון!"], b:["I'd put it slightly differently.","הייתי מנסח את זה קצת אחרת."], w:"הראשון נשמע מותקף. השני חולק בביטחון ושומר על השליטה."},
-      {a:["What I can say you is…","(שגוי)"], b:["What I can tell you is…","מה שאני יכול לומר הוא…"], w:"tell בא עם מי (tell you). say בא בלי מי, או עם to: say to you."},
-      {a:["It's expensive, yes.","זה יקר, כן."], b:["It's not cheap. The real question is how much time it saves.","זה לא זול. השאלה האמיתית היא כמה זמן זה חוסך."], w:"השני מודה, ואז משנה את נקודת המבט: ממחיר לערך."},
-      {a:["No, we are not failing.","לא, אנחנו לא נכשלים."], b:["Actually, we're growing faster than planned.","למעשה, אנחנו גדלים מהר מהמתוכנן."], w:"לא חוזרים על המילה השלילית (failing). אומרים את התמונה שלך."}
+      {a:["That's not true!","זה לא נכון!"], b:["I'd put it slightly differently.","הייתי מנסח את זה קצת אחרת."], w:"הראשון נשמע כמו אדם מותקף, והקהל שם לב לכעס ולא לתשובה. השני פירושו ״הייתי מנסח את זה קצת אחרת״: ברור שאתה לא מסכים, אבל אתה שומר על שליטה ועובר מיד לניסוח שלך."},
+      {a:["What I can say you is…","(שגוי)"], b:["What I can tell you is…","מה שאני יכול לומר הוא…"], w:"tell בא כמעט תמיד עם מי ששומע: tell you, tell her. say בא בלי מי, או עם to: say to you. לכן What I can say you שגוי. בעברית ״להגיד לך״ מתאים לשניהם, ומכאן הבלבול."},
+      {a:["It's expensive, yes.","זה יקר, כן."], b:["It's not cheap. The real question is how much time it saves.","זה לא זול. השאלה האמיתית היא כמה זמן זה חוסך."], w:"הראשון מסכים עם הביקורת ונעצר שם. השני מודה בעובדה, ומיד מעביר את השיחה לשאלה החשובה יותר: לא כמה זה עולה, אלא כמה זמן זה חוסך. כך עוברים ממחיר לערך בלי להתווכח."},
+      {a:["No, we are not failing.","לא, אנחנו לא נכשלים."], b:["Actually, we're growing faster than planned.","למעשה, אנחנו גדלים מהר מהמתוכנן."], w:"כשחוזרים על המילה של השואל, failing, זו המילה שהקהל זוכר, גם אם אמרת not לפניה. עדיף לדלג עליה ולתאר את התמונה שלך: אנחנו גדלים מהר מהמתוכנן. Actually פותח תיקון רגוע."}
     ],
     examples: [
       {e:"That's a fair concern.", h:"זה חשש הוגן.", c:"work"},

@@ -75,10 +75,10 @@ window.UNITS.push({
       {h:"בהתחשב בכך שלבתי ספר אין תקציב, זה חייב להיות חינמי", e:"Given that schools have no budget, it must be free.", n:"Given that הוא ״בהתחשב בכך ש…״. מתאים לעובדה שכולם מסכימים עליה."}
     ],
     pairs: [
-      {a:["First of all…, second of all…","(נשמע ילדותי)"], b:["First of all…, secondly…","קודם כול…, שנית…"], w:"Secondly או The second reason is נשמעים מקצועיים בדיבייט."},
+      {a:["First of all…, second of all…","(נשמע ילדותי)"], b:["First of all…, secondly…","קודם כול…, שנית…"], w:"First of all פותח, אבל second of all ממשיך בצורה יומיומית. בדיבייט ובמצגת אומרים Secondly, או The second reason is. הקהל שומע שיש לך סדר, ויודע באיזה שלב של הטיעון אתה נמצא."},
       {a:["This is meaning that…","(שגוי)"], b:["This means that…","פירוש הדבר ש…"], w:"mean מתאר משמעות, לא פעולה שקורית עכשיו, ולכן הוא לא מקבל am/is/are + ing. אומרים This means, עם s, כי This הוא ״זה״, כמו it."},
-      {a:["It's expensive. It saves time.","זה יקר. זה חוסך זמן."], b:["Admittedly, it's expensive, but it saves time.","אני מודה שזה יקר, אבל זה חוסך זמן."], w:"השני מודה בנקודה של הצד השני, ואז מראה למה היא פחות חשובה."},
-      {a:["So, the AI is good.","אז, הבינה המלאכותית טובה."], b:["On balance, the benefits are greater than the risks.","בשקלול הכול, היתרונות גדולים מהסיכונים."], w:"השני מסכם בצורה שקולה, ומכיר בכך שיש גם סיכונים."}
+      {a:["It's expensive. It saves time.","זה יקר. זה חוסך זמן."], b:["Admittedly, it's expensive, but it saves time.","אני מודה שזה יקר, אבל זה חוסך זמן."], w:"הראשון שם שתי עובדות זו ליד זו, והקהל לא יודע מה חשוב יותר. השני מודה בנקודה של הצד השני (Admittedly: ״יש להודות״), ומיד מראה ב־but למה היא פחות חשובה. מה שבא אחרי but הוא מה שזוכרים."},
+      {a:["So, the AI is good.","אז, הבינה המלאכותית טובה."], b:["On balance, the benefits are greater than the risks.","בשקלול הכול, היתרונות גדולים מהסיכונים."], w:"הראשון קופץ למסקנה בלי לומר על מה היא נשענת. On balance פירושו ״אחרי ששקלנו את הכול״: אתה מכיר בכך שיש גם סיכונים, ומסביר לאיזה צד המאזניים נוטים. כך מסכמים טיעון שקול."}
     ],
     examples: [
       {e:"There are three reasons why this matters.", h:"יש שלוש סיבות שזה חשוב.", c:"work"},
@@ -175,9 +175,9 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["You're wrong.","אתה טועה. (התקפה)"], b:["I'd challenge that.","הייתי חולק על זה. (ענייני)"], w:"You're wrong מדבר על האדם, ונשמע כמו התקפה. I'd challenge that מדבר על הטענה (that), ולכן אפשר לחלוק בתוקף בלי לפגוע."},
-      {a:["Even if that was true…","(בדיבור, בסדר)"], b:["Even if that were true…","גם אם זה היה נכון… (חד יותר)"], w:"were הוא צורת הדמיון. בדיבייט ובכתיבה הוא נשמע מדויק ומשכיל."},
+      {a:["Even if that was true…","(בדיבור, בסדר)"], b:["Even if that were true…","גם אם זה היה נכון… (חד יותר)"], w:"אחרי if בדמיון, be הופך ל־were עם כולם, גם עם that ועם I: If I were you. בדיבור יומיומי שומעים גם was. בדיבייט ובכתיבה were נשמע מדויק ומשכיל. Even if פירושו ״אפילו אם״."},
       {a:["Correct me if I wrong.","(שגוי)"], b:["Correct me if I'm wrong.","תתקן אותי אם אני טועה."], w:"wrong הוא תיאור (״טועה״), לא פועל. באנגלית תיאור צריך לפניו be, ועם I זה am: if I'm wrong. בעברית אין כאן מילה כזאת, ולכן קל לשכוח אותה."},
-      {a:["No! That's not true!","לא! זה לא נכון!"], b:["That may be true in some cases, but the evidence suggests otherwise.","ייתכן שזה נכון בחלק מהמקרים, אבל הראיות מצביעות על משהו אחר."], w:"השני רגוע, מכיר בחלק מהטענה, ומבסס את המחלוקת על ראיות."}
+      {a:["No! That's not true!","לא! זה לא נכון!"], b:["That may be true in some cases, but the evidence suggests otherwise.","ייתכן שזה נכון בחלק מהמקרים, אבל הראיות מצביעות על משהו אחר."], w:"הראשון הוא רק ״לא״ חזק, והקהל נשאר עם שתי דעות. השני רגוע: הוא מכיר בכך שלפעמים זה נכון, ואז מבסס את המחלוקת על ראיות. suggests otherwise פירושו ״מרמז על משהו אחר״."}
     ],
     examples: [
       {e:"That may be true, but it's not the whole picture.", h:"ייתכן שזה נכון, אבל זו לא כל התמונה.", c:"work"},

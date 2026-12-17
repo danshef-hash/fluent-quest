@@ -144,7 +144,7 @@ window.UNITS.push({
         "§will be + V3 (עתיד)",
         "§has / have been + V3 (כבר נעשה)",
         "§can / must / should be + V3",
-        "§is / are being + V3 (בתהליך, עכשיו)"
+        "§is / are being + V3 (בתהליך, עכשיו)","בכל השורות יש be, והוא זה שמשתנה. הצורה השלישית נשארת אותו דבר: It will be fixed (זה יתוקן). It has been fixed (זה כבר תוקן). It can be fixed (אפשר לתקן את זה). It's being fixed (מתקנים את זה עכשיו). לכן מספיק ללמוד את be, והשאר כבר מוכן."
       ]},
       {h:"will be: עתיד", p:[
         "לעתיד אומרים will be: It will be sent tomorrow (זה יישלח מחר). You'll be told (יגידו לך). The winners will be announced on Friday (הזוכים יוכרזו ביום שישי)."
@@ -179,7 +179,7 @@ window.UNITS.push({
       {h:"יודיעו לך", e:"You'll be told.", n:"״יודיעו לך״: אתה במרכז, ולכן You'll be told. הפועל told הוא הצורה השלישית של tell."}
     ],
     pairs: [
-      {a:["It was fixed yesterday.","זה תוקן אתמול."], b:["It has been fixed.","זה תוקן (ועכשיו עובד)."], w:"יש זמן (yesterday)? was. אין זמן, והעיקר שזה כבר עובד? has been."},
+      {a:["It was fixed yesterday.","זה תוקן אתמול."], b:["It has been fixed.","זה תוקן (ועכשיו עובד)."], w:"יש זמן שכבר עבר (yesterday)? אומרים was fixed. אין זמן, והעיקר הוא שעכשיו זה עובד? אומרים has been fixed. לכן It has been fixed yesterday שגוי: has been לא מסתדר עם רגע שנגמר."},
       {a:["They will send it.","הם ישלחו את זה."], b:["It will be sent.","זה יישלח."], w:"אותו אירוע בעתיד. בראשון רואים מי ישלח. בשני רואים רק מה יישלח, וזה מתאים למייל רשמי."},
       {a:["The road is repaired.","הכביש מתוקן (מצב)."], b:["The road is being repaired.","הכביש בתיקון עכשיו."], w:"is repaired: התיקון נגמר, הכביש כבר תקין. is being repaired: הפועלים שם עכשיו, ויש פקק."},
       {a:["It can be done.","אפשר לעשות את זה."], b:["It must be done.","חייבים לעשות את זה."], w:"אחרי can, must ו־should המבנה זהה: be ואחריו הצורה השלישית. רק המילה הראשונה משתנה, והיא קובעת אם אפשר, חייבים או כדאי."}

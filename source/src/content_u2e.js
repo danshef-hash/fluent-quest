@@ -67,7 +67,7 @@ window.UNITS.push({
         "גם כאן, בהצעה: Do you want something to drink? (something, כי מצפים ל״כן״)."
       ]},
       {h:"any במשפט חיובי: ״כל … שהוא״", p:[
-        "You can call me any time (בכל שעה שתרצה). Take any seat (שב איפה שתרצה). Anyone can learn this (כל אחד יכול)."
+        "You can call me any time (בכל שעה שתרצה). Take any seat (שב איפה שתרצה). Anyone can learn this (כל אחד יכול).","בעברית זה ״כל״: בכל זמן, כל אחד, כל דבר. אבל every שונה מ־any: every day הוא כל הימים, אחד אחרי השני, ו־any day הוא יום אחד, לא משנה איזה. You can come any day: תבחר יום אחד שנוח לך."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית שלילה כפולה רגילה: ״אין לי שום זמן״, ״לא ראיתי אף אחד״. לכן יוצא I don't have no time ו־I didn't see nobody.",
@@ -84,7 +84,7 @@ window.UNITS.push({
       {h:"לא ראיתי כלום", e:"I didn't see anything.", n:"בעברית יש שתי שלילות (״לא״, ״כלום״). באנגלית רק אחת: didn't שולל, ו־anything משלים."}
     ],
     pairs: [
-      {a:["I have some questions.","יש לי כמה שאלות."], b:["Do you have any questions?","יש לכם שאלות?"], w:"אותו רעיון, ״כמה״. some כשאתה מספר, any כשאתה שואל."},
+      {a:["I have some questions.","יש לי כמה שאלות."], b:["Do you have any questions?","יש לכם שאלות?"], w:"אותו רעיון, ״כמה״ או ״כל מיני״. some באה כשאתה מספר שיש לך, ו־any באה כשאתה שואל אם יש. גם בשלילה באה any: I don't have any questions. בעברית לרוב לא אומרים שום מילה, ובאנגלית המשפט נשמע חסר בלעדיה."},
       {a:["There isn't any milk.","אין חלב."], b:["There's no milk.","אין בכלל חלב."], w:"אותה משמעות: any עם not, ו־no עם פועל חיובי. no נשמע קצת יותר חזק."},
       {a:["Would you like some tea?","תרצה תה? (הצעה)"], b:["Do you have any tea?","יש לך תה? (באמת לא יודע)"], w:"הצעה: some, כי אתה מקווה שיגידו כן. שאלה אמיתית, למשל בחנות: any, כי אתה לא יודע אם יש."},
       {a:["some water","קצת מים"], b:["some apples","כמה תפוחים"], w:"water לא סופרים, ולכן בלי s. apples סופרים, ולכן עם s. המילה some לא משתנה."},
@@ -146,7 +146,7 @@ window.UNITS.push({
     sections: [
       {h:"מה זה אומר", p:[
         "המילים האלה אומרות כמה: הרבה, מעט, יותר מדי, מספיק.",
-        "כדי לבחור את המילה הנכונה שואלים שאלה אחת: אפשר לספור את זה?"
+        "כדי לבחור את המילה הנכונה שואלים שאלה אחת: אפשר לספור את זה?","סופרים תפוחים, ימים ואנשים: many apples, a few days. לא סופרים מים, זמן וכסף: much water, a little time. המבחן: אפשר לומר ״אחד, שניים, שלושה״ לפני המילה? אז סופרים. שלושה ימים כן, שלושה מים לא."
       ]},
       {h:"סופרים או לא סופרים", p:[
         "many לדברים שסופרים, תמיד ברבים: many people (הרבה אנשים), many friends (הרבה חברים). גם a few: a few minutes (כמה דקות). בשאלה: How many chairs? (כמה כיסאות?)",
@@ -157,7 +157,7 @@ window.UNITS.push({
         "§How many + רבים + do you + פועל?",
         "§How much + דבר שלא סופרים + do you + פועל?",
         "§There are + a lot of + רבים",
-        "§There isn't + much + דבר שלא סופרים"
+        "§There isn't + much + דבר שלא סופרים","כמה שאלות ותשובות כאלה: How many kids do you have? (כמה ילדים יש לך?) How much time do we have? (כמה זמן יש לנו?) There are a lot of people here (יש פה הרבה אנשים). There isn't much milk (אין הרבה חלב). במשפט חיובי a lot of מתאים לשני הסוגים, ולכן הוא הבחירה הבטוחה."
       ]},
       {h:"a lot of בחיוב, much ו־many בשאלה ובשלילה", p:[
         "במשפט חיובי אומרים a lot of, לשני הסוגים: I have a lot of work. There are a lot of people. I have much work נשמע רשמי ומוזר בדיבור.",

@@ -73,10 +73,10 @@ window.UNITS.push({
       {h:"ירד גשם, ואנשים חיכו בחוץ", e:"It was raining, and people were waiting outside.", n:"שתי פעולות שנמשכו יחד. הן מציירות את הרקע, לפני שקורה משהו."}
     ],
     pairs: [
-      {a:["When I taught, the phone rang.","(נשמע כמו: לימדתי בגלל הטלפון)"], b:["I was teaching when the phone rang.","הייתי באמצע שיעור כשהטלפון צלצל."], w:"was teaching היא הפעולה הארוכה שנקטעה. rang הוא האירוע הקצר."},
+      {a:["When I taught, the phone rang.","(נשמע כמו: לימדתי בגלל הטלפון)"], b:["I was teaching when the phone rang.","הייתי באמצע שיעור כשהטלפון צלצל."], w:"was teaching היא הפעולה הארוכה, הרקע. rang הוא האירוע הקצר שנכנס באמצע ועצר אותה. When I taught נשמע כמו תקופה שלמה, ״בשנים שלימדתי״, ולכן לא ברור שהצלצול היה בדיוק באמצע השיעור."},
       {a:["I never spoke in public before that day.","(ברור, אבל לא מדויק)"], b:["I had never spoken in public before that day.","מעולם לא דיברתי מול קהל לפני אותו יום."], w:"הסיפור נמצא ביום אחד מסוים בעבר. had spoken מחזיר אותנו לזמן שלפני אותו יום, וכך ברור שמדובר בכל החיים עד אז."},
-      {a:["When I arrived, the meeting started.","כשהגעתי, הפגישה התחילה (אז)."], b:["When I arrived, the meeting had started.","כשהגעתי, הפגישה כבר התחילה."], w:"בראשון הפגישה התחילה ברגע שהגעתי. בשני היא התחילה עוד לפני."},
-      {a:["My grandfather made soup every Friday.","סבא שלי הכין מרק כל יום שישי."], b:["Every Friday, my grandfather would make soup.","כל יום שישי, סבא שלי היה מכין מרק."], w:"שניהם נכונים. would נשמע כמו זיכרון וכמו סיפור."}
+      {a:["When I arrived, the meeting started.","כשהגעתי, הפגישה התחילה (אז)."], b:["When I arrived, the meeting had started.","כשהגעתי, הפגישה כבר התחילה."], w:"בראשון הפגישה התחילה ברגע שהגעתי, אולי חיכו לי. בשני היא התחילה עוד לפני, ואיחרתי. had ואחריו הצורה השלישית לוקח צעד אחד אחורה בזמן, אל מה שכבר קרה לפני הרגע שבו הסיפור נמצא."},
+      {a:["My grandfather made soup every Friday.","סבא שלי הכין מרק כל יום שישי."], b:["Every Friday, my grandfather would make soup.","כל יום שישי, סבא שלי היה מכין מרק."], w:"שניהם נכונים, ושניהם מתארים הרגל שהיה. would כאן הוא לא דמיון אלא ״היה נוהג ל…״, והוא נותן למשפט צבע של זיכרון ושל סיפור. כדאי להתחיל בזמן (Every Friday), כדי שברור שמדובר בהרגל."}
     ],
     examples: [
       {e:"I was teaching a class when the phone rang.", h:"לימדתי שיעור כשהטלפון צלצל.", c:"learn"},
@@ -177,7 +177,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["I was born in Haifa, and then I studied, and then…","(פתיחה משעממת)"], b:["So there I was, standing in front of 300 people with no slides.","אז הנה אני, מול 300 איש בלי שקפים."], w:"הפתיחה הראשונה מתחילה מהלידה, ולוקח זמן עד שקורה משהו. השנייה מתחילה באמצע הרגע המותח, והקהל רוצה מיד לדעת מה קרה אחר כך."},
-      {a:["It turned out to me that it was a mistake.","(שגוי)"], b:["It turned out that it was a mistake.","התברר שזו הייתה טעות."], w:"It turned out that, בלי to me. או: It turned out to be a mistake."},
+      {a:["It turned out to me that it was a mistake.","(שגוי)"], b:["It turned out that it was a mistake.","התברר שזו הייתה טעות."], w:"״התברר לי ש…״ הוא פשוט It turned out that, בלי to me. הביטוי מספר מה התגלה בסוף, לכולם. אפשר גם בלי that, עם to be: It turned out to be a mistake (בסוף התברר שזו טעות)."},
       {a:["In the end of the day, it worked.","(שגוי)"], b:["In the end, it worked.","בסוף, זה עבד."], w:"In the end = בסוף. At the end of the day = בשורה התחתונה. לא מערבבים."},
       {a:["Then I understood.","ואז הבנתי."], b:["And that's when it hit me.","ובדיוק אז זה היכה בי."], w:"שני המשפטים אומרים ״ואז הבנתי״. השני מסמן לקהל שזה רגע התפנית של הסיפור: it hit me, כלומר ההבנה באה בבת אחת, כמו מכה."}
     ],

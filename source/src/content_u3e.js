@@ -78,9 +78,9 @@ window.UNITS.push({
       {h:"אני צריך שתעזור לי", e:"I need you to help me.", n:"אותו מבנה כמו want: need + you + to help. לא I need that you."}
     ],
     pairs: [
-      {a:["I want to call him.","אני רוצה להתקשר אליו (אני)."], b:["I want you to call him.","אני רוצה שאתה תתקשר אליו."], w:"יש מילה בין want ל־to? אז מישהו אחר עושה. אין? אז אתה עושה."},
-      {a:["She asked me to wait.","היא ביקשה ממני לחכות."], b:["She told me to wait.","היא אמרה לי לחכות (הוראה)."], w:"ask משאיר לי אפשרות לסרב. told אומר שנתנו לי הוראה."},
-      {a:["He told me to call.","הוא אמר לי להתקשר."], b:["He told me not to call.","הוא אמר לי לא להתקשר."], w:"מילה אחת, not, הופכת את המשמעות. היא באה לפני to: not to call."},
+      {a:["I want to call him.","אני רוצה להתקשר אליו (אני)."], b:["I want you to call him.","אני רוצה שאתה תתקשר אליו."], w:"בדוק אם יש מילה בין want ל־to. I want to call him: אין, ולכן אני אתקשר. I want you to call him: יש you, ולכן אתה תתקשר. בעברית אומרים ״אני רוצה שתתקשר״, אבל want that you שגוי."},
+      {a:["She asked me to wait.","היא ביקשה ממני לחכות."], b:["She told me to wait.","היא אמרה לי לחכות (הוראה)."], w:"ask היא בקשה, ואני יכול לסרב. tell היא הוראה: אמרו לי מה לעשות. המבנה זהה, מי ואחריו to ופועל, ורק הפועל הראשון משנה את היחסים. ״הבוס אמר לי לחכות״ הוא told, ולא said."},
+      {a:["He told me to call.","הוא אמר לי להתקשר."], b:["He told me not to call.","הוא אמר לי לא להתקשר."], w:"מילה אחת, not, הופכת את המשמעות: בראשון ביקשו ממני להתקשר, ובשני ביקשו שלא אתקשר. המקום שלה קבוע, מיד לפני to. He told me to not call נשמע בדיבור, אבל בכתיבה ובמבחנים הסדר הוא not to call."},
       {a:["Do you want me to help?","אתה רוצה שאעזור?"], b:["Would you like me to help?","תרצה שאעזור? (מנומס יותר)"], w:"שתיהן הצעה לעזור. Would you like מתאים לאורח, ללקוח או למנהל. Do you want מתאים לחברים."}
     ],
     examples: [
@@ -181,7 +181,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["My parents let me go.","ההורים שלי הרשו לי ללכת."], b:["My parents made me go.","ההורים שלי הכריחו אותי ללכת."], w:"let: רציתי, והם הרשו. made: לא רציתי, והם הכריחו. המשפט נראה אותו דבר, והסיפור הפוך."},
-      {a:["Let me help.","תן לי לעזור (אני)."], b:["Let's help.","בוא נעזור (ביחד)."], w:"Let me: אני עושה. Let's הוא קיצור של Let us: אנחנו עושים ביחד."},
+      {a:["Let me help.","תן לי לעזור (אני)."], b:["Let's help.","בוא נעזור (ביחד)."], w:"Let me: אני עושה, ומציע את עצמי. Let's הוא קיצור של Let us: אנחנו עושים ביחד, כמו ״בוא נ…״. בשני המקרים הפועל שאחריו בא בלי to. Let's to help היא טעות נפוצה של ישראלים."},
       {a:["They let us park here.","הם מרשים לנו לחנות פה."], b:["They allow us to park here.","מותר לנו לחנות פה (רשמי)."], w:"אותה משמעות, אבל allow נשמע רשמי, ואחריו חייב לבוא to. אחרי let אף פעם לא."},
       {a:["It makes me happy.","זה משמח אותי."], b:["It makes me laugh.","זה מצחיק אותי."], w:"אחרי make me יכול לבוא תיאור (happy) או פועל כמו במילון (laugh). לא makes me to laugh."}
     ],

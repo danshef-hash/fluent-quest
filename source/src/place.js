@@ -30,7 +30,7 @@ function vPlace(){if(!PL)placeNew();const st=PL.stage;
  ${acts(`<button class="btn wide" data-act="plstart">להתחיל</button>${P.place?'<button class="ghost wide" data-act="plres">התוצאה הקודמת</button>':''}`)}</section>`;
  if(st==='q'){const i=PL.block[PL.bi],x=PLB[i];const opts=PL.opts[i]||(PL.opts[i]=shuffle(x.o.slice()));const heb=/[֐-׿]/.test(x.s)&&!/___/.test(x.s);
   return `<section class="play1">${shead(Math.min(95,PL.ans.length*5))}<div class="askh"><h1 class="ask">${heb?'איך אומרים את זה?':'מה חסר?'}</h1></div>
-  <div class="sess"><div class="q ${heb?'':'ltr'}">${heb?esc(x.s):esc(x.s).replace('___','<span style="color:var(--sky)">_____</span>')}</div>
+  <div class="sess nowd"><div class="q ${heb?'':'ltr'}">${heb?esc(x.s):esc(x.s).replace('___','<span style="color:var(--sky)">_____</span>')}</div>
   <div class="opts">${opts.map(o=>`<button class="${/[֐-׿]/.test(o)?'':'ltr'}" data-act="plans" data-v="${esc(o)}">${esc(o)}</button>`).join('')}<button class="ghost" data-act="plans" data-v="">לא יודע</button></div></div></section>`}
  if(st==='cando')return `<section class="play1">${shead(96)}<h1>מה אתה מסוגל להגיד היום?</h1>${hostHTML('ענה בכנות, לפי שיחה אמיתית ולא לפי כתיבה.')}
   ${CANDO.map((c,i)=>`<div class="card"><p style="margin:0 0 8px"><b class="en">${c.lv}</b> · ${esc(c.h)}</p><div class="row">${[['כן',2],['חלקית',1],['עוד לא',0]].map(([l,v])=>`<button data-act="plcando" data-i="${i}" data-v="${v}" class="${PL.cando[i]===v?'btn':''}" aria-pressed="${PL.cando[i]===v}">${l}</button>`).join('')}</div></div>`).join('')}

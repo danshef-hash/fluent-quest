@@ -79,8 +79,8 @@ window.UNITS.push({
     pairs: [
       {a:["Everyone loves our app.","כולם אוהבים את האפליקציה שלנו. (הבטחה)"], b:["Most users seem to love our app.","נראה שרוב המשתמשים אוהבים את האפליקציה שלנו. (זהיר)"], w:"הראשון קל להפריך: מספיק משתמש אחד שלא אוהב. השני מדויק, ולכן אמין יותר."},
       {a:["Sales will grow.","המכירות יעלו."], b:["Sales are likely to grow.","סביר שהמכירות יעלו."], w:"will היא הבטחה. likely to היא תחזית זהירה, וזה מה שמשקיע מצפה לשמוע."},
-      {a:["Users leave after a week.","משתמשים עוזבים אחרי שבוע."], b:["Users tend to leave after a week.","משתמשים נוטים לעזוב אחרי שבוע."], w:"tend to אומר ״בדרך כלל, לא תמיד״. בלי זה, המשפט נשמע כמו חוק."},
-      {a:["The price is the problem.","המחיר הוא הבעיה."], b:["The data suggests that the price is the problem.","הנתונים מרמזים שהמחיר הוא הבעיה."], w:"השני אומר על מה הטענה נשענת: על הנתונים, ולא על תחושה."}
+      {a:["Users leave after a week.","משתמשים עוזבים אחרי שבוע."], b:["Users tend to leave after a week.","משתמשים נוטים לעזוב אחרי שבוע."], w:"tend to אומר ״נוטים ל…״: בדרך כלל, ולא תמיד. בלי זה המשפט נשמע כמו חוק בלי יוצא מן הכלל, ומספיקה דוגמה אחת הפוכה כדי להפריך אותו. אחרי tend to בא פועל בבסיס: tend to leave."},
+      {a:["The price is the problem.","המחיר הוא הבעיה."], b:["The data suggests that the price is the problem.","הנתונים מרמזים שהמחיר הוא הבעיה."], w:"הראשון קובע עובדה, והאחריות כולה עליך. השני אומר על מה הטענה נשענת: על הנתונים, ולא על תחושה. אם מישהו לא מסכים, הוא מתווכח עם הנתונים ולא איתך. suggests הוא ״מרמז ש…״."}
     ],
     examples: [
       {e:"It seems that users prefer short lessons.", h:"נראה שהמשתמשים מעדיפים שיעורים קצרים.", c:"learn"},
@@ -176,9 +176,9 @@ window.UNITS.push({
       {h:"זה לא בדיוק מה שחשבנו", e:"It's not quite what we had in mind.", n:"not quite הוא ״לא בדיוק״, ו־what we had in mind הוא ״מה שדמיינו״. דרך מנומסת לדחות עבודה של מישהו."}
     ],
     pairs: [
-      {a:["That's wrong.","זה לא נכון."], b:["That's not entirely accurate.","זה לא לגמרי מדויק."], w:"אותו מסר. השני מוריד את החום, והאדם השני מוכן לשמוע את התיקון."},
+      {a:["That's wrong.","זה לא נכון."], b:["That's not entirely accurate.","זה לא לגמרי מדויק."], w:"אותו מסר: יש כאן טעות. That's wrong נשמע כמו דלת שנטרקת. not entirely accurate פירושו ״לא לגמרי מדויק״: הוא מוריד את החום, והאדם השני מוכן לשמוע את התיקון במקום להתגונן."},
       {a:["You missed the deadline.","פספסת את הדדליין."], b:["The deadline was missed.","הדדליין לא נעמד."], w:"המשפט מדבר על הבעיה, לא על האדם. מתאים כשהמטרה היא פתרון, ולא אשמה."},
-      {a:["Your report is bad.","הדוח שלך גרוע."], b:["There may be some room for improvement in the report.","אולי יש מקום לשיפור בדוח."], w:"הראשון פוגע. השני ביקורת ברורה, ומזמין לעבוד על זה."},
+      {a:["Your report is bad.","הדוח שלך גרוע."], b:["There may be some room for improvement in the report.","אולי יש מקום לשיפור בדוח."], w:"הראשון שופט את כל הדוח, והכותב שומע ״אתה לא טוב״. השני מדבר על הדוח ולא על האדם, ואומר שיש מה לשפר. room for improvement הוא ״מקום לשיפור״. זו עדיין ביקורת ברורה, והיא מזמינה לעבוד על זה."},
       {a:["We should test it first.","צריך לבדוק את זה קודם."], b:["Shouldn't we test it first?","לא כדאי שנבדוק את זה קודם?"], w:"השאלה השלילית היא הצעה שקשה לסרב לה, אבל היא משאירה את ההחלטה אצל האדם השני."}
     ],
     examples: [

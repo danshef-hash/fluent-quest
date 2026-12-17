@@ -40,7 +40,7 @@ window.UNITS.push({
       {h:"איך בונים את זה", p:[
         "§must have + V3 (בטוח שכן, על העבר)",
         "§can't have / couldn't have + V3 (בטוח שלא, על העבר)",
-        "§must be / can't be + תיאור או ing (על עכשיו)"
+        "§must be / can't be + תיאור או ing (על עכשיו)","דוגמה לכל שורה: She must have left (היא בטח כבר הלכה). He can't have finished already (לא יכול להיות שהוא כבר סיים). You must be tired (אתה בטח עייף). They can't be serious (לא יכול להיות שהם רציניים). שים לב שבשתי השורות הראשונות יש have, והוא זה שמעביר את הניחוש לעבר."
       ]},
       {h:"ההפך: can't have", p:[
         "״בטוח שלא קרה״ הוא can't have או couldn't have: He can't have seen it. He was in London (לא ייתכן שהוא ראה את זה. הוא היה בלונדון).",
@@ -75,7 +75,7 @@ window.UNITS.push({
     pairs: [
       {a:["You must wear a helmet.","חובה לחבוש קסדה."], b:["You must be tired.","אתה בטח עייף."], w:"פעולה אחרי must (wear) היא בדרך כלל חובה. be ותיאור אחרי must (be tired) הם בדרך כלל ניחוש בטוח."},
       {a:["He must have forgotten.","הוא בטח שכח (כמעט בטוח)."], b:["He probably forgot.","הוא כנראה שכח."], w:"must have: יש לי סימן, ואני כמעט בטוח. probably: זה מה שאני חושב, אבל פחות בטוח."},
-      {a:["She must have seen it.","היא בטח ראתה את זה."], b:["She can't have seen it.","לא ייתכן שהיא ראתה את זה."], w:"הפכים: must have אומר ״בטוח שכן״, ו־can't have אומר ״בטוח שלא״."},
+      {a:["She must have seen it.","היא בטח ראתה את זה."], b:["She can't have seen it.","לא ייתכן שהיא ראתה את זה."], w:"אלה הפכים. must have אומר ״בטוח שכן״: יש סימן שהיא ראתה, למשל היא הגיבה. can't have אומר ״בטוח שלא״: משהו מראה שזה לא ייתכן. ההפך של must have הוא לא mustn't have אלא can't have."},
       {a:["It must be him.","זה בטח הוא (עכשיו)."], b:["It must have been him.","זה בטח היה הוא (אז)."], w:"must be מדבר על מי שדופק בדלת עכשיו. must have been מדבר על מי שדפק קודם."}
     ],
     examples: [
@@ -137,7 +137,7 @@ window.UNITS.push({
       {h:"איך בונים את זה", p:[
         "§might / may / could + have + V3 (אולי קרה)",
         "§might not / may not + have + V3 (אולי לא קרה)",
-        "§might / could + be + … (אולי עכשיו)"
+        "§might / could + be + … (אולי עכשיו)","דוגמה לכל שורה: He might have missed the bus (אולי הוא פספס את האוטובוס). She may not have seen it (אולי היא לא ראתה את זה). They could be in a meeting (אולי הם בפגישה עכשיו). שלוש המילים אומרות ״אולי״, ורק have אומר אם מדובר במה שכבר קרה."
       ]},
       {h:"might, may, could", p:[
         "might, may ו־could מתחלפים כמעט בחופשיות, וכולם ״אולי״. may רשמי קצת יותר, ו־might הוא הנפוץ בדיבור.",
@@ -174,7 +174,7 @@ window.UNITS.push({
       {h:"אולי זה היה דן", e:"It might have been Dan.", n:"״אולי זה היה״ הוא It might have been. been היא הצורה השלישית של be."}
     ],
     pairs: [
-      {a:["He must have forgotten.","הוא בטח שכח."], b:["He might have forgotten.","אולי הוא שכח."], w:"must: כמעט בטוח, יש סימן. might: חצי חצי, סתם אפשרות."},
+      {a:["He must have forgotten.","הוא בטח שכח."], b:["He might have forgotten.","אולי הוא שכח."], w:"must: אתה כמעט בטוח, כי יש סימן (הטלפון שלו נשאר על השולחן). might: חצי חצי, סתם אפשרות אחת מכמה. אחרי שניהם בא have והצורה השלישית, ולכן ההבדל היחיד הוא במידת הביטחון שלך."},
       {a:["He might not have seen it.","אולי הוא לא ראה את זה."], b:["He couldn't have seen it.","לא ייתכן שהוא ראה את זה."], w:"might not have: אולי לא ראה, אני לא יודע. couldn't have: אין מצב שראה, למשל כי הוא היה בטיסה."},
       {a:["Maybe she left early.","אולי היא יצאה מוקדם."], b:["She might have left early.","ייתכן שהיא יצאה מוקדם."], w:"אותה משמעות, שתי דרכים. maybe בא בתחילת המשפט ואחריו עבר פשוט. might have נכנס לתוך המשפט."},
       {a:["It could have been worse.","זה היה יכול להיות גרוע יותר (ולא היה)."], b:["It could be worse.","זה יכול להיות גרוע יותר (עכשיו)."], w:"could have been: על משהו שכבר נגמר. could be: על המצב עכשיו, כמו ״לא נורא, יש גרוע מזה״."}

@@ -96,14 +96,22 @@ const nextBtn='<div class="nextbar"><button class="btn wide" data-act="next">ה�
 const STEPH={idea:it=>ideaHTML(it),see:it=>seeHTML(it),card:it=>cardHTML(it),pair:it=>pairHTML2(it),bridge:it=>bridgeHTML(it),me:it=>meHTML(it),wag:it=>wagHTML(it),say:it=>sayHTML(it),chain:it=>chainHTML(it),tip:it=>tipHTML(it),vf:it=>vfHTML(it),match:it=>matchHTML(it),vm:it=>matchHTML(it),rep:it=>repHTML(it)};
 /* the English sentence that the answer is about */
 function fbEn(it){const s=it.src;if(it.type==='choose')return s.o[0]==='(בלי מילה)'?s.s.replace(/___ ?/,''):s.s.replace('___',s.o[0]);if(it.type==='trap')return s.o[0];if(it.type==='vh'||it.type==='ve')return s.w;if(it.type==='vs')return it.ex.e;if(it.type==='v3')return s.b+', '+s.p.replace(' / ',', ')+', '+s.pp;if(it.type==='real'||it.type==='time'||it.type==='word'||it.type==='chunk')return String(s.e).replace(/…/g,'');return s.e||''}
+/* why the right answer is right: what the breakdown of the sentence says about the word that was asked */
+function whyRight(it){const s=it.src,W=it.w||[],x=it.type==='gap'?W[it.k]:W.find(gramK),B=bd(s.e),L=x?words(x.w).map(lc).filter(y=>y!=='not'):[];const f=B.find(([k])=>{const K=words(k).map(lc);return L.some(y=>K.includes(y))})||B[0];return !f?'':f[1].toLowerCase().startsWith(f[0].toLowerCase())?f[1]:f[0]+': '+f[1]}
+/* two sentences side by side, with their Hebrew, and the difference. The explanations say "the first" and "the second" */
+const pqRow=(n,x)=>`<li><b>${n}</b> <bdi class="en" dir="ltr">${esc(x[0])}</bdi><br><span class="mut">${esc(x[1])}</span></li>`;
+function pqHTML(key){const k=key.split(':'),p=TM[k[1]].pairs[+k[2]];return `<ul class="bd pqs">${pqRow('הראשון:',p.a)}${pqRow('השני:',p.b)}</ul><p class="why1">${fmt(p.w)}</p>`}
+/* what was chosen and what was heard. The words are marked only when the two sentences are close */
+function hearDiff(a,b){const A=words(a).map(lc),B=words(b).map(lc),near=lcs(A,B).len>=Math.max(A.length,B.length)/2;return near?diffHTML(a,[b],true).replace('מה כתבת','מה בחרת').replace('שהיה חסר אצלך','ששמעת ולא היה בבחירה שלך'):`<p class="mut small">בחרת: <bdi dir="ltr">${esc(a)}</bdi></p>`}
 function fbHTML(it,ok,t){const s=it.src,en=fbEn(it),o={t,en};const why=it._why&&it._pick&&it._why[it._pick];
- if(['meaning','choose','trap'].includes(it.type)){o.short=ok?'':short1(s.y);o.full=`<p>${fmt(s.y)}</p>${bdHTML(en)}`}
- else if(it.type==='pick'){const c=s.c.split('…')[0].trim();o.short=ok?'':short1(s.y);o.full=pickFb(s)}
- else if(it.type==='gap'||it.type==='best'){o.he=it.type==='gap'?'':'';o.short=ok?'':why||'';o.full=`${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e)}${ok?'':`<h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}`}`}
- else if(it.type==='hear'){o.he=s.h;o.full=bdHTML(s.e)}
- else if(it.type==='pq'||it.type==='leg'){o.short=s.y;if(it.type==='leg')o.full=bdHTML(s.e)}
+ if(['meaning','choose','trap'].includes(it.type)){o.short=short1(s.y);o.full=`<p>${fmt(s.y)}</p>${bdHTML(en)}`}
+ else if(it.type==='pick'){const c=s.c.split('…')[0].trim();o.short=short1(s.y);o.full=pickFb(s)}
+ else if(it.type==='gap'||it.type==='best'){o.short=ok?whyRight(it):why||whyRight(it);o.full=`${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e)}${ok?'':`<h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}`}`}
+ else if(it.type==='hear'){o.he=s.h;o.full=(ok||!it._pick?'':hearDiff(it._pick,s.e))+bdHTML(s.e)}
+ else if(it.type==='pq')o.post=pqHTML(it.key);
+ else if(it.type==='leg'){o.short=s.y;o.full=bdHTML(s.e);o.open=true}
  else if(it.type==='vh'||it.type==='ve'){o.he=s.h;o.sum='בתוך משפט';if(it.ex)o.full=`<div class="row" style="flex-wrap:nowrap">${playBtn(it.ex.e)}<div class="ltr" style="flex:1">${enW(it.ex.e)}</div></div><p class="heb0">${esc(it.ex.h)}</p>`}
- else if(it.type==='vs'){o.he=it.ex.h;o.short=ok?'':s.w+' = '+s.h}
+ else if(it.type==='vs'){o.he=it.ex.h;o.short=s.w+' = '+s.h}
  else if(it.type==='v3'){const f=V3.families.find(x=>x.id===s.f)||{};o.full=`<p><b>${esc(f.t||'')}</b>: ${fmt(f.d||'')}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}<p class="mut small">הצורה השלישית באה אחרי have: I've ${esc(s.pp)}…</p>`}
  else{o.en='';o.post=fbX(it)}
  return sheet(ok,o)}

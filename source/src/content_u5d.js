@@ -75,8 +75,8 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["We did a decision.","(שגוי)"], b:["We made a decision.","קיבלנו החלטה."], w:"decision הולך עם make. do הולך עם פעילויות: do research, do homework."},
-      {a:["There was strong traffic.","(לא טבעי)"], b:["There was heavy traffic.","היו פקקים כבדים."], w:"traffic הולך עם heavy. strong הולך עם coffee ועם wind."},
-      {a:["The price is expensive.","(לא טבעי)"], b:["The price is high.","המחיר גבוה."], w:"מחיר הוא high או low. הדבר עצמו expensive: an expensive phone."},
+      {a:["There was strong traffic.","(לא טבעי)"], b:["There was heavy traffic.","היו פקקים כבדים."], w:"בעברית אומרים ״פקקים כבדים״ או ״עומס כבד״, ובאנגלית traffic הולך תמיד עם heavy. strong הולך עם coffee ועם wind. strong traffic מובן, אבל שום דובר אנגלית לא אומר כך. לכן לומדים את שתי המילים יחד."},
+      {a:["The price is expensive.","(לא טבעי)"], b:["The price is high.","המחיר גבוה."], w:"מחיר הוא מספר, ומספר הוא high או low. הדבר שקונים הוא expensive או cheap: an expensive phone. בעברית ״המחיר יקר״ נשמע רגיל, ולכן הטעות נפוצה. בדוק על מה אתה מדבר: על המחיר, או על הדבר."},
       {a:["I'm very sorry.","אני מצטער מאוד."], b:["I'm deeply sorry.","אני מצטער מעומק הלב."], w:"שניהם נכונים. deeply sorry חזק ורשמי יותר, למשל בהתנצלות מול לקוח."}
     ],
     examples: [
@@ -171,10 +171,10 @@ window.UNITS.push({
       {h:"זה עוד לא הוחלט", e:"It's still up in the air.", n:"״עוד באוויר״: שום דבר לא נחת עדיין. כמעט כמו בעברית, ורק מוסיפים up."}
     ],
     pairs: [
-      {a:["We agree on the plan.","אנחנו מסכימים על התוכנית."], b:["We're on the same page.","אנחנו מסונכרנים."], w:"שניהם נכונים. הניב נשמע טבעי ונינוח בפגישת צוות."},
+      {a:["We agree on the plan.","אנחנו מסכימים על התוכנית."], b:["We're on the same page.","אנחנו מסונכרנים."], w:"שניהם נכונים. on the same page, מילה במילה ״באותו עמוד״, אומר שכולם מבינים את המצב אותו דבר ומסכימים מה עושים. הניב נשמע טבעי ונינוח בפגישת צוות. במסמך רשמי עדיף הנוסח הראשון."},
       {a:["It's your decision now.","זו ההחלטה שלך עכשיו."], b:["The ball is in your court.","הכדור אצלך."], w:"המשפט הראשון רק קובע עובדה: ההחלטה שלך. הניב מוסיף משהו: אנחנו עשינו את החלק שלנו, ועכשיו מחכים למהלך שלך."},
       {a:["It's not on my head.","(תרגום מילולי, לא מובן)"], b:["It's not my responsibility.","זה לא באחריות שלי."], w:"ניב עברי לא עובר לאנגלית. מחליפים אותו במילים פשוטות, או בניב אנגלי מקביל."},
-      {a:["Let's finish for today.","בוא נסיים להיום."], b:["Let's call it a day.","בוא נסגור את היום."], w:"call it a day הוא הדרך הטבעית לסיים יום עבודה או ישיבה ארוכה."}
+      {a:["Let's finish for today.","בוא נסיים להיום."], b:["Let's call it a day.","בוא נסגור את היום."], w:"call it a day, מילה במילה ״לקרוא לזה יום״, הוא הדרך הטבעית לסיים יום עבודה או ישיבה ארוכה: מספיק להיום. finish for today מובן, ונשמע כמו תרגום. אפשר גם בעבר: We called it a day at six."}
     ],
     examples: [
       {e:"Let's make sure we're on the same page.", h:"בוא נוודא שאנחנו מסונכרנים.", c:"work"},

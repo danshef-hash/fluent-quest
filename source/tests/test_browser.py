@@ -625,6 +625,7 @@ def main():
         w = pg.locator(".sheet .wd")
         w.first.click()
         check(pg.locator(".wpop").count() == 1, "a tapped word does not show its Hebrew")
+        check(len(pg.inner_text(".sheet .why1")) > 20, "no reason after a right answer")
         pg.click("[data-act=next]")
         guided(pg, right=True, stop_at=2)
         at = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).res.i")
@@ -976,6 +977,45 @@ def main():
                 pg.click("[data-act=novoice]")
                 check(pg.locator(".vtip li").count() == 3, "the voice check gives no advice")
             c6.close()
+        # every English word outside a button can be tapped, on every kind of page, and the drawing around it does not change
+        c8 = b.new_context(viewport={"width": 360, "height": 740}, service_workers="block", has_touch=True, is_mobile=True)
+        c8.add_init_script(AUTO)
+        pg = c8.new_page()
+        pg.goto(url2)
+        pg.wait_for_timeout(500)
+        PLAIN = """() => { const o = new Set(), w = document.createTreeWalker(document.querySelector('#view'), NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode; if (n.parentElement.closest('button,a,summary,.wd,.nowd,svg,input,textarea,select,style,script')) continue; (n.data.match(/[A-Za-z][A-Za-z'’-]*(?![0-9])/g) || []).forEach(x => o.add(x)) } return [...o] }"""
+        for h in ("tool-be1", "tool-thr", "tool-phr", "tool-reb", "words", "forms", "glossary", "compass", "listen-2", "sound-th", "story", "unit-u3"):
+            pg.evaluate("h => { location.hash = h }", "#" + h)
+            pg.wait_for_timeout(250)
+            left = pg.evaluate(PLAIN)
+            check(not left, f"#{h}: words that cannot be tapped: {left[:8]}")
+            check(pg.evaluate("[...document.querySelectorAll('.car b')].every(b => b.scrollWidth <= b.clientWidth + 1)"), f"#{h}: a word is wider than its wagon")
+        pg.evaluate("location.hash = '#tool-phr'")
+        pg.wait_for_timeout(250)
+        pg.evaluate("document.querySelectorAll('details').forEach(d => { d.open = true })")
+        pg.evaluate("[...document.querySelectorAll('#view .ltr, #view .en')].find(x => /put it off/.test(x.textContent)).querySelectorAll('.wd').forEach(x => { if (x.textContent === 'off') x.click() })")
+        check("put off" in pg.inner_text(".wpop") and "לדחות" in pg.inner_text(".wpop"), "a phrase does not show its own meaning: " + pg.inner_text(".wpop"))
+        # inside an answer: a long press shows the word and does not answer, a tap answers
+        pg.evaluate("location.hash = '#practice'")
+        pg.wait_for_timeout(200)
+        pg.evaluate("document.querySelector('[data-act=ptab][data-k=ear]').click()")
+        pg.wait_for_timeout(100)
+        pg.evaluate("document.querySelector('[data-act=start][data-mode=hear]')?.click()")
+        pg.wait_for_timeout(300)
+        if pg.locator(".bigplay").count():
+            at = pg.evaluate("(() => { const n = document.createTreeWalker(document.querySelector('#opts button'), NodeFilter.SHOW_TEXT).nextNode(), r = document.createRange(); r.setStart(n, 0); r.setEnd(n, 1); const q = r.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2 } })()")
+            cdp = c8.new_cdp_session(pg)
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [at]})
+            pg.wait_for_timeout(750)
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+            pg.wait_for_timeout(150)
+            check(pg.locator(".wpop").count() == 1 and pg.locator("#opts button:disabled").count() == 0, "a long press inside an answer does not show the word, or it answers")
+            pg.touchscreen.tap(at["x"], at["y"])
+            pg.wait_for_timeout(300)
+            check(pg.locator("#opts button:disabled").count() > 0, "a tap does not answer after a long press")
+        else:
+            check(False, "no listening question for the long press")
+        c8.close()
         # a phone like Chrome on Android: a sentence that comes less than 0.45 seconds after a stop is lost without a word, every
         # voice says that it is local, and the Australian one is listed but not installed
         PHONE = """(() => { const V = ['en_AU', 'en_US'].map(l => ({ name: l, lang: l, localService: true })), log = window.__heard = []; let q = [], cur = null, cut = -1e9;

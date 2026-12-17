@@ -376,8 +376,8 @@ mark{background:var(--amber);color:var(--onamber);border-radius:5px;padding:0 4p
 @keyframes popc{40%{transform:scale(1.5)}}
 .heb0{font-size:18px;color:var(--mut);margin:0 0 8px}
 .blank{display:inline-block;min-width:74px;border-bottom:3px solid var(--sky);line-height:1;margin:0 3px}
-.wd{border-bottom:2px dotted var(--staroff);cursor:pointer}.wd:active{background:var(--pick)}
-.wpop{position:fixed;z-index:40;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 14px;max-width:calc(100vw - 16px);font-size:16px;line-height:1.35;box-shadow:0 6px 20px var(--shade);animation:celin .15s}.wpop b{display:block;font-size:15px;opacity:.75}
+w-s{min-width:auto}.wd{text-decoration:underline dotted;text-decoration-color:var(--wdl,var(--staroff));text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-skip-ink:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.wd:active{background:var(--pick)}
+.wpop{position:fixed;z-index:40;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 14px;max-width:calc(100vw - 16px);font-size:16px;line-height:1.35;box-shadow:0 6px 20px var(--shade);animation:celin .15s}.wpop b{display:block;font-size:15px;opacity:.75}.wpop i{font-style:normal;font-weight:400}.wph{padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}.wph span{font-weight:700}button,summary,a{-webkit-touch-callout:none}.tipw{margin-top:16px}.tipw p{font-size:17px;line-height:1.6;margin:0 0 10px}.pqs b{font-weight:700}.pqs .en{font-weight:500}
 .orow{grid-template-columns:repeat(3,minmax(0,1fr))}.orow button,.orow button.ltr{text-align:center;padding:12px 2px;font-size:18px;font-weight:700}.osm button,.osm button.ltr{font-size:16px}
 .link{display:block;margin:16px auto 0;min-height:44px;border:0;background:transparent;color:var(--mut);text-decoration:underline;text-underline-offset:4px;font-size:15px;padding:6px 12px}
 .acts{position:fixed;left:0;right:0;bottom:0;z-index:6;max-width:760px;margin:0 auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 18px)}

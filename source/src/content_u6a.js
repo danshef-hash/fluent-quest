@@ -75,10 +75,10 @@ window.UNITS.push({
       {h:"כמה מאיתנו ישבו בישיבה מיותרת?", e:"How many of us have sat in a pointless meeting?", n:"שאלה שלא מחכים לתשובה עליה. have sat, כי שואלים על ניסיון בחיים. pointless הוא ״מיותר, בלי טעם״."}
     ],
     pairs: [
-      {a:["Our product improves learning.","המוצר שלנו משפר למידה. (מידע)"], b:["Imagine a classroom where every child learns at their own pace.","דמיינו כיתה שבה כל ילד לומד בקצב שלו. (תמונה)"], w:"השני גורם לקהל לראות משהו בראש, ולכן הוא זוכר אותו."},
+      {a:["Our product improves learning.","המוצר שלנו משפר למידה. (מידע)"], b:["Imagine a classroom where every child learns at their own pace.","דמיינו כיתה שבה כל ילד לומד בקצב שלו. (תמונה)"], w:"הראשון הוא טענה, והקהל שוכח טענות. השני פותח ב־Imagine, ״דמיינו״, וכל אחד רואה כיתה בראש שלו. מי שראה תמונה זוכר אותה גם אחרי ההרצאה. אחרי Imagine אפשר לבוא מיד עם דבר: Imagine a classroom."},
       {a:["Technology is not the main thing.","הטכנולוגיה היא לא העיקר."], b:["It's not about technology, it's about people.","זה לא עניין של טכנולוגיה, אלא של אנשים."], w:"שני המשפטים אומרים דבר דומה. השני חזק יותר, כי המילה החשובה (people) מגיעה בסוף, והסוף הוא מה שהקהל זוכר."},
       {a:["It's time that we will act.","(שגוי)"], b:["It's time to act.","הגיע הזמן לפעול."], w:"אחרי It's time בא to ואחריו הפועל כמו במילון: It's time to act. העברית אומרת ״הגיע הזמן שנפעל״, ולכן נוטים להוסיף that ו־will, אבל שניהם מיותרים כאן."},
-      {a:["Imagine that you are in a class where…","דמיינו שאתם בכיתה שבה… (נכון, אבל חלש)"], b:["Imagine a class where…","דמיינו כיתה שבה… (חזק)"], w:"Imagine + שם ותיאור קצר וחד יותר, ונשמע כמו נואם."}
+      {a:["Imagine that you are in a class where…","דמיינו שאתם בכיתה שבה… (נכון, אבל חלש)"], b:["Imagine a class where…","דמיינו כיתה שבה… (חזק)"], w:"שניהם נכונים. הראשון ארוך, כמו תרגום של ״תדמיינו שאתם בכיתה״. אחרי Imagine אפשר לדלג על that you are ולומר מיד את הדבר: Imagine a class. זה קצר וחד יותר, וכך מדברים על במה."}
     ],
     examples: [
       {e:"Imagine a classroom where every child feels seen.", h:"דמיינו כיתה שבה כל ילד מרגיש שרואים אותו.", c:"learn"},
@@ -174,10 +174,10 @@ window.UNITS.push({
       {h:"למעשה, חלק משתמשים בזה כל יום", e:"In fact, some use it every day.", n:"In fact לא מתקן את מה שאמרת, אלא מוסיף משהו חזק יותר."}
     ],
     pairs: [
-      {a:["One from five students feels lonely.","(שגוי)"], b:["One in five students feels lonely.","אחד מכל חמישה תלמידים מרגיש בודד."], w:"באנגלית: one in five או one out of five, לא from."},
-      {a:["Researches show that it works.","(שגוי)"], b:["Research shows that it works.","מחקרים מראים שזה עובד."], w:"research לא סופרים, ולכן בלי s, והפועל ביחיד: shows."},
+      {a:["One from five students feels lonely.","(שגוי)"], b:["One in five students feels lonely.","אחד מכל חמישה תלמידים מרגיש בודד."], w:"״אחד מחמישה״ הוא one in five, או one out of five. from היא ״מ…״ של מקום (from Israel), ולא של חלק מתוך קבוצה. שים לב גם לפועל: one הוא אחד, ולכן feels עם s, גם אם students ברבים."},
+      {a:["Researches show that it works.","(שגוי)"], b:["Research shows that it works.","מחקרים מראים שזה עובד."], w:"research היא מילה שלא סופרים, כמו information ו־advice. לכן אין לה s, והפועל שאחריה ביחיד: Research shows. אם אתה רוצה לספור מחקרים, אומרים studies: Three studies show that it works."},
       {a:["We save 400 hours a year.","אנחנו חוסכים 400 שעות בשנה. (מופשט)"], b:["We save 400 hours a year. That's ten full work weeks.","אנחנו חוסכים 400 שעות בשנה. זה עשרה שבועות עבודה מלאים."], w:"קשה לדעת אם 400 שעות זה הרבה או מעט. המשפט הנוסף, ״זה עשרה שבועות עבודה״, הופך את המספר לדבר שכל אחד יכול לדמיין."},
-      {a:["Many people use it.","הרבה אנשים משתמשים בזה."], b:["Take Dana, for example. She uses it every morning.","קחו את דנה, למשל. היא משתמשת בזה כל בוקר."], w:"דוגמה של אדם אחד, עם שם, משכנעת יותר מ״הרבה אנשים״."}
+      {a:["Many people use it.","הרבה אנשים משתמשים בזה."], b:["Take Dana, for example. She uses it every morning.","קחו את דנה, למשל. היא משתמשת בזה כל בוקר."], w:"״הרבה אנשים״ היא קבוצה בלי פנים, וקשה לדמיין אותה. אדם אחד עם שם ועם הרגל (היא משתמשת בזה כל בוקר) נשאר בזיכרון. Take Dana, for example פירושו ״קחו לדוגמה את דנה״, וכך עוברים ממספרים לסיפור."}
     ],
     examples: [
       {e:"According to a recent study, one in five students feels lonely.", h:"לפי מחקר שנעשה לאחרונה, אחד מכל חמישה תלמידים מרגיש בודד.", c:"learn"},

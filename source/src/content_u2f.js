@@ -34,7 +34,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "חובה: משהו שאין ברירה אלא לעשות. I have to work on Sunday (אני חייב לעבוד ביום ראשון). You must wear a seatbelt (חובה לחגור)."
+        "חובה: משהו שאין ברירה אלא לעשות. I have to work on Sunday (אני חייב לעבוד ביום ראשון). You must wear a seatbelt (חובה לחגור).","בעברית ״חייב״ ו״צריך״ מתחלפים בחופשיות. באנגלית have to הוא הצורה הרגילה בשיחה, לכל חובה שבאה מבחוץ: עבודה, חוק, שעה. must חזק ורשמי יותר, ותמצא אותו בשלטים ובהוראות. כשאתה בספק, have to כמעט תמיד מתאים."
       ]},
       {h:"איך בונים את זה", p:[
         "§I / you / we / they + have to + פועל בבסיס",
@@ -165,10 +165,10 @@ window.UNITS.push({
       ]},
       {h:"should, have to, must", p:[
         "should: עצה. אפשר לא לעשות: You should wear a jacket (כדאי, קר).",
-        "have to ו־must: חובה, אין ברירה: You must wear a helmet (חובה)."
+        "have to ו־must: חובה, אין ברירה: You must wear a helmet (חובה).","כדי לבחור, שאל מה קורה אם לא עושים. לא קורה כלום, רק פחות טוב? should. יש עונש, סכנה או בעיה אמיתית? have to או must. מורה אומר You should practice (כדאי לך לתרגל), ושוטר אומר You must stop (אתה חייב לעצור)."
       ]},
       {h:"הצצה קדימה: should have", p:[
-        "You should have called = היית צריך להתקשר (ולא התקשרת). זה ביקורת או חרטה על העבר, ותלמד אותו לעומק בעולם 4."
+        "You should have called = היית צריך להתקשר (ולא התקשרת). זה ביקורת או חרטה על העבר, ותלמד אותו לעומק בעולם 4.","בינתיים מספיק לזהות: אם שמעת should have ואחריו פועל, מדברים על משהו שכבר קרה ואי אפשר לשנות. I should have slept more (הייתי צריך לישון יותר). בדיבור זה נשמע כמעט כמו ״שוּדֶב״, מילה אחת."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "״כדאי לך לנוח״ בעברית עם ל׳, ולכן יוצא You should to rest. אחרי should אין to: You should rest.",
@@ -188,7 +188,7 @@ window.UNITS.push({
       {a:["You should wear a jacket.","כדאי לך ללבוש מעיל."], b:["You must wear a helmet.","חובה לחבוש קסדה."], w:"should היא המלצה, והשומע מחליט. must היא חובה, למשל בחוק, ואין מה להחליט."},
       {a:["You should leave now.","כדאי לך לצאת עכשיו."], b:["You'd better leave now.","כדאי לך לצאת עכשיו, אחרת תפספס."], w:"should: לדעתי זה רעיון טוב. had better: אם לא תעשה את זה, משהו רע יקרה. אל תגיד אותו לבוס, כי זה נשמע כמעט כמו איום."},
       {a:["I don't think you should go.","אני לא חושב שכדאי לך ללכת."], b:["I think you shouldn't go.","אני חושב שלא כדאי לך ללכת."], w:"שתיהן מובנות. באנגלית מעדיפים לומר קודם I don't think, וכך הביקורת נשמעת רכה יותר."},
-      {a:["Should I call him?","כדאי שאתקשר אליו?"], b:["Do I have to call him?","אני חייב להתקשר אליו?"], w:"Should I שואל מה דעתך. Do I have to שואל אם יש לי ברירה."}
+      {a:["Should I call him?","כדאי שאתקשר אליו?"], b:["Do I have to call him?","אני חייב להתקשר אליו?"], w:"Should I שואל מה דעתך: האם זה רעיון טוב להתקשר? התשובה היא עצה. Do I have to שואל אם יש לי ברירה: האם אני חייב? התשובה היא כן או לא, והיא תלויה בכלל או בבוס, ולא בדעה."}
     ],
     examples: [
       {e:"You should see a doctor.", h:"כדאי לך ללכת לרופא.", c:"feel"},

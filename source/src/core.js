@@ -11,7 +11,7 @@ const worldOf=n=>(window.WORLDS||[]).find(w=>w.n===n)||{n,t:'',lv:''};
 const $=s=>document.querySelector(s);
 const view=$('#view');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LAT=/[A-Za-z][A-Za-z0-9'’\-+=\/,.?!… ]*[A-Za-z0-9'’?!…]|[A-Za-z]/g;
+const LAT=/[A-Za-z][A-Za-zÀ-ÖØ-öø-ÿ0-9'’\-+=\/,.?!… ]*[A-Za-zÀ-ÖØ-öø-ÿ0-9'’?!…]|[A-Za-z]/g;
 /* Hebrew text with English inside: every English run becomes a left-to-right island. A run of a few English sentences
    stays one island (a list of examples reads best that way), but it is cut where a period really closes a Hebrew
    sentence: the next word starts small ("התשובה: went. yesterday הוא…"), the run starts right after a Hebrew word or

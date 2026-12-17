@@ -83,7 +83,7 @@ window.UNITS.push({
       {a:["I used to live in Haifa.","פעם גרתי בחיפה (היום לא)."], b:["I lived in Haifa for five years.","גרתי בחיפה חמש שנים."], w:"used to לא מקבל מספר או תאריך. ברגע שאומרים כמה זמן (for five years), עוברים לעבר פשוט: I lived."},
       {a:["I used to smoke.","פעם עישנתי."], b:["I usually smoke after lunch.","אני בדרך כלל מעשן אחרי הצהריים (היום)."], w:"used to עובד רק על העבר. על הרגל של היום אומרים usually, ולא I use to."},
       {a:["Did you use to play?","פעם שיחקת?"], b:["Did you play yesterday?","שיחקת אתמול?"], w:"Did you use to שואל על הרגל שהיה פעם. Did you play yesterday שואל על פעם אחת."},
-      {a:["I didn't use to like it.","פעם לא אהבתי את זה (היום כן)."], b:["I don't like it anymore.","אני כבר לא אוהב את זה."], w:"ההפך זה מזה: בראשון פעם לא והיום כן. בשני פעם כן והיום לא."}
+      {a:["I didn't use to like it.","פעם לא אהבתי את זה (היום כן)."], b:["I don't like it anymore.","אני כבר לא אוהב את זה."], w:"ההפך זה מזה. I didn't use to like it: פעם לא אהבתי, והיום כן. I don't like it anymore: פעם אהבתי, והיום כבר לא. שים לב שאחרי didn't כותבים use בלי d, כי did כבר אומר שזה עבר."}
     ],
     examples: [
       {e:"I used to live in Haifa.", h:"פעם גרתי בחיפה.", c:"home"},

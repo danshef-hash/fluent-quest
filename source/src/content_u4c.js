@@ -138,7 +138,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "מוסרים שאלה ששאלו: ״Are you free?״ ← She asked if I was free. ״Where do you live?״ ← He asked where I lived."
+        "מוסרים שאלה ששאלו: ״Are you free?״ ← She asked if I was free. ״Where do you live?״ ← He asked where I lived.","בעברית עושים את זה בלי לחשוב: ״היא שאלה אם אני פנוי״. באנגלית משתנים שני דברים: שאלה של כן או לא מקבלת if, והזמן זז צעד אחד אחורה (are הופך ל־was). סימן השאלה נעלם, כי עכשיו זה סיפור ולא שאלה."
       ]},
       {h:"איך בונים את זה", p:[
         "§asked + if / whether + משפט (שאלת כן או לא)",
@@ -157,7 +157,7 @@ window.UNITS.push({
       ]},
       {h:"בקשות והוראות", p:[
         "״Please wait.״ ← She asked me to wait.",
-        "״Don't touch it.״ ← He told me not to touch it."
+        "״Don't touch it.״ ← He told me not to touch it.","בעברית אומרים ״היא ביקשה שאחכה״, עם ״ש״. באנגלית אין כאן that: אומרים ממי ביקשו (me), ואחריו to ופועל בבסיס. בשלילה not בא לפני to. ask היא בקשה, ו־tell היא הוראה."
       ]},
       {h:"שאלות עקיפות: מנומס בהווה", p:[
         "אותו סדר מתאים לשאלה מנומסת, שעוטפים במשפט אחר: Do you know where the station is? (אתה יודע איפה התחנה?) Could you tell me what time it starts? (תוכל לומר לי באיזו שעה זה מתחיל?) I wonder if she's coming (מעניין אם היא באה).",
@@ -165,7 +165,7 @@ window.UNITS.push({
       ]},
       {h:"הזמן זז אחורה", p:[
         "״Can you help?״ ← He asked if I could help.",
-        "״Did you finish?״ ← She asked if I had finished."
+        "״Did you finish?״ ← She asked if I had finished.","הצעד אחורה תמיד אותו דבר: can הופך ל־could, will ל־would, do ל־did, ו־did ל־had ואחריו הצורה השלישית. אם הדבר עדיין נכון היום, מותר גם להשאיר את ההווה: He asked where I live."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית הסדר לא משתנה: ״איפה אתה גר?״ ו״הוא שאל איפה אני גר״. לכן אנחנו לא רגילים לשים לב שמשהו צריך להשתנות.",
@@ -183,7 +183,7 @@ window.UNITS.push({
     pairs: [
       {a:["Where does he live?","איפה הוא גר? (שאלה ישירה)"], b:["Do you know where he lives?","אתה יודע איפה הוא גר? (עקיפה)"], w:"הישירה מהירה ומתאימה לחברים. העקיפה מנומסת, ומתאימה לזרים ברחוב. בעקיפה does נעלם ו־lives מקבל בחזרה את ה־s."},
       {a:["She asked if I was free.","היא שאלה אם אני פנוי."], b:["She asked me to be free.","היא ביקשה שאהיה פנוי."], w:"asked if: היא רצתה תשובה. asked me to: היא רצתה שאעשה משהו. בעברית ״שאלה״ ו״ביקשה״ הן שתי מילים, ובאנגלית אחת."},
-      {a:["\"What time is it?\"","״מה השעה?״"], b:["He asked what time it was.","הוא שאל מה השעה."], w:"is it הופך ל־it was: גם הסדר חוזר לרגיל, וגם הזמן זז אחורה."},
+      {a:["\"What time is it?\"","״מה השעה?״"], b:["He asked what time it was.","הוא שאל מה השעה."], w:"כשמוסרים שאלה קורים שני דברים. הסדר חוזר לרגיל: is it הופך ל־it was, בלי קפיצה. והזמן זז צעד אחד אחורה: is הופך ל־was. בסוף באה נקודה ולא סימן שאלה, כי אתה כבר מספר, ולא שואל."},
       {a:["He told me to wait.","הוא אמר לי לחכות."], b:["He told me not to wait.","הוא אמר לי לא לחכות."], w:"פקודה שמספרים עליה היא to ופועל. כדי לשלול מוסיפים not לפני to, ולא don't."}
     ],
     examples: [

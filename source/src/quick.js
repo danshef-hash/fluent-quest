@@ -35,19 +35,59 @@ function vocEx(w){if(VEX[w]!==undefined)return VEX[w];const x=VOC[w];if(!x)retur
  const hit=(e,h)=>{const m=e.match(re);return m?{e,h,f:m[2],at:m.index+m[1].length}:null};const own=(window.VOCAB_EX||{})[w];if(own){const r=hit(own[0],own[1]);if(r)return VEX[w]=r}
  const look=ts=>{let b=null;ts.forEach(t=>t.examples.forEach(e=>{if(e.x||words(e.e).length<3)return;const r=hit(e.e,e.h);if(r&&(!b||r.e.length<b.e.length))b=r}));return b};
  return VEX[w]=look(UM[x.u].tools)||look(T)}
-/* small words, so that (almost) every word in a sentence can be tapped */
-const MINI="a=אחד, לא מסוים|an=אחד, לא מסוים|the=ה (הידיעה)|to=ל, אל|in=ב, בתוך|on=על, ב|at=ב, אצל|of=של|for=בשביל, למשך|from=מ, מאז|with=עם|without=בלי|by=על ידי, עד|about=על, בערך|into=לתוך|up=למעלה|down=למטה|out=החוצה|off=מ, כבוי|over=מעל, נגמר|before=לפני|after=אחרי|until=עד|than=מ (בהשוואה)|as=כמו, בתור|like=כמו, לאהוב|and=ו, וגם|or=או|but=אבל|if=אם|so=אז, לכן, כל כך|when=מתי, כש|while=בזמן ש|that=ש, ההוא|this=זה, הזה|these=אלה|those=ההם|who=מי, ש|what=מה|where=איפה|why=למה|how=איך|which=איזה, ש|my=שלי|your=שלך|his=שלו|her=שלה, אותה|our=שלנו|their=שלהם|its=שלו (של דבר)|me=אותי, לי|him=אותו, לו|us=אותנו, לנו|them=אותם, להם|it=זה|not=לא|no=לא, אין|yes=כן|very=מאוד|too=גם, יותר מדי|also=גם|just=רק, הרגע|only=רק|really=באמת, מאוד|here=פה, כאן|there=שם|today=היום|all=כל|both=שניהם|some=קצת, כמה|any=איזשהו, שום|much=הרבה (שלא סופרים)|many=הרבה (שסופרים)|more=יותר|most=הכי, רוב|less=פחות|few=מעט|little=קטן, מעט|other=אחר|another=עוד אחד, אחר|same=אותו דבר|first=ראשון|last=אחרון, שעבר|next=הבא|am=(אני) הוא, מחבר אותי לתיאור|is=הוא, היא, זה (מחבר לתיאור)|are=הם, אתה (מחבר לתיאור)|was=היה, הייתה|were=היו, היית|be=להיות|been=היה (צורה שלישית)|do=קרון עזר לשאלה, לעשות|does=קרון עזר לשאלה|did=קרון עזר לעבר, עשה|have=יש ל, קרון עזר|has=יש לו, קרון עזר|had=היה ל, קרון עזר|will=סימן לעתיד|would=היה (דמיון), בנימוס|can=יכול, יודע ל|could=יכול היה, תוכל|should=כדאי, צריך|must=חייב, בטח|might=אולי|may=אולי, מותר|i'm=אני|you're=אתה, אתם|he's=הוא|she's=היא|it's=זה|we're=אנחנו|they're=הם|i've=אני (have)|you've=אתה (have)|we've=אנחנו (have)|they've=הם (have)|i'll=אני (בעתיד)|you'll=אתה (בעתיד)|he'll=הוא (בעתיד)|she'll=היא (בעתיד)|we'll=אנחנו (בעתיד)|they'll=הם (בעתיד)|it'll=זה (בעתיד)|i'd=אני (would או had)|you'd=אתה (would או had)|don't=לא (בהווה)|doesn't=לא (הוא, היא)|didn't=לא (בעבר)|isn't=לא (הוא, היא, זה)|aren't=לא (הם, אתה)|wasn't=לא היה|weren't=לא היו|can't=לא יכול|couldn't=לא יכול היה|won't=לא (בעתיד)|wouldn't=לא היה (דמיון)|shouldn't=לא כדאי|haven't=לא (עם have)|hasn't=לא (עם has)|that's=זה|there's=יש|what's=מה (is)|let's=בוא, בואו|everyone=כולם|everything=הכול|someone=מישהו|anything=משהו, כלום|thing=דבר|way=דרך|lot=הרבה|day=יום|week=שבוע|month=חודש|year=שנה|night=לילה|home=הביתה, בית|two=שתיים, שני|three=שלוש|four=ארבע|five=חמש|ten=עשר|please=בבקשה|thanks=תודה|sorry=סליחה|hi=היי|hello=שלום|okay=בסדר|around=מסביב, בערך|back=בחזרה, גב|again=שוב|together=ביחד|already=כבר|english=אנגלית|hebrew=עברית|israel=ישראל|phone=טלפון|office=משרד|city=עיר|country=מדינה, ארץ|student=סטודנט, תלמיד|manager=מנהל|mother=אמא|father=אבא|sister=אחות|son=בן|daughter=בת|wife=אישה (בת זוג)|husband=בעל|parents=הורים|lunch=ארוחת צהריים|tea=תה|food=אוכל|restaurant=מסעדה|store=חנות|computer=מחשב|app=אפליקציה|monday=יום שני|friday=יום שישי|saturday=שבת|sunday=יום ראשון|maybe=אולי|because=כי|right=נכון, ימין|long=ארוך|short=קצר|old=ישן, זקן|young=צעיר|great=נהדר|nice=נחמד|bad=רע|best=הכי טוב|full=מלא|happy=שמח|sad=עצוב|sick=חולה|beautiful=יפה|interesting=מעניין|different=שונה|real=אמיתי|every=כל|each=כל אחד";
-let DXM=null;
-function DX(){if(DXM)return DXM;DXM={};const put=(f,b,h)=>{f=f.toLowerCase();if(!DXM[f])DXM[f]=[b,h]};
- MINI.split('|').forEach(x=>{const i=x.indexOf('=');put(x.slice(0,i),x.slice(0,i),x.slice(i+1))});
- window.WORDS.forEach(w=>{put(w.e,w.e,w.h);if(w.g==='פעלים')wForms(w.e).forEach(f=>put(f,w.e,w.h))});
- Object.keys(VOC).filter(w=>!w.includes(' ')).forEach(w=>wForms(w).forEach(f=>put(f,w,VOC[w].h)));
- V3.verbs.forEach(v=>wForms(v.b).concat(ing(v.b)).forEach(f=>put(f,v.b,v.h)));return DXM}
-const wKey=t=>t.toLowerCase().replace(/’/g,"'").replace(/^[^a-z']+|[^a-z']+$/g,'');
-/* an English sentence whose words can be tapped */
-function enW(s){const D=DX();return String(s).split(/(\s+)/).map(t=>/^\s*$/.test(t)?t:D[wKey(t)]?`<span class="wd" data-act="wd" data-w="${esc(wKey(t))}">${esc(t)}</span>`:esc(t)).join('')}
-function wordPop(el){document.querySelectorAll('.wpop').forEach(x=>x.remove());const x=DX()[el.dataset.w];if(!x)return;const d=document.createElement('div');d.className='wpop';d.setAttribute('role','status');d.innerHTML=`<b dir="ltr">${esc(x[0])}</b><span>${esc(x[1])}</span>`;document.body.appendChild(d);
- const r=el.getBoundingClientRect(),w=d.offsetWidth;d.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';d.style.top=(r.top>64?r.top-d.offsetHeight-8:r.bottom+8)+'px';clearTimeout(wordPop.t);wordPop.t=setTimeout(()=>d.remove(),3500);tapSay(el.dataset.w)}
+/* ---------- every English word on the screen can be tapped, and says what it means ----------
+   DX: a word and its Hebrew, from content_dict.js, the 100 words, the words of the units and the verbs. dxFind also knows the
+   forms: went, works, calling, bigger, Dana's. A test fails when a word of the content has no Hebrew. */
+let DXM=null,DXN=null,DXP=null;
+const dxList=(s,f)=>String(s||'').trim().split(/[|\n]/).forEach(x=>{const i=x.indexOf('=');if(i>0)f(x.slice(0,i).trim(),x.slice(i+1).trim())});
+function DX(){if(DXM)return DXM;DXM=Object.create(null);DXN=Object.create(null);DXP=Object.create(null);const put=(f,b,h)=>{f=f.toLowerCase();if(!DXM[f])DXM[f]=[b,h]};
+ dxList(window.DICT,(w,h)=>put(w,w,h));dxList(window.DICT_NAMES,(w,h)=>{DXN[w]=h});dxList(window.DICT_BAD,(w,r)=>put(w,w,'צורה שגויה. אומרים '+r));dxList(window.DICT_PHR,(w,h)=>{DXP[w]=h});
+ window.WORDS.forEach(w=>put(w.e,w.e,w.h));Object.keys(VOC).forEach(w=>{if(w.includes(' ')){if(!DXP[w.toLowerCase()])DXP[w.toLowerCase()]=VOC[w].h}else put(w,w,VOC[w].h)});
+ V3.verbs.forEach(v=>put(v.b,v.b,v.h));Object.keys(IRR).forEach(b=>{const x=DXM[b];if(x)IRR[b].forEach(f=>put(f,b,x[1]))});return DXM}
+const wKey=t=>{if(/^V[23]$/.test(t))return t.toLowerCase();const k=String(t).toLowerCase().replace(/’/g,"'").replace(/^[^a-zà-ÿ']+|[^a-zà-ÿ']+$/g,'');return /^'(s|m|re|ve|ll|d|t)$/.test(k)?k:k.replace(/^'+|'+$/g,(m,i)=>i&&/s'$/.test(k)?m:'')};
+/* the words that get er and est: "bigger" is found through "big" */
+const DXER=new Set('big cheap fast slow quiet happy busy healthy easy old young tall short long near close clear clean calm strong weak smart loud low high hot cold warm fresh kind nice large small thin light dark deep hard soft simple cozy noisy safe late early bright fair funny sharp tough wide great rich slight'.split(' '));
+function dxBase(k){const c=[],e=s=>{c.push(s,s+'e');if(/(.)\1$/.test(s))c.push(s.slice(0,-1));if(/i$/.test(s))c.push(s.slice(0,-1)+'y')};if(/ies$/.test(k))c.push(k.slice(0,-3)+'y');if(/es$/.test(k))c.push(k.slice(0,-1),k.slice(0,-2));if(/[^s]s$/.test(k))c.push(k.slice(0,-1));if(/ed$/.test(k))e(k.slice(0,-2));if(/ing$/.test(k))e(k.slice(0,-3));return c}
+/* [the basic word, its Hebrew], or null */
+function dxFind(t){const D=DX(),k=wKey(t);if(!k)return null;if(DXN[k]&&(/^[A-Z]/.test(t)||!D[k]))return [t,DXN[k]];if(D[k])return D[k];
+ const b=PS[k]||PP[k];if(b&&D[b])return [b,D[b][1]];
+ let m=k.match(/^(.+)'s$/)||k.match(/^(.+s)'$/);if(m){const x=dxFind(/^[A-Z]/.test(t)?t.slice(0,m[1].length):m[1]);return x&&[x[0],x[1]+(/s'$/.test(k)?' (של)':' (עם ’s: של, או is)')]}
+ for(const y of dxBase(k)){if(D[y])return [D[y][0],D[y][1]]}
+ m=k.match(/^(.+?)(er|est)$/);if(m){const s=m[1],y=[s,s+'e',s.slice(0,-1),s.slice(0,-1)+'y'].find(x=>DXER.has(x)&&D[x]);if(y)return [y,(m[2]==='er'?'יותר ':'הכי ')+D[y][1]]}
+ if(k.includes('-')){const L=k.split('-').filter(Boolean).map(x=>dxFind(x));if(L.length>1&&L.every(Boolean))return [k,L.map(x=>x[1].split(',')[0]).join(' + ')]}
+ return /^[a-z]$/.test(k)?[t,'האות '+k.toUpperCase()]:null}
+/* a word is marked with its own element, so no style of the page takes it for something else */
+const WDX=/['’]?(?:V[23](?![A-Za-z0-9])|[A-Za-zÀ-åç-ïñ-ý][A-Za-zÀ-åç-ïñ-ý'’-]*(?![0-9]))/g;
+const enW=s=>{s=String(s);let o='',l=0;s.replace(WDX,(w,i)=>{o+=esc(s.slice(l,i))+(dxFind(w)?`<w-d class="wd" data-act="wd">${esc(w)}</w-d>`:esc(w));l=i+w.length;return w});return o+esc(s.slice(l))};
+/* every text that enters the page passes here. Inside a button or a link a tap already has a job: there a long press shows
+   the word. nowd: places where the meaning of the word is the question */
+const WDNO='button,a,summary,input,textarea,select,option,svg,script,style,.wd,.wpop,.nowd,[data-act],[data-say]';
+function tapWords(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode()){const n=w.currentNode,p=n.parentElement;if(p&&/[A-Za-z]/.test(n.data)&&!p.closest(WDNO))L.push(n)}
+ L.forEach(n=>{const h=enW(n.data);if(!h.includes('<w-d'))return;const t=document.createElement('template');t.innerHTML=h;let f=t.content;
+  /* in a flex row every word would become an item of its own, and a table drops the spaces */
+  if(/flex|grid|table$/.test(getComputedStyle(n.parentElement).display)){const x=document.createElement('w-s');x.append(f);f=x}n.replaceWith(f)})}
+if(typeof MutationObserver!=='undefined'){const mo=new MutationObserver(R=>{const S1=new Set();R.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)S1.add(n);else if(n.nodeType===3&&n.parentElement)S1.add(n.parentElement)}));S1.forEach(n=>{if(n.isConnected&&!n.closest(WDNO))tapWords(n)});mo.takeRecords()});mo.observe(document.body,{childList:true,subtree:true})}
+/* words that say something else together: "look into", "put it off". A = the words around the one that was tapped, i = its place */
+const WDPRO=/^(it|them|him|her|me|you|us|this|that)$/,WDBE=/^(am|is|are|was|were|be|been|being|i'm|you're|he's|she's|it's|we're|they're)$/;
+function dxPhrase(A,i){DX();for(let n=Math.min(6,A.length);n>1;n--)for(let s=Math.max(0,i-n+1);s<=i&&s+n<=A.length;s++){const w=A.slice(s,s+n).map(wKey),L=[w],b=dxFind(w[0]);if(b&&b[0]!==w[0])L.push([b[0].toLowerCase(),...w.slice(1)]);if(WDBE.test(w[0]))L.push(['be',...w.slice(1)]);
+  L.slice().forEach(x=>{if(x.length>2&&WDPRO.test(x[1]))L.push([x[0],...x.slice(2)])});for(const x of L){const k=x.join(' ');if(DXP[k])return [k,DXP[k]]}}return null}
+function wdRow(el){const box=el.closest('.ltr,.bubble,.en,.fp,bdi,p,li,td,h1,h2,h3')||el.parentElement,W=[...box.querySelectorAll('.wd')],i=W.indexOf(el),near=(a,b)=>{const r=document.createRange();r.setStartAfter(a);r.setEndBefore(b);return /^\s*$/.test(r.toString())};let a=i,z=i;while(a>0&&i-a<5&&near(W[a-1],W[a]))a--;while(z<W.length-1&&z-i<5&&near(W[z],W[z+1]))z++;return [W.slice(a,z+1).map(x=>x.textContent),i-a]}
+/* t = the word, A and i = the words around it, r = where it is on the screen */
+function wordShow(t,A,i,r){document.querySelectorAll('.wpop').forEach(x=>x.remove());const x=dxFind(t);if(!x)return;const ph=dxPhrase(A,i),d=document.createElement('div');d.className='wpop';d.setAttribute('role','status');const base=x[0].toLowerCase()!==wKey(t)&&!/^'/.test(x[0]);
+ d.innerHTML=(ph?`<div class="wph"><b dir="ltr">${esc(ph[0])}</b><span>${esc(ph[1])}</span></div>`:'')+`<b dir="ltr">${esc(t)}${base?` <i>← ${esc(x[0])}</i>`:''}</b><span>${esc(x[1])}</span>`;document.body.appendChild(d);
+ const w=d.offsetWidth;d.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';d.style.top=(r.top>d.offsetHeight+12?r.top-d.offsetHeight-8:r.bottom+8)+'px';clearTimeout(wordShow.t);wordShow.t=setTimeout(()=>d.remove(),ph?6000:4500);if(!/^['’]/.test(t))tapSay(t)}
+function wordPop(el){const [A,i]=wdRow(el);wordShow(el.textContent,A,i,el.getBoundingClientRect())}
+/* the long press: the word under the finger, inside a button or a link. In a word quiz it would be the answer */
+const WDHOLD=450;let WDH=null;
+function wordAt(x,y,b){const r=document.caretRangeFromPoint?document.caretRangeFromPoint(x,y):null,n=r&&r.startContainer;if(!n||n.nodeType!==3||!b.contains(n))return null;const T=[...n.data.matchAll(WDX)],i=T.findIndex(m=>m.index<=r.startOffset&&r.startOffset<=m.index+m[0].length);if(i<0)return null;const q=document.createRange();q.setStart(n,T[i].index);q.setEnd(n,T[i].index+T[i][0].length);return [T[i][0],T.map(m=>m[0]),i,q.getBoundingClientRect()]}
+const wdQuiz=()=>cur==='session'&&S&&S.items[S.i]&&/^(vh|ve|vs|vm|match)$/.test(S.items[S.i].type)&&!S.items[S.i]._done;
+const wdDrop=()=>{if(WDH){clearTimeout(WDH.t);if(!WDH.on)WDH=null}};
+addEventListener('pointerdown',e=>{if(WDH)clearTimeout(WDH.t);WDH=null;const b=e.target.closest&&e.target.closest('button,a,summary');if(!b||b.closest('.nowd')||wdQuiz())return;const h=WDH={x:e.clientX,y:e.clientY,on:false};h.t=setTimeout(()=>{const w=wordAt(h.x,h.y,b);if(WDH===h&&w&&dxFind(w[0])){h.on=true;buzz(12);wordShow(...w)}},WDHOLD)},{passive:true});
+addEventListener('pointermove',e=>{if(WDH&&Math.hypot(e.clientX-WDH.x,e.clientY-WDH.y)>10)wdDrop()},{passive:true});
+['pointerup','pointercancel','scroll'].forEach(k=>addEventListener(k,wdDrop,{passive:true,capture:true}));
+/* after a long press the button does nothing */
+addEventListener('click',e=>{if(WDH&&WDH.on){e.preventDefault();e.stopPropagation()}WDH=null},true);
+addEventListener('contextmenu',e=>{if(WDH&&e.target.closest&&e.target.closest('button,a,summary'))e.preventDefault()});
 
 /* ---------- the items ---------- */
 const gramK=x=>x.o&&x.k!=='subj'&&x.k!=='rest';
@@ -99,15 +139,17 @@ function mcqQ(it){const s=it.src;it._why={};
  if(it.type==='hear')return {q:bigPlay(s.e),opts:[s.e,...it.o],ans:s.e,ltr:true};
  if(it.type==='pq')return {q:heQ(s.h),opts:it.o,ans:it.o[0],ltr:true};
  const W=vocOf(s.u),o=[s],r=seeded(it.key+(S?S.i:''));let g=0;while(o.length<3&&g++<60){const x=VOC[W[Math.floor(r()*W.length)]];if(x&&!o.includes(x)&&x.h!==s.h)o.push(x)}
- if(it.type==='vh')return {q:`<div class="row" style="flex-wrap:nowrap">${playBtn(s.w)}<div class="q ltr" style="flex:1;margin:0">${esc(s.w)}</div></div>`,opts:o.map(x=>x.h),ans:s.h,ltr:false};
+ if(it.type==='vh')return {q:`<div class="row nowd" style="flex-wrap:nowrap">${playBtn(s.w)}<div class="q ltr" style="flex:1;margin:0">${esc(s.w)}</div></div>`,opts:o.map(x=>x.h),ans:s.h,ltr:false};
  if(it.type==='ve')return {q:heQ(s.h),opts:o.map(x=>x.w),ans:s.w,ltr:true};
  if(it.type==='vs'){const x=it.ex;return {q:`<p class="heb0">${esc(x.h)}</p><div class="q ltr">${esc(x.e.slice(0,x.at))}<span class="blank">${'&nbsp;'.repeat(6)}</span>${esc(x.e.slice(x.at+x.f.length))}</div>`,opts:o.map(y=>y.w),ans:s.w,ltr:true}}
  return null}
 
 /* ---------- drawing ---------- */
 const hiEx=m=>esc(m).replace(/\*(.+?)\*/g,'<mark>$1</mark>');
+/* the paragraph that explains the idea (TIP_WHY), and when it is short, also the one next to it */
+function tipWhy(id,s,sec){const w=((window.TIP_WHY||{})[id]||[])[(window.TIPS[id]||[]).findIndex(x=>x[1]===s.t)];const P=sec.p;if(typeof w==='string')return [w];if(Array.isArray(w))return w.map(j=>P[j]);const k=w||0,ok=j=>P[j]&&!P[j].startsWith('§'),o=ok(k)?[k]:[];if(!o.length||P[k].length<130){const j=[k+1,k-1].find(ok);if(j!==undefined)o.push(j)}return o.sort((x,y)=>x-y).map(j=>P[j])}
 function tipHTML(it){const s=it.src,sec=TM[it.t].sections[s.s];const H=p=>p.startsWith('§')?formulaHTML(p.slice(1)):paraHTML(p);ttsSoon(it,450,()=>autoSay(s.e));
- return `<div class="tip"><div class="tiptr">${trolley('happy',{cls:'peek'})}<span class="tipi">${uIcon('bulb')}</span></div><p class="tipt">${fmt(s.t)}</p><div class="tipx"><div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="ltr tipe">${hiEx(s.m)}</div></div><p class="heb0">${esc(s.h)}</p></div>${sec?`<details class="moreb"><summary>להסבר המלא</summary><h3>${fmt(sec.h)}</h3><div class="secs">${sec.p.map(H).join('')}</div></details>`:''}</div>${acts('<button class="btn wide" data-act="next">הבנתי</button>')}`}
+ return `<div class="tip"><div class="tiptr">${trolley('happy',{cls:'peek'})}<span class="tipi">${uIcon('bulb')}</span></div><p class="tipt">${fmt(s.t)}</p><div class="tipx"><div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="ltr tipe">${hiEx(s.m)}</div></div><p class="heb0">${esc(s.h)}</p></div>${sec?`<div class="secs tipw">${tipWhy(it.t,s,sec).map(H).join('')}</div><details class="moreb"><summary>להסבר המלא, עם עוד דוגמאות</summary><h3>${fmt(sec.h)}</h3><div class="secs">${sec.p.map(H).join('')}</div></details>`:''}</div>${acts('<button class="btn wide" data-act="next">הבנתי</button>')}`}
 const acts=b=>`<div class="acts">${b}</div>`;
 function vfHTML(it){const s=it.src,x=it.ex;ttsSoon(it,350,()=>autoSay(s.w));
  return `<div class="tip"><div class="row" style="flex-wrap:nowrap">${playBtn(s.w)}<div class="ltr vw">${esc(s.w)}</div></div><p class="vhe">${esc(s.h)}</p>${x?`<div class="tipx"><div class="row" style="flex-wrap:nowrap">${playBtn(x.e)}<div class="ltr tipe">${esc(x.e.slice(0,x.at))}<mark>${esc(x.f)}</mark>${esc(x.e.slice(x.at+x.f.length))}</div></div><p class="heb0">${esc(x.h)}</p></div>`:''}</div>${acts('<button class="btn wide" data-act="next">הבנתי</button>')}`}
@@ -151,7 +193,7 @@ const ICOK=SV+'<path d="M5 12.500l4.500 4.500L19 7.500"/></svg>',ICNO=SV+'<path 
 /* the first sentence of an explanation: enough for now, the rest is one tap away */
 function short1(y){y=String(y||'');const m=y.match(/^[\s\S]{24,}?[.?!](?=\s|$)/);return m?m[0]:y}
 function sheet(ok,o={}){const t=o.t||(ok?PRAISE[(S?S.i:0)%PRAISE.length]:'התשובה הנכונה:');
- return `<div class="fb sheet ${ok===null?'':ok?'ok':'no'}"><span class="shtr">${trolley(ok===null?'think':ok?(S&&S.combo>=5?'star':'joy'):'sad',{cls:ok===null?'peek':ok?'hop':'nod'})}</span><h3>${ok===null?'':`<span class="fi">${ok?ICOK:ICNO}</span>`}${esc(t)}</h3><div class="fbin">${o.pre||''}${o.en?`<div class="row fben">${playBtn(o.en)}<div class="ltr">${enW(o.en)}</div></div>`:''}${o.he?`<p class="heb0">${esc(o.he)}</p>`:''}${o.short?`<p class="why1">${fmt(o.short)}</p>`:''}${o.full?`<details class="moreb"><summary>${o.sum||(ok?'למה?':'הסבר מלא')}</summary><div class="full">${o.full}</div></details>`:''}${o.post||''}</div>${o.btn===undefined?nextBtn:o.btn}</div>`}
+ return `<div class="fb sheet ${ok===null?'':ok?'ok':'no'}"><span class="shtr">${trolley(ok===null?'think':ok?(S&&S.combo>=5?'star':'joy'):'sad',{cls:ok===null?'peek':ok?'hop':'nod'})}</span><h3>${ok===null?'':`<span class="fi">${ok?ICOK:ICNO}</span>`}${esc(t)}</h3><div class="fbin">${o.pre||''}${o.en?`<div class="row fben">${playBtn(o.en)}<div class="ltr">${enW(o.en)}</div></div>`:''}${o.he?`<p class="heb0">${esc(o.he)}</p>`:''}${o.short?`<p class="why1">${fmt(o.short)}</p>`:''}${o.full?`<details class="moreb"${o.open===undefined?ok===false?' open':'':o.open?' open':''}><summary>${o.sum||'הסבר מלא'}</summary><div class="full">${o.full}</div></details>`:''}${o.post||''}</div>${o.btn===undefined?nextBtn:o.btn}</div>`}
 function putSheet(h,en){const f=$('#fb');if(!f)return;f.innerHTML=h;padSheet();if(en)autoSay(en)}
 /* the question stays reachable above the sheet */
 function padSheet(){const b=document.querySelector('#fb .sheet,#chn .sheet');view.style.paddingBottom=b?b.offsetHeight+20+'px':'';if(!b)return;const a=document.querySelector('.opts .ok,#ansrow,.sess .q');if(!a)return;const d=a.getBoundingClientRect().bottom+30-(innerHeight-b.offsetHeight);if(d>0)scrollBy({top:d,behavior:calm()?'auto':'smooth'})}

@@ -87,7 +87,7 @@ window.TOOLS = [
   pairs: [
     {a:["I've been to London.","הייתי בלונדון, מתישהו בחיים."], b:["I went to London last year.","נסעתי ללונדון בשנה שעברה, בזמן מסוים."], w:"הבדיקה: נאמר מתי? לא נאמר, ולכן I've been. נאמר (last year), ולכן I went."},
     {a:["Have you ever met him?","פגשת אותו אי פעם?"], b:["Did you meet him at the party?","פגשת אותו במסיבה?"], w:"ever שואל על כל החיים עד היום. at the party מצביע על ערב אחד שכבר נגמר, ולכן did."},
-    {a:["She's been to Paris.","היא ביקרה בפריז וחזרה."], b:["She's gone to Paris.","היא נסעה לפריז ועדיין שם."], w:"been to: נסעה וחזרה, והיום היא כאן. gone to: נסעה ועוד לא חזרה."},
+    {a:["She's been to Paris.","היא ביקרה בפריז וחזרה."], b:["She's gone to Paris.","היא נסעה לפריז ועדיין שם."], w:"been to: היא נסעה וחזרה, והיום היא כאן ויש לה מה לספר. gone to: היא נסעה ועוד לא חזרה, ולכן אין טעם לחפש אותה במשרד. על עצמך אומרים כמעט תמיד I've been to, כי אתה כאן ומדבר."},
     {a:["I've never tried it.","אף פעם בחיים לא ניסיתי."], b:["I didn't try it.","באותה פעם לא ניסיתי."], w:"I've never tried: אף פעם, בכל החיים. I didn't try: באותו ערב מסוים לא ניסיתי."},
     {a:["This is the first time I've been here.","זו הפעם הראשונה שאני פה. (נכון)"], b:["This is the first time I'm here.","תרגום ישיר מעברית. (טעות)"], w:"אחרי the first time סופרים את הפעמים עד עכשיו, ולכן I've been. I'm here הוא תרגום ישיר מעברית."}
   ],
@@ -315,7 +315,7 @@ window.TOOLS = [
     {a:["I've been working here since 2023.","אני עובד פה מאז 2023."], b:["I started working here in 2023.","התחלתי לעבוד פה ב־2023."], w:"I've been working מתאר את כל הדרך מ־2023 ועד היום. I started מתאר רק את היום הראשון."},
     {a:["How long have you been here?","כמה זמן אתה כבר פה?"], b:["How long are you here for?","כמה זמן אתה מתכנן להיות פה?"], w:"have you been מסתכל אחורה: מתי הגעת ועד עכשיו. are you here for מסתכל קדימה: מתי תיסע."},
     {a:["I've known him for years.","אני מכיר אותו כבר שנים."], b:["I've been learning English for years.","אני לומד אנגלית כבר שנים."], w:"״להכיר״ הוא מצב, ולכן known בלי ing. ״ללמוד״ הוא תהליך שאפשר להיות באמצעו, ולכן been learning."},
-    {a:["I've been waiting for 20 minutes.","אני מחכה כבר 20 דקות."], b:["I arrived 20 minutes ago.","הגעתי לפני 20 דקות."], w:"for אומר כמה זמן אני כבר עומד פה. ago מצביע על הרגע שבו הגעתי."}
+    {a:["I've been waiting for 20 minutes.","אני מחכה כבר 20 דקות."], b:["I arrived 20 minutes ago.","הגעתי לפני 20 דקות."], w:"for אומר כמה זמן הדבר נמשך, והוא עוד נמשך: אני עומד פה כבר עשרים דקות. ago מצביע על רגע אחד בעבר, הרגע שבו הגעתי, ולכן הפועל בעבר פשוט. לא אומרים I've arrived 20 minutes ago."}
   ],
   examples: [
     {e:"I've been working here for three years.", h:"אני עובד פה כבר שלוש שנים.", c:"work", a:["I've worked here for three years."]},

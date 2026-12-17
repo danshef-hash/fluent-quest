@@ -76,10 +76,10 @@ window.UNITS.push({
       {h:"בואו נצלול פנימה", e:"Let's dive in.", n:"״בואו נצלול פנימה״: די להקדמות. מתאים לטון קליל, פחות לטקס רשמי."}
     ],
     pairs: [
-      {a:["Hello, my name is Daniel and I will talk about AI.","שלום, קוראים לי דניאל ואדבר על AI. (חלש)"], b:["Raise your hand if you've ever felt lost in a class.","הרימו יד אם הרגשתם פעם אבודים בשיעור. (תופס)"], w:"השני גורם לקהל לפעול ולהרגיש, מהשנייה הראשונה."},
-      {a:["Thank you that you came.","(שגוי)"], b:["Thank you for coming.","תודה שבאתם."], w:"Thank you for + ing. וכשאתה האורח: Thank you for having me."},
-      {a:["In the end of my lecture you will know…","(שגוי)"], b:["By the end of this talk, you'll know…","עד סוף ההרצאה, תדעו…"], w:"By the end of = עד הסוף של. talk טבעי יותר מ־lecture בכנס."},
-      {a:["Who that agrees, raise hand.","(שגוי)"], b:["Raise your hand if you agree.","הרימו יד אם אתם מסכימים."], w:"Raise your hand if… הוא המבנה הקבוע. your hand, עם your."}
+      {a:["Hello, my name is Daniel and I will talk about AI.","שלום, קוראים לי דניאל ואדבר על AI. (חלש)"], b:["Raise your hand if you've ever felt lost in a class.","הרימו יד אם הרגשתם פעם אבודים בשיעור. (תופס)"], w:"הראשון הוא פתיחה שכולם כבר שמעו, והקהל עוד לא הקשיב. השני גורם לאנשים לפעול (להרים יד) ולהיזכר ברגע משלהם, כבר מהשנייה הראשונה. את השם שלך אפשר לומר אחר כך, כשכבר מקשיבים."},
+      {a:["Thank you that you came.","(שגוי)"], b:["Thank you for coming.","תודה שבאתם."], w:"אחרי Thank you for בא פועל עם ing: Thank you for coming. ״תודה שבאתם״ עם that הוא תרגום מעברית, והוא שגוי. וכשאתה האורח ומודים למארחים, אומרים Thank you for having me, ״תודה שהזמנתם אותי״."},
+      {a:["In the end of my lecture you will know…","(שגוי)"], b:["By the end of this talk, you'll know…","עד סוף ההרצאה, תדעו…"], w:"By the end of פירושו ״עד הסוף של״: בזמן שנסיים, כבר תדעו. In the end פירושו ״בסופו של דבר״, וזה משהו אחר. talk היא הרצאה קצרה בכנס, ו־lecture היא הרצאה באוניברסיטה."},
+      {a:["Who that agrees, raise hand.","(שגוי)"], b:["Raise your hand if you agree.","הרימו יד אם אתם מסכימים."], w:"Raise your hand if הוא המבנה הקבוע, ״הרימו יד אם…״. חייבים לומר your: באנגלית תמיד אומרים של מי היד. ו״מי ש…״ לא מתורגם כאן ל־who that, אלא פשוט ל־if you."}
     ],
     examples: [
       {e:"Thank you for having me.", h:"תודה שהזמנתם אותי.", c:"work"},
@@ -177,9 +177,9 @@ window.UNITS.push({
       {h:"אני אהיה פה אחרי ההרצאה", e:"I'll be around after the talk.", n:"be around הוא ״להיות בסביבה״. הזמנה עדינה לגשת ולדבר."}
     ],
     pairs: [
-      {a:["That's it. Questions?","זהו. שאלות? (חלש)"], b:["If you remember one thing from today, let it be this: every child matters. Thank you.","אם תזכרו דבר אחד מהיום: כל ילד חשוב. תודה. (חזק)"], w:"השני משאיר מסר אחד ברור, ומסמן לקהל מתי למחוא כפיים."},
+      {a:["That's it. Questions?","זהו. שאלות? (חלש)"], b:["If you remember one thing from today, let it be this: every child matters. Thank you.","אם תזכרו דבר אחד מהיום: כל ילד חשוב. תודה. (חזק)"], w:"That's it אומר רק ״נגמר״, והקהל לא יודע אם למחוא כפיים. השני משאיר משפט אחד שאנשים ייקחו איתם, ו־Thank you בסוף מסמן שזה הרגע. let it be this פירושו ״שזה יהיה הדבר הזה״."},
       {a:["I will be here after if you want.","(תרגום מילולי)"], b:["I'll be around after the talk if you'd like to chat.","אהיה פה אחרי ההרצאה, אם תרצו לדבר."], w:"be around = להיות בסביבה. if you'd like נשמע מנומס יותר מ־if you want."},
-      {a:["In conclusion, I said that…","לסיכום, אמרתי ש… (יבש)"], b:["So, what does this all mean?","אז מה כל זה אומר? (מעורר)"], w:"שאלה רטורית מעוררת את הקהל לקראת הסוף, ולא רק חוזרת על מה שנאמר."},
+      {a:["In conclusion, I said that…","לסיכום, אמרתי ש… (יבש)"], b:["So, what does this all mean?","אז מה כל זה אומר? (מעורר)"], w:"הראשון מודיע שחוזרים על מה שכבר נאמר, ואנשים מפסיקים להקשיב. השני שואל שאלה שלא מחכה לתשובה, ״אז מה כל זה אומר?״, ומעיר את הקהל בדיוק לפני המסר האחרון."},
       {a:["Thank you for your listening.","(שגוי)"], b:["Thank you so much for listening.","תודה רבה שהקשבתם."], w:"אחרי Thank you for בא פועל עם ing: for listening, for coming. העברית אומרת ״תודה על ההקשבה שלכם״, ולכן נוטים להוסיף your, אבל באנגלית זה נשמע לא טבעי."}
     ],
     examples: [

@@ -25,7 +25,7 @@ function sandbox(stored, tts) {
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
     "curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
-    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
+    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,fbHTML,dxFind,dxPhrase,tipWhy,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
 }
@@ -628,6 +628,30 @@ test("tips: one short idea each, with an example, its Hebrew and the part to loo
   }
   assert.strictEqual(Object.keys(win.TIPS).length, TOOLS.length);
 });
+test("the explanation under every idea is open, and is more than one line", () => {
+  for (const tool of TOOLS) win.TIPS[tool.id].forEach(([s, x], i) => {
+    const w = win.TIP_WHY[tool.id][i], sec = tool.sections[s]; assert.ok(typeof w === "string" || [].concat(w).every(j => sec.p[j] && sec.p[j][0] !== "§"), tool.id + " " + i + ": no paragraph " + w);
+    const p = t.tipWhy(tool.id, { t: x }, sec).join(" "); assert.ok(p.length >= 90 && !/§|undefined/.test(p), tool.id + " " + i + ": " + p);
+  });
+});
+test("every English word on the screen has Hebrew, and its forms and phrases are found", () => {
+  /* what the learner sees: without the codes of the tools, the notes for the coach and the phonetic signs */
+  const skip = new Set(["coach", "id", "t", "c", "f", "time", "mission", "mode", "lv", "p0", "dis", "task", "instr"]), miss = {}, ids = new Set(toolIds.concat(UNITS.map(u => u.id)));
+  const say = (s, at) => { for (const w of String(s).match(/['’]?[A-Za-zé][A-Za-zé'’-]*(?![0-9])/g) || []) if (!t.dxFind(w)) miss[w] = at; };
+  const walk = (o, at, k) => { if (o == null || skip.has(k) && !(k === "t" && /[ ֐-׿]/.test(String(o)))) return; if (typeof o === "string") { if (!ids.has(o) && k !== "p") say(o, at + "." + k); return; } if (typeof o === "object") for (const x in o) walk(o[x], at, x); };
+  for (const u of UNITS) { for (const tool of u.tools) { for (const k of ["name", "tag", "goal", "hint", "chunks", "sections", "bridges", "pairs", "examples"]) walk(tool[k], tool.id, k); tool.train.forEach(x => say(x[0], tool.id)); } for (const k of ["title", "goals", "traps", "choose", "meaning", "scene"]) walk(u[k], u.id, k); }
+  for (const k of ["TIPS", "TIP_WHY", "GLOSS", "GLOSS_W1", "GLOSS_MORE", "LISTEN", "WORDS", "FAST", "REAL", "SIXTY", "DEBATE", "DEBATE_PHRASES", "LADDER", "MISSIONS", "VOCAB_EX", "PLACE", "CANDO"]) walk(win[k], k, "x");
+  win.SOUNDS.forEach(x => { walk(x.pairs, "sound " + x.id, "x"); walk(x.say, "sound " + x.id, "x"); say(x.tw, "sound " + x.id); }); V3.verbs.forEach(v => say([v.b, v.p, v.pp].join(" "), "verbs")); Object.keys(t.VOC).forEach(w => say(w, "vocabulary"));
+  for (const u in win.STORY) say(win.STORY[u].b.replace(/^([*+]) [a-z0-9]+\|/gm, "").replace(/^([*+~!>]).*?\|/gm, m => m), "story " + u);
+  for (const u in win.TRIPS) win.TRIPS[u].s.trim().split("\n").forEach(l => say(l.split("|").slice(2).join(" "), "trip " + u));
+  assert.deepStrictEqual(Object.entries(miss).map(([w, at]) => w + " (" + at + ")"), [], "words without Hebrew");
+  const base = { went: "go", Works: "work", calling: "call", bigger: "big", happiest: "happy", grew: "grow", stopped: "stop", studies: "study", "Dana's": "Dana", "company’s": "company" };
+  for (const w in base) assert.strictEqual(t.dxFind(w)[0].toLowerCase(), base[w].toLowerCase(), w);
+  for (const w of ["constructor", "toString", "zzyzx"]) assert.strictEqual(t.dxFind(w), null, w);
+  const ph = (s, i) => (t.dxPhrase(s.split(" "), i) || [null])[0];
+  assert.deepStrictEqual([ph("We put it off", 1), ph("We put it off", 3), ph("She is looking into it", 2), ph("I'm used to it", 1), ph("I used to smoke", 1), ph("I like coffee", 1)], ["put off", "put off", "look into", "be used to", "used to", null]);
+  assert.strictEqual((t.enW("Let's go, Dana!").match(/<w-d/g) || []).length, 3); assert.ok(/<\/w-d>, /.test(t.enW("Let's go, Dana!")), "the comma is outside the word");
+});
 test("quick questions: three different options, one right, and a reason for every wrong one", () => {
   const P = TV.blank(); TV.setP(P); let n = { gap: 0, best: 0, hear: 0, match: 0, pq: 0 };
   for (const ty of Object.keys(n)) for (const k of TV.pool(ty, null)) {
@@ -654,7 +678,7 @@ test("words: 16 for every unit, no word twice, each with its Hebrew and a senten
   }
   for (const w in win.VOCAB_EX) assert.ok(seen.has(w), "an example for a word that is not taught: " + w);
   /* most words in the sentences can be tapped for their Hebrew */
-  let all = 0, hit = 0; for (const tool of TOOLS) for (const e of tool.examples) for (const w of t.words(e.e)) { all++; if (/class="wd"/.test(t.enW(w))) hit++; } assert.ok(hit / all > .7, "words with Hebrew: " + hit + "/" + all);
+  let all = 0, hit = 0; for (const tool of TOOLS) for (const e of tool.examples) for (const w of t.words(e.e)) { all++; if (/class="wd"/.test(t.enW(w))) hit++; } assert.ok(hit / all > .99, "words with Hebrew: " + hit + "/" + all);
   t.vocPass("coffee", true); const n = t.dayNum(t.today()); assert.deepStrictEqual([P.voc.coffee.b, P.voc.coffee.d], [0, n + 1]); P.voc.coffee.d = n; assert.deepStrictEqual(Array.from(t.vocDue()), ["coffee"]);
   assert.strictEqual(t.wordQ("coffee"), "vh:coffee"); t.vocPass("coffee", true); assert.deepStrictEqual([P.voc.coffee.b, P.voc.coffee.d], [1, n + 3]); assert.strictEqual(t.wordQ("coffee"), "vs:coffee"); t.vocPass("coffee", true); assert.strictEqual(P.voc.coffee.b, 1, "the same word twice on one day moved forward"); t.vocPass("coffee", false); assert.deepStrictEqual([P.voc.coffee.b, P.voc.coffee.d], [0, n + 1]);
 });

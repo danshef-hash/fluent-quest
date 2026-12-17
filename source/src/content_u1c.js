@@ -89,7 +89,7 @@ window.UNITS.push({
       {a:["Are you a teacher?","אתה מורה?"], b:["Do you teach?","אתה מלמד?"], w:"teacher הוא שם של מקצוע, ואין פועל, ולכן be. teach הוא פועל, ולכן do. המשמעות כמעט זהה, והמבנה שונה."},
       {a:["Do you like coffee?","אתה אוהב קפה (באופן כללי)?"], b:["Would you like some coffee?","אתה רוצה קפה (עכשיו)?"], w:"Do you like שואל על טעם, באופן כללי. Would you like היא הצעה מנומסת: אתה רוצה עכשיו?"},
       {a:["Do you work here?","אתה עובד כאן (באופן קבוע)?"], b:["Are you working today?","אתה עובד היום?"], w:"Do you work שואל על הקבוע: כאן מקום העבודה שלך? Are you working שואל רק על היום או על עכשיו, ותלמד אותו בעולם 2."},
-      {a:["Does she know?","היא יודעת?"], b:["Is she sure?","היא בטוחה?"], w:"know הוא פועל, ולכן does. sure הוא תיאור, ולכן is."}
+      {a:["Does she know?","היא יודעת?"], b:["Is she sure?","היא בטוחה?"], w:"know הוא פועל רגיל (לדעת), ולכן השאלה מתחילה ב־Does, והפועל נשאר בלי s. sure הוא תיאור (בטוח), ולכן is פשוט קופץ להתחלה. Is she know? ו־Does she sure? שניהם שגויים, כי כל אחד לקח את הקרון של השני."}
     ],
     examples: [
       {e:"Do you speak English?", h:"אתה מדבר אנגלית?", c:"learn"},
@@ -149,7 +149,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "אלה שאלות שמבקשות מידע, ולא רק כן או לא: איפה, מה, מתי, איך, למה, מי, כמה. Where do you live? What does she do? How often do you cook?"
+        "אלה שאלות שמבקשות מידע, ולא רק כן או לא: איפה, מה, מתי, איך, למה, מי, כמה. Where do you live? What does she do? How often do you cook?","התשובה לשאלה כזאת היא אף פעם לא Yes או No, אלא פרט: In Haifa. She's a nurse. Twice a week. לכן מילת השאלה היא החלק הכי חשוב, והיא תמיד המילה הראשונה במשפט."
       ]},
       {h:"איך בונים את זה", p:[
         "§מילת שאלה + do / does + מי + פועל בבסיס + השאר?",

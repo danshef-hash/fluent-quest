@@ -135,7 +135,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "כמעט בכל מצגת בעבודה יש גרף. כדי לתאר אותו צריך לומר שלושה דברים: לאן הקו הולך, בכמה הוא השתנה, וכמה מהר."
+        "כמעט בכל מצגת בעבודה יש גרף. כדי לתאר אותו צריך לומר שלושה דברים: לאן הקו הולך, בכמה הוא השתנה, וכמה מהר.","למשל: Sales rose sharply by ten percent in March (המכירות עלו בחדות בעשרה אחוזים במרץ). rose אומר לאן, sharply אומר כמה מהר, ו־by ten percent אומר בכמה. מי שיודע לבנות את המשפט הזה יכול לתאר כמעט כל גרף."
       ]},
       {h:"הפעלים", p:[
         "לעלות: rise, increase, go up, grow. בעבר: rose, increased, went up, grew. למשל: Sales went up (המכירות עלו). go up הוא הפשוט ביותר, ומתאים תמיד.",
@@ -179,7 +179,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["Sales rose by 100.","המכירות עלו ב־100 (בכמה)."], b:["Sales rose to 100.","המכירות עלו ל־100 (עד)."], w:"הבדל של מילה אחת, ומספר אחר לגמרי. by 100: נוספו מאה. to 100: עכשיו יש מאה."},
-      {a:["a sharp increase","עלייה חדה"], b:["a slight increase","עלייה קלה"], w:"sharp: הקו בגרף כמעט עומד. slight: צריך להתקרב כדי לראות שהוא זז."},
+      {a:["a sharp increase","עלייה חדה"], b:["a slight increase","עלייה קלה"], w:"sharp: הקו בגרף כמעט עומד, והעלייה גדולה ומהירה. slight: צריך להתקרב כדי לראות שהוא זז. שני התארים באים לפני increase או drop. כפועל אומרים rose sharply או rose slightly, עם ly."},
       {a:["Prices rose.","המחירים עלו. (בלי מושא)"], b:["They raised prices.","הם העלו את המחירים. (עם מושא)"], w:"rise לא מקבל אחריו דבר: המחיר עולה לבד. raise חייב דבר אחריו: מישהו מעלה את המחיר."},
       {a:["Sales increased in May.","המכירות עלו במאי."], b:["Sales have increased since May.","המכירות עולות מאז מאי."], w:"May נגמר, ולכן increased. since May אומר ״ממאי ועד היום״, ולכן have increased."}
     ],

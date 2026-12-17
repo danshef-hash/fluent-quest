@@ -393,8 +393,8 @@ mark{background:var(--amber);color:var(--onamber);border-radius:5px;padding:0 4p
 @keyframes popc{40%{transform:scale(1.5)}}
 .heb0{font-size:18px;color:var(--mut);margin:0 0 8px}
 .blank{display:inline-block;min-width:74px;border-bottom:3px solid var(--sky);line-height:1;margin:0 3px}
-.wd{border-bottom:2px dotted var(--staroff);cursor:pointer}.wd:active{background:var(--pick)}
-.wpop{position:fixed;z-index:40;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 14px;max-width:calc(100vw - 16px);font-size:16px;line-height:1.35;box-shadow:0 6px 20px var(--shade);animation:celin .15s}.wpop b{display:block;font-size:15px;opacity:.75}
+w-s{min-width:auto}.wd{text-decoration:underline dotted;text-decoration-color:var(--wdl,var(--staroff));text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-skip-ink:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.wd:active{background:var(--pick)}
+.wpop{position:fixed;z-index:40;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 14px;max-width:calc(100vw - 16px);font-size:16px;line-height:1.35;box-shadow:0 6px 20px var(--shade);animation:celin .15s}.wpop b{display:block;font-size:15px;opacity:.75}.wpop i{font-style:normal;font-weight:400}.wph{padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}.wph span{font-weight:700}button,summary,a{-webkit-touch-callout:none}.tipw{margin-top:16px}.tipw p{font-size:17px;line-height:1.6;margin:0 0 10px}.pqs b{font-weight:700}.pqs .en{font-weight:500}
 .orow{grid-template-columns:repeat(3,minmax(0,1fr))}.orow button,.orow button.ltr{text-align:center;padding:12px 2px;font-size:18px;font-weight:700}.osm button,.osm button.ltr{font-size:16px}
 .link{display:block;margin:16px auto 0;min-height:44px;border:0;background:transparent;color:var(--mut);text-decoration:underline;text-underline-offset:4px;font-size:15px;padding:6px 12px}
 .acts{position:fixed;left:0;right:0;bottom:0;z-index:6;max-width:760px;margin:0 auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 18px)}
@@ -987,7 +987,7 @@ if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-schem
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-16j";
+const APP_VERSION="fq-2026-12-17a";
 /* ---- content_common.js ---- */
 /* Shared by every unit file. Loaded first. */
 window.FQ_CTX = {work:"עבודה",tech:"טכנולוגיה",travel:"טיולים",food:"אוכל",home:"בית ומשפחה",friends:"חברים",fun:"פנאי",feel:"רגשות",learn:"לימודים",daily:"יומיום"};
@@ -1175,7 +1175,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["I have a house big.","(סדר שגוי)"], b:["I have a big house.","יש לי בית גדול."], w:"קודם התיאור ואחריו הדבר: big house. בעברית זה הפוך, ולכן צריך להחליף את הסדר בראש."},
-      {a:["The house big.","(חסר is)"], b:["The house is big.","הבית גדול."], w:"באנגלית לכל משפט חייב להיות פועל. כשרק מתארים, הפועל הוא is."},
+      {a:["The house big.","(חסר is)"], b:["The house is big.","הבית גדול."], w:"באנגלית לכל משפט חייב להיות פועל. בעברית ״הבית גדול״ הוא משפט שלם בלי שום פועל, ולכן ישראלים אומרים The house big. כשרק מתארים משהו, הפועל שממלא את המקום הוא is: The house is big."},
       {a:["two bigs houses","(שגוי)"], b:["two big houses","שני בתים גדולים"], w:"ה־s של הרבים מצטרף רק לדבר שסופרים (houses). התיאור big נשאר תמיד בלי s."},
       {a:["a old car","(שגוי)"], b:["an old car","מכונית ישנה"], w:"old מתחילה בצליל של תנועה (אוֹ), ולכן an. a old קשה להגייה, כי שתי תנועות נפגשות."}
     ],
@@ -1373,7 +1373,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["I'm cold.","קר לי."], b:["It's cold.","קר (בחוץ, בחדר)."], w:"I'm cold מדבר על מה שאתה מרגיש. It's cold מדבר על מזג האוויר או על המקום."},
-      {a:["I'm cold.","קר לי."], b:["I have a cold.","אני מצונן."], w:"have a cold היא מחלה, הצטננות. כדי להגיד שקר לך אומרים I'm cold."},
+      {a:["I'm cold.","קר לי."], b:["I have a cold.","אני מצונן."], w:"I'm cold אומר איך אתה מרגיש עכשיו: קר לך, ואולי כדאי לסגור חלון. I have a cold היא מחלה: יש לך הצטננות, עם נזלת ושיעול. המילה cold זהה, וכל ההבדל הוא בין am לבין have a."},
       {a:["I'm interested.","אני מתעניין, זה מעניין אותי."], b:["I'm interesting.","אני מעניין (אנשים מתעניינים בי)."], w:"interested מתאר מה שאתה מרגיש. interesting מתאר משהו שמעורר עניין אצל אחרים."},
       {a:["She's a teacher.","היא מורה."], b:["She's the teacher.","היא המורה (המסוימת)."], w:"a מציינת מקצוע או אחת מרבות. the מציינת מישהי מסוימת שכולם יודעים על מי מדובר."}
     ],
@@ -1483,7 +1483,7 @@ window.UNITS.push({
       {a:["Are you tired?","אתה עייף? (שאלה רגילה)"], b:["You're tired?","אתה עייף?! (הפתעה)"], w:"בשאלה רגילה are בא לפני you. כשמשאירים את הסדר הרגיל ורק מעלים את הקול, זה נשמע כמו ״רגע, באמת?״."},
       {a:["I'm not ready.","אני לא מוכן."], b:["I don't know.","אני לא יודע."], w:"ready הוא תיאור, ולכן am ואחריו not. know הוא פועל, ולכן השלילה שלו היא don't."},
       {a:["Yes, I am.","כן (אני)."], b:["Yes, I do.","כן (עושה)."], w:"התשובה הקצרה חוזרת על המילה הראשונה מהשאלה: שאלו Are, עונים am. שאלו Do, עונים do."},
-      {a:["How old are you?","בן כמה אתה?"], b:["How are you?","מה שלומך?"], w:"old אחרי How שואל על גיל. בלי old זו שאלה על איך אתה מרגיש."}
+      {a:["How old are you?","בן כמה אתה?"], b:["How are you?","מה שלומך?"], w:"old אחרי How שואל על גיל, והתשובה היא מספר: I'm 34. בלי old זו שאלה על איך אתה מרגיש, והתשובה היא I'm good, thanks. מי ששוכח את old שואל אדם לשלומו במקום לשאול בן כמה הוא."}
     ],
     examples: [
       {e:"Are you from Israel?", h:"אתה מישראל?", c:"travel"},
@@ -2022,7 +2022,7 @@ window.UNITS.push({
       {a:["Are you a teacher?","אתה מורה?"], b:["Do you teach?","אתה מלמד?"], w:"teacher הוא שם של מקצוע, ואין פועל, ולכן be. teach הוא פועל, ולכן do. המשמעות כמעט זהה, והמבנה שונה."},
       {a:["Do you like coffee?","אתה אוהב קפה (באופן כללי)?"], b:["Would you like some coffee?","אתה רוצה קפה (עכשיו)?"], w:"Do you like שואל על טעם, באופן כללי. Would you like היא הצעה מנומסת: אתה רוצה עכשיו?"},
       {a:["Do you work here?","אתה עובד כאן (באופן קבוע)?"], b:["Are you working today?","אתה עובד היום?"], w:"Do you work שואל על הקבוע: כאן מקום העבודה שלך? Are you working שואל רק על היום או על עכשיו, ותלמד אותו בעולם 2."},
-      {a:["Does she know?","היא יודעת?"], b:["Is she sure?","היא בטוחה?"], w:"know הוא פועל, ולכן does. sure הוא תיאור, ולכן is."}
+      {a:["Does she know?","היא יודעת?"], b:["Is she sure?","היא בטוחה?"], w:"know הוא פועל רגיל (לדעת), ולכן השאלה מתחילה ב־Does, והפועל נשאר בלי s. sure הוא תיאור (בטוח), ולכן is פשוט קופץ להתחלה. Is she know? ו־Does she sure? שניהם שגויים, כי כל אחד לקח את הקרון של השני."}
     ],
     examples: [
       {e:"Do you speak English?", h:"אתה מדבר אנגלית?", c:"learn"},
@@ -2082,7 +2082,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "אלה שאלות שמבקשות מידע, ולא רק כן או לא: איפה, מה, מתי, איך, למה, מי, כמה. Where do you live? What does she do? How often do you cook?"
+        "אלה שאלות שמבקשות מידע, ולא רק כן או לא: איפה, מה, מתי, איך, למה, מי, כמה. Where do you live? What does she do? How often do you cook?","התשובה לשאלה כזאת היא אף פעם לא Yes או No, אלא פרט: In Haifa. She's a nurse. Twice a week. לכן מילת השאלה היא החלק הכי חשוב, והיא תמיד המילה הראשונה במשפט."
       ]},
       {h:"איך בונים את זה", p:[
         "§מילת שאלה + do / does + מי + פועל בבסיס + השאר?",
@@ -2435,7 +2435,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["I have a car.","יש לי רכב."], b:["I have to go.","אני חייב ללכת."], w:"הסתכל מה בא אחרי have. דבר (a car)? זה ״יש לי״. המילה to ואחריה פועל (to go)? זה ״אני חייב״."},
-      {a:["There's a pool.","יש בריכה (במקום)."], b:["We have a pool.","יש לנו בריכה (שלנו)."], w:"There's a pool רק מספר שיש בריכה. We have a pool אומר שהיא שלנו."},
+      {a:["There's a pool.","יש בריכה (במקום)."], b:["We have a pool.","יש לנו בריכה (שלנו)."], w:"There's a pool רק מספר שיש בריכה במקום הזה, בלי לומר של מי היא. We have a pool אומר שהיא שלנו. בעברית שני המשפטים מתחילים ב״יש״, ולכן צריך לשאול: יש במקום (there is), או יש למישהו (have)?"},
       {a:["I have a cold.","אני מצונן."], b:["I'm cold.","קר לי."], w:"cold הוא פעם ״קור״ ופעם ״הצטננות״. עם have a זו מחלה. עם am זו הרגשה."},
       {a:["Do you have time?","יש לך זמן (פנוי)?"], b:["Do you have the time?","מה השעה? (יודע מה השעה?)"], w:"מילה אחת קטנה משנה הכול: time בלי the הוא ״זמן פנוי״, ו־the time הוא ״השעה״."}
     ],
@@ -2910,7 +2910,7 @@ window.UNITS.push({
       {h:"לפני שעה", e:"an hour ago", n:"ב־hour ה־h לא נשמעת, והמילה נשמעת ״אַוֶור״. לכן an, למרות האות h."}
     ],
     pairs: [
-      {a:["I need a pen.","אני צריך עט (כלשהו)."], b:["I need the pen.","אני צריך את העט (המסוים)."], w:"a pen: כל עט יתאים. the pen: עט אחד מסוים, ושנינו יודעים איזה."},
+      {a:["I need a pen.","אני צריך עט (כלשהו)."], b:["I need the pen.","אני צריך את העט (המסוים)."], w:"a pen: כל עט יתאים, תן לי אחד. the pen: עט אחד מסוים, ושנינו יודעים איזה, למשל זה שהיה על השולחן. בעברית ההבדל הוא בין ״עט״ לבין ״העט״, ורק במקרה הראשון צריך להוסיף באנגלית מילה שבעברית לא קיימת."},
       {a:["a university","אוניברסיטה (הצליל ״יו״)"], b:["an umbrella","מטרייה (הצליל ״אַ״)"], w:"שתיהן מתחילות באות u, אבל האוזן שומעת דברים שונים: ״יוּניברסיטי״ לעומת ״אַמברלה״. לכן הולכים לפי הצליל ולא לפי האות."},
       {a:["She's a teacher.","היא מורה (המקצוע שלה)."], b:["She's the teacher.","היא המורה (המסוימת, של הכיתה)."], w:"a teacher אומר מה המקצוע שלה. the teacher אומר שהיא המורה המסוימת שדיברנו עליה."},
       {a:["I'd like a coffee.","אני רוצה (כוס) קפה."], b:["I like coffee.","אני אוהב קפה (באופן כללי)."], w:"a coffee הוא כוס אחת, כשמזמינים. coffee בלי כלום הוא המשקה באופן כללי."}
@@ -3211,7 +3211,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["I work from home.","אני עובד מהבית (בדרך כלל)."], b:["I worked from home yesterday.","עבדתי מהבית אתמול."], w:"הפועל לבד מספר מה קורה בדרך כלל. ה־ed מעביר אותו לאתמול: קרה פעם אחת ונגמר."},
-      {a:["I have a car.","יש לי רכב."], b:["I had a car.","היה לי רכב (ועכשיו כבר אין)."], w:"I had אומר שזה כבר לא ככה. דובר אנגלית יבין שהיום אין לך רכב."},
+      {a:["I have a car.","יש לי רכב."], b:["I had a car.","היה לי רכב (ועכשיו כבר אין)."], w:"I have a car: יש לי מכונית היום. I had a car אומר שזה כבר לא ככה, ודובר אנגלית יבין שהיום אין לך רכב. כדי לומר שהייתה לך בעבר ויש לך גם היום, צריך להוסיף את זה במפורש: I still have it."},
       {a:["It was cold.","היה קר (מזג האוויר)."], b:["I was cold.","היה לי קר."], w:"It was מדבר על מה שמסביב: מזג האוויר, החדר. I was מדבר עליך ועל מה שהרגשת."},
       {a:["I left two hours ago.","יצאתי לפני שעתיים."], b:["I left after two hours.","יצאתי אחרי שעתיים."], w:"ago סופר אחורה מהרגע הזה: השעה עכשיו שמונה, יצאתי בשש. after סופר קדימה מנקודה בסיפור: הגעתי, ואחרי שעתיים יצאתי."}
     ],
@@ -3271,7 +3271,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "כך שואלים מה קרה, ומספרים מה לא קרה, בעבר: Did you see the game? I didn't sleep well. Was it expensive?"
+        "כך שואלים מה קרה, ומספרים מה לא קרה, בעבר: Did you see the game? I didn't sleep well. Was it expensive?","בעברית השאלה והשלילה על העבר לא מוסיפות מילה חדשה: ״ראית את המשחק?״, ״לא ישנתי טוב״. באנגלית נכנס קרון אחד, did, והוא לוקח על עצמו את העבר. הפועל שאחריו חוזר לצורה הרגילה: see ולא saw."
       ]},
       {h:"איך בונים את זה", p:[
         "§Did + מי + פועל בבסיס + השאר?",
@@ -3623,7 +3623,7 @@ window.UNITS.push({
       {h:"אני צריך הפסקה", e:"I need a break.", n:"״לצטרך״ הוא מצב, גם אם צריך ברגע זה. לכן I need, ולא I'm needing."}
     ],
     pairs: [
-      {a:["I live in Tel Aviv.","אני גר בתל אביב (זה הבית שלי)."], b:["I'm living with my parents right now.","אני גר אצל ההורים שלי כרגע (באופן זמני)."], w:"live לבד: זה הבית שלי. I'm living: אני שם בינתיים, עד שאמצא משהו."},
+      {a:["I live in Tel Aviv.","אני גר בתל אביב (זה הבית שלי)."], b:["I'm living with my parents right now.","אני גר אצל ההורים שלי כרגע (באופן זמני)."], w:"live לבד אומר שזה הבית הקבוע שלי. I'm living אומר שאני שם בינתיים, עד שאמצא משהו אחר. אותו פועל ואותו מקום, אבל ing מוסיף את הרעיון ״זמני״. לכן על הבית הרגיל שלך אומרים I live."},
       {a:["She plays the piano.","היא מנגנת בפסנתר (יודעת לנגן, מנגנת באופן קבוע)."], b:["She's playing the piano.","היא מנגנת בפסנתר (עכשיו)."], w:"plays: היא יודעת לנגן ועושה את זה מדי פעם. is playing: אתה שומע אותה עכשיו."},
       {a:["I think so.","אני חושב שכן (דעה)."], b:["I'm thinking.","אני חושב (עכשיו, בתהליך)."], w:"I think so הוא תשובה: לדעתי כן. I'm thinking הוא בקשה לזמן: רגע, אני חושב."},
       {a:["He's always late.","הוא תמיד מאחר (עובדה)."], b:["He's always complaining.","הוא כל הזמן מתלונן (וזה מעצבן)."], w:"always late הוא עובדה, כי late הוא תיאור. always complaining עם ing מוסיף טון עצבני: שוב ושוב, ונמאס."}
@@ -3815,7 +3815,7 @@ window.UNITS.push({
       {a:["I'm going to call him.","אני הולך להתקשר אליו (תכננתי)."], b:["I'll call him.","אתקשר אליו (החלטתי עכשיו, או מבטיח)."], w:"I'm going to: התוכנית כבר הייתה לי בראש לפני השיחה. I'll: ההחלטה נולדה עכשיו, תוך כדי שאנחנו מדברים, או שאני מבטיח."},
       {a:["I'm going to the gym.","אני הולך לחדר כושר (עכשיו, או בתוכנית)."], b:["I go to the gym.","אני הולך לחדר כושר (הרגל)."], w:"I'm going: אני בדרך, או שזה בתוכנית להיום. I go: זה ההרגל שלי. אחרי שתיהן בא to the gym."},
       {a:["It's going to rain.","עומד לרדת גשם (רואים עננים)."], b:["It'll rain tomorrow.","מחר ירד גשם (תחזית)."], w:"going to: אני רואה עננים. will: קראתי תחזית, או שזו הדעה שלי. בשני המקרים ירד גשם, רק הסיבה שאני יודע שונה."},
-      {a:["in two days","בעוד יומיים (מעכשיו)"], b:["two days ago","לפני יומיים (מעכשיו)"], w:"in מסתכלת קדימה ובאה לפני הזמן. ago מסתכלת אחורה ובאה אחרי הזמן."}
+      {a:["in two days","בעוד יומיים (מעכשיו)"], b:["two days ago","לפני יומיים (מעכשיו)"], w:"in מסתכלת קדימה ובאה לפני הזמן: in two days הוא ״בעוד יומיים״. ago מסתכלת אחורה ובאה אחרי הזמן: two days ago הוא ״לפני יומיים״. המקום במשפט הפוך מהעברית דווקא ב־ago, ושם רוב הטעויות."}
     ],
     examples: [
       {e:"I'm going to visit my parents this weekend.", h:"אני הולך לבקר את ההורים שלי בסוף השבוע.", c:"home"},
@@ -3898,7 +3898,7 @@ window.UNITS.push({
       ]},
       {h:"במסעדה ובחנות", p:[
         "I'll have the pasta, please. I'll take this one. אלה החלטות ברגע הזה, ולכן will.",
-        "I want the pasta נכון דקדוקית, אבל נשמע חד מול מלצר."
+        "I want the pasta נכון דקדוקית, אבל נשמע חד מול מלצר.","במלון ובחנות זה אותו דבר: I'll pay by card (אשלם בכרטיס). We'll take two tickets (ניקח שני כרטיסים). בעברית אומרים ״אני אקח״, גם כן בעתיד, ולכן כאן התרגום הישיר דווקא עובד."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ״אתקשר אליך״ זו מילה אחת. באנגלית יש שני חלקים: 'll ו־call, ולכן יוצא I will to call (כמו ״הולך ל…״) או I'll calling.",
@@ -4167,7 +4167,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "״הכי״ מתוך קבוצה: the biggest city (העיר הכי גדולה), the best day (היום הכי טוב), the most expensive phone (הטלפון הכי יקר)."
+        "״הכי״ מתוך קבוצה: the biggest city (העיר הכי גדולה), the best day (היום הכי טוב), the most expensive phone (הטלפון הכי יקר).","כשמשווים שני דברים אומרים bigger, ״יותר גדול״. כשמשווים אחד לכל השאר אומרים the biggest, ״הכי גדול״. בעברית שתי המילים, ״יותר״ ו״הכי״, באות ליד תואר שלא משתנה. באנגלית התואר עצמו משתנה, ותמיד בא לפניו the."
       ]},
       {h:"איך בונים את זה", p:[
         "§the + תיאור עם est",
@@ -4187,10 +4187,10 @@ window.UNITS.push({
       ]},
       {h:"one of the …: ברבים", p:[
         "״אחד הכי טובים״: one of the best restaurants, עם s. מתוך הרבה מסעדות, זו אחת.",
-        "one of the best restaurant בלי s היא טעות נפוצה מאוד."
+        "one of the best restaurant בלי s היא טעות נפוצה מאוד.","ההיגיון: קודם יש קבוצה של המסעדות הכי טובות, ולכן רבים. אחר כך בוחרים אחת מתוכה. הפועל מתאים לאחת: One of the best restaurants is near my house (אחת המסעדות הכי טובות נמצאת ליד הבית שלי)."
       ]},
       {h:"the least: הכי פחות", p:[
-        "ההפך של the most הוא the least, ״הכי פחות״: the least expensive (הכי פחות יקר), the least interesting (הכי פחות מעניין)."
+        "ההפך של the most הוא the least, ״הכי פחות״: the least expensive (הכי פחות יקר), the least interesting (הכי פחות מעניין).","בשיחה אפשר גם להשתמש בהפך: במקום the least expensive אומרים לרוב the cheapest. הביטוי at least הוא משהו אחר, ״לפחות״: It costs at least fifty shekels (זה עולה לפחות חמישים שקל)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ״הכי״ בא לפני כל תיאור, בלי שינוי, ולכן יוצא the most big, the most good.",
@@ -4211,7 +4211,7 @@ window.UNITS.push({
       {h:"החבר הכי טוב שלי", e:"my best friend", n:"my כבר אומר איזה חבר, ולכן אין the. בעברית יש שם ה׳, ולכן מתבלבלים."}
     ],
     pairs: [
-      {a:["the best restaurant","המסעדה הכי טובה"], b:["a better restaurant","מסעדה טובה יותר"], w:"better משווה לעוד מסעדה אחת. the best מנצחת את כולן."},
+      {a:["the best restaurant","המסעדה הכי טובה"], b:["a better restaurant","מסעדה טובה יותר"], w:"better משווה בין שני דברים: המסעדה הזו טובה יותר ממסעדה אחרת אחת. the best מנצחת את כולן, ולכן היא תמיד עם the. אם אפשר להוסיף ״מ…״ (טובה יותר מהקודמת), צריך better. אם אפשר להוסיף ״מכולן״, צריך the best."},
       {a:["the most expensive","הכי יקר"], b:["the least expensive","הכי פחות יקר (הכי זול)"], w:"least הוא ההפך של most. the least expensive הוא בפועל הזול ביותר, רק בניסוח עדין."},
       {a:["the biggest city in Israel","העיר הכי גדולה בישראל"], b:["one of the biggest cities in Israel","אחת הערים הכי גדולות בישראל"], w:"the biggest city היא רק אחת. one of the biggest cities אומר שיש כמה גדולות, וזו אחת מהן. לכן cities ברבים."},
       {a:["She has the most experience.","יש לה הכי הרבה ניסיון."], b:["Most people like it.","רוב האנשים אוהבים את זה."], w:"ה־the משנה את המשמעות. the most experience: יותר מכולם. most people, בלי the: רוב האנשים."}
@@ -4388,7 +4388,7 @@ window.UNITS.push({
         "גם כאן, בהצעה: Do you want something to drink? (something, כי מצפים ל״כן״)."
       ]},
       {h:"any במשפט חיובי: ״כל … שהוא״", p:[
-        "You can call me any time (בכל שעה שתרצה). Take any seat (שב איפה שתרצה). Anyone can learn this (כל אחד יכול)."
+        "You can call me any time (בכל שעה שתרצה). Take any seat (שב איפה שתרצה). Anyone can learn this (כל אחד יכול).","בעברית זה ״כל״: בכל זמן, כל אחד, כל דבר. אבל every שונה מ־any: every day הוא כל הימים, אחד אחרי השני, ו־any day הוא יום אחד, לא משנה איזה. You can come any day: תבחר יום אחד שנוח לך."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית שלילה כפולה רגילה: ״אין לי שום זמן״, ״לא ראיתי אף אחד״. לכן יוצא I don't have no time ו־I didn't see nobody.",
@@ -4405,7 +4405,7 @@ window.UNITS.push({
       {h:"לא ראיתי כלום", e:"I didn't see anything.", n:"בעברית יש שתי שלילות (״לא״, ״כלום״). באנגלית רק אחת: didn't שולל, ו־anything משלים."}
     ],
     pairs: [
-      {a:["I have some questions.","יש לי כמה שאלות."], b:["Do you have any questions?","יש לכם שאלות?"], w:"אותו רעיון, ״כמה״. some כשאתה מספר, any כשאתה שואל."},
+      {a:["I have some questions.","יש לי כמה שאלות."], b:["Do you have any questions?","יש לכם שאלות?"], w:"אותו רעיון, ״כמה״ או ״כל מיני״. some באה כשאתה מספר שיש לך, ו־any באה כשאתה שואל אם יש. גם בשלילה באה any: I don't have any questions. בעברית לרוב לא אומרים שום מילה, ובאנגלית המשפט נשמע חסר בלעדיה."},
       {a:["There isn't any milk.","אין חלב."], b:["There's no milk.","אין בכלל חלב."], w:"אותה משמעות: any עם not, ו־no עם פועל חיובי. no נשמע קצת יותר חזק."},
       {a:["Would you like some tea?","תרצה תה? (הצעה)"], b:["Do you have any tea?","יש לך תה? (באמת לא יודע)"], w:"הצעה: some, כי אתה מקווה שיגידו כן. שאלה אמיתית, למשל בחנות: any, כי אתה לא יודע אם יש."},
       {a:["some water","קצת מים"], b:["some apples","כמה תפוחים"], w:"water לא סופרים, ולכן בלי s. apples סופרים, ולכן עם s. המילה some לא משתנה."},
@@ -4467,7 +4467,7 @@ window.UNITS.push({
     sections: [
       {h:"מה זה אומר", p:[
         "המילים האלה אומרות כמה: הרבה, מעט, יותר מדי, מספיק.",
-        "כדי לבחור את המילה הנכונה שואלים שאלה אחת: אפשר לספור את זה?"
+        "כדי לבחור את המילה הנכונה שואלים שאלה אחת: אפשר לספור את זה?","סופרים תפוחים, ימים ואנשים: many apples, a few days. לא סופרים מים, זמן וכסף: much water, a little time. המבחן: אפשר לומר ״אחד, שניים, שלושה״ לפני המילה? אז סופרים. שלושה ימים כן, שלושה מים לא."
       ]},
       {h:"סופרים או לא סופרים", p:[
         "many לדברים שסופרים, תמיד ברבים: many people (הרבה אנשים), many friends (הרבה חברים). גם a few: a few minutes (כמה דקות). בשאלה: How many chairs? (כמה כיסאות?)",
@@ -4478,7 +4478,7 @@ window.UNITS.push({
         "§How many + רבים + do you + פועל?",
         "§How much + דבר שלא סופרים + do you + פועל?",
         "§There are + a lot of + רבים",
-        "§There isn't + much + דבר שלא סופרים"
+        "§There isn't + much + דבר שלא סופרים","כמה שאלות ותשובות כאלה: How many kids do you have? (כמה ילדים יש לך?) How much time do we have? (כמה זמן יש לנו?) There are a lot of people here (יש פה הרבה אנשים). There isn't much milk (אין הרבה חלב). במשפט חיובי a lot of מתאים לשני הסוגים, ולכן הוא הבחירה הבטוחה."
       ]},
       {h:"a lot of בחיוב, much ו־many בשאלה ובשלילה", p:[
         "במשפט חיובי אומרים a lot of, לשני הסוגים: I have a lot of work. There are a lot of people. I have much work נשמע רשמי ומוזר בדיבור.",
@@ -4668,7 +4668,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "חובה: משהו שאין ברירה אלא לעשות. I have to work on Sunday (אני חייב לעבוד ביום ראשון). You must wear a seatbelt (חובה לחגור)."
+        "חובה: משהו שאין ברירה אלא לעשות. I have to work on Sunday (אני חייב לעבוד ביום ראשון). You must wear a seatbelt (חובה לחגור).","בעברית ״חייב״ ו״צריך״ מתחלפים בחופשיות. באנגלית have to הוא הצורה הרגילה בשיחה, לכל חובה שבאה מבחוץ: עבודה, חוק, שעה. must חזק ורשמי יותר, ותמצא אותו בשלטים ובהוראות. כשאתה בספק, have to כמעט תמיד מתאים."
       ]},
       {h:"איך בונים את זה", p:[
         "§I / you / we / they + have to + פועל בבסיס",
@@ -4799,10 +4799,10 @@ window.UNITS.push({
       ]},
       {h:"should, have to, must", p:[
         "should: עצה. אפשר לא לעשות: You should wear a jacket (כדאי, קר).",
-        "have to ו־must: חובה, אין ברירה: You must wear a helmet (חובה)."
+        "have to ו־must: חובה, אין ברירה: You must wear a helmet (חובה).","כדי לבחור, שאל מה קורה אם לא עושים. לא קורה כלום, רק פחות טוב? should. יש עונש, סכנה או בעיה אמיתית? have to או must. מורה אומר You should practice (כדאי לך לתרגל), ושוטר אומר You must stop (אתה חייב לעצור)."
       ]},
       {h:"הצצה קדימה: should have", p:[
-        "You should have called = היית צריך להתקשר (ולא התקשרת). זה ביקורת או חרטה על העבר, ותלמד אותו לעומק בעולם 4."
+        "You should have called = היית צריך להתקשר (ולא התקשרת). זה ביקורת או חרטה על העבר, ותלמד אותו לעומק בעולם 4.","בינתיים מספיק לזהות: אם שמעת should have ואחריו פועל, מדברים על משהו שכבר קרה ואי אפשר לשנות. I should have slept more (הייתי צריך לישון יותר). בדיבור זה נשמע כמעט כמו ״שוּדֶב״, מילה אחת."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "״כדאי לך לנוח״ בעברית עם ל׳, ולכן יוצא You should to rest. אחרי should אין to: You should rest.",
@@ -4822,7 +4822,7 @@ window.UNITS.push({
       {a:["You should wear a jacket.","כדאי לך ללבוש מעיל."], b:["You must wear a helmet.","חובה לחבוש קסדה."], w:"should היא המלצה, והשומע מחליט. must היא חובה, למשל בחוק, ואין מה להחליט."},
       {a:["You should leave now.","כדאי לך לצאת עכשיו."], b:["You'd better leave now.","כדאי לך לצאת עכשיו, אחרת תפספס."], w:"should: לדעתי זה רעיון טוב. had better: אם לא תעשה את זה, משהו רע יקרה. אל תגיד אותו לבוס, כי זה נשמע כמעט כמו איום."},
       {a:["I don't think you should go.","אני לא חושב שכדאי לך ללכת."], b:["I think you shouldn't go.","אני חושב שלא כדאי לך ללכת."], w:"שתיהן מובנות. באנגלית מעדיפים לומר קודם I don't think, וכך הביקורת נשמעת רכה יותר."},
-      {a:["Should I call him?","כדאי שאתקשר אליו?"], b:["Do I have to call him?","אני חייב להתקשר אליו?"], w:"Should I שואל מה דעתך. Do I have to שואל אם יש לי ברירה."}
+      {a:["Should I call him?","כדאי שאתקשר אליו?"], b:["Do I have to call him?","אני חייב להתקשר אליו?"], w:"Should I שואל מה דעתך: האם זה רעיון טוב להתקשר? התשובה היא עצה. Do I have to שואל אם יש לי ברירה: האם אני חייב? התשובה היא כן או לא, והיא תלויה בכלל או בבוס, ולא בדעה."}
     ],
     examples: [
       {e:"You should see a doctor.", h:"כדאי לך ללכת לרופא.", c:"feel"},
@@ -5018,7 +5018,7 @@ window.TOOLS = [
   pairs: [
     {a:["I've been to London.","הייתי בלונדון, מתישהו בחיים."], b:["I went to London last year.","נסעתי ללונדון בשנה שעברה, בזמן מסוים."], w:"הבדיקה: נאמר מתי? לא נאמר, ולכן I've been. נאמר (last year), ולכן I went."},
     {a:["Have you ever met him?","פגשת אותו אי פעם?"], b:["Did you meet him at the party?","פגשת אותו במסיבה?"], w:"ever שואל על כל החיים עד היום. at the party מצביע על ערב אחד שכבר נגמר, ולכן did."},
-    {a:["She's been to Paris.","היא ביקרה בפריז וחזרה."], b:["She's gone to Paris.","היא נסעה לפריז ועדיין שם."], w:"been to: נסעה וחזרה, והיום היא כאן. gone to: נסעה ועוד לא חזרה."},
+    {a:["She's been to Paris.","היא ביקרה בפריז וחזרה."], b:["She's gone to Paris.","היא נסעה לפריז ועדיין שם."], w:"been to: היא נסעה וחזרה, והיום היא כאן ויש לה מה לספר. gone to: היא נסעה ועוד לא חזרה, ולכן אין טעם לחפש אותה במשרד. על עצמך אומרים כמעט תמיד I've been to, כי אתה כאן ומדבר."},
     {a:["I've never tried it.","אף פעם בחיים לא ניסיתי."], b:["I didn't try it.","באותה פעם לא ניסיתי."], w:"I've never tried: אף פעם, בכל החיים. I didn't try: באותו ערב מסוים לא ניסיתי."},
     {a:["This is the first time I've been here.","זו הפעם הראשונה שאני פה. (נכון)"], b:["This is the first time I'm here.","תרגום ישיר מעברית. (טעות)"], w:"אחרי the first time סופרים את הפעמים עד עכשיו, ולכן I've been. I'm here הוא תרגום ישיר מעברית."}
   ],
@@ -5246,7 +5246,7 @@ window.TOOLS = [
     {a:["I've been working here since 2023.","אני עובד פה מאז 2023."], b:["I started working here in 2023.","התחלתי לעבוד פה ב־2023."], w:"I've been working מתאר את כל הדרך מ־2023 ועד היום. I started מתאר רק את היום הראשון."},
     {a:["How long have you been here?","כמה זמן אתה כבר פה?"], b:["How long are you here for?","כמה זמן אתה מתכנן להיות פה?"], w:"have you been מסתכל אחורה: מתי הגעת ועד עכשיו. are you here for מסתכל קדימה: מתי תיסע."},
     {a:["I've known him for years.","אני מכיר אותו כבר שנים."], b:["I've been learning English for years.","אני לומד אנגלית כבר שנים."], w:"״להכיר״ הוא מצב, ולכן known בלי ing. ״ללמוד״ הוא תהליך שאפשר להיות באמצעו, ולכן been learning."},
-    {a:["I've been waiting for 20 minutes.","אני מחכה כבר 20 דקות."], b:["I arrived 20 minutes ago.","הגעתי לפני 20 דקות."], w:"for אומר כמה זמן אני כבר עומד פה. ago מצביע על הרגע שבו הגעתי."}
+    {a:["I've been waiting for 20 minutes.","אני מחכה כבר 20 דקות."], b:["I arrived 20 minutes ago.","הגעתי לפני 20 דקות."], w:"for אומר כמה זמן הדבר נמשך, והוא עוד נמשך: אני עומד פה כבר עשרים דקות. ago מצביע על רגע אחד בעבר, הרגע שבו הגעתי, ולכן הפועל בעבר פשוט. לא אומרים I've arrived 20 minutes ago."}
   ],
   examples: [
     {e:"I've been working here for three years.", h:"אני עובד פה כבר שלוש שנים.", c:"work", a:["I've worked here for three years."]},
@@ -5889,7 +5889,7 @@ window.UNITS.push({
       {a:["I used to live in Haifa.","פעם גרתי בחיפה (היום לא)."], b:["I lived in Haifa for five years.","גרתי בחיפה חמש שנים."], w:"used to לא מקבל מספר או תאריך. ברגע שאומרים כמה זמן (for five years), עוברים לעבר פשוט: I lived."},
       {a:["I used to smoke.","פעם עישנתי."], b:["I usually smoke after lunch.","אני בדרך כלל מעשן אחרי הצהריים (היום)."], w:"used to עובד רק על העבר. על הרגל של היום אומרים usually, ולא I use to."},
       {a:["Did you use to play?","פעם שיחקת?"], b:["Did you play yesterday?","שיחקת אתמול?"], w:"Did you use to שואל על הרגל שהיה פעם. Did you play yesterday שואל על פעם אחת."},
-      {a:["I didn't use to like it.","פעם לא אהבתי את זה (היום כן)."], b:["I don't like it anymore.","אני כבר לא אוהב את זה."], w:"ההפך זה מזה: בראשון פעם לא והיום כן. בשני פעם כן והיום לא."}
+      {a:["I didn't use to like it.","פעם לא אהבתי את זה (היום כן)."], b:["I don't like it anymore.","אני כבר לא אוהב את זה."], w:"ההפך זה מזה. I didn't use to like it: פעם לא אהבתי, והיום כן. I don't like it anymore: פעם אהבתי, והיום כבר לא. שים לב שאחרי didn't כותבים use בלי d, כי did כבר אומר שזה עבר."}
     ],
     examples: [
       {e:"I used to live in Haifa.", h:"פעם גרתי בחיפה.", c:"home"},
@@ -6466,9 +6466,9 @@ window.UNITS.push({
       {h:"אני צריך שתעזור לי", e:"I need you to help me.", n:"אותו מבנה כמו want: need + you + to help. לא I need that you."}
     ],
     pairs: [
-      {a:["I want to call him.","אני רוצה להתקשר אליו (אני)."], b:["I want you to call him.","אני רוצה שאתה תתקשר אליו."], w:"יש מילה בין want ל־to? אז מישהו אחר עושה. אין? אז אתה עושה."},
-      {a:["She asked me to wait.","היא ביקשה ממני לחכות."], b:["She told me to wait.","היא אמרה לי לחכות (הוראה)."], w:"ask משאיר לי אפשרות לסרב. told אומר שנתנו לי הוראה."},
-      {a:["He told me to call.","הוא אמר לי להתקשר."], b:["He told me not to call.","הוא אמר לי לא להתקשר."], w:"מילה אחת, not, הופכת את המשמעות. היא באה לפני to: not to call."},
+      {a:["I want to call him.","אני רוצה להתקשר אליו (אני)."], b:["I want you to call him.","אני רוצה שאתה תתקשר אליו."], w:"בדוק אם יש מילה בין want ל־to. I want to call him: אין, ולכן אני אתקשר. I want you to call him: יש you, ולכן אתה תתקשר. בעברית אומרים ״אני רוצה שתתקשר״, אבל want that you שגוי."},
+      {a:["She asked me to wait.","היא ביקשה ממני לחכות."], b:["She told me to wait.","היא אמרה לי לחכות (הוראה)."], w:"ask היא בקשה, ואני יכול לסרב. tell היא הוראה: אמרו לי מה לעשות. המבנה זהה, מי ואחריו to ופועל, ורק הפועל הראשון משנה את היחסים. ״הבוס אמר לי לחכות״ הוא told, ולא said."},
+      {a:["He told me to call.","הוא אמר לי להתקשר."], b:["He told me not to call.","הוא אמר לי לא להתקשר."], w:"מילה אחת, not, הופכת את המשמעות: בראשון ביקשו ממני להתקשר, ובשני ביקשו שלא אתקשר. המקום שלה קבוע, מיד לפני to. He told me to not call נשמע בדיבור, אבל בכתיבה ובמבחנים הסדר הוא not to call."},
       {a:["Do you want me to help?","אתה רוצה שאעזור?"], b:["Would you like me to help?","תרצה שאעזור? (מנומס יותר)"], w:"שתיהן הצעה לעזור. Would you like מתאים לאורח, ללקוח או למנהל. Do you want מתאים לחברים."}
     ],
     examples: [
@@ -6569,7 +6569,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["My parents let me go.","ההורים שלי הרשו לי ללכת."], b:["My parents made me go.","ההורים שלי הכריחו אותי ללכת."], w:"let: רציתי, והם הרשו. made: לא רציתי, והם הכריחו. המשפט נראה אותו דבר, והסיפור הפוך."},
-      {a:["Let me help.","תן לי לעזור (אני)."], b:["Let's help.","בוא נעזור (ביחד)."], w:"Let me: אני עושה. Let's הוא קיצור של Let us: אנחנו עושים ביחד."},
+      {a:["Let me help.","תן לי לעזור (אני)."], b:["Let's help.","בוא נעזור (ביחד)."], w:"Let me: אני עושה, ומציע את עצמי. Let's הוא קיצור של Let us: אנחנו עושים ביחד, כמו ״בוא נ…״. בשני המקרים הפועל שאחריו בא בלי to. Let's to help היא טעות נפוצה של ישראלים."},
       {a:["They let us park here.","הם מרשים לנו לחנות פה."], b:["They allow us to park here.","מותר לנו לחנות פה (רשמי)."], w:"אותה משמעות, אבל allow נשמע רשמי, ואחריו חייב לבוא to. אחרי let אף פעם לא."},
       {a:["It makes me happy.","זה משמח אותי."], b:["It makes me laugh.","זה מצחיק אותי."], w:"אחרי make me יכול לבוא תיאור (happy) או פועל כמו במילון (laugh). לא makes me to laugh."}
     ],
@@ -6823,7 +6823,7 @@ window.UNITS.push({
         "§will be + V3 (עתיד)",
         "§has / have been + V3 (כבר נעשה)",
         "§can / must / should be + V3",
-        "§is / are being + V3 (בתהליך, עכשיו)"
+        "§is / are being + V3 (בתהליך, עכשיו)","בכל השורות יש be, והוא זה שמשתנה. הצורה השלישית נשארת אותו דבר: It will be fixed (זה יתוקן). It has been fixed (זה כבר תוקן). It can be fixed (אפשר לתקן את זה). It's being fixed (מתקנים את זה עכשיו). לכן מספיק ללמוד את be, והשאר כבר מוכן."
       ]},
       {h:"will be: עתיד", p:[
         "לעתיד אומרים will be: It will be sent tomorrow (זה יישלח מחר). You'll be told (יגידו לך). The winners will be announced on Friday (הזוכים יוכרזו ביום שישי)."
@@ -6858,7 +6858,7 @@ window.UNITS.push({
       {h:"יודיעו לך", e:"You'll be told.", n:"״יודיעו לך״: אתה במרכז, ולכן You'll be told. הפועל told הוא הצורה השלישית של tell."}
     ],
     pairs: [
-      {a:["It was fixed yesterday.","זה תוקן אתמול."], b:["It has been fixed.","זה תוקן (ועכשיו עובד)."], w:"יש זמן (yesterday)? was. אין זמן, והעיקר שזה כבר עובד? has been."},
+      {a:["It was fixed yesterday.","זה תוקן אתמול."], b:["It has been fixed.","זה תוקן (ועכשיו עובד)."], w:"יש זמן שכבר עבר (yesterday)? אומרים was fixed. אין זמן, והעיקר הוא שעכשיו זה עובד? אומרים has been fixed. לכן It has been fixed yesterday שגוי: has been לא מסתדר עם רגע שנגמר."},
       {a:["They will send it.","הם ישלחו את זה."], b:["It will be sent.","זה יישלח."], w:"אותו אירוע בעתיד. בראשון רואים מי ישלח. בשני רואים רק מה יישלח, וזה מתאים למייל רשמי."},
       {a:["The road is repaired.","הכביש מתוקן (מצב)."], b:["The road is being repaired.","הכביש בתיקון עכשיו."], w:"is repaired: התיקון נגמר, הכביש כבר תקין. is being repaired: הפועלים שם עכשיו, ויש פקק."},
       {a:["It can be done.","אפשר לעשות את זה."], b:["It must be done.","חייבים לעשות את זה."], w:"אחרי can, must ו־should המבנה זהה: be ואחריו הצורה השלישית. רק המילה הראשונה משתנה, והיא קובעת אם אפשר, חייבים או כדאי."}
@@ -7328,6 +7328,45 @@ window.GLOSS_GROUPS = [
   [6, ["hook", "irony", "rebuttal"]]
 ];
 
+/* ---- content_dict.js ---- */
+/* The tap dictionary: what a word says when it is tapped (DX in quick.js). word=Hebrew, | between words.
+   Only basic forms: s, ed, ing and 's are found by themselves, and so are the irregular verbs (V3, IRR). The words of the
+   units (VOCAB), the 100 words (WORDS) and the verbs (V3) have their Hebrew there; a word that is here wins.
+   DICT: the words. DICT_NAMES: names of people and places. DICT_BAD: forms that appear only as mistakes, with the right one.
+   DICT_PHR: phrases whose words say something else together; the first word may change its form, and "it" may come inside. */
+window.DICT = `
+a=אחד או אחת, לא מסוים|an=כמו a, לפני צליל של תנועה|the=ה׳ הידיעה|to=ל…, אל|in=ב…, בתוך|on=על, ב… (יום)|at=ב…, אצל, בשעה|of=של|for=בשביל, למשך|from=מ…|with=עם|without=בלי|by=על ידי, ליד, עד (זמן)|about=על, בערך|into=לתוך|up=למעלה|down=למטה|out=החוצה|off=כבוי, ירד מ…|over=מעל, נגמר|before=לפני|after=אחרי|until=עד|than=מאשר (בהשוואה)|as=כמו, בתור, בזמן ש…|like=לאהוב, כמו|and=ו…, וגם|or=או|but=אבל|if=אם|so=אז, לכן, כל כך|when=מתי, כש…|while=בזמן ש…|that=ההוא, ש…|this=זה, הזה|these=אלה, האלה|those=ההם|who=מי, ש…|what=מה|where=איפה|why=למה|how=איך|which=איזה, ש…|whose=של מי, שה… שלו
+my=שלי|your=שלך, שלכם|his=שלו|her=שלה, אותה|our=שלנו|their=שלהם|its=שלו, של הדבר|me=אותי, לי|him=אותו, לו|us=אותנו, לנו|them=אותם, להם|it=זה, הוא או היא (דבר)|not=לא|no=לא, אין, שום|yes=כן|very=מאוד|too=גם, יותר מדי|also=גם|just=רק, הרגע|only=רק|really=באמת, ממש|here=פה, כאן|there=שם (There is: יש)|today=היום|all=כל, הכול|both=שניהם|some=קצת, כמה|any=איזשהו, שום|much=הרבה (כשלא סופרים)|many=הרבה (כשסופרים)|more=יותר, עוד|most=הכי, רוב|less=פחות|few=מעט (כשסופרים)|little=קטן, מעט|other=אחר|another=עוד אחד, אחר|same=אותו דבר|first=ראשון, קודם|last=אחרון, שעבר|next=הבא|am=להיות: הצורה עם I|is=להיות: הצורה עם he, she, it|are=להיות: הצורה עם you, we, they|was=היה, הייתה|were=היו, היית|be=להיות|been=היה (אחרי have)|being=להיות (בתהליך), היותו|do=לעשות, וגם קרון לשאלה ולשלילה|does=הצורה של do עם he, she, it|did=העבר של do, וגם קרון לשאלה על העבר|done=עשוי, גמור (do אחרי have)|have=יש ל…, וגם קרון לפני פועל|has=הצורה של have עם he, she, it|had=העבר של have|will=סימן לעתיד|would=היה… (בדמיון), או בקשה מנומסת|can=יכול, יודע ל…|could=היה יכול, אפשר (בנימוס)|should=כדאי, צריך|must=חייב, או ״בטוח ש…״|might=אולי|may=אולי, מותר|shall=שנ…? (הצעה), רשמי: יהיה
+i=אני|you=אתה, את, אתם|he=הוא|she=היא|we=אנחנו|they=הם, הן|i'm=אני (I am)|you're=אתה, אתם (you are)|he's=הוא (he is או he has)|she's=היא (she is או she has)|it's=זה (it is או it has)|we're=אנחנו (we are)|they're=הם (they are)|i've=I have, לפני פועל בצורה השלישית|you've=you have, לפני פועל בצורה השלישית|we've=we have, לפני פועל בצורה השלישית|they've=they have, לפני פועל בצורה השלישית|i'll=אני… (בעתיד, I will)|you'll=אתה… (בעתיד, you will)|he'll=הוא… (בעתיד, he will)|she'll=היא… (בעתיד, she will)|we'll=אנחנו… (בעתיד, we will)|they'll=הם… (בעתיד, they will)|it'll=זה… (בעתיד, it will)|that'll=זה… (בעתיד, that will)|there'll=יהיה, יהיו (there will)|i'd=I would או I had|you'd=you would או you had|he'd=he would או he had|she'd=she would או she had|we'd=we would או we had|they'd=they would או they had|it'd=it would או it had|don't=לא (do not)|doesn't=לא, עם he, she, it (does not)|didn't=לא, בעבר (did not)|isn't=לא (is not)|aren't=לא (are not)|wasn't=לא היה (was not)|weren't=לא היו (were not)|can't=לא יכול, אסור (cannot)|cannot=לא יכול, אסור|couldn't=לא היה יכול (could not)|won't=לא, בעתיד (will not)|wouldn't=לא היה… (would not)|shouldn't=לא כדאי (should not)|mustn't=אסור (must not)|haven't=לא, עם have (have not)|hasn't=לא, עם has (has not)|hadn't=לא, עם had (had not)|needn't=לא צריך (need not)|should've=היה צריך (should have)|could've=היה יכול (could have)|would've=היה… (would have)|must've=בטח… (must have)|might've=אולי… (might have)|that's=זה (that is)|there's=יש (there is)|here's=הנה (here is)|what's=מה זה, מה (what is)|where's=איפה (where is)|who's=מי (who is)|how's=איך (how is)|when's=מתי (when is)|let's=בוא, בואו נ… (let us)|let=להרשות, לתת ל…
+everyone=כולם|everybody=כולם|everything=הכול|everywhere=בכל מקום|someone=מישהו|somebody=מישהו|something=משהו|somewhere=איפשהו|anyone=מישהו, אף אחד|anybody=מישהו, אף אחד|anything=משהו, שום דבר|anywhere=איפשהו, בשום מקום|nobody=אף אחד|none=אף אחד מהם, כלום|nothing=שום דבר, כלום|nowhere=בשום מקום|thing=דבר|way=דרך|lot=הרבה (a lot)|day=יום|week=שבוע|month=חודש|year=שנה|night=לילה|home=בית, הביתה|one=אחד, אחת|two=שתיים, שניים|three=שלוש|four=ארבע|five=חמש|six=שש|seven=שבע|eight=שמונה|nine=תשע|ten=עשר|eleven=אחת עשרה|twelve=שתים עשרה|thirteen=שלוש עשרה|fourteen=ארבע עשרה|fifteen=חמש עשרה|seventeen=שבע עשרה|nineteen=תשע עשרה|twenty=עשרים|thirty=שלושים|forty=ארבעים|fifty=חמישים|sixty=שישים|hundred=מאה|thousand=אלף|million=מיליון|billion=מיליארד|zero=אפס|second=שני, שנייה|third=שלישי, שליש|fourth=רביעי|fifth=חמישי, חמישית|half=חצי|halves=חצאים|quarter=רבע|double=כפול, להכפיל|once=פעם אחת, ברגע ש…|twice=פעמיים|dozen=תריסר, עשרות (dozens)|please=בבקשה|thanks=תודה|thank=להודות|sorry=סליחה, מצטער|hi=היי|hey=היי|hello=שלום|goodbye=להתראות|bye=ביי|okay=בסדר|ok=בסדר|oh=אה, או|ah=אה|hmm=המממ|huh=מה?, אה?|wow=וואו|yeah=כן (יומיומי)|yep=כן (יומיומי)|nope=לא (יומיומי)|well=טוב, היטב, ובכן|cheers=לחיים, תודה (בריטי)|welcome=ברוך הבא|around=מסביב, בערך|back=בחזרה, גב|again=שוב|together=ביחד|already=כבר|maybe=אולי|because=כי|right=נכון, ימין, זכות|left=שמאל, או העבר של leave|long=ארוך|short=קצר, נמוך|old=ישן, זקן|young=צעיר|great=נהדר, גדול|nice=נחמד, נעים|bad=רע, גרוע|best=הכי טוב|better=טוב יותר, עדיף|worse=גרוע יותר|worst=הכי גרוע|full=מלא|happy=שמח|sad=עצוב|sick=חולה|beautiful=יפה|interesting=מעניין|different=שונה|real=אמיתי|every=כל|each=כל אחד
+english=אנגלית|hebrew=עברית|french=צרפתית, צרפתי|spanish=ספרדית, ספרדי|japanese=יפנית, יפני|italian=איטלקית, איטלקי|arabic=ערבית|american=אמריקאי|british=בריטי|europe=אירופה|european=אירופי|israel=ישראל|israeli=ישראלי|indian=הודי|mediterranean=ים תיכוני|monday=יום שני|tuesday=יום שלישי|wednesday=יום רביעי|thursday=יום חמישי|friday=יום שישי|saturday=שבת|sunday=יום ראשון|january=ינואר|february=פברואר|march=מרץ|april=אפריל|june=יוני|july=יולי|august=אוגוסט|september=ספטמבר|october=אוקטובר|november=נובמבר|december=דצמבר|spring=אביב|summer=קיץ|autumn=סתיו|fall=ליפול, סתיו|winter=חורף|phone=טלפון|office=משרד|city=עיר|country=מדינה, ארץ|student=סטודנט, תלמיד|manager=מנהל|mother=אמא|father=אבא|mom=אמא|dad=אבא|sister=אחות (במשפחה)|brother=אח|son=בן|daughter=בת|wife=אישה (בת זוג)|husband=בעל (בן זוג)|parent=הורה|parents=הורים|lunch=ארוחת צהריים|tea=תה|food=אוכל|restaurant=מסעדה|store=חנות|computer=מחשב|app=אפליקציה
+ability=יכולת|able=מסוגל, יכול|unable=לא מסוגל|above=מעל|absolute=מוחלט|absolutely=לגמרי, בהחלט|abroad=בחוץ לארץ|accent=מבטא|accept=לקבל, להסכים ל…|acceptable=מקובל, מתקבל על הדעת|access=גישה|accident=תאונה|accompanied=בליווי|according=לפי (according to)|account=חשבון|accurate=מדויק|accuse=להאשים|achieve=להשיג|acknowledge=להכיר ב…, להודות ב…|acquire=לרכוש, להשיג|across=מעבר ל…, בכל רחבי|act=לפעול, לשחק|action=פעולה|active=פעיל|actual=ממשי, אמיתי|actually=בעצם, למעשה|ad=פרסומת, מודעה|add=להוסיף|addition=תוספת (in addition: בנוסף)|additional=נוסף|address=כתובת, לטפל ב…|adjective=תואר (מילת תיאור)|admit=להודות, להתוודות|admittedly=יש להודות ש…|adult=מבוגר|advance=התקדמות (in advance: מראש)|adverb=תואר הפועל|advice=עצה, עצות|advise=לייעץ|advisor=יועץ|advocate=לתמוך ב…, תומך|affect=להשפיע על|afraid=מפחד (I'm afraid: לצערי)|afternoon=אחר הצהריים|age=גיל|agency=סוכנות|agent=סוכן, נציג|aggressive=תוקפני|ago=לפני (זמן)|agree=להסכים|agreement=הסכם, הסכמה|ahead=קדימה, לפני|ai=בינה מלאכותית|aim=לכוון, מטרה|air=אוויר|airline=חברת תעופה|airport=שדה תעופה|alarm=שעון מעורר, אזעקה|alert=ערני, התראה|alive=חי|allow=להרשות|almost=כמעט|alone=לבד|along=לאורך, יחד עם|although=למרות ש…|always=תמיד|amaze=להדהים|amazing=מדהים|ambitious=שאפתני|amount=כמות, סכום|analyst=אנליסט|angry=כועס|animal=חיה|announce=להודיע, להכריז|answer=תשובה, לענות|anymore=כבר לא|anytime=בכל זמן|anyway=בכל מקרה|apart=בנפרד|apartment=דירה|api=ממשק בין תוכנות|apologize=להתנצל|apology=התנצלות|appear=להופיע, להיראות|apple=תפוח|applicant=מועמד|application=בקשה, מועמדות, אפליקציה|apply=להגיש מועמדות, לחול|appointment=תור, פגישה|appreciate=להעריך|approach=גישה, להתקרב|approve=לאשר|arabic=ערבית|area=אזור|arguably=אפשר לטעון ש…|argue=להתווכח, לטעון|argument=טיעון, ויכוח|arm=זרוע, יד|arrange=לארגן, לתאם|arrangement=סידור|arrest=לעצור (משטרה)|arrival=הגעה|arrive=להגיע|art=אמנות|article=מאמר, כתבה, וגם: a או the|artist=אמן|asap=בהקדם האפשרי|aside=הצידה, חוץ מ…|ask=לשאול, לבקש|asleep=ישן|assist=לסייע|assistance=סיוע|assistant=עוזר, עוזרת|assume=להניח (לחשוב)|assumption=הנחה (מחשבה)|atm=כספומט|attach=לצרף|attachment=קובץ מצורף|attack=לתקוף, התקפה|attend=להשתתף ב…|attention=תשומת לב|audience=קהל|aunt=דודה|automation=אוטומציה|available=זמין, פנוי|average=ממוצע|avoid=להימנע מ…|awake=ער|award=פרס|aware=מודע|away=רחוק, משם|awful=נורא|awkward=מביך
+baby=תינוק|background=רקע|bag=תיק, שקית|bake=לאפות|bakery=מאפייה|balance=איזון, יתרה|ball=כדור|ballpark=אצטדיון (ballpark figure: הערכה גסה)|banana=בננה|band=להקה|bank=בנק|bar=בר, מוט|bare=חשוף|bark=לנבוח|base=בסיס|basic=בסיסי|basically=בעצם, בגדול|basketball=כדורסל|bath=אמבטיה|bathroom=שירותים, חדר אמבטיה|battery=סוללה|beach=חוף|bear=דוב, לשאת|beard=זקן (על הפנים)|beat=לנצח, להרביץ|become=להפוך ל…, להיעשות|bed=מיטה|bedroom=חדר שינה|beg=להתחנן|begin=להתחיל|beginner=מתחיל|beginning=התחלה|behind=מאחורי|believe=להאמין|bell=פעמון|belong=להיות שייך|below=מתחת|bench=ספסל|beside=ליד|bet=להתערב (I bet: בטוח ש…)|between=בין|bias=הטיה, דעה קדומה|big=גדול|bike=אופניים|bill=חשבון|bird=ציפור|birthday=יום הולדת|bit=קצת (a bit)|bite=לנשוך, ביס|bitterly=במרירות|black=שחור|blame=אשמה, להאשים|blood=דם|blow=לנשוב, לפוצץ|blue=כחול|board=לוח, לעלות (למטוס)|boarding=עלייה למטוס|boat=סירה|body=גוף|boil=לרתוח, להרתיח|bone=עצם|book=ספר, להזמין מקום|border=גבול|border-control=ביקורת גבולות|bore=לשעמם|bored=משועמם|boring=משעמם|born=נולד|borrow=לשאול, ללוות|boss=בוס|bother=להטריד, לטרוח|bottle=בקבוק|bottom=תחתית|bowl=קערה|box=קופסה|boy=ילד, בן|brain=מוח|branch=סניף, ענף|brand=מותג|bread=לחם|break=לשבור, הפסקה|breakfast=ארוחת בוקר|breath=נשימה|breathe=לנשום|bridge=גשר|brief=קצר, תמציתי|briefly=בקצרה|bright=בהיר, מבריק|brilliant=מבריק|brilliantly=בצורה מבריקה|bring=להביא|broken=שבור, מקולקל|brown=חום|budget=תקציב|bug=באג, חרק|build=לבנות|building=בניין|burn=לשרוף|bus=אוטובוס|bush=שיח|business=עסק, עסקים|businesslike=ענייני|busy=עסוק|butter=חמאה|button=כפתור|buy=לקנות
+café=בית קפה|cafe=בית קפה|cake=עוגה|calendar=יומן, לוח שנה|call=להתקשר, לקרוא ל…|caller=מי שמתקשר|calm=רגוע, להרגיע|camera=מצלמה|camp=מחנה, לעשות קמפינג|cancel=לבטל|candidate=מועמד|candle=נר|capital=עיר בירה, הון|car=מכונית|card=כרטיס|care=אכפת, לטפל, זהירות|career=קריירה|careful=זהיר|carefully=בזהירות|carry=לשאת, לסחוב|cart=עגלה|case=מקרה, מזוודה, תיק|cash=מזומן|cat=חתול|catch=לתפוס|cause=לגרום, סיבה|celebrate=לחגוג|cent=סנט|center=מרכז|centre=מרכז|century=מאה (שנים)|ceo=מנכ״ל|certain=בטוח, מסוים|certainly=בהחלט|certainty=ודאות|chair=כיסא|challenge=אתגר|chance=סיכוי, הזדמנות|change=לשנות, שינוי, עודף|chapter=פרק|charge=לחייב (כסף), לטעון (סוללה)|charger=מטען|chart=תרשים|chat=לפטפט, שיחה|cheap=זול|check=לבדוק, חשבון (במסעדה)|check-in=רישום בכניסה|cheese=גבינה|chef=שף|chess=שחמט|chicken=עוף|child=ילד|children=ילדים|chip=שבב, צ׳יפס|chocolate=שוקולד|choice=בחירה|choose=לבחור|chunk=גוש מוכן|church=כנסייה|churn=נטישת לקוחות|cinema=קולנוע|circle=עיגול|circumstance=נסיבה|claim=לטעון, טענה|class=שיעור, כיתה|classroom=כיתה|clause=חלק משפט, סעיף|clean=נקי, לנקות|clear=ברור, לפנות|clearly=בבירור|click=לחיצה, ללחוץ|client=לקוח|climb=לטפס|clock=שעון (קיר)|close=לסגור, קרוב|closed=סגור|closet=ארון בגדים|clothes=בגדים|cloud=ענן|club=מועדון|co-founder=שותף מייסד|coach=מאמן|coast=חוף|coat=מעיל|code=קוד|coffee=קפה|cold=קר, הצטננות|collapse=להתמוטט|colleague=עמית לעבודה|collect=לאסוף|collector=אספן|college=מכללה|collocation=צירוף מילים קבוע|color=צבע|colorful=צבעוני|column=טור|comb=מסרק|come=לבוא|comfortable=נוח|comma=פסיק|comment=הערה, תגובה|common=נפוץ, משותף|communicate=לתקשר|communication=תקשורת|commute=הנסיעה לעבודה, לנסוע לעבודה|company=חברה|comparative=צורת ההשוואה (bigger)|compare=להשוות|comparison=השוואה|complain=להתלונן|complaint=תלונה|complete=שלם, להשלים|completely=לגמרי|complex=מורכב|complicated=מסובך|compliment=מחמאה|concern=דאגה, חשש|concert=קונצרט, הופעה|concession=ויתור, הודאה בנקודה|conclude=להסיק, לסכם|conclusion=מסקנה|condition=תנאי, מצב|conditional=משפט תנאי|conference=כנס|confidence=ביטחון עצמי|confident=בטוח בעצמו|confirm=לאשר|confuse=לבלבל|confused=מבולבל|confusing=מבלבל|confusion=בלבול|congratulations=מזל טוב|connect=לחבר|connection=חיבור, קשר|connector=מילת חיבור|consider=לשקול (לחשוב על)|consistently=באופן עקבי|consonant=עיצור (צליל)|contact=קשר, ליצור קשר|contain=להכיל|context=הקשר|continue=להמשיך|continuous=מתמשך (ing)|contract=חוזה|contraction=קיצור (I'm)|contrast=ניגוד (in contrast: לעומת זאת)|control=שליטה, לשלוט|convenience=נוחות|convenient=נוח, מתאים|conversation=שיחה|convince=לשכנע|cook=לבשל, טבח|cookie=עוגייה|cooking=בישול|cool=מגניב, קריר|cop=שוטר|copy=העתק, להעתיק|corner=פינה|correct=נכון, לתקן|correctly=נכון, כמו שצריך|cost=לעלות (מחיר), עלות|cot=מיטת תינוק|cough=להשתעל, שיעול|count=לספור|countable=שאפשר לספור|course=קורס, מנה|court=בית משפט, מגרש|cousin=בן דוד, בת דודה|cover=לכסות|coworker=עמית לעבודה|cozy=נעים וחמים|crash=לקרוס, תאונה|crazy=משוגע|create=ליצור|creative=יצירתי|creativity=יצירתיות|credit=אשראי, קרדיט|critic=מבקר|criticism=ביקורת|criticize=לבקר (ביקורת)|cross=לחצות|crowd=קהל, המון|crowded=צפוף|cry=לבכות|cto=מנהל טכנולוגיות ראשי|cultural=תרבותי|culture=תרבות|cup=כוס, ספל|curiosity=סקרנות|curious=סקרן|current=נוכחי|currently=כרגע|customer=לקוח|cut=לחתוך, לקצץ|cute=חמוד|cv=קורות חיים
+daily=יומי, בכל יום|damage=נזק|dance=לרקוד, ריקוד|dangerous=מסוכן|dark=חשוך, כהה|data=נתונים|date=תאריך, דייט|dead=מת|deadline=מועד אחרון|deadpan=הומור בפנים רציניות|deal=עסקה (deal with: לטפל ב…)|dear=יקר (בפתיחת מכתב: שלום רב)|debate=ויכוח, דיבייט|decide=להחליט|decision=החלטה|deck=מצגת|declare=להצהיר|decline=לסרב, ירידה|decrease=לרדת, ירידה|deduction=הסקה|deep=עמוק|deeply=עמוק, מאוד|defensive=מתגונן|defensively=בהתגוננות|define=להגדיר|definitely=בהחלט|definition=הגדרה|degree=מעלה, תואר|delay=עיכוב, לעכב|delete=למחוק|delicious=טעים|deliver=לספק, למסור|delivery=משלוח, אספקה|demo=הדגמה|dentist=רופא שיניים|deny=להכחיש|department=מחלקה|depend=להיות תלוי|describe=לתאר|description=תיאור|desert=מדבר|deserve=להיות ראוי ל…|design=עיצוב, לעצב|designer=מעצב|desk=שולחן עבודה|despite=למרות|dessert=קינוח|destroy=להרוס|detail=פרט|determine=לקבוע|develop=לפתח|developer=מפתח, מתכנת|development=פיתוח|devil=שטן|dictionary=מילון|die=למות|diet=דיאטה|difference=הבדל|differently=אחרת, בצורה שונה|difficult=קשה|dig=לחפור|dinner=ארוחת ערב|dip=ירידה קלה, לטבול|diplomacy=דיפלומטיה|diplomatic=דיפלומטי|direct=ישיר|direction=כיוון|directly=ישירות|directness=ישירות (תכונה)|director=מנהל, במאי|dirty=מלוכלך|disagree=לא להסכים|disagreement=אי הסכמה|disappear=להיעלם|disappoint=לאכזב|disappointed=מאוכזב|disappointing=מאכזב|discount=הנחה (במחיר)|discover=לגלות|discuss=לדון ב…|discussion=דיון|dish=מנה, צלחת|distance=מרחק|dive=לצלול|dizzy=מסוחרר|dock=רציף, מזח|doctor=רופא, רופאה|document=מסמך|dog=כלב|dollar=דולר|door=דלת|dot=נקודה|doubt=ספק, לפקפק|dough=בצק|download=להוריד (קובץ), הורדה|downstairs=למטה (קומה)|dr=ד״ר, דוקטור|dramatic=דרמטי|dramatically=באופן דרמטי|draw=לצייר|dream=חלום, לחלום|dress=שמלה, להתלבש|drink=לשתות, משקה|drive=לנהוג|driver=נהג|drop=להפיל, לרדת, ירידה|dry=יבש|duck=ברווז|due=אמור להגיע, עקב (due to)|dunno=לא יודע (don't know)|during=במהלך|duration=משך זמן|dust=אבק
+eager=להוט|ear=אוזן|early=מוקדם|earlier=מוקדם יותר, קודם|earliest=הכי מוקדם|earn=להרוויח|earth=כדור הארץ, אדמה|easily=בקלות|east=מזרח|easy=קל|eat=לאכול|economy=כלכלה|edtech=טכנולוגיה לחינוך|education=חינוך, השכלה|effect=השפעה|effective=יעיל, אפקטיבי|effort=מאמץ|egg=ביצה|either=גם לא, אחד מהשניים|either-or=או זה או זה|electricity=חשמל|elephant=פיל|elevator=מעלית|else=אחר, עוד|email=מייל|embarrass=להביך|embarrassing=מביך|emergency=חירום|emphasis=הדגשה|emphasize=להדגיש|emphatic=מדגיש|employee=עובד|empty=ריק|encourage=לעודד|encouraging=מעודד|end=סוף, לסיים|energy=אנרגיה|energy-saving=חוסך באנרגיה|engaged=מאורס, מעורב|engineer=מהנדס|enjoy=ליהנות|enough=מספיק|ensure=לוודא|enter=להיכנס, להזין|entire=שלם, כל ה…|entirely=לגמרי|envelope=מעטפה|environment=סביבה|episode=פרק (בסדרה)|equal=שווה|equipment=ציוד|equivalent=שווה ערך|error=שגיאה|escalate=להסלים, להעביר לדרג גבוה|escape=לברוח|especially=במיוחד|essay=חיבור|essential=חיוני|estimate=להעריך, הערכה|even=אפילו (even if: גם אם)|evening=ערב|event=אירוע|eventually=בסוף|ever=אי פעם|everyday=יומיומי|evidence=ראיה, הוכחות|exact=מדויק|exactly=בדיוק|exam=מבחן|example=דוגמה|excellent=מצוין|except=חוץ מ…|excite=לרגש|excited=מתרגש|exciting=מרגש|excuse=תירוץ (Excuse me: סליחה)|exercise=תרגיל, להתעמל|exist=להתקיים|expand=להתרחב|expect=לצפות (למשהו)|expectation=ציפייה|expensive=יקר (במחיר)|experience=ניסיון, חוויה|expert=מומחה|explain=להסביר|explanation=הסבר|explicit=מפורש|express=לבטא, להביע|expression=ביטוי|extend=להאריך|extent=מידה (to some extent: במידה מסוימת)|external=חיצוני|extra=נוסף, אקסטרה|extremely=מאוד, ביותר|eye=עין
+face=פנים, להתמודד עם|fact=עובדה (in fact: למעשה)|fail=להיכשל|failure=כישלון|fair=הוגן|fairer=הוגן יותר|fairly=די, למדי|fairness=הוגנות|fake=מזויף|false=שקר, לא נכון|familiar=מוכר|family=משפחה|famous=מפורסם|fan=מעריץ, מאוורר|fancy=מפואר|far=רחוק|farther=רחוק יותר|farthest=הכי רחוק|farm=חווה|fast=מהיר, מהר|fat=שומן, שמן|fault=אשמה|favor=טובה|favorite=אהוב, מועדף|fear=פחד|feature=תכונה, פיצ׳ר|fee=תשלום, עמלה|feed=להאכיל|feedback=משוב|feel=להרגיש|feeling=תחושה, הרגשה|feet=רגליים (כפות), או מידה|fence=גדר|fewer=פחות (כשסופרים)|fictional=דמיוני, מומצא|field=תחום, שדה|fight=לריב, מריבה|figure=מספר, דמות (figure out: להבין)|file=קובץ, תיק|fill=למלא|film=סרט|final=סופי, אחרון|finally=סוף סוף, לבסוף|finance=כספים|financial=כספי|find=למצוא|fine=בסדר, קנס|finest=הטוב ביותר|finger=אצבע|finish=לסיים|finite=מוגבל|fire=אש, לפטר|firm=חברה, נחרץ|firstly=ראשית|fish=דג|fit=להתאים, בכושר|fix=לתקן|flat=שטוח, דירה (בריטי)|flexible=גמיש|flight=טיסה|floor=קומה, רצפה|flower=פרח|flu=שפעת|fluent=שוטף (דיבור)|fly=לטוס, זבוב|focus=להתמקד, מיקוד|follow=לעקוב, לבוא אחרי|following=הבא (אחרי)|follow-up=המשך, מעקב|font=גופן|fool=טיפש|foot=כף רגל|football=כדורגל, פוטבול|footstep=צעד|forecast=תחזית|foreign=זר|forest=יער|forever=לנצח|forget=לשכוח|forgive=לסלוח|fork=מזלג|form=טופס, צורה|formal=רשמי|former=לשעבר|formula=נוסחה|fortune=הון|forward=קדימה|found=העבר של find, או לייסד|founder=מייסד|four-day=של ארבעה ימים|frame=מסגרת|free=חינם, פנוי, חופשי|freeze=לקפוא|frequency=תדירות|frequently=לעיתים קרובות|fresh=טרי|fridge=מקרר|friend=חבר|friendly=ידידותי|friendship=חברות|front=חזית (in front of: מול)|fruit=פרי|fry=לטגן|fully=באופן מלא|fun=כיף|fund=קרן, לממן|funny=מצחיק|furniture=רהיטים|further=רחוק יותר, נוסף|future=עתיד
+gain=להרוויח, רווח|gala=ערב גאלה|game=משחק|gap=פער|garden=גינה|gate=שער|gather=לאסוף, להתאסף|general=כללי|generally=בדרך כלל, באופן כללי|generous=נדיב|genuine=אמיתי, כן|genuinely=באמת, בכנות|get=לקבל, להשיג, להגיע|gift=מתנה|gimme=תן לי (give me)|girl=ילדה, בחורה|give=לתת|glad=שמח|glass=כוס, זכוכית|glasses=משקפיים|glimpse=הצצה|glue=דבק|go=ללכת, לנסוע|goal=מטרה|gold=זהב|gone=הלך, נעלם (go אחרי have)|gonna=הולך ל… (going to)|good=טוב|gotta=חייב (have got to)|government=ממשלה|grab=לתפוס, לחטוף|grade=ציון, כיתה|gradual=הדרגתי|gradually=בהדרגה|graduate=לסיים לימודים, בוגר|grammar=דקדוק|granddaughter=נכדה|grandfather=סבא|grandma=סבתא|grandmother=סבתא|grandpa=סבא|grandparents=סבא וסבתא|graph=גרף|grateful=אסיר תודה|greatly=במידה רבה|green=ירוק|greet=לברך לשלום|grey=אפור|ground=קרקע|group=קבוצה|grow=לגדול, לצמוח|growth=צמיחה|guarantee=להבטיח, אחריות|guard=שומר|guess=לנחש, ניחוש|guest=אורח|guide=מדריך, להדריך|guilty=אשם|guitar=גיטרה|guy=בחור (guys: חבר׳ה)|gym=חדר כושר
+ha=חה|habit=הרגל|hair=שיער|halfway=באמצע הדרך|hall=אולם, מסדרון|hand=יד|handle=לטפל ב…, להתמודד עם|hang=לתלות (hang out: לבלות)|happen=לקרות|happily=בשמחה|hard=קשה|hardly=בקושי, כמעט לא|harm=נזק, להזיק|harsh=קשוח, בוטה|hat=כובע|hate=לשנוא|head=ראש, לפנות ל…|headache=כאב ראש|health=בריאות|healthy=בריא|hear=לשמוע|heart=לב|heat=חום|heating=חימום|heavily=בכבדות, בחוזקה|heavy=כבד|hebrew-speaker=דובר עברית|hedge=לסייג, לרכך|height=גובה|help=לעזור, עזרה|helpful=מועיל|helpless=חסר אונים|hers=שלה|hesitate=להסס|hidden=נסתר|hide=להסתיר, להתחבא|high=גבוה|highlight=להדגיש, רגע שיא|highly=מאוד, במידה גבוהה|high-tech=הייטק|hike=טיול רגלי, לטייל|hill=גבעה|hint=רמז|hire=להעסיק, לגייס|historic=היסטורי|history=היסטוריה|hit=לפגוע, להיט|hobby=תחביב|hold=להחזיק|hole=חור|holiday=חג, חופשה|homework=שיעורי בית|honest=כן, ישר|honestly=בכנות|honesty=כנות|honey=דבש, מותק|honor=כבוד|hook=וו, פתיחה שתופסת|hope=לקוות, תקווה|horrible=נורא|horse=סוס|hospital=בית חולים|host=מארח, להנחות|hot=חם|hotel=מלון|hour=שעה|house=בית|housekeeping=ניקיון, סידורים|however=אבל, עם זאת|huge=עצום|human=אנושי, בן אדם|humble=צנוע|hummus=חומוס|humor=הומור|hunger=רעב|hungry=רעב (מרגיש)|hunt=לצוד|hurry=למהר|hurt=לכאוב, לפגוע|hut=צריף|hypothetical=היפותטי
+ice=קרח|ideal=אידיאלי|idea=רעיון|idiom=ניב|ignore=להתעלם|illegal=לא חוקי|image=תמונה|imagine=לדמיין|immediate=מיידי|immediately=מייד|impact=השפעה|imperative=ציווי|important=חשוב|impossible=בלתי אפשרי|impress=להרשים|impression=רושם|impressive=מרשים|improve=לשפר, להשתפר|improvement=שיפור|inbox=תיבת דואר נכנס|include=לכלול|income=הכנסה|inconvenience=אי נוחות|increase=עלייה, להגדיל|incredible=מדהים|indeed=אכן|independent=עצמאי|indirect=עקיף|industry=תעשייה, תחום|infinitive=שם הפועל (to go)|influence=השפעה, להשפיע|inform=להודיע|information=מידע|innit=נכון? (בריטי)|innovation=חדשנות|inquire=לברר|inquiry=פנייה, בירור|inside=בפנים, בתוך|insist=להתעקש|inspire=לתת השראה|install=להתקין|instance=מקרה (for instance: למשל)|instead=במקום זה|instruction=הוראה|instrument=כלי, כלי נגינה|insurance=ביטוח|intend=להתכוון|intention=כוונה|interest=עניין, ריבית|interested=מתעניין|internal=פנימי|international=בינלאומי|internet=אינטרנט|interrupt=להפריע, לקטוע|interview=ראיון|interviewer=מראיין|intonation=מנגינת הדיבור|introduce=להציג (אדם)|introduction=הקדמה, היכרות|invent=להמציא|inversion=היפוך סדר המילים|invest=להשקיע|investigate=לחקור|investment=השקעה|investor=משקיע|invitation=הזמנה|invite=להזמין (אדם)|invoice=חשבונית|iron=מגהץ, ברזל|irony=אירוניה|irregular=חריג (לא לפי הכלל)|island=אי|issue=בעיה, נושא|item=פריט|itself=עצמו
+jacket=ז׳קט|jam=ריבה, פקק|java=ג׳אווה (שפת תכנות)|jazz=ג׳ז|jealous=מקנא|job=עבודה, תפקיד|job-interview=ראיון עבודה|jog=לרוץ ריצה קלה|join=להצטרף|joke=בדיחה, להתבדח|journey=מסע|judge=לשפוט, שופט|juice=מיץ|jump=לקפוץ|junk=גרוטאות (junk food: אוכל מהיר)|justice=צדק|keen=להוט|keep=להמשיך, לשמור|key=מפתח, עיקרי|keyboard=מקלדת|keynote=הרצאה מרכזית|kid=ילד (just kidding: סתם, בצחוק)|kill=להרוג|kilometer=קילומטר|kind=סוג, אדיב|kinda=די, סוג של (kind of)|kindly=באדיבות|king=מלך|kingdom=ממלכה|kiss=לנשק, נשיקה|kitchen=מטבח|knee=ברך|knock=לדפוק (בדלת)|know=לדעת, להכיר|knowledge=ידע|known=ידוע|kosher=כשר
+lab=מעבדה|lack=חוסר|lady=גברת|lake=אגם|land=לנחות, אדמה|landlord=בעל הדירה|language=שפה|laptop=מחשב נייד|large=גדול|lately=בזמן האחרון|late=מאוחר, מאחר|later=אחר כך, מאוחר יותר|latte=לאטה|laugh=לצחוק|launch=להשיק, השקה|law=חוק|lawyer=עורך דין|lazy=עצלן|lead=להוביל|leader=מנהיג|leaf=עלה|learn=ללמוד|learner=לומד|least=הכי פחות (at least: לפחות)|leave=לעזוב, לצאת, להשאיר|lecture=הרצאה|leg=רגל|legal=חוקי, משפטי|lemme=תן לי (let me)|lemon=לימון|lend=להשאיל, להלוות|lesson=שיעור|letter=מכתב, אות|level=רמה|liar=שקרן|library=ספרייה|license=רישיון|lie=לשקר, שקר, לשכב|life=חיים|lift=להרים, טרמפ|light=אור, קל|likely=סביר ש…, צפוי|unlikely=לא סביר|limit=גבול, להגביל|limiter=מילה שמצמצמת|line=קו, תור, שורה|link=קישור|list=רשימה|listen=להקשיב|literally=ממש, מילה במילה|live=לגור, לחיות|lively=תוסס|loan=הלוואה|lobby=לובי|local=מקומי|locate=לאתר, למקם|location=מיקום|lock=לנעול, מנעול|locker=לוקר, ארונית|logo=לוגו|lonely=בודד|look=להסתכל, להיראות|loop=לולאה (in the loop: מעודכן)|loose=רפוי, משוחרר|lose=לאבד, להפסיד|loss=הפסד, אובדן|lost=אבוד, או העבר של lose|loud=רועש, בקול רם|love=לאהוב, אהבה|lovely=מקסים|low=נמוך|lower=נמוך יותר, להוריד|luck=מזל|luckily=למזלנו|lucky=בר מזל|luggage=מזוודות, מטען
+machine=מכונה|mad=כועס, משוגע|magazine=מגזין|magic=קסם|mail=דואר|main=עיקרי|mainly=בעיקר|maintain=לתחזק, לשמור על|major=עיקרי, גדול|majority=רוב|make=להכין, לעשות, לגרום ל…|male=זכר, גברי|man=גבר, איש|men=גברים|manage=לנהל, להצליח|management=הנהלה, ניהול|map=מפה|mark=לסמן, ציון|market=שוק|marketing=שיווק|marry=להתחתן|married=נשוי|masterpiece=יצירת מופת|match=משחק, להתאים|math=מתמטיקה|matter=עניין, להיות חשוב|mayor=ראש עיר|mba=תואר שני במנהל עסקים|meal=ארוחה|mean=להתכוון, לומר ש…|meaning=משמעות|means=אומר ש…, אמצעי|meant=התכוון (העבר של mean)|meanwhile=בינתיים|measure=למדוד|meat=בשר|mechanic=מכונאי|media=תקשורת, מדיה|medicine=תרופה|medium=בינוני|meet=לפגוש, להכיר|meeting=פגישה, ישיבה|meetup=מפגש|melt=להימס|member=חבר (בקבוצה)|memory=זיכרון|mention=להזכיר|menu=תפריט|mess=בלגן|message=הודעה, מסר|method=שיטה|microphone=מיקרופון|middle=אמצע|midnight=חצות|mild=עדין, מתון|milk=חלב|mind=מוח, להיות אכפת|mine=שלי (בלי שם אחרי)|minor=קטן, שולי|minute=דקה, רגע|mirror=מראה|miss=להתגעגע, לפספס|missing=חסר|mission=משימה|mistake=טעות|mistaken=טועה|misunderstand=להבין לא נכון|misunderstanding=אי הבנה|mix=לערבב, תערובת|modal=פועל עזר כמו can, must|mode=מצב|model=דגם, מודל|moderate=מתון|moderator=מנחה|modern=מודרני|moment=רגע|money=כסף|mood=מצב רוח|moon=ירח|morning=בוקר|mostly=בעיקר, לרוב|mountain=הר|mount=הר (בשם)|mouse=עכבר|mouth=פה|move=לזוז, לעבור דירה|movie=סרט|mr=מר|mrs=גב׳|ms=גב׳|muffin=מאפין|museum=מוזיאון|music=מוזיקה|musician=מוזיקאי|myself=את עצמי, בעצמי|yourself=את עצמך, בעצמך|himself=את עצמו, בעצמו|herself=את עצמה, בעצמה|ourselves=את עצמנו, בעצמנו|themselves=את עצמם, בעצמם
+name=שם|narrative=סיפור, נרטיב|narrow=צר|nation=אומה|national=לאומי|natural=טבעי|naturally=באופן טבעי|nature=טבע|near=ליד, קרוב|nearby=בסביבה|nearly=כמעט|neat=מסודר|necessarily=בהכרח|necessary=הכרחי|neck=צוואר|need=צריך, צורך|negative=שלילי, שלילה|negotiate=לנהל משא ומתן|neighbor=שכן|neighborhood=שכונה|neither=גם לא, אף אחד מהשניים|nervous=לחוץ, מתרגש|network=רשת|neutral=ניטרלי|never=אף פעם|nevertheless=למרות זאת|new=חדש|news=חדשות|newspaper=עיתון|nicely=יפה, בנחמדות|noise=רעש|noisy=רועש|non-blaming=בלי להאשים|noon=צהריים|normal=רגיל|normally=בדרך כלל|north=צפון|nose=אף|note=הערה, פתק|notebook=מחברת|notes=רשימות|notice=לשים לב, הודעה|noun=שם עצם|now=עכשיו|nowadays=בימינו|number=מספר|nurse=אח או אחות (בבית חולים)|nut=אגוז|nutshell=קליפת אגוז (in a nutshell: על קצה המזלג)
+o'clock=השעה (בשעה עגולה)|object=חפץ, להתנגד, מושא|objection=התנגדות|obligation=חובה|obtain=להשיג, לקבל|obvious=ברור מאליו|obviously=ברור ש…|occasion=הזדמנות, אירוע|occasionally=מדי פעם|occur=לקרות|odd=מוזר|offer=להציע, הצעה|officer=קצין, שוטר|official=רשמי|officially=רשמית|offline=בלי אינטרנט|often=לעיתים קרובות|oil=שמן, נפט|one-bedroom=עם חדר שינה אחד|one-way=בכיוון אחד|one-word=של מילה אחת|online=באינטרנט, מחובר|onto=על, אל תוך|open=לפתוח, פתוח|opener=פתיח|operate=להפעיל|opinion=דעה|opponent=יריב|opportunity=הזדמנות|opposite=הפך, מול|option=אפשרות|optional=לא חובה|orange=תפוז, כתום|order=להזמין, הזמנה, סדר|organize=לארגן|original=מקורי|otherwise=אחרת|ought=צריך, כדאי (ought to)|ours=שלנו|yours=שלך|theirs=שלהם|outcome=תוצאה|outside=בחוץ|overall=באופן כללי|overestimate=להעריך יותר מדי|overload=להעמיס יותר מדי|overnight=בן לילה, במשך הלילה|overuse=להשתמש יותר מדי|owe=להיות חייב (כסף)|own=משלו, להיות הבעלים של|owner=בעלים
+pace=קצב|pack=לארוז, חבילה|package=חבילה|page=עמוד|paid=שילם (העבר של pay)|pain=כאב|paint=לצבוע, צבע|painting=ציור|pair=זוג|pale=חיוור|pan=מחבת|paper=נייר|paragraph=פסקה|pardon=סליחה|park=פארק, לחנות|parking=חניה|part=חלק|partial=חלקי|participant=משתתף|participle=צורת הפועל (done, doing)|particular=מסוים|particularly=במיוחד|partly=חלקית|partner=שותף, בן זוג|party=מסיבה|pass=לעבור, להעביר|passenger=נוסע|passionate=נלהב|passive=סביל|passport=דרכון|password=סיסמה|past=עבר, אחרי|pasta=פסטה|path=שביל|patience=סבלנות|patient=סבלני, מטופל|pattern=תבנית|pause=הפסקה, לעצור לרגע|pay=לשלם|payment=תשלום|peak=שיא|pen=עט|pencil=עיפרון|people=אנשים|per=ל… (per day: ליום)|percent=אחוז|perfect=מושלם|perfectly=בצורה מושלמת|perform=להופיע, לבצע|performance=ביצוע, הופעה|perhaps=אולי|period=תקופה, נקודה|permanent=קבוע|permission=רשות|person=אדם|personal=אישי|personally=אישית, לדעתי|perspective=נקודת מבט|persuade=לשכנע|persuasion=שכנוע|pet=חיית מחמד|pharmacy=בית מרקחת|photo=תמונה|photograph=תצלום|photography=צילום|phrasal=מורכב (phrasal verb: פועל ועוד מילה)|phrase=ביטוי, צירוף|pianist=פסנתרן|piano=פסנתר|pick=לבחור, לקטוף|picture=תמונה|piece=חתיכה, חלק|pig=חזיר|pill=גלולה|pilot=טייס, ניסוי ראשוני|pink=ורוד|pitch=מצגת מכירה, גובה צליל|pizza=פיצה|place=מקום, לשים|plain=פשוט, חלק|plan=תוכנית, לתכנן|plane=מטוס|planet=כוכב לכת|plant=צמח, לשתול|plate=צלחת|platform=רציף, פלטפורמה|play=לשחק, לנגן, הצגה|player=שחקן|pleasant=נעים|pleased=מרוצה|pleasure=עונג|plot=עלילה|plural=רבים (צורה)|pm=אחרי הצהריים (3 PM: שלוש אחר הצהריים)|pocket=כיס|podcast=פודקאסט|poem=שיר (כתוב)|point=נקודה, להצביע|pointless=חסר טעם|police=משטרה|policy=מדיניות|polite=מנומס|politely=בנימוס|pool=בריכה|poor=עני, מסכן|popular=פופולרי|population=אוכלוסייה|pork=חזיר (בשר)|portion=מנה, חלק|position=תפקיד, עמדה|positive=חיובי|possession=שייכות, רכוש|possibility=אפשרות|possible=אפשרי|possibly=אולי|post=לפרסם, פוסט|postpone=לדחות (למועד אחר)|potential=פוטנציאל|power=כוח, חשמל|practical=מעשי|practice=תרגול, לתרגל|praise=לשבח, מחמאה|predict=לחזות|prediction=תחזית|prefer=להעדיף|preference=העדפה|prefix=תחילית|prep=הכנה|preparation=הכנה|prepare=להכין|preposition=מילת יחס (in, on, at)|present=מתנה, הווה, להציג|presentation=מצגת|presenter=מציג|president=נשיא|press=ללחוץ|pressure=לחץ|pretend=להעמיד פנים|pretty=יפה, די|prevent=למנוע|previous=קודם|previously=קודם לכן|price=מחיר|principal=מנהל בית ספר|print=להדפיס|printer=מדפסת|prior=קודם (prior to: לפני)|priority=עדיפות|private=פרטי|prize=פרס|probable=סביר|probably=כנראה|problem=בעיה|process=תהליך|produce=לייצר|product=מוצר|prof=פרופ׳|professional=מקצועי|professor=פרופסור|profit=רווח|program=תוכנית|progress=התקדמות|project=פרויקט|promise=להבטיח, הבטחה|promote=לקדם|promotion=קידום|pronoun=כינוי גוף (he, she)|pronounce=לבטא (מילה)|pronunciation=הגייה|proof=הוכחה|proper=מתאים, כמו שצריך|properly=כמו שצריך|proportion=יחס, שיעור|proposal=הצעה|propose=להציע|protect=להגן|proud=גאה|prove=להוכיח|provide=לספק|public=ציבורי, קהל|publish=לפרסם|pull=למשוך|pun=משחק מילים|purpose=מטרה (on purpose: בכוונה)|purse=תיק יד|push=לדחוף|put=לשים|python=פייתון (שפת תכנות)
+qualify=להתאים, לסייג|quality=איכות|quantity=כמות|question=שאלה|quick=מהיר|quickly=מהר|quiet=שקט|quietly=בשקט|quit=להפסיק, להתפטר|quite=די, לגמרי|quote=ציטוט, הצעת מחיר|radar=מכ״ם|radio=רדיו|rain=גשם, לרדת (גשם)|raise=להרים, לגייס, העלאה|random=אקראי|range=טווח|rarely=לעיתים רחוקות|rate=קצב, שיעור, תעריף|rather=די, מעדיף (would rather)|react=להגיב|reaction=תגובה|reach=להגיע ל…, להשיג|read=לקרוא|reader=קורא|ready=מוכן|realistic=מציאותי|reality=מציאות|realize=להבין, לקלוט|reason=סיבה|reasonable=הגיוני, סביר|rebut=להפריך|rebuttal=הפרכה|receipt=קבלה (על תשלום)|receive=לקבל|recent=אחרון, מהזמן האחרון|recently=לאחרונה|recipe=מתכון|recognize=לזהות|recommend=להמליץ|recommendation=המלצה|record=להקליט, שיא, תיעוד|recruiter=מגייסת, מגייס|red=אדום|reduce=להפחית|refer=להפנות|reframe=להציג מזווית אחרת|refund=החזר כספי|refusal=סירוב|refuse=לסרב|regard=להתייחס ל…|regarding=בנוגע ל…|regards=בברכה|register=להירשם, רמת שפה|registration=הרשמה|regret=להתחרט, להצטער|regular=רגיל, קבוע|regularly=באופן קבוע|reinvent=להמציא מחדש|reject=לדחות, לא לקבל|relate=לקשור|related=קשור|relationship=מערכת יחסים|relative=קרוב משפחה, יחסי|relax=להירגע|relay=להעביר הלאה|release=לשחרר, גרסה|relevant=רלוונטי|reliable=אמין|rely=להסתמך|remain=להישאר|remarkable=יוצא דופן|remember=לזכור|remind=להזכיר|reminder=תזכורת|remote=מרוחק, מהבית|remotely=מרחוק|remove=להסיר|rent=לשכור, שכר דירה|repair=לתקן|repeat=לחזור על|repetition=חזרה|replace=להחליף|reply=להשיב, תשובה|report=דוח, לדווח|reporter=כתב, עיתונאי|represent=לייצג|request=בקשה, לבקש|require=לדרוש|requirement=דרישה|resend=לשלוח שוב|reservation=הזמנת מקום|reserve=להזמין מקום|resolve=לפתור|resource=משאב|respect=כבוד, לכבד|respond=להגיב|response=תגובה|responsibility=אחריות|responsible=אחראי|rest=לנוח, השאר|restart=להפעיל מחדש|result=תוצאה (as a result: כתוצאה מכך)|resume=קורות חיים|rethink=לחשוב מחדש|retire=לפרוש לפנסיה|return=לחזור, להחזיר|revenue=הכנסות|review=לעבור על, ביקורת|rewrite=לכתוב מחדש|rhetorical=רטורי|rhythm=קצב|rice=אורז|rich=עשיר|ride=לרכוב, נסיעה|ridiculous=מגוחך|ring=לצלצל, טבעת|rise=לעלות, עלייה|risk=סיכון|risky=מסוכן|river=נהר|road=כביש, דרך|roadmap=תוכנית דרך|robot=רובוט|rock=סלע|rocket=טיל|role=תפקיד|role-play=משחק תפקידים|roll=לגלגל|roof=גג|room=חדר, מקום|rose=ורד, או העבר של rise|rough=גס, קשה|roughly=בערך|round=עגול, סיבוב|routine=שגרה|row=שורה|rude=גס רוח|rule=כלל|run=לרוץ, לנהל|rush=למהר
+safe=בטוח|safety=בטיחות|salad=סלט|salary=משכורת|sale=מכירה, מבצע|salt=מלח|salty=מלוח|sand=חול|sandwich=כריך|sarcasm=סרקזם|satisfied=מרוצה|sauce=רוטב|save=לשמור, לחסוך|say=להגיד|scale=סולם, קנה מידה|scared=מפוחד|scary=מפחיד|scene=סצנה|schedule=לוח זמנים, לקבוע מועד|school=בית ספר|schwa=שווא (הצליל ə)|science=מדע|scientific=מדעי|scientist=מדען|score=ציון, תוצאה|screen=מסך|scroll=לגלול|sea=ים|search=לחפש, חיפוש|season=עונה|seat=מושב, מקום ישיבה|seatbelt=חגורת בטיחות|secondly=שנית|secret=סוד|section=חלק, סעיף|secure=מאובטח|security=אבטחה|see=לראות|seek=לחפש|seem=להיראות (כאילו)|seldom=לעיתים רחוקות|self-deprecating=שצוחק על עצמו|self-deprecation=צחוק על עצמך|sell=למכור|send=לשלוח|senior=בכיר|sense=חוש, היגיון|sensitive=רגיש|sentence=משפט|separable=שאפשר להפריד|separate=נפרד, להפריד|sequence=רצף|sequencing=סידור לפי סדר|series=סדרה|serious=רציני|seriously=ברצינות|serve=להגיש, לשרת|server=שרת, מלצר|service=שירות|session=מפגש|set=לקבוע, סט|settle=ליישב, להתמקם|several=כמה, אחדים|shadow=צל|shake=לנער, ללחוץ (יד)|shakshuka=שקשוקה|shame=חבל, בושה|shape=צורה|share=לשתף|sharp=חד|sheep=כבשה|sheet=גיליון, סדין|shekel=שקל|shelf=מדף|shell=צדף|shift=משמרת, שינוי|shine=לזרוח|ship=אונייה, לשלוח|shirt=חולצה|shoe=נעל|shoot=לירות, לצלם|shop=חנות, לקנות|shopping=קניות|shot=ירייה, ניסיון|shoulder=כתף|shout=לצעוק|show=להראות, הופעה|shower=מקלחת|shut=לסגור, סגור|shy=ביישן|side=צד|sight=ראייה, מראה|sign=לחתום, שלט, סימן|signal=אות, סימן, לאותת|signature=חתימה|significant=משמעותי|significantly=באופן משמעותי|signpost=תמרור, לסמן לקהל|silence=שתיקה|silent=שקט|silly=טיפשי|sim=סים (כרטיס)|similar=דומה|simple=פשוט|simply=פשוט, בפשטות|since=מאז, מכיוון ש…|sincerely=בכבוד רב|sing=לשיר|singer=זמר|single=יחיד, רווק|sink=כיור, לשקוע|sir=אדוני|sit=לשבת|site=אתר|situation=מצב|sixth-grade=של כיתה ו׳|size=גודל, מידה|skeptical=ספקן|skill=מיומנות|skin=עור|skip=לדלג|sky=שמיים|sleep=לישון, שינה|slide=שקופית, להחליק|slight=קל, קטן|slightly=קצת|slow=איטי|slowly=לאט|small=קטן|smart=חכם|smartphone=טלפון חכם|smell=להריח, ריח|smile=לחייך, חיוך|smoke=לעשן, עשן|smooth=חלק|snack=חטיף|snow=שלג|soap=סבון|social=חברתי|sock=גרב|soft=רך|soften=לרכך|softener=מילה שמרככת|software=תוכנה|solid=מוצק|solution=פתרון|solve=לפתור|sometime=מתישהו|sometimes=לפעמים|song=שיר|soon=בקרוב|sooner=מוקדם יותר|sort=סוג, למיין|sorta=סוג של (sort of)|soul=נשמה|sound=צליל, להישמע|soup=מרק|sour=חמוץ|source=מקור|south=דרום|souvenir=מזכרת|space=מקום, חלל|spam=דואר זבל|speak=לדבר|speaker=דובר, רמקול|special=מיוחד|specific=ספציפי|specifically=במיוחד, באופן ספציפי|speech=נאום, דיבור|speed=מהירות|spell=לאיית|spend=לבזבז, להעביר (זמן)|spicy=חריף|spite=למרות (in spite of)|split=לפצל|spoil=לקלקל, לפנק|spoiler=ספוילר|spoon=כפית|sport=ספורט|spot=מקום, נקודה, להבחין ב…|spread=להתפשט, למרוח|square=ריבוע, כיכר|stable=יציב|stack=לערום|staff=צוות עובדים|stage=במה, שלב|stairs=מדרגות|stand=לעמוד, לסבול|standard=רגיל, תקן|stand-up=סטנדאפ, ישיבה קצרה|star=כוכב|start=להתחיל, התחלה|startup=סטארטאפ|state=מצב, לציין|statement=הצהרה, משפט חיווי|station=תחנה|stay=להישאר|steadily=בהתמדה|steady=יציב|steal=לגנוב|step=צעד, שלב|stick=להיצמד, מקל|still=עדיין|stomach=בטן|stomachache=כאב בטן|stone=אבן|stop=לעצור, להפסיק, תחנה|story=סיפור|storytelling=סיפור סיפורים|straight=ישר|strange=מוזר|stranger=זר|strategy=אסטרטגיה|street=רחוב|strength=כוח|stress=לחץ, הדגשה|stressed=לחוץ|stressful=מלחיץ|strict=קפדן|strong=חזק|strongly=בתוקף, מאוד|structure=מבנה|struggle=להתקשות, מאבק|stuck=תקוע|study=ללמוד, מחקר|stuff=דברים|stupid=טיפש|style=סגנון|subject=נושא|subjectless=בלי נושא|suburb=פרבר|subway=רכבת תחתית|succeed=להצליח|success=הצלחה|successful=מוצלח|such=כזה|sudden=פתאומי|suddenly=פתאום|suffer=לסבול|sufficient=מספיק|sugar=סוכר|suggest=להציע|suggestion=הצעה|suit=חליפה, להתאים|suitcase=מזוודה|sum=סכום, לסכם|summarize=לסכם|summary=סיכום|summit=פסגה|sun=שמש|sunny=שטוף שמש|sunset=שקיעה|superlative=צורת ה״הכי״ (biggest)|supermarket=סופרמרקט|supplier=ספק|support=תמיכה, לתמוך|suppose=להניח (supposed to: אמור ל…)|sure=בטוח|surely=בוודאי|surface=פני השטח|surname=שם משפחה|surprise=הפתעה, להפתיע|surprised=מופתע|surprising=מפתיע|surprisingly=באופן מפתיע|survey=סקר|sushi=סושי|suspend=להשעות, להפסיק זמנית|suspense=מתח|sweat=להזיע, זיעה|sweet=מתוק|swim=לשחות|switch=להחליף, מתג|system=מערכת
+table=שולחן, טבלה|tag=תגית|take=לקחת|tale=מעשייה|talent=כישרון|talk=לדבר, הרצאה|tall=גבוה (אדם, בניין)|tank=מיכל, טנק|target=יעד|task=משימה|taste=טעם, לטעום|tasty=טעים|tax=מס|taxi=מונית|teach=ללמד|teacher=מורה|team=צוות|teammate=חבר לצוות|tech=טכנולוגיה|technical=טכני|technique=שיטה|technology=טכנולוגיה|teen=נער|teenager=נער, מתבגר|tell=לספר, להגיד ל…|temperature=טמפרטורה|temporarily=באופן זמני|temporary=זמני|tend=לנטות ל… (tend to)|tense=מתוח, זמן בדקדוק|term=מונח, תנאי|terrible=נורא|terribly=נורא, מאוד|terrific=נפלא|test=מבחן, לבדוק|text=הודעת טקסט, טקסט|theater=תיאטרון|then=אז, אחר כך|theory=תאוריה|therefore=לכן|thief=גנב|thieves=גנבים|thin=רזה, דק|think=לחשוב|thinner=דק יותר, רזה יותר|third-person=גוף שלישי (he, she, it)|thirsty=צמא|though=למרות ש…, אבל|thought=מחשבה, או העבר של think|thrilled=נרגש ושמח|through=דרך, במשך|throw=לזרוק|thus=לפיכך|ticket=כרטיס|tidy=מסודר|tie=עניבה, לקשור|tight=צמוד, הדוק|till=עד|time=זמן, פעם, שעה|time-sensitive=דחוף|tiny=זעיר|tip=טיפ, קצה|tire=לעייף, צמיג|tired=עייף|tiredness=עייפות|tiring=מעייף|title=כותרת, תואר|tolerate=לסבול|tomorrow=מחר|tone=טון|tongue=לשון|tonight=הלילה, הערב|tool=כלי|tooth=שן|teeth=שיניים|toothache=כאב שיניים|top=ראש, למעלה, מוביל|topic=נושא|torn=קרוע|total=סך הכול|totally=לגמרי|touch=לגעת, מגע|tough=קשה, קשוח|tour=סיור|tourism=תיירות|tourist=תייר|toward=לכיוון|towards=לכיוון|towel=מגבת|town=עיירה, עיר|toy=צעצוע|traction=תאוצה (בעסק)|trade=מסחר, להחליף|traffic=תנועה, פקקים|train=רכבת, להתאמן, להכשיר|training=הכשרה, אימון|transcript=תמליל|transition=מעבר|translate=לתרגם|translation=תרגום|transport=תחבורה|travel=לטייל, לנסוע|traveler=מטייל, נוסע|treat=לטפל, להתייחס, פינוק|tree=עץ|trend=מגמה|trial=ניסיון, משפט|trick=טריק|trip=טיול, נסיעה|trouble=צרה, קושי|truck=משאית|true=נכון, אמיתי|truly=באמת|trust=אמון, לסמוך על|truth=אמת|try=לנסות|tune=מנגינה|turn=לפנות, להפוך, תור|tv=טלוויזיה|twist=תפנית, לסובב|type=סוג, להקליד|typical=טיפוסי|typically=בדרך כלל
+ugly=מכוער|uk=בריטניה|ultimately=בסופו של דבר|umbrella=מטרייה|uncle=דוד|unclear=לא ברור|uncountable=שלא סופרים|under=מתחת|underground=תת קרקעי|understand=להבין|understandable=מובן|understanding=הבנה|understatement=לשון המעטה|unfair=לא הוגן|unfortunate=מצער|unfortunately=לצערי, לצערנו|unhappy=לא שמח|unique=ייחודי|unit=יחידה|university=אוניברסיטה|unless=אלא אם כן|unlike=בניגוד ל…|unnecessary=מיותר|unnoticed=בלי שישימו לב|unreal=לא מציאותי|unusual=לא רגיל|upcoming=הקרוב|update=עדכון, לעדכן|upload=להעלות (קובץ)|upper=עליון|upset=נסער, לצער|upstairs=למעלה (קומה)|urgent=דחוף|usa=ארצות הברית|usd=דולר אמריקאי|use=להשתמש, שימוש|used=משומש (used to: פעם היה)|useful=שימושי|useless=חסר תועלת|user=משתמש|usual=רגיל|usually=בדרך כלל|vacation=חופשה|valid=תקף|valuable=יקר ערך|value=ערך|varied=מגוון|various=שונים, מגוונים|veal=בשר עגל|vegetable=ירק|vegetables=ירקות|vegetarian=צמחוני|venture=מיזם (venture capital: הון סיכון)|verb=פועל (מילת פעולה)|verb-ing=פועל עם ing|verse=בית בשיר, פסוק|version=גרסה|vest=גופייה, אפודה|vet=וטרינר|via=דרך, באמצעות|video=סרטון, וידאו|view=נוף, דעה|viewer=צופה|vile=נתעב|village=כפר|vine=גפן|visa=אשרה, ויזה|visit=לבקר, ביקור|visitor=מבקר|visual=חזותי, תמונה במצגת|vocabulary=אוצר מילים|voice=קול|volume=עוצמת קול, כמות|vote=להצביע, הצבעה|vowel=תנועה (צליל)|vp=סמנכ״ל
+wait=לחכות|waiter=מלצר|waitress=מלצרית|wake=להתעורר, להעיר|walk=ללכת ברגל, הליכה|wall=קיר|wallet=ארנק|wanna=רוצה ל… (want to)|want=לרצות|war=מלחמה|warm=חמים|warmly=בחום|warn=להזהיר|warning=אזהרה|wash=לשטוף, לכבס|waste=לבזבז, בזבוז|watch=לצפות, שעון יד|water=מים|wave=גל, לנופף|weak=חלש|weakness=חולשה|wear=ללבוש|weather=מזג אוויר|website=אתר אינטרנט|wedding=חתונה|weekend=סוף שבוע|weekly=שבועי|weigh=לשקול (משקל)|weight=משקל|weird=מוזר|west=מערב|wet=רטוב|whatever=מה שלא יהיה, לא משנה|wheel=גלגל|whenever=בכל פעם ש…|wherever=בכל מקום ש…|whether=אם (האם… או לא)|whichever=איזה שלא יהיה|white=לבן|whoever=מי שלא יהיה|whole=שלם, כל ה…|whom=את מי (רשמי)|wide=רחב|wi-fi=אינטרנט אלחוטי|wifi=אינטרנט אלחוטי|wild=פראי|willing=מוכן, נכון ל…|win=לנצח, לזכות|wind=רוח|window=חלון|wine=יין|winner=מנצח|wise=חכם|wish=לאחל, הלוואי (I wish)|wit=שנינות|within=בתוך (זמן)|witty=שנון|woman=אישה|women=נשים|wonder=לתהות, פלא|wonderful=נפלא|wood=עץ (חומר)|woo=לחזר אחרי|word=מילה|word-order=סדר המילים|work=לעבוד, עבודה|worker=עובד|working=עובד, פועל|workshop=סדנה|world=עולם|worry=לדאוג|worried=מודאג|worth=שווה|wrap=לעטוף (wrap up: לסיים)|write=לכתוב|writer=סופר, כותב|writing=כתיבה|wrong=לא נכון, טעות|yard=חצר|yellow=צהוב|yesterday=אתמול|yet=עדיין, כבר (בשאלה)|yoga=יוגה|youth=נוער|zone=אזור|zoo=גן חיות
+aux=קיצור של פועל עזר (do, be, have)|adj=קיצור של תואר|adv=קיצור של תואר הפועל|wh-questions=שאלות עם מילת שאלה|wh-word=מילת שאלה (what, where)|if-clause=החלק של המשפט עם if|to-infinitive=to ועוד פועל|ing=סיומת לפעולה שנמצאת באמצע|ed=סיומת של העבר|er=סיומת של ״יותר״|est=סיומת של ״הכי״|ly=סיומת: באופן כזה|ies=s אחרי y: הופכת ל־ies|ier=״יותר״ אחרי y|s=סיומת עם he, she, it, וגם סימן לרבים|es=s אחרי צלילים כמו sh, ch, x|ll=קיצור של will|ve=קיצור של have|re=קיצור של are|d=קיצור של would או had|m=קיצור של am|t=סוף הקיצור של not|n't=קיצור של not|th=הצליל th (לשון בין השיניים)|sh=הצליל ש|ch=הצליל צ׳|ng=הצליל בסוף sing|ps=נ״ב|eg=למשל|vs=מול, לעומת|bedside=ליד המיטה|whatcha=what are you… (יומיומי)|whaddaya=what do you… (יומיומי)|didja=did you…? (יומיומי)|wouldja=would you…? (יומיומי)|coulda=could have (בדיבור)|shoulda=should have (בדיבור)|woulda=would have (בדיבור)|hafta=have to (בדיבור)|wantto=want to|ya=you (בדיבור)|cuz=because (בדיבור)
+'s=קיצור של is או has, או ״של״ אחרי שם|'m=קיצור של am|'re=קיצור של are|'ve=קיצור של have|'ll=קיצור של will|'d=קיצור של would או had|'t=סוף הקיצור של not|em=קיצור של them (בדיבור)|dying=מת, גוסס (die עם ing)|lying=שוכב, או משקר (lie עם ing)|v2=הפועל בעבר (went, saw)|v3=הצורה השלישית (gone, seen)|info=מידע (קיצור של information)|mall=קניון|offense=פגיעה (No offense: בלי להעליב)|shh=ששש (שקט)|setting=הגדרה, סביבה|backache=כאב גב|opening=פתיחה|closing=סיום, סגירה|ending=סוף, סיומת|granted=נכון ש… (מודים בנקודה)|tin=פח, קופסת שימורים|den=מאורה, חדר עבודה|cleft=משפט מפוצל (What I need is…)|en=סיומת של הצורה השלישית (eaten, written)|aught=סיומת של צורת עבר (taught, caught)|mc=מנחה של אירוע|fif=ההתחלה של fifteen ושל fifty|ty=סיומת של עשרות (fifty)|gh=האותיות gh: לרוב לא נשמעות|ie=האותיות ie|goodnight=לילה טוב
+`;
+window.DICT_NAMES = "dana=דנה|daniel=דניאל|dan=דן|ruby=רובי|leo=ליאו|victor=ויקטור|nina=נינה|grace=גרייס|kim=קים|ortiz=אורטיז|noa=נועה|lee=לי|sarah=שרה|tom=תום|linda=לינדה|josh=ג׳וש|maya=מאיה|ben=בן|sam=סאם|emma=אמה|rita=ריטה|omar=עומר|lior=ליאור|grant=גרנט|mark=מארק, לסמן|tali=טלי|karen=קארן|jake=ג׳ייק|stone=סטון, אבן|ross=רוס|chris=כריס|patel=פאטל|helen=הלן|ward=וורד|rachel=רייצ׳ל|stein=שטיין|miller=מילר|smith=סמית׳|cohen=כהן|levi=לוי|collins=קולינס|fisher=פישר|luke=לוק|bell=בל, פעמון|jordan=ג׳ורדן|march=מרץ|claude=קלוד|google=גוגל|linkedin=לינקדאין|react=ריאקט, להגיב|aviv=אביב (Tel Aviv: תל אביב)|tel=תל (Tel Aviv: תל אביב)|haifa=חיפה|eilat=אילת|gedera=גדרה|jerusalem=ירושלים|herzl=הרצל|ichilov=איכילוב|london=לונדון|paris=פריז|berlin=ברלין|rome=רומא|japan=יפן|france=צרפת|spain=ספרד|italy=איטליה|germany=גרמניה|china=סין|brazil=ברזיל|netherlands=הולנד|lisbon=ליסבון|boston=בוסטון|york=יורק (New York: ניו יורק)|jersey=ג׳רזי (New Jersey: ניו ג׳רזי)|brooklyn=ברוקלין|everest=אוורסט|kingdom=ממלכה|states=מדינות (the United States: ארצות הברית)|united=מאוחד|jfk=שדה התעופה JFK בניו יורק|hilton=הילטון|nova=נובה (Nova Labs: שם חברה)|northlight=נורת׳לייט (שם חברה)|tandem=טנדם (שם)|edison=אדיסון";
+window.DICT_BAD = "badder=worse|baddest=the worst|gooder=better|goodest=the best|expensiver=more expensive|willn't=won't|amn't=I'm not|mustnt=mustn't|usedto=used to|nohave=don't have|childs=children|peoples=people|informations=information|advices=advice|goed=went|buyed=bought|eated=ate|comed=came|taked=took|maked=made|thinked=thought|sleeped=slept|writed=wrote|dont=don't|doesnt=doesn't|didnt=didn't|cans=can|musts=must|shoulds=should|wills=will|dat=that|zat=that|tink=think";
+window.DICT_PHR = "a lot=הרבה|a lot of=הרבה|lots of=הרבה|a few=כמה|a little=קצת|a bit=קצת|a couple of=כמה, שניים|right now=ממש עכשיו|right away=מייד|of course=ברור|at least=לפחות|at all=בכלל|at first=בהתחלה|at last=סוף סוף|at home=בבית|at work=בעבודה|at the moment=כרגע|in front of=מול, לפני|in fact=למעשה|in general=באופן כללי|in time=בזמן (לפני שמאוחר)|on time=בזמן, בדיוק|on the other hand=מצד שני|on purpose=בכוונה|as soon as=ברגע ש…|as well=גם|as well as=וגם|as far as=עד כמה ש…|as long as=כל עוד|as if=כאילו|so that=כדי ש…|such as=כמו, למשל|because of=בגלל|instead of=במקום|according to=לפי|due to=עקב|thanks to=בזכות|in spite of=למרות|even if=גם אם|even though=למרות ש…|used to=פעם היה (הרגל שנגמר)|be used to=להיות רגיל ל…|get used to=להתרגל ל…|had better=כדאי מאוד ש…|would rather=מעדיף|would like=רוצה (בנימוס)|have to=חייב, צריך|has to=חייב, צריך|had to=היה חייב|don't have to=לא חייב|going to=הולך ל…, מתכוון ל…|able to=מסוגל ל…|supposed to=אמור ל…|about to=עומד ל… ממש עכשיו|want to=רוצה ל…|need to=צריך ל…|there is=יש|there are=יש (רבים)|there was=היה|there were=היו|how much=כמה (בלי לספור), כמה זה עולה|how many=כמה (כשסופרים)|how long=כמה זמן|how often=כל כמה זמן|how old=בן כמה|how far=כמה רחוק|how about=מה דעתך על…|what about=מה עם…|what if=מה אם…|what time=באיזו שעה|what kind of=איזה סוג של|no longer=כבר לא|any more=יותר, עוד|so far=עד עכשיו|one day=יום אחד|each other=זה את זה|excuse me=סליחה|never mind=לא משנה|good at=טוב ב…|look for=לחפש|look after=לטפל ב…, לשמור על|look forward to=לצפות בשמחה ל…|look into=לבדוק לעומק|look at=להסתכל על|look like=להיראות כמו|look up=לחפש (במילון, ברשת)|look back=להסתכל לאחור|look out=להיזהר|wake up=להתעורר|get up=לקום|get back=לחזור|get back to=לחזור אל מישהו עם תשובה|get in=להיכנס|get on=לעלות על (אוטובוס, רכבת)|get off=לרדת מ…|get out=לצאת|get over=להתגבר על|get along=להסתדר עם|get rid of=להיפטר מ…|get home=להגיע הביתה|get to=להגיע ל…|get lost=ללכת לאיבוד|get married=להתחתן|give up=לוותר|give back=להחזיר|go on=להמשיך|go out=לצאת, לבלות|go back=לחזור|go away=ללכת מכאן|go off=לצלצל (שעון), להתפוצץ|go over=לעבור על|go wrong=להשתבש|go viral=להתפשט ברשת|come back=לחזור|come in=להיכנס|come on=קדימה, נו|come up with=להעלות (רעיון), להמציא|come up=לעלות (נושא), לצוץ|come across=להיתקל ב…|come from=לבוא מ…|find out=לגלות|figure out=להבין, למצוא פתרון|work out=להסתדר, להתאמן|work on=לעבוד על|point out=לציין|carry out=לבצע|carry on=להמשיך|turn on=להדליק|turn off=לכבות|turn down=לסרב ל…, להנמיך|turn up=להופיע, להגביר|turn out=להתברר|turn into=להפוך ל…|put off=לדחות (למועד אחר)|put on=ללבוש|put up with=לסבול|put together=להרכיב|put away=להחזיר למקום|pick up=לאסוף, להרים|pick out=לבחור|take off=להמריא, להוריד (בגד)|take care of=לטפל ב…|take care=תשמור על עצמך|take out=להוציא|take over=לקחת פיקוד|take place=להתקיים|take up=להתחיל (תחביב), לתפוס (זמן)|take part=להשתתף|take a break=לעשות הפסקה|take a look=להציץ|set up=להקים, להגדיר|set off=לצאת לדרך|run out of=להיגמר ל… (נגמר לי)|run into=להיתקל ב…|run late=לאחר|hang out=לבלות|hang on=רגע, לחכות|hold on=רגע, לחכות|check in=להירשם (במלון, בטיסה)|check out=לצאת מהמלון, לבדוק|fill out=למלא (טופס)|fill in=למלא|call off=לבטל|call back=להתקשר בחזרה|break down=להתקלקל, לפרק לחלקים|break up=להיפרד|bring up=להעלות (נושא), לגדל (ילד)|grow up=לגדול, להתבגר|show up=להופיע, להגיע|sign up=להירשם|slow down=להאט|calm down=להירגע|sit down=לשבת|stand up=לקום, לעמוד|stand out=לבלוט|speak up=לדבר בקול רם יותר|shut down=לכבות, לסגור|log in=להתחבר|follow up=לעשות מעקב|wrap up=לסיים, לסכם|sum up=לסכם|move on=להמשיך הלאה|end up=למצוא את עצמו, להסתיים ב…|keep up=להמשיך כך, לעמוד בקצב|keep in mind=לזכור, לקחת בחשבון|keep in touch=לשמור על קשר|deal with=לטפל ב…|depend on=להיות תלוי ב…|belong to=להיות שייך ל…|rely on=להסתמך על|think about=לחשוב על|care about=להיות אכפת לו מ…|listen to=להקשיב ל…|wait for=לחכות ל…|ask for=לבקש|pay for=לשלם על|make sense=להיות הגיוני|make sure=לוודא|make up=להמציא, להתפייס|make a decision=להחליט|make a mistake=לטעות|do you mind=מפריע לך?|feel like=להתחשק|feel free=להרגיש חופשי|let me know=תודיע לי|back to square one=לחזור להתחלה|on the same page=להיות באותו ראש, להסכים|the ball is in your court=התור שלך להחליט|call it a day=לסיים להיום|a piece of cake=קלי קלות|break the ice=לשבור את הקרח|hit the road=לצאת לדרך|under the weather=לא מרגיש טוב|in a nutshell=על קצה המזלג|long story short=בקיצור|cut corners=לחפף, לעגל פינות|raise the bar=להעלות את הרף|jokes aside=בלי צחוק|no pressure=בלי לחץ|in touch=בקשר|in charge of=אחראי על|in charge=אחראי|in advance=מראש|in addition=בנוסף|in contrast=לעומת זאת|in terms of=מבחינת|as a result=כתוצאה מכך|for example=לדוגמה|for instance=למשל|for now=בינתיים|by the way=אגב|by then=עד אז|by mistake=בטעות|by accident=במקרה, בטעות|up to=עד, תלוי ב…|up to date=מעודכן|out of=מתוך, נגמר|kind of=די, סוג של|sort of=סוג של|ice cream=גלידה|credit card=כרטיס אשראי|boarding pass=כרטיס עלייה למטוס|traffic jam=פקק|high school=תיכון|living room=סלון|best man=שושבין|tel aviv=תל אביב|new york=ניו יורק|united states=ארצות הברית|venture capital=הון סיכון|prior to=לפני|would you mind=אכפת לך ל…?|i'm afraid=לצערי…|kick off=להתחיל|roll out=להשיק בהדרגה|scale up=להגדיל|cut back=לצמצם|cut down on=לצמצם|think over=לחשוב על זה|talk over=לדון ב…|write down=לרשום|hand in=להגיש|drop off=להוריד (מישהו), לצנוח|pass away=ללכת לעולמו|pass out=להתעלף|throw away=לזרוק (לפח)|try on=למדוד (בגד)|try out=לנסות|warm up=להתחמם|cheer up=להתעודד|back up=לגבות|fall asleep=להירדם|fall behind=לפגר|fall apart=להתפרק";
+
 /* ---- content_u4a.js ---- */
 /* World 4, unit 1: regrets. should have / shouldn't have / could have + V3; the third conditional (If I had known, I would have…), I wish I had…, If only… */
 window.UNITS.push({
@@ -7393,7 +7432,7 @@ window.UNITS.push({
         "שים לב ל־We. כשאומרים We should have tested it more, הדובר כולל גם את עצמו, ואף אחד לא מרגיש שמאשימים רק אותו."
       ]},
       {h:"You shouldn't have!", p:[
-        "You shouldn't have! הוא משפט קבוע כשמקבלים מתנה: ״לא היית צריך!״. למרות המילים, זו תודה ולא ביקורת."
+        "You shouldn't have! הוא משפט קבוע כשמקבלים מתנה: ״לא היית צריך!״. למרות המילים, זו תודה ולא ביקורת.","אומרים את זה בחיוך, ולרוב ממשיכים מיד במחמאה: You shouldn't have! It's beautiful. (לא היית צריך! זה יפהפה.) אם אומרים את אותו משפט בטון רציני, ועם המשך, הוא חוזר להיות ביקורת: You shouldn't have said that."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "״הייתי צריך להתקשר״ יוצא הרבה פעמים I needed to call. זה משפט נכון, אבל הוא אומר רק שהיה צורך להתקשר. השומע לא יודע אם התקשרת, ולא שומע חרטה. יוצא גם I should called, שבו חסר have.",
@@ -7667,7 +7706,7 @@ window.UNITS.push({
       {h:"איך בונים את זה", p:[
         "§must have + V3 (בטוח שכן, על העבר)",
         "§can't have / couldn't have + V3 (בטוח שלא, על העבר)",
-        "§must be / can't be + תיאור או ing (על עכשיו)"
+        "§must be / can't be + תיאור או ing (על עכשיו)","דוגמה לכל שורה: She must have left (היא בטח כבר הלכה). He can't have finished already (לא יכול להיות שהוא כבר סיים). You must be tired (אתה בטח עייף). They can't be serious (לא יכול להיות שהם רציניים). שים לב שבשתי השורות הראשונות יש have, והוא זה שמעביר את הניחוש לעבר."
       ]},
       {h:"ההפך: can't have", p:[
         "״בטוח שלא קרה״ הוא can't have או couldn't have: He can't have seen it. He was in London (לא ייתכן שהוא ראה את זה. הוא היה בלונדון).",
@@ -7702,7 +7741,7 @@ window.UNITS.push({
     pairs: [
       {a:["You must wear a helmet.","חובה לחבוש קסדה."], b:["You must be tired.","אתה בטח עייף."], w:"פעולה אחרי must (wear) היא בדרך כלל חובה. be ותיאור אחרי must (be tired) הם בדרך כלל ניחוש בטוח."},
       {a:["He must have forgotten.","הוא בטח שכח (כמעט בטוח)."], b:["He probably forgot.","הוא כנראה שכח."], w:"must have: יש לי סימן, ואני כמעט בטוח. probably: זה מה שאני חושב, אבל פחות בטוח."},
-      {a:["She must have seen it.","היא בטח ראתה את זה."], b:["She can't have seen it.","לא ייתכן שהיא ראתה את זה."], w:"הפכים: must have אומר ״בטוח שכן״, ו־can't have אומר ״בטוח שלא״."},
+      {a:["She must have seen it.","היא בטח ראתה את זה."], b:["She can't have seen it.","לא ייתכן שהיא ראתה את זה."], w:"אלה הפכים. must have אומר ״בטוח שכן״: יש סימן שהיא ראתה, למשל היא הגיבה. can't have אומר ״בטוח שלא״: משהו מראה שזה לא ייתכן. ההפך של must have הוא לא mustn't have אלא can't have."},
       {a:["It must be him.","זה בטח הוא (עכשיו)."], b:["It must have been him.","זה בטח היה הוא (אז)."], w:"must be מדבר על מי שדופק בדלת עכשיו. must have been מדבר על מי שדפק קודם."}
     ],
     examples: [
@@ -7764,7 +7803,7 @@ window.UNITS.push({
       {h:"איך בונים את זה", p:[
         "§might / may / could + have + V3 (אולי קרה)",
         "§might not / may not + have + V3 (אולי לא קרה)",
-        "§might / could + be + … (אולי עכשיו)"
+        "§might / could + be + … (אולי עכשיו)","דוגמה לכל שורה: He might have missed the bus (אולי הוא פספס את האוטובוס). She may not have seen it (אולי היא לא ראתה את זה). They could be in a meeting (אולי הם בפגישה עכשיו). שלוש המילים אומרות ״אולי״, ורק have אומר אם מדובר במה שכבר קרה."
       ]},
       {h:"might, may, could", p:[
         "might, may ו־could מתחלפים כמעט בחופשיות, וכולם ״אולי״. may רשמי קצת יותר, ו־might הוא הנפוץ בדיבור.",
@@ -7801,7 +7840,7 @@ window.UNITS.push({
       {h:"אולי זה היה דן", e:"It might have been Dan.", n:"״אולי זה היה״ הוא It might have been. been היא הצורה השלישית של be."}
     ],
     pairs: [
-      {a:["He must have forgotten.","הוא בטח שכח."], b:["He might have forgotten.","אולי הוא שכח."], w:"must: כמעט בטוח, יש סימן. might: חצי חצי, סתם אפשרות."},
+      {a:["He must have forgotten.","הוא בטח שכח."], b:["He might have forgotten.","אולי הוא שכח."], w:"must: אתה כמעט בטוח, כי יש סימן (הטלפון שלו נשאר על השולחן). might: חצי חצי, סתם אפשרות אחת מכמה. אחרי שניהם בא have והצורה השלישית, ולכן ההבדל היחיד הוא במידת הביטחון שלך."},
       {a:["He might not have seen it.","אולי הוא לא ראה את זה."], b:["He couldn't have seen it.","לא ייתכן שהוא ראה את זה."], w:"might not have: אולי לא ראה, אני לא יודע. couldn't have: אין מצב שראה, למשל כי הוא היה בטיסה."},
       {a:["Maybe she left early.","אולי היא יצאה מוקדם."], b:["She might have left early.","ייתכן שהיא יצאה מוקדם."], w:"אותה משמעות, שתי דרכים. maybe בא בתחילת המשפט ואחריו עבר פשוט. might have נכנס לתוך המשפט."},
       {a:["It could have been worse.","זה היה יכול להיות גרוע יותר (ולא היה)."], b:["It could be worse.","זה יכול להיות גרוע יותר (עכשיו)."], w:"could have been: על משהו שכבר נגמר. could be: על המצב עכשיו, כמו ״לא נורא, יש גרוע מזה״."}
@@ -8050,7 +8089,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "מוסרים שאלה ששאלו: ״Are you free?״ ← She asked if I was free. ״Where do you live?״ ← He asked where I lived."
+        "מוסרים שאלה ששאלו: ״Are you free?״ ← She asked if I was free. ״Where do you live?״ ← He asked where I lived.","בעברית עושים את זה בלי לחשוב: ״היא שאלה אם אני פנוי״. באנגלית משתנים שני דברים: שאלה של כן או לא מקבלת if, והזמן זז צעד אחד אחורה (are הופך ל־was). סימן השאלה נעלם, כי עכשיו זה סיפור ולא שאלה."
       ]},
       {h:"איך בונים את זה", p:[
         "§asked + if / whether + משפט (שאלת כן או לא)",
@@ -8069,7 +8108,7 @@ window.UNITS.push({
       ]},
       {h:"בקשות והוראות", p:[
         "״Please wait.״ ← She asked me to wait.",
-        "״Don't touch it.״ ← He told me not to touch it."
+        "״Don't touch it.״ ← He told me not to touch it.","בעברית אומרים ״היא ביקשה שאחכה״, עם ״ש״. באנגלית אין כאן that: אומרים ממי ביקשו (me), ואחריו to ופועל בבסיס. בשלילה not בא לפני to. ask היא בקשה, ו־tell היא הוראה."
       ]},
       {h:"שאלות עקיפות: מנומס בהווה", p:[
         "אותו סדר מתאים לשאלה מנומסת, שעוטפים במשפט אחר: Do you know where the station is? (אתה יודע איפה התחנה?) Could you tell me what time it starts? (תוכל לומר לי באיזו שעה זה מתחיל?) I wonder if she's coming (מעניין אם היא באה).",
@@ -8077,7 +8116,7 @@ window.UNITS.push({
       ]},
       {h:"הזמן זז אחורה", p:[
         "״Can you help?״ ← He asked if I could help.",
-        "״Did you finish?״ ← She asked if I had finished."
+        "״Did you finish?״ ← She asked if I had finished.","הצעד אחורה תמיד אותו דבר: can הופך ל־could, will ל־would, do ל־did, ו־did ל־had ואחריו הצורה השלישית. אם הדבר עדיין נכון היום, מותר גם להשאיר את ההווה: He asked where I live."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית הסדר לא משתנה: ״איפה אתה גר?״ ו״הוא שאל איפה אני גר״. לכן אנחנו לא רגילים לשים לב שמשהו צריך להשתנות.",
@@ -8095,7 +8134,7 @@ window.UNITS.push({
     pairs: [
       {a:["Where does he live?","איפה הוא גר? (שאלה ישירה)"], b:["Do you know where he lives?","אתה יודע איפה הוא גר? (עקיפה)"], w:"הישירה מהירה ומתאימה לחברים. העקיפה מנומסת, ומתאימה לזרים ברחוב. בעקיפה does נעלם ו־lives מקבל בחזרה את ה־s."},
       {a:["She asked if I was free.","היא שאלה אם אני פנוי."], b:["She asked me to be free.","היא ביקשה שאהיה פנוי."], w:"asked if: היא רצתה תשובה. asked me to: היא רצתה שאעשה משהו. בעברית ״שאלה״ ו״ביקשה״ הן שתי מילים, ובאנגלית אחת."},
-      {a:["\"What time is it?\"","״מה השעה?״"], b:["He asked what time it was.","הוא שאל מה השעה."], w:"is it הופך ל־it was: גם הסדר חוזר לרגיל, וגם הזמן זז אחורה."},
+      {a:["\"What time is it?\"","״מה השעה?״"], b:["He asked what time it was.","הוא שאל מה השעה."], w:"כשמוסרים שאלה קורים שני דברים. הסדר חוזר לרגיל: is it הופך ל־it was, בלי קפיצה. והזמן זז צעד אחד אחורה: is הופך ל־was. בסוף באה נקודה ולא סימן שאלה, כי אתה כבר מספר, ולא שואל."},
       {a:["He told me to wait.","הוא אמר לי לחכות."], b:["He told me not to wait.","הוא אמר לי לא לחכות."], w:"פקודה שמספרים עליה היא to ופועל. כדי לשלול מוסיפים not לפני to, ולא don't."}
     ],
     examples: [
@@ -8287,7 +8326,7 @@ window.UNITS.push({
       {a:["You're wrong.","אתה טועה. (חריף מאוד)"], b:["I'm not sure I agree.","אני לא בטוח שאני מסכים. (מנומס)"], w:"שתי הדרכים אומרות שאתה לא מסכים. You're wrong מדבר על האדם, ו־I'm not sure I agree מדבר רק על הדעה שלך."},
       {a:["No, that won't work.","לא, זה לא יעבוד."], b:["I'm worried that might not work.","אני חושש שזה אולי לא יעבוד."], w:"No סוגר את הדיון. I'm worried פותח אותו, כי הוא מזמין את השני להרגיע אותך."},
       {a:["We should wait.","אנחנו צריכים לחכות."], b:["What if we waited a week?","מה אם נחכה שבוע?"], w:"We should נשמע כאילו כבר החלטת. What if משאיר לאחרים מקום להצטרף או לשנות."},
-      {a:["I disagree.","אני לא מסכים."], b:["I don't quite agree.","אני לא ממש מסכים."], w:"quite היא מילה קטנה שהופכת ״לא מסכים״ ל״לא לגמרי מסכים״."}
+      {a:["I disagree.","אני לא מסכים."], b:["I don't quite agree.","אני לא ממש מסכים."], w:"quite היא מילה קטנה שהופכת ״לא מסכים״ ל״לא לגמרי מסכים״. המסר נשאר, אבל האדם השני לא מרגיש שדחו אותו. I disagree נכון, ונשמע חד. בישיבה עם אנשים שלא מכירים אותך עדיף הנוסח השני."}
     ],
     examples: [
       {e:"I see your point, but I think it's risky.", h:"אני מבין את הנקודה שלך, אבל אני חושב שזה מסוכן.", c:"work"},
@@ -8922,7 +8961,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "כמעט בכל מצגת בעבודה יש גרף. כדי לתאר אותו צריך לומר שלושה דברים: לאן הקו הולך, בכמה הוא השתנה, וכמה מהר."
+        "כמעט בכל מצגת בעבודה יש גרף. כדי לתאר אותו צריך לומר שלושה דברים: לאן הקו הולך, בכמה הוא השתנה, וכמה מהר.","למשל: Sales rose sharply by ten percent in March (המכירות עלו בחדות בעשרה אחוזים במרץ). rose אומר לאן, sharply אומר כמה מהר, ו־by ten percent אומר בכמה. מי שיודע לבנות את המשפט הזה יכול לתאר כמעט כל גרף."
       ]},
       {h:"הפעלים", p:[
         "לעלות: rise, increase, go up, grow. בעבר: rose, increased, went up, grew. למשל: Sales went up (המכירות עלו). go up הוא הפשוט ביותר, ומתאים תמיד.",
@@ -8966,7 +9005,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["Sales rose by 100.","המכירות עלו ב־100 (בכמה)."], b:["Sales rose to 100.","המכירות עלו ל־100 (עד)."], w:"הבדל של מילה אחת, ומספר אחר לגמרי. by 100: נוספו מאה. to 100: עכשיו יש מאה."},
-      {a:["a sharp increase","עלייה חדה"], b:["a slight increase","עלייה קלה"], w:"sharp: הקו בגרף כמעט עומד. slight: צריך להתקרב כדי לראות שהוא זז."},
+      {a:["a sharp increase","עלייה חדה"], b:["a slight increase","עלייה קלה"], w:"sharp: הקו בגרף כמעט עומד, והעלייה גדולה ומהירה. slight: צריך להתקרב כדי לראות שהוא זז. שני התארים באים לפני increase או drop. כפועל אומרים rose sharply או rose slightly, עם ly."},
       {a:["Prices rose.","המחירים עלו. (בלי מושא)"], b:["They raised prices.","הם העלו את המחירים. (עם מושא)"], w:"rise לא מקבל אחריו דבר: המחיר עולה לבד. raise חייב דבר אחריו: מישהו מעלה את המחיר."},
       {a:["Sales increased in May.","המכירות עלו במאי."], b:["Sales have increased since May.","המכירות עולות מאז מאי."], w:"May נגמר, ולכן increased. since May אומר ״ממאי ועד היום״, ולכן have increased."}
     ],
@@ -9155,9 +9194,9 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["We need more time.","אנחנו צריכים עוד זמן. (מידע)"], b:["What we need is more time.","מה שאנחנו צריכים זה עוד זמן. (המסר)"], w:"אותו תוכן. השני שם את more time בסוף, בזרקור, ונשמע כמו המסר המרכזי."},
-      {a:["Dana found the bug.","דנה מצאה את הבאג."], b:["It was Dana who found the bug.","דווקא דנה מצאה את הבאג."], w:"השני מדגיש מי מצא: דנה, ולא מישהו אחר (למשל, לא אני)."},
-      {a:["I understand.","אני מבין."], b:["I do understand.","אני כן מבין. (באמת)"], w:"do עונה לספק: ״חשבת שאני לא מבין? אני כן מבין.״"},
-      {a:["The price worries me.","המחיר מדאיג אותי."], b:["It's not the price that worries me, it's the time.","לא המחיר מדאיג אותי, אלא הזמן."], w:"השני מתקן ציפייה של השומע: הוא חשב שהבעיה היא המחיר."}
+      {a:["Dana found the bug.","דנה מצאה את הבאג."], b:["It was Dana who found the bug.","דווקא דנה מצאה את הבאג."], w:"שני המשפטים מספרים אותה עובדה. השני מדליק זרקור על מי שעשה: דנה, ולא מישהו אחר, למשל לא אני. משתמשים בו כדי לתקן טעות או לתת קרדיט. בעברית עושים את זה עם ״זאת דנה שמצאה״."},
+      {a:["I understand.","אני מבין."], b:["I do understand.","אני כן מבין. (באמת)"], w:"do לפני פועל רגיל עונה לספק של השומע: ״חשבת שאני לא מבין? אני כן מבין.״ בעברית זו המילה ״כן״ באמצע המשפט. אומרים את do בהדגשה, והפועל חוזר לבסיס: She does know, ולא She does knows."},
+      {a:["The price worries me.","המחיר מדאיג אותי."], b:["It's not the price that worries me, it's the time.","לא המחיר מדאיג אותי, אלא הזמן."], w:"הראשון רק אומר מה מטריד אותי. השני מתקן ציפייה של השומע: הוא חשב שהבעיה היא המחיר, ואני אומר שלא, הבעיה היא הזמן. המבנה It's not X, it's Y שם את שני הדברים זה מול זה."}
     ],
     examples: [
       {e:"What we need is more time.", h:"מה שאנחנו צריכים זה עוד זמן.", c:"work"},
@@ -9256,9 +9295,9 @@ window.UNITS.push({
       {h:"אם תצטרך משהו, תתקשר", e:"Should you need anything, please call me.", n:"Should כאן הוא ״אם במקרה״, ולא ״כדאי״. נפוץ מאוד בסוף מייל רשמי."}
     ],
     pairs: [
-      {a:["I've never seen such a result.","מעולם לא ראיתי תוצאה כזאת. (רגיל)"], b:["Never have I seen such a result.","מעולם לא ראיתי תוצאה כזאת! (דרמטי)"], w:"אותה משמעות. השני רשמי ודרמטי, ומתאים לבמה או לפיץ׳."},
-      {a:["We grew, and we also saved money.","גדלנו, וגם חסכנו."], b:["Not only did we grow, but we also saved money.","לא רק שגדלנו, אלא גם חסכנו."], w:"השני בונה מתח: החלק הראשון מרשים, והשני מפתיע עוד יותר."},
-      {a:["If I had known, I would have called.","אילו ידעתי, הייתי מתקשר."], b:["Had I known, I would have called.","אילו ידעתי, הייתי מתקשר. (רשמי)"], w:"אותה משמעות. בלי if, ו־had קופץ לפני I. נשמע רשמי ומשכיל."},
+      {a:["I've never seen such a result.","מעולם לא ראיתי תוצאה כזאת. (רגיל)"], b:["Never have I seen such a result.","מעולם לא ראיתי תוצאה כזאת! (דרמטי)"], w:"אותה משמעות. כשמילה שלילית כמו Never עוברת להתחלה, הקרון have קופץ לפני I, כמו בשאלה. התוצאה רשמית ודרמטית, ומתאימה לבמה או לפיץ׳. בשיחה רגילה אומרים את המשפט הראשון."},
+      {a:["We grew, and we also saved money.","גדלנו, וגם חסכנו."], b:["Not only did we grow, but we also saved money.","לא רק שגדלנו, אלא גם חסכנו."], w:"בשניהם שתי עובדות: גדלנו, וחסכנו. השני בונה מתח: Not only מבטיח שיבוא עוד משהו, ו־but we also נותן את ההפתעה. אחרי Not only הסדר מתהפך כמו בשאלה, did we grow, ובחלק השני הוא רגיל."},
+      {a:["If I had known, I would have called.","אילו ידעתי, הייתי מתקשר."], b:["Had I known, I would have called.","אילו ידעתי, הייתי מתקשר. (רשמי)"], w:"אותה משמעות, ״אילו ידעתי״. בשני מוותרים על If, ובמקומה had קופץ לפני I. זה נשמע רשמי ומשכיל, ומתאים לכתיבה ולנאום. החלק השני לא משתנה כלל: I would have called."},
       {a:["Never I have seen this.","(שגוי)"], b:["Never have I seen this.","מעולם לא ראיתי את זה."], w:"אחרי Never בהתחלה הקרון קופץ לפני מי שעושה. בלי ההיפוך המשפט נשמע שבור."}
     ],
     examples: [
@@ -9446,8 +9485,8 @@ window.UNITS.push({
     pairs: [
       {a:["Everyone loves our app.","כולם אוהבים את האפליקציה שלנו. (הבטחה)"], b:["Most users seem to love our app.","נראה שרוב המשתמשים אוהבים את האפליקציה שלנו. (זהיר)"], w:"הראשון קל להפריך: מספיק משתמש אחד שלא אוהב. השני מדויק, ולכן אמין יותר."},
       {a:["Sales will grow.","המכירות יעלו."], b:["Sales are likely to grow.","סביר שהמכירות יעלו."], w:"will היא הבטחה. likely to היא תחזית זהירה, וזה מה שמשקיע מצפה לשמוע."},
-      {a:["Users leave after a week.","משתמשים עוזבים אחרי שבוע."], b:["Users tend to leave after a week.","משתמשים נוטים לעזוב אחרי שבוע."], w:"tend to אומר ״בדרך כלל, לא תמיד״. בלי זה, המשפט נשמע כמו חוק."},
-      {a:["The price is the problem.","המחיר הוא הבעיה."], b:["The data suggests that the price is the problem.","הנתונים מרמזים שהמחיר הוא הבעיה."], w:"השני אומר על מה הטענה נשענת: על הנתונים, ולא על תחושה."}
+      {a:["Users leave after a week.","משתמשים עוזבים אחרי שבוע."], b:["Users tend to leave after a week.","משתמשים נוטים לעזוב אחרי שבוע."], w:"tend to אומר ״נוטים ל…״: בדרך כלל, ולא תמיד. בלי זה המשפט נשמע כמו חוק בלי יוצא מן הכלל, ומספיקה דוגמה אחת הפוכה כדי להפריך אותו. אחרי tend to בא פועל בבסיס: tend to leave."},
+      {a:["The price is the problem.","המחיר הוא הבעיה."], b:["The data suggests that the price is the problem.","הנתונים מרמזים שהמחיר הוא הבעיה."], w:"הראשון קובע עובדה, והאחריות כולה עליך. השני אומר על מה הטענה נשענת: על הנתונים, ולא על תחושה. אם מישהו לא מסכים, הוא מתווכח עם הנתונים ולא איתך. suggests הוא ״מרמז ש…״."}
     ],
     examples: [
       {e:"It seems that users prefer short lessons.", h:"נראה שהמשתמשים מעדיפים שיעורים קצרים.", c:"learn"},
@@ -9543,9 +9582,9 @@ window.UNITS.push({
       {h:"זה לא בדיוק מה שחשבנו", e:"It's not quite what we had in mind.", n:"not quite הוא ״לא בדיוק״, ו־what we had in mind הוא ״מה שדמיינו״. דרך מנומסת לדחות עבודה של מישהו."}
     ],
     pairs: [
-      {a:["That's wrong.","זה לא נכון."], b:["That's not entirely accurate.","זה לא לגמרי מדויק."], w:"אותו מסר. השני מוריד את החום, והאדם השני מוכן לשמוע את התיקון."},
+      {a:["That's wrong.","זה לא נכון."], b:["That's not entirely accurate.","זה לא לגמרי מדויק."], w:"אותו מסר: יש כאן טעות. That's wrong נשמע כמו דלת שנטרקת. not entirely accurate פירושו ״לא לגמרי מדויק״: הוא מוריד את החום, והאדם השני מוכן לשמוע את התיקון במקום להתגונן."},
       {a:["You missed the deadline.","פספסת את הדדליין."], b:["The deadline was missed.","הדדליין לא נעמד."], w:"המשפט מדבר על הבעיה, לא על האדם. מתאים כשהמטרה היא פתרון, ולא אשמה."},
-      {a:["Your report is bad.","הדוח שלך גרוע."], b:["There may be some room for improvement in the report.","אולי יש מקום לשיפור בדוח."], w:"הראשון פוגע. השני ביקורת ברורה, ומזמין לעבוד על זה."},
+      {a:["Your report is bad.","הדוח שלך גרוע."], b:["There may be some room for improvement in the report.","אולי יש מקום לשיפור בדוח."], w:"הראשון שופט את כל הדוח, והכותב שומע ״אתה לא טוב״. השני מדבר על הדוח ולא על האדם, ואומר שיש מה לשפר. room for improvement הוא ״מקום לשיפור״. זו עדיין ביקורת ברורה, והיא מזמינה לעבוד על זה."},
       {a:["We should test it first.","צריך לבדוק את זה קודם."], b:["Shouldn't we test it first?","לא כדאי שנבדוק את זה קודם?"], w:"השאלה השלילית היא הצעה שקשה לסרב לה, אבל היא משאירה את ההחלטה אצל האדם השני."}
     ],
     examples: [
@@ -9728,10 +9767,10 @@ window.UNITS.push({
       {h:"לידיעתך, המשרד סגור ביום שישי", e:"Please be advised that the office is closed on Friday.", n:"״לידיעתך״, ולא עצה. נשמע כמו הודעה מהנהלה, ולכן לא מתאים לחבר."}
     ],
     pairs: [
-      {a:["Can you help us?","אתה יכול לעזור לנו? (יומיומי)"], b:["I would be grateful if you could assist us.","אודה לך אם תוכל לסייע לנו. (רשמי)"], w:"אותה בקשה. הראשון לעמית, השני במכתב לגוף שאתה לא מכיר."},
-      {a:["We need more info.","אנחנו צריכים עוד מידע."], b:["We require further information.","אנו זקוקים למידע נוסף."], w:"require ו־further information רשמיים, ו־info הוא קיצור יומיומי."},
-      {a:["Sorry, but you didn't get the job.","סליחה, אבל לא קיבלת את העבודה."], b:["We regret to inform you that your application was not successful.","צר לנו להודיע לך שבקשתך לא התקבלה."], w:"השני הוא הניסוח המקובל במכתב רשמי: מנומס, מרוחק ולא אישי."},
-      {a:["I'm asking about the apartment.","אני שואל על הדירה."], b:["I am writing to inquire about the apartment.","אני פונה כדי לברר לגבי הדירה."], w:"inquire about ו־I am בלי קיצור: פתיחה רשמית של מכתב."}
+      {a:["Can you help us?","אתה יכול לעזור לנו? (יומיומי)"], b:["I would be grateful if you could assist us.","אודה לך אם תוכל לסייע לנו. (רשמי)"], w:"אותה בקשה, לשני אנשים שונים. הראשון לעמית או לחבר. השני במכתב לגוף שאתה לא מכיר: I would be grateful if הוא ״אהיה אסיר תודה אם״, ו־assist היא המילה הרשמית ל־help. בשיחה עם עמית הנוסח השני יישמע קר."},
+      {a:["We need more info.","אנחנו צריכים עוד מידע."], b:["We require further information.","אנו זקוקים למידע נוסף."], w:"אותה משמעות בשתי רמות. need ו־more הופכים ל־require ו־further, ו־info, קיצור יומיומי, הופכת למילה השלמה information. שים לב: information לא מקבלת s אף פעם, גם כשמדובר בהרבה מידע."},
+      {a:["Sorry, but you didn't get the job.","סליחה, אבל לא קיבלת את העבודה."], b:["We regret to inform you that your application was not successful.","צר לנו להודיע לך שבקשתך לא התקבלה."], w:"הראשון אישי וישיר, ומתאים לשיחת טלפון עם מי שמכירים. השני הוא הניסוח המקובל במכתב: We regret to inform you הוא ״אנו מצטערים להודיע לך״. הוא מנומס ומרוחק בכוונה, כי הוא נכתב בשם חברה."},
+      {a:["I'm asking about the apartment.","אני שואל על הדירה."], b:["I am writing to inquire about the apartment.","אני פונה כדי לברר לגבי הדירה."], w:"inquire about היא הצורה הרשמית של ask about, ״לברר לגבי״. במכתב רשמי גם לא מקצרים: I am, ולא I'm. בשיחה או בהודעה המשפט הראשון טבעי יותר, והשני יישמע נוקשה."}
     ],
     examples: [
       {e:"I would be grateful if you could assist us.", h:"אודה לך אם תוכל לסייע לנו.", c:"work"},
@@ -9827,9 +9866,9 @@ window.UNITS.push({
       {h:"הם ביטלו את המסיבה", e:"They called off the party.", n:"call off הוא ״לבטל״, ואין לו קשר לטלפון. call up, למשל, כן קשור לטלפון."}
     ],
     pairs: [
-      {a:["We need to postpone the meeting.","אנחנו צריכים לדחות את הפגישה. (רשמי)"], b:["Let's put off the meeting.","בוא נדחה את הפגישה. (יומיומי)"], w:"אותה משמעות. הראשון למכתב, השני לשיחה עם הצוות."},
+      {a:["We need to postpone the meeting.","אנחנו צריכים לדחות את הפגישה. (רשמי)"], b:["Let's put off the meeting.","בוא נדחה את הפגישה. (יומיומי)"], w:"postpone ו־put off הם אותו דבר: לדחות למועד אחר. postpone היא מילה אחת ורשמית, ומתאימה למכתב. put off הוא פועל ועוד מילה קטנה, וכך מדברים בצוות. דוברי אנגלית בוחרים בשיחה כמעט תמיד בצורה השנייה."},
       {a:["I will investigate the problem.","אחקור את הבעיה."], b:["I'll look into it.","אבדוק את זה."], w:"look into it נשמע טבעי ורגוע בשיחה. investigate נשמע כמו חקירה משטרתית."},
-      {a:["Put off it.","(שגוי)"], b:["Put it off.","תדחה את זה."], w:"it תמיד נכנס בין הפועל למילה הקטנה: put it off, figure it out."},
+      {a:["Put off it.","(שגוי)"], b:["Put it off.","תדחה את זה."], w:"כשאומרים it, היא תמיד נכנסת בין הפועל למילה הקטנה: put it off, figure it out, turn it on. כשאומרים את הדבר עצמו, שני המקומות נכונים: put off the meeting או put the meeting off."},
       {a:["We have no more milk.","אין לנו יותר חלב."], b:["We've run out of milk.","נגמר לנו החלב."], w:"run out of הוא הדרך הטבעית לומר שמשהו נגמר. of תמיד שם, לפני הדבר."}
     ],
     examples: [
@@ -10013,8 +10052,8 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["We did a decision.","(שגוי)"], b:["We made a decision.","קיבלנו החלטה."], w:"decision הולך עם make. do הולך עם פעילויות: do research, do homework."},
-      {a:["There was strong traffic.","(לא טבעי)"], b:["There was heavy traffic.","היו פקקים כבדים."], w:"traffic הולך עם heavy. strong הולך עם coffee ועם wind."},
-      {a:["The price is expensive.","(לא טבעי)"], b:["The price is high.","המחיר גבוה."], w:"מחיר הוא high או low. הדבר עצמו expensive: an expensive phone."},
+      {a:["There was strong traffic.","(לא טבעי)"], b:["There was heavy traffic.","היו פקקים כבדים."], w:"בעברית אומרים ״פקקים כבדים״ או ״עומס כבד״, ובאנגלית traffic הולך תמיד עם heavy. strong הולך עם coffee ועם wind. strong traffic מובן, אבל שום דובר אנגלית לא אומר כך. לכן לומדים את שתי המילים יחד."},
+      {a:["The price is expensive.","(לא טבעי)"], b:["The price is high.","המחיר גבוה."], w:"מחיר הוא מספר, ומספר הוא high או low. הדבר שקונים הוא expensive או cheap: an expensive phone. בעברית ״המחיר יקר״ נשמע רגיל, ולכן הטעות נפוצה. בדוק על מה אתה מדבר: על המחיר, או על הדבר."},
       {a:["I'm very sorry.","אני מצטער מאוד."], b:["I'm deeply sorry.","אני מצטער מעומק הלב."], w:"שניהם נכונים. deeply sorry חזק ורשמי יותר, למשל בהתנצלות מול לקוח."}
     ],
     examples: [
@@ -10109,10 +10148,10 @@ window.UNITS.push({
       {h:"זה עוד לא הוחלט", e:"It's still up in the air.", n:"״עוד באוויר״: שום דבר לא נחת עדיין. כמעט כמו בעברית, ורק מוסיפים up."}
     ],
     pairs: [
-      {a:["We agree on the plan.","אנחנו מסכימים על התוכנית."], b:["We're on the same page.","אנחנו מסונכרנים."], w:"שניהם נכונים. הניב נשמע טבעי ונינוח בפגישת צוות."},
+      {a:["We agree on the plan.","אנחנו מסכימים על התוכנית."], b:["We're on the same page.","אנחנו מסונכרנים."], w:"שניהם נכונים. on the same page, מילה במילה ״באותו עמוד״, אומר שכולם מבינים את המצב אותו דבר ומסכימים מה עושים. הניב נשמע טבעי ונינוח בפגישת צוות. במסמך רשמי עדיף הנוסח הראשון."},
       {a:["It's your decision now.","זו ההחלטה שלך עכשיו."], b:["The ball is in your court.","הכדור אצלך."], w:"המשפט הראשון רק קובע עובדה: ההחלטה שלך. הניב מוסיף משהו: אנחנו עשינו את החלק שלנו, ועכשיו מחכים למהלך שלך."},
       {a:["It's not on my head.","(תרגום מילולי, לא מובן)"], b:["It's not my responsibility.","זה לא באחריות שלי."], w:"ניב עברי לא עובר לאנגלית. מחליפים אותו במילים פשוטות, או בניב אנגלי מקביל."},
-      {a:["Let's finish for today.","בוא נסיים להיום."], b:["Let's call it a day.","בוא נסגור את היום."], w:"call it a day הוא הדרך הטבעית לסיים יום עבודה או ישיבה ארוכה."}
+      {a:["Let's finish for today.","בוא נסיים להיום."], b:["Let's call it a day.","בוא נסגור את היום."], w:"call it a day, מילה במילה ״לקרוא לזה יום״, הוא הדרך הטבעית לסיים יום עבודה או ישיבה ארוכה: מספיק להיום. finish for today מובן, ונשמע כמו תרגום. אפשר גם בעבר: We called it a day at six."}
     ],
     examples: [
       {e:"Let's make sure we're on the same page.", h:"בוא נוודא שאנחנו מסונכרנים.", c:"work"},
@@ -10296,9 +10335,9 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["I will return to you.","(נשמע כמו חזרה פיזית)"], b:["I'll get back to you.","אחזור אליך (עם תשובה)."], w:"get back to you הוא הביטוי הקבוע לחזרה עם תשובה. return מדבר על מקום."},
-      {a:["You're asking how much does it cost?","(סדר של שאלה, שגוי)"], b:["You're asking how much it costs?","אתה שואל כמה זה עולה?"], w:"אחרי you're asking השאלה עקיפה, ולכן סדר רגיל, בלי does."},
-      {a:["I think it's about two million.","אני חושב שזה בערך שני מיליון. (ניחוש)"], b:["I don't have the exact figures with me, but I'll get back to you.","אין לי את המספרים המדויקים, אבל אחזור אליך."], w:"ניחוש שמתגלה כלא נכון פוגע באמון. השני כן ומקצועי."},
-      {a:["You didn't understand.","לא הבנת."], b:["Let me put it another way.","תן לי לנסח את זה אחרת."], w:"הראשון מאשים את השואל. השני לוקח אחריות על ההסבר."}
+      {a:["You're asking how much does it cost?","(סדר של שאלה, שגוי)"], b:["You're asking how much it costs?","אתה שואל כמה זה עולה?"], w:"אחרי you're asking השאלה נמצאת בתוך משפט, ולכן הסדר רגיל: how much it costs, קודם מי ואחריו הפועל. does נעלם, וה־s חוזרת לפועל. אותו דבר קורה אחרי I don't know ואחרי Can you tell me."},
+      {a:["I think it's about two million.","אני חושב שזה בערך שני מיליון. (ניחוש)"], b:["I don't have the exact figures with me, but I'll get back to you.","אין לי את המספרים המדויקים, אבל אחזור אליך."], w:"הראשון הוא ניחוש, ואם הוא יתגלה כלא נכון, יפקפקו גם בשאר המספרים שלך. השני כן ומקצועי: אין לי כאן את המספר המדויק, ואני אחזור אליך. get back to you היא הבטחה, ולכן חשוב לקיים אותה."},
+      {a:["You didn't understand.","לא הבנת."], b:["Let me put it another way.","תן לי לנסח את זה אחרת."], w:"הראשון מאשים את השואל, והקהל כולו מרגיש את זה. השני לוקח אחריות על ההסבר: ״תן לי לומר את זה אחרת״. גם אם השואל באמת לא הקשיב, אתה נשאר רגוע ומקבל הזדמנות נוספת להעביר את המסר."}
     ],
     examples: [
       {e:"That's a great question.", h:"זו שאלה מצוינת.", c:"work"},
@@ -10395,10 +10434,10 @@ window.UNITS.push({
       {h:"הייתי מנסח את זה קצת אחרת", e:"I'd put it slightly differently.", n:"put כאן הוא ״לנסח״. אתה חולק, אבל רק על הניסוח, ולכן זה נשמע עדין."}
     ],
     pairs: [
-      {a:["That's not true!","זה לא נכון!"], b:["I'd put it slightly differently.","הייתי מנסח את זה קצת אחרת."], w:"הראשון נשמע מותקף. השני חולק בביטחון ושומר על השליטה."},
-      {a:["What I can say you is…","(שגוי)"], b:["What I can tell you is…","מה שאני יכול לומר הוא…"], w:"tell בא עם מי (tell you). say בא בלי מי, או עם to: say to you."},
-      {a:["It's expensive, yes.","זה יקר, כן."], b:["It's not cheap. The real question is how much time it saves.","זה לא זול. השאלה האמיתית היא כמה זמן זה חוסך."], w:"השני מודה, ואז משנה את נקודת המבט: ממחיר לערך."},
-      {a:["No, we are not failing.","לא, אנחנו לא נכשלים."], b:["Actually, we're growing faster than planned.","למעשה, אנחנו גדלים מהר מהמתוכנן."], w:"לא חוזרים על המילה השלילית (failing). אומרים את התמונה שלך."}
+      {a:["That's not true!","זה לא נכון!"], b:["I'd put it slightly differently.","הייתי מנסח את זה קצת אחרת."], w:"הראשון נשמע כמו אדם מותקף, והקהל שם לב לכעס ולא לתשובה. השני פירושו ״הייתי מנסח את זה קצת אחרת״: ברור שאתה לא מסכים, אבל אתה שומר על שליטה ועובר מיד לניסוח שלך."},
+      {a:["What I can say you is…","(שגוי)"], b:["What I can tell you is…","מה שאני יכול לומר הוא…"], w:"tell בא כמעט תמיד עם מי ששומע: tell you, tell her. say בא בלי מי, או עם to: say to you. לכן What I can say you שגוי. בעברית ״להגיד לך״ מתאים לשניהם, ומכאן הבלבול."},
+      {a:["It's expensive, yes.","זה יקר, כן."], b:["It's not cheap. The real question is how much time it saves.","זה לא זול. השאלה האמיתית היא כמה זמן זה חוסך."], w:"הראשון מסכים עם הביקורת ונעצר שם. השני מודה בעובדה, ומיד מעביר את השיחה לשאלה החשובה יותר: לא כמה זה עולה, אלא כמה זמן זה חוסך. כך עוברים ממחיר לערך בלי להתווכח."},
+      {a:["No, we are not failing.","לא, אנחנו לא נכשלים."], b:["Actually, we're growing faster than planned.","למעשה, אנחנו גדלים מהר מהמתוכנן."], w:"כשחוזרים על המילה של השואל, failing, זו המילה שהקהל זוכר, גם אם אמרת not לפניה. עדיף לדלג עליה ולתאר את התמונה שלך: אנחנו גדלים מהר מהמתוכנן. Actually פותח תיקון רגוע."}
     ],
     examples: [
       {e:"That's a fair concern.", h:"זה חשש הוגן.", c:"work"},
@@ -10581,10 +10620,10 @@ window.UNITS.push({
       {h:"כמה מאיתנו ישבו בישיבה מיותרת?", e:"How many of us have sat in a pointless meeting?", n:"שאלה שלא מחכים לתשובה עליה. have sat, כי שואלים על ניסיון בחיים. pointless הוא ״מיותר, בלי טעם״."}
     ],
     pairs: [
-      {a:["Our product improves learning.","המוצר שלנו משפר למידה. (מידע)"], b:["Imagine a classroom where every child learns at their own pace.","דמיינו כיתה שבה כל ילד לומד בקצב שלו. (תמונה)"], w:"השני גורם לקהל לראות משהו בראש, ולכן הוא זוכר אותו."},
+      {a:["Our product improves learning.","המוצר שלנו משפר למידה. (מידע)"], b:["Imagine a classroom where every child learns at their own pace.","דמיינו כיתה שבה כל ילד לומד בקצב שלו. (תמונה)"], w:"הראשון הוא טענה, והקהל שוכח טענות. השני פותח ב־Imagine, ״דמיינו״, וכל אחד רואה כיתה בראש שלו. מי שראה תמונה זוכר אותה גם אחרי ההרצאה. אחרי Imagine אפשר לבוא מיד עם דבר: Imagine a classroom."},
       {a:["Technology is not the main thing.","הטכנולוגיה היא לא העיקר."], b:["It's not about technology, it's about people.","זה לא עניין של טכנולוגיה, אלא של אנשים."], w:"שני המשפטים אומרים דבר דומה. השני חזק יותר, כי המילה החשובה (people) מגיעה בסוף, והסוף הוא מה שהקהל זוכר."},
       {a:["It's time that we will act.","(שגוי)"], b:["It's time to act.","הגיע הזמן לפעול."], w:"אחרי It's time בא to ואחריו הפועל כמו במילון: It's time to act. העברית אומרת ״הגיע הזמן שנפעל״, ולכן נוטים להוסיף that ו־will, אבל שניהם מיותרים כאן."},
-      {a:["Imagine that you are in a class where…","דמיינו שאתם בכיתה שבה… (נכון, אבל חלש)"], b:["Imagine a class where…","דמיינו כיתה שבה… (חזק)"], w:"Imagine + שם ותיאור קצר וחד יותר, ונשמע כמו נואם."}
+      {a:["Imagine that you are in a class where…","דמיינו שאתם בכיתה שבה… (נכון, אבל חלש)"], b:["Imagine a class where…","דמיינו כיתה שבה… (חזק)"], w:"שניהם נכונים. הראשון ארוך, כמו תרגום של ״תדמיינו שאתם בכיתה״. אחרי Imagine אפשר לדלג על that you are ולומר מיד את הדבר: Imagine a class. זה קצר וחד יותר, וכך מדברים על במה."}
     ],
     examples: [
       {e:"Imagine a classroom where every child feels seen.", h:"דמיינו כיתה שבה כל ילד מרגיש שרואים אותו.", c:"learn"},
@@ -10680,10 +10719,10 @@ window.UNITS.push({
       {h:"למעשה, חלק משתמשים בזה כל יום", e:"In fact, some use it every day.", n:"In fact לא מתקן את מה שאמרת, אלא מוסיף משהו חזק יותר."}
     ],
     pairs: [
-      {a:["One from five students feels lonely.","(שגוי)"], b:["One in five students feels lonely.","אחד מכל חמישה תלמידים מרגיש בודד."], w:"באנגלית: one in five או one out of five, לא from."},
-      {a:["Researches show that it works.","(שגוי)"], b:["Research shows that it works.","מחקרים מראים שזה עובד."], w:"research לא סופרים, ולכן בלי s, והפועל ביחיד: shows."},
+      {a:["One from five students feels lonely.","(שגוי)"], b:["One in five students feels lonely.","אחד מכל חמישה תלמידים מרגיש בודד."], w:"״אחד מחמישה״ הוא one in five, או one out of five. from היא ״מ…״ של מקום (from Israel), ולא של חלק מתוך קבוצה. שים לב גם לפועל: one הוא אחד, ולכן feels עם s, גם אם students ברבים."},
+      {a:["Researches show that it works.","(שגוי)"], b:["Research shows that it works.","מחקרים מראים שזה עובד."], w:"research היא מילה שלא סופרים, כמו information ו־advice. לכן אין לה s, והפועל שאחריה ביחיד: Research shows. אם אתה רוצה לספור מחקרים, אומרים studies: Three studies show that it works."},
       {a:["We save 400 hours a year.","אנחנו חוסכים 400 שעות בשנה. (מופשט)"], b:["We save 400 hours a year. That's ten full work weeks.","אנחנו חוסכים 400 שעות בשנה. זה עשרה שבועות עבודה מלאים."], w:"קשה לדעת אם 400 שעות זה הרבה או מעט. המשפט הנוסף, ״זה עשרה שבועות עבודה״, הופך את המספר לדבר שכל אחד יכול לדמיין."},
-      {a:["Many people use it.","הרבה אנשים משתמשים בזה."], b:["Take Dana, for example. She uses it every morning.","קחו את דנה, למשל. היא משתמשת בזה כל בוקר."], w:"דוגמה של אדם אחד, עם שם, משכנעת יותר מ״הרבה אנשים״."}
+      {a:["Many people use it.","הרבה אנשים משתמשים בזה."], b:["Take Dana, for example. She uses it every morning.","קחו את דנה, למשל. היא משתמשת בזה כל בוקר."], w:"״הרבה אנשים״ היא קבוצה בלי פנים, וקשה לדמיין אותה. אדם אחד עם שם ועם הרגל (היא משתמשת בזה כל בוקר) נשאר בזיכרון. Take Dana, for example פירושו ״קחו לדוגמה את דנה״, וכך עוברים ממספרים לסיפור."}
     ],
     examples: [
       {e:"According to a recent study, one in five students feels lonely.", h:"לפי מחקר שנעשה לאחרונה, אחד מכל חמישה תלמידים מרגיש בודד.", c:"learn"},
@@ -10864,10 +10903,10 @@ window.UNITS.push({
       {h:"ירד גשם, ואנשים חיכו בחוץ", e:"It was raining, and people were waiting outside.", n:"שתי פעולות שנמשכו יחד. הן מציירות את הרקע, לפני שקורה משהו."}
     ],
     pairs: [
-      {a:["When I taught, the phone rang.","(נשמע כמו: לימדתי בגלל הטלפון)"], b:["I was teaching when the phone rang.","הייתי באמצע שיעור כשהטלפון צלצל."], w:"was teaching היא הפעולה הארוכה שנקטעה. rang הוא האירוע הקצר."},
+      {a:["When I taught, the phone rang.","(נשמע כמו: לימדתי בגלל הטלפון)"], b:["I was teaching when the phone rang.","הייתי באמצע שיעור כשהטלפון צלצל."], w:"was teaching היא הפעולה הארוכה, הרקע. rang הוא האירוע הקצר שנכנס באמצע ועצר אותה. When I taught נשמע כמו תקופה שלמה, ״בשנים שלימדתי״, ולכן לא ברור שהצלצול היה בדיוק באמצע השיעור."},
       {a:["I never spoke in public before that day.","(ברור, אבל לא מדויק)"], b:["I had never spoken in public before that day.","מעולם לא דיברתי מול קהל לפני אותו יום."], w:"הסיפור נמצא ביום אחד מסוים בעבר. had spoken מחזיר אותנו לזמן שלפני אותו יום, וכך ברור שמדובר בכל החיים עד אז."},
-      {a:["When I arrived, the meeting started.","כשהגעתי, הפגישה התחילה (אז)."], b:["When I arrived, the meeting had started.","כשהגעתי, הפגישה כבר התחילה."], w:"בראשון הפגישה התחילה ברגע שהגעתי. בשני היא התחילה עוד לפני."},
-      {a:["My grandfather made soup every Friday.","סבא שלי הכין מרק כל יום שישי."], b:["Every Friday, my grandfather would make soup.","כל יום שישי, סבא שלי היה מכין מרק."], w:"שניהם נכונים. would נשמע כמו זיכרון וכמו סיפור."}
+      {a:["When I arrived, the meeting started.","כשהגעתי, הפגישה התחילה (אז)."], b:["When I arrived, the meeting had started.","כשהגעתי, הפגישה כבר התחילה."], w:"בראשון הפגישה התחילה ברגע שהגעתי, אולי חיכו לי. בשני היא התחילה עוד לפני, ואיחרתי. had ואחריו הצורה השלישית לוקח צעד אחד אחורה בזמן, אל מה שכבר קרה לפני הרגע שבו הסיפור נמצא."},
+      {a:["My grandfather made soup every Friday.","סבא שלי הכין מרק כל יום שישי."], b:["Every Friday, my grandfather would make soup.","כל יום שישי, סבא שלי היה מכין מרק."], w:"שניהם נכונים, ושניהם מתארים הרגל שהיה. would כאן הוא לא דמיון אלא ״היה נוהג ל…״, והוא נותן למשפט צבע של זיכרון ושל סיפור. כדאי להתחיל בזמן (Every Friday), כדי שברור שמדובר בהרגל."}
     ],
     examples: [
       {e:"I was teaching a class when the phone rang.", h:"לימדתי שיעור כשהטלפון צלצל.", c:"learn"},
@@ -10968,7 +11007,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["I was born in Haifa, and then I studied, and then…","(פתיחה משעממת)"], b:["So there I was, standing in front of 300 people with no slides.","אז הנה אני, מול 300 איש בלי שקפים."], w:"הפתיחה הראשונה מתחילה מהלידה, ולוקח זמן עד שקורה משהו. השנייה מתחילה באמצע הרגע המותח, והקהל רוצה מיד לדעת מה קרה אחר כך."},
-      {a:["It turned out to me that it was a mistake.","(שגוי)"], b:["It turned out that it was a mistake.","התברר שזו הייתה טעות."], w:"It turned out that, בלי to me. או: It turned out to be a mistake."},
+      {a:["It turned out to me that it was a mistake.","(שגוי)"], b:["It turned out that it was a mistake.","התברר שזו הייתה טעות."], w:"״התברר לי ש…״ הוא פשוט It turned out that, בלי to me. הביטוי מספר מה התגלה בסוף, לכולם. אפשר גם בלי that, עם to be: It turned out to be a mistake (בסוף התברר שזו טעות)."},
       {a:["In the end of the day, it worked.","(שגוי)"], b:["In the end, it worked.","בסוף, זה עבד."], w:"In the end = בסוף. At the end of the day = בשורה התחתונה. לא מערבבים."},
       {a:["Then I understood.","ואז הבנתי."], b:["And that's when it hit me.","ובדיוק אז זה היכה בי."], w:"שני המשפטים אומרים ״ואז הבנתי״. השני מסמן לקהל שזה רגע התפנית של הסיפור: it hit me, כלומר ההבנה באה בבת אחת, כמו מכה."}
     ],
@@ -11151,10 +11190,10 @@ window.UNITS.push({
       {h:"דווקא היום, מכל הימים, שכחתי את המחשב", e:"Of all the days to forget my laptop!", n:"דווקא היום! ״מכל״ כאן הוא Of, ולא from. אחריו to ופועל."}
     ],
     pairs: [
-      {a:["The demo was very bad.","הדמו היה גרוע מאוד."], b:["Let's just say the demo wasn't our finest hour.","בוא נגיד שהדמו לא היה הרגע הכי גדול שלנו."], w:"השני מודה בכישלון, ובאותו זמן מראה שאתה רגוע ובטוח."},
-      {a:["Really? I thought it was bad.","באמת? חשבתי שזה היה רע. (תשובה רצינית)"], b:["Yeah, that went brilliantly.","כן, זה הלך מבריק. (ממשיכים את האירוניה)"], w:"כשמישהו אומר Well, that went well, הוא מתבדח. עונים באותה שפה."},
+      {a:["The demo was very bad.","הדמו היה גרוע מאוד."], b:["Let's just say the demo wasn't our finest hour.","בוא נגיד שהדמו לא היה הרגע הכי גדול שלנו."], w:"הראשון הוא דיווח, והוא נשמע כבד. השני מודה באותו כישלון, אבל בחיוך: ״בואו נגיד שזו לא הייתה השעה הכי יפה שלנו״. כך אתה מראה שאתה מודע למה שקרה, ושאתה רגוע ובטוח."},
+      {a:["Really? I thought it was bad.","באמת? חשבתי שזה היה רע. (תשובה רצינית)"], b:["Yeah, that went brilliantly.","כן, זה הלך מבריק. (ממשיכים את האירוניה)"], w:"כשמישהו אומר Well, that went well אחרי משהו שנכשל, הוא מתבדח ומתכוון להפך. Really? I thought it was bad לוקח אותו ברצינות, והבדיחה נופלת. Yeah, that went brilliantly מצטרף למשחק: גם אתה מגזים לכיוון השני."},
       {a:["It was a big disaster.","זה היה אסון גדול."], b:["It was a bit of a disaster.","זה היה קצת אסון."], w:"a bit of הקטנה בריטית קלאסית: המשמעות היא אסון של ממש, אבל הטון קליל."},
-      {a:["Let's say just it was not good.","(שגוי)"], b:["Let's just say it wasn't great.","בוא נגיד שזה לא היה משהו."], w:"Let's just say: just בא אחרי Let's. ו־wasn't great הקטנה טבעית."}
+      {a:["Let's say just it was not good.","(שגוי)"], b:["Let's just say it wasn't great.","בוא נגיד שזה לא היה משהו."], w:"הסדר קבוע: Let's just say, ״בואו רק נגיד״, עם just לפני say. ואחריו באה הקטנה: wasn't great, ״לא היה מדהים״, כשכולם יודעים שהיה נורא. not good ישיר מדי, ומבטל את הבדיחה."}
     ],
     examples: [
       {e:"Well, that went well.", h:"נו, זה הלך מצוין.", c:"work"},
@@ -11251,10 +11290,10 @@ window.UNITS.push({
       {h:"בלי צחוק, זה חשוב מאוד", e:"Jokes aside, this is really important.", n:"״בדיחות הצידה״: סימן לקהל שמה שבא עכשיו רציני."}
     ],
     pairs: [
-      {a:["I take it like a compliment.","(שגוי)"], b:["I'll take that as a compliment.","אקח את זה כמחמאה."], w:"take something as = לקבל משהו כ… ו־I'll, כי ההחלטה היא עכשיו."},
+      {a:["I take it like a compliment.","(שגוי)"], b:["I'll take that as a compliment.","אקח את זה כמחמאה."], w:"״לקחת משהו כמחמאה״ הוא take as, ולא take like. ואומרים I'll ולא I, כי זו החלטה של הרגע: שמעת, והחלטת לקחת את זה יפה. זו תשובה מצוינת להערה שלא ברור אם היא מחמאה או עקיצה."},
       {a:["Jokes on the side, …","(תרגום מילולי)"], b:["Jokes aside, …","בלי צחוק, …"], w:"Jokes aside הוא הביטוי הקבוע. on the side פירושו ״בצד״ במובן אחר (תוספת, עבודה צדדית)."},
       {a:["If I had a dollar for each time, I was rich.","(שגוי)"], b:["If I had a dollar for every time someone asked, I'd be rich.","אילו היה לי דולר על כל פעם שמישהו שאל, הייתי עשיר."], w:"זה תנאי דמיוני: If + עבר, ואז I'd (would). ו־every time, לא each time."},
-      {a:["It will be easy, I promise.","זה יהיה קל, אני מבטיח."], b:["Famous last words.","מילים אחרונות מפורסמות."], w:"התגובה השנייה היא בדיחה על הביטחון המופרז של הראשון."}
+      {a:["It will be easy, I promise.","זה יהיה קל, אני מבטיח."], b:["Famous last words.","מילים אחרונות מפורסמות."], w:"הראשון מבטיח שיהיה קל. Famous last words, ״מילים אחרונות מפורסמות״, היא תגובה מבודחת לביטחון מופרז: ככה כולם אומרים, רגע לפני שהכול משתבש. אפשר לומר את זה גם על עצמך, אחרי הבטחה גדולה."}
     ],
     examples: [
       {e:"What could possibly go wrong?", h:"מה כבר יכול להשתבש?", c:"tech"},
@@ -11437,10 +11476,10 @@ window.UNITS.push({
       {h:"בהתחשב בכך שלבתי ספר אין תקציב, זה חייב להיות חינמי", e:"Given that schools have no budget, it must be free.", n:"Given that הוא ״בהתחשב בכך ש…״. מתאים לעובדה שכולם מסכימים עליה."}
     ],
     pairs: [
-      {a:["First of all…, second of all…","(נשמע ילדותי)"], b:["First of all…, secondly…","קודם כול…, שנית…"], w:"Secondly או The second reason is נשמעים מקצועיים בדיבייט."},
+      {a:["First of all…, second of all…","(נשמע ילדותי)"], b:["First of all…, secondly…","קודם כול…, שנית…"], w:"First of all פותח, אבל second of all ממשיך בצורה יומיומית. בדיבייט ובמצגת אומרים Secondly, או The second reason is. הקהל שומע שיש לך סדר, ויודע באיזה שלב של הטיעון אתה נמצא."},
       {a:["This is meaning that…","(שגוי)"], b:["This means that…","פירוש הדבר ש…"], w:"mean מתאר משמעות, לא פעולה שקורית עכשיו, ולכן הוא לא מקבל am/is/are + ing. אומרים This means, עם s, כי This הוא ״זה״, כמו it."},
-      {a:["It's expensive. It saves time.","זה יקר. זה חוסך זמן."], b:["Admittedly, it's expensive, but it saves time.","אני מודה שזה יקר, אבל זה חוסך זמן."], w:"השני מודה בנקודה של הצד השני, ואז מראה למה היא פחות חשובה."},
-      {a:["So, the AI is good.","אז, הבינה המלאכותית טובה."], b:["On balance, the benefits are greater than the risks.","בשקלול הכול, היתרונות גדולים מהסיכונים."], w:"השני מסכם בצורה שקולה, ומכיר בכך שיש גם סיכונים."}
+      {a:["It's expensive. It saves time.","זה יקר. זה חוסך זמן."], b:["Admittedly, it's expensive, but it saves time.","אני מודה שזה יקר, אבל זה חוסך זמן."], w:"הראשון שם שתי עובדות זו ליד זו, והקהל לא יודע מה חשוב יותר. השני מודה בנקודה של הצד השני (Admittedly: ״יש להודות״), ומיד מראה ב־but למה היא פחות חשובה. מה שבא אחרי but הוא מה שזוכרים."},
+      {a:["So, the AI is good.","אז, הבינה המלאכותית טובה."], b:["On balance, the benefits are greater than the risks.","בשקלול הכול, היתרונות גדולים מהסיכונים."], w:"הראשון קופץ למסקנה בלי לומר על מה היא נשענת. On balance פירושו ״אחרי ששקלנו את הכול״: אתה מכיר בכך שיש גם סיכונים, ומסביר לאיזה צד המאזניים נוטים. כך מסכמים טיעון שקול."}
     ],
     examples: [
       {e:"There are three reasons why this matters.", h:"יש שלוש סיבות שזה חשוב.", c:"work"},
@@ -11537,9 +11576,9 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["You're wrong.","אתה טועה. (התקפה)"], b:["I'd challenge that.","הייתי חולק על זה. (ענייני)"], w:"You're wrong מדבר על האדם, ונשמע כמו התקפה. I'd challenge that מדבר על הטענה (that), ולכן אפשר לחלוק בתוקף בלי לפגוע."},
-      {a:["Even if that was true…","(בדיבור, בסדר)"], b:["Even if that were true…","גם אם זה היה נכון… (חד יותר)"], w:"were הוא צורת הדמיון. בדיבייט ובכתיבה הוא נשמע מדויק ומשכיל."},
+      {a:["Even if that was true…","(בדיבור, בסדר)"], b:["Even if that were true…","גם אם זה היה נכון… (חד יותר)"], w:"אחרי if בדמיון, be הופך ל־were עם כולם, גם עם that ועם I: If I were you. בדיבור יומיומי שומעים גם was. בדיבייט ובכתיבה were נשמע מדויק ומשכיל. Even if פירושו ״אפילו אם״."},
       {a:["Correct me if I wrong.","(שגוי)"], b:["Correct me if I'm wrong.","תתקן אותי אם אני טועה."], w:"wrong הוא תיאור (״טועה״), לא פועל. באנגלית תיאור צריך לפניו be, ועם I זה am: if I'm wrong. בעברית אין כאן מילה כזאת, ולכן קל לשכוח אותה."},
-      {a:["No! That's not true!","לא! זה לא נכון!"], b:["That may be true in some cases, but the evidence suggests otherwise.","ייתכן שזה נכון בחלק מהמקרים, אבל הראיות מצביעות על משהו אחר."], w:"השני רגוע, מכיר בחלק מהטענה, ומבסס את המחלוקת על ראיות."}
+      {a:["No! That's not true!","לא! זה לא נכון!"], b:["That may be true in some cases, but the evidence suggests otherwise.","ייתכן שזה נכון בחלק מהמקרים, אבל הראיות מצביעות על משהו אחר."], w:"הראשון הוא רק ״לא״ חזק, והקהל נשאר עם שתי דעות. השני רגוע: הוא מכיר בכך שלפעמים זה נכון, ואז מבסס את המחלוקת על ראיות. suggests otherwise פירושו ״מרמז על משהו אחר״."}
     ],
     examples: [
       {e:"That may be true, but it's not the whole picture.", h:"ייתכן שזה נכון, אבל זו לא כל התמונה.", c:"work"},
@@ -11723,10 +11762,10 @@ window.UNITS.push({
       {h:"בואו נצלול פנימה", e:"Let's dive in.", n:"״בואו נצלול פנימה״: די להקדמות. מתאים לטון קליל, פחות לטקס רשמי."}
     ],
     pairs: [
-      {a:["Hello, my name is Daniel and I will talk about AI.","שלום, קוראים לי דניאל ואדבר על AI. (חלש)"], b:["Raise your hand if you've ever felt lost in a class.","הרימו יד אם הרגשתם פעם אבודים בשיעור. (תופס)"], w:"השני גורם לקהל לפעול ולהרגיש, מהשנייה הראשונה."},
-      {a:["Thank you that you came.","(שגוי)"], b:["Thank you for coming.","תודה שבאתם."], w:"Thank you for + ing. וכשאתה האורח: Thank you for having me."},
-      {a:["In the end of my lecture you will know…","(שגוי)"], b:["By the end of this talk, you'll know…","עד סוף ההרצאה, תדעו…"], w:"By the end of = עד הסוף של. talk טבעי יותר מ־lecture בכנס."},
-      {a:["Who that agrees, raise hand.","(שגוי)"], b:["Raise your hand if you agree.","הרימו יד אם אתם מסכימים."], w:"Raise your hand if… הוא המבנה הקבוע. your hand, עם your."}
+      {a:["Hello, my name is Daniel and I will talk about AI.","שלום, קוראים לי דניאל ואדבר על AI. (חלש)"], b:["Raise your hand if you've ever felt lost in a class.","הרימו יד אם הרגשתם פעם אבודים בשיעור. (תופס)"], w:"הראשון הוא פתיחה שכולם כבר שמעו, והקהל עוד לא הקשיב. השני גורם לאנשים לפעול (להרים יד) ולהיזכר ברגע משלהם, כבר מהשנייה הראשונה. את השם שלך אפשר לומר אחר כך, כשכבר מקשיבים."},
+      {a:["Thank you that you came.","(שגוי)"], b:["Thank you for coming.","תודה שבאתם."], w:"אחרי Thank you for בא פועל עם ing: Thank you for coming. ״תודה שבאתם״ עם that הוא תרגום מעברית, והוא שגוי. וכשאתה האורח ומודים למארחים, אומרים Thank you for having me, ״תודה שהזמנתם אותי״."},
+      {a:["In the end of my lecture you will know…","(שגוי)"], b:["By the end of this talk, you'll know…","עד סוף ההרצאה, תדעו…"], w:"By the end of פירושו ״עד הסוף של״: בזמן שנסיים, כבר תדעו. In the end פירושו ״בסופו של דבר״, וזה משהו אחר. talk היא הרצאה קצרה בכנס, ו־lecture היא הרצאה באוניברסיטה."},
+      {a:["Who that agrees, raise hand.","(שגוי)"], b:["Raise your hand if you agree.","הרימו יד אם אתם מסכימים."], w:"Raise your hand if הוא המבנה הקבוע, ״הרימו יד אם…״. חייבים לומר your: באנגלית תמיד אומרים של מי היד. ו״מי ש…״ לא מתורגם כאן ל־who that, אלא פשוט ל־if you."}
     ],
     examples: [
       {e:"Thank you for having me.", h:"תודה שהזמנתם אותי.", c:"work"},
@@ -11824,9 +11863,9 @@ window.UNITS.push({
       {h:"אני אהיה פה אחרי ההרצאה", e:"I'll be around after the talk.", n:"be around הוא ״להיות בסביבה״. הזמנה עדינה לגשת ולדבר."}
     ],
     pairs: [
-      {a:["That's it. Questions?","זהו. שאלות? (חלש)"], b:["If you remember one thing from today, let it be this: every child matters. Thank you.","אם תזכרו דבר אחד מהיום: כל ילד חשוב. תודה. (חזק)"], w:"השני משאיר מסר אחד ברור, ומסמן לקהל מתי למחוא כפיים."},
+      {a:["That's it. Questions?","זהו. שאלות? (חלש)"], b:["If you remember one thing from today, let it be this: every child matters. Thank you.","אם תזכרו דבר אחד מהיום: כל ילד חשוב. תודה. (חזק)"], w:"That's it אומר רק ״נגמר״, והקהל לא יודע אם למחוא כפיים. השני משאיר משפט אחד שאנשים ייקחו איתם, ו־Thank you בסוף מסמן שזה הרגע. let it be this פירושו ״שזה יהיה הדבר הזה״."},
       {a:["I will be here after if you want.","(תרגום מילולי)"], b:["I'll be around after the talk if you'd like to chat.","אהיה פה אחרי ההרצאה, אם תרצו לדבר."], w:"be around = להיות בסביבה. if you'd like נשמע מנומס יותר מ־if you want."},
-      {a:["In conclusion, I said that…","לסיכום, אמרתי ש… (יבש)"], b:["So, what does this all mean?","אז מה כל זה אומר? (מעורר)"], w:"שאלה רטורית מעוררת את הקהל לקראת הסוף, ולא רק חוזרת על מה שנאמר."},
+      {a:["In conclusion, I said that…","לסיכום, אמרתי ש… (יבש)"], b:["So, what does this all mean?","אז מה כל זה אומר? (מעורר)"], w:"הראשון מודיע שחוזרים על מה שכבר נאמר, ואנשים מפסיקים להקשיב. השני שואל שאלה שלא מחכה לתשובה, ״אז מה כל זה אומר?״, ומעיר את הקהל בדיוק לפני המסר האחרון."},
       {a:["Thank you for your listening.","(שגוי)"], b:["Thank you so much for listening.","תודה רבה שהקשבתם."], w:"אחרי Thank you for בא פועל עם ing: for listening, for coming. העברית אומרת ״תודה על ההקשבה שלכם״, ולכן נוטים להוסיף your, אבל באנגלית זה נשמע לא טבעי."}
     ],
     examples: [
@@ -12724,6 +12763,83 @@ arg:[[1,'מכריזים כמה סיבות יש, והשומע עוקב.','*There 
 reb:[[1,'קודם ״ייתכן״, ואז ה״אבל״.','*That may be true, but* it\'s not enough.','ייתכן שזה נכון, אבל זה לא מספיק.'],[2,'חולקים בנימוס: I\'d challenge that.','*I\'d challenge that.*','אני חולק על זה.'],[3,'מצביעים על הנחה סמויה.','*You\'re assuming that* it\'s cheap.','אתה מניח שזה זול.'],[4,'גם אם צדקת: Even if that were true.','*Even if that were true*, it\'s risky.','גם אם זה היה נכון, זה מסוכן.']],
 open:[[1,'פותחים בתודה קצרה.','*Thank you for having me.*','תודה שהזמנתם אותי.'],[2,'מפעילים את הקהל: Raise your hand if.','*Raise your hand if* you\'re tired.','הרימו יד אם אתם עייפים.'],[3,'מבטיחים מה הם יקבלו.','*By the end of this talk, you\'ll* know how.','עד סוף ההרצאה תדעו איך.'],[4,'סידורים קטנים: מתי שואלים שאלות.','*Feel free to* ask questions.','אתם מוזמנים לשאול שאלות.']],
 clos:[[1,'מסמנים שזה הסוף: To wrap up.','*To wrap up*, start small.','לסיום, תתחילו בקטן.'],[2,'משאירים מסר אחד.','*If you remember one thing*, remember this.','אם תזכרו דבר אחד, תזכרו את זה.'],[3,'נותנים לקהל משימה.','*My challenge to you is* to try it tomorrow.','האתגר שלי לכם הוא לנסות את זה מחר.'],[4,'מודים ופותחים לשאלות.','*Thank you for listening.*','תודה שהקשבתם.']]
+};
+
+/* Under every idea there is an explanation: the number of a paragraph in its section, a list of numbers, or a text of its own. The order is the order of TIPS. */
+window.TIP_WHY={
+svo:["הסדר הקבוע הוא מה שנותן למשפט את המשמעות: קודם מי עושה (I), אחריו הפעולה (drink), ובסוף על מה (coffee). בעברית אפשר גם ״קפה אני שותה״, ועדיין הכול ברור. באנגלית Coffee I drink נשמע מוזר, ולכן כדאי להתרגל לסדר הזה מהיום הראשון.", 0, [0, 2], 0],
+adjn:[3, 0, 0, [0, 1]],
+be1:[0, 1, 0, 0],
+beq:[0, 0, 0, [0, 1]],
+ps:[0, 2, 0, 0],
+psn:[[1, 2], 0, 0, 0],
+doq:[[1, 2], 0, [0, 1, 2], 0],
+whq:[1, 0, 0, 0],
+thr:[1, 0, 2, 0],
+hv:[0, 1, 0, "have מחליף כמה פעלים של יומיום: have lunch (לאכול צהריים), have a coffee (לשתות קפה), have a shower (להתקלח), have fun (ליהנות). באף אחד מהם הוא לא אומר ״יש לי״. לומדים אותם כגושים מוכנים, ובשאלה ובשלילה הם הולכים עם do: Did you have lunch?"],
+can:[[1, 2], 0, 1, [0, 1]],
+canr:[2, [0, 2], 0, "please הופך כל בקשה למנומסת. המקום הטבעי שלו הוא בסוף: Could you wait, please? אפשר לשים אותו גם אחרי you, ואז הבקשה נשמעת קצת יותר דחופה: Could you please wait? כשהוא בא בהתחלה, כמו ב־Please wait here, זו כבר הוראה מנומסת ולא שאלה."],
+art:[0, 0, 0, [1, 2]],
+the:[0, 0, 2, 0],
+pst:[0, 0, 0, 1],
+pstq:[2, 1, 1, 0],
+pc:[[1, 3], 0, 0, 0],
+pcs:[0, 0, 1, 0],
+gt:[[1, 2], 0, 0, 1],
+wil:[0, 0, 0, "שאל מתי החלטת. עוד לפני השיחה? going to: I'm going to call her (תכננתי להתקשר אליה). ממש עכשיו, תוך כדי הדיבור? will: I'll call her (טוב, אני אתקשר אליה). בעברית שני המשפטים יכולים להיות ״אני אתקשר״, ולכן קל לומר will גם על תוכנית ישנה."],
+cmp:[[2, 3], 0, 0, 0],
+sup:[[2, 3], 0, 0, 2],
+qty:[[0, 1], 0, [0, 1], 0],
+mm:[0, 0, [0, 1], [1, 2]],
+must:["have to היא הדרך הרגילה לומר ״חייב״ או ״צריך״. אחריה בא הפועל כמו במילון, בלי ing ובלי s: I have to go (אני חייב ללכת). We have to finish today (אנחנו חייבים לסיים היום). המילה to היא חלק מהביטוי, ולכן לא מדלגים עליה.", "have משתנה כמו בכל משפט: I have to, אבל she has to. רק המילה הראשונה משתנה, והפועל שאחרי to נשאר נקי: She has to work tomorrow (היא חייבת לעבוד מחר). She has to works שגוי, כי ה־s כבר נמצאת ב־has.", [1, 2], 0],
+shd:[[0, 1], 3, [0, 1], 0],
+ever:[0, 1, 0, 0],
+past:[[0, 3], [0, 1], 0, 0],
+dur:[1, 0, 0, 0],
+just:[0, 0, [0, 1], [0, 1]],
+yet:[[0, 1], 3, 2, 0],
+usd:[0, 4, 0, 0],
+beus:[0, 0, 3, [0, 1]],
+if1:["בעברית שני החלקים בעתיד: ״אם יירד גשם, נישאר בבית״. באנגלית רק התוצאה בעתיד, עם will. אחרי if בא הפועל בהווה, גם כשמדובר במחר: If it rains, we'll stay home. If it will rain היא הטעות הנפוצה ביותר כאן, כי היא תרגום ישיר מעברית.", 0, 0, 0],
+if2:["אחרי if בא הפועל בצורת העבר, אבל לא מדובר על אתמול. צורת העבר מסמנת ״זה לא המצב, אני רק מדמיין״: If I had more time, I would learn piano (אם היה לי יותר זמן, הייתי לומד פסנתר). גם בעברית עושים את זה: ״אם היה לי״.", 0, 0, 0],
+wantto:[3, 0, 0, 0],
+letmake:[3, 0, [0, 1], 0],
+pas:[0, 2, 0, 0],
+pasm:[0, 0, 0, 0],
+rel:[0, 0, 0, 0],
+conn:[2, 1, 2, 0],
+shh:[0, 1, 0, "אחרי should ו־could בא תמיד הפועל כמו במילון, ולכן have נשאר have עם כולם: She should have asked (היא הייתה צריכה לשאול). He could have won (הוא היה יכול לנצח). has מתאים רק כשאין לפניו קרון כזה: She has asked (היא שאלה)."],
+if3:[2, 0, 0, [0, 1]],
+mh:[0, 0, 0, [0, 1]],
+mgh:[0, 0, 0, [0, 1]],
+rep:[[0, 1], [0, 1], [0, 1], 0],
+repq:[0, 0, [0, 1, 2], 0],
+pol:[3, 0, 0, 0],
+sft:[0, 0, 0, 0],
+eml:[0, 0, "Best regards היא הסגירה הבטוחה ביותר במייל עבודה, כמו ״בברכה״ בעברית. אחריה בא פסיק, ובשורה הבאה השם שלך. עם אנשים שאתה כבר מכיר אפשר לקצר ל־Best או ל־Thanks. המילה Love בסוף מכתב שמורה למשפחה ולחברים קרובים.", 0],
+emf:[0, 0, 0, 1],
+sig:[0, 0, 0, 0],
+data:[0, 0, [0, 1], 0],
+cleft:[4, 1, 0, 0],
+inv:[4, 0, 0, 0],
+hedge:["It seems that פירושו ״נראה ש…״. אתה מתאר מה רואים, ולא קובע עובדה, ולכן קל להסכים איתך וקשה לתפוס אותך בטעות. אחרי that בא משפט רגיל ומלא: It seems that users like it (נראה שהמשתמשים אוהבים את זה).", 0, 1, "To some extent פירושו ״במידה מסוימת״: אתה מסכים עם חלק מהדברים, ולא עם הכול. הביטוי בא בהתחלה או בסוף: To some extent, you're right, או You're right to some extent. השומע מבין שכנראה יבוא אחריו ״אבל״."],
+polite:[0, [0, 2], 0, 0],
+frm:[0, 1, 0, 2],
+phr:[0, 1, 0, [0, 1]],
+col:[0, 1, 0, 0],
+idm:[0, 0, "back to square one פירושו ״חוזרים לנקודת ההתחלה״, כמו במשחק לוח שבו הכלי שלך חוזר למשבצת הראשונה. אומרים את זה כשמשהו נכשל וצריך להתחיל מחדש: The client said no, so we're back to square one (הלקוח סירב, אז חזרנו להתחלה).", 0],
+qa:[0, 0, 0, 0],
+brg:[4, 0, 0, 0],
+prs:[0, [0, 1], [1, 2], [1, 2]],
+evd:[0, 0, 1, [0, 2]],
+stry:[0, [0, 1], [0, 1], 0],
+hook:[0, 0, 1, 2],
+iron:[0, 0, 0, "Great פירושו ״מעולה״, אבל אחרי שהמחשב קרס הוא אומר בדיוק את ההפך. המילים חיוביות, והקול שטוח, איטי ורציני. אם צוחקים או מדגישים יותר מדי, הבדיחה נעלמת. ועם מי שלא מכיר אותך, כדאי להוסיף אחר כך משפט ישיר, כדי שלא יבין אותך מילה במילה."],
+wit:[0, 0, 1, 1],
+arg:[0, 1, 0, 0],
+reb:[0, 0, 0, 0],
+open:[0, 1, 0, 1],
+clos:[0, 0, 0, 0]
 };
 
 /* ---- content_vocab.js ---- */
@@ -13758,7 +13874,7 @@ const worldOf=n=>(window.WORLDS||[]).find(w=>w.n===n)||{n,t:'',lv:''};
 const $=s=>document.querySelector(s);
 const view=$('#view');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LAT=/[A-Za-z][A-Za-z0-9'’\-+=\/,.?!… ]*[A-Za-z0-9'’?!…]|[A-Za-z]/g;
+const LAT=/[A-Za-z][A-Za-zÀ-ÖØ-öø-ÿ0-9'’\-+=\/,.?!… ]*[A-Za-zÀ-ÖØ-öø-ÿ0-9'’?!…]|[A-Za-z]/g;
 /* Hebrew text with English inside: every English run becomes a left-to-right island. A run of a few English sentences
    stays one island (a list of examples reads best that way), but it is cut where a period really closes a Hebrew
    sentence: the next word starts small ("התשובה: went. yesterday הוא…"), the run starts right after a Hebrew word or
@@ -14950,7 +15066,7 @@ function vPlace(){if(!PL)placeNew();const st=PL.stage;
  ${acts(`<button class="btn wide" data-act="plstart">להתחיל</button>${P.place?'<button class="ghost wide" data-act="plres">התוצאה הקודמת</button>':''}`)}</section>`;
  if(st==='q'){const i=PL.block[PL.bi],x=PLB[i];const opts=PL.opts[i]||(PL.opts[i]=shuffle(x.o.slice()));const heb=/[֐-׿]/.test(x.s)&&!/___/.test(x.s);
   return `<section class="play1">${shead(Math.min(95,PL.ans.length*5))}<div class="askh"><h1 class="ask">${heb?'איך אומרים את זה?':'מה חסר?'}</h1></div>
-  <div class="sess"><div class="q ${heb?'':'ltr'}">${heb?esc(x.s):esc(x.s).replace('___','<span style="color:var(--sky)">_____</span>')}</div>
+  <div class="sess nowd"><div class="q ${heb?'':'ltr'}">${heb?esc(x.s):esc(x.s).replace('___','<span style="color:var(--sky)">_____</span>')}</div>
   <div class="opts">${opts.map(o=>`<button class="${/[֐-׿]/.test(o)?'':'ltr'}" data-act="plans" data-v="${esc(o)}">${esc(o)}</button>`).join('')}<button class="ghost" data-act="plans" data-v="">לא יודע</button></div></div></section>`}
  if(st==='cando')return `<section class="play1">${shead(96)}<h1>מה אתה מסוגל להגיד היום?</h1>${hostHTML('ענה בכנות, לפי שיחה אמיתית ולא לפי כתיבה.')}
   ${CANDO.map((c,i)=>`<div class="card"><p style="margin:0 0 8px"><b class="en">${c.lv}</b> · ${esc(c.h)}</p><div class="row">${[['כן',2],['חלקית',1],['עוד לא',0]].map(([l,v])=>`<button data-act="plcando" data-i="${i}" data-v="${v}" class="${PL.cando[i]===v?'btn':''}" aria-pressed="${PL.cando[i]===v}">${l}</button>`).join('')}</div></div>`).join('')}
@@ -15314,14 +15430,22 @@ const nextBtn='<div class="nextbar"><button class="btn wide" data-act="next">ה�
 const STEPH={idea:it=>ideaHTML(it),see:it=>seeHTML(it),card:it=>cardHTML(it),pair:it=>pairHTML2(it),bridge:it=>bridgeHTML(it),me:it=>meHTML(it),wag:it=>wagHTML(it),say:it=>sayHTML(it),chain:it=>chainHTML(it),tip:it=>tipHTML(it),vf:it=>vfHTML(it),match:it=>matchHTML(it),vm:it=>matchHTML(it),rep:it=>repHTML(it)};
 /* the English sentence that the answer is about */
 function fbEn(it){const s=it.src;if(it.type==='choose')return s.o[0]==='(בלי מילה)'?s.s.replace(/___ ?/,''):s.s.replace('___',s.o[0]);if(it.type==='trap')return s.o[0];if(it.type==='vh'||it.type==='ve')return s.w;if(it.type==='vs')return it.ex.e;if(it.type==='v3')return s.b+', '+s.p.replace(' / ',', ')+', '+s.pp;if(it.type==='real'||it.type==='time'||it.type==='word'||it.type==='chunk')return String(s.e).replace(/…/g,'');return s.e||''}
+/* why the right answer is right: what the breakdown of the sentence says about the word that was asked */
+function whyRight(it){const s=it.src,W=it.w||[],x=it.type==='gap'?W[it.k]:W.find(gramK),B=bd(s.e),L=x?words(x.w).map(lc).filter(y=>y!=='not'):[];const f=B.find(([k])=>{const K=words(k).map(lc);return L.some(y=>K.includes(y))})||B[0];return !f?'':f[1].toLowerCase().startsWith(f[0].toLowerCase())?f[1]:f[0]+': '+f[1]}
+/* two sentences side by side, with their Hebrew, and the difference. The explanations say "the first" and "the second" */
+const pqRow=(n,x)=>`<li><b>${n}</b> <bdi class="en" dir="ltr">${esc(x[0])}</bdi><br><span class="mut">${esc(x[1])}</span></li>`;
+function pqHTML(key){const k=key.split(':'),p=TM[k[1]].pairs[+k[2]];return `<ul class="bd pqs">${pqRow('הראשון:',p.a)}${pqRow('השני:',p.b)}</ul><p class="why1">${fmt(p.w)}</p>`}
+/* what was chosen and what was heard. The words are marked only when the two sentences are close */
+function hearDiff(a,b){const A=words(a).map(lc),B=words(b).map(lc),near=lcs(A,B).len>=Math.max(A.length,B.length)/2;return near?diffHTML(a,[b],true).replace('מה כתבת','מה בחרת').replace('שהיה חסר אצלך','ששמעת ולא היה בבחירה שלך'):`<p class="mut small">בחרת: <bdi dir="ltr">${esc(a)}</bdi></p>`}
 function fbHTML(it,ok,t){const s=it.src,en=fbEn(it),o={t,en};const why=it._why&&it._pick&&it._why[it._pick];
- if(['meaning','choose','trap'].includes(it.type)){o.short=ok?'':short1(s.y);o.full=`<p>${fmt(s.y)}</p>${bdHTML(en)}`}
- else if(it.type==='pick'){const c=s.c.split('…')[0].trim();o.short=ok?'':short1(s.y);o.full=pickFb(s)}
- else if(it.type==='gap'||it.type==='best'){o.he=it.type==='gap'?'':'';o.short=ok?'':why||'';o.full=`${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e)}${ok?'':`<h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}`}`}
- else if(it.type==='hear'){o.he=s.h;o.full=bdHTML(s.e)}
- else if(it.type==='pq'||it.type==='leg'){o.short=s.y;if(it.type==='leg')o.full=bdHTML(s.e)}
+ if(['meaning','choose','trap'].includes(it.type)){o.short=short1(s.y);o.full=`<p>${fmt(s.y)}</p>${bdHTML(en)}`}
+ else if(it.type==='pick'){const c=s.c.split('…')[0].trim();o.short=short1(s.y);o.full=pickFb(s)}
+ else if(it.type==='gap'||it.type==='best'){o.short=ok?whyRight(it):why||whyRight(it);o.full=`${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e)}${ok?'':`<h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}`}`}
+ else if(it.type==='hear'){o.he=s.h;o.full=(ok||!it._pick?'':hearDiff(it._pick,s.e))+bdHTML(s.e)}
+ else if(it.type==='pq')o.post=pqHTML(it.key);
+ else if(it.type==='leg'){o.short=s.y;o.full=bdHTML(s.e);o.open=true}
  else if(it.type==='vh'||it.type==='ve'){o.he=s.h;o.sum='בתוך משפט';if(it.ex)o.full=`<div class="row" style="flex-wrap:nowrap">${playBtn(it.ex.e)}<div class="ltr" style="flex:1">${enW(it.ex.e)}</div></div><p class="heb0">${esc(it.ex.h)}</p>`}
- else if(it.type==='vs'){o.he=it.ex.h;o.short=ok?'':s.w+' = '+s.h}
+ else if(it.type==='vs'){o.he=it.ex.h;o.short=s.w+' = '+s.h}
  else if(it.type==='v3'){const f=V3.families.find(x=>x.id===s.f)||{};o.full=`<p><b>${esc(f.t||'')}</b>: ${fmt(f.d||'')}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}<p class="mut small">הצורה השלישית באה אחרי have: I've ${esc(s.pp)}…</p>`}
  else{o.en='';o.post=fbX(it)}
  return sheet(ok,o)}
@@ -15782,19 +15906,59 @@ function vocEx(w){if(VEX[w]!==undefined)return VEX[w];const x=VOC[w];if(!x)retur
  const hit=(e,h)=>{const m=e.match(re);return m?{e,h,f:m[2],at:m.index+m[1].length}:null};const own=(window.VOCAB_EX||{})[w];if(own){const r=hit(own[0],own[1]);if(r)return VEX[w]=r}
  const look=ts=>{let b=null;ts.forEach(t=>t.examples.forEach(e=>{if(e.x||words(e.e).length<3)return;const r=hit(e.e,e.h);if(r&&(!b||r.e.length<b.e.length))b=r}));return b};
  return VEX[w]=look(UM[x.u].tools)||look(T)}
-/* small words, so that (almost) every word in a sentence can be tapped */
-const MINI="a=אחד, לא מסוים|an=אחד, לא מסוים|the=ה (הידיעה)|to=ל, אל|in=ב, בתוך|on=על, ב|at=ב, אצל|of=של|for=בשביל, למשך|from=מ, מאז|with=עם|without=בלי|by=על ידי, עד|about=על, בערך|into=לתוך|up=למעלה|down=למטה|out=החוצה|off=מ, כבוי|over=מעל, נגמר|before=לפני|after=אחרי|until=עד|than=מ (בהשוואה)|as=כמו, בתור|like=כמו, לאהוב|and=ו, וגם|or=או|but=אבל|if=אם|so=אז, לכן, כל כך|when=מתי, כש|while=בזמן ש|that=ש, ההוא|this=זה, הזה|these=אלה|those=ההם|who=מי, ש|what=מה|where=איפה|why=למה|how=איך|which=איזה, ש|my=שלי|your=שלך|his=שלו|her=שלה, אותה|our=שלנו|their=שלהם|its=שלו (של דבר)|me=אותי, לי|him=אותו, לו|us=אותנו, לנו|them=אותם, להם|it=זה|not=לא|no=לא, אין|yes=כן|very=מאוד|too=גם, יותר מדי|also=גם|just=רק, הרגע|only=רק|really=באמת, מאוד|here=פה, כאן|there=שם|today=היום|all=כל|both=שניהם|some=קצת, כמה|any=איזשהו, שום|much=הרבה (שלא סופרים)|many=הרבה (שסופרים)|more=יותר|most=הכי, רוב|less=פחות|few=מעט|little=קטן, מעט|other=אחר|another=עוד אחד, אחר|same=אותו דבר|first=ראשון|last=אחרון, שעבר|next=הבא|am=(אני) הוא, מחבר אותי לתיאור|is=הוא, היא, זה (מחבר לתיאור)|are=הם, אתה (מחבר לתיאור)|was=היה, הייתה|were=היו, היית|be=להיות|been=היה (צורה שלישית)|do=קרון עזר לשאלה, לעשות|does=קרון עזר לשאלה|did=קרון עזר לעבר, עשה|have=יש ל, קרון עזר|has=יש לו, קרון עזר|had=היה ל, קרון עזר|will=סימן לעתיד|would=היה (דמיון), בנימוס|can=יכול, יודע ל|could=יכול היה, תוכל|should=כדאי, צריך|must=חייב, בטח|might=אולי|may=אולי, מותר|i'm=אני|you're=אתה, אתם|he's=הוא|she's=היא|it's=זה|we're=אנחנו|they're=הם|i've=אני (have)|you've=אתה (have)|we've=אנחנו (have)|they've=הם (have)|i'll=אני (בעתיד)|you'll=אתה (בעתיד)|he'll=הוא (בעתיד)|she'll=היא (בעתיד)|we'll=אנחנו (בעתיד)|they'll=הם (בעתיד)|it'll=זה (בעתיד)|i'd=אני (would או had)|you'd=אתה (would או had)|don't=לא (בהווה)|doesn't=לא (הוא, היא)|didn't=לא (בעבר)|isn't=לא (הוא, היא, זה)|aren't=לא (הם, אתה)|wasn't=לא היה|weren't=לא היו|can't=לא יכול|couldn't=לא יכול היה|won't=לא (בעתיד)|wouldn't=לא היה (דמיון)|shouldn't=לא כדאי|haven't=לא (עם have)|hasn't=לא (עם has)|that's=זה|there's=יש|what's=מה (is)|let's=בוא, בואו|everyone=כולם|everything=הכול|someone=מישהו|anything=משהו, כלום|thing=דבר|way=דרך|lot=הרבה|day=יום|week=שבוע|month=חודש|year=שנה|night=לילה|home=הביתה, בית|two=שתיים, שני|three=שלוש|four=ארבע|five=חמש|ten=עשר|please=בבקשה|thanks=תודה|sorry=סליחה|hi=היי|hello=שלום|okay=בסדר|around=מסביב, בערך|back=בחזרה, גב|again=שוב|together=ביחד|already=כבר|english=אנגלית|hebrew=עברית|israel=ישראל|phone=טלפון|office=משרד|city=עיר|country=מדינה, ארץ|student=סטודנט, תלמיד|manager=מנהל|mother=אמא|father=אבא|sister=אחות|son=בן|daughter=בת|wife=אישה (בת זוג)|husband=בעל|parents=הורים|lunch=ארוחת צהריים|tea=תה|food=אוכל|restaurant=מסעדה|store=חנות|computer=מחשב|app=אפליקציה|monday=יום שני|friday=יום שישי|saturday=שבת|sunday=יום ראשון|maybe=אולי|because=כי|right=נכון, ימין|long=ארוך|short=קצר|old=ישן, זקן|young=צעיר|great=נהדר|nice=נחמד|bad=רע|best=הכי טוב|full=מלא|happy=שמח|sad=עצוב|sick=חולה|beautiful=יפה|interesting=מעניין|different=שונה|real=אמיתי|every=כל|each=כל אחד";
-let DXM=null;
-function DX(){if(DXM)return DXM;DXM={};const put=(f,b,h)=>{f=f.toLowerCase();if(!DXM[f])DXM[f]=[b,h]};
- MINI.split('|').forEach(x=>{const i=x.indexOf('=');put(x.slice(0,i),x.slice(0,i),x.slice(i+1))});
- window.WORDS.forEach(w=>{put(w.e,w.e,w.h);if(w.g==='פעלים')wForms(w.e).forEach(f=>put(f,w.e,w.h))});
- Object.keys(VOC).filter(w=>!w.includes(' ')).forEach(w=>wForms(w).forEach(f=>put(f,w,VOC[w].h)));
- V3.verbs.forEach(v=>wForms(v.b).concat(ing(v.b)).forEach(f=>put(f,v.b,v.h)));return DXM}
-const wKey=t=>t.toLowerCase().replace(/’/g,"'").replace(/^[^a-z']+|[^a-z']+$/g,'');
-/* an English sentence whose words can be tapped */
-function enW(s){const D=DX();return String(s).split(/(\s+)/).map(t=>/^\s*$/.test(t)?t:D[wKey(t)]?`<span class="wd" data-act="wd" data-w="${esc(wKey(t))}">${esc(t)}</span>`:esc(t)).join('')}
-function wordPop(el){document.querySelectorAll('.wpop').forEach(x=>x.remove());const x=DX()[el.dataset.w];if(!x)return;const d=document.createElement('div');d.className='wpop';d.setAttribute('role','status');d.innerHTML=`<b dir="ltr">${esc(x[0])}</b><span>${esc(x[1])}</span>`;document.body.appendChild(d);
- const r=el.getBoundingClientRect(),w=d.offsetWidth;d.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';d.style.top=(r.top>64?r.top-d.offsetHeight-8:r.bottom+8)+'px';clearTimeout(wordPop.t);wordPop.t=setTimeout(()=>d.remove(),3500);tapSay(el.dataset.w)}
+/* ---------- every English word on the screen can be tapped, and says what it means ----------
+   DX: a word and its Hebrew, from content_dict.js, the 100 words, the words of the units and the verbs. dxFind also knows the
+   forms: went, works, calling, bigger, Dana's. A test fails when a word of the content has no Hebrew. */
+let DXM=null,DXN=null,DXP=null;
+const dxList=(s,f)=>String(s||'').trim().split(/[|\n]/).forEach(x=>{const i=x.indexOf('=');if(i>0)f(x.slice(0,i).trim(),x.slice(i+1).trim())});
+function DX(){if(DXM)return DXM;DXM=Object.create(null);DXN=Object.create(null);DXP=Object.create(null);const put=(f,b,h)=>{f=f.toLowerCase();if(!DXM[f])DXM[f]=[b,h]};
+ dxList(window.DICT,(w,h)=>put(w,w,h));dxList(window.DICT_NAMES,(w,h)=>{DXN[w]=h});dxList(window.DICT_BAD,(w,r)=>put(w,w,'צורה שגויה. אומרים '+r));dxList(window.DICT_PHR,(w,h)=>{DXP[w]=h});
+ window.WORDS.forEach(w=>put(w.e,w.e,w.h));Object.keys(VOC).forEach(w=>{if(w.includes(' ')){if(!DXP[w.toLowerCase()])DXP[w.toLowerCase()]=VOC[w].h}else put(w,w,VOC[w].h)});
+ V3.verbs.forEach(v=>put(v.b,v.b,v.h));Object.keys(IRR).forEach(b=>{const x=DXM[b];if(x)IRR[b].forEach(f=>put(f,b,x[1]))});return DXM}
+const wKey=t=>{if(/^V[23]$/.test(t))return t.toLowerCase();const k=String(t).toLowerCase().replace(/’/g,"'").replace(/^[^a-zà-ÿ']+|[^a-zà-ÿ']+$/g,'');return /^'(s|m|re|ve|ll|d|t)$/.test(k)?k:k.replace(/^'+|'+$/g,(m,i)=>i&&/s'$/.test(k)?m:'')};
+/* the words that get er and est: "bigger" is found through "big" */
+const DXER=new Set('big cheap fast slow quiet happy busy healthy easy old young tall short long near close clear clean calm strong weak smart loud low high hot cold warm fresh kind nice large small thin light dark deep hard soft simple cozy noisy safe late early bright fair funny sharp tough wide great rich slight'.split(' '));
+function dxBase(k){const c=[],e=s=>{c.push(s,s+'e');if(/(.)\1$/.test(s))c.push(s.slice(0,-1));if(/i$/.test(s))c.push(s.slice(0,-1)+'y')};if(/ies$/.test(k))c.push(k.slice(0,-3)+'y');if(/es$/.test(k))c.push(k.slice(0,-1),k.slice(0,-2));if(/[^s]s$/.test(k))c.push(k.slice(0,-1));if(/ed$/.test(k))e(k.slice(0,-2));if(/ing$/.test(k))e(k.slice(0,-3));return c}
+/* [the basic word, its Hebrew], or null */
+function dxFind(t){const D=DX(),k=wKey(t);if(!k)return null;if(DXN[k]&&(/^[A-Z]/.test(t)||!D[k]))return [t,DXN[k]];if(D[k])return D[k];
+ const b=PS[k]||PP[k];if(b&&D[b])return [b,D[b][1]];
+ let m=k.match(/^(.+)'s$/)||k.match(/^(.+s)'$/);if(m){const x=dxFind(/^[A-Z]/.test(t)?t.slice(0,m[1].length):m[1]);return x&&[x[0],x[1]+(/s'$/.test(k)?' (של)':' (עם ’s: של, או is)')]}
+ for(const y of dxBase(k)){if(D[y])return [D[y][0],D[y][1]]}
+ m=k.match(/^(.+?)(er|est)$/);if(m){const s=m[1],y=[s,s+'e',s.slice(0,-1),s.slice(0,-1)+'y'].find(x=>DXER.has(x)&&D[x]);if(y)return [y,(m[2]==='er'?'יותר ':'הכי ')+D[y][1]]}
+ if(k.includes('-')){const L=k.split('-').filter(Boolean).map(x=>dxFind(x));if(L.length>1&&L.every(Boolean))return [k,L.map(x=>x[1].split(',')[0]).join(' + ')]}
+ return /^[a-z]$/.test(k)?[t,'האות '+k.toUpperCase()]:null}
+/* a word is marked with its own element, so no style of the page takes it for something else */
+const WDX=/['’]?(?:V[23](?![A-Za-z0-9])|[A-Za-zÀ-åç-ïñ-ý][A-Za-zÀ-åç-ïñ-ý'’-]*(?![0-9]))/g;
+const enW=s=>{s=String(s);let o='',l=0;s.replace(WDX,(w,i)=>{o+=esc(s.slice(l,i))+(dxFind(w)?`<w-d class="wd" data-act="wd">${esc(w)}</w-d>`:esc(w));l=i+w.length;return w});return o+esc(s.slice(l))};
+/* every text that enters the page passes here. Inside a button or a link a tap already has a job: there a long press shows
+   the word. nowd: places where the meaning of the word is the question */
+const WDNO='button,a,summary,input,textarea,select,option,svg,script,style,.wd,.wpop,.nowd,[data-act],[data-say]';
+function tapWords(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode()){const n=w.currentNode,p=n.parentElement;if(p&&/[A-Za-z]/.test(n.data)&&!p.closest(WDNO))L.push(n)}
+ L.forEach(n=>{const h=enW(n.data);if(!h.includes('<w-d'))return;const t=document.createElement('template');t.innerHTML=h;let f=t.content;
+  /* in a flex row every word would become an item of its own, and a table drops the spaces */
+  if(/flex|grid|table$/.test(getComputedStyle(n.parentElement).display)){const x=document.createElement('w-s');x.append(f);f=x}n.replaceWith(f)})}
+if(typeof MutationObserver!=='undefined'){const mo=new MutationObserver(R=>{const S1=new Set();R.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)S1.add(n);else if(n.nodeType===3&&n.parentElement)S1.add(n.parentElement)}));S1.forEach(n=>{if(n.isConnected&&!n.closest(WDNO))tapWords(n)});mo.takeRecords()});mo.observe(document.body,{childList:true,subtree:true})}
+/* words that say something else together: "look into", "put it off". A = the words around the one that was tapped, i = its place */
+const WDPRO=/^(it|them|him|her|me|you|us|this|that)$/,WDBE=/^(am|is|are|was|were|be|been|being|i'm|you're|he's|she's|it's|we're|they're)$/;
+function dxPhrase(A,i){DX();for(let n=Math.min(6,A.length);n>1;n--)for(let s=Math.max(0,i-n+1);s<=i&&s+n<=A.length;s++){const w=A.slice(s,s+n).map(wKey),L=[w],b=dxFind(w[0]);if(b&&b[0]!==w[0])L.push([b[0].toLowerCase(),...w.slice(1)]);if(WDBE.test(w[0]))L.push(['be',...w.slice(1)]);
+  L.slice().forEach(x=>{if(x.length>2&&WDPRO.test(x[1]))L.push([x[0],...x.slice(2)])});for(const x of L){const k=x.join(' ');if(DXP[k])return [k,DXP[k]]}}return null}
+function wdRow(el){const box=el.closest('.ltr,.bubble,.en,.fp,bdi,p,li,td,h1,h2,h3')||el.parentElement,W=[...box.querySelectorAll('.wd')],i=W.indexOf(el),near=(a,b)=>{const r=document.createRange();r.setStartAfter(a);r.setEndBefore(b);return /^\s*$/.test(r.toString())};let a=i,z=i;while(a>0&&i-a<5&&near(W[a-1],W[a]))a--;while(z<W.length-1&&z-i<5&&near(W[z],W[z+1]))z++;return [W.slice(a,z+1).map(x=>x.textContent),i-a]}
+/* t = the word, A and i = the words around it, r = where it is on the screen */
+function wordShow(t,A,i,r){document.querySelectorAll('.wpop').forEach(x=>x.remove());const x=dxFind(t);if(!x)return;const ph=dxPhrase(A,i),d=document.createElement('div');d.className='wpop';d.setAttribute('role','status');const base=x[0].toLowerCase()!==wKey(t)&&!/^'/.test(x[0]);
+ d.innerHTML=(ph?`<div class="wph"><b dir="ltr">${esc(ph[0])}</b><span>${esc(ph[1])}</span></div>`:'')+`<b dir="ltr">${esc(t)}${base?` <i>← ${esc(x[0])}</i>`:''}</b><span>${esc(x[1])}</span>`;document.body.appendChild(d);
+ const w=d.offsetWidth;d.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';d.style.top=(r.top>d.offsetHeight+12?r.top-d.offsetHeight-8:r.bottom+8)+'px';clearTimeout(wordShow.t);wordShow.t=setTimeout(()=>d.remove(),ph?6000:4500);if(!/^['’]/.test(t))tapSay(t)}
+function wordPop(el){const [A,i]=wdRow(el);wordShow(el.textContent,A,i,el.getBoundingClientRect())}
+/* the long press: the word under the finger, inside a button or a link. In a word quiz it would be the answer */
+const WDHOLD=450;let WDH=null;
+function wordAt(x,y,b){const r=document.caretRangeFromPoint?document.caretRangeFromPoint(x,y):null,n=r&&r.startContainer;if(!n||n.nodeType!==3||!b.contains(n))return null;const T=[...n.data.matchAll(WDX)],i=T.findIndex(m=>m.index<=r.startOffset&&r.startOffset<=m.index+m[0].length);if(i<0)return null;const q=document.createRange();q.setStart(n,T[i].index);q.setEnd(n,T[i].index+T[i][0].length);return [T[i][0],T.map(m=>m[0]),i,q.getBoundingClientRect()]}
+const wdQuiz=()=>cur==='session'&&S&&S.items[S.i]&&/^(vh|ve|vs|vm|match)$/.test(S.items[S.i].type)&&!S.items[S.i]._done;
+const wdDrop=()=>{if(WDH){clearTimeout(WDH.t);if(!WDH.on)WDH=null}};
+addEventListener('pointerdown',e=>{if(WDH)clearTimeout(WDH.t);WDH=null;const b=e.target.closest&&e.target.closest('button,a,summary');if(!b||b.closest('.nowd')||wdQuiz())return;const h=WDH={x:e.clientX,y:e.clientY,on:false};h.t=setTimeout(()=>{const w=wordAt(h.x,h.y,b);if(WDH===h&&w&&dxFind(w[0])){h.on=true;buzz(12);wordShow(...w)}},WDHOLD)},{passive:true});
+addEventListener('pointermove',e=>{if(WDH&&Math.hypot(e.clientX-WDH.x,e.clientY-WDH.y)>10)wdDrop()},{passive:true});
+['pointerup','pointercancel','scroll'].forEach(k=>addEventListener(k,wdDrop,{passive:true,capture:true}));
+/* after a long press the button does nothing */
+addEventListener('click',e=>{if(WDH&&WDH.on){e.preventDefault();e.stopPropagation()}WDH=null},true);
+addEventListener('contextmenu',e=>{if(WDH&&e.target.closest&&e.target.closest('button,a,summary'))e.preventDefault()});
 
 /* ---------- the items ---------- */
 const gramK=x=>x.o&&x.k!=='subj'&&x.k!=='rest';
@@ -15846,15 +16010,17 @@ function mcqQ(it){const s=it.src;it._why={};
  if(it.type==='hear')return {q:bigPlay(s.e),opts:[s.e,...it.o],ans:s.e,ltr:true};
  if(it.type==='pq')return {q:heQ(s.h),opts:it.o,ans:it.o[0],ltr:true};
  const W=vocOf(s.u),o=[s],r=seeded(it.key+(S?S.i:''));let g=0;while(o.length<3&&g++<60){const x=VOC[W[Math.floor(r()*W.length)]];if(x&&!o.includes(x)&&x.h!==s.h)o.push(x)}
- if(it.type==='vh')return {q:`<div class="row" style="flex-wrap:nowrap">${playBtn(s.w)}<div class="q ltr" style="flex:1;margin:0">${esc(s.w)}</div></div>`,opts:o.map(x=>x.h),ans:s.h,ltr:false};
+ if(it.type==='vh')return {q:`<div class="row nowd" style="flex-wrap:nowrap">${playBtn(s.w)}<div class="q ltr" style="flex:1;margin:0">${esc(s.w)}</div></div>`,opts:o.map(x=>x.h),ans:s.h,ltr:false};
  if(it.type==='ve')return {q:heQ(s.h),opts:o.map(x=>x.w),ans:s.w,ltr:true};
  if(it.type==='vs'){const x=it.ex;return {q:`<p class="heb0">${esc(x.h)}</p><div class="q ltr">${esc(x.e.slice(0,x.at))}<span class="blank">${'&nbsp;'.repeat(6)}</span>${esc(x.e.slice(x.at+x.f.length))}</div>`,opts:o.map(y=>y.w),ans:s.w,ltr:true}}
  return null}
 
 /* ---------- drawing ---------- */
 const hiEx=m=>esc(m).replace(/\*(.+?)\*/g,'<mark>$1</mark>');
+/* the paragraph that explains the idea (TIP_WHY), and when it is short, also the one next to it */
+function tipWhy(id,s,sec){const w=((window.TIP_WHY||{})[id]||[])[(window.TIPS[id]||[]).findIndex(x=>x[1]===s.t)];const P=sec.p;if(typeof w==='string')return [w];if(Array.isArray(w))return w.map(j=>P[j]);const k=w||0,ok=j=>P[j]&&!P[j].startsWith('§'),o=ok(k)?[k]:[];if(!o.length||P[k].length<130){const j=[k+1,k-1].find(ok);if(j!==undefined)o.push(j)}return o.sort((x,y)=>x-y).map(j=>P[j])}
 function tipHTML(it){const s=it.src,sec=TM[it.t].sections[s.s];const H=p=>p.startsWith('§')?formulaHTML(p.slice(1)):paraHTML(p);ttsSoon(it,450,()=>autoSay(s.e));
- return `<div class="tip"><div class="tiptr">${trolley('happy',{cls:'peek'})}<span class="tipi">${uIcon('bulb')}</span></div><p class="tipt">${fmt(s.t)}</p><div class="tipx"><div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="ltr tipe">${hiEx(s.m)}</div></div><p class="heb0">${esc(s.h)}</p></div>${sec?`<details class="moreb"><summary>להסבר המלא</summary><h3>${fmt(sec.h)}</h3><div class="secs">${sec.p.map(H).join('')}</div></details>`:''}</div>${acts('<button class="btn wide" data-act="next">הבנתי</button>')}`}
+ return `<div class="tip"><div class="tiptr">${trolley('happy',{cls:'peek'})}<span class="tipi">${uIcon('bulb')}</span></div><p class="tipt">${fmt(s.t)}</p><div class="tipx"><div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="ltr tipe">${hiEx(s.m)}</div></div><p class="heb0">${esc(s.h)}</p></div>${sec?`<div class="secs tipw">${tipWhy(it.t,s,sec).map(H).join('')}</div><details class="moreb"><summary>להסבר המלא, עם עוד דוגמאות</summary><h3>${fmt(sec.h)}</h3><div class="secs">${sec.p.map(H).join('')}</div></details>`:''}</div>${acts('<button class="btn wide" data-act="next">הבנתי</button>')}`}
 const acts=b=>`<div class="acts">${b}</div>`;
 function vfHTML(it){const s=it.src,x=it.ex;ttsSoon(it,350,()=>autoSay(s.w));
  return `<div class="tip"><div class="row" style="flex-wrap:nowrap">${playBtn(s.w)}<div class="ltr vw">${esc(s.w)}</div></div><p class="vhe">${esc(s.h)}</p>${x?`<div class="tipx"><div class="row" style="flex-wrap:nowrap">${playBtn(x.e)}<div class="ltr tipe">${esc(x.e.slice(0,x.at))}<mark>${esc(x.f)}</mark>${esc(x.e.slice(x.at+x.f.length))}</div></div><p class="heb0">${esc(x.h)}</p></div>`:''}</div>${acts('<button class="btn wide" data-act="next">הבנתי</button>')}`}
@@ -15898,7 +16064,7 @@ const ICOK=SV+'<path d="M5 12.500l4.500 4.500L19 7.500"/></svg>',ICNO=SV+'<path 
 /* the first sentence of an explanation: enough for now, the rest is one tap away */
 function short1(y){y=String(y||'');const m=y.match(/^[\s\S]{24,}?[.?!](?=\s|$)/);return m?m[0]:y}
 function sheet(ok,o={}){const t=o.t||(ok?PRAISE[(S?S.i:0)%PRAISE.length]:'התשובה הנכונה:');
- return `<div class="fb sheet ${ok===null?'':ok?'ok':'no'}"><span class="shtr">${trolley(ok===null?'think':ok?(S&&S.combo>=5?'star':'joy'):'sad',{cls:ok===null?'peek':ok?'hop':'nod'})}</span><h3>${ok===null?'':`<span class="fi">${ok?ICOK:ICNO}</span>`}${esc(t)}</h3><div class="fbin">${o.pre||''}${o.en?`<div class="row fben">${playBtn(o.en)}<div class="ltr">${enW(o.en)}</div></div>`:''}${o.he?`<p class="heb0">${esc(o.he)}</p>`:''}${o.short?`<p class="why1">${fmt(o.short)}</p>`:''}${o.full?`<details class="moreb"><summary>${o.sum||(ok?'למה?':'הסבר מלא')}</summary><div class="full">${o.full}</div></details>`:''}${o.post||''}</div>${o.btn===undefined?nextBtn:o.btn}</div>`}
+ return `<div class="fb sheet ${ok===null?'':ok?'ok':'no'}"><span class="shtr">${trolley(ok===null?'think':ok?(S&&S.combo>=5?'star':'joy'):'sad',{cls:ok===null?'peek':ok?'hop':'nod'})}</span><h3>${ok===null?'':`<span class="fi">${ok?ICOK:ICNO}</span>`}${esc(t)}</h3><div class="fbin">${o.pre||''}${o.en?`<div class="row fben">${playBtn(o.en)}<div class="ltr">${enW(o.en)}</div></div>`:''}${o.he?`<p class="heb0">${esc(o.he)}</p>`:''}${o.short?`<p class="why1">${fmt(o.short)}</p>`:''}${o.full?`<details class="moreb"${o.open===undefined?ok===false?' open':'':o.open?' open':''}><summary>${o.sum||'הסבר מלא'}</summary><div class="full">${o.full}</div></details>`:''}${o.post||''}</div>${o.btn===undefined?nextBtn:o.btn}</div>`}
 function putSheet(h,en){const f=$('#fb');if(!f)return;f.innerHTML=h;padSheet();if(en)autoSay(en)}
 /* the question stays reachable above the sheet */
 function padSheet(){const b=document.querySelector('#fb .sheet,#chn .sheet');view.style.paddingBottom=b?b.offsetHeight+20+'px':'';if(!b)return;const a=document.querySelector('.opts .ok,#ansrow,.sess .q');if(!a)return;const d=a.getBoundingClientRect().bottom+30-(innerHeight-b.offsetHeight);if(d>0)scrollBy({top:d,behavior:calm()?'auto':'smooth'})}

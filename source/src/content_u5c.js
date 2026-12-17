@@ -74,10 +74,10 @@ window.UNITS.push({
       {h:"לידיעתך, המשרד סגור ביום שישי", e:"Please be advised that the office is closed on Friday.", n:"״לידיעתך״, ולא עצה. נשמע כמו הודעה מהנהלה, ולכן לא מתאים לחבר."}
     ],
     pairs: [
-      {a:["Can you help us?","אתה יכול לעזור לנו? (יומיומי)"], b:["I would be grateful if you could assist us.","אודה לך אם תוכל לסייע לנו. (רשמי)"], w:"אותה בקשה. הראשון לעמית, השני במכתב לגוף שאתה לא מכיר."},
-      {a:["We need more info.","אנחנו צריכים עוד מידע."], b:["We require further information.","אנו זקוקים למידע נוסף."], w:"require ו־further information רשמיים, ו־info הוא קיצור יומיומי."},
-      {a:["Sorry, but you didn't get the job.","סליחה, אבל לא קיבלת את העבודה."], b:["We regret to inform you that your application was not successful.","צר לנו להודיע לך שבקשתך לא התקבלה."], w:"השני הוא הניסוח המקובל במכתב רשמי: מנומס, מרוחק ולא אישי."},
-      {a:["I'm asking about the apartment.","אני שואל על הדירה."], b:["I am writing to inquire about the apartment.","אני פונה כדי לברר לגבי הדירה."], w:"inquire about ו־I am בלי קיצור: פתיחה רשמית של מכתב."}
+      {a:["Can you help us?","אתה יכול לעזור לנו? (יומיומי)"], b:["I would be grateful if you could assist us.","אודה לך אם תוכל לסייע לנו. (רשמי)"], w:"אותה בקשה, לשני אנשים שונים. הראשון לעמית או לחבר. השני במכתב לגוף שאתה לא מכיר: I would be grateful if הוא ״אהיה אסיר תודה אם״, ו־assist היא המילה הרשמית ל־help. בשיחה עם עמית הנוסח השני יישמע קר."},
+      {a:["We need more info.","אנחנו צריכים עוד מידע."], b:["We require further information.","אנו זקוקים למידע נוסף."], w:"אותה משמעות בשתי רמות. need ו־more הופכים ל־require ו־further, ו־info, קיצור יומיומי, הופכת למילה השלמה information. שים לב: information לא מקבלת s אף פעם, גם כשמדובר בהרבה מידע."},
+      {a:["Sorry, but you didn't get the job.","סליחה, אבל לא קיבלת את העבודה."], b:["We regret to inform you that your application was not successful.","צר לנו להודיע לך שבקשתך לא התקבלה."], w:"הראשון אישי וישיר, ומתאים לשיחת טלפון עם מי שמכירים. השני הוא הניסוח המקובל במכתב: We regret to inform you הוא ״אנו מצטערים להודיע לך״. הוא מנומס ומרוחק בכוונה, כי הוא נכתב בשם חברה."},
+      {a:["I'm asking about the apartment.","אני שואל על הדירה."], b:["I am writing to inquire about the apartment.","אני פונה כדי לברר לגבי הדירה."], w:"inquire about היא הצורה הרשמית של ask about, ״לברר לגבי״. במכתב רשמי גם לא מקצרים: I am, ולא I'm. בשיחה או בהודעה המשפט הראשון טבעי יותר, והשני יישמע נוקשה."}
     ],
     examples: [
       {e:"I would be grateful if you could assist us.", h:"אודה לך אם תוכל לסייע לנו.", c:"work"},
@@ -173,9 +173,9 @@ window.UNITS.push({
       {h:"הם ביטלו את המסיבה", e:"They called off the party.", n:"call off הוא ״לבטל״, ואין לו קשר לטלפון. call up, למשל, כן קשור לטלפון."}
     ],
     pairs: [
-      {a:["We need to postpone the meeting.","אנחנו צריכים לדחות את הפגישה. (רשמי)"], b:["Let's put off the meeting.","בוא נדחה את הפגישה. (יומיומי)"], w:"אותה משמעות. הראשון למכתב, השני לשיחה עם הצוות."},
+      {a:["We need to postpone the meeting.","אנחנו צריכים לדחות את הפגישה. (רשמי)"], b:["Let's put off the meeting.","בוא נדחה את הפגישה. (יומיומי)"], w:"postpone ו־put off הם אותו דבר: לדחות למועד אחר. postpone היא מילה אחת ורשמית, ומתאימה למכתב. put off הוא פועל ועוד מילה קטנה, וכך מדברים בצוות. דוברי אנגלית בוחרים בשיחה כמעט תמיד בצורה השנייה."},
       {a:["I will investigate the problem.","אחקור את הבעיה."], b:["I'll look into it.","אבדוק את זה."], w:"look into it נשמע טבעי ורגוע בשיחה. investigate נשמע כמו חקירה משטרתית."},
-      {a:["Put off it.","(שגוי)"], b:["Put it off.","תדחה את זה."], w:"it תמיד נכנס בין הפועל למילה הקטנה: put it off, figure it out."},
+      {a:["Put off it.","(שגוי)"], b:["Put it off.","תדחה את זה."], w:"כשאומרים it, היא תמיד נכנסת בין הפועל למילה הקטנה: put it off, figure it out, turn it on. כשאומרים את הדבר עצמו, שני המקומות נכונים: put off the meeting או put the meeting off."},
       {a:["We have no more milk.","אין לנו יותר חלב."], b:["We've run out of milk.","נגמר לנו החלב."], w:"run out of הוא הדרך הטבעית לומר שמשהו נגמר. of תמיד שם, לפני הדבר."}
     ],
     examples: [

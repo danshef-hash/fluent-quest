@@ -73,10 +73,10 @@ window.UNITS.push({
       {h:"דווקא היום, מכל הימים, שכחתי את המחשב", e:"Of all the days to forget my laptop!", n:"דווקא היום! ״מכל״ כאן הוא Of, ולא from. אחריו to ופועל."}
     ],
     pairs: [
-      {a:["The demo was very bad.","הדמו היה גרוע מאוד."], b:["Let's just say the demo wasn't our finest hour.","בוא נגיד שהדמו לא היה הרגע הכי גדול שלנו."], w:"השני מודה בכישלון, ובאותו זמן מראה שאתה רגוע ובטוח."},
-      {a:["Really? I thought it was bad.","באמת? חשבתי שזה היה רע. (תשובה רצינית)"], b:["Yeah, that went brilliantly.","כן, זה הלך מבריק. (ממשיכים את האירוניה)"], w:"כשמישהו אומר Well, that went well, הוא מתבדח. עונים באותה שפה."},
+      {a:["The demo was very bad.","הדמו היה גרוע מאוד."], b:["Let's just say the demo wasn't our finest hour.","בוא נגיד שהדמו לא היה הרגע הכי גדול שלנו."], w:"הראשון הוא דיווח, והוא נשמע כבד. השני מודה באותו כישלון, אבל בחיוך: ״בואו נגיד שזו לא הייתה השעה הכי יפה שלנו״. כך אתה מראה שאתה מודע למה שקרה, ושאתה רגוע ובטוח."},
+      {a:["Really? I thought it was bad.","באמת? חשבתי שזה היה רע. (תשובה רצינית)"], b:["Yeah, that went brilliantly.","כן, זה הלך מבריק. (ממשיכים את האירוניה)"], w:"כשמישהו אומר Well, that went well אחרי משהו שנכשל, הוא מתבדח ומתכוון להפך. Really? I thought it was bad לוקח אותו ברצינות, והבדיחה נופלת. Yeah, that went brilliantly מצטרף למשחק: גם אתה מגזים לכיוון השני."},
       {a:["It was a big disaster.","זה היה אסון גדול."], b:["It was a bit of a disaster.","זה היה קצת אסון."], w:"a bit of הקטנה בריטית קלאסית: המשמעות היא אסון של ממש, אבל הטון קליל."},
-      {a:["Let's say just it was not good.","(שגוי)"], b:["Let's just say it wasn't great.","בוא נגיד שזה לא היה משהו."], w:"Let's just say: just בא אחרי Let's. ו־wasn't great הקטנה טבעית."}
+      {a:["Let's say just it was not good.","(שגוי)"], b:["Let's just say it wasn't great.","בוא נגיד שזה לא היה משהו."], w:"הסדר קבוע: Let's just say, ״בואו רק נגיד״, עם just לפני say. ואחריו באה הקטנה: wasn't great, ״לא היה מדהים״, כשכולם יודעים שהיה נורא. not good ישיר מדי, ומבטל את הבדיחה."}
     ],
     examples: [
       {e:"Well, that went well.", h:"נו, זה הלך מצוין.", c:"work"},
@@ -173,10 +173,10 @@ window.UNITS.push({
       {h:"בלי צחוק, זה חשוב מאוד", e:"Jokes aside, this is really important.", n:"״בדיחות הצידה״: סימן לקהל שמה שבא עכשיו רציני."}
     ],
     pairs: [
-      {a:["I take it like a compliment.","(שגוי)"], b:["I'll take that as a compliment.","אקח את זה כמחמאה."], w:"take something as = לקבל משהו כ… ו־I'll, כי ההחלטה היא עכשיו."},
+      {a:["I take it like a compliment.","(שגוי)"], b:["I'll take that as a compliment.","אקח את זה כמחמאה."], w:"״לקחת משהו כמחמאה״ הוא take as, ולא take like. ואומרים I'll ולא I, כי זו החלטה של הרגע: שמעת, והחלטת לקחת את זה יפה. זו תשובה מצוינת להערה שלא ברור אם היא מחמאה או עקיצה."},
       {a:["Jokes on the side, …","(תרגום מילולי)"], b:["Jokes aside, …","בלי צחוק, …"], w:"Jokes aside הוא הביטוי הקבוע. on the side פירושו ״בצד״ במובן אחר (תוספת, עבודה צדדית)."},
       {a:["If I had a dollar for each time, I was rich.","(שגוי)"], b:["If I had a dollar for every time someone asked, I'd be rich.","אילו היה לי דולר על כל פעם שמישהו שאל, הייתי עשיר."], w:"זה תנאי דמיוני: If + עבר, ואז I'd (would). ו־every time, לא each time."},
-      {a:["It will be easy, I promise.","זה יהיה קל, אני מבטיח."], b:["Famous last words.","מילים אחרונות מפורסמות."], w:"התגובה השנייה היא בדיחה על הביטחון המופרז של הראשון."}
+      {a:["It will be easy, I promise.","זה יהיה קל, אני מבטיח."], b:["Famous last words.","מילים אחרונות מפורסמות."], w:"הראשון מבטיח שיהיה קל. Famous last words, ״מילים אחרונות מפורסמות״, היא תגובה מבודחת לביטחון מופרז: ככה כולם אומרים, רגע לפני שהכול משתבש. אפשר לומר את זה גם על עצמך, אחרי הבטחה גדולה."}
     ],
     examples: [
       {e:"What could possibly go wrong?", h:"מה כבר יכול להשתבש?", c:"tech"},
