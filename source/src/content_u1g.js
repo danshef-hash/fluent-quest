@@ -110,7 +110,15 @@ The app sends {me} a message every morning.|האפליקציה שולחת לי �
 +I explain the process to {him}, step by step.|אני מסביר לו את התהליך, שלב אחרי שלב.|learn|explain צריך to לפני האדם: explain it to him, ולא explain him.
 +She reads every contract before she signs {it}.|היא קוראת כל חוזה לפני שהיא חותמת עליו.|work
 +Most people like her, but some don't understand {her}.|רוב האנשים אוהבים אותה, אבל חלק לא מבינים אותה.|feel
-+Our neighbors are great, and we travel with {them} every summer.|השכנים שלנו נהדרים, ואנחנו נוסעים איתם כל קיץ.|travel`)
++Our neighbors are great, and we travel with {them} every summer.|השכנים שלנו נהדרים, ואנחנו נוסעים איתם כל קיץ.|travel
++The teacher sends {us} a summary after every lesson.|המורה שולחת לנו סיכום אחרי כל שיעור.|learn
++I miss {him} when he travels for work.|אני מתגעגע אליו כשהוא נוסע לעבודה.|feel|בעברית ״מתגעגע אליו״, עם ״אל״. באנגלית miss בא ישר עם האדם, בלי to.
++My phone is old, so I charge {it} every night.|הטלפון שלי ישן, ולכן אני טוען אותו כל לילה.|tech|טלפון הוא דבר ולא אדם, ולכן it. him הוא רק אדם, גם כשבעברית ״אותו״.
++The new manager knows {them} from the old office.|המנהלת החדשה מכירה אותם מהמשרד הישן.|work
++I always tell {her} the truth.|אני תמיד אומר לה את האמת.|friends|בעברית ״אומר לה״, עם ״ל״. באנגלית tell בא ישר עם האדם: tell her, בלי to.
++The hotel offers {us} a small discount.|המלון מציע לנו הנחה קטנה.|travel
++I admire {him} because he works hard.|אני מעריך אותו כי הוא עובד קשה.|friends
++I finish the reports on Thursday and send {them} to my manager.|אני מסיים את הדוחות ביום חמישי ושולח אותם למנהל שלי.|work`)
   },
   {
     id: "own",
@@ -215,7 +223,15 @@ She keeps {her} documents on a cloud drive.|היא שומרת את המסמכי�
 +{Their} approach is simple, and ours is expensive.|הגישה שלהם פשוטה, ושלנו יקרה.|work
 +I respect {her} opinion, even when I disagree.|אני מכבד את הדעה שלה, גם כשאני לא מסכים.|feel
 +My {brother's} company builds software for schools.|החברה של אחי בונה תוכנה לבתי ספר.|tech
-+Every parent worries about {their} children's future.|כל הורה דואג לעתיד של הילדים שלו.|home|כשלא יודעים אם זה אבא או אימא, אומרים their גם על אדם אחד.`)
++Every parent worries about {their} children's future.|כל הורה דואג לעתיד של הילדים שלו.|home|כשלא יודעים אם זה אבא או אימא, אומרים their גם על אדם אחד.
++I keep {my} passport in a drawer.|אני שומר את הדרכון שלי במגירה.|travel
++We update {our} software every month.|אנחנו מעדכנים את התוכנה שלנו כל חודש.|tech
++Most people don't change {their} habits easily.|רוב האנשים לא משנים את ההרגלים שלהם בקלות.|feel
++The umbrella by the door is {hers}.|המטרייה ליד הדלת שלה.|daily
++The house with the red door is {ours}.|הבית עם הדלת האדומה הוא שלנו.|home
++{Dana's} flight lands at noon.|הטיסה של דנה נוחתת בצהריים.|travel
++My {brother's} wife teaches music.|אשתו של אחי מלמדת מוזיקה.|friends
++The restaurant changes {its} menu every season.|המסעדה משנה את התפריט שלה בכל עונה.|food|המסעדה היא דבר אחד, ולכן its, בלי גרש. עם גרש, it's פירושו it is.`)
   },
   {
     id: "ths",

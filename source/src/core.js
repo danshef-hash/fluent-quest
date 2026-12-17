@@ -674,7 +674,7 @@ const heW=s=>String(s).replace(/[^\u05d0-\u05ea]+/g,' ').split(' ').filter(x=>x.
 function bdHTML(s,said){let b=bd(s);if(said){const N=new Set(heW(said)),f=short1(said);b=b.map(([k,t])=>{const z=[k+': '+t,t].find(x=>x.startsWith(f));return [k,z?z.slice(f.length).trim():t]}).filter(([k,t])=>{const W=heW(t);return t&&!said.includes(t)&&(W.length<4||W.filter(w=>N.has(w)).length<W.length*.7)})}if(!b.length)return '';return `<ul class="bd" aria-label="פירוק המשפט">${b.map(([k,t])=>`<li><b dir="ltr">${esc(k)}</b> ${fmt(t)}</li>`).join('')}</ul>`}
 const HINT_OTHER=["חשוב קודם על המשמעות: מתי זה קרה? זה קבוע או עכשיו? זו שאלה או שלילה? יש פועל, או רק תיאור (be)? ואז בחר את הקרונות."];
 const hintHTML=t=>`<ul class="bd" aria-label="איך לבחור מבנה">${((TM[t]&&TM[t].hint)||HINT_OTHER).map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`;
-const DOUBLE=new Set(['admit','prefer','submit','regret','refer','commit','forget','hit','dig','shut','drop','clap','beg','spin','let','quit','chat','jog','stop','swim','run','begin','win','get','sit','put','cut','shop','plan']);
+const DOUBLE=new Set(['admit','prefer','submit','regret','refer','commit','forget','hit','dig','shut','drop','clap','beg','spin','let','quit','chat','jog','stop','swim','run','begin','win','get','sit','put','cut','shop','plan','split','ship']);
 const ing=b=>b==='be'?'being':DOUBLE.has(b)?b+b.slice(-1)+'ing':/[^e]e$/.test(b)?b.slice(0,-1)+'ing':b+'ing';
 function v3opts(v){const p0=v.p.split(' / ')[0];const c=[v.pp,p0,v.b,ing(v.b),v.b+'ed'];const o=[];for(const x of c)if(!o.includes(x))o.push(x);return o.slice(0,3)}
 function tileToks(s){return words(s)}

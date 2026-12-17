@@ -296,7 +296,7 @@
 
 ## שחרור גרסה
 
-1. מעלים את `VERSION` ב־`source/build.py` (למשל `fq-2026-12-18a`). ה־service worker שומר את הקבצים הישנים עד שהוא רואה גרסה חדשה.
+1. מעלים את `VERSION` ב־`source/build.py` (למשל `fq-2026-12-18b`). ה־service worker שומר את הקבצים הישנים עד שהוא רואה גרסה חדשה.
 2. `python source/build.py --publish`
 3. מריצים את הבדיקות, ודוחפים ל־`main`. הבדיקות ב־GitHub צריכות לעבור.
 

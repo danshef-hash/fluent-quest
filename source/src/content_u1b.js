@@ -148,7 +148,16 @@ window.UNITS.push({
       {e:"This job requires patience.", h:"העבודה הזאת דורשת סבלנות.", c:"work", r:1},
       {e:"We share the responsibility equally.", h:"אנחנו חולקים את האחריות שווה בשווה.", c:"home", r:1},
       {e:"The museum attracts thousands of visitors.", h:"המוזיאון מושך אלפי מבקרים.", c:"travel", r:1},
-      {e:"I usually avoid arguments.", h:"אני בדרך כלל נמנע מוויכוחים.", c:"feel", r:1}
+      {e:"I usually avoid arguments.", h:"אני בדרך כלל נמנע מוויכוחים.", c:"feel", r:1},
+      /* weekly fq-2026-12-18b */
+      {e:"My manager meets clients on Tuesdays.", h:"המנהל שלי נפגש עם לקוחות בימי שלישי.", c:"work", r:1},
+      {e:"I read the news on my phone before breakfast.", h:"אני קורא את החדשות בטלפון לפני ארוחת הבוקר.", c:"daily", r:1},
+      {e:"She fixes computers for small businesses.", h:"היא מתקנת מחשבים לעסקים קטנים.", c:"tech", r:1, n:"אחרי x מוסיפים es ולא רק s, כי אחרת קשה לבטא את המילה: fix ← fixes."},
+      {e:"My neighbor teaches physics at the university.", h:"השכן שלי מלמד פיזיקה באוניברסיטה.", c:"learn", r:1},
+      {e:"The train to Haifa departs from platform four.", h:"הרכבת לחיפה יוצאת מרציף ארבע.", c:"travel", r:1},
+      {e:"Our apartment has a view of the sea.", h:"לדירה שלנו יש נוף לים.", c:"home", r:1, n:"״יש ל…״ על דירה הוא has, כי דירה היא דבר אחד, כמו it. הפועל have הופך ל־has."},
+      {e:"I often feel nervous before a presentation.", h:"לעתים קרובות אני מרגיש לחוץ לפני מצגת.", c:"feel", r:1},
+      {e:"We usually split the bill at restaurants.", h:"בדרך כלל אנחנו מחלקים את החשבון במסעדות.", c:"food", r:1}
     ]
   },
   {
@@ -277,7 +286,16 @@ window.UNITS.push({
       {e:"The new policy doesn't affect our team.", h:"המדיניות החדשה לא משפיעה על הצוות שלנו.", c:"work", r:1},
       {e:"My parents don't trust online banks.", h:"ההורים שלי לא סומכים על בנקים ברשת.", c:"home", r:1},
       {e:"He doesn't admit his mistakes.", h:"הוא לא מודה בטעויות שלו.", c:"feel", r:1},
-      {e:"The app doesn't support older phones.", h:"האפליקציה לא תומכת בטלפונים ישנים.", c:"tech", r:1}
+      {e:"The app doesn't support older phones.", h:"האפליקציה לא תומכת בטלפונים ישנים.", c:"tech", r:1},
+      /* weekly fq-2026-12-18b */
+      {e:"My landlord doesn't allow pets in the building.", h:"בעל הדירה שלי לא מרשה חיות מחמד בבניין.", c:"home", r:1},
+      {e:"We don't ship orders on weekends.", h:"אנחנו לא שולחים הזמנות בסופי שבוע.", c:"work", r:1},
+      {e:"The hotel doesn't provide free parking.", h:"המלון לא מספק חניה חינם.", c:"travel", r:1},
+      {e:"Most of my friends don't use social media.", h:"רוב החברים שלי לא משתמשים ברשתות חברתיות.", c:"friends", r:1},
+      {e:"She doesn't enjoy loud parties.", h:"היא לא נהנית ממסיבות רועשות.", c:"feel", r:1},
+      {e:"The printer never works on Mondays.", h:"המדפסת אף פעם לא עובדת בימי שני.", c:"tech", r:1, n:"never כבר אומר ״אף פעם לא״, ולכן אין doesn't, וה־s נשארת על הפועל: works."},
+      {e:"The restaurant doesn't take reservations.", h:"המסעדה לא מקבלת הזמנות מראש.", c:"food", r:1},
+      {e:"She isn't shy, but she doesn't talk to strangers.", h:"היא לא ביישנית, אבל היא לא מדברת עם זרים.", c:"friends", r:1, n:"שתי שלילות במשפט אחד: shy הוא תיאור, ולכן isn't. talk הוא פועל, ולכן doesn't."}
     ]
   }
   ],
