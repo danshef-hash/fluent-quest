@@ -34,10 +34,10 @@ function mainVerb(w,subj,who,irr){const x=lc(w),he=who==='he3';
  if(he&&WS[x]){const b=WS[x];if(b==='have')return dec(w,'v','הפועל',[['have',`עם ${subj} הפועל have הופך ל־has.`],['is have',`have הוא פועל בפני עצמו, ולכן is מיותר: ${subj} has.`]]);return dec(w,'v','הפועל',[[b,`עם he, she, it (או אדם אחד, או דבר אחד) הפועל מקבל s: ${x}.`],['is '+b,`is לא בא לפני פועל רגיל. מה שמסמן ״היא״ או ״הוא״ הוא ה־s: ${x}.`]])}
  if(!he&&WBASE.has(x))return dec(w,'v','הפועל',[[s3(x),`s באה רק עם he, she, it. עם ${subj} הפועל נשאר כמו במילון: ${x}.`],[beF+' '+x,`${beF} לא בא לפני פועל רגיל. ״${subj} ${beF}״ מתאים רק לתיאור, למקום או למקצוע.`]]);
  return null}
-function wagonsOf(sent){const W=String(sent).split(/\s+/).filter(Boolean),L=W.map(lc),out=[];const IRR=/\b(would|wouldn't|wish|could)\b|'d\b/i.test(sent)&&/\b(if|wish)\b/i.test(sent)&&!/'d have|would have|had [a-z]+(ed|en|wn|t)\b.*(would|could)/i.test(sent);let irr=false,lastV='';let ctx={need:'subj',by:''},subj='',who='',rest=[];
+function wagonsOf(sent,h){const W=String(sent).split(/\s+/).filter(Boolean),L=W.map(lc),out=[];const IRR=/\b(would|wouldn't|wish|could)\b|'d\b/i.test(sent)&&/\b(if|wish)\b/i.test(sent)&&!/'d have|would have|had [a-z]+(ed|en|wn|t)\b.*(would|could)/i.test(sent);let irr=false,lastV='';let ctx={need:'subj',by:''},subj='',who='',rest=[];
  const flush=()=>{if(rest.length){out.push({w:rest.join(' '),k:'rest',l:''});rest=[]}};
  const push=d=>{flush();const p=tailP(d.w);if(p&&d.w.length>p.length){d.p=p;d.w=d.w.slice(0,-p.length)}d.o=d.o.map(([a,y])=>[capLike(d.w,a),y]);out.push(d)};
- const isV=j=>L[j]&&(BEW.test(L[j])&&!WCB[L[j]]||WS[L[j]]||PS[L[j]]&&!WBASE.has(L[j])||/^(do|does|did|don't|doesn't|didn't|can|can't|could|couldn't|will|won't|should|shouldn't|must|mustn't|might|may|would|wouldn't|has|have|had|hasn't|haven't)$/.test(L[j])||/ed$/.test(L[j])&&[...WBASE].some(v=>v+'ed'===L[j]||v+'d'===L[j])||WBASE.has(L[j])&&/s$|^(kids|people|children|parents)$/.test(L[j-1]));
+ const isV=j=>L[j]&&(BEW.test(L[j])&&!WCB[L[j]]||WS[L[j]]||PS[L[j]]&&!WBASE.has(L[j])||/^(do|does|did|don't|doesn't|didn't|can|can't|could|couldn't|will|won't|should|shouldn't|must|mustn't|might|may|would|wouldn't|has|have|had|hasn't|haven't)$/.test(L[j])||/ed$/.test(L[j])&&[...WBASE].some(v=>v+'ed'===L[j]||v+'d'===L[j])||WBASE.has(L[j])&&/s$|^(kids|people|children|parents)$/.test(L[j-1])&&!/^(this|his|its|is|was|has|does|always)$/.test(L[j-1]));
  /* who does it: a pronoun, a name, or my / the + one or two words. Returns the number of words, or 0. ask = right after a helper that jumped ahead */
  const isSubj=(i,ask)=>{const x=L[i];if(!x)return 0;if(/[.,!;:]$/.test(W[i])&&!ask)return 0;
   if(WPRON[x])return 1;
@@ -116,7 +116,7 @@ function wagonsOf(sent){const W=String(sent).split(/\s+/).filter(Boolean),L=W.ma
   /* comparisons */
   if(CMPR[x]&&nx==='than'){const b=CMPR[x];push(dec(w,'adv','השוואה',[['more '+b,`${b} היא מילה קצרה, ולכן מוסיפים לה er: ${x}. more בא לפני מילים ארוכות.`],[SUPR_OF(b),`${SUPR_OF(b)} הוא ״הכי״. כשמשווים בין שניים אומרים ${x}.`]]));continue}
   if(x==='than'){push(dec(w,'rest','מ… (בהשוואה)',[['from','״מ…״ בהשוואה הוא than. from הוא ״מ…״ של מקום: from Israel.'],['that','that הוא ״ש…״ או ״ההוא״. בהשוואה אומרים than.']]));continue}
-  if(/^(a|an)$/.test(x)&&nx&&!/^(lot|few|little)$/.test(nx)){push(dec(w,'rest',x,[[x==='a'?'an':'a',x==='a'?`${W[i+1].replace(/[.,!?]+$/,'')} מתחילה בצליל של עיצור, ולכן a.`:`${W[i+1].replace(/[.,!?]+$/,'')} מתחילה בצליל של תנועה, ולכן an.`],['(בלי מילה)',`לפני דבר אחד שאפשר לספור חייבים לשים ${x}, גם אם בעברית אין כאן מילה.`]]));if(end)ctx={need:'subj',by:''};continue}
+  if(/^(a|an)$/.test(x)&&nx&&!/^(lot|few|little|change)$/.test(nx)&&!/^(coffee|tea|beer)$/.test(nx)&&!/^(coffee|tea|beer)$/.test(L[i+2]||'')){push(dec(w,'rest',x,[[x==='a'?'an':'a',x==='a'?`${W[i+1].replace(/[.,!?]+$/,'')} מתחילה בצליל של עיצור, ולכן a.`:`${W[i+1].replace(/[.,!?]+$/,'')} מתחילה בצליל של תנועה, ולכן an.`],['(בלי מילה)',`לפני דבר אחד שאפשר לספור חייבים לשים ${x}, גם אם בעברית אין כאן מילה.`]]));if(end)ctx={need:'subj',by:''};continue}
   rest.push(w);
   if(end){ctx={need:'subj',by:''};subj=''}
   else if(/^(and|but|because|so|if|when|that)$/.test(x)&&(WPRON[nx]||WCB[nx]||/^(i|you|we|they|he|she|it)'(ve|ll)$/.test(nx))){ctx={need:'subj',by:''};subj=''}}
@@ -125,5 +125,60 @@ function wagonsOf(sent){const W=String(sent).split(/\s+/).filter(Boolean),L=W.ma
  const m=[];out.forEach(x=>{const p=m[m.length-1];if(!x.o&&p&&!p.o&&p.k===x.k&&x.k==='rest')p.w+=' '+x.w;else m.push(x)});
  /* a wrong wagon is never the same as the right one */
  m.forEach(x=>{if(x.o)x.o=x.o.map(([o,y])=>o.toLowerCase()===x.w.toLowerCase()&&/^(is|are|was|were)$/i.test(o)?[{is:'are',are:'is',was:'were',were:'was'}[o.toLowerCase()],'is ו־was מתאימים לאחד או לדבר אחד. are ו־were מתאימים ל־you וליותר מאחד.']:[o,y])});
- return m}
+ return trulyWrong(m,h)}
 const SUPR_OF=b=>Object.keys(SUPR).find(k=>SUPR[k]===b)||('most '+b);
+/* ---------- a wrong option has to be wrong ----------
+   The rules above make the typical mistakes. In some sentences the same mistake gives correct English that says the same as the
+   Hebrew: "I lost my keys" for "I've lost my keys", "It's Dana who found it" for "It was Dana…", "The data suggest", "When is the
+   store open?". A learner who picks one of these is right, so there the option is replaced by one that is wrong in any reading.
+   h = the Hebrew of the sentence. */
+const HBPAST=/הי(ה|ו|ית|יתי|יתה|ינו|יתם)(?![א-ת])/,
+ TIMEPAST=/\b(yesterday|ago|last (night|week|weekend|month|year|summer|winter|time|[a-z]+day)|(in|from) (19|20)\d\d|when|while|by the time|at the time)\b|\b(just )?as (i|we|he|she|they) (was|were)\b/i,
+ SAYV=/\b(said|told|asked|mentioned|explained|admitted|claimed|knew|know|realized|thought)\b/i,
+ GROUPN=/\b(team|family|company|staff|data|audience|group|government|band|crew|police|committee|majority)$/i,
+ /* a verb in the dictionary form that is also a description: The store is open, The room is clean */
+ BOTHV=/^(open|close|clean|clear|dry|warm|cool|empty|free|hurt|separate|complete)$/;
+function trulyWrong(m,h){const all=m.map(x=>x.w+(x.p||'')).join(' '),hb=String(h||''),hWas=HBPAST.test(hb);
+ m.forEach((x,j)=>{if(!x.o)return;const w=lc(x.w),A=m.slice(0,j).map(y=>y.w+(y.p||'')).join(' '),B=m.slice(j+1).map(y=>y.w+(y.p||'')).join(' '),al=A.toLowerCase(),bw=B.split(/\s+/).map(lc).filter(Boolean),v=bw.find(y=>!WADV.has(y))||'',sj=lc((m[j-1]&&m[j-1].k==='subj'?m[j-1].w:'').split(' ').pop());
+  const subj=m[j-1]&&m[j-1].k==='subj'?m[j-1].w:(m[j+1]&&m[j+1].k==='subj'?m[j+1].w:''),one=!/^(you|we|they)$/.test(sj)&&!(/s$/.test(sj)&&!/(ss|us|is)$/.test(sj)),cond=/\b(if|wish|whether|though)\b/.test(al),isPast=y=>!!y&&y!=='been'&&y!=='used'&&(!!PS[y]||/^(cut|put|hit|hurt|set|let|read|shut|cost|quit)$/.test(y)||/ed$/.test(y)&&!WBASE.has(y)),cap=A?(a=>a):(a=>a.charAt(0).toUpperCase()+a.slice(1));
+  const sw=(k,o,y)=>{x.o[k]=[/^i('|\b)/i.test(o)&&/^i/i.test(x.w)?o:cap(o),y]};
+  x.o.forEach(([o0],k)=>{const o=lc(o0);
+   /* I've lost = I lost, He's just called = He just called */
+   if(/^(i|you|we|they)'ve$/.test(w)&&o===w.split("'")[0]&&isPast(v)&&!/\bsince\b/i.test(B))return sw(k,o0+' has',`has בא רק עם he, she, it. עם ${o0} אומרים have, ובקיצור ${x.w}.`);
+   if(/^(he|she|it)'s$/.test(w)&&o===w.split("'")[0]&&x.l==='מי + has'&&isPast(v)&&!/\bsince\b/i.test(B))return sw(k,o0+"'ve",`'ve הוא have, והוא בא עם I, you, we, they. עם ${o0} אומרים has, ובקיצור ${x.w}.`);
+   if(/^(i'm|you're|we're|they're|he's|she's|it's)$/.test(w)&&o===w.split("'")[0]&&x.l==='מי + be'&&isPast(v)&&v!=='tired'&&!ADJ.has(v))return sw(k,o0+' be',`be הוא הצורה שבמילון. במשפט הוא משתנה לפי מי: ${x.w}.`);
+   /* Did the new version come out yet? */
+   if(/^(have|has)$/.test(w)&&o==='did'&&WBASE.has(bw.slice(subj.split(' ').length).find(y=>!WADV.has(y))||''))return sw(k,w==='has'?'is':'are',`be לא בא לפני הצורה השלישית כששואלים מה קרה עד עכשיו. כאן צריך ${w}.`);
+   /* was and were: the present says the same when the Hebrew has no היה, and after said or asked */
+   if(/^(was|were)$/.test(w)&&/^(is|are|am)$/.test(o)&&x.l!=='be, בדמיון'&&!cond&&v!=='born'&&(!(hWas||TIMEPAST.test(all))||SAYV.test(A)&&!hWas)||/^(was|were)$/.test(w)&&/^(is|are|am)$/.test(o)&&/\b(asked|wondered)\b.* (if|whether)\b/.test(al))return sw(k,'did',`did בא לפני פועל כמו במילון. כאן יש תיאור, פעולה עם ing, או מה שנעשה לדבר, ולכן ${w}.`);
+   /* If I was you, She asked if I were free */
+   if(w==='were'&&o==='was'&&cond&&one&&sj)return sw(k,'would be','would בא רק בחלק של התוצאה. אחרי if ואחרי wish אומרים were.');
+   if(w==='was'&&o==='were'&&cond&&one&&sj)return sw(k,'been','been בא רק אחרי have, has או had. כאן be לבדו, בעבר: was.');
+   /* had spoken and has spoken: the Hebrew is the same */
+   if(w==='had'&&/^(have|has)$/.test(o)&&x.l==='הקרון had'&&!cond&&!/\b(by then|hardly|no sooner|by the time)\b/.test(al)&&!/\b(when|before (i|we|he|she|they))\b/i.test(B))return sw(k,'having','having לא יכול להחזיק משפט. לפני הצורה השלישית, כשמדובר בעבר, בא had.');
+   if(w==='had'&&/^(have|has)$/.test(o)&&/\b(asked|wondered)\b/.test(al))return sw(k,'having','having לא יכול להחזיק משפט. לפני הצורה השלישית, כשמדובר בעבר, בא had.');
+   if(w==="couldn't"&&o==="can't"&&(bw[0]==='have'||SAYV.test(A)))return sw(k,'not could',"not לא בא לפני could. הוא מתחבר אליו מאחור: couldn't.");
+   if(w==="wouldn't"&&o==="won't"&&(/so that/.test(al)||SAYV.test(A)))return sw(k,'not would',"not לא בא לפני would. הוא מתחבר אליו מאחור: wouldn't.");
+   /* I take that as a compliment, We have to figure it out: without a word about the future both are fine */
+   if(/'ll$/.test(w)&&o===w.split("'")[0]&&/^(have to|soon|get used|get the hang|take that|take questions|say yes|start with|pass)\b/i.test(B))return sw(k,x.w+' to',`אחרי 'll הפועל בא מיד, בלי to: ${x.w} ${bw[0]}.`);
+   if(w==="there's"&&o==="it's"&&bw[0]==='been')return sw(k,'there','there לבדו לא אומר ״יש״. צריך אחריו גם is או has.');
+   /* a group is one or many: The team is, The team are */
+   if(GROUPN.test(subj)&&(/^(is|has|was|does)$/.test(w)&&/^(are|have|were|do)$/.test(o)||WS[w]===o)){if(w==='is'||w==='was')return sw(k,'be',`be הוא הצורה שבמילון. במשפט הוא משתנה לפי מי: ${w}.`);if(w==='does')return sw(k,'has','has בא לפני הצורה השלישית. כאן יש פועל רגיל, ולכן does.');const b=WS[w]||'have';return sw(k,ing(b),`ing לא עומד בלי be לפניו. עם ${subj.replace(/^The /,'the ')} אומרים ${w}.`)}
+   /* open, close, clean: The store doesn't open = The store isn't open */
+   if(BOTHV.test(v)||BOTHV.test(w)||BOTHV.test(PP[w]||w.replace(/ed$/,''))||BOTHV.test(w.replace(/d$/,''))||BOTHV.test(bw[subj.split(' ').length]||'')){const q=BOTHV.test(bw[subj.split(' ').length]||'');
+    if(w==="isn't"&&o==="doesn't"&&BOTHV.test(v)||w==="doesn't"&&o==="isn't"&&BOTHV.test(v))return sw(k,'not','not לא יכול לבוא לבדו. הוא צריך קרון שיחזיק אותו: '+x.w+'.');
+    if(w==='does'&&o==='is'&&q)return sw(k,'are','are הולך עם you, we, they. כאן שואלים על דבר אחד, ועל פועל רגיל, ולכן does.');
+    if(w==='is'&&o==='does'&&q)return sw(k,'do','do הולך עם you, we, they, ובא לפני פועל רגיל. כאן שואלים על תיאור של דבר אחד, ולכן is.');
+    const b=[w.replace(/ed$/,''),w.replace(/d$/,'')].find(y=>BOTHV.test(y));
+    const aft=/\b(is|are|was|were|be|been|being)( (just|already|still|always|now))?$/.test(al);if(x.k==='v3'&&aft&&b&&o===b&&b!=='close')return sw(k,s3(b),`ה־s באה כשהפועל לבדו בהווה. כאן אומרים מה נעשה לדבר, ולכן ${x.w}.`);
+    if(x.k==='v3'&&aft&&b&&b!=='clean'&&o===ing(b))return sw(k,b==='close'?'closes':'to '+w,b==='close'?'ה־s באה כשהפועל לבדו בהווה. אחרי be בא כאן התיאור closed.':`to בא רק לפני הצורה שבמילון. כאן ${x.w} בא מיד אחרי be.`)}
+   if(/^(is|are)$/.test(w)&&o0==='(בלי מילה)'&&/^(opened|closed|started|changed|increased|finished)$/.test(v))return sw(k,'be',`be הוא הצורה שבמילון. במשפט הוא משתנה לפי מי: ${w}.`);
+   /* I wonder if she's come */
+   if(x.k==='ing'&&/^(come|become|run|gone)$/.test(o)&&/'s$/.test(al))return sw(k,ing(o)+'s',`ה־s לא באה אחרי ing. הצורה היא ${x.w}.`);
+   /* What if we wait? Would you mind if I open? It turns out, A study finds */
+   if(x.k==='v2'&&(/\bwhat if (i|we|you|they)$/.test(al)||/\bmind if (i|we)$/.test(al))&&WBASE.has(o)&&!hWas)return sw(k,'to '+o,`אחרי ${al.includes('mind')?'mind if':'What if'} בא מי שעושה, ואחריו הפועל, בלי to.`);
+   if(w==='turned'&&o==='turns'&&bw[0]==='out')return sw(k,'turn','turn בלי סיומת לא הולך עם it. זה כבר קרה, ולכן turned.');
+   if(w==='found'&&o==='finds'&&/\b(study|survey|report)$/.test(al))return sw(k,'find','find בלי סיומת לא הולך עם דבר אחד. זה כבר קרה, ולכן found.');
+   /* She asked that I wait: correct, and formal */
+   if(/^that /i.test(o0)&&/\bask(ed|s)?$/.test(al))return sw(k,'from '+x.w,`״ביקשה ממני״ לא מתורגם כאן ל־from. אחרי ask בא האדם מיד: ${x.w}.`)})});
+ return m}

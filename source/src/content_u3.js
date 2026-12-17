@@ -89,7 +89,7 @@ window.TOOLS = [
     {a:["Have you ever met him?","פגשת אותו אי פעם?"], b:["Did you meet him at the party?","פגשת אותו במסיבה?"], w:"ever שואל על כל החיים עד היום. at the party מצביע על ערב אחד שכבר נגמר, ולכן did."},
     {a:["She's been to Paris.","היא ביקרה בפריז וחזרה."], b:["She's gone to Paris.","היא נסעה לפריז ועדיין שם."], w:"been to: היא נסעה וחזרה, והיום היא כאן ויש לה מה לספר. gone to: היא נסעה ועוד לא חזרה, ולכן אין טעם לחפש אותה במשרד. על עצמך אומרים כמעט תמיד I've been to, כי אתה כאן ומדבר."},
     {a:["I've never tried it.","אף פעם בחיים לא ניסיתי."], b:["I didn't try it.","באותה פעם לא ניסיתי."], w:"I've never tried: אף פעם, בכל החיים. I didn't try: באותו ערב מסוים לא ניסיתי."},
-    {a:["This is the first time I've been here.","זו הפעם הראשונה שאני פה. (נכון)"], b:["This is the first time I'm here.","תרגום ישיר מעברית. (טעות)"], w:"אחרי the first time סופרים את הפעמים עד עכשיו, ולכן I've been. I'm here הוא תרגום ישיר מעברית."}
+    {a:["This is the first time I've been here.","זו הפעם הראשונה שאני פה."], b:["This is the first time I'm here.","(תרגום ישיר מעברית, טעות)"], w:"אחרי the first time סופרים את הפעמים עד עכשיו, ולכן I've been. I'm here הוא תרגום ישיר מעברית."}
   ],
   examples: [
     {e:"Have you ever been to Japan?", h:"היית פעם ביפן?", c:"travel"},

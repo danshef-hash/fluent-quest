@@ -250,7 +250,7 @@ window.UNITS.push({
     {t:"usd", s:"I ___ to live in Haifa.", o:["used","was used","use"], y:"התשובה: used. ״פעם גרתי״: used to + בסיס. was used to פירושו ״הייתי רגיל ל…״, ו־use to בלי did שגוי."},
     {t:"usd", s:"Did you ___ to play the guitar?", o:["use","used","using"], y:"התשובה: use. אחרי did, בלי d: Did you use to…? did כבר לוקח את העבר, ולכן used היה עבר כפול. גם using לא מתאים, כי אחרי did הפועל תמיד כמו במילון."},
     {t:"usd", s:"She used to ___ in a bank.", o:["work","working","worked"], y:"התשובה: work. אחרי used to של ״פעם״ הפועל כמו במילון, ולכן working ו־worked שגויים. העבר כבר נמצא ב־used. She used to work = פעם היא עבדה."},
-    {t:"usd", s:"There ___ to be a cinema here.", o:["used","was","is"], y:"התשובה: used. ״פעם היה פה…״: There used to be. There was to be שגוי, ו־There is to be פירושו ״אמור להיות״."},
+    {t:"usd", s:"There ___ to be a cinema here.", o:["used","use","did"], y:"התשובה: used. ״פעם היה פה…״: There used to be. use בלי d בא רק אחרי did (Did there use to be…?), ו־did לא בא לפני to."},
     {t:"usd", s:"I ___ there three times last year.", o:["went","used to go","was used to go"], y:"התשובה: went. סופרים פעמים, ולכן עבר פשוט. used to מתאים להרגל כללי בלי ספירה, ו־was used to go שגוי."},
     {t:"usd", s:"I didn't ___ to like coffee.", o:["use","used","using"], y:"התשובה: use. אחרי didn't, בלי d: I didn't use to like coffee. didn't כבר אומר ״עבר״. ההגייה של use to ו־used to זהה. גם using לא מתאים: אחרי didn't הפועל תמיד כמו במילון."},
     {t:"usd", s:"He used to smoke, but he doesn't ___.", o:["anymore","already","still"], y:"התשובה: anymore. ״כבר לא״: not … anymore, בסוף המשפט. already לא בא בשלילה, ו־doesn't still הפוך: still בא לפני doesn't."},

@@ -81,7 +81,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["There's a pharmacy here.","יש פה בית מרקחת."], b:["It's a pharmacy.","זה בית מרקחת."], w:"There's אומר שהדבר קיים: אפשר למצוא פה בית מרקחת. It's אומר מה הדבר שמצביעים עליו."},
-      {a:["There isn't any milk.","אין חלב."], b:["There's no milk.","אין חלב (בכלל)."], w:"שתי דרכים לאותו דבר. עם not צריך any. עם no לא צריך not, וזה נשמע קצת יותר חזק. את שתיהן יחד אסור לחבר."},
+      {same:1, a:["There isn't any milk.","אין חלב."], b:["There's no milk.","אין חלב (בכלל)."], w:"שתי דרכים לאותו דבר. עם not צריך any. עם no לא צריך not, וזה נשמע קצת יותר חזק. את שתיהן יחד אסור לחבר."},
       {a:["There are some chairs.","יש כמה כיסאות."], b:["Are there any chairs?","יש כיסאות?"], w:"some במשפט חיובי, any בשאלה ובשלילה. שתיהן אומרות ״כמה״, בלי מספר מדויק."},
       {a:["There was a problem.","הייתה בעיה."], b:["We had a problem.","הייתה לנו בעיה."], w:"There was רק מספר שהייתה בעיה. We had אומר שהיא הייתה שלנו, שאנחנו התמודדנו איתה."}
     ],
@@ -228,7 +228,7 @@ window.UNITS.push({
      y:"״יש״ במובן ״קיים במקום״ הוא there is: There's a pool in the hotel. In the hotel have a pool הוא תרגום מילה במילה של ״במלון יש בריכה״, אבל have צריך מישהו שמחזיק, ו־in the hotel הוא מקום. אפשר גם The hotel has a pool, כשהמשפט מתחיל במלון עצמו. Is a pool חסר there."},
     {t:"thr", h:"יש שתי מיטות בחדר.", w:"There is two beds in the room.", o:["There are two beds in the room.","There is two beds in the room.","Have two beds in the room."],
      y:"there is לדבר אחד, there are לכמה: There are two beds. בעברית ״יש״ לא משתנה, ולכן קל לשכוח. בדיבור מהיר שומעים לפעמים There's two beds, אבל זה נחשב לא תקני. Have two beds נשמע כמו פקודה, כי לא כתוב למי יש."},
-    {t:"thr", h:"יש פה שירותים?", w:"Have here a bathroom?", o:["Is there a bathroom here?","Have here a bathroom?","There is a bathroom here?"],
+    {t:"thr", h:"יש פה שירותים? (שאלה רגילה)", w:"Have here a bathroom?", o:["Is there a bathroom here?","Have here a bathroom?","There is a bathroom here?"],
      y:"שאלה עם there is: be קופץ לפני there: Is there a bathroom here? Have here הוא תרגום של ״יש פה״ ולא קיים באנגלית. There is a bathroom here? עם מנגינה של שאלה נשמע כמו הפתעה (״רגע, יש פה שירותים?״), ולא כמו שאלה רגילה."},
     {t:"thr", h:"אין מעלית.", w:"Not have an elevator.", o:["There's no elevator.","Not have an elevator.","There no elevator."],
      y:"״אין״ במקום: There's no elevator (או There isn't an elevator). no בא אחרי there's, בלי not. ב־Not have an elevator לא כתוב למי אין, ו־There no elevator חסר את is. בעברית ״אין״ היא מילה אחת, ובאנגלית צריך את כל המבנה."},
@@ -244,8 +244,8 @@ window.UNITS.push({
      y:"עם he, she, it הפועל have הופך ל־has: She has two kids. She have היא טעות בולטת. She is two kids אומר ״היא שני ילדים״, וזה לא הגיוני."},
     {t:"hv", h:"יש לך מטען?", w:"Do you has a charger?", o:["Do you have a charger?","Do you has a charger?","Have you charger?"],
      y:"שאלה עם have: Do you have…? עם you אין s, וגם כשיש s (he, she) היא עוברת ל־does: Does she have…?. Do you has שגוי. Have you charger חסר גם do וגם a."},
-    {t:"hv", h:"כואב לי הראש.", w:"Is hurting me the head.", o:["I have a headache.","Is hurting me the head.","I have head pain."],
-     y:"״כואב לי הראש״ באנגלית: I have a headache (או My head hurts). Is hurting me the head הוא תרגום מילה במילה, ולא אנגלית. head pain אינו שגוי לגמרי, אבל לא טבעי בשיחה יומיומית. כך גם stomachache, toothache, backache."},
+    {t:"hv", h:"כואב לי הראש.", w:"Is hurting me the head.", o:["I have a headache.","Is hurting me the head.","The head hurts to me."],
+     y:"״כואב לי הראש״ באנגלית: I have a headache (או My head hurts). Is hurting me the head הוא תרגום מילה במילה, ולא אנגלית. The head hurts to me הוא תרגום של ״הראש כואב לי״: באנגלית אומרים my head, ובלי to me. כך גם stomachache, toothache, backache."},
     {t:"hv", h:"יש לו דרכון?", w:"Does he has a passport?", o:["Does he have a passport?","Does he has a passport?","Is he have a passport?"],
      y:"ה־s של he עוברת ל־does, ולכן have חוזר לבסיס: Does he have a passport? Does he has הוא s פעמיים. Is he have מערבב be עם פועל רגיל."}
   ],

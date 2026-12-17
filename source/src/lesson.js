@@ -35,8 +35,8 @@ function easyEx(id){if(EASY[id])return EASY[id];const t=TM[id];return EASY[id]=t
 const WPR=['I','You','He','She','We','They','It'],WPRH={i:'אני',you:'אתה, או אתם',he:'הוא',she:'היא',we:'אנחנו',they:'הם',it:'זה, או הדבר'};
 const WAGC={};
 function wagOf(id,i){const k=id+':'+i;if(WAGC[k]!==undefined)return WAGC[k];const t=TM[id],e=t&&t.examples[i];if(!e||!single1(e)||words(e.e).length>13)return WAGC[k]=null;
- const W=wagonsOf(e.e).map(x=>Object.assign({},x));let n=W.filter(x=>x.o).length;const r=seeded(k);
- if(n<2){const su=W.find(x=>!x.o&&x.k==='subj'&&WPR.includes(x.w));if(su){const o=WPR.filter(x=>x!==su.w&&x!=='It'&&!(/^(He|She)$/.test(x)&&/^(He|She)$/.test(su.w)&&false)).sort(()=>r()-.5).slice(0,2);su.l='מי';su.o=o.map(x=>[x,`${x} הוא ״${WPRH[x.toLowerCase()]}״. כאן מדובר על ״${WPRH[su.w.toLowerCase()]}״, ולכן ${su.w}.`]);n++}}
+ const W=wagonsOf(e.e,e.h).map(x=>Object.assign({},x));let n=W.filter(x=>x.o).length;const r=seeded(k);
+ if(n<2){const su=W.find(x=>!x.o&&x.k==='subj'&&WPR.includes(x.w));if(su&&!(su.w==='You'&&/^(אסור|מותר|אפשר)/.test(e.h))){const o=WPR.filter(x=>x!==su.w&&x!=='It'&&!(/^(He|She)$/.test(x)&&/^(He|She)$/.test(su.w)&&false)).sort(()=>r()-.5).slice(0,2);su.l='מי';su.o=o.map(x=>[x,`${x} הוא ״${WPRH[x.toLowerCase()]}״. כאן מדובר על ״${WPRH[su.w.toLowerCase()]}״, ולכן ${su.w}.`]);n++}}
  if(n<2){const li=W.length-1,la=W[li];if(la&&!la.o&&la.k==='rest'&&W.length>1){const tail=tailP(la.w),core=la.w.slice(0,la.w.length-tail.length);const o=[];easyEx(id).map(x=>x).sort(()=>r()-.5).forEach(x=>{if(o.length>=2||x.i===i)return;const z=wagonsOf(x.e.e);const y=z[z.length-1];if(z.length<2||y.o||y.k!=='rest')return;const c=y.w.slice(0,y.w.length-tailP(y.w).length);if(c&&c!==core&&!o.some(q=>q[0]===c)&&Math.abs(words(c).length-words(core).length)<=2)o.push([c,'החלק הזה שייך למשפט אחר: '+x.e.h])});
   if(o.length===2){la.o=o;la.l='השאר';la.p=tail;la.w=core;n++}}}
  return WAGC[k]=n>=2&&n<=6?W:null}
@@ -92,7 +92,7 @@ function lessonKeys(id,n){const t=TM[id],u=UM[TU[id]],E=easyEx(id),WG=wagEx(id).
  const or=(...k)=>k.find(x=>x&&mk(x))||null;
  const out=n===0?['tip:'+id+':0',or(gp(A0[0]),ch[0]),ex('hear',A2[0],':1'),'tip:'+id+':1',or(gp(A0[1]),ch[1]),'match:'+id+':0',me[0],or(ex('best',A0[2]),tr[0]),ex('tiles',A1[0]),ch[0],or(ex('rep',A0[0]),ex('rep',A2[0]))]
   :n===1?['tip:'+id+':2',or(gp(B0[0]),ch[1]),ex('tiles',B1[0]),ex('say',B1[0],':1'),tr[0],ex('wag',B2[0]),or(ex('hear',A0[1],':2'),ex('hear',A1[0],':1')),ch[1],ex('tiles',B1[1]),or(ex('best',B0[1]),me[1]),ex('htiles',A1[0]),ex('say',B1[1],':1'),ex('tiles',B1[2])]
-  :n===2?['tip:'+id+':3','pq:'+id+':0:0',pk[0]||me[2],tr[1],or(gp(C0[0]),ch[3]),'pq:'+id+':1:1',pk[1]||ch[3],ex('say',B1[2],':2'),tr[2],ex('wag',C1[0]),ex('say',C1[0],':2'),ch[3],tr[3]||me[2]]
+  :n===2?['tip:'+id+':3',pqKey(id,0),pk[0]||me[2],tr[1],or(gp(C0[0]),ch[3]),pqKey(id,1),pk[1]||ch[3],ex('say',B1[2],':2'),tr[2],ex('wag',C1[0]),ex('say',C1[0],':2'),ch[3],tr[3]||me[2]]
   :n===3?[ex('rep',B1[1]),ex('say',A1[0],':2'),ex('say',B1[0],':2'),cn[0],ex('say',D0[0],':2'),ex('say',D0[1],':2'),or(ex('htiles',B1[2]),ex('tiles',B1[2])),pk[2]||or(ex('best',B0[0]),me[1]),ex('say',D1[0],':3'),ex('say',D1[1],':3'),'me:'+id]
   :(()=>{/* the test: sentences the lessons did not use come first, in a new order every time */
    const met=new Set([0,1,2,3].flatMap(k=>lessonKeys(id,k)).filter(k=>/^(choose|trap|meaning|pick):/.test(k)));const no=l=>pick(l.filter(k=>k&&!met.has(k)),99);

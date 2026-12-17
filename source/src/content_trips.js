@@ -24,7 +24,7 @@ u1b:{t:'לעבוד',s:`
 בדרך כלל|ps|אני בדרך כלל עובד עד חמש.|*I usually work* until five.|כמה פעמים? המילה באה לפני הפועל.|I work usually / I'm usually work`},
 u1c:{t:'לגור',s:`
 אני|ps|אני גר פה.|*I live* here.|נכון תמיד: הפועל לבד.|I'm live / I lives
-אתה?|doq|אתה גר פה?|*Do you live* here?|שואלים על פעולה, ולכן Do בהתחלה.|Are you live / You live
+אתה?|doq|אתה גר פה?|*Do you live* here?|שואלים על פעולה, ולכן Do בהתחלה.|Are you live / Does you live
 היא?|doq|היא גרה פה?|*Does she live* here?|עם she אומרים Does, והפועל בלי s.|Do she live / Does she lives
 איפה|whq|איפה אתה גר?|*Where do you live*?|מילת שאלה, אחריה do, אחריו מי.|Where you live / Where are you live
 מי|whq|מי גר פה?|*Who lives* here?|שואלים מי עושה, ולכן בלי do.|Who does live / Who live`},
@@ -33,12 +33,12 @@ u1d:{t:'בעיה',s:`
 יש לי|hv|יש לי בעיה.|*I have* a problem.|״יש לי״: באנגלית אני מחזיק.|There's me / To me is
 אין|thr|אין בעיות.|*There aren't* any problems.|״אין״, ובעיות הן כמה: aren't.|There isn't / It isn't
 אין לי|hv|אין לי בעיה.|*I don't have* a problem.|״אין לי״ הוא ״אני לא מחזיק״.|There isn't me / I not have
-יש לך?|hv|יש לך בעיה?|*Do you have* a problem?|have הוא פועל, ולכן Do בהתחלה.|Is there you / You do have`},
+יש לך?|hv|יש לך בעיה?|*Do you have* a problem?|have הוא פועל, ולכן Do בהתחלה.|Is there you / Does you have`},
 u1e:{t:'לעזור',s:`
 יכול|can|אני יכול לעזור.|*I can help*.|אחרי can הפועל נקי, בלי to.|I can to help / I'm can help
 לא יכולה|can|היא לא יכולה לעזור.|*She can't help*.|can't זהה לכולם, גם עם she.|She doesn't can help / She can't helps
-רשות|canr|אפשר לעזור לך?|*Can I help* you?|מבקשים רשות: Can I.|I can help / Do I can help
-בקשה|canr|אתה יכול לעזור לי?|*Can you help* me?|מבקשים שמישהו יעשה: Can you.|You can help / Do you can help
+רשות|canr|אפשר לעזור לך?|*Can I help* you?|מבקשים רשות: Can I.|Can I helping / Do I can help
+בקשה|canr|אתה יכול לעזור לי?|*Can you help* me?|מבקשים שמישהו יעשה: Can you.|Can you helps / Do you can help
 בנימוס|canr|תוכל לעזור לי, בבקשה?|*Could you help* me, please?|Could יותר מנומס. הפועל אחריו נקי.|Could you to help / Do you could help`},
 u1f:{t:'מכונית',s:`
 אחת|art|אני צריך מכונית.|I need *a car*.|מכונית אחת, לא מסוימת: a.|car / the car
@@ -81,7 +81,7 @@ u2f:{t:'לשלם',s:`
 לא חייב|must|אתה לא חייב לשלם.|*You don't have to pay*.|אין חובה, אבל מותר.
 אסור|must|אסור לך לשלם במזומן.|*You mustn't pay* in cash.|אסור: mustn't.
 כדאי|shd|כדאי לך לשלם עכשיו.|*You should pay* now.|עצה: should.
-שאלה|shd|כדאי לי לשלם עכשיו?|*Should I pay* now?|בשאלה Should קופץ להתחלה.|Do I should pay / I should pay`},
+שאלה|shd|כדאי לי לשלם עכשיו?|*Should I pay* now?|בשאלה Should קופץ להתחלה.|Do I should pay / Should I to pay`},
 u3:{t:'העבודה',s:`
 תמיד|ps|אני עובד פה.|*I work* here.|עובדה על היום: הפועל לבד.
 מתי|past|עבדתי שם לפני שנתיים.|*I worked* there two years ago.|אמרת מתי, ולכן עבר פשוט.
@@ -179,7 +179,7 @@ u5c:{t:'לדחות ולעזור',s:`
 רשמי|frm|נהיה אסירי תודה על תשובה.|*We would be grateful for* a reply.|בקשה רשמית.|We will grateful for / We would be thanks for
 בשיחה|phr|הזמן הולך ונגמר לנו.|We're *running out of time*.|run out of: משהו הולך ונגמר.|finishing the time / running from time`},
 u5d:{t:'מילים שהולכות יחד',s:`
-החלטה|col|צריך לקבל החלטה.|We need to *make a decision*.|החלטה הולכת עם make.|do a decision / get a decision
+החלטה|col|צריך לקבל החלטה.|We need to *make a decision*.|החלטה הולכת עם make.|do a decision / put a decision
 סיכון|col|אני מוכן לקחת סיכון.|I'm ready to *take a risk*.|סיכון הולך עם take.|make a risk / do a risk
 מחקר|col|עשיתי קצת מחקר.|I *did some research*.|מחקר הולך עם do.|made some research / took some research
 מסכימים|idm|אנחנו באותו ראש.|We're *on the same page*.|ניב שלם. לא משנים בו מילה.|in the same page / on the same paper

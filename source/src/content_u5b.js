@@ -224,7 +224,7 @@ window.UNITS.push({
      y:"tend הוא פועל, ולכן בלי are: Users tend to leave. בעברית ״נוטים״ נשמע כמו תיאור, ולכן מוסיפים are. ואחרי tend בא to + פועל בבסיס, לא ing: tend to leave, ולא tend leaving."},
     {t:"hedge", h:"סביר שהמכירות יעלו בשנה הבאה.", w:"Sales are likely will grow next year.", o:["Sales are likely to grow next year.","Sales are likely will grow next year.","Sales likely to grow next year."],
      y:"be likely to + פועל בבסיס: Sales are likely to grow. likely כבר אומר שמדובר בעתיד, ולכן לא מוסיפים will. ובלי are (Sales likely to grow) זו כותרת של עיתון, לא משפט. אפשר גם It's likely that sales will grow. במילים אחרות: are הוא הפועל של המשפט, ו־likely הוא רק תיאור."},
-    {t:"hedge", h:"כולם אוהבים את המוצר שלנו (בפיץ׳).", w:"Everyone loves our product.", o:["Most of our users seem to love the product.","Everyone loves our product.","All people always love our product."],
+    {t:"hedge", h:"נראה שרוב המשתמשים שלנו אוהבים את המוצר (בזהירות, בפיץ׳).", w:"Everyone loves our product.", o:["Most of our users seem to love the product.","Everyone loves our product.","All people always love our product."],
      y:"בפיץ׳ או בדוח, everyone ו־always נשמעים כמו פרסומת, ומשקיע יפריך אותם בשאלה אחת. Most of our users seem to love the product זהיר ומדויק, ולכן אמין יותר. בעברית ״כולם אוהבים״ נשמע חיובי, אבל באנגלית מקצועית זה נשמע תמים."},
     {t:"hedge", h:"נראה שהבעיה היא הסוללה.", w:"The problem seems be the battery.", o:["The problem seems to be the battery.","The problem seems be the battery.","The problem is seem the battery."],
      y:"אחרי seem בא to + פועל: seems to be. בלי to (seems be) המבנה חסר. is seem משלב שני פעלים בלי חיבור. אפשר גם It seems that the problem is the battery, עם that ומשפט מלא."},
@@ -238,7 +238,7 @@ window.UNITS.push({
      y:"״מקום לשיפור״ באנגלית: room for improvement. room כאן פירושו מרחב, ולא חדר. place הוא מקום פיזי, ולכן place to improve נשמע מוזר. ואחרי for בא שם (improvement), לא פועל בבסיס (improve)."},
     {t:"polite", h:"לא כדאי שנבדוק את זה קודם?", w:"We not should test it first?", o:["Shouldn't we test it first?","We not should test it first?","Should we not to test it first?"],
      y:"שאלה שלילית כהצעה: Shouldn't we…? הקרון השלילי (shouldn't) קופץ לפני we. We not should לא קיים באנגלית: not בא אחרי should. ואחרי should אין to. השאלה הזאת היא הצעה עדינה, שהתשובה הצפויה לה היא כן."},
-    {t:"polite", h:"הדוח שלך לא טוב.", w:"Your report is not good.", o:["There may be some room for improvement in the report.","Your report is not good.","Your report is a little bit bad."],
+    {t:"polite", h:"אולי יש מקום לשיפור בדוח (לומר בעדינות שהוא לא טוב).", w:"Your report is not good.", o:["There may be some room for improvement in the report.","Your report is not good.","Your report is a little bit bad."],
      y:"Your report is not good מצביע על האדם ועל העבודה שלו, ונשמע פוגע. room for improvement ממקד בשיפור, ולא בכישלון. a little bit bad הוא ניסיון לרכך, אבל bad נשאר מילה קשה. מחליפים את המילה עצמה, ולא רק מוסיפים לה a little."},
     {t:"polite", h:"זה לא בדיוק מה שחשבנו עליו.", w:"It's not exactly what we thought on.", o:["It's not quite what we had in mind.","It's not exactly what we thought on.","It's not quite what we had in head."],
      y:"״מה שחשבנו עליו״ במובן של ״מה שתכננו״ הוא what we had in mind, ביטוי קבוע. thought on הוא תרגום מילולי, ו־in head לא קיים כך. not quite מרכך: ״לא בדיוק״. דובר אנגלית שומע: זה לא מה שרצינו, נא לתקן."}

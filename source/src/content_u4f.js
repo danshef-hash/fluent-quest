@@ -220,10 +220,10 @@ window.UNITS.push({
   }
   ],
   traps: [
-    {t:"sig", h:"היום אדבר על הפרויקט החדש.", w:"Today I will speak on the new project.", o:["Today I'm going to talk about the new project.","Today I will speak on the new project.","Today I talk about the new project."],
-     y:"פתיחה טבעית: Today I'm going to talk about… (תוכנית). speak on רשמי מאוד ונשמע מתורגם. I talk about בהווה פשוט נשמע כמו הרגל (אני מדבר על זה תמיד)."},
-    {t:"sig", h:"נעבור לתקציב.", w:"Let's move to the budget.", o:["Let's move on to the budget.","Let's move to the budget.","We move the budget."],
-     y:"המעבר הקבוע במצגות: move on to (ממשיכים הלאה ל…). move to פירושו לעבור דירה או מקום. We move the budget אומר שמזיזים את התקציב."},
+    {t:"sig", h:"היום אדבר על הפרויקט החדש.", w:"Today I'm going to talk the new project.", o:["Today I'm going to talk about the new project.","Today I'm going to talk the new project.","Today I talk about the new project."],
+     y:"פתיחה טבעית: Today I'm going to talk about… (תוכנית). talk צריך about לפני הנושא, ולכן talk the new project שגוי. (יש גם speak on, רשמי מאוד.) I talk about בהווה פשוט נשמע כמו הרגל (אני מדבר על זה תמיד)."},
+    {t:"sig", h:"נעבור לתקציב.", w:"Let's pass to the budget.", o:["Let's move on to the budget.","Let's pass to the budget.","We move the budget."],
+     y:"המעבר הקבוע במצגות: move on to (ממשיכים הלאה ל…). pass to הוא תרגום של ״לעבור ל…״, ולא קיים במשמעות הזאת. (שומעים גם Let's move to, בלי on.) We move the budget אומר שמזיזים את התקציב."},
     {t:"sig", h:"כפי שאפשר לראות בשקף…", w:"Like you see in the slide…", o:["As you can see on this slide…","Like you see in the slide…","How you can see the slide…"],
      y:"״כפי ש…״ לפני פועל הוא As: As you can see. like בא לפני שם (like a train), ו־how הוא ״איך״. שניהם תרגומים של ״כמו״, ולכן קל לטעות. ועל שקף אומרים on, כמו על דף או על מסך, ולא in."},
     {t:"sig", h:"אבדוק ואחזור אליך (על שאלה).", w:"I will check and return you.", o:["Let me get back to you on that.","I will check and return you.","I come back to you."],
@@ -249,7 +249,7 @@ window.UNITS.push({
     {t:"sig", s:"Today I'm going to ___ about our new project.", o:["talk","speak on","say"], y:"התשובה: talk. ״לדבר על״ הוא talk about. speak on about מחבר שתי מילות יחס (אפשר speak about, רשמי יותר). say צריך אחריו את הדברים עצמם (say hello), ולכן say about לא מתאים."},
     {t:"sig", s:"Let's move ___ to the budget.", o:["on","in","up"], y:"התשובה: on. move on to הוא ״לעבור הלאה ל…״. move in הוא ״להיכנס לגור״, ו־move up הוא ״לעלות, להתקדם״. המילה הקטנה משנה את כל המשמעות."},
     {t:"sig", s:"As you can see ___ this slide, sales went up.", o:["on","in","at"], y:"התשובה: on. המידע נמצא ״על״ השקף, כמו על דף או על מסך. in היה אומר ״בתוך״, ו־at מצביע על מקום או שעה."},
-    {t:"sig", s:"That ___ me to my next point.", o:["brings","takes","gives"], y:"התשובה: brings. That brings me to = ״וזה מביא אותי ל…״. take הוא ״לקחת״ למקום אחר, ולכן takes לא מתאים כשמגיעים לנקודה. gives הוא ״נותן״, ולא יוצר את הביטוי. שים לב ל־s, כי That הוא אחד."},
+    {t:"sig", s:"That ___ me to my next point.", o:["brings","arrives","gives"], y:"התשובה: brings. That brings me to = ״וזה מביא אותי ל…״. arrives הוא ״מגיע״, ואף אחד לא ״מגיע אותי״. gives הוא ״נותן״, ולא יוצר את הביטוי. שים לב ל־s, כי That הוא אחד."},
     {t:"sig", s:"Let me get ___ to you on that.", o:["back","return","again"], y:"התשובה: back. get back to you הוא ״לחזור אליך עם תשובה״. return כבר אומר ״לחזור״ ולא מתחבר ל־get. get again הוא ״לקבל שוב״, משמעות אחרת."},
     {t:"sig", s:"To ___ up, we need more time.", o:["sum","summary","some"], y:"התשובה: sum. To sum up = לסיכום. אחרי To צריך פועל, ו־summary הוא שם של דבר (In summary). some נשמע בדיוק כמו sum, אבל פירושו ״כמה, קצת״."},
     {t:"sig", s:"Are there ___ questions?", o:["any","some of","a"], y:"התשובה: any. שואלים בלי לדעת אם יש שאלות, ולכן any. some of צריך אחריו קבוצה מסוימת (some of the questions). a מתאים רק לאחת, ו־questions ברבים."},

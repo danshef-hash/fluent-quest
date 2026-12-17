@@ -24,6 +24,21 @@ const vocOf=u=>VOCU[u]||[];
 /* two word lessons in a unit, eight words in each */
 const WPR8=8;
 const vocPart=(u,r)=>vocOf(u).slice(r*WPR8,r*WPR8+WPR8);
+/* ---------- two words that say the same in Hebrew ----------
+   sure and certain are both "בטוח". Such words are never offered one against the other, and joining them is not a mistake.
+   A remark in brackets tells two words apart only when both of them have one: "ב… (יום)", "ב… (שעה)". */
+const VSYN='now|currently manage|lead publish|announce agreement|contract increase|growth look into|inquire avoid|prevent scared|nervous argument|viewpoint talk|speak'.replace('look into|inquire','look_into|inquire').split(' ').map(x=>x.replace(/_/g,' ').split('|'));
+const heTk=h=>String(h).replace(/\([^)]*\)/g,m=>m.replace(/[,;\/]/g,'·')).split(/[,;\/]/).map(x=>x.trim()).filter(Boolean),heBase=x=>x.replace(/\([^)]*\)/g,'').replace(/…| את זה|[.!״"]/g,'').trim();
+function heSame(a,b){const B=heTk(b);return heTk(a).some(x=>B.some(y=>x===y||heBase(x)!==''&&heBase(x)===heBase(y)&&(!/\(/.test(x)||!/\(/.test(y))))}
+const vSame=(x,y)=>heSame(x.h,y.h)||VSYN.some(p=>p.includes(x.w||x.e)&&p.includes(y.w||y.e));
+/* things that have a plural, for "I read books" */
+const NPL=new Set('house friend book car dog teacher nurse engineer airport name question answer room key bathroom elevator window towel floor problem brother headache meeting idea bill apartment kitchen door hour umbrella doctor job bus station park neighborhood street bed movie trip flight ticket plan beach price size light chair egg glass bottle rule uniform sign password mistake deadline team challenge interview company skill career boss package report client update habit village change dream chance offer favor document vacation customer delay service complaint warehouse refund reason result author neighbor tool place accident battery address wallet explanation contract agreement rumor message budget point opinion concern suggestion compromise risk option reminder invoice proposal request response detail apology chart trend quarter slide summary founder investor value opportunity issue improvement approach decision estimate competitor strategy profit obstacle priority figure statistic survey solution generation lesson memory journey stranger moment joke compliment disaster genius argument viewpoint consequence benefit flaw policy fact attendee hand pause speech stage insight gesture'.split(' '));
+/* the form of a word inside a sentence (books, bought, waiting), and the same form for another word */
+function formOf(w,f,before){const a=w.split(' ')[0].toLowerCase(),b=f.split(' ')[0].toLowerCase();return a===b?'':/ing$/.test(b)?'ing':b===s3(a)||b===a+'s'?(NPL.has(a)&&!/ /.test(w)?'pl':'s'):PP[b]===a&&PS[b]!==a||/\b(have|has|had|haven't|hasn't|hadn't|is|are|was|were|be|been|being|[a-z]+'ve)( (?:just|not|already|never|still|you|they|the \w+))? $|^ (?:is|are|was|were|has|have|had) /i.test(' '+(before||''))?'pp':'past'}
+const PASTX={let:'let',cut:'cut',put:'put',get:'got',lead:'led',understand:'understood',admit:'admitted',refer:'referred',regret:'regretted',cancel:'cancelled',wake:'woke woken'};
+const pastOf=(a,pp)=>{const L=PASTX[a]?PASTX[a].split(' '):IRR[a];return L?L[pp?L.length-1:0]:/e$/.test(a)?a+'d':/[^aeiou]y$/.test(a)?a.slice(0,-1)+'ied':DOUBLE.has(a)?a+a.slice(-1)+'ed':a+'ed'};
+function toForm(w,k){const p=w.split(' '),a=p[0];p[0]=k==='ing'?ing(a):k==='s'||k==='pl'?s3(a):k==='past'||k==='pp'?pastOf(a,k==='pp'):a;return p.join(' ')}
+const fits=(x,k)=>k==='pl'?NPL.has(x.w):WBASE.has(x.w.split(' ')[0])&&heTk(x.h).some(h=>/^ל/.test(h));
 const IRR={};V3.verbs.forEach(v=>{IRR[v.b]=[...v.p.split(' / '),...String(v.pp).split(' / ')]});
 Object.entries({get:'got gotten',bring:'brought',meet:'met',run:'ran',grow:'grew grown',hide:'hid hidden',steal:'stole stolen',lend:'lent',quit:'quit',win:'won',mean:'meant',deal:'dealt',rise:'rose risen'}).forEach(([b,f])=>{if(!IRR[b])IRR[b]=f.split(' ')});
 /* the forms of a word or of a phrase that starts with a verb: call, calls, called, calling */
@@ -101,6 +116,14 @@ function variants(W,key){const D=W.map((x,k)=>[x,k]).filter(([x])=>gramK(x));if(
  const add=(d,j)=>{const [x,k]=d,o=x.o[j],s=sentOf(W,k,o[0]);if(s!==right&&!out.some(y=>y[0]===s))out.push([s,o[1]])};
  if(D.length>1){const a=Math.floor(r()*D.length),b=(a+1+Math.floor(r()*(D.length-1)))%D.length;add(D[a],Math.floor(r()*2));add(D[b],Math.floor(r()*2))}
  for(const d of D)for(const j of [0,1])if(out.length<2)add(d,j);return out.length===2?out:null}
+/* Which of two close sentences to ask about. A sentence that is there only to show a mistake has no Hebrew of its own, just a
+   remark in brackets, and then the question is always about the right one. same: both say the same thing, so there is no question. */
+const pqBad=x=>!String(x[1]).replace(/\([^)]*\)/g,'').replace(/[…\s.,!?״"]/g,'');
+function pqSide(x,s){if(!x||x.same||x.a[1]===x.b[1])return null;const a=pqBad(x.a),b=pqBad(x.b);return a&&b?null:a?'b':b?'a':s}
+/* the n-th pair of a tool that can be asked, for its lessons */
+function pqKey(id,n){const L=TM[id].pairs.map((x,i)=>[i,pqSide(x,n?'b':'a')]).filter(x=>x[1]),x=L[n]||L[0];return x?'pq:'+id+':'+x[0]+':'+(x[1]==='b'?1:0):null}
+/* What the ear cannot tell apart is not a question of "what did you hear": should have and should of, used to and use to, asked to and ask to */
+function sameSound(a,b){const N=s=>' '+words(s).map(w=>lc(w)).join(' ')+' ',f=s=>N(s).replace(/ have /g,' of ').replace(/ used? to /g,' use to ').replace(/(\w)e?d (t|d)/g,'$1 $2').replace(/e (t|d)/g,' $1');return f(a)===f(b)}
 /* short sentences whose two sides fit on a half-screen button */
 const MPL={};
 function matchPool(id){if(MPL[id])return MPL[id];const t=TM[id],o=[];const add=(e,h)=>{e=e.replace(/…/g,'').trim();h=String(h).replace(/\([^)]*\)/g,'').replace(/…/g,'').trim();if(e&&h&&e.length<=30&&h.length<=30&&!o.some(x=>x[0].toLowerCase()===e.toLowerCase()||x[1]===h))o.push([e,h])};
@@ -111,14 +134,14 @@ function mkQ(p,key){const ty=p[0];if(!QT.has(ty))return undefined;
  const id=p[1],t=TM[id],i=+p[2];if(!t)return null;const e=t.examples[i];
  if(ty==='tip'){const x=(window.TIPS[id]||[])[i];return x?{type:ty,key,t:id,src:{s:x[0],t:x[1],e:x[2].replace(/\*/g,''),m:x[2],h:x[3]}}:null}
  if(ty==='match'){const L=matchPool(id);if(L.length<4)return null;const r=seeded(key),n=+p[2];const from=L.slice(0,Math.max(8,4*(n+1)));return {type:ty,key,t:id,src:{e:''},pairs:from.map(x=>[x,r()]).sort((a,b)=>a[1]-b[1]).slice(0,4).map(x=>x[0])}}
- if(ty==='pq'){const x=t.pairs[i],s=+p[3]?'b':'a';return x&&x.a[1]!==x.b[1]?{type:ty,key,t:id,src:{e:x[s][0],h:x[s][1],y:x.w},o:[x[s][0],x[s==='a'?'b':'a'][0]]}:null}
+ if(ty==='pq'){const x=t.pairs[i],s=pqSide(x,+p[3]?'b':'a');return s?{type:ty,key,t:id,src:{e:x[s][0],h:x[s][1],y:x.w},o:[x[s][0],x[s==='a'?'b':'a'][0]]}:null}
  if(!e)return null;
  if(ty==='rep')return {type:ty,key,t:id,src:e};
  if(ty==='htiles')return {type:ty,key,t:id,src:e,aud:true};
  const W=wagOf(id,i);
  if(ty==='gap'){const k=+p[3];return W&&W[k]&&W[k].o?{type:ty,key,t:id,src:e,w:W,k}:null}
  if(ty==='best'){const v=W&&variants(W,key);return v?{type:ty,key,t:id,src:e,w:W,o:v}:null}
- if(ty==='hear'){let o=+p[3]===2&&W?(variants(W,key)||[]).map(x=>x[0]):[];
+ if(ty==='hear'){let o=+p[3]===2&&W?(variants(W,key)||[]).map(x=>x[0]):[];if(o.some(x=>sameSound(x,e.e))){const all=[];W.forEach((x,k)=>{if(gramK(x))x.o.forEach(y=>{const s=sentOf(W,k,y[0]);if(!sameSound(s,e.e)&&!all.some(z=>sameSound(z,s)))all.push(s)})});o=all.slice(0,2)}
   if(o.length<2){const r=seeded(key),n=words(e.e).length;o=easyEx(id).filter(x=>x.i!==i&&x.e.e!==e.e).map(x=>[x.e.e,Math.abs(words(x.e.e).length-n)+r()]).sort((a,b)=>a[1]-b[1]).slice(0,2).map(x=>x[0])}
   return o.length===2?{type:ty,key,t:id,src:e,o}:null}
  return null}
@@ -126,7 +149,7 @@ function mkQ(p,key){const ty=p[0];if(!QT.has(ty))return undefined;
 function poolQ(type,ok){const k=[];const each=f=>T.forEach(t=>{if(ok(t.id))k.push(...f(t.id))});
  if(type==='gap')each(gapKeys);if(type==='best')each(bestKeys);if(type==='match')each(id=>[0,1,2].map(n=>'match:'+id+':'+n));
  if(type==='hear'||type==='htiles')if(HAS_TTS)each(id=>easyEx(id).filter(x=>words(x.e.e).length>=(type==='hear'?2:3)&&words(x.e.e).length<=9).map(x=>type+':'+id+':'+x.i+(type==='hear'?':2':'')));
- if(type==='pq')each(id=>TM[id].pairs.flatMap((_,i)=>['pq:'+id+':'+i+':0','pq:'+id+':'+i+':1']));
+ if(type==='pq')each(id=>TM[id].pairs.flatMap((x,i)=>['a','b'].map((s,k)=>pqSide(x,s)===s?'pq:'+id+':'+i+':'+k:null)).filter(Boolean));
  return k.filter(x=>type==='gap'||type==='best'||mk(x))}
 
 /* question, options and the reason of each wrong one */
@@ -138,10 +161,13 @@ function mcqQ(it){const s=it.src;it._why={};
  if(it.type==='best'){it.o.forEach(([v,y])=>it._why[v]=y);return {q:heQ(s.h),opts:[sentOf(it.w,-1),...it.o.map(o=>o[0])],ans:sentOf(it.w,-1),ltr:true}}
  if(it.type==='hear')return {q:bigPlay(s.e),opts:[s.e,...it.o],ans:s.e,ltr:true};
  if(it.type==='pq')return {q:heQ(s.h),opts:it.o,ans:it.o[0],ltr:true};
- const W=vocOf(s.u),o=[s],r=seeded(it.key+(S?S.i:''));let g=0;while(o.length<3&&g++<60){const x=VOC[W[Math.floor(r()*W.length)]];if(x&&!o.includes(x)&&x.h!==s.h)o.push(x)}
+ const W=vocOf(s.u),o=[s],r=seeded(it.key+(S?S.i:''));let g=0;while(o.length<3&&g++<60){const x=VOC[W[Math.floor(r()*W.length)]];if(x&&!o.some(y=>y===x||vSame(y,x)))o.push(x)}
  if(it.type==='vh')return {q:`<div class="row nowd" style="flex-wrap:nowrap">${playBtn(s.w)}<div class="q ltr" style="flex:1;margin:0">${esc(s.w)}</div></div>`,opts:o.map(x=>x.h),ans:s.h,ltr:false};
  if(it.type==='ve')return {q:heQ(s.h),opts:o.map(x=>x.w),ans:s.w,ltr:true};
- if(it.type==='vs'){const x=it.ex;return {q:`<p class="heb0">${esc(x.h)}</p><div class="q ltr">${esc(x.e.slice(0,x.at))}<span class="blank">${'&nbsp;'.repeat(6)}</span>${esc(x.e.slice(x.at+x.f.length))}</div>`,opts:o.map(y=>y.w),ans:s.w,ltr:true}}
+ if(it.type==='vs'){const x=it.ex,k=formOf(s.w,x.f,x.e.slice(0,x.at)),up=/^[A-Z]/.test(x.f)?w=>w.charAt(0).toUpperCase()+w.slice(1):w=>w;let L=o.map(y=>y.w);
+  /* the sentence needs books or bought, so this is what the button says, and the other two words get the same form */
+  if(k){const P=W.map(w=>VOC[w]).concat(UNITS.slice(0,UNITS.findIndex(u=>u.id===s.u)).reverse().flatMap(u=>vocOf(u.id).map(w=>VOC[w]))).filter((y,i,a)=>y!==s&&a.indexOf(y)===i&&fits(y,k)&&!vSame(y,s)),n=Math.max(2,P.filter(y=>y.u===s.u).length),q=P.slice(0,n).map(y=>[y,r()]).sort((a,b)=>a[1]-b[1]).map(y=>y[0]).filter((y,i,a)=>!a.slice(0,i).some(z=>vSame(z,y)));L=[s.w,...q.slice(0,2).map(y=>toForm(y.w,k))]}
+  L=L.map((w,i)=>up(i?w:x.f));return {q:`<p class="heb0">${esc(x.h)}</p><div class="q ltr">${esc(x.e.slice(0,x.at))}<span class="blank">${'&nbsp;'.repeat(6)}</span>${esc(x.e.slice(x.at+x.f.length))}</div>`,opts:L,ans:L[0],ltr:true}}
  return null}
 
 /* ---------- drawing ---------- */
@@ -159,7 +185,7 @@ function matchHTML(it){it._done=false;it._err=0;it._left=4;it._sel=null;const r=
  return `<div class="match">${col(1,'')}${col(0,'ltr')}</div><div id="fb"></div>`}
 function matchTap(b){const it=S.items[S.i];if(!it||it._done)return;const k=b.dataset.k,i=b.dataset.i,s=it._sel;if(k==='0')tapSay(it.pairs[+i][0]);
  if(!s||s.dataset.k===k){if(s)s.classList.remove('on');if(s===b){it._sel=null;return}b.classList.add('on');it._sel=b;sfx('tap');return}
- it._sel=null;s.classList.remove('on');if(s.dataset.i===i){[s,b].forEach(x=>{x.classList.add('ok');x.disabled=true;sparkEl(x,8,180)});it._left--;if(it._left)sfx('tap');else{it._done=true;const ok=it._err<=1;finish(it,ok);putSheet(sheet(ok,{t:ok?null:'סיימת. הזוגות יחזרו עוד פעם.'}))}}
+ it._sel=null;s.classList.remove('on');if(s.dataset.i===i||it.type==='vm'&&vSame(VOC[it.pairs[+i][0]],VOC[it.pairs[+s.dataset.i][0]])){[s,b].forEach(x=>{x.classList.add('ok');x.disabled=true;sparkEl(x,8,180)});it._left--;if(it._left)sfx('tap');else{it._done=true;const ok=it._err<=1;finish(it,ok);putSheet(sheet(ok,{t:ok?null:'סיימת. הזוגות יחזרו עוד פעם.'}))}}
  else{it._err++;[s,b].forEach(x=>{x.classList.remove('no');void x.offsetWidth;x.classList.add('no');setTimeout(()=>x.classList.remove('no'),450)});buzz(40)}}
 
 /* ---------- speaking: the phone listens, compares, and shows which words it caught ---------- */

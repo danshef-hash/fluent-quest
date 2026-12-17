@@ -85,7 +85,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["I have some questions.","יש לי כמה שאלות."], b:["Do you have any questions?","יש לכם שאלות?"], w:"אותו רעיון, ״כמה״ או ״כל מיני״. some באה כשאתה מספר שיש לך, ו־any באה כשאתה שואל אם יש. גם בשלילה באה any: I don't have any questions. בעברית לרוב לא אומרים שום מילה, ובאנגלית המשפט נשמע חסר בלעדיה."},
-      {a:["There isn't any milk.","אין חלב."], b:["There's no milk.","אין בכלל חלב."], w:"אותה משמעות: any עם not, ו־no עם פועל חיובי. no נשמע קצת יותר חזק."},
+      {same:1, a:["There isn't any milk.","אין חלב."], b:["There's no milk.","אין בכלל חלב."], w:"אותה משמעות: any עם not, ו־no עם פועל חיובי. no נשמע קצת יותר חזק."},
       {a:["Would you like some tea?","תרצה תה? (הצעה)"], b:["Do you have any tea?","יש לך תה? (באמת לא יודע)"], w:"הצעה: some, כי אתה מקווה שיגידו כן. שאלה אמיתית, למשל בחנות: any, כי אתה לא יודע אם יש."},
       {a:["some water","קצת מים"], b:["some apples","כמה תפוחים"], w:"water לא סופרים, ולכן בלי s. apples סופרים, ולכן עם s. המילה some לא משתנה."},
       {a:["I didn't see anyone.","לא ראיתי אף אחד."], b:["I saw nobody.","לא ראיתי אף אחד."], w:"משפט אחד, שלילה אחת. או שהיא בפועל (didn't), או שהיא במילה nobody. אף פעם לא בשניהם."}
@@ -246,8 +246,8 @@ window.UNITS.push({
      y:"advice (עצה) לא נספר באנגלית: אין לו a ואין לו רבים. אומרים some advice, או a piece of advice. בעברית ״עצה״ ו״עצות״ נספרות, ולכן מתפתים ל־an advice. אותו דבר עם information, furniture ו־luggage."},
     {t:"qty", h:"לא ראיתי אף אחד.", w:"I didn't see nobody.", o:["I didn't see anyone.","I didn't see nobody.","I didn't see someone."],
      y:"didn't כבר שולל, ולכן אחריו anyone: I didn't see anyone. nobody שלילי בעצמו, ובא עם פועל חיובי: I saw nobody. שתי שלילות יחד (didn't + nobody) נשמעות כמו אנגלית לא תקנית. someone בא במשפט חיובי."},
-    {t:"qty", h:"תרצה קצת עוגה?", w:"Would you like any cake?", o:["Would you like some cake?","Would you like any cake?","Would you like a cake?"],
-     y:"בהצעה ובבקשה מצפים לתשובה ״כן״, ולכן some גם בשאלה: Would you like some cake? any נשמע כאן קר, כאילו אתה לא באמת מציע. a cake היא עוגה שלמה, לא פרוסה."},
+    {t:"qty", h:"תרצה קצת עוגה?", w:"Would you like many cake?", o:["Would you like some cake?","Would you like many cake?","Would you like a cake?"],
+     y:"בהצעה ובבקשה מצפים לתשובה ״כן״, ולכן some גם בשאלה: Would you like some cake? many בא רק עם דברים שסופרים, ברבים, וכאן העוגה היא כמות. a cake היא עוגה שלמה, לא פרוסה."},
     {t:"qty", h:"אין חלב במקרר.", w:"There isn't no milk in the fridge.", o:["There's no milk in the fridge.","There isn't no milk in the fridge.","There's not milk in the fridge."],
      y:"שתי דרכים נכונות: There's no milk (no עם פועל חיובי) או There isn't any milk (not עם any). isn't + no היא שלילה כפולה. There's not milk לא טבעי: לפני שם בלי a באים no או not any."},
     {t:"qty", h:"אני צריך מידע על הטיסה.", w:"I need informations about the flight.", o:["I need some information about the flight.","I need informations about the flight.","I need an information about the flight."],
@@ -269,7 +269,7 @@ window.UNITS.push({
   ],
   choose: [
     {t:"qty", s:"I don't have ___ money on me.", o:["any","some","no"], y:"התשובה: any. אחרי don't (שלילה) בא any. no עם don't היא שלילה כפולה, ו־some בא במשפט חיובי (I have some money)."},
-    {t:"qty", s:"Would you like ___ tea?", o:["some","any","a"], y:"התשובה: some. זו הצעה, ומצפים ל״כן״, ולכן some גם בשאלה. any נשמע קר, ו־a tea הוא ״כוס תה״ שמזמינים בבית קפה, לא הצעה בבית."},
+    {t:"qty", s:"Would you like ___ tea?", o:["some","many","a few"], y:"התשובה: some. זו הצעה, ומצפים ל״כן״, ולכן some גם בשאלה. many ו־a few באים רק עם דברים שסופרים אחד־אחד, ותה לא סופרים. בבית קפה אפשר לשמוע גם a tea, כלומר ״כוס תה אחת״."},
     {t:"qty", s:"Is there ___ milk in the fridge?", o:["any","a","many"], y:"התשובה: any. שאלה פתוחה, באמת לא יודעים אם יש: any. milk לא נספר, ולכן a milk שגוי, ו־many מתאים רק לדברים שסופרים."},
     {t:"qty", s:"There's ___ sugar left.", o:["no","any","not"], y:"התשובה: no. There's (פועל חיובי) + no = אין בכלל. any בא אחרי not (There isn't any sugar), ו־There's not sugar לא טבעי."},
     {t:"qty", s:"I didn't see ___ at the office.", o:["anyone","nobody","someone"], y:"התשובה: anyone. didn't שולל, ולכן anyone. nobody עם didn't היא שלילה כפולה, ו־someone בא במשפט חיובי (I saw someone)."},

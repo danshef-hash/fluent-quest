@@ -25,7 +25,7 @@ function sandbox(stored, tts) {
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
     "curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
-    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,fbHTML,dxFind,dxPhrase,tipWhy,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
+    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipWhy,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
 }
@@ -868,6 +868,111 @@ test("merge keeps the lessons of both sides and the newer memory", () => {
   const a = t.blank(), b = t.blank(); a.u = 2; b.u = 1; a.les.ps = { d: 1, t: 5 }; b.les.ps = { d: 6, t: 3 }; b.les.psn = { d: 1, t: 1 };
   a.mem.ps = { b: 1, d: 10, u: 5 }; b.mem.ps = { b: 3, d: 40, u: 9 }; b.me.ps = "I work."; const m = t.merge(a, b);
   assert.ok(m.les.ps.d === 7 && m.les.psn.d === 1 && m.mem.ps.b === 3 && m.me.ps === "I work.");
+});
+
+/* ---------- the answers ----------
+   Every answer that is right is marked right, and every answer that is marked wrong is really wrong. */
+const ALLQ = () => { const P = TV.blank(); TV.setP(P); const K = [];
+  for (const ty of ["gap", "best", "hear", "pq", "time", "chunk", "real", "word", "pick", "choose", "trap", "meaning", "v3"]) TV.pool(ty, null).forEach(k => K.push(k));
+  win.REAL.forEach((_, i) => K.push("real:" + i)); Object.keys(win.TRIPS).forEach(u => { for (let i = 0; i < 5; i++) K.push(`ty:${u}:${i}`); });
+  Object.keys(TV.VOC).forEach(w => ["vh", "ve", "vs"].forEach(y => K.push(y + ":" + w)));
+  TV.UNITS.forEach(u => { const s = TV.storyOf(u.id); if (s) s.turns.forEach((_, i) => K.push(`st:${u.id}:${i}:b`)); });
+  return [...new Set(K)].map(k => TV.mk(k)).filter(Boolean); };
+const askOf = it => { const s = it.src; if (it.type === "leg") return TV.legQ(it); const q = TV.mcqQ(it) || TV.mcqX(it); if (q) return q; return it.type === "v3" ? { opts: TV.v3opts(s), ans: s.pp } : { opts: s.o, ans: s.o[0] }; };
+const valOf = o => Array.isArray(o) ? o[0] : o, labOf = o => String(Array.isArray(o) ? o[1] : o).trim().toLowerCase();
+
+test("every question has its right answer once, and no option is written twice or is another way to write the right one", () => {
+  let n = 0; for (const it of ALLQ()) { const q = askOf(it), v = Array.from(q.opts, valOf), l = Array.from(q.opts, labOf); n++;
+    assert.strictEqual(v.filter(x => x === q.ans).length, 1, it.key + ": " + v); assert.strictEqual(new Set(l).size, l.length, it.key + ": " + l); assert.ok(l.length >= (it.type === "pq" ? 2 : 3), it.key);
+    if (it.type === "gap") { for (const x of v) if (x !== q.ans) { const s = TV.sentOf(it.w, it.k, x); for (const a of [it.src.e, ...TV.arr(it.src.a)]) assert.ok(!TV.same(a, s), it.key + " | " + s); } }
+    else if (!/^(time|pick)$/.test(it.type) && !/^(pq:rel:3|trap:u1a:11)/.test(it.key)) for (const x of v) if (x !== q.ans && /[a-z]/i.test(x)) assert.ok(!TV.same(q.ans, x), it.key + " | " + x); }
+  assert.ok(n > 12000, "only " + n);
+});
+
+test("a sentence that is correct English, and fits the Hebrew, is not offered as a mistake", () => {
+  const L = []; TV.UNITS.flatMap(u => u.tools).forEach(T => TV.gapKeys(T.id).forEach(k => { const it = TV.mk(k), x = it.w[it.k]; x.o.forEach(([v]) => L.push([k, TV.sentOf(it.w, it.k, v), it.src.e, it.src.h])); }));
+  TV.UNITS.forEach(u => { const s = TV.storyOf(u.id); if (s) s.turns.forEach((_, i) => { const it = TV.mk(`st:${u.id}:${i}:b`); if (it) it.o.forEach(o => L.push([it.key, o[0], it.src.e, it.src.h])); }); });
+  const isPast = w => V3.verbs.some(v => v.p.split(" / ").includes(w)) || /ed$/.test(w);
+  const fine = [
+    ["the past simple instead of have", (s, e) => { const m = e.match(/\b(I|You|We|They|He|She|It|you|we|they|he|she)'(ve|s) ((?:already|just|never|always|ever|really) )?(\w+)/); return !!m && isPast(m[4]) && !/^(used|tired)$/.test(m[4]) && !/ since /.test(e) && s === e.replace(m[0], m[0].replace("'" + m[2], "")); }],
+    ["did with a verb that does not change", s => /^Did .* (come|run|read|put) .*yet\?$/.test(s)],
+    ["It is X who…", (s, e) => /\bIt was\b/.test(e) && /\bIt is \S+( \S+)? (who|that) /.test(s)],
+    ["asked that I wait", s => /\bask(ed)? that (I|she|he|we|they) /.test(s)],
+    ["if I was you", (s, e) => /\bwere\b/.test(e) && /\b(if|wish) (I|he|she|it|that|the \w+) was\b/i.test(s)],
+    ["asked if I am free", (s, e) => /\b(was|were|had)\b/.test(e) && /\basked( \w+)? (if|whether) (I|she|he) (am|is|have|has)\b/.test(s)],
+    ["I am wondering if…", s => /\bI am wondering\b/.test(s)],
+    ["the data show", s => /\bThe (data|team) (are|show|suggest|tell|say)\b/i.test(s)],
+    ["what if we wait", s => /\bWhat if (I|we) (wait|tell)\b/.test(s)],
+    ["it turns out", s => /\bIt turns out\b/.test(s)],
+    ["a study finds", s => /\bstudy finds\b/.test(s)],
+    ["can't have done", s => /\bcan't have done\b/.test(s)],
+    ["have never, has made, in a story about the past", (s, e) => /\bhad (never|made|left|eaten|grown)\b/.test(e) && !/\b(if|wish|by the time|had I|had we)\b/i.test(e) && /\b(have|has) (never|made|left|eaten|grown)\b/.test(s) && !/\b(by the time|before \w+ \w+|when)\b/i.test(e)],
+    ["the store is open, the store opens", s => /^(When is the store open|The store isn't open|The museum doesn't open|Does the store open)/.test(s)],
+    ["will be open, will be opening", (s, e) => /\bopened\b/.test(e) && /\bwill be (open|opening)\b/.test(s)],
+    ["you have to, you get used to", (s, e) => /'ll (have to|get used|soon get)/.test(e) && /\b(You|We) (have to|get used|soon get)\b/.test(s)],
+    ["I take that as a compliment", s => /^I take that as\b/.test(s)],
+    ["she's come", s => /\bif she's come\b/.test(s)]];
+  const bad = L.flatMap(([k, s, e]) => fine.filter(([, f]) => f(s, e)).map(([n]) => `${k} ${n}: ${s}`)); assert.deepStrictEqual(bad, []);
+  /* the passive and the past with "was": the present is offered as a mistake only when the Hebrew or a time word says past */
+  L.forEach(([k, s, e, h]) => { if (/\b(was|were)\b/.test(e) && s === e.replace(/\b(was|were)\b/, m => m === "was" ? "is" : "are")) assert.ok(/הי(ה|ו|ית)/.test(h) || /\b(yesterday|ago|last|in (19|20)\d\d|when|while|as|at the time|born|if|wish)\b/i.test(e), k + ": " + s + " | " + h); });
+});
+
+test("a pair is asked only from the side of a right sentence, and not when both sentences say the same", () => {
+  const bare = h => h.replace(/\([^)]*\)/g, "").replace(/[…\s.,!?״"]/g, ""); let n = 0;
+  TV.UNITS.flatMap(u => u.tools).forEach(T => { T.pairs.forEach((p, i) => [0, 1].forEach(s => { const it = TV.mk(`pq:${T.id}:${i}:${s}`); if (p.same) { assert.strictEqual(it, null, T.id + " " + i); return; } if (!it) return; n++; assert.ok(bare(it.src.h), T.id + " " + i + ": " + it.src.h); assert.ok(!/\((שגוי|טעות|לא טבעי)/.test(it.src.h), it.src.h); }));
+    for (const k of [0, 1]) assert.ok(TV.mk(TV.pqKey(T.id, k)), T.id); });
+  assert.ok(n > 500, "only " + n); assert.strictEqual(TV.mk("pq:svo:0:0").src.e, "I drink coffee.");
+});
+
+test("two words with the same meaning are never one against the other, and a missing word has the form the sentence needs", () => {
+  const same = (a, b) => TV.heSame(TV.VOC[a].h, TV.VOC[b].h); assert.ok(same("sure", "certain") && same("let", "allow") && same("still", "yet") && !same("buy", "sell" in TV.VOC ? "sell" : "send"));
+  for (let seed = 0; seed < 5; seed++) { TV.setS(seed ? { i: seed } : null);
+    for (const w in TV.VOC) { const s = TV.VOC[w];
+      for (const ty of ["vh", "ve"]) { const q = TV.mcqQ(TV.mk(ty + ":" + w)); for (const o of q.opts) if (o !== q.ans) { const x = ty === "ve" ? TV.VOC[o] : Object.values(TV.VOC).find(y => y.h === o); assert.ok(!TV.vSame(x, s), `${ty}:${w} and ${o}`); } }
+      const it = TV.mk("vs:" + w); if (it) { const q = TV.mcqQ(it); assert.strictEqual(q.ans.toLowerCase(), it.ex.f.toLowerCase(), "vs:" + w); } }
+    win.WORDS.forEach((s, i) => { const it = TV.mk("word:" + i), q = TV.mcqX(it); for (const o of q.opts) if (o !== q.ans) { const x = win.WORDS.find(y => y.e === o || y.h === o); assert.ok(!TV.vSame(x, s), `${s.e} and ${x.e}`); } }); }
+  TV.setS(null);
+});
+
+test("what did you hear: the options can be told apart by ear", () => {
+  assert.ok(TV.sameSound("What should I have done?", "What should I of done?") && TV.sameSound("I used to smoke.", "I use to smoke.") && TV.sameSound("He asked to come.", "He ask to come.") && !TV.sameSound("She works.", "She work.") && !TV.sameSound("I can go.", "I can't go."));
+  for (const k of TV.pool("hear", null)) { const it = TV.mk(k); it.o.forEach(o => assert.ok(!TV.sameSound(o, it.src.e), k + ": " + o)); }
+});
+
+test("when does it happen: no other time fits the sentence too", () => {
+  const clash = { past: ["pasthabit"], pasthabit: ["past"], regret: ["past", "unreal"], dur: ["now"] };
+  for (const k of TV.pool("time", null)) { const it = TV.mk(k), q = TV.mcqX(it), v = Array.from(q.opts, valOf); for (const c of clash[q.ans] || []) assert.ok(!v.includes(c), k + ": " + v);
+    if (q.ans === "future") assert.ok(/\b(will|won't|shall|might|gonna|going to|\w+ing)\b|'ll\b/i.test(it.src.e), k + ": " + it.src.e); }
+  assert.strictEqual(TV.TLRX.future("If you heat ice, it melts."), false); assert.strictEqual(TV.TLRX.habit("I don't feel well."), false); assert.ok(TV.TLRX.habit("She works from home."));
+});
+
+test("another right order of the same words is accepted, and a wrong one is not", () => {
+  const O = s => Array.from(TV.wOrders(s)), has = (s, x) => assert.ok(O(s).some(y => TV.same(x, y)), s + " → " + JSON.stringify(O(s)));
+  has("I worked from home yesterday.", "Yesterday I worked from home."); has("If it rains, we'll stay home.", "We'll stay home if it rains."); has("I'll tell him if I see him.", "If I see him, I'll tell him.");
+  has("Could you help me, please?", "Could you please help me?"); has("Turn off the lights, please.", "Please turn the lights off."); has("There's a pool in the hotel.", "In the hotel there's a pool."); has("I've already paid.", "I've paid already."); has("I sometimes cook on the weekend.", "Sometimes I cook on the weekend.");
+  for (const s of ["He's at home.", "Do you know when it starts?", "I don't know if he's coming.", "It turned out that the bug was a feature.", "This is the app I use every day.", "I realized that I had left my passport at home.", "What do you do?"]) assert.deepStrictEqual(O(s), [], s);
+  const bag = s => TV.words(s).map(w => w.toLowerCase()).sort().join(" "); let n = 0;
+  TV.UNITS.flatMap(u => u.tools).forEach(T => T.examples.forEach(e => O(e.e).forEach(x => { n++; assert.strictEqual(bag(x), bag(e.e), e.e + " → " + x); }))); assert.ok(n > 350, "only " + n);
+});
+
+test("a typed answer that says the same in other right words is marked right, and a mistake is not", () => {
+  const it = (e, h) => ({ src: { e, h } }), yes = (e, h, v) => assert.ok(TV.sayRight(it(e, h), v), `${v} for ${e}`), no = (e, h, v) => assert.ok(!TV.sayRight(it(e, h), v), `${v} for ${e}`);
+  yes("I've lost my keys!", "איבדתי את המפתחות!", "I lost my keys"); yes("I've just finished the report.", "הרגע סיימתי את הדוח.", "I just finished the report"); yes("Have you finished yet?", "סיימת כבר?", "Did you finish yet?");
+  yes("She said she was busy.", "היא אמרה שהיא עסוקה.", "She said that she was busy"); yes("My kids go to school at eight.", "הילדים שלי הולכים לבית הספר בשמונה.", "At eight my children go to school"); yes("We have to leave at seven.", "אנחנו חייבים לצאת בשבע.", "We must leave at seven");
+  yes("Could you help me, please?", "תוכל לעזור לי, בבקשה?", "Can you please help me?"); yes("This is the app I use every day.", "זו האפליקציה שאני משתמש בה כל יום.", "This is the app that I use every day"); yes("If I were you, I'd take the job.", "במקומך, הייתי לוקח את העבודה.", "I'd take the job if I was you");
+  no("She has to wake up early tomorrow.", "היא חייבת לקום מוקדם מחר.", "She have to wake up early tomorrow"); no("I'm going to bed.", "אני הולך לישון.", "I'm gonna bed"); no("She's used to working late.", "היא רגילה לעבוד עד מאוחר.", "She used to working late"); no("Did you have a good time?", "נהנית?", "Did you've got a good time?");
+  no("I've been working here for three years.", "אני עובד פה כבר שלוש שנים.", "I'm working here for three years"); no("I've known him since first grade.", "אני מכיר אותו מכיתה א׳.", "I knew him since first grade"); no("She works from home.", "היא עובדת מהבית.", "She work from home");
+  /* no typical mistake of a sentence is among its right ways */
+  const bad = []; TV.UNITS.flatMap(u => u.tools).forEach(T => TV.gapKeys(T.id).forEach(k => { const x = TV.mk(k), w = x.w[x.k]; w.o.forEach(([v]) => { const s = TV.sentOf(x.w, x.k, v); if (TV.sayRight(x, s)) bad.push(`${k}: ${s} | ${x.src.h}`); }); })); assert.deepStrictEqual(bad, []);
+});
+
+test("the transformation accepts every right way to say it", () => {
+  const all = (k) => { const x = TV.transTask(k); return [x.to.text, ...x.alt]; }, ok = (k, s) => assert.ok(all(k).some(a => TV.same(a, s)), k + ": " + all(k).join(" | "));
+  let a = 0; for (const t in TV.TOOL_ENG) for (const k of TV.transKeys(t)) { const x = TV.transTask(k); assert.ok(Array.isArray(x.alt), k); a += x.alt.length;
+    if (x.st === "pp" && x.task === "neg") ok(k, x.to.text.replace(/'ve never /, " haven't ").replace(/ has never /, " hasn't ").replace(/\.$/, " before."));
+    if (x.st === "pp" && x.task === "q") ok(k, x.to.text.replace(" ever ", " ").replace("?", " before?"));
+    if (x.st === "ppc" && (x.task === "neg" || x.task === "q")) ok(k, x.to.text.replace("for long", "for two hours")); }
+  assert.ok(a > 50);
 });
 
 console.log(`${passed} passed, ${failed} failed`);

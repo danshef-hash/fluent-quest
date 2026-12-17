@@ -264,7 +264,7 @@ window.UNITS.push({
     {t:"wil", s:"The phone's ringing. ___ get it!", o:["I'll","I'm going to","I"], y:"התשובה: I'll. ההחלטה נולדה ברגע הזה, כשהטלפון צלצל, ולכן will. going to מתאים לתוכנית מוקדמת, ו־I get it לבד נשמע כמו ״אני מבין״."},
     {t:"wil", s:"I ___ tell anyone. I promise.", o:["won't","don't will","willn't"], y:"התשובה: won't. I promise מסמן הבטחה, ובשלילה אומרים won't, הקיצור של will not. don't will לא קיים, כי will לא צריך את do. willn't נשמע הגיוני, אבל הקיצור הוא חריג: won't."},
     {t:"wil", s:"I don't think he ___ come.", o:["will","won't","is"], y:"התשובה: will. ה־not כבר נמצא ב־don't think, ולכן will נשאר חיובי. won't כאן יוצר שלילה כפולה, ו־is come שגוי."},
-    {t:"wil", s:"___ I open the window?", o:["Shall","Will","Do"], y:"התשובה: Shall. הצעה לעשות משהו בשביל השני: Shall I…? (או Should I…?). Will I שואל על העתיד, ו־Do I open שואל על הרגל."},
+    {t:"wil", s:"___ I open the window? (אני מציע לפתוח)", o:["Shall","Will","Am"], y:"התשובה: Shall. הצעה לעשות משהו בשביל השני: Shall I…? (או Should I…?). Will I שואל על העתיד, ו־Am לא בא לפני פועל רגיל."},
     {t:"wil", s:"Don't worry, it ___ be fine.", o:["will","is","are"], y:"התשובה: will. מרגיעים לגבי העתיד: it will be fine. באפשרויות האחרות יוצא it is be או it are be, שני פעלי be ברצף, וזה לא אפשרי. אחרי will בא be כמו במילון."},
     {t:"wil", s:"She'll ___ be late.", o:["probably","probable","probably to"], y:"התשובה: probably. ״היא כנראה תאחר״: probably בא אחרי will ולפני הפועל. probable הוא תיאור של דבר (a probable result, תוצאה סבירה), ולא מתאים לפני פועל. probably to שגוי, כי אחרי will אין to."}
   ],

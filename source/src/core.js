@@ -673,6 +673,68 @@ const DOUBLE=new Set(['let','quit','chat','jog','stop','swim','run','begin','win
 const ing=b=>b==='be'?'being':DOUBLE.has(b)?b+b.slice(-1)+'ing':/[^e]e$/.test(b)?b.slice(0,-1)+'ing':b+'ing';
 function v3opts(v){const p0=v.p.split(' / ')[0];const c=[v.pp,p0,v.b,ing(v.b),v.b+'ed'];const o=[];for(const x of c)if(!o.includes(x))o.push(x);return o.slice(0,3)}
 function tileToks(s){return words(s)}
+/* Other right ways to say a sentence, for an answer that is typed: kids = children, She said that she… = She said she…,
+   I have to = I must, I've lost my keys = I lost my keys. Every rule turns a right sentence into another right sentence, so a
+   mistake in the answer stays a mistake. */
+const WSWAP='kids|children kid|child movie|film movies|films mom|mother|mum dad|father apartment|flat store|shop stores|shops vacation|holiday everyone|everybody nobody|no_one someone|somebody anyone|anybody maybe|perhaps phone|cellphone starts|begins bathroom|restroom|toilet football|soccer TV|television often|frequently fast|quickly a_lot_of|lots_of a_bit|a_little right_now|now|at_the_moment on_the_weekend|at_the_weekend gonna|going_to email|e-mail really|very talk_to|speak_to|talk_with|speak_with talking_to|speaking_to|talking_with|speaking_with'.split(' ').map(x=>x.replace(/_/g,' ').split('|'));
+function rightWays(sent,h){const base=String(sent).replace(/[’]/g,"'").trim(),out=new Map([[base.toLowerCase(),base]]),past=/(תי|נו|ת|ה|ו)(?![א-ת])/.test(String(h||''))||!h;
+ const one=s=>{const o=[],R=(re,...w)=>{if(re.test(s))w.forEach(x=>o.push(s.replace(re,x)))};
+  WSWAP.forEach(g=>g.forEach((a,i)=>{const re=new RegExp('(^|[^\\w-])'+a+'(?![\\w-])','i');if(!re.test(s)||a==='very'&&/very much/i.test(s)||a==='really'&&!/really (good|bad|nice|big|cold|hot|tired|happy|expensive|useful|interesting|hard|easy|funny|sorry|quiet|important)/i.test(s)||a==='fast'&&!/fast[.?!]?$/i.test(s)||/^(often|frequently)$/.test(a)&&/how often/i.test(s)||a==='now'&&(!/now[.?!]?$/i.test(s)||/\b(right|by|until|for|are|is) now/i.test(s))||a==='going to'&&(x=>!WBASE.has(x)||/^(work|bed|school|sleep)$/.test(x))(((s.match(/going to ([a-z]+)/i)||[])[1]||'').toLowerCase())||/^(a little|a bit)$/.test(a)&&!/(a little|a bit) (more |too )?[a-z]+(er|y|ed|late|early|slow|slowly|tired|cold|hot|nervous|sad|different|differently)\b/i.test(s)||a==='a lot of'&&/quite/.test(s))return;g.forEach((b,j)=>{if(j!==i)o.push(s.replace(re,(m,p)=>p+b))})}));
+  /* have to, must, need to */
+  R(/\b(I|you|we|they) have to\b/i,'$1 must','$1 need to');R(/\b(he|she|it|the \w+|my \w+) has to\b/i,'$1 must','$1 needs to');R(/\b(don't|doesn't|didn't) have to\b/i,'$1 need to');R(/\b(do|does) (\w+) have to\b/i,'$1 $2 need to');R(/\bmust (?=(call|go|pay|leave|work|finish|tell|study|wait|eat|sleep)\b)/i,/\b(he|she|it|mom|dad|boss) must\b/i.test(s)?'has to ':'have to ');
+  R(/(^|[,.] |\b(?:and|but|because) )(I|you|we|they) have (a|an|two|three|four|some|no) /i,"$1$2've got $3 ");R(/(^|[,.] |\b(?:and|but|because) )(he|she|it) has (a|an|two|three|four|some|no) /i,"$1$2's got $3 ");
+  /* the word that, and who / that / which */
+  R(/\b(said|say|says|think|thinks|thought|know|knew|sure|hope|believe|afraid|glad|realized|mentioned|admitted|told (?:me|you|him|her|us|them)) (?=((I|you|we|they|he|she|it) (?!over|out|through|here|well|for|to|about|at|in|on|by)[a-z]+|(I'm|I'll|I've|he's|she's|it's|you're|we're|they're|he'll|she'll|it'll|we'll|they'll) ))/i,'$1 that ');R(/\b(said|say|says|think|thinks|thought|know|knew|sure|hope|believe|afraid|glad|realized|mentioned|admitted|explained|told (?:me|you|him|her|us|them)) that (?=(I|you|we|they|he|she|it|I'm|I'll|I've|he's|she's|it's|you're|we're|they're|the|my|your)\b)/i,'$1 ');
+  R(/\b(the|a|an) (\w+) who (?=[a-z]+)/i,'$1 $2 that ');R(/\b(the|a|an) (\w+) that (?=(I|you|we|they|he|she)\b)/i,'$1 $2 ','$1 $2 which ');R(/\b(the|a|an) (app|phone|book|movie|car|code|file|keys|idea|place|dish|house) (?=(I|you|we|they|he|she) [a-z]+)/i,'$1 $2 that ','$1 $2 which ');
+  /* asking */
+  R(/^(Can|Could) you\b/i,'Can you','Could you');R(/^(Can|Could|May) I\b/i,'Can I','Could I','May I');R(/^Shall I\b/i,'Should I');
+  if(!/\b(to|that|who|which|today|outside|when|why|where)\b/i.test(s))R(/^(It's|That's|This is) (?=(a|an|the|my)\b)/i,"It's ","That's ",'This is ');
+  R(/\bbig (?=(house|apartment|coffee|dogs?|table|family|company|room|car|enough)\b)/i,'large ');R(/\bif I were\b/i,'if I was');R(/\bin order to\b/i,'to');R(/\blearn (?=(English|Python|Spanish|French|Hebrew|math)\b)/i,'study ');R(/\blearning (?=(English|Python|Spanish|French|Hebrew|math)\b)/i,'studying ');R(/\blearned (?=(English|Python|Spanish|French|Hebrew|math)\b)/i,'studied ');
+  R(/\b(work|works|worked|working) (at|in) (a|an) /i,'$1 at $3 ','$1 in $3 ');
+  /* I've lost my keys, I lost my keys. Not with since, for, ever, and not for something that still goes on */
+  const bOf=w=>{const x=String(w).toLowerCase();return PP[x]||(/ed$/.test(x)?[...WBASE].find(v=>v+'ed'===x||v+'d'===x||/y$/.test(v)&&v.slice(0,-1)+'ied'===x||v+v.slice(-1)+'ed'===x):'')||''};
+  let m;if(past&&!/\b(since|for (ages|years|a|an|two|three|four|five|ten)|been|ever|never|always|times|twice|once|before|so far|this week|today|until now)\b/i.test(s)&&(m=s.match(/^(I|you|we|they|he|she|it|the \w+|my \w+|our \w+|someone)(?:'ve|'s| have| has) ((?:just|already) )?([a-z]+)\b/i))&&!/^(had|got|been|known|lived|used)$/i.test(m[3])){const b=bOf(m[3]),v=V3.verbs.find(x=>x.b===b);if(b)o.push(m[1]+' '+(m[2]||'')+(v?v.p.split(' / ')[0]:Object.keys(PS).find(k=>PS[k]===b)||m[3])+s.slice(m[0].length))}
+  if((m=s.match(/^(?:Have|Has) (you|we|they|he|she|the \w+) (already )?([a-z]+)\b(.* yet\?| yet\?)$/i))&&bOf(m[3]))o.push('Did '+m[1]+' '+(m[2]||'')+bOf(m[3])+m[4]);
+  return o};
+ let last=[base];for(let d=0;d<3;d++){const nx=[];last.forEach(s=>one(s).forEach(x=>{const y=x.replace(/\s+/g,' ').trim(),k=y.toLowerCase();if(!out.has(k)&&out.size<160){out.set(k,y);nx.push(y)}}));last=nx}
+ out.delete(base.toLowerCase());return [...out.values()]}
+/* The same words in another order that is just as right: "Yesterday I worked from home", "We'll stay home if it rains",
+   "Could you please help me", "Turn the lights off". Building and typing accept them. wOrders returns the other orders. */
+const WO_UNIT="(?:minutes?|hours?|days?|weeks?|months?|years?|mornings?|afternoons?|evenings?|nights?|weekends?|summer|winter|spring|autumn|(?:mon|tues|wednes|thurs|fri|satur|sun)days?|january|february|march|april|may|june|july|august|september|october|november|december)",
+ WO_CLOCK="(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|midnight|night)(?: (?:thirty|fifteen|o'clock))?",
+ WO_TIME="(?:right now|now|yesterday|today|tonight|tomorrow|these days|all (?:day|night|morning)|(?:yesterday|tomorrow) (?:morning|afternoon|evening)|(?:last|next|this|every) (?:(?:other|single|[a-z]+) )?"+WO_UNIT+"|(?:an?|[a-z0-9]+) "+WO_UNIT+" ago|on (?:the )?"+WO_UNIT+"|in (?:(?:the|an?|[a-z]+) )?(?:"+WO_UNIT+"|(?:19|20)\\d\\d)|at "+WO_CLOCK+"|(?:once|twice|[a-z]+ times) an? [a-z]+|after (?:work|lunch|dinner|school|the [a-z]+)|before (?:lunch|dinner|the [a-z]+))",
+ WO_SUB="(?:if|when|while|as soon as|although|even though|because|unless|before|after|until|since|by the time)",
+ WO_WHO="(?:i|you|we|they|he|she|it|there|i'm|you're|we're|they're|he's|she's|it's|there's|that's|i've|we've|you've|they've|i'll|you'll|we'll|they'll|he'll|she'll|it'll|i'd|the|my|your|our|his|her|their|this|that|these|everyone|everybody|someone|nobody|people|kids)",
+ WO_ADV="(?:in fact|for example|of course|to be honest|honestly|actually|unfortunately|luckily|suddenly|in the end|in other words|by the way|as a result|jokes aside|to be fair|thanks|so far|in my opinion)";
+function wOrders(sent){const raw=String(sent).trim();if(/[.?!…]\s+\S/.test(raw))return [];const ask=/\?$/.test(raw),norm=s=>s.replace(/[’]/g,"'").replace(/[.?!]+$/,'').replace(/\s+/g,' ').trim();
+ const key=s=>norm(s).replace(/,/g,'').toLowerCase(),out=new Map([[key(raw),norm(raw)]]),R=s=>new RegExp(s,'i');
+ /* a sentence with a second part inside it keeps its time where it is, and so does "This is…" */
+ const flat=s=>!/[,:]/.test(s)&&!/\b(promised|writing|asked|wanted?|like|love) (\w+ )?to\b|\bused to \w+ing\b|^what\b/i.test(s)&&!/\b(but|and|that|because|if|when|while|who|which|where|whether|so|says?|said|think|thinks|know|told|hope|guess|believe|until|unless|although|before we|after i)\b/i.test(s)&&!/^(this is|that's|that is|it's the|these are|it turned)\b/i.test(s),loose=s=>/\b(as|from|of|to|in|on|for|about|than|with|since|by|until|at|my|the|a|an|your|how|why|every|last|next|be|is|are|was|were)$|'(s|m|re)$/i.test(s);
+ const low=s=>R('^(?:'+WO_WHO+'|'+WO_SUB+'|'+WO_TIME+'|'+WO_ADV+'|what|where|would|could|can|will|let|please)\\b').test(s)&&!/^i\b/i.test(s)?s.charAt(0).toLowerCase()+s.slice(1):s;
+ const one=s=>{const o=[],p=(...x)=>o.push(x.map((y,i)=>i?low(y):y).join(' '));let m;
+  /* the time goes to the beginning, or comes back from it */
+  if(!ask&&flat(s)&&R('^(?:'+WO_WHO+'|[A-Z][a-z]+) ').test(s)&&!/^(call|please|thanks|let|don't|send|try|raise|carry|close|turn|come|go)\b/i.test(s)){if((m=s.match(R('^(.+?) ('+WO_TIME+')$')))&&!loose(m[1]))p(m[2],m[1]);if((m=s.match(R('^(.+?) ('+WO_TIME+') ('+WO_TIME+')$')))&&!loose(m[1])){p(m[1],m[3],m[2]);p(m[2],m[3],m[1])}
+   if((m=s.match(/^(.+?) (at (?:work|home|school|university))$/i))&&!/\b(am|is|are|was|were|be|been|feel|stay|stayed)\b|'(s|m|re)\b/i.test(m[1])&&!loose(m[1]))p(m[2],m[1])}
+  if(!ask&&flat(s)&&(m=s.match(R('^('+WO_TIME+'),? ('+WO_WHO+' .+)$')))&&!R(' '+WO_TIME+'$').test(s)&&!loose(m[2]))p(m[2],m[1]);
+  /* There's a pool in the hotel = In the hotel there's a pool */
+  if(!ask&&(m=s.match(/^(there(?:'s| is| are| was| were| isn't| aren't) .+?) ((?:in|on|at|near|next to) (?:the|my|our|this) \w+)$/i)))p(m[2],m[1]);
+  /* If it rains, we'll stay home = We'll stay home if it rains */
+  if((m=s.match(R('^('+WO_SUB+' '+WO_WHO+' [^,]+), (.+)$')))&&!/,/.test(m[2])&&!/^then\b/i.test(m[2]))p(m[2],m[1]);
+  if(!/,/.test(s)&&(m=s.match(R('^(.+?) ('+WO_SUB+' '+WO_WHO+' .+)$')))&&m[1].split(' ').length>1&&!/\b(know|ask|asked|wonder|wondering|see|check|mind|remember|tell|told|sure|care|that's|it's|is|was|time|hand|idea|imagine|and|but|so|that|the day|even|just|much|who|place|look|looking|love it|hate it|like it)$/i.test(m[1])&&!/^(is it|was it|what if|imagine|raise|do you|did you|that's|here's|in fact|not only|only|hardly|no sooner)\b/i.test(m[1])&&!/\b(and|but|so)\b/i.test(s))o.push(m[2]+', '+low(m[1]))
+  /* please, thanks and the words about the whole sentence */
+  if(/^please\b|,? please$|^(can|could|would|will|may) (i|you|we) please\b/i.test(s)&&!/find attached|be advised|hesitate|accept our/i.test(s)){const c=s.replace(/,? ?\bplease\b,? ?/i,' ').replace(/\s+/g,' ').trim();p(c,'please');p('please',c);if(m=c.match(/^(can|could|would|will|may) (i|you|we) (.+)$/i))p(m[1],m[2],'please',m[3])}
+  if((m=s.match(R('^('+WO_ADV+'), (.+)$')))&&!/,/.test(m[2]))p(m[2],m[1]);if((m=s.match(R('^([^,]+), ('+WO_ADV+')$'))))p(m[2],m[1]);
+  /* how often */
+  if(!ask&&(m=s.match(R('^('+WO_WHO+'(?: \\w+)??) (usually|sometimes|often|suddenly|finally) (.+)$')))){p(m[2],m[1],m[3]);if(/sometimes|suddenly/i.test(m[2]))p(m[1],m[3],m[2])}
+  if(!ask&&(m=s.match(R('^(usually|sometimes|often|suddenly|finally),? ('+WO_WHO+') (.+)$'))))/^(i|you|we|they|he|she|it)$/i.test(m[2])&&!/^(am|is|are|was|were|can|will|have|has|had|do|does|did)\b/i.test(m[3])&&p(m[2],m[1],m[3]);
+  if(m=s.match(/^(.*\b(?:i've|we've|you've|they've|he's|she's|have|has)) already (\w+)$/i))p(m[1],m[2],'already');
+  if((m=s.match(/^(i'm|we're|they're|he's|she's|it's) (\w+ing(?: .+?)?) now$/i))&&!/ right$/.test(m[2]))p(m[1],'now',m[2]);
+  /* turn off the lights = turn the lights off */
+  if(m=s.match(/^(.*\b(?:turn(?:ed)?|pick(?:ed)?|put|call(?:ed)?|bring|brought|figure(?:d)?|sort(?:ed)?|fill(?:ed)?|take|took|throw|write|wrote|wake|woke|look|cut|set|back(?:ed)?)) (on|off|up|down|out|in|away) ((?:the|my|your|our|his|her|their|this|a|an) \w+)( (?:a bit|at|by|in|on|for|to|please|tonight|tomorrow|today|now|from|with|really|again)\b.*)?$/i))p(m[1],m[3],m[2]+(m[4]||''));
+  if(m=s.match(/^(.*\b(?:turn(?:ed)?|pick(?:ed)?|put|call(?:ed)?|bring|brought|figure(?:d)?|sort(?:ed)?|fill(?:ed)?|take|took|throw|write|wrote|wake|woke|look|cut|set|back(?:ed)?)) ((?:the|my|your|our|his|her|their|this|a|an) \w+) (off|up|down|out|away)( .+)?$/i))p(m[1],m[3],m[2]+(m[4]||''));
+  return o};
+ if(/^(it|that) turned out\b/i.test(raw))return [];let last=[norm(raw)];for(let d=0;d<2;d++){const nx=[];last.forEach(s=>one(s).forEach(x=>{const k=key(x);if(!out.has(k)&&out.size<24){out.set(k,norm(x));nx.push(norm(x))}}));last=nx}
+ out.delete(key(raw));return [...out.values()].map(s=>s.charAt(0).toUpperCase()+s.slice(1)+(ask?'?':'.'))}
 const BASEV='miss see save fix forget lose send tell move visit stay finish crash rain cook learn feel get happen like eat have work live teach go drink wake eat speak open leave cost have take play watch use send start boil rise cook love need feel get know want make study like do say mean rain hurt begin finish close call sleep help buy pay come think understand remember matter include stop drive answer complain mind turn happen sit learn include travel stay try'.split(' ');
 V3.verbs.forEach(v=>{if(!BASEV.includes(v.b)&&v.b!=='be')BASEV.push(v.b)});
 Object.keys(STATEV).forEach(b=>{if(!BASEV.includes(b))BASEV.push(b)});

@@ -243,7 +243,7 @@ window.UNITS.push({
   }
   ],
   traps: [
-    {t:"doq", h:"אתה מדבר אנגלית?", w:"You speak English?", o:["Do you speak English?","You speak English?","Are you speak English?"],
+    {t:"doq", h:"אתה מדבר אנגלית? (שאלה רגילה)", w:"You speak English?", o:["Do you speak English?","You speak English?","Are you speak English?"],
      y:"בשאלה עם פועל רגיל, do קופץ לפני מי שעושה: Do you speak English? בעברית שאלה היא אותו משפט עם מנגינה, ולכן יוצא You speak English?. זה מובן, אבל נשמע כמו הפתעה (״רגע, אתה מדבר אנגלית?״) ולא כמו שאלה רגילה. Are you speak שגוי, כי be לא בא לפני פועל רגיל."},
     {t:"doq", h:"היא עובדת כאן?", w:"Does she works here?", o:["Does she work here?","Does she works here?","Is she work here?"],
      y:"ה־s עוברת ל־does, ולכן הפועל חוזר לבסיס: Does she work? Does she works הוא כמו להוסיף את ה־s פעמיים, טעות שדובר אנגלית מזהה מיד. Is she work שגוי כי be לא בא לפני פועל רגיל."},
@@ -253,8 +253,8 @@ window.UNITS.push({
      y:"על שאלה עם do עונים עם do, בלי לחזור על הפועל: Yes, I do. Yes, I like נשמע קטוע, כי like צריך משהו אחריו (Yes, I like it). Yes, I am שגוי, כי השאלה הייתה עם do ולא עם be."},
     {t:"doq", h:"יש לך עט?", w:"Is there to you a pen?", o:["Do you have a pen?","Is there to you a pen?","Does you have a pen?"],
      y:"״יש לך?״ באנגלית היא שאלה עם הפועל have: Do you have a pen? Is there to you הוא תרגום מילה במילה מעברית, ולא קיים באנגלית. Does you שגוי, כי עם you משתמשים ב־Do. does רק ל־he, she, it."},
-    {t:"doq", h:"זה כואב?", w:"Is it hurt?", o:["Does it hurt?","Is it hurt?","Does it hurts?"],
-     y:"hurt (לכאוב) הוא פועל, ולכן does: Does it hurt? Is it hurt פירושו ״זה נפגע?״, למשל על חיה או חפץ, וזו שאלה אחרת. Does it hurts שגוי כי ה־s כבר ב־does."},
+    {t:"doq", h:"זה כואב?", w:"Do it hurt?", o:["Does it hurt?","Do it hurt?","Does it hurts?"],
+     y:"hurt (לכאוב) הוא פועל, ולכן does: Does it hurt? Do לא מתאים ל־it. (Is it hurt? היא שאלה אחרת: ״זה נפגע?״.) Does it hurts שגוי כי ה־s כבר ב־does."},
     {t:"whq", h:"איפה אתה גר?", w:"Where you live?", o:["Where do you live?","Where you live?","Where are you live?"],
      y:"אחרי מילת השאלה בא הקרון, ואז מי שעושה: Where do you live? בעברית ״איפה אתה גר?״ בלי מילת עזר, ולכן יוצא Where you live?. זה מובן, אבל נשמע כמו אנגלית של תיירים. Where are you live שגוי כי be לא בא לפני פועל רגיל."},
     {t:"whq", h:"מה המילה הזאת אומרת?", w:"What means this word?", o:["What does this word mean?","What means this word?","What does this word means?"],

@@ -177,7 +177,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["Can I help you?","אני יכול לעזור לך? (הצעה)"], b:["Can you help me?","אתה יכול לעזור לי? (בקשה)"], w:"I ו־you מחליפים תפקידים. Can I: אני עושה בשבילך. Can you: אתה עושה בשבילי."},
-      {a:["Can you open the door?","אתה יכול לפתוח את הדלת?"], b:["Could you open the door?","תוכל לפתוח את הדלת, בבקשה?"], w:"שתיהן נכונות. Can מתאים לחברים ולמשפחה. Could בטוח יותר עם זרים, בעבודה ובשירות."},
+      {same:1, a:["Can you open the door?","אתה יכול לפתוח את הדלת?"], b:["Could you open the door?","תוכל לפתוח את הדלת, בבקשה?"], w:"שתיהן נכונות. Can מתאים לחברים ולמשפחה. Could בטוח יותר עם זרים, בעבודה ובשירות."},
       {a:["Can I have a coffee, please?","אפשר לקבל קפה, בבקשה?"], b:["I want a coffee.","אני רוצה קפה."], w:"המלצר יבין את שתיהן. Can I have נשמע כמו בקשה, ו־I want נשמע כמו דרישה."},
       {a:["Could you open the window?","תוכל לפתוח את החלון? (בקשה, עכשיו)"], b:["Could you swim as a kid?","ידעת לשחות בתור ילד? (יכולת בעבר)"], w:"אותה מילה בשני תפקידים. כשמבקשים ממישהו משהו, could הוא נימוס. כששואלים על הילדות, הוא העבר של can."}
     ],
@@ -221,7 +221,7 @@ window.UNITS.push({
      y:"״יודע ל…״ במובן יכולת באנגלית: can: I can swim. I know to swim הוא תרגום מילה במילה, ולא קיים כך. אפשר לומר I know how to swim, אבל can קצר וטבעי יותר. I can to swim שגוי כי אחרי can בא הפועל בבסיס, בלי to."},
     {t:"can", h:"היא יודעת לנהוג.", w:"She cans drive.", o:["She can drive.","She cans drive.","She can drives."],
      y:"can הוא קרון שלא משתנה: I can, she can, they can, בלי s. והפועל אחריו בבסיס: drive, לא drives. בעברית ״יכולה״ משתנה לפי מי שעושה, ולכן מתפתים להוסיף s."},
-    {t:"can", h:"אתה יודע לבשל?", w:"Do you can cook?", o:["Can you cook?","Do you can cook?","You can cook?"],
+    {t:"can", h:"אתה יודע לבשל? (שאלה רגילה)", w:"Do you can cook?", o:["Can you cook?","Do you can cook?","You can cook?"],
      y:"can הוא קרון, ולכן הוא עצמו קופץ קדימה בשאלה: Can you cook? אין צורך ב־do. Do you can שגוי. You can cook? עם מנגינה של שאלה נשמע כמו הפתעה (״רגע, אתה יודע לבשל?״)."},
     {t:"can", h:"אני לא יכול לבוא.", w:"I no can come.", o:["I can't come.","I no can come.","I don't can come."],
      y:"השלילה של can: can't (או cannot): I can't come. no לא בא לפני can, ו־don't לא בא עם can, כי can הוא כבר קרון שמקבל not בעצמו."},
@@ -235,7 +235,7 @@ window.UNITS.push({
      y:"Give me a coffee נכון דקדוקית, אבל באנגלית הוא נשמע כמו פקודה, גס. הצורה הרגילה והמנומסת: Can I have a coffee, please? (או Can I get…?). Can I to have שגוי כי אחרי can אין to."},
     {t:"canr", h:"תוכל לחזור על זה?", w:"Can you say again?", o:["Could you say that again?","Can you say again?","Could you to say that again?"],
      y:"say צריך משהו אחריו: say that again (תגיד את זה שוב). Can you say again חסר את that. could מנומס יותר מ־can, ואחריו הפועל בבסיס, בלי to."},
-    {t:"canr", h:"תוכל לעזור לי?", w:"You can help me?", o:["Could you help me?","You can help me?","Could you helping me?"],
+    {t:"canr", h:"תוכל לעזור לי? (בקשה)", w:"You can help me?", o:["Could you help me?","You can help me?","Could you helping me?"],
      y:"בבקשה, הקרון (could או can) קופץ לפני you: Could you help me? You can help me? עם מנגינה של שאלה נשמע כמו בדיקה או הפתעה, ולא כמו בקשה מנומסת. אחרי could בא הפועל בבסיס, לא helping."},
     {t:"canr", h:"אפשר לדבר לאט יותר?", w:"Can you speak more slow?", o:["Could you speak more slowly, please?","Can you speak more slow?","Can you slow speak?"],
      y:"״לאט״ כשמתארים איך מדברים הוא slowly: speak more slowly. בדיבור שומעים לפעמים speak slower, אבל more slow נשמע שבור. could ו־please הופכים את הבקשה למנומסת. Can you slow speak בסדר מילים לא נכון."},
@@ -245,7 +245,7 @@ window.UNITS.push({
   choose: [
     {t:"can", s:"I ___ swim.", o:["can","cans","can to"], y:"התשובה: can. can לא משתנה ובא בלי to: I can swim. cans לא קיים, ו־can to שגוי. can הוא קרון, ולכן הוא לא מקבל s ולא to."},
     {t:"can", s:"She can ___ three languages.", o:["speak","speaks","to speak"], y:"התשובה: speak. אחרי can הפועל תמיד כמו במילון. speaks עם s שגוי גם עם she, כי אחרי can אף פעם אין s. to speak שגוי כי ה־ל׳ של ״יכולה לדבר״ לא מתורגמת. She can speak."},
-    {t:"can", s:"___ you drive?", o:["Can","Do","Are"], y:"התשובה: Can. שאלה על יכולת: can קופץ קדימה. Do לא בא עם can, ו־Are לא בא לפני פועל רגיל. התשובה הקצרה תהיה Yes, I can."},
+    {t:"can", s:"___ you drive? (אתה יודע לנהוג?)", o:["Can","Are","Does"], y:"התשובה: Can. שאלה על יכולת: can קופץ קדימה. Are לא בא לפני פועל רגיל, ו־Does לא מתאים ל־you. (יש גם Do you drive?, אבל זו שאלה על הרגל: ״אתה נוהג?״.) התשובה הקצרה תהיה Yes, I can."},
     {t:"can", s:"I ___ come tonight, sorry.", o:["can't","don't can","no can"], y:"התשובה: can't. השלילה של can היא can't (cannot). don't can ו־no can שגויים. בדיבור can't מודגש, וכך השומע מבחין בינו לבין can."},
     {t:"can", s:"I ___ sleep last night.", o:["couldn't","can't","didn't can"], y:"התשובה: couldn't. last night מסמן עבר, והעבר של can הוא could. can't הוא הווה, ו־didn't can שגוי."},
     {t:"can", s:"Can you hear me? Yes, I ___.", o:["can","do","am"], y:"התשובה: can. על שאלה עם can עונים עם can: Yes, I can. do ו־am שייכים לשאלות אחרות. לא חוזרים על הפועל: לא Yes, I can hear."},

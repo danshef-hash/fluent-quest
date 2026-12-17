@@ -248,8 +248,8 @@ window.UNITS.push({
      y:"״כדי ל…״ עם פועל: to + בסיס: I came to help. for to שגוי. for בא לפני שם (I came for the meeting), לא לפני פועל. בעברית ״בשביל ל…״, ולכן נכנס for."},
     {t:"conn", h:"הייתי עייף, אז הלכתי לישון.", w:"I was tired, because I went to sleep.", o:["I was tired, so I went to sleep.","I was tired, because I went to sleep.","I was tired, then so I went to sleep."],
      y:"התוצאה באה אחרי so: I was tired, so I went to sleep. because הופך את הכיוון: ״הייתי עייף כי הלכתי לישון״. then so מחבר שתי מילים מיותרות."},
-    {t:"conn", h:"הרעיון טוב. עם זאת, הוא יקר.", w:"The idea is good, however it's expensive.", o:["The idea is good. However, it's expensive.","The idea is good, however it's expensive.","The idea is good. However it expensive."],
-     y:"however מתחיל משפט חדש, עם נקודה לפניו ופסיק אחריו: The idea is good. However, it's expensive. בתוך אותו משפט, אחרי פסיק, אומרים but. ואחרי however צריך משפט שלם (it's expensive). באפשרות However it expensive חסרים גם הפסיק וגם is."},
+    {t:"conn", h:"הרעיון טוב. עם זאת, הוא יקר.", w:"The idea is good. However, but it's expensive.", o:["The idea is good. However, it's expensive.","The idea is good. However, but it's expensive.","The idea is good. However it expensive."],
+     y:"however מתחיל משפט חדש, עם נקודה לפניו ופסיק אחריו: The idea is good. However, it's expensive. however ו־but אומרים אותו דבר, ולכן בוחרים אחד מהם. בתוך אותו משפט, אחרי פסיק, אומרים but. ואחרי however צריך משפט שלם (it's expensive). באפשרות However it expensive חסרים גם הפסיק וגם is."},
     {t:"conn", h:"אני לומד אנגלית כי אני רוצה עבודה טובה יותר.", w:"I learn English because of I want a better job.", o:["I'm learning English because I want a better job.","I learn English because of I want a better job.","I'm learning English because want a better job."],
      y:"לפני משפט (I want…) בא because, בלי of. because of רק לפני שם. אחרי because צריך לומר מי: because I want, לא because want. ו־I'm learning מתאר תקופה של עכשיו, ולכן מתאים יותר."}
   ],
@@ -267,7 +267,7 @@ window.UNITS.push({
     {t:"conn", s:"The flight was delayed because ___ the weather.", o:["of","(בלי מילה)","from"], y:"התשובה: of. לפני שם (the weather): because of. בלי of המשפט חסר, ו־from לא מתאים. because לבד בא לפני משפט שלם (because it rained)."},
     {t:"conn", s:"I came early ___ help you.", o:["to","for","for to"], y:"התשובה: to. ״כדי ל…״ לפני פועל: to + בסיס. for בא לפני שם, ו־for to שגוי. I came to help = באתי כדי לעזור."},
     {t:"conn", s:"The plan is good. ___, it's too expensive.", o:["However","But although","Because"], y:"התשובה: However. ניגוד בתחילת משפט חדש, עם פסיק: However. But although מחבר שתי מילות ניגוד, ו־Because לא מתאים."},
-    {t:"conn", s:"Even ___ he's busy, he always answers.", o:["though","if","so"], y:"התשובה: though. even though = ״למרות ש…״, חזק. even if פירושו ״גם אם״ (אולי), ו־even so פירושו ״ובכל זאת״ ובא בתחילת משפט נפרד."}
+    {t:"conn", s:"Even ___ he's busy, he always answers.", o:["though","that","so"], y:"התשובה: though. even though = ״למרות ש…״, חזק. even that הוא תרגום של ״למרות ש…״ ולא קיים, ו־even so פירושו ״ובכל זאת״ ובא בתחילת משפט נפרד. (יש גם even if, ופירושו ״גם אם״.)"}
   ],
   meaning: [
     {t:"rel", e:"the man who called", o:["האיש שהתקשר","האיש שהתקשרו אליו","מי האיש שהתקשר?"], y:"who הוא מי שעשה: האיש עשה את הפעולה. ״שהתקשרו אליו״ הוא the man (who) they called, וזו גם לא שאלה."},

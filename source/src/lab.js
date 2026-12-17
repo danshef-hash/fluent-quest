@@ -9,7 +9,14 @@ const TLRX={habit:s=>!PERFRX.test(s)&&!isIngAfterBe(s)&&!/\b(will|did|didn't|was
  now:s=>isIngAfterBe(s)&&!PERFRX.test(s),
  past:s=>!PERFRX.test(s)&&!/\bwill\b|'ll\b|going to/i.test(s)&&!isIngAfterBe(s),
  life:s=>PERFRX.test(s)&&!/\b(for|since|ago)\b/i.test(s),
- dur:s=>PERFRX.test(s)&&/\b(for|since)\b/i.test(s)};
+ dur:s=>PERFRX.test(s)&&/\b(for|since)\b/i.test(s),
+ /* "If you heat ice, it melts" is always true and not only in the future */
+ future:s=>/\b(will|won't|shall|might|gonna|going to)\b|'ll\b/i.test(s)||isIngAfterBe(s),unreal:s=>!/^it would be great/i.test(s)};
+const TLIFE=TLRX.life,THAB=TLRX.habit;TLRX.life=s=>TLIFE(s)&&!/\b(always|this week|today)\b/i.test(s);TLRX.habit=s=>THAB(s)&&!/\b(feel well|isn't at home|thanks|answer)\b/i.test(s);
+/* the times that also fit a sentence, so they are never offered next to the right one. "She lived in Berlin" is over, and it is also
+   something that no longer exists. "I need help" is true now. */
+const TNO=(c,s)=>({past:['pasthabit'],pasthabit:['past'],regret:['past','unreal'],unreal:['now','future'],dur:['now','life'],life:/\bnever\b/i.test(s)?['dur']:[],
+ habit:/\b(every|always|usually|often|sometimes|never|times a|on [a-z]+days|on the weekend|at (seven|eight|nine|night)|in the morning)\b/i.test(s)?[]:['now'],future:/\b(will|won't|going to)\b|'ll\b/i.test(s)?[]:['now']}[c]||[]);
 function poolX(type,ok){const k=[];const single=e=>!e.x&&!/[.?!]\s+\S/.test(e.e);
  if(type==='time')T.forEach(t=>{const c=toolTime(t);if(!c||!ok(t.id))return;const f=TLRX[c]||(()=>true);t.examples.forEach((e,i)=>{if(single(e)&&words(e.e).length>=3&&!/^(yes|no)\b/i.test(e.e)&&f(e.e))k.push('time:'+t.id+':'+i)})});
  if(type==='chunk')T.forEach(t=>{if(ok(t.id))t.chunks.forEach((c,i)=>k.push('chunk:'+t.id+':'+i))});
@@ -28,12 +35,12 @@ function mkX(key){const p=String(key).split(':'),ty=p[0];
 const hashS=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)};
 /* question, options ([value, label] or text) and right value of the new multiple-choice types */
 function mcqX(it){const s=it.src;
- if(it.type==='time'){const c=toolTime(TM[it.t]);const pool=['habit','now','past','life','dur','future','pasthabit','unreal'].filter(x=>x!==c);const r=seeded(it.key);const o=[c];while(o.length<3){const x=pool[Math.floor(r()*pool.length)];if(!o.includes(x))o.push(x)}
+ if(it.type==='time'){const c=toolTime(TM[it.t]);const pool=['habit','now','past','life','dur','future','pasthabit','unreal'].filter(x=>x!==c);const r=seeded(it.key);const no=TNO(c,s.e);const o=[c];while(o.length<3){const x=pool[Math.floor(r()*pool.length)];if(!o.includes(x)&&!no.includes(x))o.push(x)}
   return {q:`<div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div>`,opts:o.map(x=>[x,TL[x]]),ans:c,ltr:false}}
- if(it.type==='chunk'){const u=unitOf(it.t);const all=(u?u.tools:T).reduce((a,t)=>a.concat(t.chunks),[]).filter(c=>c.e!==s.e);const r=seeded(it.key);const o=[s.e];let g=0;while(o.length<3&&g++<50){const x=all[Math.floor(r()*all.length)];if(x&&!o.includes(x.e))o.push(x.e)}
+ if(it.type==='chunk'){const u=unitOf(it.t);const all=(u?u.tools:T).reduce((a,t)=>a.concat(t.chunks),[]).filter(c=>c.e!==s.e&&!heSame(c.h,s.h));const r=seeded(it.key);const o=[s.e];let g=0;while(o.length<3&&g++<50){const x=all[Math.floor(r()*all.length)];if(x&&!o.includes(x.e))o.push(x.e)}
   return {q:`<div class="q">${esc(s.h)}</div>`,opts:o,ans:s.e,ltr:true}}
  if(it.type==='real')return {q:`<p class="mut">${esc(s.c)}</p><div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div>`,opts:s.o,ans:s.o[0],ltr:false};
- if(it.type==='word'){const W=window.WORDS,en=hashS(it.key+(S?S.i:''))%2===0;const same=W.filter(x=>x!==s&&x.g===s.g),other=W.filter(x=>x!==s);const r=seeded(it.key+'x');const o=[s];let g=0;while(o.length<3&&g++<50){const src=o.length===1&&same.length?same:other;const x=src[Math.floor(r()*src.length)];if(!o.includes(x))o.push(x)}
+ if(it.type==='word'){const W=window.WORDS,en=hashS(it.key+(S?S.i:''))%2===0;const same=W.filter(x=>x!==s&&x.g===s.g),other=W.filter(x=>x!==s);const r=seeded(it.key+'x');const o=[s];let g=0;while(o.length<3&&g++<50){const src=o.length===1&&same.length?same:other;const x=src[Math.floor(r()*src.length)];if(!o.some(y=>y===x||vSame(y,x)))o.push(x)}
   return en?{q:`<div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div>`,opts:o.map(x=>x.h),ans:s.h,ltr:false}:{q:`<div class="q">${esc(s.h)}</div>`,opts:o.map(x=>x.e),ans:s.e,ltr:true}}
  if(it.type==='pick'){const o=s.o.map(k=>[k,window.PICKL[k].n]);return {q:`<div class="q">${esc(s.h)}</div>`,opts:o,ans:s.o[0],ltr:false}}
  return null}
@@ -54,8 +61,8 @@ function transHTML(it){const x=it.src;it._done=false;
  return `<p class="mut">${esc(x.how)}:</p><div class="row">${playBtn(x.from.text)}<div class="q ltr" style="flex:1;margin:0">${esc(x.from.text)}</div></div>${carsHTML(x.from.cars)}
  <div class="row" style="align-items:flex-start;margin-top:10px;flex-wrap:nowrap"><textarea id="sp" rows="2" dir="ltr" placeholder="Your sentence" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>${micBtn('sp')}</div><div id="err" class="small" style="color:var(--red)"></div><button class="btn" data-act="trcheck">בדוק</button><div id="fb"></div>`}
 function trcheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp'),v=(f.value||'').trim();if(!v){$('#err').textContent='כתוב או הכתב את המשפט קודם.';return}
- if(MICUSED)markSpoken(it);const x=it.src,ok=same(x.to.text,v);it._done=true;f.disabled=true;finish(it,ok);const E=ESTR[x.target];
- $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?'נכון!':'כמעט. הנה המשפט וההסבר:'}</h3>${ok?'':diffHTML(v,[x.to.text])}<div class="row" style="margin-top:10px">${playBtn(x.to.text)}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(x.to.text)}</div></div>${carsHTML(x.to.cars)}
+ if(MICUSED)markSpoken(it);const x=it.src,ok=[x.to.text,...x.alt].some(a=>same(a,v));it._done=true;f.disabled=true;finish(it,ok);const E=ESTR[x.target];
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?'נכון!':'כמעט. הנה המשפט וההסבר:'}</h3>${ok?'':diffHTML(v,[x.to.text,...x.alt])}<div class="row" style="margin-top:10px">${playBtn(x.to.text)}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(x.to.text)}</div></div>${carsHTML(x.to.cars)}
  <h3 style="margin-top:10px">מה השתנה</h3><p>${fmt((x.task==='neg'||x.task==='q'?'':'המבנה: '+E.n+' ('+E.s+'). ')+x.to.rule)}</p>${bdHTML(x.to.text)}<button class="btn2 wide" data-act="spoke1">אמרתי את המשפט הנכון בקול</button>${nextBtn}</div>`}
 
 /* ---------- the grammar compass ---------- */

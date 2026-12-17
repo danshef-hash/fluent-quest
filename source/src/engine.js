@@ -54,7 +54,7 @@ const ESHIFTH={be:'כמשהו שנכון עכשיו',was:'כמשהו שהיה נ
 /* which tool practices which structure, so the transformation game can join that tool's practice */
 const TOOL_ENG={be1:'be',beq:'be',just:'pp',yet:'pp',ps:'ps',psn:'ps',doq:'ps',whq:'ps',pst:'past',pstq:'past',pc:'pc',pcs:'pc',ever:'pp',past:'past',dur:'ppc',gt:'going',wil:'will',can:'can',canr:'can',must:'must',shd:'should',if2:'would',usd:'used',stry:'pastc'};
 const TIME_DEFAULT={ps:'habit',psn:'habit',ever:'life',dur:'dur',past:'past'};
-const TL={habit:'הרגל או עובדה: חוזר, או נכון תמיד',now:'עכשיו, בתהליך (או בתקופה הזאת)',past:'קרה ונגמר, בזמן מסוים בעבר',pastint:'היה באמצע, ברגע מסוים בעבר',life:'מתישהו בחיים, עד עכשיו (בלי זמן)',dur:'התחיל בעבר ועדיין נמשך',future:'בעתיד: תוכנית, החלטה או תחזית',unreal:'דמיון: לא אמיתי, או לא עכשיו',pasthabit:'הרגל בעבר שכבר לא קיים',regret:'חרטה על משהו שלא קרה בעבר'};
+const TL={habit:'הרגל או עובדה: חוזר, או נכון תמיד',now:'עכשיו, בתהליך (או בתקופה הזאת)',past:'קרה ונגמר, בזמן מסוים בעבר',pastint:'היה באמצע, ברגע מסוים בעבר',life:'מתישהו בחיים, עד עכשיו (בלי זמן)',dur:'התחיל בעבר ועדיין נמשך',future:'בעתיד: תוכנית, החלטה או תחזית',unreal:'דמיון: לא אמיתי, או לא עכשיו',pasthabit:'הרגל בעבר שכבר לא קיים',regret:'חרטה או דמיון על העבר: איך זה היה יכול להיות אחרת'};
 
 function conj(st,form,si,vi){const S=ESUBJ[si],V=EVERB[vi];const he=S.k==='he3',I=S.k==='i';
  const be=I?'am':he?'is':'are',bec=I?"I'm":S.w+(he?"'s":"'re"),was=(I||he)?'was':'were',have=he?'has':'have';
@@ -88,7 +88,15 @@ function transTask(key){const [,st,task,si,vi]=String(key).split(':');if(!ESTR[s
  if(task!=='neg'&&task!=='q'&&!ESTR[task])return null;
  const from=conj(st,'+',+si,+vi),to=task==='neg'?conj(st,'-',+si,+vi):task==='q'?conj(st,'?',+si,+vi):conj(task,'+',+si,+vi);
  const how=task==='neg'?'הפוך לשלילה':task==='q'?'הפוך לשאלת כן או לא':'אמור את אותו משפט '+ESHIFTH[task];
- return {from,to,how,st,task,target:task==='neg'||task==='q'?st:task}}
+ return {from,to,how,st,task,target:task==='neg'||task==='q'?st:task,alt:transAlt(to.text,st,task)}}
+/* other right answers to the same task: I've never been there = I haven't been there before */
+function transAlt(t,st,task){const o=[],b=t.replace(/[.?]$/,''),e=t.slice(-1);let m;
+ if((st==='pp'||task==='pp')&&(m=b.match(/^(\w+)(?:'ve| has| have) never (.+)$/))){const n=/ has /.test(b)?" hasn't ":" haven't ";o.push(m[1]+n+m[2]+' before.',m[1]+n+m[2]+'.',m[1]+n+'ever '+m[2]+'.',b+' before.')}
+ if(st==='pp'&&task==='q'&&(m=b.match(/^(Have|Has) (\w+) ever (.+)$/)))o.push(`${m[1]} ${m[2]} ${m[3]} before?`,`${m[1]} ${m[2]} ${m[3]}?`,b+' before?');
+ if(task==='pp'&&/ before$/.test(b))o.push(b.replace(/ before$/,'')+e);
+ if(st==='ppc'&&/ for long$/.test(b))o.push(b.replace(/ for long$/,' for two hours')+e);
+ if(st==='used'&&task==='neg'&&(m=b.match(/^(\w+) didn't use to (.+)$/)))o.push(`${m[1]} never used to ${m[2]}.`);
+ return o.concat([t,...o].flatMap(wOrders))}
 /* verbs that make sense with "for two hours" */
 const DURV=[0,5,6,3,10,11,12,4];
 function transKeys(tool){const st=TOOL_ENG[tool];if(!st)return [];const tasks=['neg','q'].concat(ESHIFT[st]||[]);const k=[];

@@ -79,7 +79,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["Someone stole my bike.","מישהו גנב לי את האופניים."], b:["My bike was stolen.","האופניים שלי נגנבו."], w:"המשפט הראשון מתחיל במישהו, למרות שלא יודעים מי. השני מתחיל באופניים, במה שחשוב לך, ולכן הוא טבעי יותר כאן."},
-      {a:["They clean the room every day.","מנקים את החדר כל יום."], b:["The room is cleaned every day.","החדר מנוקה כל יום."], w:"they בראשון הוא ״מישהו, הצוות״. בשני העובדים נעלמים, והחדר במרכז. כך כותבים בשלטים ובאתרים של מלונות."},
+      {a:["They clean the room every day.","הם מנקים את החדר כל יום."], b:["The room is cleaned every day.","החדר מנוקה כל יום."], w:"they בראשון הוא ״מישהו, הצוות״. בשני העובדים נעלמים, והחדר במרכז. כך כותבים בשלטים ובאתרים של מלונות."},
       {a:["It was built in 1920.","זה נבנה ב־1920."], b:["It was built by my grandfather.","זה נבנה על ידי סבא שלי."], w:"in אומרת מתי, ו־by אומרת מי. רוב המשפטים בסביל בלי by, כי לא חשוב מי עשה."},
       {a:["The email was sent.","המייל נשלח."], b:["The email wasn't sent.","המייל לא נשלח."], w:"כדי לשלול מוסיפים not אחרי was. didn't לא מתאים, כי הפועל הראשי כאן הוא was."}
     ],
@@ -243,8 +243,8 @@ window.UNITS.push({
      y:"סביל בתהליך: is being + צורה שלישית: is being repaired. The road is repairing אומר שהכביש מתקן משהו. being בא לפני הצורה השלישית, לא אחריה."},
     {t:"pasm", h:"חייבים לחתום על הטופס.", w:"The form must sign.", o:["The form must be signed.","The form must sign.","The form must signed."],
      y:"חובה בסביל: must be + צורה שלישית: must be signed. The form must sign אומר שהטופס חייב לחתום. אחרי must בא בסיס, ולכן צריך be לפני signed."},
-    {t:"pasm", h:"עוד לא הוחלט כלום.", w:"Nothing has decided yet.", o:["Nothing has been decided yet.","Nothing has decided yet.","Nothing was decided yet."],
-     y:"סביל עם have: has been decided. Nothing has decided אומר שה״כלום״ החליט. yet מתחבר בדרך כלל ל־have, ולכן was decided yet פחות טבעי. דרך לבדוק: האם ה״כלום״ עשה משהו, או שמישהו לא החליט? מישהו לא החליט, ולכן סביל."}
+    {t:"pasm", h:"עוד לא הוחלט כלום.", w:"Nothing has decided yet.", o:["Nothing has been decided yet.","Nothing has decided yet.","Nothing has been decide yet."],
+     y:"סביל עם have: has been decided. Nothing has decided אומר שה״כלום״ החליט. ב־has been decide חסרה הצורה השלישית: decided. דרך לבדוק: האם ה״כלום״ עשה משהו, או שמישהו לא החליט? מישהו לא החליט, ולכן סביל."}
   ],
   choose: [
     {t:"pas", s:"This phone was ___ in China.", o:["made","make","making"], y:"התשובה: made. סביל: was + צורה שלישית. make הוא הבסיס, ו־was making פירושו ״היה באמצע לייצר״, בפעיל."},

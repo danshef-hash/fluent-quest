@@ -48,7 +48,7 @@ function mkS(p,key){const ty=p[0],u=p[1];if(!/^(so|se|sr|sf|st|ty|ts|fo|fl)$/.te
  if(ty==='sf'){const b=s.beats[+p[2]];return b&&b.f?step('sfork',{st:u,b}):null}
  const x=s.turns[+p[2]],m=p[3];if(!x||!SMODE[m])return null;
  const it={type:SMODE[m],key,t:x.t,src:x,st:u,x};
- if(m==='b'){it.w=wagonsOf(x.e);it.o=variants(it.w,'st:'+u+':'+p[2]);if(!it.o||sentOf(it.w,-1)!==x.e||it.o.some(o=>x.a.some(y=>same(y,o[0]))))return null}
+ if(m==='b'){it.w=wagonsOf(x.e,x.h);it.o=variants(it.w,'st:'+u+':'+p[2]);if(!it.o||sentOf(it.w,-1)!==x.e||it.o.some(o=>x.a.some(y=>same(y,o[0]))))return null}
  if(m==='t'){const n=words(x.e).length;if(n<3||n>11)return null}
  if(m[0]==='s')it.lv=+m[1];return it}
 /* how a turn is answered: from choosing and building to saying it alone, and the second time everything is said */

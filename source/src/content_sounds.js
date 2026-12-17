@@ -18,7 +18,7 @@ window.SOUNDS = [
    d:["בעברית יש ״אי״ אחד. באנגלית יש שניים: קצר ורפוי, כמו ב־ship, live, sit, ובין ״אִי״ ל״אֶ״ בעברית. וארוך ומתוח, כמו ב־sheep, leave, seat.",
       "הבלבול משנה משמעות: live (לגור) ו־leave (לעזוב), fill (למלא) ו־feel (להרגיש). ויש זוגות שעדיף לא להחליף בכלל, ולכן כדאי לתרגל אותם."],
    tip:"הקצר: פה רפוי, כמעט ״אֶ״, קצר מאוד: ship. הארוך: מתח את השפתיים לצדדים כמו בחיוך, והאריך: sheep.",
-   pairs:[["ship","sheep"],["live","leave"],["fill","feel"],["sit","seat"],["bit","beat"],["hit","heat"],["chip","cheap"],["still","steal"]],
+   pairs:[["ship","sheep"],["will","wheel"],["fill","feel"],["sit","seat"],["bit","beat"],["hit","heat"],["chip","cheap"],["still","steal"]],
    say:["it","is","this","big","busy","we","see","need"], tw:"Is this seat free? I need to sit."},
   {id:"ae", t:"bad או bed", s:"æ ɛ",
    d:["הצליל של a ב־bad, man, cat לא קיים בעברית. הוא בין ״אֶ״ ל״אַ״, עם פה פתוח לרוחב. ישראלים אומרים אותו כ״אֶ״, ואז bad נשמע bed, ו־man נשמע men."],

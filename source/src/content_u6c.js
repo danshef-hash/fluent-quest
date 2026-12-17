@@ -250,7 +250,7 @@ window.UNITS.push({
     {t:"iron", s:"Nothing ___ a fire alarm to wake you up.", o:["like","as","than"], y:"התשובה: like. Nothing like… to… = אין כמו… כדי ל…, לפעמים באירוניה. as ו־than לא יוצרים את המבנה."},
     {t:"wit", s:"I'll take that ___ a compliment.", o:["as","like","for"], y:"התשובה: as. take something as = לקבל משהו כ…. like לא מתאים כאן, ו־take for הוא מבנה אחר. I'll, כי זו החלטה של הרגע."},
     {t:"wit", s:"Jokes ___, this is really important.", o:["aside","on the side","beside"], y:"התשובה: aside. Jokes aside = בלי צחוק. on the side הוא תרגום מילולי, ו־beside פירושו ליד. אפשר גם But seriously."},
-    {t:"wit", s:"What could ___ go wrong?", o:["possibly","possible","maybe"], y:"התשובה: possibly. ליד פועל (go) בא תיאור עם ly. possible מתאר דבר (a possible problem), ו־maybe בא בתחילת המשפט, לא באמצע."},
+    {t:"wit", s:"What could ___ go wrong?", o:["possibly","possible","possibility"], y:"התשובה: possibly. ליד פועל (go) בא תיאור עם ly. possible מתאר דבר (a possible problem), ו־possibility הוא שם של דבר (אפשרות)."},
     {t:"wit", s:"___ said than done.", o:["Easier","More easy","Easy"], y:"התשובה: Easier. Easier said than done = קל להגיד, קשה לעשות. more easy שגוי, ו־Easy לבד שובר את ההשוואה."},
     {t:"wit", s:"To be ___, he did warn us.", o:["fair","fairly","fairness"], y:"התשובה: fair. אחרי be בא תיאור: To be fair. fairly מתאר איך עושים משהו, ו־fairness הוא ״הוגנות״. הביטוי מודה בנקודה, בחיוך."},
     {t:"wit", s:"If I had a dollar for every time, I'___ be rich.", o:["d","ll","m"], y:"התשובה: d. כל המשפט הוא דמיון: If I had (אין לי), ולכן I'd be, הקיצור של I would be. I'll be הוא עתיד אמיתי, כאילו זה באמת יקרה. I'm be מחבר am עם be, וזה לא אפשרי."},

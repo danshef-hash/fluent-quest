@@ -182,7 +182,7 @@ window.UNITS.push({
     pairs: [
       {a:["My parents let me go.","ההורים שלי הרשו לי ללכת."], b:["My parents made me go.","ההורים שלי הכריחו אותי ללכת."], w:"let: רציתי, והם הרשו. made: לא רציתי, והם הכריחו. המשפט נראה אותו דבר, והסיפור הפוך."},
       {a:["Let me help.","תן לי לעזור (אני)."], b:["Let's help.","בוא נעזור (ביחד)."], w:"Let me: אני עושה, ומציע את עצמי. Let's הוא קיצור של Let us: אנחנו עושים ביחד, כמו ״בוא נ…״. בשני המקרים הפועל שאחריו בא בלי to. Let's to help היא טעות נפוצה של ישראלים."},
-      {a:["They let us park here.","הם מרשים לנו לחנות פה."], b:["They allow us to park here.","מותר לנו לחנות פה (רשמי)."], w:"אותה משמעות, אבל allow נשמע רשמי, ואחריו חייב לבוא to. אחרי let אף פעם לא."},
+      {same:1, a:["They let us park here.","הם מרשים לנו לחנות פה."], b:["They allow us to park here.","מותר לנו לחנות פה (רשמי)."], w:"אותה משמעות, אבל allow נשמע רשמי, ואחריו חייב לבוא to. אחרי let אף פעם לא."},
       {a:["It makes me happy.","זה משמח אותי."], b:["It makes me laugh.","זה מצחיק אותי."], w:"אחרי make me יכול לבוא תיאור (happy) או פועל כמו במילון (laugh). לא makes me to laugh."}
     ],
     examples: [
@@ -259,7 +259,7 @@ window.UNITS.push({
     {t:"letmake", s:"This song makes me ___.", o:["happy","to happy","happily"], y:"התשובה: happy. make + מי + תיאור: makes me happy. to לא בא לפני תיאור, ו־happily (״בשמחה״) מתאר איך עושים משהו, לא איך מרגישים."},
     {t:"letmake", s:"They made us ___ an hour.", o:["wait","to wait","waiting"], y:"התשובה: wait. make + מי + בסיס, גם בעבר (made). בלי to ובלי ing. בעברית ״הכריחו אותנו לחכות״ עם ל׳, ובאנגלית בלי to. לכן waiting שגוי, וגם to wait."},
     {t:"letmake", s:"They don't allow us ___ park here.", o:["to","(בלי מילה)","for"], y:"התשובה: to. allow בא עם to: allow us to park. בלי to זה המבנה של let, ו־for לא מתאים. let us park ו־allow us to park אומרים אותו דבר."},
-    {t:"letmake", s:"My parents didn't ___ me go to the party.", o:["let","allow","make"], y:"התשובה: let. didn't let me go: לא הרשו לי ללכת. allow צריך to (allow me to go), ו־make me go פירושו ״הכריחו אותי ללכת״, הפוך."},
+    {t:"letmake", s:"My parents didn't ___ me go to the party.", o:["let","allow","want"], y:"התשובה: let. didn't let me go: לא הרשו לי ללכת. allow צריך to (allow me to go), וגם want צריך to (want me to go). אחרי let הפועל בא מיד."},
     {t:"letmake", s:"Can you help me ___ this?", o:["carry","carrying","carried"], y:"התשובה: carry. help + מי + בסיס (או to + בסיס). carrying ו־carried לא מתאימים אחרי help me."},
     {t:"letmake", s:"___ me know if you need anything.", o:["Let","Make","Allow"], y:"התשובה: Let. Let me know = תעדכן אותי, ביטוי קבוע. Make me know ו־Allow me know לא קיימים. בסוף מיילים: Let me know if you have questions."}
   ],

@@ -235,7 +235,7 @@ window.UNITS.push({
      y:"באנגלית המשפט מתחיל באנשים: We've run out of coffee, כלומר ״אזל לנו״. בעברית ״נגמר לנו הקפה״, והמשפט מדבר על הקפה, ולכן מתפתים להתחיל ב־The coffee. אחרי run out בא of, ולא from."},
     {t:"phr", h:"אבדוק את זה.", w:"I'll look it into.", o:["I'll look into it.","I'll look it into.","I'll look on it."],
      y:"look into לא נפרד: look into it, ו־it בסוף. רוב הפעלים עם into, of ו־with לא נפרדים, בניגוד ל־put it off. look on it לא אומר ״לבדוק״. look at it פירושו להסתכל, ו־look into it פירושו לבדוק לעומק. לכן look it into שגוי: לא מכניסים את it לאמצע."},
-    {t:"phr", h:"אנחנו צריכים לדחות את הפגישה (בשיחה עם הצוות).", w:"We must postpone the meeting to a later date.", o:["Let's put off the meeting.","We must postpone the meeting to a later date.","Let's off put the meeting."],
+    {t:"phr", h:"בואו נדחה את הפגישה (בשיחה עם הצוות).", w:"We must postpone the meeting to a later date.", o:["Let's put off the meeting.","We must postpone the meeting to a later date.","Let's off put the meeting."],
      y:"בשיחה עם הצוות, postpone to a later date נשמע כמו מכתב רשמי. Let's put off the meeting טבעי ורגוע. off put הופך את הסדר: הפועל תמיד בא ראשון, והמילה הקטנה אחריו (או אחרי it)."},
     {t:"phr", h:"אני לא מצליח להבין איך זה עובד.", w:"I can't figure how this works out.", o:["I can't figure out how this works.","I can't figure how this works out.","I can't figure it how this works."],
      y:"figure out + שאלה (how, why, what): figure out how this works. המילה out נשארת צמודה ל־figure כשאחריה בא משפט ארוך. figure it how שגוי, כי it ו־how מתחרים על אותו מקום. figure it out בא לבד, בלי משפט אחריו."}
@@ -251,7 +251,7 @@ window.UNITS.push({
     {t:"phr", s:"Let's put ___ off until next week.", o:["it","off it","it to"], y:"התשובה: it. put it off: it באמצע, בין הפועל למילה הקטנה. off it הופך את הסדר, ו־it to לא מתאים לפני off."},
     {t:"phr", s:"She came up ___ a great idea.", o:["with","to","on"], y:"התשובה: with. come up with = להמציא, להעלות רעיון. to ו־on לא יוצרים את המשמעות הזאת. שלוש המילים תמיד יחד."},
     {t:"phr", s:"We've run out ___ coffee.", o:["of","from","with"], y:"התשובה: of. run out of = נגמר לנו. from ו־with לא מתאימים. שלוש המילים תמיד יחד, והדבר בא בסוף."},
-    {t:"phr", s:"I'll look ___ it and get back to you.", o:["into","it","after"], y:"התשובה: into. look into it = לבדוק את זה. look after it פירושו לשמור על זה, משמעות אחרת. look it into שגוי."},
+    {t:"phr", s:"I'll look ___ it and get back to you.", o:["into","it","of"], y:"התשובה: into. look into it = לבדוק את זה. look of it לא קיים, ו־look it it שגוי. (יש גם look after it, ופירושו לטפל בזה או לשמור על זה.)"},
     {t:"phr", s:"They called ___ the party because of the rain.", o:["off","out","of"], y:"התשובה: off. call off = לבטל. call out פירושו לקרוא בקול, ו־of היא מילת יחס אחרת (״של״). עם it: call it off."},
     {t:"phr", s:"I can't figure ___ how this works.", o:["out","it","up"], y:"התשובה: out. figure out = להבין, לפתור. figure it how שגוי, ו־figure up לא קיים במשמעות הזאת."},
     {t:"phr", s:"Let's go ___ the plan one more time.", o:["over","on","in"], y:"התשובה: over. go over = לעבור על, לבדוק שוב. go on פירושו להמשיך, ו־go in פירושו להיכנס. go over לא נפרד: go over it."}

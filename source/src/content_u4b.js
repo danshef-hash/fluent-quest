@@ -176,7 +176,7 @@ window.UNITS.push({
     pairs: [
       {a:["He must have forgotten.","הוא בטח שכח."], b:["He might have forgotten.","אולי הוא שכח."], w:"must: אתה כמעט בטוח, כי יש סימן (הטלפון שלו נשאר על השולחן). might: חצי חצי, סתם אפשרות אחת מכמה. אחרי שניהם בא have והצורה השלישית, ולכן ההבדל היחיד הוא במידת הביטחון שלך."},
       {a:["He might not have seen it.","אולי הוא לא ראה את זה."], b:["He couldn't have seen it.","לא ייתכן שהוא ראה את זה."], w:"might not have: אולי לא ראה, אני לא יודע. couldn't have: אין מצב שראה, למשל כי הוא היה בטיסה."},
-      {a:["Maybe she left early.","אולי היא יצאה מוקדם."], b:["She might have left early.","ייתכן שהיא יצאה מוקדם."], w:"אותה משמעות, שתי דרכים. maybe בא בתחילת המשפט ואחריו עבר פשוט. might have נכנס לתוך המשפט."},
+      {same:1, a:["Maybe she left early.","אולי היא יצאה מוקדם."], b:["She might have left early.","ייתכן שהיא יצאה מוקדם."], w:"אותה משמעות, שתי דרכים. maybe בא בתחילת המשפט ואחריו עבר פשוט. might have נכנס לתוך המשפט."},
       {a:["It could have been worse.","זה היה יכול להיות גרוע יותר (ולא היה)."], b:["It could be worse.","זה יכול להיות גרוע יותר (עכשיו)."], w:"could have been: על משהו שכבר נגמר. could be: על המצב עכשיו, כמו ״לא נורא, יש גרוע מזה״."}
     ],
     examples: [
@@ -218,8 +218,8 @@ window.UNITS.push({
   traps: [
     {t:"mh", h:"הם בטח יצאו.", w:"They must left.", o:["They must have left.","They must left.","They must to have left."],
      y:"מסקנה על העבר: must have + צורה שלישית: They must have left. must left מדלג על have, ובלי have זה לא מדבר על העבר. אחרי must אין to."},
-    {t:"mh", h:"לא ייתכן שהוא ראה את זה.", w:"He mustn't have seen it.", o:["He can't have seen it.","He mustn't have seen it.","He must not saw it."],
-     y:"״בטוח שלא״ במסקנה: can't have (או couldn't have) + צורה שלישית. mustn't פירושו ״אסור״, ולא משמש כהפך של מסקנה. must not saw מערבב שני מבנים."},
+    {t:"mh", h:"לא ייתכן שהוא ראה את זה.", w:"He mustn't see it.", o:["He can't have seen it.","He mustn't see it.","He must not saw it."],
+     y:"״בטוח שלא״ במסקנה: can't have (או couldn't have) + צורה שלישית. He mustn't see it פירושו ״אסור לו לראות את זה״, ולא מסקנה. must not saw מערבב שני מבנים."},
     {t:"mh", h:"אתה בטח עייף.", w:"You must to be tired.", o:["You must be tired.","You must to be tired.","You must are tired."],
      y:"מסקנה על עכשיו: must be + תיאור: You must be tired. אחרי must אין to, ואחריו בא be בבסיס, לא are. בעברית ״בטח״ לא משנה את הפועל, ולכן קל להוסיף מילים מיותרות."},
     {t:"mh", h:"בטח ירד גשם בלילה.", w:"It must rain last night.", o:["It must have rained last night.","It must rain last night.","It must rained last night."],
@@ -243,11 +243,11 @@ window.UNITS.push({
   ],
   choose: [
     {t:"mh", s:"They must have ___ already.", o:["left","leave","leaving"], y:"התשובה: left. must have + צורה שלישית: left. leave הוא הבסיס, ו־leaving לא בא אחרי have כאן."},
-    {t:"mh", s:"He ___ have seen it. He was in London.", o:["can't","mustn't","doesn't"], y:"התשובה: can't. בטוח שלא, לפי הסימן (הוא היה בלונדון): can't have. mustn't פירושו אסור, ו־doesn't have seen שגוי."},
+    {t:"mh", s:"He ___ have seen it. He was in London.", o:["can't","isn't","doesn't"], y:"התשובה: can't. בטוח שלא, לפי הסימן (הוא היה בלונדון): can't have. isn't have ו־doesn't have seen שגויים: לפני have + צורה שלישית בא כאן רק קרון כמו can't, might או must."},
     {t:"mh", s:"You must ___ tired after the flight.", o:["be","are","to be"], y:"התשובה: be. מסקנה על עכשיו: must be. אחרי must בא בסיס בלי to, ולכן לא are ולא to be. must have = ״בטח״, מסקנה לפי סימנים."},
     {t:"mh", s:"It must have ___ last night.", o:["rained","rain","rains"], y:"התשובה: rained. must have + צורה שלישית, על העבר (last night). rain ו־rains לא באים אחרי have."},
     {t:"mh", s:"It must have ___ a hard decision.", o:["been","be","was"], y:"התשובה: been. אחרי have באה הצורה השלישית של be: been. be ו־was לא באים אחרי have. must have = ״בטח״, מסקנה לפי סימנים."},
-    {t:"mh", s:"That ___ be right. Let me check again.", o:["can't","mustn't","don't"], y:"התשובה: can't. ״זה לא יכול להיות נכון״: can't be. mustn't be פירושו ״אסור שיהיה״, ו־don't be הוא פקודה (״אל תהיה״)."},
+    {t:"mh", s:"That ___ be right. Let me check again.", o:["can't","isn't","don't"], y:"התשובה: can't. ״זה לא יכול להיות נכון״: can't be. isn't לא בא לפני be (או That isn't right, או That can't be right), ו־don't be הוא פקודה (״אל תהיה״)."},
     {t:"mh", s:"Someone must have ___ my pen.", o:["taken","took","take"], y:"התשובה: taken. אחרי have באה הצורה השלישית של take: taken. took היא הצורה השנייה, ו־take הבסיס."},
     {t:"mgh", s:"She might have ___ the bus.", o:["missed","miss","missing"], y:"התשובה: missed. אחרי might have באה הצורה השלישית. miss היא צורת המילון, ו־missing היא הצורה עם ing. שתיהן לא באות אחרי have. המשמעות: אולי היא פספסה את האוטובוס."},
     {t:"mgh", s:"He might ___ have seen the message.", o:["not","don't","no"], y:"התשובה: not. ״אולי הוא לא ראה״ הוא might not have seen. might לא צריך את don't, כי הוא מקבל not בעצמו. no בא רק לפני שם (no message), ולא בתוך הפועל."},
