@@ -1,7 +1,7 @@
 /* World 1, unit 3: asking questions. Yes/no questions with do / does and short answers; wh-questions; questions about the subject. */
 window.UNITS = window.UNITS || [];
 window.UNITS.push({
-  id: "u1c", world: 1, order: 3,
+  id: "u1c", world: 1, order: 4,
   chapter: "עולם 1 · נחיתה",
   title: "לשאול שאלות",
   story: "יום ראשון במשרד החדש. טום, המתכנת שיושב לידך, מציג את עצמו. הפעם אתה זה ששואל: מאיפה הוא, איפה הוא גר, מה הוא עושה ומה הוא אוהב. בסוף היחידה תנהל שיחת היכרות שלמה, ותשאל בלי לחשוב איפה לשים את do.",
@@ -37,7 +37,7 @@ window.UNITS.push({
     sections: [
       {h:"מה זה אומר", p:[
         "אלה שאלות שהתשובה עליהן היא כן או לא, על הרגלים, עובדות ודברים קבועים: Do you speak English? Does she work here? Do you have a pen?",
-        "ביחידה הקודמת אמרת You work here (אתה עובד פה). כאן הופכים את זה לשאלה: Do you work here? (אתה עובד פה?)"
+        "כבר למדת לומר You work here (אתה עובד פה). כאן הופכים את זה לשאלה: Do you work here? (אתה עובד פה?)"
       ]},
       {h:"איך בונים את זה", p:[
         "§Do / Does + מי + פועל בבסיס + השאר?",
@@ -126,7 +126,20 @@ window.UNITS.push({
       {e:"Do your parents live in Israel?", h:"ההורים שלך גרים בישראל?", c:"home", n:"your parents הם ״הם״ (they), ולכן Do ולא Does."},
       {e:"Do you watch series in English?", h:"אתה רואה סדרות באנגלית?", c:"fun"},
       {e:"Does the class start at nine?", h:"השיעור מתחיל בתשע?", c:"learn"},
-      {e:"Do you cook at home?", h:"אתה מבשל בבית?", c:"food"}
+      {e:"Do you cook at home?", h:"אתה מבשל בבית?", c:"food"},
+      /* richer words, the same grammar */
+      {e:"Does the company provide training?", h:"החברה מספקת הכשרה?", c:"work", r:1},
+      {e:"Do you consider yourself a patient person?", h:"אתה מחשיב את עצמך אדם סבלני?", c:"feel", r:1},
+      {e:"Does this method actually work?", h:"השיטה הזאת באמת עובדת?", c:"learn", r:1},
+      {e:"Do your clients pay in advance?", h:"הלקוחות שלך משלמים מראש?", c:"work", r:1},
+      {e:"Does the ticket include insurance?", h:"הכרטיס כולל ביטוח?", c:"travel", r:1},
+      {e:"Do they accept foreign currency?", h:"הם מקבלים מטבע זר?", c:"travel", r:1},
+      {e:"Does your manager encourage new ideas?", h:"המנהלת שלך מעודדת רעיונות חדשים?", c:"work", r:1},
+      {e:"Do most students finish the course?", h:"רוב התלמידים מסיימים את הקורס?", c:"learn", r:1},
+      {e:"Does the program save my work automatically?", h:"התוכנה שומרת את העבודה שלי אוטומטית?", c:"tech", r:1},
+      {e:"Do you recommend this restaurant?", h:"אתה ממליץ על המסעדה הזאת?", c:"food", r:1},
+      {e:"Does he deserve another chance?", h:"מגיע לו עוד סיכוי?", c:"feel", r:1, n:"״מגיע לו״ הוא he deserves. בשאלה ה־s עוברת אל Does."},
+      {e:"Do the neighbors complain about the noise?", h:"השכנים מתלוננים על הרעש?", c:"home", r:1}
     ]
   },
   {
@@ -238,7 +251,20 @@ window.UNITS.push({
       {e:"What happens next?", h:"מה קורה אחר כך?", c:"daily", n:"השאלה היא מה קורה. What הוא מי ש״עושה״, ולכן אין do, והפועל מקבל s: happens."},
       {e:"How do you feel today?", h:"איך אתה מרגיש היום?", c:"feel"},
       {e:"What do you need?", h:"מה אתה צריך?", c:"daily"},
-      {e:"Why don't you come with us?", h:"למה שלא תבוא איתנו?", c:"friends", n:"זו לא שאלה של ״למה לא״, אלא הזמנה: ״למה שלא תבוא איתנו?״"}
+      {e:"Why don't you come with us?", h:"למה שלא תבוא איתנו?", c:"friends", n:"זו לא שאלה של ״למה לא״, אלא הזמנה: ״למה שלא תבוא איתנו?״"},
+      /* richer words, the same grammar */
+      {e:"How do you handle stress?", h:"איך אתה מתמודד עם לחץ?", c:"feel", r:1},
+      {e:"What does this role involve?", h:"מה כולל התפקיד הזה?", c:"work", r:1},
+      {e:"Why does the system require a password?", h:"למה המערכת דורשת סיסמה?", c:"tech", r:1},
+      {e:"How often does the committee meet?", h:"באיזו תדירות הוועדה נפגשת?", c:"work", r:1},
+      {e:"What do investors look for?", h:"מה משקיעים מחפשים?", c:"work", r:1},
+      {e:"Where do they store the data?", h:"איפה הם שומרים את הנתונים?", c:"tech", r:1},
+      {e:"How does he support his family?", h:"איך הוא מפרנס את המשפחה שלו?", c:"home", r:1},
+      {e:"When does the registration close?", h:"מתי ההרשמה נסגרת?", c:"learn", r:1},
+      {e:"Which approach do you prefer?", h:"איזו גישה אתה מעדיף?", c:"work", r:1},
+      {e:"Why do people resist change?", h:"למה אנשים מתנגדים לשינוי?", c:"feel", r:1},
+      {e:"How much does the repair cost?", h:"כמה עולה התיקון?", c:"daily", r:1},
+      {e:"What does this expression mean?", h:"מה פירוש הביטוי הזה?", c:"learn", r:1}
     ]
   }
   ],

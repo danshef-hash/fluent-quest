@@ -1,6 +1,6 @@
 /* World 1, unit 4: there is and I have. Two Hebrew "יש": something exists in a place, and something belongs to someone. */
 window.UNITS.push({
-  id: "u1d", world: 1, order: 4,
+  id: "u1d", world: 1, order: 6,
   chapter: "עולם 1 · נחיתה",
   title: "יש ואין",
   story: "הגעת לצ'ק־אין במלון בניו יורק. פקידת הקבלה שואלת אם יש לך הזמנה ודרכון, ואתה שואל מה יש במלון ובשכונה: בריכה, Wi-Fi, בית קפה קרוב. בסוף היחידה תשאל ״יש…?״ ותענה ״יש לי״ או ״אין לי״ בלי לחשוב איזה ״יש״ צריך.",
@@ -116,7 +116,20 @@ window.UNITS.push({
       {e:"Are there any questions?", h:"יש שאלות?", c:"learn"},
       {e:"There's a lot of noise outside.", h:"יש הרבה רעש בחוץ.", c:"home"},
       {e:"There's a class tonight at seven.", h:"יש שיעור הערב בשבע.", c:"learn"},
-      {e:"There are two ways to do this.", h:"יש שתי דרכים לעשות את זה.", c:"learn"}
+      {e:"There are two ways to do this.", h:"יש שתי דרכים לעשות את זה.", c:"learn"},
+      /* richer words, the same grammar */
+      {e:"There's a serious gap between the two reports.", h:"יש פער רציני בין שני הדוחות.", c:"work", r:1},
+      {e:"There are several reasons for the delay.", h:"יש כמה סיבות לעיכוב.", c:"work", r:1},
+      {e:"Is there a deadline for the application?", h:"יש מועד אחרון להגשת הבקשה?", c:"work", r:1},
+      {e:"There isn't enough evidence.", h:"אין מספיק ראיות.", c:"learn", r:1},
+      {e:"There are three candidates for the position.", h:"יש שלושה מועמדים לתפקיד.", c:"work", r:1},
+      {e:"Is there an alternative route?", h:"יש מסלול חלופי?", c:"travel", r:1},
+      {e:"There's a huge demand for this product.", h:"יש ביקוש עצום למוצר הזה.", c:"work", r:1},
+      {e:"There aren't any hidden costs.", h:"אין עלויות נסתרות.", c:"daily", r:1},
+      {e:"There's a risk of rain this weekend.", h:"יש סיכון לגשם בסוף השבוע.", c:"travel", r:1},
+      {e:"Are there any security problems?", h:"יש בעיות אבטחה?", c:"tech", r:1},
+      {e:"There are clear rules in this house.", h:"יש כללים ברורים בבית הזה.", c:"home", r:1},
+      {e:"There's a small misunderstanding between us.", h:"יש בינינו אי־הבנה קטנה.", c:"friends", r:1}
     ]
   },
   {
@@ -219,7 +232,20 @@ window.UNITS.push({
       {e:"I have no idea.", h:"אין לי מושג.", c:"learn", n:"no פירושו כאן ״אין לי שום״. הביטוי כולו אומר ״אין לי מושג״."},
       {e:"Do you have the time?", h:"מה השעה?", c:"daily", n:"the time הוא ״השעה״: ״יודע מה השעה?״. בלי the, Do you have time?, השאלה היא אם יש לך זמן פנוי."},
       {e:"We have a problem.", h:"יש לנו בעיה.", c:"work"},
-      {e:"I've got two tickets for tonight.", h:"יש לי שני כרטיסים להערב.", c:"fun", n:"I've got הוא עוד דרך לומר I have, בעיקר בדיבור. המשמעות זהה: ״יש לי״."}
+      {e:"I've got two tickets for tonight.", h:"יש לי שני כרטיסים להערב.", c:"fun", n:"I've got הוא עוד דרך לומר I have, בעיקר בדיבור. המשמעות זהה: ״יש לי״."},
+      /* richer words, the same grammar */
+      {e:"Do you have experience with children?", h:"יש לך ניסיון עם ילדים?", c:"learn", r:1},
+      {e:"The company has branches in six countries.", h:"לחברה יש סניפים בשש מדינות.", c:"work", r:1},
+      {e:"She has a strong opinion about everything.", h:"יש לה דעה חזקה על כל דבר.", c:"friends", r:1},
+      {e:"We don't have a budget for this.", h:"אין לנו תקציב לזה.", c:"work", r:1},
+      {e:"He has a unique perspective.", h:"יש לו נקודת מבט ייחודית.", c:"work", r:1},
+      {e:"My son has trouble with math.", h:"לבן שלי יש קושי במתמטיקה.", c:"learn", r:1},
+      {e:"Do they have permission to enter?", h:"יש להם אישור להיכנס?", c:"travel", r:1},
+      {e:"This plan has one major advantage.", h:"לתוכנית הזאת יש יתרון אחד גדול.", c:"work", r:1},
+      {e:"I don't have the patience for long meetings.", h:"אין לי סבלנות לישיבות ארוכות.", c:"feel", r:1},
+      {e:"The old version has several bugs.", h:"בגרסה הישנה יש כמה באגים.", c:"tech", r:1},
+      {e:"Does the apartment have a balcony?", h:"יש מרפסת בדירה?", c:"home", r:1},
+      {e:"We have a lot in common.", h:"יש לנו הרבה במשותף.", c:"friends", r:1}
     ]
   }
   ],

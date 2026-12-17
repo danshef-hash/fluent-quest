@@ -1,6 +1,6 @@
 /* World 2, unit 6: rules and advice. have to / has to / had to, must, don't have to vs mustn't / can't; should, shouldn't, Should I…?, had better, Why don't you…? */
 window.UNITS.push({
-  id: "u2f", world: 2, order: 6,
+  id: "u2f", world: 2, order: 9,
   chapter: "עולם 2 · התמקמות",
   title: "חובות ועצות",
   story: "השבוע הראשון שלך בעבודה חדשה. סאם, עובד ותיק, מסביר לך מה חייבים לעשות, מה לא חייבים, מה אסור, ונותן עצות. בסוף היחידה תשאל ״אני חייב…?״ ו״כדאי ש…?״, ותיתן עצה בעצמך, בלי להתבלבל בין ״לא חייב״ לבין ״אסור״.",
@@ -116,7 +116,20 @@ window.UNITS.push({
       {e:"He had to take a taxi.", h:"הוא היה חייב לקחת מונית.", c:"travel"},
       {e:"You don't have to say sorry.", h:"אתה לא חייב להתנצל.", c:"feel"},
       {e:"I have to tell you something.", h:"אני חייב לספר לך משהו.", c:"friends"},
-      {e:"The app has to update first.", h:"האפליקציה חייבת להתעדכן קודם.", c:"tech"}
+      {e:"The app has to update first.", h:"האפליקציה חייבת להתעדכן קודם.", c:"tech"},
+      /* richer words, the same grammar */
+      {e:"You have to submit the form by Thursday.", h:"אתה חייב להגיש את הטופס עד יום חמישי.", c:"work", r:1},
+      {e:"Employees mustn't share their passwords.", h:"אסור לעובדים לשתף סיסמאות.", c:"tech", r:1},
+      {e:"Do we have to attend the ceremony?", h:"אנחנו חייבים להשתתף בטקס?", c:"work", r:1},
+      {e:"You don't have to justify your decision.", h:"אתה לא חייב להצדיק את ההחלטה שלך.", c:"feel", r:1},
+      {e:"Drivers must obey the speed limit.", h:"נהגים חייבים לציית למהירות המותרת.", c:"travel", r:1},
+      {e:"She has to meet strict deadlines.", h:"היא חייבת לעמוד בלוחות זמנים קשוחים.", c:"work", r:1},
+      {e:"We had to cancel the conference.", h:"נאלצנו לבטל את הכנס.", c:"work", r:1, n:"״נאלצנו״ הוא העבר של have to: had to. למילה must אין עבר כזה."},
+      {e:"You mustn't reveal confidential information.", h:"אסור לך לחשוף מידע סודי.", c:"work", r:1},
+      {e:"He doesn't have to apologize.", h:"הוא לא חייב להתנצל.", c:"friends", r:1},
+      {e:"Visitors must register at the entrance.", h:"מבקרים חייבים להירשם בכניסה.", c:"travel", r:1},
+      {e:"We have to adapt to new technology.", h:"אנחנו חייבים להסתגל לטכנולוגיה חדשה.", c:"tech", r:1},
+      {e:"Parents don't have to be perfect.", h:"הורים לא חייבים להיות מושלמים.", c:"home", r:1}
     ]
   },
   {
@@ -222,7 +235,20 @@ window.UNITS.push({
       {e:"You should ask your teacher.", h:"כדאי לך לשאול את המורה.", c:"learn"},
       {e:"Maybe we should start again.", h:"אולי כדאי שנתחיל מחדש.", c:"work"},
       {e:"You'd better check the address.", h:"כדאי לך לבדוק את הכתובת.", c:"travel"},
-      {e:"Should I take a jacket?", h:"כדאי שאקח מעיל?", c:"daily"}
+      {e:"Should I take a jacket?", h:"כדאי שאקח מעיל?", c:"daily"},
+      /* richer words, the same grammar */
+      {e:"You should negotiate before you sign.", h:"כדאי לך לנהל משא ומתן לפני שאתה חותם.", c:"work", r:1},
+      {e:"We shouldn't underestimate the competition.", h:"אסור לנו לזלזל במתחרים.", c:"work", r:1, n:"העברית תקיפה, ״אסור לנו״, ובאנגלית shouldn't: עצה חזקה, ולא כלל."},
+      {e:"Should I mention my weaknesses in an interview?", h:"כדאי לי להזכיר את החולשות שלי בריאיון?", c:"work", r:1},
+      {e:"Schools should teach critical thinking.", h:"בתי ספר צריכים ללמד חשיבה ביקורתית.", c:"learn", r:1},
+      {e:"You shouldn't take it personally.", h:"לא כדאי לך לקחת את זה אישית.", c:"feel", r:1},
+      {e:"We should consider all the options.", h:"כדאי שנשקול את כל האפשרויות.", c:"work", r:1},
+      {e:"He should consult a lawyer first.", h:"כדאי שהוא יתייעץ קודם עם עורכת דין.", c:"daily", r:1},
+      {e:"What should we prioritize this quarter?", h:"במה כדאי לנו להתמקד ברבעון הזה?", c:"work", r:1},
+      {e:"You should back up your files regularly.", h:"כדאי לך לגבות את הקבצים שלך באופן קבוע.", c:"tech", r:1},
+      {e:"They shouldn't raise prices right now.", h:"לא כדאי להם להעלות מחירים עכשיו.", c:"work", r:1},
+      {e:"Should parents limit screen time?", h:"הורים צריכים להגביל זמן מסך?", c:"home", r:1},
+      {e:"You should challenge your assumptions.", h:"כדאי לך לערער על ההנחות שלך.", c:"learn", r:1}
     ]
   }
   ],

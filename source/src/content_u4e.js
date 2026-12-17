@@ -1,6 +1,6 @@
 /* World 4, unit 5: professional email. Structure and fixed phrases (greetings, I'm writing to…, Please find attached, closings, register), and follow-ups, apologies and requests by email. */
 window.UNITS.push({
-  id: "u4e", world: 4, order: 5,
+  id: "u4e", world: 4, order: 7,
   chapter: "עולם 4 · מוביל פרויקטים",
   title: "מייל מקצועי",
   story: "לקוח לא שילם חשבונית כבר שלושה שבועות, ועוד שני מיילים מחכים לתשובה ממך. טלי, מהכספים, כותבת איתך משפט אחרי משפט. בסוף היחידה תכתוב מייל מסודר, תזכיר בנימוס, ותתנצל ותבקש בלי להישמע לחוץ או כועס.",

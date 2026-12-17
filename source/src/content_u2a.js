@@ -125,7 +125,20 @@ window.UNITS.push({
       {e:"I learned a lot from this project.", h:"למדתי הרבה מהפרויקט הזה.", c:"learn"},
       {e:"He was late again yesterday.", h:"הוא איחר שוב אתמול.", c:"work", n:"״איחר״ הוא was late. late הוא תיאור, ולכן העבר נמצא ב־was."},
       {e:"I fixed the bug last night.", h:"תיקנתי את הבאג אתמול בלילה.", c:"tech"},
-      {e:"It rained all day.", h:"ירד גשם כל היום.", c:"daily"}
+      {e:"It rained all day.", h:"ירד גשם כל היום.", c:"daily"},
+      /* richer words, the same grammar */
+      {e:"The company expanded into new markets.", h:"החברה התרחבה לשווקים חדשים.", c:"work", r:1},
+      {e:"I misunderstood the question.", h:"לא הבנתי נכון את השאלה.", c:"learn", r:1},
+      {e:"She negotiated a better salary.", h:"היא השיגה במשא ומתן שכר טוב יותר.", c:"work", r:1},
+      {e:"The flight attendant offered us water.", h:"הדיילת הציעה לנו מים.", c:"travel", r:1},
+      {e:"We postponed the launch by a month.", h:"דחינו את ההשקה בחודש.", c:"work", r:1},
+      {e:"He apologized for the delay.", h:"הוא התנצל על העיכוב.", c:"work", r:1},
+      {e:"The update caused serious problems.", h:"העדכון גרם לבעיות רציניות.", c:"tech", r:1},
+      {e:"They rejected our first offer.", h:"הם דחו את ההצעה הראשונה שלנו.", c:"work", r:1},
+      {e:"I ran into an old friend yesterday.", h:"פגשתי אתמול במקרה חבר ותיק.", c:"friends", r:1},
+      {e:"The teacher encouraged every student.", h:"המורה עודדה כל תלמיד.", c:"learn", r:1},
+      {e:"We spent the whole weekend at my parents' house.", h:"בילינו את כל סוף השבוע אצל ההורים שלי.", c:"home", r:1},
+      {e:"Her speech inspired everyone.", h:"הנאום שלה נתן השראה לכולם.", c:"feel", r:1}
     ]
   },
   {
@@ -232,7 +245,20 @@ window.UNITS.push({
       {e:"Where were you born?", h:"איפה נולדת?", c:"home", n:"בעברית ״נולדת״ הוא פועל אחד. באנגלית אומרים be born, ולכן were קופץ קדימה, בלי did."},
       {e:"I wasn't sure, so I didn't say anything.", h:"לא הייתי בטוח, אז לא אמרתי כלום.", c:"feel", n:"sure הוא תיאור, ולכן השלילה עם wasn't. say הוא פועל, ולכן השלילה עם didn't."},
       {e:"What did your manager say?", h:"מה המנהל שלך אמר?", c:"work"},
-      {e:"Did you get my message?", h:"קיבלת את ההודעה שלי?", c:"tech"}
+      {e:"Did you get my message?", h:"קיבלת את ההודעה שלי?", c:"tech"},
+      /* richer words, the same grammar */
+      {e:"Did the client approve the proposal?", h:"הלקוח אישר את ההצעה?", c:"work", r:1},
+      {e:"We didn't expect such a strong reaction.", h:"לא ציפינו לתגובה כל כך חזקה.", c:"work", r:1},
+      {e:"Why did the negotiations fail?", h:"למה המשא ומתן נכשל?", c:"work", r:1},
+      {e:"I didn't realize the meeting was online.", h:"לא שמתי לב שהישיבה מקוונת.", c:"work", r:1},
+      {e:"Did you notice the difference?", h:"שמת לב להבדל?", c:"learn", r:1},
+      {e:"He didn't mention the extra fee.", h:"הוא לא הזכיר את העמלה הנוספת.", c:"daily", r:1},
+      {e:"How did you solve the problem?", h:"איך פתרת את הבעיה?", c:"tech", r:1},
+      {e:"They didn't follow the instructions.", h:"הם לא פעלו לפי ההוראות.", c:"learn", r:1},
+      {e:"What did you learn from that experience?", h:"מה למדת מהחוויה ההיא?", c:"feel", r:1},
+      {e:"Did the kids behave themselves?", h:"הילדים התנהגו יפה?", c:"home", r:1},
+      {e:"The airline didn't refund our tickets.", h:"חברת התעופה לא החזירה לנו כסף על הכרטיסים.", c:"travel", r:1},
+      {e:"When did you change your mind?", h:"מתי שינית את דעתך?", c:"friends", r:1}
     ]
   }
   ],

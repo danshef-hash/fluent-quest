@@ -1,6 +1,6 @@
 /* World 2, unit 4: comparing. Comparatives (bigger than, more expensive than, as … as) and superlatives (the biggest, the most…). */
 window.UNITS.push({
-  id: "u2d", world: 2, order: 4,
+  id: "u2d", world: 2, order: 6,
   chapter: "עולם 2 · התמקמות",
   title: "להשוות",
   story: "אתה ומאיה מחפשים דירה, ויש שתי אפשרויות על השולחן. אתם משווים: איזו גדולה יותר, זולה יותר, קרובה יותר לעבודה, ואיזו הכי טובה מכל מה שראיתם. בסוף היחידה תשווה בין כל שני דברים, ותגיד מה הכי טוב, בלי להתבלבל בין more לבין er.",
@@ -116,7 +116,20 @@ window.UNITS.push({
       {e:"The test was harder than I expected.", h:"המבחן היה קשה יותר ממה שציפיתי.", c:"learn"},
       {e:"I need a bigger table.", h:"אני צריך שולחן גדול יותר.", c:"home"},
       {e:"Prices are higher this year.", h:"המחירים גבוהים יותר השנה.", c:"food"},
-      {e:"Your idea is better than mine.", h:"הרעיון שלך טוב יותר משלי.", c:"work"}
+      {e:"Your idea is better than mine.", h:"הרעיון שלך טוב יותר משלי.", c:"work"},
+      /* richer words, the same grammar */
+      {e:"The second proposal is more realistic than the first.", h:"ההצעה השנייה ריאלית יותר מהראשונה.", c:"work", r:1},
+      {e:"Remote work is more flexible, but lonelier.", h:"עבודה מרחוק גמישה יותר, אבל בודדה יותר.", c:"work", r:1},
+      {e:"This version is far more stable.", h:"הגרסה הזאת הרבה יותר יציבה.", c:"tech", r:1},
+      {e:"Experience is more valuable than a degree.", h:"ניסיון שווה יותר מתואר.", c:"learn", r:1},
+      {e:"The situation is worse than we thought.", h:"המצב גרוע יותר משחשבנו.", c:"work", r:1},
+      {e:"Her argument is more convincing than his.", h:"הטיעון שלה משכנע יותר משלו.", c:"learn", r:1},
+      {e:"Public transport is cheaper than a car.", h:"תחבורה ציבורית זולה יותר מרכב.", c:"travel", r:1},
+      {e:"He's less patient than his wife.", h:"הוא פחות סבלני מאשתו.", c:"home", r:1},
+      {e:"The new process is simpler and faster.", h:"התהליך החדש פשוט ומהיר יותר.", c:"work", r:1},
+      {e:"I feel more confident than last year.", h:"אני מרגיש בטוח בעצמי יותר מבשנה שעברה.", c:"feel", r:1},
+      {e:"The exams are getting harder every year.", h:"הבחינות נעשות קשות יותר בכל שנה.", c:"learn", r:1},
+      {e:"Homemade bread is healthier than store bread.", h:"לחם ביתי בריא יותר מלחם מהחנות.", c:"food", r:1}
     ]
   },
   {
@@ -218,7 +231,20 @@ window.UNITS.push({
       {e:"He lives the farthest from the office.", h:"הוא גר הכי רחוק מהמשרד.", c:"work"},
       {e:"It's the best pizza I've ever eaten.", h:"זו הפיצה הכי טובה שאכלתי אי פעם.", c:"food"},
       {e:"The youngest kid is three.", h:"הילד הכי קטן בן שלוש.", c:"home"},
-      {e:"Which line is the shortest?", h:"איזה תור הכי קצר?", c:"daily"}
+      {e:"Which line is the shortest?", h:"איזה תור הכי קצר?", c:"daily"},
+      /* richer words, the same grammar */
+      {e:"This is the most complicated case of the year.", h:"זה המקרה הכי מסובך השנה.", c:"work", r:1},
+      {e:"He's the most experienced person on the team.", h:"הוא האדם הכי מנוסה בצוות.", c:"work", r:1},
+      {e:"It was the worst decision of my career.", h:"זו הייתה ההחלטה הכי גרועה בקריירה שלי.", c:"feel", r:1},
+      {e:"What's the most efficient way to learn?", h:"מהי הדרך הכי יעילה ללמוד?", c:"learn", r:1},
+      {e:"The cheapest option isn't always the best one.", h:"האפשרות הכי זולה היא לא תמיד הטובה ביותר.", c:"daily", r:1},
+      {e:"She's the least predictable person I know.", h:"היא האדם הכי פחות צפוי שאני מכיר.", c:"friends", r:1},
+      {e:"This is the latest version of the contract.", h:"זו הגרסה העדכנית ביותר של החוזה.", c:"work", r:1},
+      {e:"The most important lesson is patience.", h:"השיעור הכי חשוב הוא סבלנות.", c:"learn", r:1},
+      {e:"It's one of the oldest cities in the world.", h:"זו אחת הערים העתיקות בעולם.", c:"travel", r:1},
+      {e:"Trust is the most valuable thing we have.", h:"אמון הוא הדבר הכי יקר שיש לנו.", c:"friends", r:1},
+      {e:"That was the hardest conversation of my life.", h:"זו הייתה השיחה הכי קשה בחיים שלי.", c:"feel", r:1},
+      {e:"Which platform has the highest ratings?", h:"לאיזו פלטפורמה יש הדירוגים הכי גבוהים?", c:"tech", r:1}
     ]
   }
   ],

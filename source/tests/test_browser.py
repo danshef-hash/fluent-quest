@@ -641,8 +641,8 @@ def main():
         check(has("השיעור הושלם") and get()["les"]["ps"]["d"] == 1, "lesson 1 did not end well: " + str(get().get("les")))
         check(pg.locator(".cel").count() == 0, "a message covers the end of the lesson")
         check(pg.locator(".fin .cta").is_visible(), "no button to the next station at the end of a lesson")
-        # the word lesson, straight from the end of the lesson. The first station of the day shows the streak on the way
-        check(pg.locator(".fin .trol").count() == 1 and pg.locator(".fin .cta b").inner_text() == "מילים חדשות", "the end of the lesson: " + pg.inner_text(".fin"))
+        # with the focus on grammar (the default) the next station is lesson 2, not the words. The first station of the day shows the streak on the way
+        check(pg.locator(".fin .trol").count() == 1 and pg.locator(".fin .cta small").inner_text().startswith("לבנות"), "the end of the lesson: " + pg.inner_text(".fin"))
         pg.click(".fin .cta")
         pg.wait_for_timeout(200)
         check(pg.locator(".bigm.st-streak .wkr .on").count() == 1, "the streak is not celebrated after the first station of the day")
@@ -650,9 +650,18 @@ def main():
             pg.click("[data-act=stnext]")
             pg.wait_for_timeout(200)
         check(pg.locator(".shead").count() == 1, "the next station did not open after the streak")
+        guided(pg)
+        check(has("השיעור הושלם"), "lesson 2 did not end")
+        # the words are still on the path, for whoever wants them
+        go("home")
+        w = pg.locator(".line .nd.opt.k-words").first
+        w.scroll_into_view_if_needed()
+        w.click()
+        pg.click(".modal [data-act=words]")
+        pg.wait_for_timeout(200)
         guided(pg, right=True)
         check(has("8 מילים חדשות") and len(get()["voc"]) == 8 and get()["nd"].get("w:u1b:0") == 1, "the word lesson did not add 8 words: " + str(get().get("voc")))
-        for n in (1, 2, 3):
+        for n in (2, 3):
             go("home")
             check(pg.locator(".line .now").get_attribute("aria-label").startswith(["", "לבנות", "להבחין", "לדבר"][n]), f"the next station is not lesson {n + 1}: " + str(pg.locator(".line .now").get_attribute("aria-label")))
             pg.click(".line .now")
@@ -671,6 +680,13 @@ def main():
         check(has("עברת את המבחן") and m and m["b"] == 0 and m["d"] == today + 1, "a full test did not open the memory: " + str(m) + " today " + str(today))
         go("tool-ps")
         check(pg.locator(".memt .now").count() == 1 and pg.locator(".lesr").count() == 5, "the tool page does not show the lessons and the memory steps")
+        # the focus on grammar can be turned off, and then the words come back in the warm up
+        go("progress")
+        gram = pg.locator("[data-act=setb][data-k=gram]")
+        check(gram.get_attribute("aria-pressed") == "true", "the focus on grammar is not on by default")
+        gram.click()
+        pg.wait_for_timeout(150)
+        check(gram.get_attribute("aria-pressed") == "false", "the focus on grammar does not turn off")
         # tomorrow: the memory check and the words come first
         pg.evaluate("d => { const P = JSON.parse(localStorage.getItem('fq:progress')); P.mem.ps.d = d; for (const w in P.voc) P.voc[w].d = d; P.daily.plan = {}; P.u = Date.now() + 1; localStorage.setItem('fq:progress', JSON.stringify(P)) }", today)
         pg.reload()
@@ -682,6 +698,10 @@ def main():
         P = get()
         check(has("החימום הושלם") and P["mem"]["ps"]["b"] == 1 and P["mem"]["ps"]["d"] == today + 3, "the memory check did not move on: " + str(P["mem"]["ps"]))
         check(sum(1 for x in P["voc"].values() if x["b"] == 1) == 5, "the words did not move on: " + str(P["voc"]))
+        go("progress")
+        gram.click()
+        pg.wait_for_timeout(150)
+        check(gram.get_attribute("aria-pressed") == "true", "the focus on grammar does not turn on again")
         go("practice")
         check(pg.locator(".cta").count() == 1, "practice: not exactly one main button")
         pg.click("[data-act=talk]")

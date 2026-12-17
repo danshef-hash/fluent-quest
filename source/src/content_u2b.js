@@ -122,7 +122,20 @@ window.UNITS.push({
       {e:"My son is learning to ride a bike.", h:"הבן שלי לומד לרכוב על אופניים.", c:"home"},
       {e:"Are you still working there?", h:"אתה עדיין עובד שם?", c:"work"},
       {e:"I'm just looking, thanks.", h:"אני רק מסתכל, תודה.", c:"fun", n:"ככה עונים למוכר ששואל אם אפשר לעזור: ״אני רק מסתכל, תודה״."},
-      {e:"The baby is crying.", h:"התינוק בוכה.", c:"home"}
+      {e:"The baby is crying.", h:"התינוק בוכה.", c:"home"},
+      /* richer words, the same grammar */
+      {e:"We're developing a new product.", h:"אנחנו מפתחים מוצר חדש.", c:"work", r:1},
+      {e:"Prices are rising again.", h:"המחירים שוב עולים.", c:"daily", r:1},
+      {e:"She's recovering from surgery.", h:"היא מחלימה מניתוח.", c:"feel", r:1},
+      {e:"The company is hiring engineers.", h:"החברה מגייסת מהנדסים.", c:"work", r:1},
+      {e:"I'm considering a career change.", h:"אני שוקל שינוי קריירה.", c:"work", r:1},
+      {e:"They're renovating the kitchen this month.", h:"הם משפצים את המטבח החודש.", c:"home", r:1},
+      {e:"The situation is improving slowly.", h:"המצב משתפר לאט.", c:"work", r:1},
+      {e:"He's struggling with the new system.", h:"הוא מתקשה עם המערכת החדשה.", c:"tech", r:1},
+      {e:"Are you suggesting a different approach?", h:"אתה מציע גישה אחרת?", c:"work", r:1},
+      {e:"The children are adapting to the new school.", h:"הילדים מסתגלים לבית הספר החדש.", c:"learn", r:1},
+      {e:"We aren't making any progress.", h:"אנחנו לא מתקדמים בכלל.", c:"work", r:1},
+      {e:"The system is processing your request.", h:"המערכת מעבדת את הבקשה שלך.", c:"tech", r:1}
     ]
   },
   {
@@ -226,7 +239,20 @@ window.UNITS.push({
       {e:"I'm not feeling well, so I'm staying home today.", h:"אני לא מרגיש טוב, אז אני נשאר בבית היום.", c:"feel"},
       {e:"She speaks three languages.", h:"היא מדברת שלוש שפות.", c:"learn", n:"זו יכולת קבועה, גם כשהיא שותקת. She's speaking אומר שהיא מדברת ברגע זה."},
       {e:"She's speaking English with the new client.", h:"היא מדברת אנגלית עם הלקוח החדש (עכשיו).", c:"work"},
-      {e:"Do you see that man over there?", h:"אתה רואה את האיש ההוא שם?", c:"friends", n:"see הוא מה שהעיניים קולטות, בלי מאמץ, ולכן הוא מצב ובא בלי ing. גם כשזה קורה עכשיו."}
+      {e:"Do you see that man over there?", h:"אתה רואה את האיש ההוא שם?", c:"friends", n:"see הוא מה שהעיניים קולטות, בלי מאמץ, ולכן הוא מצב ובא בלי ing. גם כשזה קורה עכשיו."},
+      /* richer words, the same grammar */
+      {e:"I usually work remotely, but this week I'm working at the office.", h:"אני בדרך כלל עובד מרחוק, אבל השבוע אני עובד במשרד.", c:"work", r:1},
+      {e:"She rarely complains, but today she's complaining about everything.", h:"היא מתלוננת לעיתים רחוקות, אבל היום היא מתלוננת על הכול.", c:"feel", r:1},
+      {e:"The company sells software, and now it's developing an app.", h:"החברה מוכרת תוכנות, ועכשיו היא מפתחת אפליקציה.", c:"tech", r:1},
+      {e:"I believe he's telling the truth.", h:"אני מאמין שהוא אומר את האמת.", c:"friends", r:1, n:"believe מתאר מצב ולא פעולה, ולכן הווה פשוט. telling היא פעולה באמצע."},
+      {e:"He teaches history, but this year he's teaching math.", h:"הוא מלמד היסטוריה, אבל השנה הוא מלמד מתמטיקה.", c:"learn", r:1},
+      {e:"We're staying with friends until the renovation ends.", h:"אנחנו גרים אצל חברים עד שהשיפוץ מסתיים.", c:"home", r:1},
+      {e:"She seems calm, but she's hiding something.", h:"היא נראית רגועה, אבל היא מסתירה משהו.", c:"feel", r:1, n:"seem הוא מצב, ולכן בלי ing. hiding קורה עכשיו."},
+      {e:"The committee meets once a month.", h:"הוועדה נפגשת פעם בחודש.", c:"work", r:1},
+      {e:"I understand your concern.", h:"אני מבין את הדאגה שלך.", c:"work", r:1},
+      {e:"They're testing a new treatment this year.", h:"השנה הם בודקים טיפול חדש.", c:"learn", r:1},
+      {e:"The restaurant gets crowded on weekends.", h:"המסעדה מתמלאת בסופי שבוע.", c:"food", r:1},
+      {e:"Are you waiting for a signature?", h:"אתה מחכה לחתימה?", c:"work", r:1}
     ]
   }
   ],

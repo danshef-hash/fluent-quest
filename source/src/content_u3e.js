@@ -1,6 +1,6 @@
 /* World 3, unit 5: asking others. want / ask / tell / need + object + to; let / make / help + object + base verb. */
 window.UNITS.push({
-  id: "u3e", world: 3, order: 5,
+  id: "u3e", world: 3, order: 7,
   chapter: "עולם 3 · יום ראשון בעבודה",
   title: "לבקש מאחרים",
   story: "ליאור, קולגה מהצוות, יוצא מחר לחופשה ומעביר אליך את הלקוח שלו. צריך להבין מה הוא רוצה שתעשה, מה הבוסית ביקשה, ומה מותר ואסור. בסוף היחידה תגיד מה אתה רוצה שאחרים יעשו, ותמסור בקשות, בלי that ובלי to מיותר.",

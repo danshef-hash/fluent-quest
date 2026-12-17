@@ -690,5 +690,245 @@ clos:[
   {b:"3.0", m:"3.1 3.2", x:[
    ["My challenge to you is try it tomorrow.","My challenge to you is to try it tomorrow.","אחרי is הפעולה צריכה to, כי היא ממלאת מקום של דבר: ״האתגר הוא לנסות״. אם עוצרים בנקודתיים, באה הוראה רגילה בלי to: My challenge is simple: try it."]]},
   {b:"4.0", m:"4.1 4.2 5.1", x:[
-   ["Thank you for listen.","Thank you for listening.","אחרי for, about, without ועוד מילים קטנות כאלה, הפועל תמיד מקבל ing: for listening, about moving, without asking. גם to של look forward to שייכת לקבוצה הזאת."]]}]
+   ["Thank you for listen.","Thank you for listening.","אחרי for, about, without ועוד מילים קטנות כאלה, הפועל תמיד מקבל ing: for listening, about moving, without asking. גם to של look forward to שייכת לקבוצה הזאת."]]}],
+obj:[
+  {b:"0.0 0.1", m:"1* 6*", x:[
+   ["Him knows me.","He knows me.","him נראה כמו ״הוא״ עם סיומת, אבל הוא לא יכול לפתוח משפט. כדי לבדוק, שאל מי עושה את הפעולה. הוא עושה? he. עושים לו? him."]]},
+  {b:"2.0", m:"2.1 2.2 5.0", x:[
+   ["He explains me the problem.","He explains the problem to me.","tell ו־send מקבלים את האדם מיד: He tells me, he sends me. explain לא יכול. אחריו בא קודם הדבר שמסבירים, ורק אחר כך to והאדם."]]},
+  {b:"3.0", m:"3.1", x:[
+   ["I love this song. I know him by heart.","I love this song. I know it by heart.","בעברית לכל דבר יש מין, ולכן שיר הוא ״אותו״ ומכונית היא ״אותה״. באנגלית he, she, him ו־her שמורות לאנשים, ולפעמים לחיית מחמד. כל השאר הוא it."]]},
+  {b:"4.0", m:"4.1 5.1", x:[
+   ["Between you and I, it's a mistake.","Between you and me, it's a mistake.","between היא מילה קטנה, כמו with ו־for, ואחריה באה הצורה של ״אותי״. Dan and I נכון רק לפני הפועל. אנשים שהתרגלו לתקן את עצמם ל־I אומרים אותו גם במקום הלא נכון."]]}],
+own:[
+  {b:"0.0", m:"1.0 5.0 6*", x:[
+   ["This is a my friend.","This is my friend.","לפני דבר יש מקום למילה קטנה אחת: a, the או my. מי שרוצה לומר ״אחד החברים שלי״ מעביר את ״שלי״ לסוף: This is a friend of mine."]]},
+  {b:"0.1", m:"1.1 1.2 4.0 5.1", x:[
+   ["Your idea is better than my.","Your idea is better than mine.","אחרי than אפשר לעצור, כי כבר ברור שמדובר ברעיון. אבל my לא יכולה לעמוד בסוף. כשהדבר לא נאמר שוב, mine באה במקום שתי המילים my idea."]]},
+  {b:"2.0", m:"2.1", x:[
+   ["Dana loves his husband.","Dana loves her husband.","״בעלה״ הוא גבר, ולכן קל לומר his. אבל השאלה היא למי יש בעל, לא מי הוא הבעל. לדנה, ולכן her. Dana loves his husband פירושו שהיא אוהבת את בעלה של מישהו אחר."]]},
+  {b:"3.0", m:"3.1 3.2", x:[
+   ["It's Dana's phone.","זה הטלפון של דנה.","Dana's at work.","דנה בעבודה.","הסימן ’s עושה שתי עבודות. כשאחריו בא דבר, הוא ״של״. כשאחריו בא תיאור או מקום, הוא קיצור של is. מבחן: אם אפשר לומר Dana is, זה קיצור."]]}],
+ths:[
+  {b:"0.0 0.1", m:"1* 6*", x:[
+   ["I like this shoes.","I like these shoes.","ה־s של shoes כבר אומרת ״כמה״, וגם ההצבעה צריכה לומר אותו דבר. באנגלית התיאור לא משתנה ברבים (big shoes), אבל this ו־that הן היוצאות מן הכלל: הן כן משתנות."]]},
+  {b:"2.0", m:"2.1", x:[
+   ["These people is nice.","These people are nice.","this ו־is הולכים יחד, these ו־are הולכים יחד. כשמתקנים רק חצי אחד, נשארת טעות. כדי לבדוק, החלף ב־they: They are nice."]]},
+  {b:"3.1", m:"3.0", x:[
+   ["This is true, you're right!","That's true, you're right!","השני כבר אמר את זה, ולכן מצביעים אחורה, עם that. this מצביעה קדימה, על מה שאני עומד לומר או להראות: Listen to this."]]},
+  {b:"4.0", m:"5*", x:[
+   ["These are my parents.","אלה ההורים שלי. (מציגים אותם)","They're my parents.","הם ההורים שלי. (עונים מי הם)","these מצביעה על אנשים שהשומע עוד לא מכיר, למשל בתמונה. אחרי שכבר הצביעו עליהם או שאלו עליהם, ממשיכים עם they."]]}],
+plc:[
+  {b:"0.0", m:"0.1 1* 5.0", x:[
+   ["She lives at Haifa.","She lives in Haifa.","at מקטינה כל מקום לנקודה על מפה. לכן היא מתאימה לכתובת: at 12 Herzl Street. בעיר גרים, מסתובבים ומקיפים אותנו רחובות, ולכן in."]]},
+  {b:"2.1", m:"2.0 2.2 6.0", x:[
+   ["The office is in the fifth floor.","The office is on the fifth floor.","בעברית קומה היא ״בתוך״ בניין, ולכן in נשמע הגיוני. באנגלית floor היא גם ״רצפה״, והמשרד עומד עליה. הבניין עצמו כן in: in this building, on the fifth floor."]]},
+  {b:"3.2", m:"3.0 3.1 6.1", x:[
+   ["I'm at the home.","I'm at home.","the הייתה הופכת את הבית לבניין מסוים, למשל מוסד. בלי the המילה אומרת ״אצלי, במקום שלי״. כך גם at work: העבודה שלי, ולא מקום עבודה כלשהו."]]},
+  {b:"4.0 4.1", m:"5.1", x:[
+   ["He's at work.","הוא בעבודה.","He goes to work.","הוא הולך לעבודה.","הפועל עוזר לבחור. אחרי be, live ו־wait נמצאים במקום: at, in, on. אחרי go, walk ו־drive זזים: to. arrive מפתיע: אף על פי שמגיעים, אומרים arrive at."]]}],
+tim:[
+  {b:"0.0", m:"0.1 1* 5.0 6.1", x:[
+   ["I'm free in Monday.","I'm free on Monday.","in שמורה למה שמכיל ימים: שבוע, חודש, שנה. יום הוא כבר משבצת אחת בלוח השנה, ודבר שרשום על משבצת הוא on."]]},
+  {b:"2.0", m:"2.1", x:[
+   ["I work in the night.","I work at night.","morning ו־evening מתחלקים לפעולות, ולכן הם תקופה: in the. הלילה נתפס כנקודה אחת, הזמן שבו ישנים. in the night אומרים רק על משהו שקרה באמצע הלילה, כמו רעש שהעיר אותך."]]},
+  {b:"3.0", m:"3.1 5.1", x:[
+   ["See you in next Monday.","See you next Monday.","on Monday נכון, ו־next Monday נכון, אבל לא שתי המילים ביחד. next כבר עושה את העבודה של on. אותו דבר עם every: every Monday, ולא on every Monday."]]},
+  {b:"4.0", m:"4.1 6.0", x:[
+   ["The shop is open until ten.","החנות פתוחה עד עשר.","The order arrives by ten.","ההזמנה מגיעה עד עשר.","הפועל מגלה איזו ״עד״ צריך. be open, stay, wait ו־work נמשכים, ולכן until. arrive, finish, send ו־pay קורים ברגע אחד, ולכן by."]]}],
+vto:[
+  {b:"0.0", m:"0.1 2* 5*", x:[
+   ["I want that I go home.","I want to go home.","בעברית אפשר ״אני רוצה שאלך״. באנגלית that לא בא אחרי want. אותו אדם רוצה והולך? to go. אדם אחר הולך? הוא נכנס באמצע: I want you to go."]]},
+  {b:"1.1", m:"1.0 6*", x:[
+   ["He wants to goes.","He wants to go.","s אומרת שהפועל מחובר ל־he. רק wants מחובר אליו. go מחובר ל־to, ו־to עוצרת כל שינוי: בלי s, בלי ed ובלי ing."]]},
+  {b:"3.0", m:"3.1", x:[
+   ["I don't want to go.","אני לא רוצה ללכת.","I want not to go.","אני רוצה לא ללכת. (נשמע מוזר)","אחרי want שוללים בדרך כלל את הרצון, עם don't. not to בא יותר אחרי decide, promise, prefer ו־try, כשה״לא״ שייך לפעולה עצמה: I promise not to tell."]]},
+  {b:"4.1", m:"4.0", x:[
+   ["I went out for to buy bread.","I went out to buy bread.","״כדי״ ו״בשביל״ מושכים את for. אבל for אוהבת דברים (for bread), ו־to אוהבת פעולות (to buy). בוחרים אחת מהן לפי המילה הבאה."]]}],
+ving:[
+  {b:"0.0 0.1", m:"1* 5.0 6.0", x:[
+   ["I want to cook.","אני רוצה לבשל.","I enjoy cooking.","אני נהנה לבשל.","בעברית ״לבשל״ זהה. want מסתכל קדימה, על בישול שעוד לא היה, ולכן to. enjoy מדבר על בישול שאתה מכיר, ולכן ing. הפועל הראשון הוא שבוחר."]]},
+  {b:"3.0", m:"3.1 5.1", x:[
+   ["After to eat, we went for a walk.","After eating, we went for a walk.","after ו־before הן מילים קטנות, ו־to היא מילה קטנה בעצמה. שתיהן לא באות זו אחר זו לפני פועל. אפשר גם משפט שלם: After we ate, we went for a walk."]]},
+  {b:"2.0", m:"2.1", x:[
+   ["She suggested to take the train.","She suggested taking the train.","״הציעה לנסוע״ נראה כמו ״הציעה לעזור״, אבל אלה שני פעלים. offer הוא להציע משהו שאני אעשה, והוא בא עם to: She offered to drive. suggest הוא להציע רעיון, והוא בא עם ing."]]},
+  {b:"4.1", m:"4.0 6.1", x:[
+   ["I tried to open it.","ניסיתי לפתוח את זה. (וזה היה קשה)","I tried opening it.","ניסיתי לפתוח את זה. (כניסיון, אולי זה יעזור)","גם try משתנה. עם to מתאמצים להצליח. עם ing בודקים רעיון: Try restarting the computer (נסה להפעיל מחדש, אולי זה יפתור)."]]}],
+psc:[
+  {b:"0.0", m:"0.1 1* 5*", x:[
+   ["I was work all day.","I was working all day.","was צריכה אחריה תיאור (I was tired) או פועל עם ing. work כמו במילון לא יכול לבוא אחריה. או I worked, בלי was, או I was working, עם שני החלקים."]]},
+  {b:"2.0 2.1", m:"6.1", x:[
+   ["You was talking too fast.","You were talking too fast.","you נחשבת תמיד לרבים, גם כשמולך עומד אדם אחד: you are, you were. was שמורה ל־I ולמי שאפשר להחליף ב־he, she או it."]]},
+  {b:"3.0 3.1", m:"", x:[
+   ["Did you sleeping?","Were you sleeping?","did ו־ing אף פעם לא נפגשים. did מבקש פועל כמו במילון: Did you sleep well? (ישנת טוב?) ing מבקש צורה של be: Were you sleeping? (היית באמצע שינה?)"],
+   ["I wasn't listening.","לא הקשבתי. (ברגע ההוא)","I didn't listen.","לא הקשבתי. (סירבתי, או לא שמעתי בקולו)","הראשון הוא תירוץ: הייתי עסוק במשהו אחר. השני נשמע כמו החלטה, למשל לא להקשיב לעצה של מישהו."]]},
+  {b:"4.0", m:"4.1 4.2 6.0", x:[
+   ["I was breaking my phone yesterday.","I broke my phone yesterday.","פעולה של רגע, כמו break, find או lose, אין לה ״אמצע״. ing היה מצייר אותך שובר את הטלפון לאט, במשך שעה. לכן עבר פשוט."]]}],
+whn:[
+  {b:"0.0 0.1", m:"1* 5.0 6.0", x:[
+   ["I was watching TV when I was hearing a noise.","I was watching TV when I heard a noise.","לשמוע רעש הוא אירוע של רגע, והוא זה שחותך. אם נותנים ing לשני הפעלים, אין אירוע, והשומע לא יודע מה קטע את מה."]]},
+  {b:"2.0", m:"2.1", x:[
+   ["While the phone rang, I was cooking.","When the phone rang, I was cooking.","while פותחת קטע זמן, וצלצול הוא נקודה. מבחן: נסה ״בזמן ש…״ בעברית. ״בזמן שהטלפון צלצל בישלתי״ נשמע כאילו בישלת רק כל עוד הוא צלצל."]]},
+  {b:"3.0", m:"3.1 5.1 6.1", x:[
+   ["I slept during two hours.","I slept for two hours.","״במשך״ ו״במהלך״ קרובות בעברית. during עונה על ״מתי?״: during the flight. for עונה על ״כמה זמן?״: for two hours. אחרי during לא בא מספר."]]},
+  {b:"4.0", m:"4.1", x:[
+   ["When she walked in, we laughed.","כשהיא נכנסה, צחקנו. (בגללה, או מיד אחריה)","When she walked in, we were laughing.","כשהיא נכנסה, צחקנו. (כבר לפני כן)","בעברית המשפט אותו דבר, ורק הסוגריים מבדילים. באנגלית הצורה של הפועל מספרת מי בא קודם, ולפעמים גם חוסכת אי הבנה."]]}],
+adv:[
+  {b:"0.0", m:"0.1 1.0 1.1 6.1", x:[
+   ["He's a slowly driver.","He's a slow driver.","גם ההפך הוא טעות. לפני אדם או דבר בא תיאור רגיל, בלי ly. שאל על מה המילה מדברת. על הנהג? slow. על הנהיגה? slowly."]]},
+  {b:"2.0", m:"1.2 2.1 6.0", x:[
+   ["She sings very good.","She sings very well.","very לא משנה את הכלל: היא רק מחזקת את מה שבא אחריה. השירה היא פעולה, ולכן well. He's good at singing נכון, כי שם good מתארת אותו."]]},
+  {b:"3.0", m:"3.1 5*", x:[
+   ["She closed quietly the door.","She closed the door quietly.","בעברית ״סגרה בשקט את הדלת״ נשמע טבעי. באנגלית הפועל והדבר צמודים, והמילה של ״איך״ מחכה שהם יסיימו. זה אותו כלל כמו I drink coffee every morning."]]},
+  {b:"4.0", m:"4.1", x:[
+   ["She looked angry.","היא נראתה כועסת.","She looked angrily at me.","היא הסתכלה עליי בכעס.","look הוא שני פעלים. ״להיראות״ מתאר את האדם, ולכן angry. ״להסתכל״ הוא פעולה של העיניים, ולכן angrily. ה־at אחריו מגלה שזו פעולה."]]}],
+sos:[
+  {b:"0.0", m:"1* 5.0", x:[
+   ["It's a so nice day.","It's such a nice day.","so לא יכולה להיכנס בין a לבין התיאור. ברגע שיש a ודבר, such באה לפני שתיהן. אפשר גם לעקוף: The day is so nice."]]},
+  {b:"2.0 2.1", m:"", x:[
+   ["I have so many work.","I have so much work.","work נשמע כמו ״עבודות״, אבל באנגלית לא סופרים אותו, ולכן אין works ואין many. רוצים לספור? so many tasks, so many projects."],
+   ["I love you so.","I love you so much.","so לבדה מחכה לתיאור. אחרי פועל היא צריכה את much: love you so much, thank you so much, helped me so much."]]},
+  {b:"3.0", m:"3.1 3.2 5.1 6*", x:[
+   ["It's too much expensive.","It's too expensive.","too much באה לפני דבר (too much money) או אחרי פועל (You talk too much). לפני תיאור much מיותרת. אם רוצים לחזק: It's far too expensive."]]},
+  {b:"4.0", m:"", x:[
+   ["I was very tired that I fell asleep.","I was so tired that I fell asleep.","very לא יכולה לפתוח תוצאה. רק so ו־such מבטיחות המשך של ״ש…״. אפשר גם להפריד: I was very tired, so I fell asleep. שם so היא ״ולכן״."],
+   ["It was so heavy that I couldn't lift it.","זה היה כל כך כבד שלא הצלחתי להרים את זה.","It was too heavy to lift.","זה היה כבד מכדי להרים.","אותו סיפור בשתי דרכים. אחרי so … that בא משפט שלם, עם מי. אחרי too … to בא פועל בלבד, וה״לא״ כבר כלול בפנים."]]}],
+tag:[
+  {b:"0.0", m:"0.1 1* 6*", x:[
+   ["It's cold, is it?","It's cold, isn't it?","הזנב מאזן את המשפט: צד אחד ״כן״ וצד אחד ״לא״. כששניהם חיוביים, זה נשמע כמו פקפוק: ״אה, אז קר לך?״. כדי לבקש הסכמה הופכים את הצד השני."]]},
+  {b:"2.1", m:"2.0 5*", x:[
+   ["She's worked here for years, isn't she?","She's worked here for years, hasn't she?","האות s עם הגרש היא פעם is ופעם has, והזנב מגלה אם הבנת. אחריה הצורה השלישית, worked, ולכן זו has: hasn't she."]]},
+  {b:"3.0", m:"3.1", x:[
+   ["Everyone is here, isn't he?","Everyone is here, aren't they?","everyone ו־somebody מקבלות פועל של אחד, אבל בזנב אומרים they. כך לא צריך לבחור בין he ל־she: Somebody called, didn't they?"]]},
+  {b:"4.0", m:"", x:[
+   ["You can't swim, can you? – Yes, I can't.","You can't swim, can you? – No, I can't.","Yes ו־No חייבות להתאים להמשך: Yes, I can או No, I can't. אין שילוב של Yes עם not. אם אתה לא בטוח, דלג על Yes ו־No ואמור רק I can't."],
+   ["Let's go, shall we?","בוא נלך, טוב?","You'll wait for me, won't you?","תחכה לי, נכון?","let's מציע ולא קובע עובדה, ולכן הזנב שלו קבוע, והתשובה היא Yes, let's. אחרי will הזנב רגיל, והתשובה היא Of course I will."]]}],
+sod:[
+  {b:"0.0 0.1", m:"1.0 1.1 5* 6.1", x:[
+   ["Also me.","Me too.","also חיה בתוך משפט, לפני הפועל: I also like it. לבדה, בתשובה קצרה, היא לא עומדת. במקומה יש שתי תשובות מוכנות: Me too או So do I."]]},
+  {b:"1.2 2.0", m:"", x:[
+   ["I'm hungry, and so am he.","I'm hungry, and so is he.","חוזרים על הסוג של המילה הקטנה, ולא על הצורה המדויקת. be נשארת be, אבל היא מתאימה את עצמה לאדם החדש: am, is, are."],
+   ["She has a dog, and so have I.","She has a dog, and so do I.","כאן has היא הפועל הראשי, ״יש לי״, ולא מילה קטנה של זמן. לכן חוזרים עם do. רק כשאחרי have יש עוד פועל, כמו I've finished, אומרים So have I."]]},
+  {b:"3.0", m:"3.1 6.0", x:[
+   ["I don't know too.","I don't know either.","too ו־either הן אותו ״גם״, בשני צדדים: too סוגרת משפט חיובי, ו־either סוגרת משפט שלילי. ה־not שבאמצע היא הסימן לבחור either."]]},
+  {b:"4.0", m:"", x:[
+   ["My wife doesn't drive, and neither doesn't her mother.","My wife doesn't drive, and neither does her mother.","neither סופגת את ה״לא״. בעברית אומרים ״וגם אימא שלה לא״, עם שלילה בשני הצדדים. באנגלית הצד השני נשאר חיובי: does."],
+   ["I like it too.","גם אני אוהב את זה.","So do I.","גם אני.","too מאפשרת לומר את המשפט המלא, והיא טובה כשרוצים להוסיף: I like it too, but it's expensive. So do I היא תגובה קצרה שעומדת לבדה."]]}],
+mby:[
+  {b:"0.0", m:"0.1 1*", x:[
+   ["He might knows her.","He might know her.","s מחברת פועל ל־he, אבל might כבר תפסה את המקום הזה. אחרי מילה קטנה כזאת הפועל לא מרגיש מי לפניו: I might know, he might know."]]},
+  {b:"2.0", m:"2.1 5*", x:[
+   ["Maybe he might be sick.","He might be sick.","שתי מילים של ״אולי״ במשפט אחד זה כפול. דוברי אנגלית אומרים את זה לפעמים בדיבור, אבל אחת מספיקה. בוחרים דרך אחת, ומוותרים על השנייה."]]},
+  {b:"3.0", m:"3.1", x:[
+   ["You may not be right.","אולי אתה לא צודק.","You may not smoke here.","אסור לך לעשן כאן.","may not היא גם ״אולי לא״ וגם ״אסור״ רשמי, למשל בשלט. כשיש חשש לבלבול, אומרים might not: היא תמיד ״אולי לא״."]]},
+  {b:"4.0", m:"6*", x:[
+   ["I'll probably come.","כנראה שאבוא.","I might come.","אולי אבוא.","probably קרובה לכן, ו־might באמצע. גם המקום שונה: probably באה בין will לפועל, ו־might מחליפה את will לגמרי. will might לא קיים."]]}],
+bet:[
+  {b:"0.0", m:"1* 5.0 6*", x:[
+   ["He's sure at work.","He must be at work.","״הוא בטח בעבודה״ לא עובר ל־sure, כי He's sure פירושו ״הוא בטוח״, כלומר הביטחון שלו. הביטחון שלך יושב ב־must."]]},
+  {b:"0.1", m:"5.1", x:[
+   ["You mustn't be hungry, you just ate!","You can't be hungry, you just ate!","לכל משמעות של must יש הפך משלה. ההפך של חובה הוא mustn't או don't have to. ההפך של מסקנה הוא can't. קודם שואלים: כלל או מסקנה?"]]},
+  {b:"2.0", m:"4.0", x:[
+   ["You must see this movie!","אתה חייב לראות את הסרט הזה!","You must be a big fan.","אתה בטח מעריץ גדול.","לראות סרט אפשר לבחור, ולכן זו המלצה חזקה. להיות מעריץ זה מצב, ולכן זו מסקנה. רוב המסקנות באות עם be, know, have ו־love."]]},
+  {b:"3.0 3.1", m:"", x:[
+   ["He must work now.","He must be working now.","בלי be ו־ing המשפט נשמע כמו פקודה: הוא חייב לעבוד עכשיו. ing היא זו שאומרת ״באמצע״, ולכן היא הופכת את must למסקנה."],
+   ["There must to be a way.","There must be a way.","have to ו־need to רגילות ל־to, ולכן היא מתגנבת גם לכאן. must, can, might ו־should הן משפחה אחת: אחרי כולן הפועל בא מיד."]]}],
+hdd:[
+  {b:"0.0", m:"0.1 1* 5.0 6*", x:[
+   ["She had a forgotten her phone.","She had forgotten her phone.","had לפני דבר היא ״היה לה״: She had a phone. had לפני צורה שלישית מסמנת ״עוד קודם״. לפני פועל אין a."]]},
+  {b:"2.0", m:"2.1", x:[
+   ["Until we arrived, everyone had left.","By the time we arrived, everyone had left.","״עד ש…״ הוא שני דברים. until ממשיכה עד הרגע: We waited until they came. by the time אומרת שברגע ההוא זה כבר נגמר, ולכן היא אוהבת את had."]]},
+  {b:"3.0", m:"3.1 5.1", x:[
+   ["I had a shower, had eaten and went out.","I had a shower, ate and went out.","כל הפעולות עומדות בתור, לפי הסדר. had eaten באמצע התור מקפיצה את השומע אחורה בלי סיבה. ה־had הראשונה כאן היא פועל רגיל: had a shower."]]},
+  {b:"4.0", m:"", x:[
+   ["I have lived there before I moved here.","I had lived there before I moved here.","have מחייבת קשר לעכשיו, אבל את המקום ההוא כבר עזבת. ברגע שיש במשפט עוד נקודה בעבר, moved, עוברים מ־have ל־had."],
+   ["I've finished, so I can go.","סיימתי, אז אני יכול ללכת.","I had finished, so I could go.","סיימתי, אז יכולתי ללכת.","אותו סיפור, עכשיו ואז. כל המילים הקטנות זזות צעד אחד אחורה יחד: have הופכת ל־had, ו־can ל־could. כך זה יעבוד גם כשתמסור מה מישהו אמר."]]}],
+hbn:[
+  {b:"0.0", m:"0.1 1* 5.1", x:[
+   ["We waited already an hour when they came.","We had been waiting for an hour when they came.","״כבר שעה״ לא מתורגם ל־already. את ה״כבר״ אומרות had been, ואת המשך אומרת for. already מתאימה כשמשהו הושלם: They had already left."]]},
+  {b:"2.0", m:"6*", x:[
+   ["It was raining, so we took umbrellas.","ירד גשם, אז לקחנו מטריות.","It had been raining, so the roads were wet.","ירד גשם קודם, אז הכבישים היו רטובים.","was raining: הגשם יורד באותו רגע. had been raining: הוא כבר פסק, ורק הסימן נשאר. בעברית שני המשפטים מתחילים אותו דבר, והשומע מבין מההמשך."]]},
+  {b:"3.0", m:"3.1 5.0", x:[
+   ["I had been writing the report.","כתבתי את הדוח. (הייתי עסוק בזה)","I had written the report.","כתבתי את הדוח. (הוא מוכן)","כששואלים ״למה לא ענית?״, מתאים הראשון. כששואלים ״הדוח מוכן?״, מתאים השני. העברית זהה, והשאלה שברקע בוחרת."]]},
+  {b:"4.0", m:"", x:[
+   ["She had been having a dog for years.","She had had a dog for years.","״היה לה״ הוא מצב, ולכן בלי ing. שתי had צמודות נראות כמו טעות דפוס, אבל לכל אחת תפקיד: הראשונה ״עוד קודם״, והשנייה ״יש לה״."],
+   ["He had been in the army.","הוא היה בצבא.","He had been serving in the army.","הוא שירת בצבא.","be לבדה היא מצב, ולכן been מסיימת את המשפט. serve היא פעולה שנמשכת, ולכן היא מקבלת ing אחרי been."]]}],
+slf:[
+  {b:"0.0", m:"0.1 1*", x:[
+   ["I bought me a jacket.","I bought myself a jacket.","גם ״לעצמי״ הוא myself. me הייתה מצביעה על מישהו שמקבל ממישהו אחר: She bought me a jacket. כשהקונה והמקבל הם אותו אדם, עוברים ל־myself."]]},
+  {b:"2.0", m:"2.1 5.0 6.1", x:[
+   ["I was all by my own.","I was all on my own.","שני ביטויים, שתי מילים קטנות: by הולכת עם myself, ו־on הולכת עם my own. ערבוב ביניהם הוא הטעות הנפוצה. all לפניהם רק מחזקת: לבד לגמרי."]]},
+  {b:"3.0", m:"5.1 6.0", x:[
+   ["We see us every day.","We see each other every day.","״אנחנו מתראים״, ״הם מתכתבים״, ״הם מתחבקים״: פעלים של שניים, בלי ״אחד את השני״. באנגלית חלק מהם צריכים each other כדי שיהיה ברור מי מול מי."]]},
+  {b:"4.0 4.1", m:"", x:[
+   ["I woke up myself at six.","I woke up at six.","גם wake up, hurry, remember ו־fall asleep באות בלי myself. לפני שמוסיפים, שואלים: אפשר לעשות את הפעולה למישהו אחר? אם לא, myself כנראה מיותרת."],
+   ["I washed and got dressed.","התרחצתי והתלבשתי.","He's only two, but he dresses himself.","הוא רק בן שנתיים, אבל הוא מתלבש לבד.","בשגרה לא אומרים myself. מוסיפים אותה כשמפתיע שהאדם מצליח לבדו: ילד קטן, מי שנפצע, או מי שתמיד עזרו לו."]]}],
+hsd:[
+  {b:"0.0", m:"0.1 5* 6*", x:[
+   ["I took a photo.","צילמתי תמונה.","I had my photo taken.","הצטלמתי. (מישהו צילם אותי)","בראשון המצלמה אצלך. בשני אתה מול המצלמה. ״הצטלמתי״ בעברית היא פועל אחד, ובאנגלית המבנה הזה הוא הדרך הרגילה לומר אותו."]]},
+  {b:"1.1", m:"1.0", x:[
+   ["I had repaired my watch by a friend.","I had my watch repaired by a friend.","המילים נכונות, והסדר הפוך. had repaired צמודות הן ״תיקנתי קודם״, ואז by a friend לא מסתדר. כשהדבר נכנס באמצע, ברור שאחר עשה, ו־by אומרת מי."]]},
+  {b:"2.0", m:"2.1 3*", x:[
+   ["Have you your hair cut?","Did you have your hair cut?","have כאן היא פועל רגיל, כמו buy, ולכן השאלה עם did. have שקופצת לבד להתחלה שייכת למבנה אחר: Have you cut your hair? שואלת אם אתה עשית את זה."]]},
+  {b:"4.0", m:"", x:[
+   ["They stole me the phone.","I had my phone stolen.","״גנבו לי״ לא עובר ל־stole me. me אחרי steal לא עובדת כך. יש שתי דרכים: I had my phone stolen, או My phone was stolen."],
+   ["I had my hair cut.","הסתפרתי. (ביקשתי)","I had my bag stolen.","גנבו לי את התיק. (לא ביקשתי)","המבנה אחד, והמשמעות מגיעה מההיגיון. שירות טוב, כמו תספורת, מזמינים. גנבה או ביטול קורים לך. השומע אף פעם לא מתבלבל."]]}],
+fcn:[
+  {b:"0.0", m:"0.1 1* 5*", x:[
+   ["I'm flying tomorrow.","אני טס מחר.","I'll be flying at ten tomorrow.","מחר בעשר אהיה באוויר.","הראשון מספר על תוכנית: מחר יש טיסה. השני מצלם רגע אחד בתוכה. אם שואלים ״אפשר להתקשר בעשר?״, רק השני עונה על השאלה."]]},
+  {b:"2.0", m:"6*", x:[
+   ["I'll see Dana tomorrow.","אראה את דנה מחר.","I'll be seeing Dana tomorrow.","אני ממילא רואה את דנה מחר.","הראשון יכול להיות החלטה של הרגע, במיוחד בשבילך. השני אומר שהפגישה כבר קבועה, ולכן קל לבקש: Can you give her this?"]]},
+  {b:"3.0", m:"3.1", x:[
+   ["Do you will be staying for dinner?","Will you be staying for dinner?","will יודעת לפתוח שאלה לבד, כמו can ו־is. כשמוסיפים לה do, יש שתי מילים קטנות לאותה עבודה. קודם will, אחר כך מי, ואז be staying."]]},
+  {b:"4.0", m:"", x:[
+   ["I'll be knowing the results tomorrow.","I'll know the results tomorrow.","אפשר לדעת, אבל אי אפשר להיות באמצע לדעת. אותה קבוצה של פעלים בלי ing מלווה אותך מ־I know, דרך I knew, ועד I'll know."],
+   ["I'll call you tonight.","אתקשר אליך הערב.","I'll be calling all the parents tonight.","הערב אתקשר לכל ההורים.","הבטחה קצרה לאדם אחד היא will. פעולה ארוכה שתמלא את הערב היא will be calling, והיא גם רומזת: הערב אני עסוק."]]}],
+fpf:[
+  {b:"0.0", m:"0.1 1* 6*", x:[
+   ["I'll have finish the report.","I'll have finished the report.","will אוהבת פועל נקי, ו־have היא הפועל הנקי הזה. אבל have עצמה מביאה אחריה צורה שלישית, כמו תמיד: have finished, have gone, have eaten."]]},
+  {b:"2.0", m:"5.0", x:[
+   ["I'll have finished until noon.","I'll have finished by noon.","until מותחת את הפעולה עד השעה, ו־finish לא נמתחת: מסיימים ברגע אחד. מבחן: אם אפשר לומר בעברית ״לכל המאוחר״, זו by."]]},
+  {b:"2.1", m:"5.1", x:[
+   ["When you will come, I'll have left.","When you come, I'll have left.","will מופיעה פעם אחת בכל משפט כזה, בצד של התוצאה. אחרי when, before, after ו־by the time האנגלית מסתפקת בהווה, וכולם מבינים שזה עתיד."]]},
+  {b:"4.0", m:"3*", x:[
+   ["He'll have gone home.","הוא בטח כבר הלך הביתה.","He must have gone home.","הוא בטח כבר הלך הביתה.","שתיהן ניחוש. will have נשענת על הרגלים ועל השעון: בשעה כזאת הוא תמיד בבית. must have נשענת על סימן שרואים: התיק שלו לא כאן."]]}],
+nrl:[
+  {b:"0.0", m:"0.1 1.0 6*", x:[
+   ["My mother who lives alone is eighty.","My mother, who lives alone, is eighty.","בלי פסיקים זה נשמע כאילו יש לך כמה אימהות, ואתה מבהיר איזו. לכל מי שיש רק אחד ממנו, אימא, בוס, עיר הולדת, הפרט בא בין פסיקים."]]},
+  {b:"2.0 2.1", m:"5.0", x:[
+   ["My car, I bought last year, is blue.","My car, which I bought last year, is blue.","בלי הפסיקים מותר להשמיט: the car I bought. עם פסיקים which היא הציר שמחזיק את הפרט. בלעדיה נשארים שני משפטים שנתקעו זה בזה."]]},
+  {b:"3.0", m:"1.1 3.1 5.1", x:[
+   ["She smiled, and it made me happy.","היא חייכה, וזה שימח אותי.","She smiled, which made me happy.","היא חייכה, וזה שימח אותי.","שתיהן נכונות. and it מספרת שני דברים ברצף. which הופכת את השני לתגובה על הראשון, ולכן היא מתאימה כשרוצים לשתף מה חשבת או הרגשת."]]},
+  {b:"4.0", m:"", x:[
+   ["We stayed in Rome, which we met my cousin.","We stayed in Rome, where we met my cousin.","מסתכלים על מה שבא אחרי המילה. משפט שלם, עם מי ופועל? where. פועל מיד? which: Rome, which is always full of tourists."],
+   ["I have three brothers, all of them are teachers.","I have three brothers, all of whom are teachers.","שני משפטים לא נדבקים עם פסיק בלבד. או נקודה, או of whom לאנשים ו־of which לדברים. זה רשמי, ושימושי בכתיבה."]]}],
+ptc:[
+  {b:"0.0", m:"0.1 1* 5* 6*", x:[
+   ["I walking home, I met Dan.","Walking home, I met Dan.","בפתיחה אין מי. I מופיעה פעם אחת, אחרי הפסיק. אם רוצים לומר I בשני הצדדים, צריך גם מחבר ו־was: While I was walking home."]]},
+  {b:"2.0", m:"2.1", x:[
+   ["Being sick, my boss sent me home.","Since I was sick, my boss sent me home.","לפי הסדר, הראשון אומר שהבוס היה חולה. כשהחולה והשולח הם שני אנשים, חוזרים למחבר רגיל: since, because או when, ואומרים מי."]]},
+  {b:"3.0", m:"", x:[
+   ["Finishing the report, I sent it.","Having finished the report, I sent it.","אי אפשר לשלוח תוך כדי סיום. כשהשנייה יכולה להתחיל רק אחרי שהראשונה הושלמה, Having נותנת את הסדר."],
+   ["After finishing the report, I went home.","אחרי שסיימתי את הדוח, הלכתי הביתה.","Having finished the report, I went home.","אחרי שסיימתי את הדוח, הלכתי הביתה.","שתי הדרכים נכונות. after ועוד ing יומיומית יותר. Having נפוצה בכתיבה, ומרמזת גם על סיבה: סיימתי, ולכן יכולתי ללכת."]]},
+  {b:"4.0", m:"", x:[
+   ["Boring by the movie, we left.","Bored by the movie, we left.","bored הוא מי שמרגיש, כי הסרט שעמם אותו. boring הוא מי ששעמם. זה אותו הבדל כמו בין interested ל־interesting, ועכשיו רואים מאיפה הוא מגיע."],
+   ["Seen from the plane, the city looked tiny.","במבט מהמטוס, העיר נראתה זעירה.","Seeing the city from the plane, I smiled.","כשראיתי את העיר מהמטוס, חייכתי.","את העיר ראו, ולכן Seen. אני ראיתי, ולכן Seeing. מי שאחרי הפסיק קובע איזו צורה תפתח."]]}],
+mix:[
+  {b:"0.1", m:"0.0 4*", x:[
+   ["If I had taken the job, I would have more money.","אילו לקחתי את העבודה, היה לי יותר כסף. (היום)","If I had taken the job, I would have had more money.","אילו לקחתי את העבודה, היה לי יותר כסף. (אז)","have יכולה להיות הפועל עצמו, ״יש לי״. ברגע שהתוצאה עוברת לעבר, צריך שתיים: would have, ואז had."]]},
+  {b:"1.1", m:"1.0 5*", x:[
+   ["If we had left earlier, we would been there now.","If we had left earlier, we would be there now.","אחרי would יש רק שתי אפשרויות: פועל כמו במילון, be, או have והצורה השלישית, have been. been לבדה אחרי would לא קיימת."]]},
+  {b:"2.1", m:"2.0", x:[
+   ["If I had been shy, I would have left.","אילו הייתי ביישן, הייתי עוזב. (באותו ערב)","If I were shy, I would have left.","אילו הייתי ביישן, הייתי עוזב. (באופי)","בשניהם העזיבה לא קרתה. had been מדברת על מצב שהיה אז, לערב אחד. were מדברת על מי שאתה בכלל, גם היום."]]},
+  {b:"3.0", m:"3.1", x:[
+   ["If I were rich now, I had bought it yesterday.","If I were rich now, I would have bought it yesterday.","בעברית שני החצאים נפתחים ב״הייתי״, ולכן קל לשכוח שאחד מהם חייב would. בודקים: בחצי בלי if תמיד יש would, could או might."]]}],
+rth:[
+  {b:"0.0", m:"4.0 5*", x:[
+   ["I'd prefer stay.","I'd rather stay.","prefer ו־rather לא מחליפות אחת את השנייה לבד. prefer היא פועל ודורשת to: I'd prefer to stay. rather היא רק חצי ביטוי, והפועל בא מיד אחריה."]]},
+  {b:"1.2", m:"1.0 1.1", x:[
+   ["I'd rather not to go than to be late.","I'd rather not go than be late.","גם אחרי than הפועל נשאר נקי. כל מה שתלוי ב־rather, לפני than ואחריה, בא כמו במילון."]]},
+  {b:"2.1", m:"2.0 2.2 4.1", x:[
+   ["I want you to wait.","אני רוצה שתחכה.","I'd rather you waited.","הייתי מעדיף שתחכה.","want באה עם האדם ו־to, והיא ישירה. rather באה עם האדם וצורת עבר, והיא משאירה לשני מקום לסרב. לבוס או ללקוח מתאימה השנייה."]]},
+  {b:"3.1", m:"3.0 0.1", x:[
+   ["It's time for us to leave.","הגיע הזמן שנלך.","It's time we left.","הגיע הזמן שנלך.","שתי הדרכים נכונות. for us to leave היא עניינית: הגיעה השעה. we left מוסיפה ״וכבר מאוחר״. אחרי for האדם בא כמו אחרי כל מילה קטנה: us, them, him."]]}]
 };

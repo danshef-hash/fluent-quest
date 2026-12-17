@@ -127,7 +127,20 @@ window.UNITS.push({
       {e:"I'm in the lobby.", h:"אני בלובי.", c:"travel"},
       {e:"You're right.", h:"אתה צודק.", c:"friends", n:"בעברית ״צודק״ הוא פועל. באנגלית right הוא תיאור (״נכון״), ולכן צריך לפניו are."},
       {e:"That's a great idea.", h:"זה רעיון מעולה.", c:"work", n:"That's הוא הקיצור של That is. ככה מגיבים למשהו שמישהו אמר הרגע."},
-      {e:"I'm interested in AI.", h:"אני מתעניין ב־AI.", c:"tech", n:"interested הוא מי שמרגיש עניין (מתעניין). interesting הוא מי או מה שמעורר עניין (מעניין)."}
+      {e:"I'm interested in AI.", h:"אני מתעניין ב־AI.", c:"tech", n:"interested הוא מי שמרגיש עניין (מתעניין). interesting הוא מי או מה שמעורר עניין (מעניין)."},
+      /* richer words, the same grammar */
+      {e:"The project is behind schedule.", h:"הפרויקט מאחר בלוח הזמנים.", c:"work", r:1},
+      {e:"Our biggest challenge is time.", h:"האתגר הכי גדול שלנו הוא זמן.", c:"work", r:1},
+      {e:"I'm responsible for the new system.", h:"אני אחראי על המערכת החדשה.", c:"work", r:1, n:"״אחראי״ הוא תיאור של אדם, ולכן צריך am לפניו."},
+      {e:"The children are curious about everything.", h:"הילדים סקרנים לגבי הכול.", c:"learn", r:1},
+      {e:"Her explanation is clear and simple.", h:"ההסבר שלה ברור ופשוט.", c:"learn", r:1},
+      {e:"The flights are unusually expensive this week.", h:"הטיסות יקרות במיוחד השבוע.", c:"travel", r:1},
+      {e:"We're ready for the presentation.", h:"אנחנו מוכנים למצגת.", c:"work", r:1},
+      {e:"The password is too short.", h:"הסיסמה קצרה מדי.", c:"tech", r:1},
+      {e:"He's a reliable colleague.", h:"הוא עמית שאפשר לסמוך עליו.", c:"work", r:1},
+      {e:"The neighborhood is quiet at night.", h:"השכונה שקטה בלילה.", c:"home", r:1},
+      {e:"I'm a bit nervous about the interview.", h:"אני קצת לחוץ לקראת הריאיון.", c:"feel", r:1},
+      {e:"The instructions are in the attached file.", h:"ההוראות בקובץ המצורף.", c:"tech", r:1}
     ]
   },
   {
@@ -235,7 +248,20 @@ window.UNITS.push({
       {e:"Who's your favorite singer?", h:"מי הזמר האהוב עליך?", c:"fun"},
       {e:"Is the app free?", h:"האפליקציה בחינם?", c:"tech"},
       {e:"My laptop isn't new.", h:"המחשב הנייד שלי לא חדש.", c:"tech"},
-      {e:"I'm not from here.", h:"אני לא מפה.", c:"travel"}
+      {e:"I'm not from here.", h:"אני לא מפה.", c:"travel"},
+      /* richer words, the same grammar */
+      {e:"Is the deadline realistic?", h:"האם המועד האחרון ריאלי?", c:"work", r:1},
+      {e:"The results aren't final yet.", h:"התוצאות עוד לא סופיות.", c:"work", r:1},
+      {e:"Are the participants from different countries?", h:"המשתתפים מארצות שונות?", c:"learn", r:1},
+      {e:"It isn't an urgent problem.", h:"זו לא בעיה דחופה.", c:"work", r:1},
+      {e:"Is the connection secure?", h:"החיבור מאובטח?", c:"tech", r:1},
+      {e:"We aren't satisfied with the service.", h:"אנחנו לא מרוצים מהשירות.", c:"travel", r:1},
+      {e:"Is everyone comfortable with this decision?", h:"כולם שלמים עם ההחלטה הזאת?", c:"work", r:1, n:"everyone נחשבת לאחד באנגלית, ולכן Is ולא Are."},
+      {e:"The contract isn't ready for signature.", h:"החוזה לא מוכן לחתימה.", c:"work", r:1},
+      {e:"Are you aware of the new policy?", h:"אתה מודע למדיניות החדשה?", c:"work", r:1},
+      {e:"I'm not familiar with this software.", h:"אני לא מכיר את התוכנה הזאת.", c:"tech", r:1, n:"״לא מכיר״ הוא כאן תיאור, familiar, ולכן am ולא don't."},
+      {e:"Are these prices reasonable?", h:"המחירים האלה סבירים?", c:"daily", r:1},
+      {e:"He isn't available on weekends.", h:"הוא לא זמין בסופי שבוע.", c:"friends", r:1}
     ]
   }
   ],

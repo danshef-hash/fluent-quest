@@ -6,12 +6,15 @@
    free speaking, the conversation of the unit (the scene), and the unit test. The boss mission closes a world. */
 const WICO=['bulb','blocks','scales','mic','star'];
 const listenOf=u=>{const L=window.LISTEN.map((x,i)=>[x.lv,i]).filter(x=>x[0]===u.world).map(x=>x[1]),k=UNITS.filter(x=>x.world===u.world).indexOf(u);return k>=0&&k<L.length?L[k]:null};
+/* the focus on grammar (a setting, on by default): no word lessons on the way, and richer sentences in the same structures */
+const gramOn=()=>SET.gram!==false;
 function nodesOf(u){const N=[],all=!!P.nd['g:'+u.id],li=listenOf(u),M=MIS[u.mission];
- const words=r=>({k:'words',n:r,t:'מילים חדשות',d:'8 מילים של היחידה, בשמיעה ובמשפטים.',ic:'words',m:3,done:!!P.nd['w:'+u.id+':'+r],attr:`data-act="words" data-u="${u.id}" data-n="${r}"`});
+ const gf=gramOn();/* with the focus on grammar, words are there for whoever wants them, and the button goes past them */
+ const words=r=>({k:'words',n:r,t:'מילים חדשות',d:'8 מילים של היחידה, בשמיעה ובמשפטים.',ic:'words',m:3,opt:gf,done:!!P.nd['w:'+u.id+':'+r],attr:`data-act="words" data-u="${u.id}" data-n="${r}"`});
  u.tools.forEach((t,j)=>{/* someone who already practised this tool a lot goes to its test */const skip=!passed(t.id)&&!lesOf(t.id).d&&stars(t.id)>=3;
   LES.forEach(([a,b],n)=>{N.push({k:n===4?'check':'lesson',tool:t.id,n,t:a,d:b+'.',ic:WICO[n],m:n===4?4:3,sign:n===0?t:null,opt:skip&&n<4,done:n===4?passed(t.id):lesDone(t.id,n)||passed(t.id),attr:`data-act="lesson" data-tool="${t.id}" data-n="${n}"`});
-   if(j<2&&n===j)N.push(words(j));
-   if(j===1&&n===2)N.push({k:'race',t:'מרוץ הזוגות',d:'משחק של דקה: מילה והתרגום שלה, כמה שיותר מהר.',ic:'pairs',m:1,done:!!P.nd['r:'+u.id],attr:`data-act="race" data-u="${u.id}"`});
+   if(j<2&&n===j&&vocOf(u.id).length)N.push(words(j));
+   if(j===1&&n===2)N.push({k:'race',t:'מרוץ הזוגות',d:'משחק של דקה: מילה והתרגום שלה, כמה שיותר מהר.',ic:'pairs',m:1,opt:gf,done:!!P.nd['r:'+u.id],attr:`data-act="race" data-u="${u.id}"`});
    if(li!=null&&n===1&&j===Math.min(1,u.tools.length-1))N.push({k:'listen',t:'להקשיב',d:'שיחה קצרה: '+window.LISTEN[li].t+'. שאלה אחת.',ic:'ear',m:2,done:!!P.lst[li],attr:`data-act="go" data-h="listen-${li}"`})});
   /* after the test of the first tool: the fast train, with what was learned so far */
   if(j===0)N.push({k:'flow',t:'רכבת מהירה',d:'6 משפטים שכבר למדת, בקול, פעמיים. כמה מהר הם יוצאים?',ic:'bolt',m:2,opt:skip,done:!!P.nd['f:'+t.id],attr:`data-act="flow" data-tool="${t.id}"`});
@@ -30,7 +33,7 @@ function nodesOf(u){const N=[],all=!!P.nd['g:'+u.id],li=listenOf(u),M=MIS[u.miss
  if(M&&(M.id===u.id||last))N.push({k:'boss',t:'משימת בוס',d:M.title+'. שיחה אחת שמשתמשת בכל מה שלמדת בעולם.',ic:'trophy',m:8,done:missionOf(M.id).done>0,attr:`data-act="go" data-h="mission-${M.id}"`});
  return N}
 /* how much of a unit is done, in stations */
-const unitGo=u=>{const N=nodesOf(u),n=N.filter(x=>x.done||P.nd['g:'+u.id]).length;return {n,of:N.length}};
+const unitGo=u=>{const N=nodesOf(u).filter(x=>!x.opt||x.done),n=N.filter(x=>x.done||P.nd['g:'+u.id]).length;return {n,of:N.length}};
 const curIdx=N=>N.findIndex(x=>!x.done&&!x.opt);
 /* a review comes before the next station when memory checks, mistakes or words are waiting, once a day */
 function warmWait(){const m=memDue().length,k=nearDue().length,v=vocDue().length;return m||k>=3||v>=5?{m,k,v}:null}
@@ -54,8 +57,8 @@ function pathRail(N,cur){const P0=[];let y=18,j=0;N.forEach((x,i)=>{if(x.sign)y+
  return {H,svg:`<svg class="rails" viewBox="-110 0 220 ${H}" width="220" height="${H}" aria-hidden="true"><path class="tie" d="${full}"/><path class="rl" d="${full}"/><path class="rg" d="${full}"/>${done?`<path class="tie on" d="${done}"/><path class="rl on" d="${done}"/><path class="rg" d="${done}"/>`:''}</svg>`}}
 function signHTML(x){const t=x.sign,m=t.id&&passed(t.id)?memInfo(t.id):null;return `<div class="sign" style="top:${x.y-92}px">${t.id?`<a href="#tool-${t.id}" aria-label="המדריך: ${esc(t.name)}"><b>${fmt(t.name)}</b>${m?`<span class="mk ${m.k}">${m.t}</span>`:uIcon('book')}</a>`:`<span><b>${esc(t.name)}</b></span>`}</div>`}
 function vHome(){rollDay();const u=curUnit(),N=nodesOf(u),cur=curIdx(N),nu=nextUp(),R=pathRail(N,cur),nx=nextUnit(u),fresh=!P.place&&!learnedTools().length&&!Object.keys(P.nd).length;
- const dn=N.filter(x=>x.done).length;
- return `<section class="uhead scene" data-w="${u.world}">${horizonHTML(u.world)}<div class="uh"><div style="flex:1"><div class="kicker">${esc(unitKicker(u))}</div><h1>${esc(u.title)}</h1></div><a class="uhb" href="#map" aria-label="כל היחידות">${IC.map}<span>יחידות</span></a></div><div class="ubar" role="img" aria-label="${dn} מתוך ${N.length} תחנות"><i style="width:${Math.round(100*dn/N.length)}%"></i></div></section>
+ const must=N.filter(x=>!x.opt||x.done),dn=must.filter(x=>x.done).length;
+ return `<section class="uhead scene" data-w="${u.world}">${horizonHTML(u.world)}<div class="uh"><div style="flex:1"><div class="kicker">${esc(unitKicker(u))}</div><h1>${esc(u.title)}</h1></div><a class="uhb" href="#map" aria-label="כל היחידות">${IC.map}<span>יחידות</span></a></div><div class="ubar" role="img" aria-label="${dn} מתוך ${must.length} תחנות"><i style="width:${Math.round(100*dn/must.length)}%"></i></div></section>
  ${fresh?`<section class="welcome">${trolley('joy',{cls:'hop'})}<h2>ברוך הבא! אני טרולי</h2><p>לוחצים על הכפתור הצהוב, ומתחילים. כבר יודע קצת אנגלית? מבחן קצר ימצא לך את נקודת ההתחלה.</p><a href="#place" class="btn2">לבדוק את הרמה שלי</a></section>`:''}
  <section class="line" data-w="${u.world}" style="height:${R.H}px">${R.svg}${N.filter(x=>x.sign).map(signHTML).join('')}
  ${N.map((x,i)=>`<button class="nd ${x.done?'done':i===cur?'now':x.opt?'opt':''} k-${x.k}" style="top:${x.y}px;--x:${x.x}px" data-act="node" data-i="${i}" aria-label="${esc(x.t)}${x.tool?', '+esc(TM[x.tool].name):''}${x.done?', הושלם':''}">${i===cur?`<span class="ndb">${['resume','warm','boost'].includes(nu.k)?'כאן':'התחל'}</span>`:''}<span class="nc">${uIcon(x.done&&!['check','gate','boss','chest'].includes(x.k)?'check':x.ic)}</span><span class="nl">${esc(x.t)}</span></button>`).join('')}${cur>=0?trolSpot(N,cur,u):''}</section>

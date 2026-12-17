@@ -1,6 +1,6 @@
 /* World 1, unit 5: what I can do. can / can't for ability and possibility; Can I…? / Could you…? for permission and requests. */
 window.UNITS.push({
-  id: "u1e", world: 1, order: 5,
+  id: "u1e", world: 1, order: 7,
   chapter: "עולם 1 · נחיתה",
   title: "מה אני יכול",
   story: "יום ראשון בעבודה בחברה בניו יורק. לינדה, המנהלת, שואלת מה אתה יודע לעשות, ואתה צריך גם לבקש: את הסיסמה ל־Wi-Fi, מקום לשים את התיק, ושידברו קצת יותר לאט. בסוף היחידה תספר מה אתה יכול ומה לא, ותבקש בנימוס, כמו דובר אנגלית.",
@@ -114,7 +114,20 @@ window.UNITS.push({
       {e:"You can do it!", h:"אתה יכול!", c:"feel"},
       {e:"It can get very hot here in summer.", h:"בקיץ יכול להיות פה חם מאוד.", c:"daily", n:"can אומר כאן ״לפעמים זה קורה״: לא חם תמיד, אבל יכול להיות חם מאוד."},
       {e:"I can't believe it!", h:"אני לא מאמין!", c:"feel"},
-      {e:"Can she come with us?", h:"היא יכולה לבוא איתנו?", c:"friends"}
+      {e:"Can she come with us?", h:"היא יכולה לבוא איתנו?", c:"friends"},
+      /* richer words, the same grammar */
+      {e:"I can handle the pressure.", h:"אני יכול להתמודד עם הלחץ.", c:"feel", r:1},
+      {e:"She can negotiate in three languages.", h:"היא יודעת לנהל משא ומתן בשלוש שפות.", c:"work", r:1},
+      {e:"We can't ignore the problem anymore.", h:"אנחנו לא יכולים להתעלם מהבעיה יותר.", c:"work", r:1},
+      {e:"He can explain anything to anyone.", h:"הוא יכול להסביר כל דבר לכל אחד.", c:"learn", r:1},
+      {e:"The battery can last for two days.", h:"הסוללה יכולה להחזיק יומיים.", c:"tech", r:1},
+      {e:"I can't concentrate in an open office.", h:"אני לא מצליח להתרכז במשרד פתוח.", c:"work", r:1, n:"״לא מצליח״, כיכולת קבועה, הוא פשוט can't."},
+      {e:"Small habits can change your life.", h:"הרגלים קטנים יכולים לשנות את החיים שלך.", c:"daily", r:1},
+      {e:"We can't afford a bigger apartment.", h:"אנחנו לא יכולים להרשות לעצמנו דירה גדולה יותר.", c:"home", r:1},
+      {e:"Children can learn two languages at once.", h:"ילדים יכולים ללמוד שתי שפות בבת אחת.", c:"learn", r:1},
+      {e:"This program can analyze huge amounts of data.", h:"התוכנה הזאת יכולה לנתח כמויות עצומות של נתונים.", c:"tech", r:1},
+      {e:"He can't accept criticism.", h:"הוא לא יודע לקבל ביקורת.", c:"feel", r:1},
+      {e:"You can cancel the reservation for free.", h:"אפשר לבטל את ההזמנה בחינם.", c:"travel", r:1}
     ]
   },
   {
@@ -212,7 +225,20 @@ window.UNITS.push({
       {e:"Could you explain that again?", h:"תוכל להסביר את זה שוב?", c:"learn"},
       {e:"Can I help you?", h:"אפשר לעזור לך?", c:"fun", n:"זו הצעה לעזור, והיא הפתיחה הקבועה של מוכרים. אפשר לענות I'm just looking, thanks."},
       {e:"Could you keep an eye on my bag?", h:"תוכל לשים עין על התיק שלי?", c:"travel"},
-      {e:"Of course. Go ahead.", h:"כמובן. בבקשה.", c:"daily", n:"Go ahead פירושו ״בבקשה, תעשה את זה״. ככה נותנים רשות."}
+      {e:"Of course. Go ahead.", h:"כמובן. בבקשה.", c:"daily", n:"Go ahead פירושו ״בבקשה, תעשה את זה״. ככה נותנים רשות."},
+      /* richer words, the same grammar */
+      {e:"Can you send me a summary of the meeting?", h:"אתה יכול לשלוח לי סיכום של הישיבה?", c:"work", r:1},
+      {e:"Could you clarify the last point?", h:"תוכל להבהיר את הנקודה האחרונה?", c:"work", r:1},
+      {e:"Can I postpone my appointment?", h:"אפשר לדחות את התור שלי?", c:"daily", r:1},
+      {e:"Could we discuss this in private?", h:"אפשר לדבר על זה ביחידות?", c:"work", r:1},
+      {e:"Can you share the document with everyone?", h:"אתה יכול לשתף את המסמך עם כולם?", c:"tech", r:1},
+      {e:"Could you recommend a quiet hotel?", h:"תוכל להמליץ על מלון שקט?", c:"travel", r:1},
+      {e:"Can I get a refund?", h:"אפשר לקבל החזר כספי?", c:"daily", r:1},
+      {e:"Could you watch my suitcase for a minute?", h:"תוכל לשמור רגע על המזוודה שלי?", c:"travel", r:1},
+      {e:"Can you give me an honest opinion?", h:"אתה יכול לתת לי דעה כנה?", c:"friends", r:1},
+      {e:"Could I change the subject for a moment?", h:"אפשר להחליף נושא לרגע?", c:"friends", r:1},
+      {e:"Can you lower the volume, please?", h:"אתה יכול להנמיך, בבקשה?", c:"home", r:1},
+      {e:"Could you describe the problem in detail?", h:"תוכל לתאר את הבעיה בפירוט?", c:"tech", r:1}
     ]
   }
   ],

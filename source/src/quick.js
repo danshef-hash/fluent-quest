@@ -108,11 +108,11 @@ addEventListener('contextmenu',e=>{if(WDH&&e.target.closest&&e.target.closest('b
 const gramK=x=>x.o&&x.k!=='subj'&&x.k!=='rest';
 const sentOf=(W,k,alt)=>W.map((x,j)=>(j===k?(alt==='(בלי מילה)'?'':alt):x.w)+(x.p||'')).filter(Boolean).join(' ').replace(/ ([.,?!])/g,'$1').replace(/^./,c=>c.toUpperCase());
 /* the wagon worth asking about: the grammar first */
-function gapAt(id,i){const W=wagOf(id,i);if(!W)return -1;const g=W.findIndex(gramK);return g>=0?g:W.findIndex(x=>x.o)}
-const gapKeys=id=>wagEx(id).flatMap(x=>wagOf(id,x.i).map((w,k)=>gramK(w)?'gap:'+id+':'+x.i+':'+k:null)).filter(Boolean);
+function gapAt(id,i){const W=wagOf(id,i);if(!W)return -1;const ky=W.findIndex(x=>x.key);if(ky>=0)return ky;const g=W.findIndex(gramK);return g>=0?g:W.findIndex(x=>x.o)}
+const gapKeys=id=>wagEx(id).flatMap(x=>wagOf(id,x.i).map((w,k,W)=>gramK(w)&&(w.key||!W.some(z=>z.key))?'gap:'+id+':'+x.i+':'+k:null)).filter(Boolean);
 const bestKeys=id=>wagEx(id).filter(x=>wagOf(id,x.i).some(gramK)).map(x=>'best:'+id+':'+x.i);
 /* two wrong versions of a sentence, each with one wrong wagon and its reason; from two different wagons when there are */
-function variants(W,key){const D=W.map((x,k)=>[x,k]).filter(([x])=>gramK(x));if(!D.length)return null;const r=seeded(key),out=[],right=sentOf(W,-1);
+function variants(W,key){const D=W.map((x,k)=>[x,k]).filter(([x],_,a)=>gramK(x)&&(x.key||!W.some(z=>z.key)));if(!D.length)return null;const r=seeded(key),out=[],right=sentOf(W,-1);
  const add=(d,j)=>{const [x,k]=d,o=x.o[j],s=sentOf(W,k,o[0]);if(s!==right&&!out.some(y=>y[0]===s))out.push([s,o[1]])};
  if(D.length>1){const a=Math.floor(r()*D.length),b=(a+1+Math.floor(r()*(D.length-1)))%D.length;add(D[a],Math.floor(r()*2));add(D[b],Math.floor(r()*2))}
  for(const d of D)for(const j of [0,1])if(out.length<2)add(d,j);return out.length===2?out:null}
@@ -236,7 +236,7 @@ function padSheet(){const b=document.querySelector('#fb .sheet,#chn .sheet');vie
 const comboChip=()=>{const c=$('#combo');if(c){const n=S.combo||0;c.innerHTML=n>=3?achIcon('flame')+'<b>'+n+'</b>':'';c.classList.toggle('on',n>=3);if(n>=3&&n%5===0){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}};
 
 /* ---------- words over time: the same steps as the tools (1, 3, 7, 16, 35 days) ---------- */
-const vocDue=()=>{const n=dayNum(today());return Object.keys(P.voc).filter(w=>VOC[w]&&P.voc[w].d<=n).sort((a,b)=>P.voc[a].d-P.voc[b].d)};
+const vocDue=()=>{if(gramOn())return [];const n=dayNum(today());return Object.keys(P.voc).filter(w=>VOC[w]&&P.voc[w].d<=n).sort((a,b)=>P.voc[a].d-P.voc[b].d)};
 const vocKnown=()=>Object.keys(P.voc).filter(w=>VOC[w]).length;
 function vocPass(w,ok){const n=dayNum(today()),m=P.voc[w];if(!m){P.voc[w]={b:0,d:n+1,u:Date.now()};return}if(m.d>n&&ok)return;if(ok)m.b=Math.min(m.b+1,MEMI.length-1);else m.b=Math.max(0,m.b-1);m.d=n+(ok?MEMI[m.b]:1);m.u=Date.now()}
 /* eight words: meet two, use them, and so on; at the end all of them again, inside sentences */

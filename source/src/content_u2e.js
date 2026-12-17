@@ -1,6 +1,6 @@
 /* World 2, unit 5: how much? some / any / no and something, anyone…; much / many / a lot of / a few / a little / too / enough. */
 window.UNITS.push({
-  id: "u2e", world: 2, order: 5,
+  id: "u2e", world: 2, order: 7,
   chapter: "עולם 2 · התמקמות",
   title: "כמה?",
   story: "אתה ותום, השותף לדירה, מתכננים מסיבה קטנה ביום שישי. צריך לבדוק מה יש במקרר, מה אין בכלל, כמה אנשים באים, וכמה מכל דבר לקנות. בסוף היחידה תגיד ״קצת״, ״הרבה״, ״יותר מדי״ ו״מספיק״ בלי להתלבט בין much לבין many.",
@@ -122,7 +122,20 @@ window.UNITS.push({
       {e:"We didn't have any problems.", h:"לא היו לנו בעיות.", c:"travel"},
       {e:"Someone left a bag here.", h:"מישהו השאיר פה תיק.", c:"travel"},
       {e:"There's something wrong with my phone.", h:"משהו לא בסדר עם הטלפון שלי.", c:"tech"},
-      {e:"Do you have any plans for the weekend?", h:"יש לך תוכניות לסוף השבוע?", c:"fun"}
+      {e:"Do you have any plans for the weekend?", h:"יש לך תוכניות לסוף השבוע?", c:"fun"},
+      /* richer words, the same grammar */
+      {e:"We received very little feedback.", h:"קיבלנו מעט מאוד משוב.", c:"work", r:1},
+      {e:"A few employees complained about the change.", h:"כמה עובדים התלוננו על השינוי.", c:"work", r:1},
+      {e:"There isn't much evidence for that theory.", h:"אין הרבה ראיות לתיאוריה הזאת.", c:"learn", r:1},
+      {e:"Too many meetings waste too much time.", h:"יותר מדי ישיבות מבזבזות יותר מדי זמן.", c:"work", r:1},
+      {e:"How much influence does he have?", h:"כמה השפעה יש לו?", c:"work", r:1},
+      {e:"Very few people read the terms and conditions.", h:"מעט מאוד אנשים קוראים את תנאי השימוש.", c:"tech", r:1},
+      {e:"We need some advice from a professional.", h:"אנחנו צריכים קצת ייעוץ מאיש מקצוע.", c:"work", r:1, n:"advice לא סופרים, ולכן בלי an ובלי s: some advice."},
+      {e:"How many applicants have the right skills?", h:"לכמה מועמדים יש הכישורים המתאימים?", c:"work", r:1},
+      {e:"There's a lot of pressure on young parents.", h:"יש הרבה לחץ על הורים צעירים.", c:"home", r:1},
+      {e:"He doesn't have much patience for bureaucracy.", h:"אין לו הרבה סבלנות לבירוקרטיה.", c:"daily", r:1},
+      {e:"I have a few concerns about the contract.", h:"יש לי כמה חששות לגבי החוזה.", c:"work", r:1},
+      {e:"She gave me a lot of useful information.", h:"היא נתנה לי הרבה מידע שימושי.", c:"learn", r:1, n:"information לא סופרים, ולכן אין s בסוף."}
     ]
   },
   {
@@ -235,7 +248,20 @@ window.UNITS.push({
       {e:"There are a few problems with the plan.", h:"יש כמה בעיות בתוכנית.", c:"work"},
       {e:"I don't have enough energy today.", h:"אין לי מספיק אנרגיה היום.", c:"feel"},
       {e:"It's not warm enough for the beach.", h:"לא מספיק חם בשביל ים.", c:"fun"},
-      {e:"How much does the app cost?", h:"כמה עולה האפליקציה?", c:"tech"}
+      {e:"How much does the app cost?", h:"כמה עולה האפליקציה?", c:"tech"},
+      /* richer words, the same grammar */
+      {e:"We have too much work and not enough staff.", h:"יש לנו יותר מדי עבודה ולא מספיק עובדים.", c:"work", r:1},
+      {e:"How many responsibilities does she have?", h:"כמה תחומי אחריות יש לה?", c:"work", r:1},
+      {e:"There's too much information in this report.", h:"יש יותר מדי מידע בדוח הזה.", c:"work", r:1},
+      {e:"How much experience do you have?", h:"כמה ניסיון יש לך?", c:"work", r:1},
+      {e:"Too many choices confuse people.", h:"יותר מדי אפשרויות מבלבלות אנשים.", c:"feel", r:1},
+      {e:"He puts too much pressure on himself.", h:"הוא מפעיל יותר מדי לחץ על עצמו.", c:"feel", r:1},
+      {e:"How many countries does the company operate in?", h:"בכמה מדינות החברה פועלת?", c:"work", r:1},
+      {e:"We don't have much influence on prices.", h:"אין לנו הרבה השפעה על המחירים.", c:"work", r:1},
+      {e:"Not many teachers use this method.", h:"לא הרבה מורים משתמשים בשיטה הזאת.", c:"learn", r:1},
+      {e:"How much storage does this plan include?", h:"כמה נפח אחסון התוכנית הזאת כוללת?", c:"tech", r:1},
+      {e:"There are too many distractions at home.", h:"יש יותר מדי הסחות דעת בבית.", c:"home", r:1},
+      {e:"How much damage did the storm cause?", h:"כמה נזק הסערה גרמה?", c:"travel", r:1}
     ]
   }
   ],

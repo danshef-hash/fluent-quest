@@ -1,6 +1,6 @@
 /* World 2, unit 3: plans. going to for plans and evidence; be + -ing for arrangements; will for decisions now, promises, offers and predictions. */
 window.UNITS.push({
-  id: "u2c", world: 2, order: 3,
+  id: "u2c", world: 2, order: 4,
   chapter: "עולם 2 · התמקמות",
   title: "לתכנן",
   story: "אתה מתכנן עם נועה, חברה מהעבודה, את סוף השבוע הארוך. מה כבר החלטתם, מה תחליטו עכשיו, מה תבטיח להביא, ומה לדעתך יקרה עם מזג האוויר. בסוף היחידה תדבר על העתיד בלי להתלבט בין going to לבין will.",
@@ -114,7 +114,20 @@ window.UNITS.push({
       {e:"Where are you going to stay?", h:"איפה אתם מתכוונים להתארח?", c:"travel"},
       {e:"I'm going to start studying for the exam.", h:"אני הולך להתחיל ללמוד למבחן.", c:"learn"},
       {e:"Who's going to drive?", h:"מי הולך לנהוג?", c:"travel"},
-      {e:"The kids are going to sleep at their grandparents' house.", h:"הילדים הולכים לישון אצל סבא וסבתא.", c:"home"}
+      {e:"The kids are going to sleep at their grandparents' house.", h:"הילדים הולכים לישון אצל סבא וסבתא.", c:"home"},
+      /* richer words, the same grammar */
+      {e:"We're going to launch the product in March.", h:"אנחנו הולכים להשיק את המוצר במרץ.", c:"work", r:1},
+      {e:"I'm going to apply for the position.", h:"אני מתכוון להגיש מועמדות לתפקיד.", c:"work", r:1},
+      {e:"They're going to renovate the whole building.", h:"הם הולכים לשפץ את כל הבניין.", c:"home", r:1},
+      {e:"Are you going to accept the offer?", h:"אתה מתכוון לקבל את ההצעה?", c:"work", r:1},
+      {e:"He isn't going to change his mind.", h:"הוא לא ישנה את דעתו.", c:"friends", r:1},
+      {e:"The company is going to hire ten people.", h:"החברה הולכת לגייס עשרה אנשים.", c:"work", r:1},
+      {e:"I'm going to confront him about it.", h:"אני מתכוון להתעמת איתו על זה.", c:"feel", r:1},
+      {e:"We're not going to ignore this complaint.", h:"אנחנו לא נתעלם מהתלונה הזאת.", c:"work", r:1},
+      {e:"She's going to specialize in education.", h:"היא מתכוונת להתמחות בחינוך.", c:"learn", r:1},
+      {e:"How are you going to convince them?", h:"איך אתה מתכוון לשכנע אותם?", c:"work", r:1},
+      {e:"This decision is going to affect everyone.", h:"ההחלטה הזאת הולכת להשפיע על כולם.", c:"work", r:1},
+      {e:"I'm going to replace my old laptop.", h:"אני הולך להחליף את המחשב הישן שלי.", c:"tech", r:1}
     ]
   },
   {
@@ -221,7 +234,20 @@ window.UNITS.push({
       {e:"I'll check and get back to you.", h:"אבדוק ואחזור אליך.", c:"work"},
       {e:"The store won't be open on Sunday.", h:"החנות לא תהיה פתוחה ביום ראשון.", c:"daily"},
       {e:"He'll be 40 next year.", h:"הוא יהיה בן 40 בשנה הבאה.", c:"home"},
-      {e:"I'll take this one.", h:"אני אקח את זה.", c:"fun", n:"ככה אומרים למוכר מה בחרת: ״אני אקח את זה״. ההחלטה נופלת ברגע זה, ולכן I'll."}
+      {e:"I'll take this one.", h:"אני אקח את זה.", c:"fun", n:"ככה אומרים למוכר מה בחרת: ״אני אקח את זה״. ההחלטה נופלת ברגע זה, ולכן I'll."},
+      /* richer words, the same grammar */
+      {e:"The results will surprise you.", h:"התוצאות יפתיעו אותך.", c:"work", r:1},
+      {e:"I'll look into it and get back to you.", h:"אבדוק את זה ואחזור אליך.", c:"work", r:1},
+      {e:"We won't reach an agreement today.", h:"לא נגיע להסכם היום.", c:"work", r:1},
+      {e:"Will the new law affect small businesses?", h:"החוק החדש ישפיע על עסקים קטנים?", c:"work", r:1},
+      {e:"I'll take responsibility for the mistake.", h:"אקח אחריות על הטעות.", c:"feel", r:1},
+      {e:"This investment will pay off eventually.", h:"ההשקעה הזאת תשתלם בסופו של דבר.", c:"work", r:1},
+      {e:"He won't admit that he's wrong.", h:"הוא לא יודה שהוא טועה.", c:"friends", r:1, n:"won't כאן הוא סירוב: הוא לא מוכן להודות, גם לא בעתיד."},
+      {e:"Artificial intelligence will change education.", h:"בינה מלאכותית תשנה את החינוך.", c:"learn", r:1},
+      {e:"I'll share my screen in a second.", h:"אשתף את המסך שלי עוד רגע.", c:"tech", r:1},
+      {e:"They'll probably extend the deadline.", h:"הם כנראה יאריכו את המועד האחרון.", c:"work", r:1},
+      {e:"You won't regret this trip.", h:"לא תתחרט על הטיול הזה.", c:"travel", r:1},
+      {e:"I'll remind you an hour before the flight.", h:"אזכיר לך שעה לפני הטיסה.", c:"travel", r:1}
     ]
   }
   ],

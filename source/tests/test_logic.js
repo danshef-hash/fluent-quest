@@ -24,7 +24,7 @@ function sandbox(stored, tts) {
     "\nglobalThis.__t={canon,same,bd,fmt,formulaHTML,paraHTML,exRuns,distract,v3opts,merge,migrate,blank,fix,deckUpdate,build,pool,mk,transferCode,loadTransfer," +
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
-    "curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
+    "SET,gramOn,KEYD,curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
     "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
@@ -578,7 +578,7 @@ test("guided building: the wagons give the sentence back, and every wrong wagon 
     const raw = t.wagonsOf(e.e); assert.strictEqual(raw.map(x => x.w + (x.p || "")).join(" "), e.e);
     const W = t.wagOf(tool.id, i); if (!W) return; n++;
     assert.strictEqual(W.map(x => x.w + (x.p || "")).join(" "), e.e);
-    const D = W.filter(x => x.o); assert.ok(D.length >= 2 && D.length <= 6, e.e);
+    const D = W.filter(x => x.o); assert.ok(D.length >= (W.some(x => x.key) ? 1 : 2) && D.length <= 6, e.e);
     for (const x of D) {
       const o = [x.w, ...x.o.map(y => y[0])].map(y => y.toLowerCase());
       assert.ok(x.o.length === 2 && new Set(o).size === 3, e.e + ": " + o.join(" / "));
@@ -703,9 +703,44 @@ test("quick questions: three different options, one right, and a reason for ever
   assert.ok(n.gap >= 1500 && n.best >= 900 && n.hear >= 1500 && n.match === TOOLS.length * 3 && n.pq >= TOOLS.length * 4, JSON.stringify(n));
   assert.strictEqual(t.short1("קצר. עם he ו־she הפועל מקבל s. ועוד משהו."), "קצר. עם he ו־she הפועל מקבל s.");
 });
+test("the focus on grammar: words wait on the side, the rich sentences come first, and turning it off brings the words back", () => {
+  const P = t.blank(); t.setP(P); delete t.SET.gram; assert.ok(t.gramOn(), "on by default");
+  const u = UNITS.find(x => x.id === "u1b"), N = () => t.nodesOf(u);
+  assert.ok(N().filter(x => x.k === "words" || x.k === "race").every(x => x.opt), "words and the pairs race are not a must");
+  assert.ok(N().filter(x => !["words", "race"].includes(x.k)).every(x => !x.opt), "everything else stays");
+  P.voc.coffee = { b: 0, d: 0 }; assert.strictEqual(t.vocDue().length, 0, "words do not come back in the warm up");
+  /* however far the learner is, the yellow button does not stop at a word station */
+  const L = N().map(x => Object.assign({}, x, { done: false })), must = L.filter(x => !x.opt); for (const m of must) { const k = t.curIdx(L); assert.strictEqual(L[k], m, "the next station"); m.done = true; }
+  assert.strictEqual(t.curIdx(L), -1, "the unit ends without the words");
+  for (const tool of UNITS.filter(x => x.world === 1 || x.world === 2).flatMap(x => x.tools)) {
+    const R = tool.examples.filter(e => e.r); assert.ok(R.length >= 7, tool.id + ": " + R.length + " rich sentences");
+    const first = t.easyEx(tool.id).slice(0, 12), rich = first.filter(x => x.e.r).length; assert.ok(rich >= 5, tool.id + ": " + rich + " rich sentences among the first 12");
+    assert.ok(first.slice(0, 5).every(x => !x.e.r), tool.id + ": a short sentence shows the structure first");
+    assert.strictEqual(new Set(t.easyEx(tool.id).map(x => x.i)).size, t.easyEx(tool.id).length, tool.id);
+  }
+  t.SET.gram = false; assert.ok(N().every(x => !x.opt)); assert.ok(t.vocDue().includes("coffee")); const q = t.easyEx("ps").map(x => x.s); assert.deepStrictEqual(q, q.slice().sort((a, b) => a - b), "from the easiest up");
+  delete t.SET.gram;
+});
+test("a decision that the tool marks: the question is about it, both mistakes are wrong, and the breakdown opens with it", () => {
+  let n = 0;
+  for (const tool of TOOLS.filter(x => x.alt)) tool.examples.forEach((e, i) => {
+    if (!e.k) return; const K = t.KEYD[e.e]; assert.ok(K, tool.id + ": " + e.e); n++;
+    assert.ok(e.e.includes(K.k), e.e); const O = K.o.map(x => x[0].toLowerCase()); assert.strictEqual(O.length, 2, e.e);
+    assert.strictEqual(new Set([...O, K.k.toLowerCase()]).size, 3, e.e + ": " + O);
+    for (const [w, y] of K.o) { assert.ok(y.length >= 25 && /[\u05d0-\u05ea]/.test(y), e.e + ": " + y); assert.ok(!/undefined/.test(w + y), e.e); }
+    assert.strictEqual(t.bd(e.e)[0][0], K.k, e.e); const W = t.wagOf(tool.id, i); if (W) assert.strictEqual(W.filter(x => x.key).length, 1, e.e);
+  });
+  assert.ok(n >= 400, "marked decisions: " + n);
+});
+test("the order of the course: every structure is taught before the structures that stand on it", () => {
+  const at = id => TOOLS.findIndex(x => x.id === id), need = { doq: "ps obj own ths", whq: "doq", plc: "be1 ps", tim: "ps", psc: "pst pc", whn: "psc pst", vto: "ps pst gt", ving: "vto pc", adv: "ps pst", sos: "qty mm cmp", ever: "pst", tag: "ever just pst wil can", sod: "ever pst wil", mby: "can wil", bet: "mby must pc", wantto: "vto obj", hdd: "pst ever just", hbn: "hdd dur psc", shh: "hdd", if3: "if2 hdd", mh: "bet", mgh: "mby", rep: "hdd", stry: "hdd psc", hsd: "pas pasm", slf: "obj own", fcn: "wil psc", fpf: "wil hdd", nrl: "rel conn", ptc: "hdd pas psc", eml: "nrl", mix: "if2 if3", rth: "cmp if2" };
+  for (const id in need) for (const p of need[id].split(" ")) assert.ok(at(p) >= 0 && at(id) >= 0 && at(p) < at(id), id + " needs " + p + " before it");
+});
 test("words: 16 for every unit, no word twice, each with its Hebrew and a sentence that really has it", () => {
   const P = t.blank(); t.setP(P); const seen = new Set();
+  t.SET.gram = false;
   for (const u of UNITS) {
+    if (u.bridge) { assert.strictEqual(t.vocOf(u.id).length, 0, u.id); continue; }
     const L = t.vocOf(u.id); assert.strictEqual(L.length, 16, u.id + ": " + L.length);
     for (const w of L) {
       assert.ok(!seen.has(w), "twice: " + w); seen.add(w); const x = t.VOC[w]; assert.ok(x.h && /[\u05d0-\u05ea]/.test(x.h) && !/"/.test(x.h), w);
@@ -752,7 +787,7 @@ test("the path: one next station at a time, lessons and words in order, up to th
     const res = t.finishGuided(); if (x.k === "check" || x.k === "gate") assert.ok(res.pass);
   }
   assert.deepStrictEqual(kinds, ["lessonps0", "words", "lessonps1", "lessonps2", "lessonps3", "check", "flow", "chest", "lessonpsn0", "lessonpsn1", "words", "listen", "lessonpsn2", "race", "lessonpsn3", "check", "chest", "bridge", "trip", "story", "scene", "gate"]);
-  const nx = t.nextUp(); assert.ok(nx.k === "unit" && /unit-u1c/.test(nx.attr)); assert.strictEqual(Object.keys(P.voc).length, 16);
+  const nx = t.nextUp(); assert.ok(nx.k === "unit" && /unit-u1g/.test(nx.attr)); assert.strictEqual(Object.keys(P.voc).length, 16);
   for (const v of UNITS) { const N = t.nodesOf(v); assert.ok(N.length >= 15 && N.length <= 31, v.id + ": " + N.length); assert.strictEqual(N.filter(x => x.k === "check").length, v.tools.length); assert.ok(N.every(x => x.t && x.d && x.ic && (x.m || x.k === "chest") && x.attr), v.id); }
   for (let w = 0; w < 7; w++) assert.strictEqual(UNITS.filter(v => v.world === w).filter(v => t.nodesOf(v).some(x => x.k === "boss")).length >= 1, true, "no boss at the end of world " + w);
 });
@@ -775,7 +810,8 @@ UNITS.forEach((u, i) => u.tools.forEach(x => { AT[x.id] = i; }));
 test("the story: an episode for every unit, in Hebrew and English, and only with what was already taught", () => {
   t.setP(t.blank()); const titles = new Set();
   UNITS.forEach((u, ui) => {
-    const s = t.storyOf(u.id); assert.ok(s, "no episode in " + u.id); assert.ok(s.t && !titles.has(s.t), u.id); titles.add(s.t); assert.ok(ui === 0 || s.c.length > 30, u.id + ": what happened before"); assert.ok(s.end.length > 20, u.id + ": no ending");
+    /* a bridge unit stands between two episodes */
+    const s = t.storyOf(u.id); if (u.bridge) return assert.ok(!s, u.id); assert.ok(s, "no episode in " + u.id); assert.ok(s.t && !titles.has(s.t), u.id); titles.add(s.t); assert.ok(ui === 0 || s.c.length > 30, u.id + ": what happened before"); assert.ok(s.end.length > 20, u.id + ": no ending");
     assert.ok(s.turns.length >= 7, u.id + ": turns " + s.turns.length); assert.ok(u.world < 2 || (s.tell && s.tell.e.split(/[.?!]/).length >= 4 && /[\u0590-\u05FF]/.test(s.tell.h)), u.id + ": no retelling");
     u.tools.forEach(x => assert.ok(s.turns.some(y => y.t === x.id), u.id + " does not use " + x.id));
     const forks = s.beats.filter(b => b.f); assert.ok(forks.length === 1 && forks.every(b => b.f.length === 2 && b.f.every(i => s.turns[i].re.length)), u.id + ": a choice with two reactions");
@@ -878,7 +914,7 @@ test("the practice screen holds everything that was in the lab, once, and nothin
 test("the unit test covers every tool, opens the unit for someone who knows it, and needs 80%", () => {
   for (const u of UNITS) { t.setP(t.blank()); const g = t.gateItems(u); assert.ok(g.length >= 8 && g.length <= 13, u.id + ": " + g.length); for (const x of u.tools) assert.ok(g.filter(y => y.t === x.id).length >= 3, u.id + " " + x.id); assert.ok(g.filter(y => y.type === "speak").length === u.tools.length, u.id); }
   const P = t.blank(); t.setP(P); P.cu = "u1b"; t.setS(round({ mode: "gate", uid: "u1b", ok: 7, done: 9 })); assert.strictEqual(t.finishGuided().pass, false); assert.ok(!t.passed("ps") && !P.nd["g:u1b"]);
-  t.setS(round({ mode: "gate", uid: "u1b", ok: 8, done: 10 })); const r = t.finishGuided(); assert.ok(r.pass && r.jump && t.passed("ps") && t.passed("psn")); assert.strictEqual(t.curIdx(t.nodesOf(t.curUnit())), -1); assert.ok(/unit-u1c/.test(t.nextUp().attr));
+  t.setS(round({ mode: "gate", uid: "u1b", ok: 8, done: 10 })); const r = t.finishGuided(); assert.ok(r.pass && r.jump && t.passed("ps") && t.passed("psn")); assert.strictEqual(t.curIdx(t.nodesOf(t.curUnit())), -1); assert.ok(/unit-u1g/.test(t.nextUp().attr));
 });
 test("the test again on the same day does not move the memory forward", () => {
   const P = t.blank(); t.setP(P); const n = t.dayNum(t.today()), run = ok => { t.setS({ mode: "check", tool: "ps", n: 4, ok, done: 8, mem: {}, wrong: [], items: [], log: [] }); t.finishGuided(); };

@@ -219,5 +219,77 @@ u6e:{t:'על הבמה',s:`
 הקהל|open|הרימו יד אם אתם עייפים.|*Raise your hand if* you're tired.|raise: להרים משהו.|Rise your hand if / Up your hand if
 הבטחה|open|עד סוף ההרצאה תדעו איך.|*By the end of this talk*, you'll know how.|״עד הסוף״ הוא by.|Until the end of this talk / In the end of this talk
 לסיום|clos|לסיום, תתחילו בקטן.|*To wrap up*, start small.|מסמנים שזה הסוף.|To close it / For wrap up
-מסר אחד|clos|אם תזכרו דבר אחד, תזכרו את זה.|*If you remember one thing*, remember this.|משאירים מסר אחד. בלי will אחרי if.|If you will remember one thing / If you remember in one thing`}
+מסר אחד|clos|אם תזכרו דבר אחד, תזכרו את זה.|*If you remember one thing*, remember this.|משאירים מסר אחד. בלי will אחרי if.|If you will remember one thing / If you remember in one thing`},
+u1g:{t:'הטלפון',s:`
+שלי|own|זה הטלפון שלי.|This is *my phone*.|יש דבר אחרי המילה, ולכן my.|mine phone / the my phone
+לבד|own|הטלפון הזה שלי.|This phone is *mine*.|המילה עומדת לבד, ולכן mine.|my / me
+אותו|obj|אני משתמש בו כל יום.|I use *it* every day.|טלפון הוא דבר, ולכן it.|him / its
+לי|obj|הטלפון הזה עוזר לי.|This phone helps *me*.|הפעולה פוגשת אותי, ולכן me.|I / my
+כמה|ths|הטלפונים האלה חדשים.|*These phones* are new.|כמה, ולכן these ו־s.|This phones / These phone`},
+u1h:{t:'הפגישה',s:`
+היום|tim|הפגישה ביום שלישי.|The meeting is *on Tuesday*.|לפני יום אומרים on.|in Tuesday / at Tuesday
+השעה|tim|הפגישה בעשר.|The meeting is *at ten*.|שעה היא נקודה, ולכן at.|in ten / on ten
+העיר|plc|הפגישה בחיפה.|The meeting is *in Haifa*.|נמצאים בתוך העיר, ולכן in.|at Haifa / on Haifa
+הקומה|plc|הפגישה בקומה השנייה.|The meeting is *on the second floor*.|קומה היא משטח, ולכן on.|in the second floor / at second floor
+עד מתי|tim|אני צריך תשובה עד יום שני.|I need an answer *by Monday*.|מועד אחרון, ולכן by.|until Monday / to Monday`},
+u2g:{t:'לבשל',s:`
+רוצה|vto|אני רוצה לבשל.|I want *to cook*.|אחרי want בא to, והפועל נקי.|cook / to cooking
+היא|vto|היא רוצה לבשל.|*She wants to cook*.|ה־s רק על הפועל הראשון.|She want to cook / She wants to cooks
+נהנה|ving|אני נהנה לבשל.|I enjoy *cooking*.|אחרי enjoy בא ing.|to cook / cook
+טוב ב|ving|אני טוב בלבשל.|I'm good at *cooking*.|אחרי at, מילה קטנה, בא ing.|to cook / cook
+לא|vto|החלטתי לא לבשל.|I decided *not to cook*.|השלילה באה לפני to.|to don't cook / no cook`},
+u2h:{t:'הטלפון צלצל',s:`
+הרקע|psc|בישלתי. (הייתי באמצע)|*I was cooking*.|הפעולה נמשכה, ולכן was ועוד ing.|I was cook / I cooking
+אנחנו|psc|בישלנו. (היינו באמצע)|*We were cooking*.|עם we אומרים were.|We was cooking / We were cook
+שאלה|psc|בישלת? (כשהתקשרתי)|*Were you cooking*?|were קופצת קדימה, בלי did.|Did you cooking / Was you cooking
+האירוע|whn|בישלתי כשהטלפון צלצל.|I was cooking when *the phone rang*.|הצלצול קטע את הבישול: עבר פשוט.|the phone was ring / the phone rings
+במהלך|whn|הטלפון צלצל במהלך הארוחה.|The phone rang *during dinner*.|שם של דבר, בלי פועל: during.|while dinner / when dinner`},
+u2i:{t:'הזמר',s:`
+הזמר|sos|הוא כל כך טוב.|He's *so good*.|רק תיאור, בלי דבר אחריו: so.|such good / such a good
+זמר|sos|הוא זמר כל כך טוב.|He's *such a good singer*.|יש דבר אחרי התיאור: such a.|so good singer / a so good singer
+איך|adv|הוא שר טוב.|He sings *well*.|מתארים את השירה, ולכן well.|good / goodly
+לאט|adv|הוא שר לאט.|He sings *slowly*.|slow ועוד ly, כי מתארים פעולה.|more slow / with slow
+מדי|sos|הוא שר חזק מדי.|He sings *too loudly*.|too היא ״מדי״, והיא באה קודם.|too much loud / loudly too`},
+u3h:{t:'הקפה',s:`
+אומרים|tag|הקפה טוב, נכון?|The coffee is good, *isn't it*?|is במשפט, ולכן isn't בזנב.|is it / doesn't it
+גם אני|sod|“I love it.” – גם אני.|*So do I.*|love הוא פועל רגיל: do.|So am I / So I do
+אתה שותה|tag|אתה שותה קפה, נכון?|You drink coffee, *don't you*?|אין be במשפט, ולכן don't.|isn't it / aren't you
+לא|tag|אתה לא שותה קפה, נכון?|You don't drink coffee, *do you*?|המשפט שלילי, ולכן הזנב חיובי.|don't you / isn't it
+גם אני לא|sod|“I don't drink coffee.” – גם אני לא.|*Neither do I.*|אחרי שלילה: Neither.|So do I / Neither I do`},
+u3i:{t:'בבית',s:`
+אולי|mby|אולי היא בבית.|*She might be* at home.|״אולי״ ליד הפועל: might be.|She might to be / She maybe
+אולי, בהתחלה|mby|אולי היא בבית.|*Maybe she's* at home.|maybe לפני משפט שלם, עם is.|Maybe she / Might she's
+אולי לא|mby|אולי היא לא בבית.|She *might not be* at home.|not אחרי might.|don't might be / might don't be
+בטח|bet|היא בטח בבית.|She *must be* at home.|יש סימן, ולכן must.|must to be / must is
+לא יכול|bet|לא יכול להיות שהיא בבית.|She *can't be* at home.|פוסלים אפשרות: can't.|mustn't be / can't to be`},
+u3j:{t:'הרכבת',s:`
+כבר נסעה|hdd|כשהגענו, הרכבת כבר נסעה.|When we arrived, the train *had left*.|הנסיעה קרתה לפני שהגענו.|has left / had leave
+סיבה|hdd|איחרנו כי לא ישנו.|We were late because we *hadn't slept*.|הסיבה קדמה לאיחור.|haven't slept / hadn't sleep
+כמה זמן|hbn|חיכינו כבר שעה.|We *had been waiting* for an hour.|נמשך עד רגע בסיפור.|have been waiting / had been wait
+באמצע|psc|חיכינו כשהרכבת הגיעה.|We *were waiting* when the train came.|רק באמצע, בלי כמה זמן.|was waiting / were wait
+לפי הסדר|pst|הרכבת הגיעה, ועלינו.|The train came, and we *got on*.|לפי הסדר: עבר פשוט מספיק.|had got on / get on`},
+u3k:{t:'הרכב',s:`
+בעצמי|slf|תיקנתי את הרכב בעצמי.|I fixed the car *myself*.|אני עשיתי, ולא המוסך.|me / my self
+דרך מישהו|hsd|תיקנו לי את הרכב.|I *had the car fixed*.|המוסך עשה, והדבר באמצע.|had the car fix / made the car fixed
+שאלה|hsd|איפה תיקנו לך את הרכב?|Where *did you have* the car fixed?|have היא פועל רגיל: did.|have you have / were you have
+ביחד|slf|עזרנו אחד לשני עם הרכב.|We helped *each other* with the car.|אחד לשני: each other.|us / one the other
+על הרכב|pas|הרכב תוקן אתמול.|The car *was fixed* yesterday.|הרכב פותח, ומי שתיקן לא חשוב.|had fixed / was fix`},
+u4g:{t:'ארוחת הערב',s:`
+באמצע|fcn|בשבע נהיה באמצע ארוחת הערב.|At seven we'*ll be having* dinner.|בתוך הפעולה, ולכן be ואז ing.|ll having / ll be have
+כבר אחרי|fpf|עד תשע כבר נאכל.|By nine we'*ll have eaten*.|הפעולה מאחור: have והצורה השלישית.|ll have ate / ll be eaten
+בנימוס|fcn|תצטרפו אלינו לארוחת הערב?|*Will you be joining* us for dinner?|שאלה עדינה על תוכניות.|Do you will join / Will you joining
+אתמול|psc|אתמול בשבע היינו באמצע האוכל.|At seven yesterday we *were having* dinner.|אותה תמונה בעבר: were.|will be having / was having
+לפני כן|hdd|אתמול עד תשע כבר אכלנו.|By nine yesterday we *had eaten*.|אותו מבט אחורה בעבר: had.|will have eaten / had ate`},
+u4h:{t:'נועה',s:`
+איזו|rel|האישה שהתקשרה היא נועה.|The woman *who called* is Noa.|הפרט אומר איזו אישה: בלי פסיקים.|which called / who she called
+פרט|nrl|נועה, שגרה בחיפה, התקשרה.|Noa, *who lives in Haifa*, called.|ברור מי זו, ולכן בין פסיקים.|that lives in Haifa / which lives in Haifa
+תגובה|nrl|נועה התקשרה, וזה היה נחמד.|Noa called, *which was nice*.|תגובה על כל המשפט: which.|what was nice / which it was nice
+תוך כדי|ptc|נועה התקשרה אליי כשהלכה הביתה.|*Walking home*, Noa called me.|נועה עשתה את שתי הפעולות.|Walk home / Walked home
+אחרי|ptc|אחרי שסיימה לעבוד, נועה התקשרה.|*Having finished* work, Noa called.|העבודה הסתיימה קודם.|Having finish / Have finished`},
+u5f:{t:'הדירה',s:`
+עכשיו|if2|אילו היה לי כסף, הייתי קונה את הדירה.|If I had money, *I would buy* the flat.|הכול עכשיו: צורת עבר ואז would.|I will buy / I would bought
+אז|if3|אילו היה לי כסף אז, הייתי קונה אותה.|If I'd had money then, *I would have bought* it.|הכול בעבר: would have.|I would bought / I will have bought
+אז ועכשיו|mix|אילו קנינו אותה, היינו גרים פה היום.|If we had bought it, *we would live* here today.|תנאי בעבר ותוצאה היום.|we will live / we would lived
+מעדיף|rth|אני מעדיף לשכור דירה.|*I'd rather rent* a flat.|rather, ואז פועל נקי.|I'd rather to rent / I rather renting
+הגיע הזמן|rth|הגיע הזמן שנחליט.|*It's time we decided*.|אדם אחרי time: צורת עבר.|It's time we will decide / It's time we to decide`}
 };

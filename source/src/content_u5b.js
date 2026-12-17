@@ -1,6 +1,6 @@
 /* World 5, unit 2: hedging and diplomacy. Hedging claims (It seems that…, The data suggests…, tend to, be likely to, may / might, to some extent, arguably, I'd say); diplomatic criticism and bad news (not entirely, not quite, a little, less than ideal, room for improvement, we instead of you, passive to avoid blame, negative questions as suggestions). */
 window.UNITS.push({
-  id: "u5b", world: 5, order: 2,
+  id: "u5b", world: 5, order: 3,
   chapter: "עולם 5 · המקצוען",
   title: "לרכך",
   story: "קארן, אנליסטית של קרן ההשקעות, עוברת על הנתונים שלך לפני הפגישה עם השותפים. כל משפט שאתה אומר הוא הבטחה. בסוף היחידה תדע לטעון בזהירות, בלי להבטיח יותר ממה שהנתונים אומרים, ולמסור ביקורת וחדשות רעות בלי להאשים.",

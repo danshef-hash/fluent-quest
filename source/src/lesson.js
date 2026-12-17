@@ -30,7 +30,9 @@ const sameS=s=>words(s).join(' ').toLowerCase().replace(/[’']m\b/g,' am').repl
 const single1=e=>!e.x&&!/[.?!…]\s+\S/.test(e.e);
 const exScore=e=>{const w=words(e.e);return w.length+w.filter(x=>x.length>7).length*.6+(/,/.test(e.e)?2:0)+(e.n?2.5:0)};/* a sentence with a special note (a trick between the languages) waits for later */
 const EASY={};
-function easyEx(id){if(EASY[id])return EASY[id];const t=TM[id];return EASY[id]=t.examples.map((e,i)=>({e,i,s:exScore(e)})).filter(x=>single1(x.e)&&words(x.e.e).length>=2).sort((a,b)=>a.s-b.s||a.i-b.i)}
+/* from the easiest up. With the focus on grammar: five short sentences to see the structure, then the rich ones (r), then the rest */
+function easyEx(id){const g=gramOn(),k=id+(g?':g':'');if(EASY[k])return EASY[k];const L=TM[id].examples.map((e,i)=>({e,i,s:exScore(e)})).filter(x=>single1(x.e)&&words(x.e.e).length>=2).sort((a,b)=>a.s-b.s||a.i-b.i);
+ const b=L.filter(x=>!x.e.r);return EASY[k]=g?[...b.slice(0,5),...L.filter(x=>x.e.r),...b.slice(5)]:L}
 /* the wagons of an example, with at least two decisions: when the grammar gives fewer, the last part or the one who does it is chosen too */
 const WPR=['I','You','He','She','We','They','It'],WPRH={i:'אני',you:'אתה, או אתם',he:'הוא',she:'היא',we:'אנחנו',they:'הם',it:'זה, או הדבר'};
 const WAGC={};
@@ -39,7 +41,7 @@ function wagOf(id,i){const k=id+':'+i;if(WAGC[k]!==undefined)return WAGC[k];cons
  if(n<2){const su=W.find(x=>!x.o&&x.k==='subj'&&WPR.includes(x.w));if(su&&!(su.w==='You'&&/^(אסור|מותר|אפשר)/.test(e.h))){const o=WPR.filter(x=>x!==su.w&&x!=='It'&&!(/^(He|She)$/.test(x)&&/^(He|She)$/.test(su.w)&&false)).sort(()=>r()-.5).slice(0,2);su.l='מי';su.o=o.map(x=>[x,`${x} הוא ״${WPRH[x.toLowerCase()]}״. כאן מדובר על ״${WPRH[su.w.toLowerCase()]}״, ולכן ${su.w}.`]);n++}}
  if(n<2){const li=W.length-1,la=W[li];if(la&&!la.o&&la.k==='rest'&&W.length>1){const tail=tailP(la.w),core=la.w.slice(0,la.w.length-tail.length);const o=[];easyEx(id).map(x=>x).sort(()=>r()-.5).forEach(x=>{if(o.length>=2||x.i===i)return;const z=wagonsOf(x.e.e);const y=z[z.length-1];if(z.length<2||y.o||y.k!=='rest')return;const c=y.w.slice(0,y.w.length-tailP(y.w).length);if(c&&c!==core&&!o.some(q=>q[0]===c)&&Math.abs(words(c).length-words(core).length)<=2)o.push([c,'החלק הזה שייך למשפט אחר: '+x.e.h])});
   if(o.length===2){la.o=o;la.l='השאר';la.p=tail;la.w=core;n++}}}
- return WAGC[k]=n>=2&&n<=6?W:null}
+ return WAGC[k]=(n>=2||W.some(x=>x.key))&&n<=6?W:null}
 const wagEx=id=>easyEx(id).filter(x=>wagOf(id,x.i));
 
 /* ---------- item types that live in lessons ---------- */
@@ -58,7 +60,7 @@ function mkL(p,key){const ty=p[0],t=TM[p[1]],i=+p[2];const q=mkQ(p,key);if(q!==u
  return null}
 /* the chain: one sentence, one change at a time (who, not, a question, another time), said aloud.
    It only asks for forms that were already taught by the time of its tool: the negative joins with the tool that teaches it. */
-const FORMT={be:{'+':'be1','-':'beq','?':'beq'},was:{'+':'pst','-':'pstq','?':'pstq'},ps:{'+':'ps','-':'psn','?':'doq'},past:{'+':'pst','-':'pstq','?':'pstq'},pc:'pc',pastc:'stry',pp:'ever',ppc:'dur',going:'gt',will:'wil',can:'can',should:'shd',must:'must',would:'if2',used:'usd'};
+const FORMT={be:{'+':'be1','-':'beq','?':'beq'},was:{'+':'pst','-':'pstq','?':'pstq'},ps:{'+':'ps','-':'psn','?':'doq'},past:{'+':'pst','-':'pstq','?':'pstq'},pc:'pc',pastc:'psc',pp:'ever',ppc:'dur',going:'gt',will:'wil',can:'can',should:'shd',must:'must',would:'if2',used:'usd'};
 const tIdx=id=>T.findIndex(x=>x.id===id);
 const formKnown=(st,f,tool)=>{const m=FORMT[st],o=typeof m==='string'?m:m[f];return tIdx(o)<=tIdx(tool)};
 function chainOf(key){const [,tool,si,vi]=String(key).split(':'),st=TOOL_ENG[tool];if(!st||!ESTR[st]||!ESUBJ[+si]||!EVERB[+vi])return null;const K=f=>formKnown(st,f,tool),he=i=>ESUBJ[i].k==='he3';

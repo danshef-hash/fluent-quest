@@ -1,6 +1,6 @@
 /* World 3, unit 3: "I used to…". used to + base verb for past habits and states; be used to / get used to + noun or -ing. */
 window.UNITS.push({
-  id: "u3c", world: 3, order: 3,
+  id: "u3c", world: 3, order: 4,
   chapter: "עולם 3 · יום ראשון בעבודה",
   title: "פעם הייתי…",
   story: "הפסקת קפה עם דן, קולגה מהצוות. הוא שואל מה עשית לפני העבודה הזאת, מה השתנה מאז, ואיך אתה מתרגל למקום החדש. בסוף היחידה תספר על מה שהיה פעם ועל מה שאתה רגיל אליו, בלי להתבלבל בין used to לבין be used to.",

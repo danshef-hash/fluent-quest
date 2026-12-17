@@ -1,6 +1,6 @@
 /* World 1, unit 6: a, an or the. a / an for one, new or any; the for the one we both know; no article for things in general. */
 window.UNITS.push({
-  id: "u1f", world: 1, order: 6,
+  id: "u1f", world: 1, order: 8,
   chapter: "עולם 1 · נחיתה",
   title: "a, an או the",
   story: "מצאת דירה בברוקלין, ואתה מספר לג'וש, חבר, בטלפון: מה יש בדירה, מה ראית בשכונה, ומה אתה אוהב באופן כללי. בסוף היחידה תדע מתי a, מתי the, ומתי בלי שום מילה, וזה יישמע טבעי.",
@@ -34,8 +34,8 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "a (או an) פירושו ״אחד, אחד כלשהו״. משתמשים בו כשמזכירים משהו בפעם הראשונה, כשלא חשוב או לא ידוע איזה בדיוק, ולפני מקצוע: I bought a phone. I need a pen. She's a nurse.",
-        "בעברית אין מילה כזו, ולכן זו אחת הטעויות הכי מזוהות עם ישראלים: I bought new phone, She is nurse."
+        "a (או an) פירושו ״אחד, אחד כלשהו״. משתמשים בו כשמזכירים משהו בפעם הראשונה, כשלא חשוב או לא ידוע איזה בדיוק, ולפני מקצוע: I have a car. I need a pen. She's a nurse.",
+        "בעברית אין מילה כזו, ולכן זו אחת הטעויות הכי מזוהות עם ישראלים: I need new phone, She is nurse."
       ]},
       {h:"איך בונים את זה", p:[
         "§a / an + דבר אחד שאפשר לספור",
@@ -50,7 +50,7 @@ window.UNITS.push({
       ]},
       {h:"מקצוע ותיאור", p:[
         "לפני מקצוע או תפקיד: I'm a teacher (אני מורה). He's an engineer (הוא מהנדס). She's a really good cook (היא מבשלת ממש טובה).",
-        "לפני תיאור ודבר: It's a good idea (זה רעיון טוב). It was a great trip (זה היה טיול נהדר). That's an interesting question (זו שאלה מעניינת).",
+        "לפני תיאור ודבר: It's a good idea (זה רעיון טוב). It's a long trip (זה טיול ארוך). That's an interesting question (זו שאלה מעניינת).",
         "a פירושו ״אחד״, ולכן הוא נעלם כשיש הרבה: They're teachers (הם מורים). These are good ideas (אלה רעיונות טובים)."
       ]},
       {h:"ביטויים עם a", p:[
@@ -70,7 +70,7 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"קניתי טלפון חדש", e:"I bought a new phone.", n:"מזכירים את הטלפון בפעם הראשונה, והשומע עוד לא יודע איזה. לכן a, והיא באה לפני התיאור: a new phone."},
+      {h:"אני צריך טלפון חדש", e:"I need a new phone.", n:"מזכירים את הטלפון בפעם הראשונה, והשומע עוד לא יודע איזה. לכן a, והיא באה לפני התיאור: a new phone."},
       {h:"היא אחות", e:"She's a nurse.", n:"לפני מקצוע של אדם אחד תמיד a, גם אם בעברית אין שום מילה."},
       {h:"יש לי רעיון", e:"I have an idea.", n:"idea מתחילה בצליל ״אַי״, ולכן an."},
       {h:"פעם בשבוע", e:"once a week", n:"a כאן פירושה ״לכל״: פעם אחת לכל שבוע. בלי in: לא once in a week."},
@@ -84,7 +84,7 @@ window.UNITS.push({
       {a:["I'd like a coffee.","אני רוצה (כוס) קפה."], b:["I like coffee.","אני אוהב קפה (באופן כללי)."], w:"a coffee הוא כוס אחת, כשמזמינים. coffee בלי כלום הוא המשקה באופן כללי."}
     ],
     examples: [
-      {e:"I bought a new phone.", h:"קניתי טלפון חדש.", c:"tech"},
+      {e:"I need a new phone.", h:"אני צריך טלפון חדש.", c:"tech"},
       {e:"She's a nurse.", h:"היא אחות.", c:"work", n:"לפני מקצוע של אדם אחד בא a. ״אחות״ בעברית באה לבד, באנגלית לא."},
       {e:"He's an engineer.", h:"הוא מהנדס.", c:"work"},
       {e:"I have an idea.", h:"יש לי רעיון.", c:"work"},
@@ -97,7 +97,7 @@ window.UNITS.push({
       {e:"She works at a university.", h:"היא עובדת באוניברסיטה.", c:"learn", n:"university מתחילה באות u, אבל בצליל ״יוּ״, שהוא עיצור. לכן a ולא an."},
       {e:"I need an umbrella.", h:"אני צריך מטרייה.", c:"daily"},
       {e:"He has a lot of friends.", h:"יש לו הרבה חברים.", c:"friends"},
-      {e:"It was a great trip.", h:"זה היה טיול מעולה.", c:"travel"},
+      {e:"It's a long trip.", h:"זה טיול ארוך.", c:"travel"},
       {e:"I'm looking for an apartment.", h:"אני מחפש דירה.", c:"home"},
       {e:"We have a meeting at ten.", h:"יש לנו ישיבה בעשר.", c:"work"},
       {e:"It costs 30 dollars an hour.", h:"זה עולה 30 דולר לשעה.", c:"work", n:"an פירושו כאן ״לכל״: 30 דולר לכל שעה. an ולא a, כי ה־h לא נשמעת."},
@@ -114,7 +114,20 @@ window.UNITS.push({
       {e:"She's an amazing teacher.", h:"היא מורה מדהימה.", c:"learn"},
       {e:"I need a day off.", h:"אני צריך יום חופש.", c:"work"},
       {e:"It's an honor to meet you.", h:"זה כבוד לפגוש אותך.", c:"friends", n:"ה־h של honor לא נשמעת, והמילה מתחילה בצליל ״אוֹ״. לכן an."},
-      {e:"I saw a funny video yesterday.", h:"ראיתי סרטון מצחיק אתמול.", c:"fun"}
+      {e:"I have a funny video for you.", h:"יש לי סרטון מצחיק בשבילך.", c:"fun"},
+      /* richer words, the same grammar */
+      {e:"He works as an engineer for a small startup.", h:"הוא עובד כמהנדס בסטארטאפ קטן.", c:"work", r:1},
+      {e:"It's an unusual solution.", h:"זה פתרון לא שגרתי.", c:"work", r:1},
+      {e:"She has a talent for languages.", h:"יש לה כישרון לשפות.", c:"learn", r:1},
+      {e:"I need a certificate from the university.", h:"אני צריך אישור מהאוניברסיטה.", c:"learn", r:1, n:"university מתחילה בצליל ״יו״, ולכן לפניה a ולא an: a university."},
+      {e:"This is a temporary arrangement.", h:"זה סידור זמני.", c:"work", r:1},
+      {e:"We have an hour before the flight.", h:"יש לנו שעה לפני הטיסה.", c:"travel", r:1},
+      {e:"He's an honest politician.", h:"הוא פוליטיקאי ישר.", c:"daily", r:1},
+      {e:"They want a European partner.", h:"הם רוצים שותף אירופי.", c:"work", r:1, n:"European מתחילה בצליל ״יו״, ולכן a, למרות שהאות הראשונה היא E."},
+      {e:"It's an opportunity for both sides.", h:"זו הזדמנות לשני הצדדים.", c:"work", r:1},
+      {e:"She has an MBA from London.", h:"יש לה תואר במנהל עסקים מלונדון.", c:"learn", r:1, n:"את MBA קוראים אם־בי־איי. הצליל הראשון הוא ״א״, ולכן an."},
+      {e:"I have an idea for an app.", h:"יש לי רעיון לאפליקציה.", c:"tech", r:1},
+      {e:"Is there a pharmacy near here?", h:"יש בית מרקחת קרוב לפה?", c:"daily", r:1}
     ]
   },
   {
@@ -135,10 +148,10 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "the היא כמו ה׳ הידיעה: משהו מסוים, שגם אתה וגם השומע יודעים במה מדובר. Close the door (הדלת של החדר הזה). I saw a dog. The dog was huge: בפעם הראשונה a, כי הכלב חדש בסיפור. בפעם השנייה the, כי כבר מכירים אותו."
+        "the היא כמו ה׳ הידיעה: משהו מסוים, שגם אתה וגם השומע יודעים במה מדובר. Close the door (הדלת של החדר הזה). I see a dog. The dog is huge: בפעם הראשונה a, כי הכלב חדש בסיפור. בפעם השנייה the, כי כבר מכירים אותו."
       ]},
       {h:"מתי the", p:[
-        "הדבר כבר הוזכר: I bought a car. The car is red (קניתי מכונית. המכונית אדומה). בפעם השנייה השומע כבר יודע איזו.",
+        "הדבר כבר הוזכר: I have a car. The car is red (יש לי מכונית. המכונית אדומה). בפעם השנייה השומע כבר יודע איזו.",
         "ברור מהמצב: Pass the salt (תעביר את המלח). Where's the bathroom? (איפה השירותים?) Turn off the lights (תכבה את האור). אין צורך להסביר איזה מלח.",
         "יש רק אחד כזה: the sun (השמש), the moon (הירח), the internet (האינטרנט), the president (הנשיא).",
         "הכי, הראשון, אותו, היחיד: the best, the first, the same, the only, the next."
@@ -187,7 +200,7 @@ window.UNITS.push({
     examples: [
       {e:"Close the door, please.", h:"תסגור את הדלת, בבקשה.", c:"home"},
       {e:"Where's the bathroom?", h:"איפה השירותים?", c:"travel"},
-      {e:"I bought a car. The car is red.", h:"קניתי רכב. הרכב אדום.", c:"travel", n:"בפעם הראשונה המכונית חדשה לשומע: a car. בפעם השנייה הוא כבר יודע איזו: The car."},
+      {e:"I have a car. The car is red.", h:"יש לי רכב. הרכב אדום.", c:"travel", n:"בפעם הראשונה המכונית חדשה לשומע: a car. בפעם השנייה הוא כבר יודע איזו: The car."},
       {e:"The sun is very strong today.", h:"השמש חזקה מאוד היום.", c:"daily"},
       {e:"It's the best pizza in town.", h:"זו הפיצה הכי טובה בעיר.", c:"food"},
       {e:"I like dogs.", h:"אני אוהב כלבים.", c:"home", n:"הכוונה לכלבים בכלל, לא לכלבים מסוימים, ולכן אין the."},
@@ -215,8 +228,21 @@ window.UNITS.push({
       {e:"I'm going to bed.", h:"אני הולך לישון.", c:"daily", n:"to bed הוא צירוף קבוע, ופירושו ״לישון״. עם the הכוונה היא למיטה עצמה, כרהיט."},
       {e:"She's the only doctor in the village.", h:"היא הרופאה היחידה בכפר.", c:"work"},
       {e:"People are friendly here.", h:"האנשים פה ידידותיים.", c:"friends", n:"הכוונה לאנשים כאן באופן כללי, ולא לקבוצה מסוימת, ולכן אין the."},
-      {e:"The end of the movie was sad.", h:"סוף הסרט היה עצוב.", c:"fun"},
-      {e:"We saw the Dead Sea.", h:"ראינו את ים המלח.", c:"travel"}
+      {e:"The end of the movie is sad.", h:"סוף הסרט עצוב.", c:"fun"},
+      {e:"We love the Dead Sea.", h:"אנחנו אוהבים את ים המלח.", c:"travel"},
+      /* richer words, the same grammar */
+      {e:"The main problem is the budget.", h:"הבעיה העיקרית היא התקציב.", c:"work", r:1},
+      {e:"Education is a basic right.", h:"חינוך הוא זכות בסיסית.", c:"learn", r:1, n:"חינוך באופן כללי, ולכן בלי the. The education in this school היה מדבר על החינוך שם."},
+      {e:"The government supports small businesses.", h:"הממשלה תומכת בעסקים קטנים.", c:"work", r:1},
+      {e:"The first impression is important.", h:"הרושם הראשוני חשוב.", c:"friends", r:1},
+      {e:"Honesty is the best policy.", h:"יושר הוא המדיניות הטובה ביותר.", c:"feel", r:1},
+      {e:"The internet is down again.", h:"האינטרנט שוב לא עובד.", c:"tech", r:1},
+      {e:"The price of gas is very high.", h:"מחיר הדלק גבוה מאוד.", c:"daily", r:1},
+      {e:"Technology changes the way we work.", h:"הטכנולוגיה משנה את הדרך שבה אנחנו עובדים.", c:"tech", r:1, n:"בעברית ״הטכנולוגיה״ עם ה״א, ובאנגלית מדברים עליה בכלל, ולכן בלי the."},
+      {e:"The roof of the building is damaged.", h:"הגג של הבניין פגום.", c:"home", r:1},
+      {e:"Patience is the key to good teaching.", h:"סבלנות היא המפתח להוראה טובה.", c:"learn", r:1},
+      {e:"The sun rises at six.", h:"השמש זורחת בשש.", c:"daily", r:1},
+      {e:"Nature is a great teacher.", h:"הטבע הוא מורה נהדר.", c:"travel", r:1}
     ]
   }
   ],

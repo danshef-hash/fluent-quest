@@ -1,6 +1,6 @@
 /* World 3, unit 7: joining sentences. Relative clauses (who, which, that, where, whose; dropping that; preposition at the end) and connectors (because / because of, so, but, although, even though, however, to / so that, while). */
 window.UNITS.push({
-  id: "u3g", world: 3, order: 7,
+  id: "u3g", world: 3, order: 10,
   chapter: "עולם 3 · יום ראשון בעבודה",
   title: "לחבר משפטים",
   story: "ערב מקצועי אחרי העבודה. שרה, מפתחת מחברה אחרת, שואלת על החברה שלך, על מה שאתה עושה ולמה עברת מהוראה לטכנולוגיה. בסוף היחידה תדבר ברצף: תתאר אנשים ודברים בתוך המשפט, ותחבר סיבה, תוצאה, ניגוד ומטרה, במקום שורה של משפטים קצרים.",

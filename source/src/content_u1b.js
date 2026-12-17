@@ -135,7 +135,20 @@ window.UNITS.push({
       {e:"My friend works in a hospital.", h:"החבר שלי עובד בבית חולים.", c:"friends"},
       {e:"I want a new laptop.", h:"אני רוצה מחשב נייד חדש.", c:"tech"},
       {e:"Everybody makes mistakes.", h:"כולם עושים טעויות.", c:"feel", n:"everybody פירושו ״כולם״, אבל באנגלית מתייחסים אליו כמו לאדם אחד (he), ולכן makes."},
-      {e:"He studies at night.", h:"הוא לומד בלילה.", c:"learn", n:"study נגמר ב־y שלפניה עיצור (d), ולכן ה־y מתחלפת ב־ies: study ← studies."}
+      {e:"He studies at night.", h:"הוא לומד בלילה.", c:"learn", n:"study נגמר ב־y שלפניה עיצור (d), ולכן ה־y מתחלפת ב־ies: study ← studies."},
+      /* richer words, the same grammar */
+      {e:"The company offers flexible hours.", h:"החברה מציעה שעות גמישות.", c:"work", r:1},
+      {e:"I prefer direct feedback.", h:"אני מעדיף משוב ישיר.", c:"work", r:1},
+      {e:"She manages a team of twelve people.", h:"היא מנהלת צוות של שנים־עשר אנשים.", c:"work", r:1},
+      {e:"Most parents worry about screen time.", h:"רוב ההורים מודאגים מזמן מסך.", c:"home", r:1},
+      {e:"The software updates itself every week.", h:"התוכנה מתעדכנת לבד כל שבוע.", c:"tech", r:1},
+      {e:"My wife handles the finances at home.", h:"אשתי מטפלת בכספים בבית.", c:"home", r:1},
+      {e:"She always notices small changes.", h:"היא תמיד שמה לב לשינויים קטנים.", c:"learn", r:1},
+      {e:"He explains complicated ideas in simple words.", h:"הוא מסביר רעיונות מסובכים במילים פשוטות.", c:"learn", r:1},
+      {e:"This job requires patience.", h:"העבודה הזאת דורשת סבלנות.", c:"work", r:1},
+      {e:"We share the responsibility equally.", h:"אנחנו חולקים את האחריות שווה בשווה.", c:"home", r:1},
+      {e:"The museum attracts thousands of visitors.", h:"המוזיאון מושך אלפי מבקרים.", c:"travel", r:1},
+      {e:"I usually avoid arguments.", h:"אני בדרך כלל נמנע מוויכוחים.", c:"feel", r:1}
     ]
   },
   {
@@ -251,7 +264,20 @@ window.UNITS.push({
       {e:"I don't play video games.", h:"אני לא משחק במשחקי וידאו.", c:"fun"},
       {e:"It doesn't cost much.", h:"זה לא עולה הרבה.", c:"food"},
       {e:"He isn't at home, and he doesn't answer.", h:"הוא לא בבית, והוא לא עונה.", c:"friends", n:"שתי שלילות במשפט אחד: at home הוא מקום, ולכן isn't. answer הוא פועל, ולכן doesn't."},
-      {e:"My laptop doesn't have a camera.", h:"למחשב הנייד שלי אין מצלמה.", c:"tech", n:"״אין לו״ על מכשיר הוא doesn't have, כלומר ״הוא לא מחזיק״. אחרי doesn't בא have, לא has."}
+      {e:"My laptop doesn't have a camera.", h:"למחשב הנייד שלי אין מצלמה.", c:"tech", n:"״אין לו״ על מכשיר הוא doesn't have, כלומר ״הוא לא מחזיק״. אחרי doesn't בא have, לא has."},
+      /* richer words, the same grammar */
+      {e:"He doesn't respond to emails on weekends.", h:"הוא לא עונה למיילים בסופי שבוע.", c:"work", r:1},
+      {e:"I don't agree with that conclusion.", h:"אני לא מסכים עם המסקנה הזאת.", c:"work", r:1},
+      {e:"The price doesn't include breakfast.", h:"המחיר לא כולל ארוחת בוקר.", c:"travel", r:1},
+      {e:"They don't recognize my voice.", h:"הם לא מזהים את הקול שלי.", c:"friends", r:1},
+      {e:"She doesn't share personal information online.", h:"היא לא משתפת מידע אישי ברשת.", c:"tech", r:1},
+      {e:"We don't have access to the file.", h:"אין לנו גישה לקובץ.", c:"tech", r:1},
+      {e:"This method doesn't suit every student.", h:"השיטה הזאת לא מתאימה לכל תלמיד.", c:"learn", r:1},
+      {e:"I don't regret my decision.", h:"אני לא מתחרט על ההחלטה שלי.", c:"feel", r:1},
+      {e:"The new policy doesn't affect our team.", h:"המדיניות החדשה לא משפיעה על הצוות שלנו.", c:"work", r:1},
+      {e:"My parents don't trust online banks.", h:"ההורים שלי לא סומכים על בנקים ברשת.", c:"home", r:1},
+      {e:"He doesn't admit his mistakes.", h:"הוא לא מודה בטעויות שלו.", c:"feel", r:1},
+      {e:"The app doesn't support older phones.", h:"האפליקציה לא תומכת בטלפונים ישנים.", c:"tech", r:1}
     ]
   }
   ],
