@@ -25,7 +25,7 @@ function sandbox(stored, tts) {
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
     "SET,gramOn,KEYD,bkDue,curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
-    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
+    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
 }
@@ -746,6 +746,47 @@ test("the backup reminder: after 3 days of use, 7 days with no backup or 14 sinc
   assert.strictEqual(t.bkDue(now, null), 0, "no backup tool on the page");
   P.bks = now + 7 * day; assert.strictEqual(t.bkDue(now, now - 15 * day), 0, "in a week");
   assert.strictEqual(t.bkDue(now + 8 * day, now - 15 * day), 23, "and back after the week");
+});
+/* ---------- the sentence checker (check.js) ---------- */
+test("the sentence checker: no remark on any sentence of the course, nor on the tricky right sentences of the fixture", () => {
+  const CK = JSON.parse(fs.readFileSync(path.join(FIX, "checker.json"), "utf8")), all = new Set(CK.good);
+  const add = x => { if (typeof x === "string" && /[A-Za-z]/.test(x) && !/[\u0590-\u05FF]/.test(x) && x.split(" ").length >= 2) all.add(x.replace(/[{}]/g, "").replace(/^\+/, "").trim()); };
+  UNITS.forEach(u => { u.tools.forEach(x => (x.examples || []).forEach(e => { add(e.e); (Array.isArray(e.a) ? e.a : []).forEach(add); })); if (u.scene) u.scene.q.forEach(q => { add(q.e); q.m.split(" / ").forEach(add); }); });
+  Object.values(MIS).forEach(M => (M.q || []).forEach(q => { add(q.e); (q.m || "").split(" / ").forEach(add); }));
+  const bad = [];
+  all.forEach(x => { const r = t.ckRun(x); if (r.issues.length || r.spell.length) bad.push(x + "  →  " + r.issues.map(i => i.from + " → " + i.to).concat(r.spell.map(i => i.w + " → " + i.to)).join("; ")); });
+  assert.ok(all.size > 4000, "sentences: " + all.size);
+  assert.deepStrictEqual(bad.slice(0, 8), [], bad.length + " right sentences got a remark");
+});
+test("the sentence checker finds the typical mistakes of Hebrew speakers, and fixes them as the fixture says", () => {
+  const CK = JSON.parse(fs.readFileSync(path.join(FIX, "checker.json"), "utf8"));
+  CK.bad.forEach(([wrong, fixed, spell]) => {
+    const r = t.ckRun(wrong);
+    assert.ok(r.issues.length || r.spell.length, "no remark on: " + wrong);
+    if (fixed) assert.strictEqual(r.fixed, fixed, wrong);
+    assert.strictEqual(JSON.stringify(r.spell.map(x => x.to)), JSON.stringify(spell), "spelling of: " + wrong);
+    r.issues.forEach(x => {
+      assert.ok(x.why && /[\u0590-\u05FF]/.test(x.why), "an explanation in Hebrew: " + wrong);
+      assert.ok(!/"/.test(x.why) && !/ — | – /.test(x.why), "no ASCII quote or long dash in: " + x.why);
+      assert.ok(!/undefined|null|NaN/.test(x.why + x.to), "a hole in: " + wrong + " → " + x.to + " / " + x.why);
+    });
+  });
+  assert.ok(CK.bad.length >= 150);
+});
+test("the sentence checker: the result page, speech mode, and 'you did not use the structure' only where it is sure", () => {
+  const r = t.ckRun("She work in a bank.", "ps"), h = t.ckHTML(r, { tag: "I work / She works" });
+  assert.strictEqual(r.fixed, "She works in a bank.");
+  assert.ok(/מצאתי דבר אחד לתקן/.test(h) && /She works in a bank\./.test(h) && /data-say/.test(h), "the page shows the fix and plays it");
+  const ok = t.ckHTML(t.ckRun("I work in Tel Aviv.", "ps"), { tag: "I work / She works" });
+  assert.ok(/לא מצאתי טעויות מוכרות/.test(ok) && /השתמשת במבנה/.test(ok));
+  assert.strictEqual(t.ckUses("I like it.", "psn"), false, "negatives are sure");
+  assert.strictEqual(t.ckUses("The man I met.", "rel"), null, "relative clauses without who are not sure, so no remark");
+  const sp = t.ckRun("i dont know what i want", null, { speech: true });
+  assert.ok(!sp.issues.length && !sp.spell.length, "the phone's dictation is not marked for capitals and apostrophes");
+  assert.ok(t.ckRun("I am live near Tel Aviv and i dont have a car", null, { speech: true }).issues.some(x => !x.soft), "but grammar still is");
+  const mine = t.ckRun("I born in Haifa. My brother live with a freind.");
+  assert.strictEqual(mine.fixed, "I was born in Haifa. My brother lives with a friend.");
+  assert.strictEqual(JSON.stringify(mine.spell), JSON.stringify([{ w: "freind", to: "friend" }]));
 });
 test("a reason that names who never takes a word that comes after a small word (The umbrella by the door is…)", () => {
   const bad = []; let n = 0;

@@ -553,3 +553,10 @@ body .needai{display:none!important}body.has-ai .needai{display:block!important}
 main a:not([class]),.view a:not([class]){padding:10px 3px;margin:-10px -3px;-webkit-tap-highlight-color:transparent}
 .bkr{margin:14px 16px 0;padding:14px 16px;background:var(--card);border:2px solid var(--sky);border-radius:var(--r)}.bkr b{display:block;font-size:16px}.bkr p{margin:4px 0 12px;font-size:15px;color:var(--mut)}.bkr .grid2{gap:8px}
 #top .brand{white-space:nowrap}@media (max-width:340px){#top .brand{font-size:23px}}
+.ck{margin-top:12px;padding:14px 16px;background:var(--card);border:2px solid var(--line);border-radius:var(--r)}.ck h3{margin:0 0 6px;font-size:17px}
+.ck.mini{margin-top:8px;padding:10px 12px;border-width:1.5px}
+.ckx{padding:10px 0;border-top:1px solid var(--line)}.ck h3+.ckx,.ckx:first-child{border-top:0;padding-top:4px}
+.ckp{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:18px;font-weight:700;line-height:1.35}
+.ckf{color:var(--red)}.ckt{color:var(--teal)}.ckx.soft .ckf{color:var(--mut)}.ckp s{font-weight:400;font-size:15px;color:var(--mut)}
+.ckx p{margin:6px 0 0;font-size:15px;line-height:1.55}
+.cku{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:var(--nobg);font-size:15px}.cku.ok{background:var(--okbg);color:var(--teal)}

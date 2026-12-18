@@ -109,7 +109,15 @@ def special(pg, step=0):
     if pg.locator("[data-act=srev]").count():
         pg.click("[data-act=srev]")
     elif pg.locator("#meT").count():
-        pg.fill("#meT", "I work near my home.")
+        # the checker on the phone: a typical mistake, the fix it offers, and saving the fixed sentence
+        pg.fill("#meT", "I am work near my home.")
+        pg.click("[data-act=mesave]")
+        pg.wait_for_selector("#mefb .ck")
+        assert "מצאתי" in pg.inner_text("#mefb"), pg.inner_text("#mefb")
+        pg.click("[data-act=mefix]")
+        pg.wait_for_timeout(40)
+        assert pg.input_value("#meT") == "I work near my home.", pg.input_value("#meT")
+        assert "לא מצאתי" in pg.inner_text("#mefb"), pg.inner_text("#mefb")
         pg.click("[data-act=mesave]")
         pg.wait_for_timeout(40)
         return True

@@ -215,7 +215,17 @@ function pairHTML2(it){const p=it.src,b=x=>`<div class="card" style="margin:8px 
 /* bridges: the Hebrew thought first, then a tap shows the English */
 function bridgeHTML(it){return `<p class="mut">נסה להגיד כל משפט באנגלית, ואז לחץ כדי לבדוק:</p>${it.src.map(b=>`<details class="flip card"><summary><b>${esc(b.h)}</b><span class="mut small">לחץ לבדיקה</span></summary><div class="row" style="flex-wrap:nowrap;margin-top:6px">${playBtn(b.e.replace(/…/g,''))}<div class="ltr" style="flex:1;font-size:20px;font-weight:700;color:var(--sky)">${esc(b.e)}</div></div><p style="margin:8px 0 0">${fmt(b.n)}</p></details>`).join('')}${stepNext()}`}
 function meHTML(it){const t=it.src,m=P.me[t.id]||'';return `<p style="font-size:18px">אמור משפט אחד אמיתי עליך, עם המבנה הזה:</p><div class="seen"><div class="ltr" style="font-size:20px;font-weight:700">${esc(t.tag)}</div></div>
- <div class="row" style="align-items:flex-start;flex-wrap:nowrap;margin-top:14px"><textarea id="meT" rows="2" dir="ltr" placeholder="Something true about you" autocomplete="off" spellcheck="false">${esc(m)}</textarea>${micBtn('meT')}</div>${acts('<button class="btn wide" data-act="mesave">שמור</button><button class="ghost wide" data-act="next">לדלג</button>')}`}
+ <div class="row" style="align-items:flex-start;flex-wrap:nowrap;margin-top:14px"><textarea id="meT" rows="2" dir="ltr" placeholder="Something true about you" autocomplete="off" spellcheck="false">${esc(m)}</textarea>${micBtn('meT')}</div><div id="mefb"></div>${acts('<button class="btn wide" data-act="mesave" id="meGo">לבדוק</button><button class="ghost wide" data-act="next">לדלג</button>')}`}
+/* the learner's own sentence: the first tap checks it on the phone (check.js), the next one saves.
+   With a fix, the main button puts the fixed sentence in the box (and checks it again); saving as written stays one tap away */
+function meActs(st){const A=document.querySelector('#view .acts');if(!A)return;const B=(act,cls,txt,id)=>`<button class="${cls} wide" data-act="${act}"${id?` id="${id}"`:''}>${txt}</button>`;
+ A.innerHTML=st==='fix'?B('mefix','btn','להשתמש במשפט המתוקן')+B('mesave','ghost','לשמור כמו שכתבתי','meGo'):st==='ok'?B('mesave','btn','לשמור ולהמשיך','meGo')+B('next','ghost','לדלג'):st==='asis'?B('mesave','btn','לשמור כמו שכתבתי','meGo')+B('next','ghost','לדלג'):B('mesave','btn','לבדוק שוב','meGo')+B('next','ghost','לדלג')}
+function meCheck(){const f=$('#meT'),v=(f&&f.value||'').trim(),it=S.items[S.i];if(!v){toast('כתוב או הכתב משפט אחד, או לחץ ״לדלג״.');return}
+ if(it._ck===v){P.me[it.t]=v;addSpoken();next();return}
+ it._ck=v;const r=ckRun(v,it.t),bad=r.issues.some(x=>!x.soft)||r.spell.length>0;it._fix=bad&&r.fixed&&r.fixed!==v?r.fixed:null;
+ const box=$('#mefb');if(box)box.innerHTML=ckHTML(r,{tag:(TM[it.t]||{}).tag});meActs(it._fix?'fix':bad?'asis':'ok');sfx(bad?'tap':'clack');
+ if(f&&!f._ckw){f._ckw=1;f.addEventListener('input',()=>{if(it._ck!==(f.value||'').trim()&&it._ck!==null){it._ck=null;it._fix=null;meActs('again')}})}}
+function meFix(){const f=$('#meT'),it=S.items[S.i];if(f&&it._fix){f.value=it._fix;meCheck()}}
 /* the guided builder: one wagon at a time; a wrong one says why, and stays out */
 function wagHTML(it){it._p=0;it._err=0;it._done=false;it._bad=[];while(it._p<it.w.length&&!it.w[it._p].o)it._p++;
  return `<div class="q">${esc(it.src.h)}</div><div class="card wagc"><div class="track"><div class="train" id="wtr"></div></div></div><div id="wq"></div><div id="fb"></div>`}

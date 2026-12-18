@@ -49,7 +49,7 @@ Change nothing else: no code, no tests, no other content, no new features.
 
 ## The checks
 
-1. `node source/tests/test_logic.js` ends with `0 failed`.
+1. `node source/tests/test_logic.js` ends with `0 failed`. If the test of the sentence checker ("no remark on any sentence of the course") names a new sentence, the checker sees a mistake in it: read the remark. If the sentence really is wrong, fix it. If it is right, replace it with another sentence. Do not change `check.js` or its fixture.
 2. For each tool: `node source/tools/examples.js <tool> <index of the first new sentence>`. Read every new sentence:
    - It has a breakdown and at least one question (no `NO BREAKDOWN`, no `NO GAP`), and every breakdown line is true for this sentence.
    - **Every wrong option is wrong in every reading**: it is not correct English that fits the Hebrew, and not just a less common way to say it. If one could be right, replace the sentence.
