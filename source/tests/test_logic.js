@@ -25,7 +25,7 @@ function sandbox(stored, tts) {
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
     "SET,gramOn,KEYD,bkDue,curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
-    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
+    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
 }
@@ -746,6 +746,31 @@ test("the backup reminder: after 3 days of use, 7 days with no backup or 14 sinc
   assert.strictEqual(t.bkDue(now, null), 0, "no backup tool on the page");
   P.bks = now + 7 * day; assert.strictEqual(t.bkDue(now, now - 15 * day), 0, "in a week");
   assert.strictEqual(t.bkDue(now + 8 * day, now - 15 * day), 23, "and back after the week");
+});
+/* ---------- the grammar GPS (gps.js) ---------- */
+test("the grammar GPS reads a Hebrew sentence: the structure (or the question it asks), the verb, and the start of the English sentence", () => {
+  const G = JSON.parse(fs.readFileSync(path.join(FIX, "gps.json"), "utf8"));
+  assert.ok(G.he.length >= 100, "cases: " + G.he.length);
+  G.he.forEach(([he, k, verb, text]) => {
+    const a = t.gpsRead(he), got = a.kind || ("?" + a.ask.o.map(x => x[0]).join("/"));
+    assert.strictEqual(got, k, he);
+    const v = (/^(if1|if2|if3|wish)$/.test(a.kind) ? a.v1 : a.verbs[0]) || "";
+    assert.strictEqual(v, verb, "the verb of: " + he);
+    const c = a.kind ? t.gpsCars(a, a.kind, a.sub ? null : a.si, a.sub, v, a.kind === "want" ? (a.verbs.find(x => x !== "want") || "") : a.v2) : null;
+    assert.strictEqual(c ? c.text : "", text, "the start of: " + he);
+    a.cues.forEach(c => assert.ok(/[\u0590-\u05FF]/.test(c.why) && !/"/.test(c.why) && !/ — | – /.test(c.why), "a Hebrew reason without ASCII quotes: " + c.why));
+    if (a.ask) a.ask.o.forEach(([kk]) => assert.ok(t.gpsK(kk, a), "an answer that leads nowhere: " + kk));
+  });
+});
+test("the grammar GPS tells which structure an English sentence uses, and every structure has a name, an explanation and a tool", () => {
+  const G = JSON.parse(fs.readFileSync(path.join(FIX, "gps.json"), "utf8"));
+  G.en.forEach(([en, k]) => assert.strictEqual(t.gpsEn(en), k, en));
+  Object.keys(t.GPSOK).forEach(k => { const K = t.gpsK(k); assert.ok(K && K.n && K.s, "no name: " + k); assert.ok(t.TM[K.tool], "no tool for " + k + ": " + K.tool); });
+  /* the sentences of the course are read as their own structure: a sample from the tools that teach each one */
+  const want = { ps: "ps", pc: "pc", pst: "past|was", psc: "pastc", gt: "going", wil: "will", ever: "pp", dur: "pp|ppc", usd: "used", can: "can", must: "must|had|mustnt", shd: "should", if1: "if1", if2: "if2|wish|would", if3: "if3", shh: "shh", pas: "pas|born", thr: "thr", mby: "might|could", wantto: "want" };
+  const miss = [];
+  Object.entries(want).forEach(([tool, ok]) => { const ex = (t.TM[tool].examples || []).filter(e => !/\?/.test(e.e) && (!/^if/.test(tool) || /\bif\b/i.test(e.e))); const hit = ex.filter(e => new RegExp("^(" + ok + ")$").test(t.gpsEn(e.e.replace(/[{}]/g, "")))).length; if (hit / ex.length < 0.7) miss.push(tool + " " + hit + "/" + ex.length); });
+  assert.deepStrictEqual(miss, [], "the English reader misses the structure of a tool's own sentences");
 });
 /* ---------- the sentence checker (check.js) ---------- */
 test("the sentence checker: no remark on any sentence of the course, nor on the tricky right sentences of the fixture", () => {

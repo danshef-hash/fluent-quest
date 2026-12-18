@@ -56,7 +56,7 @@ const TOOL_ENG={be1:'be',beq:'be',just:'pp',yet:'pp',ps:'ps',psn:'ps',doq:'ps',w
 const TIME_DEFAULT={ps:'habit',psn:'habit',ever:'life',dur:'dur',past:'past'};
 const TL={habit:'הרגל או עובדה: חוזר, או נכון תמיד',now:'עכשיו, בתהליך (או בתקופה הזאת)',past:'קרה ונגמר, בזמן מסוים בעבר',pastint:'היה באמצע, ברגע מסוים בעבר',life:'מתישהו בחיים, עד עכשיו (בלי זמן)',dur:'התחיל בעבר ועדיין נמשך',future:'בעתיד: תוכנית, החלטה או תחזית',unreal:'דמיון: לא אמיתי, או לא עכשיו',pasthabit:'הרגל בעבר שכבר לא קיים',regret:'חרטה או דמיון על העבר: איך זה היה יכול להיות אחרת'};
 
-function conj(st,form,si,vi){const S=ESUBJ[si],V=EVERB[vi];const he=S.k==='he3',I=S.k==='i';
+function conj(st,form,si,vi){const S=typeof si==='object'?si:ESUBJ[si],V=typeof vi==='object'?vi:EVERB[vi];const he=S.k==='he3',I=S.k==='i';
  const be=I?'am':he?'is':'are',bec=I?"I'm":S.w+(he?"'s":"'re"),was=(I||he)?'was':'were',have=he?'has':'have';
  const cap=w=>w.charAt(0).toUpperCase()+w.slice(1),sub=[S.w,'subj','מי'];
  const vb=[V.b,'v','פועל בבסיס'],vi_=[ing(V.b),'ing','בתהליך'];
@@ -79,7 +79,7 @@ function conj(st,form,si,vi){const S=ESUBJ[si],V=EVERB[vi];const he=S.k==='he3',
   case 'must':c=form==='+'?[sub,[he?'has to':'have to','have','חובה'],vb]:form==='-'?[sub,[he?"doesn't":"don't",'do','do + not'],['have to','have','חובה'],vb]:[[he?'Does':'Do','do','קפץ קדימה'],sub,['have to','have','חובה'],vb];break;
   case 'used':c=form==='+'?[sub,['used to','v2','פעם'],vb]:form==='-'?[sub,["didn't",'do','did + not'],['use to','v2','פעם (בלי d)'],vb]:[['Did','do','did קפץ'],sub,['use to','v2','פעם (בלי d)'],vb];break;
  }
- const tm=ESTR[st].t[form];c=c.concat([[isBeSt(st)?EBE[vi%EBE.length].r:V.r,'rest',isBeSt(st)?'איך או איפה':'השאר']]).concat(tm?[[tm,'time','זמן']]:[]);
+ const tm=ESTR[st].t[form];c=c.concat([[isBeSt(st)?(typeof vi==='object'?vi.r:EBE[vi%EBE.length].r):V.r,'rest',isBeSt(st)?'איך או איפה':'השאר']]).concat(tm?[[tm,'time','זמן']]:[]);
  c[0]=[c[0][0]==='I'||/^I'/.test(c[0][0])?c[0][0]:cap(c[0][0]),c[0][1],c[0][2]];
  const text=c.map(x=>x[0]).join(' ')+(form==='?'?'?':'.');
  return {cars:c,text,rule:ERULE[st][form]}}

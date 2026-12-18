@@ -67,11 +67,11 @@ function toggleDict(id,btn){const f=document.getElementById(id);if(!SR||!f)retur
  if(navigator.onLine===false){toast('זיהוי דיבור צריך אינטרנט. בלי חיבור אפשר להקליד.');return}
  const base=f.value.trim()?f.value.trim()+' ':'';let fin='';
  let r;try{r=new SR()}catch(e){return}
- REC=r;r.lang='en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+ REC=r;const he=btn.dataset.lang==='he-IL';r.lang=he?'he-IL':'en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
  btn.classList.add('rec');btn.setAttribute('aria-pressed','true');
- r.onresult=e=>{let inter='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){fin+=x[0].transcript.trim()+' ';MICUSED=true}else inter+=x[0].transcript}f.value=(base+fin+inter).trim()};
+ r.onresult=e=>{let inter='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){fin+=x[0].transcript.trim()+' ';if(!he)MICUSED=true}else inter+=x[0].transcript}f.value=(base+fin+inter).trim()};
  r.onerror=e=>{const c=e&&e.error;if(c==='not-allowed'||c==='service-not-allowed')toast('המיקרופון לא אושר. אפשר לאשר בהגדרות האתר בדפדפן, או להקליד.');else if(c==='network')toast('זיהוי דיבור צריך אינטרנט. בלי חיבור אפשר להקליד.');else if(c==='no-speech')toast('לא שמעתי כלום. נסה שוב, קרוב יותר לטלפון.')};
  r.onend=()=>{REC=null;document.querySelectorAll('.mic').forEach(b=>{b.classList.remove('rec');b.setAttribute('aria-pressed','false')})};
  try{r.start()}catch(e){REC=null;btn.classList.remove('rec')}}
-const micBtn=id=>`<button class="play mic" data-mic="${id}" aria-label="דבר במקום להקליד" aria-pressed="false">${IC.mic}</button>`;
+const micBtn=(id,lang)=>`<button class="play mic" data-mic="${id}"${lang?` data-lang="${lang}"`:''} aria-label="${lang==='he-IL'?'אמור בעברית במקום להקליד':'דבר במקום להקליד'}" aria-pressed="false">${IC.mic}</button>`;
 const playBtn=s=>`<button class="play" data-say="${esc(s)}" aria-label="השמע">${IC.vol}</button>`;

@@ -451,6 +451,33 @@ def main():
         pg.wait_for_timeout(800)
         check(pg.locator("#morebox .ex").count() >= 1, "no new examples from the coach")
 
+        # the grammar GPS, which needs no coach: a Hebrew sentence, the structure and why, a wrong try, the right one, saving it
+        pg.evaluate("location.hash='#mine'")
+        pg.wait_for_timeout(150)
+        n0 = pg.evaluate("JSON.parse(localStorage.getItem('fq:mine')).length")
+        pg.fill("#mHe", "אני גר בגדרה כבר שלוש שנים")
+        pg.click("[data-act=gps]")
+        pg.wait_for_selector("#gpsc .gpsk")
+        check("present perfect continuous" in pg.inner_text("#gpsc .gpsk"), "the GPS did not find the structure")
+        check("I've" in pg.inner_text("#gpsc .gpsb") and "living" in pg.inner_text("#gpsc .gpsb"), "the GPS did not build the start of the sentence")
+        pg.fill("#gpsT", "I live in Gedera for three years.")
+        pg.click("[data-act=gpscheck]")
+        pg.wait_for_selector("#gpsr")
+        check("תכננו" in pg.inner_text("#gpsr") and "I've lived in Gedera" in pg.inner_text("#gpsr"), "the wrong structure was not caught: " + pg.inner_text("#gpsr")[:200])
+        pg.fill("#gpsT", "I've been living in Gedera for three years.")
+        pg.click("[data-act=gpscheck]")
+        pg.wait_for_timeout(100)
+        check("השתמשת במבנה שתכננו" in pg.inner_text("#gpsr"), "the right structure was not confirmed")
+        pg.click("[data-act=gpssave]")
+        pg.wait_for_timeout(300)
+        check(pg.evaluate("JSON.parse(localStorage.getItem('fq:mine')).length") == n0 + 1, "the GPS sentence was not saved")
+        pg.fill("#mHe", "הייתי צריך להתקשר אליה")
+        pg.click("[data-act=gps]")
+        pg.wait_for_selector("[data-act=gpsk][data-k=shh]")
+        pg.click("[data-act=gpsk][data-k=shh]")
+        pg.wait_for_timeout(100)
+        check("should have" in pg.inner_text("#gpsc .gpsb") and "called" in pg.inner_text("#gpsc .gpsb"), "the answer to the GPS question did not build the sentence")
+
         # the coach's part ends here; practice modes of the new steps
         for m in ("pick", "wag", "chain", "tiles", "shadow", "weak"):
             check(run_session(pg, m, shelf="talk" if m == "shadow" else "build"), f"practice mode {m} did not reach the summary")

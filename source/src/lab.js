@@ -69,7 +69,7 @@ function trcheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp'),v=(
 let CMP={st:'ps',f:'+',si:1,vi:0};
 function vCompass(){if(CMP.st==='ppc'&&!DURV.includes(CMP.vi))CMP.vi=0;const r=conj(CMP.st,CMP.f,CMP.si,CMP.vi),E=ESTR[CMP.st],u=UM[E.u];const tl=ENG_TOOL(CMP.st);
  const chips=(k,list)=>`<div class="filters" role="group" style="flex-wrap:wrap">${list.map(([v,l])=>`<button data-act="cmp" data-k="${k}" data-v="${v}" aria-pressed="${String(CMP[k])===String(v)}">${fmt(l)}</button>`).join('')}</div>`;
- return `<section class="band"><div class="kicker"><a href="#practice">תרגול</a></div><h1>מצפן הדקדוק</h1>${hostHTML('מה אתה רוצה להגיד? כל בחירה למטה משנה את הרכבת.')}
+ return `<section class="band"><div class="kicker"><a href="#practice">תרגול</a></div><h1>מצפן הדקדוק</h1>${hostHTML('מה אתה רוצה להגיד? כל בחירה למטה משנה את הרכבת.')}<p class="small"><a href="#mine">יש לך משפט משלך בעברית? המנווט ימצא לו את המבנה</a></p>
  <div class="card stage">${carsHTML(r.cars)}<div class="row" style="flex-wrap:nowrap">${playBtn(r.text)}<div class="ltr" style="flex:1;font-size:20px;font-weight:700;line-height:1.3">${esc(r.text)}</div></div></div>
  <h3 style="margin-top:20px">מה אתה רוצה להגיד?</h3>${chips('st',ESTR_ORDER.map(k=>[k,ESTR[k].n]))}
  <h3 style="margin-top:14px">איך?</h3>${chips('f',[['+','חיוב'],['-','שלילה'],['?','שאלה']])}

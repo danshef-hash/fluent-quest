@@ -560,3 +560,15 @@ main a:not([class]),.view a:not([class]){padding:10px 3px;margin:-10px -3px;-web
 .ckf{color:var(--red)}.ckt{color:var(--teal)}.ckx.soft .ckf{color:var(--mut)}.ckp s{font-weight:400;font-size:15px;color:var(--mut)}
 .ckx p{margin:6px 0 0;font-size:15px;line-height:1.55}
 .cku{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:var(--nobg);font-size:15px}.cku.ok{background:var(--okbg);color:var(--teal)}
+.gps{padding-top:14px}.gpsh{display:flex;gap:10px;align-items:flex-start}.gpsh .troll{width:56px;flex:none}.gpshe{margin:2px 0 0;font-size:18px;font-weight:600;line-height:1.5}
+.gpshe mark{background:var(--okbg);color:inherit;border-radius:6px;padding:0 3px;box-shadow:inset 0 -2px 0 var(--teal)}
+.gpsk{margin:14px 0 4px;padding:12px 14px;border-radius:var(--r);background:var(--nobg)}.gpsk h2{margin:2px 0;font-size:24px}.gpsk p{margin:0}
+.gpsw h3,.gpsl{margin:14px 0 6px;font-size:16px}.gpsw p{margin:4px 0;line-height:1.6}
+.gpsq .opts{display:grid;gap:8px;margin-top:10px}.gpsq .opts button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;padding:12px 14px}
+.gpsq .opts button b{direction:ltr;unicode-bidi:isolate}
+.gpsb,.gpse,.gpst,.gpsr{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.gpsb h3,.gpst h3,.gpsr h3{margin:0 0 8px;font-size:17px}
+.gpsx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.gpsx .chip{font-size:14px}
+.chip.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+.gpsin{flex:1;min-width:120px;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+#gpsV2{width:100%}
+a.card.gpsin1{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-bottom:12px}.gpsin1 b{display:block;font-size:16px}.gpsin1 .gico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--nobg);color:var(--sky);flex:none}.gpsin1 .gico svg{width:26px;height:26px}.gpsin1 .lgo{margin-inline-start:auto;color:var(--mut)}

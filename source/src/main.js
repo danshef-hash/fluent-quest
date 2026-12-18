@@ -102,7 +102,16 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'mfb':mFeedback();break;
  case 'mreset':MS=null;location.hash='#mission-'+el.dataset.m;break;
  case 'mlast':{const M=curM();MS.fb=missionOf(M.id).fb;MS.n=M.turns;render()}break;
- case 'mbuild':{const v=($('#mHe').value||'').trim();if(!v){$('#err').textContent='כתוב משפט בעברית קודם.';return}mBuild(v)}break;
+ case 'mbuild':{const v=($('#mHe').value||'').trim();if(!v){$('#err').textContent='כתוב משפט בעברית קודם.';return}GP=null;mBuild(v)}break;
+ case 'gps':case 'gpsex':{if(a==='gpsex'){const f=$('#mHe');if(f)f.value=el.dataset.v}const v=($('#mHe').value||'').trim();if(!v){$('#err').textContent='כתוב משפט בעברית קודם.';return}$('#err').textContent='';MB=null;gpsStart(v);renderGps();const c=$('#gpsc');if(c)c.scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'})}break;
+ case 'gpsgo':{const m=MINE.find(x=>x.id===el.dataset.id);if(m){MB=null;gpsStart(m.he);GP.pid=m.id;render();window.scrollTo(0,0)}}break;
+ case 'gpsk':if(GP){gpsPick(el.dataset.k);renderGps()}break;
+ case 'gpsre':if(GP){GP.k=null;GP.r=null;renderGps()}break;
+ case 'gpss':if(GP){gpsSync();const v=el.dataset.v;if(v==='s'){GP.sub=GP.a.sub;GP.si=null}else{GP.si=+v;GP.sub=null}renderGps()}break;
+ case 'gpsv':if(GP){gpsSync();GP.v=el.dataset.v;renderGps()}break;
+ case 'gpscheck':if(GP){gpsSync();gpsCheck()}break;
+ case 'gpssave':gpsSave();break;
+ case 'gpsnew':{GP=null;render();const f=$('#mHe');if(f){f.value='';f.focus()}window.scrollTo(0,0)}break;
  case 'msave':{const v=($('#mHe').value||'').trim();if(!v){$('#err').textContent='כתוב משפט בעברית קודם.';return}const x={id:'m'+Date.now().toString(36),he:v,en:'',ts:Date.now(),pending:true};MINE.unshift(x);saveMine();render();toast('המשפט נשמר. הוא יעובד כשהמאמן יהיה זמין.')}break;
  case 'mproc':{const m=MINE.find(x=>x.id===el.dataset.id);if(m){window.scrollTo(0,0);mBuild(m.he,m.id)}}break;
  case 'mhint':if(MB){MB.hn++;$('#mbox').innerHTML=mbHTML()}break;
@@ -172,6 +181,7 @@ async function moreEx(el){const id=el.dataset.id,t=TM[id],u=unitOf(id),box=$('#m
   box.innerHTML='<h3 style="margin-top:12px">דוגמאות חדשות מהמאמן</h3>'+exRows(r.examples)}catch(e){box.innerHTML=`<p class="mut small">${esc(aiErr(e))}</p>`}el.disabled=false}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){TTSB=s;say(s.dataset.say);return}const m=e.target.closest('[data-mic]');if(m){toggleDict(m.dataset.mic,m);return}const a=e.target.closest('[data-act]');if(a&&!a.disabled){TTSB=a.classList.contains('bigplay')?a:null;act(a.dataset.act,a)}});
 document.addEventListener('input',e=>{if(e.target&&e.target.id){const er=$('#err');if(er)er.textContent='';const er2=$('#err2');if(er2)er2.textContent=''}});
+document.addEventListener('change',e=>{if(GP&&e.target&&/^gpsV2?$/.test(e.target.id)){gpsSync();renderGps()}});
 document.addEventListener('visibilitychange',ttsWake);
 try{history.scrollRestoration='manual'}catch(e){}
 if(window.DG_APP)window.DG_APP.backedUp=()=>{if(cur==='home')render()};
