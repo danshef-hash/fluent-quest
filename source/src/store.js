@@ -9,7 +9,7 @@ const LK='fq:progress',MK='fq:mine',SK='fq:settings';
    (scene, mission) so the version inside Claude keeps reading them; cu = the unit on the home screen. */
 const blankTools=()=>{const o={};T.forEach(t=>o[t.id]={rec:0,build:0,say:0,fast:0,indep:0});o.v3={rec:0,fast:0};return o};
 const blankScene=()=>({first:null,last:null,ft:0,lt:0}),blankMission=()=>({done:0,fb:null,t:0});
-const blank=()=>({v:SCHEMA,u:0,days:[],spoken:0,answers:0,correct:0,recent:[],tools:blankTools(),deck:{},scene:blankScene(),mission:blankMission(),read:{},err:{},rate:1,
+const blank=()=>({v:SCHEMA,u:0,days:[],spoken:0,answers:0,correct:0,recent:[],tools:blankTools(),deck:{},scene:blankScene(),mission:blankMission(),read:{},err:{},rate:1,bks:0,
  xp:0,ach:{},best:0,freeze:0,fz7:0,fzd:'',frozen:[],daily:null,week:null,place:null,stat:{sessions:0,speedBest:0,reviewClear:0,allQuests:0,flowBest:0,raceBest:0,bridgeBest:0,comboBest:0},
  scenes:{},missions:{},cu:'',
  flu:[],recs:[],ladder:{},snd:{},lst:{},deb:0,

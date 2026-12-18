@@ -59,6 +59,19 @@ function wagonsIn(sent,h){const W=String(sent).split(/\s+/).filter(Boolean),L=W.
    for(const n of [2,3])if(isV(i+n)&&!/[,.?!]$/.test(W[i+n-1])&&!W.slice(i,i+n-1).some(z=>/[,.?!]$/.test(z)))return n;if(ask){for(const n of [2,3])if(WBASE.has(L[i+n])&&!WDET.has(L[i+n-1]))return n;return Math.min(2,W.length-i)}}
   return 0};
  const whoOf=(i,n)=>n===1&&WPRON[L[i]]?WPRON[L[i]]:/^(are|were|have|don't|aren't|weren't|haven't)$/.test(L[i+n]||'')?'pl':/^(is|was|has|doesn't|isn't|wasn't|hasn't)$/.test(L[i+n]||'')?'he3':n===1?'he3':/^(these|those|two|three|all)$/.test(L[i])||(/s$/.test(L[i+n-1])&&!/(ss|us|is)$/.test(L[i+n-1]))||/^(kids|people|children|parents|men|women)$/.test(L[i+n-1])?'pl':'he3';
+ /* inversion after a limiting word at the start (Never have I…, Seldom do we…, Not only is it…): the helper jumps before who */
+ const INVO=/^(never|seldom|rarely|little|hardly|scarcely|barely|only|not|under|at|in|nowhere|no)$/,AUX=/^(do|does|did|have|has|had|is|are|was|were|can|could|should|will|would|must|might|may)$/;
+ const clauseAt=i=>{let c=i;while(c>0&&!/[.?!;]$/.test(W[c-1]))c--;return c};
+ const opClean=(c,i)=>{for(let k=c;k<i;k++)if(/,$/.test(W[k])||isV(k)||WPRON[L[k]]||/^(that|which|who|when|if|because|whether|how|what|where)$/.test(L[k]))return false;return true};
+ const invOpen=i=>{const c=clauseAt(i);return c<i&&INVO.test(L[c])&&opClean(c,i)&&!/[?]/.test(W.slice(c).join(' ').replace(/[.!;].*$/,''))?W.slice(c,i).join(' '):''};
+ const invAt=(i,n)=>{const c=clauseAt(i);return INVO.test(L[c])&&opClean(c,i)&&!/[?]/.test(W.slice(c).join(' ').replace(/[.!;].*$/,''))&&AUX.test(L[i+n]||'')&&isSubj(i+n+1,true)>0};
+ /* who agrees with the verb: "The end of the movie is…" is about the end, but "Most of our clients are…" is about the clients */
+ const PREP=/^(of|in|to|at|on|for|with|by|from|about|near|behind|under|like|next|between|after|before|without)$/,QNT=/^(most|half|all|some|none|many|several|both|lots|plenty|the majority|the rest|a lot|a third|a quarter|two thirds|one third|\d+%|\d+ percent)$/;
+ const headOf=i=>{if(!i||!PREP.test(L[i-1]))return '';let j=i-1;while(j>0&&!/[,.?!;:]$/.test(W[j-1])&&!isV(j-1)&&!WBASE.has(L[j-1])&&!WPRON[L[j-1]]&&!/^(that|which|who|because|if|when|and|but|so|than|while|where)$/.test(L[j-1]))j--;
+  {const c=clauseAt(i);if(L[c]==='what'&&c<j)j=c}
+  if(j>=i-1)return '';const h=[];for(let k=j;k<i&&!PREP.test(L[k]);k++)h.push(W[k]);if(!h.length)return '';
+  if(L[i-1]==='of'&&QNT.test(h.join(' ').toLowerCase().replace(/^(about|almost|nearly|over|more than|less than) /,'')))return '';
+  const low=WDET.has(L[j])||/^(what|one|each|every)$/.test(L[j]);if(!low&&!/^[A-Z]/.test(W[j]))return '';const t=h.join(' ').replace(/[,.?!]+$/,'');return low?t.charAt(0).toLowerCase()+t.slice(1):t};
  for(let i=0;i<W.length;i++){const w=W[i],x=L[i],nx=L[i+1]||'',end=/[.?!;]$/.test(w);
   const done=()=>{if(end||/,$/.test(w)){if(end){ctx={need:'subj',by:''};subj='';who=''}}};
   /* there is, there are */
@@ -72,13 +85,20 @@ function wagonsIn(sent,h){const W=String(sent).split(/\s+/).filter(Boolean),L=W.
     const QH={what:'מה',where:'איפה, או לאן',when:'מתי',why:'למה',how:'איך',who:'מי'};const ds=WQ.filter(q=>q.toLowerCase()!==x);const a=ds[(W.length+x.length)%ds.length],c=ds[(W.length+x.length+2)%ds.length];push(dec(w,'q','מילת השאלה',[[a,`${a} הוא ״${QH[a.toLowerCase()]}״. כאן שואלים ״${QH[x]}״, ולכן ${capLike('A',x)}.`],[c,`${c} הוא ״${QH[c.toLowerCase()]}״. כאן שואלים ״${QH[x]}״, ולכן ${capLike('A',x)}.`]]));
     /* Who lives here? the question word is the one who does it */
     if(!/^(do|does|did|is|are|am|was|were|has|have|had)$/.test(nx)&&(WS[nx]||PS[nx]&&!WBASE.has(nx)||/ed$/.test(nx))){subj=w;who='he3'}ctx={need:'subj',by:'q'};continue}
+   {const op=AUX.test(x)?invOpen(i):'';const n=op?isSubj(i+1,true):0;if(n){const sw=W.slice(i+1,i+1+n).join(' ').replace(/[,.?!]+$/,''),wh=whoOf(i+1,n),he=wh==='he3',dof=/^(do|does|did)$/.test(x),M=/^(can|could|should|will|would|must|might|may)$/.test(x);
+    const flipW=[sw+' '+x,`אחרי ${op} בהתחלה הסדר מתהפך, כמו בשאלה: קודם ${x}, ואז ${sw}.`];
+    const o2=dof?[sw,`אחרי ${op} בהתחלה צריך קרון לפני מי, כמו בשאלה. כשאין קרון אחר במשפט, ${x} קופץ קדימה.`]:M?[x+' '+sw+' to',`אחרי ${x} הפועל בא מיד, בלי to.`]
+     :/^(have|has)$/.test(x)?[(x==='have'?'has':'have')+' '+sw,`עם ${sw} אומרים ${x}.`]:x==='had'?[(he?'have':'has')+' '+sw,`${he?'have':'has'} מדבר על עד עכשיו. כאן מדובר על משהו שקרה לפני רגע אחר, ולכן had.`]
+     :/^(am|is|are)$/.test(x)?[(he?'are':'is')+' '+sw,`עם ${sw} אומרים ${x}.`]:[(x==='was'?'were':'was')+' '+sw,`עם ${sw} אומרים ${x}.`];
+    flush();push(dec(W.slice(i,i+1+n).join(' '),'have','הקרון קפץ קדימה',[flipW,o2]));subj=sw;who=wh;i+=n;
+    ctx=dof||M?{need:'base',by:x,mod:M}:/^(have|has|had)$/.test(x)?{need:'v3',by:x}:{need:'ing?',by:x};if(/[.?!;]$/.test(W[i]))ctx={need:'subj',by:''};continue}}
    const q=/[?]/.test(W.slice(i).join(' '));
    if(WNEG[x]&&q&&(i===0||ctx.by==='q')){const n=isSubj(i+1,true);if(n){rest.push(w);flush();const sw=W.slice(i+1,i+1+n).join(' ');out.push({w:sw,k:'subj',l:'מי'});subj=sw;who=whoOf(i+1,n);i+=n;ctx=/^(isn't|aren't|wasn't|weren't)$/.test(x)?{need:'ing?',by:x}:{need:'base',by:x,mod:!/^(don't|doesn't|didn't)$/.test(x)};continue}}
    if(/^(do|does|did|am|is|are|was|were|have|has|can|could|should|will|would|shall)$/.test(x)&&q&&(i===0||ctx.by==='q'||/,$/.test(W[i-1]||'')||/[.?!]$/.test(W[i-1]||''))){const n=isSubj(i+1,true);if(n){const wh=whoOf(i+1,n),sw=W.slice(i+1,i+1+n).join(' '),he=wh==='he3',be=wh==='i'?'am':he?'is':'are';
      if(x==='do'||x==='does')push(dec(w,'do','הקרון של השאלה',[[x==='do'?'does':'do',x==='do'?`does בא רק עם he, she, it. עם ${sw} אומרים do.`:`עם ${sw} אומרים does, כי זה he, she או it.`],[be,`${be} פותח שאלה על תיאור, מקום או מקצוע. כאן יש פועל רגיל, ולכן ${x}.`]]));
      else if(x==='did')push(dec(w,'do','הקרון של השאלה',[[he?'does':'do',`${he?'does':'do'} שואל על הווה. השאלה כאן על משהו שכבר קרה, ולכן did.`],[he||wh==='i'?'was':'were','was ו־were שואלים על תיאור או על מקום. כאן יש פועל רגיל, ולכן did.']]));
      else if(/^(am|is|are)$/.test(x))push(dec(w,'be','הקרון של השאלה',[[he?'are':'is',`עם ${sw} אומרים ${x}.`],[he?'does':'do',`${he?'does':'do'} בא לפני פועל רגיל. כאן ${/ing[.?!]?$/.test(W.slice(i+1+n).find(z=>/ing/.test(z))||'')?'הפועל עם ing, והוא צריך':'אין פועל רגיל, יש תיאור או מקום, ולכן'} ${x}.`]]));
-     else if(/^(was|were)$/.test(x))push(dec(w,'be','הקרון של השאלה',[[x==='was'?'were':'was',`עם ${sw} אומרים ${x}.`],['did','did בא לפני פועל רגיל. כאן שואלים על תיאור או על מקום, ולכן '+x+'.']]));
+     else if(/^(was|were)$/.test(x))push(dec(w,'be','הקרון של השאלה',[[x==='was'?'were':'was',`עם ${sw} אומרים ${x}.`],['did',`did בא לפני פועל רגיל. כאן ${/ing[.?!]?$/.test(W.slice(i+1+n).find(z=>/ing/.test(z))||'')?'הפועל עם ing, והוא צריך':'שואלים על תיאור או על מקום, ולכן'} ${x}.`]]));
      else if(/^(have|has)$/.test(x)){if(isV3(L[i+1+n])||/^(ever|been|you|already|just)$/.test(L[i+1+n]||''))push(dec(w,'have','הקרון של השאלה',[[x==='have'?'has':'have',`עם ${sw} אומרים ${x}.`],['did','did שואל על רגע מסוים בעבר. כאן שואלים על ״עד עכשיו״, ולכן '+x+'.']]));else rest.push(w)}
      else{const alt=WMOD[x]||['do','am'];push(dec(w,'have','הקרון של השאלה',[['do '+sw+' '+x,`${x} הוא קרון שקופץ לבד. do מיותר.`],[be,`${be} מתאים לתיאור או למקום. כאן צריך ${x}.`]]));}
      flush();out.push({w:sw,k:'subj',l:'מי'});subj=sw;who=wh;i+=n;
@@ -92,7 +112,7 @@ function wagonsIn(sent,h){const W=String(sent).split(/\s+/).filter(Boolean),L=W.
      else{rest.push(w);ctx={need:'base',by:x.replace(/^i/,'I'),mod:true}}
      subj=s;who=WPRON[lc(s)];done();continue}}
    /* a subject before its verb */
-   {let n=isSubj(i);if(n&&x==='that'&&!BEW.test(nx))n=0;if(n){const sw=W.slice(i,i+n).join(' ').replace(/[,.?!]+$/,'');flush();out.push({w:W.slice(i,i+n).join(' '),k:'subj',l:'מי'});subj=/^[A-Z]/.test(sw)&&!/^I$/.test(sw)&&WDET.has(lc(sw.split(' ')[0]))?sw.charAt(0).toLowerCase()+sw.slice(1):WPRON[lc(sw)]&&sw!=='I'?sw.toLowerCase():sw;who=whoOf(i,n);i+=n-1;ctx={need:'verb',by:''};continue}}
+   {let n=isSubj(i);if(n&&x==='that'&&!BEW.test(nx))n=0;if(n&&invAt(i,n))n=0;if(n){const sw=W.slice(i,i+n).join(' ').replace(/[,.?!]+$/,'');flush();out.push({w:W.slice(i,i+n).join(' '),k:'subj',l:'מי'});subj=headOf(i)||(/^[A-Z]/.test(sw)&&!/^I$/.test(sw)&&WDET.has(lc(sw.split(' ')[0]))?sw.charAt(0).toLowerCase()+sw.slice(1):WPRON[lc(sw)]&&sw!=='I'?sw.toLowerCase():sw);who=whoOf(i,n);i+=n-1;ctx={need:'verb',by:''};continue}}
    if(IRR&&(x==='if'||x==='wish'))irr=true;rest.push(w);if(end)ctx={need:'subj',by:''};continue}
   if(WADV.has(x)&&!end){rest.push(w);continue}
   if(ctx.need==='subj'&&subj){ctx={need:'verb',by:''}}

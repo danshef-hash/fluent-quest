@@ -141,7 +141,7 @@ window.UNITS.push({
       {e:"I prefer direct feedback.", h:"אני מעדיף משוב ישיר.", c:"work", r:1},
       {e:"She manages a team of twelve people.", h:"היא מנהלת צוות של שנים־עשר אנשים.", c:"work", r:1},
       {e:"Most parents worry about screen time.", h:"רוב ההורים מודאגים מזמן מסך.", c:"home", r:1},
-      {e:"The software updates itself every week.", h:"התוכנה מתעדכנת לבד כל שבוע.", c:"tech", r:1},
+      {e:"The app installs updates every week.", h:"האפליקציה מתקינה עדכונים כל שבוע.", c:"tech", r:1},
       {e:"My wife handles the finances at home.", h:"אשתי מטפלת בכספים בבית.", c:"home", r:1},
       {e:"She always notices small changes.", h:"היא תמיד שמה לב לשינויים קטנים.", c:"learn", r:1},
       {e:"He explains complicated ideas in simple words.", h:"הוא מסביר רעיונות מסובכים במילים פשוטות.", c:"learn", r:1},
@@ -196,8 +196,8 @@ window.UNITS.push({
       {h:"למה צריך do בכלל", p:[
         "תחשוב על הרכבת. בשלילה, not נכנס מיד אחרי הקרון הראשון. ב־I'm not ready יש קרון (be), ו־not נכנס אחריו.",
         "ב־I work אין שום קרון לפני הפועל. לכן קוראים לקרון עזר בשם do. אין לו כאן משמעות של ״לעשות״: כל התפקיד שלו הוא לשאת את not, ובשאלות לקפוץ קדימה.",
-        "§be + not  →  I'm not ready.",
-        "§do + not  →  I don't work."
+        "§be + not → I'm not ready.",
+        "§do + not → I don't work."
       ]},
       {h:"be או do", p:[
         "זו ההחלטה הכי חשובה בשלילה. יש פועל של פעולה, הרגל או מצב (work, like, eat, live, know, understand)? don't או doesn't: I don't understand.",

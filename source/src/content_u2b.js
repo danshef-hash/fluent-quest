@@ -130,7 +130,7 @@ window.UNITS.push({
       {e:"The company is hiring engineers.", h:"החברה מגייסת מהנדסים.", c:"work", r:1},
       {e:"I'm considering a career change.", h:"אני שוקל שינוי קריירה.", c:"work", r:1},
       {e:"They're renovating the kitchen this month.", h:"הם משפצים את המטבח החודש.", c:"home", r:1},
-      {e:"The situation is improving slowly.", h:"המצב משתפר לאט.", c:"work", r:1},
+      {e:"The situation is improving this month.", h:"המצב משתפר החודש.", c:"work", r:1},
       {e:"He's struggling with the new system.", h:"הוא מתקשה עם המערכת החדשה.", c:"tech", r:1},
       {e:"Are you suggesting a different approach?", h:"אתה מציע גישה אחרת?", c:"work", r:1},
       {e:"The children are adapting to the new school.", h:"הילדים מסתגלים לבית הספר החדש.", c:"learn", r:1},
@@ -162,8 +162,8 @@ window.UNITS.push({
       {h:"מבחן מהיר", p:[
         "שאל את עצמך: אפשר להוסיף ״בדרך כלל״, ״תמיד״ או ״כל יום״? אז הפועל לבד.",
         "אפשר להוסיף ״ממש עכשיו״, ״בימים אלה״ או ״השבוע״? אז be + ing.",
-        "§usually, always, every day  →  I work",
-        "§right now, today, these days  →  I'm working"
+        "§usually, always, every day → I work",
+        "§right now, today, these days → I'm working"
       ]},
       {h:"המילים שעוזרות", p:[
         "מילים שמרמזות על הרגל: every day (כל יום), usually (בדרך כלל), always (תמיד), often (לעיתים קרובות), sometimes (לפעמים), never (אף פעם), on Mondays (בימי שני).",

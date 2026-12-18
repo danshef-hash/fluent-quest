@@ -187,7 +187,7 @@ I don't feel like {cooking} tonight.|לא בא לי לבשל הערב.|home|feel
 +She's responsible for {training} new employees.|היא אחראית להכשיר עובדים חדשים.|work
 +We avoid {sharing} passwords by email.|אנחנו נמנעים מלשתף סיסמאות במייל.|tech
 +The company considered {closing} two branches.|החברה שקלה לסגור שני סניפים.|work
-+He insists on {checking} every detail himself.|הוא מתעקש לבדוק כל פרט בעצמו.|work
++He insists on {checking} every detail.|הוא מתעקש לבדוק כל פרט.|work
 +Before {signing} the contract, we asked a lawyer.|לפני שחתמנו על החוזה, שאלנו עורכת דין.|work
 +Teachers spend hours {preparing} lessons.|מורים משקיעים שעות בהכנת שיעורים.|learn|spend time בא עם ing ובלי מילה קטנה באמצע: spend hours preparing.
 +This tool is useful for {analyzing} large files.|הכלי הזה שימושי לניתוח קבצים גדולים.|tech

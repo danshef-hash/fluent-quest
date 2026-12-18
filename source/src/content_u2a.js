@@ -248,7 +248,7 @@ window.UNITS.push({
       {e:"Did you get my message?", h:"קיבלת את ההודעה שלי?", c:"tech"},
       /* richer words, the same grammar */
       {e:"Did the client approve the proposal?", h:"הלקוח אישר את ההצעה?", c:"work", r:1},
-      {e:"We didn't expect such a strong reaction.", h:"לא ציפינו לתגובה כל כך חזקה.", c:"work", r:1},
+      {e:"We didn't expect their reaction.", h:"לא ציפינו לתגובה שלהם.", c:"work", r:1},
       {e:"Why did the negotiations fail?", h:"למה המשא ומתן נכשל?", c:"work", r:1},
       {e:"I didn't realize the meeting was online.", h:"לא שמתי לב שהישיבה מקוונת.", c:"work", r:1},
       {e:"Did you notice the difference?", h:"שמת לב להבדל?", c:"learn", r:1},
@@ -256,7 +256,7 @@ window.UNITS.push({
       {e:"How did you solve the problem?", h:"איך פתרת את הבעיה?", c:"tech", r:1},
       {e:"They didn't follow the instructions.", h:"הם לא פעלו לפי ההוראות.", c:"learn", r:1},
       {e:"What did you learn from that experience?", h:"מה למדת מהחוויה ההיא?", c:"feel", r:1},
-      {e:"Did the kids behave themselves?", h:"הילדים התנהגו יפה?", c:"home", r:1},
+      {e:"Did the kids eat their vegetables?", h:"הילדים אכלו את הירקות שלהם?", c:"home", r:1},
       {e:"The airline didn't refund our tickets.", h:"חברת התעופה לא החזירה לנו כסף על הכרטיסים.", c:"travel", r:1},
       {e:"When did you change your mind?", h:"מתי שינית את דעתך?", c:"friends", r:1}
     ]

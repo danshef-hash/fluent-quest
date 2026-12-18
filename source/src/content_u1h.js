@@ -207,7 +207,7 @@ Students get their grades {in} July.|תלמידים מקבלים את הציונ
 I check my messages {at} midnight.|אני בודק את ההודעות שלי בחצות.|tech
 The sale ends {on} Sunday.|המבצע נגמר ביום ראשון.|daily
 The kids wake up {at} six.|הילדים מתעוררים בשש.|home
-+The system updates itself {at} midnight.|המערכת מתעדכנת לבד בחצות.|tech
++The system restarts {at} midnight.|המערכת מופעלת מחדש בחצות.|tech
 +Payments arrive {on} the tenth of every month.|התשלומים מגיעים בעשרה בכל חודש.|work
 +We need your answer {by} the end of the day.|אנחנו צריכים את התשובה שלך עד סוף היום.|work
 +Our busiest season is {in} the fall.|העונה הכי עמוסה שלנו היא בסתיו.|work

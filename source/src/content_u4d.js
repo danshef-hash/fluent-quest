@@ -236,7 +236,7 @@ window.UNITS.push({
      y:"״חלקית״: I agree up to a point, או I partly agree. half לא בא כך בסוף המשפט. ו־agree צריך with לפני מי: agree with you, לא agree you."},
     {t:"sft", h:"אכפת לך לחכות רגע?", w:"Do you mind to wait a moment?", o:["Would you mind waiting a moment?","Do you mind to wait a moment?","Would you mind wait a moment?"],
      y:"אחרי mind בא פועל עם ing: Would you mind waiting? mind to wait שגוי. בעברית ״אכפת לך לחכות״ עם ל׳, ולכן מתפתים ל־to. בלי ing (mind wait) המבנה חסר."},
-    {t:"sft", h:"״אכפת לך לחכות?״ — ״לא, בכלל לא.״ (אחכה)", w:"Yes, of course.", o:["Not at all.","Yes, of course.","Yes, I mind."],
+    {t:"sft", h:"״אכפת לך לחכות?״ ״לא, בכלל לא.״ (אחכה)", w:"Yes, of course.", o:["Not at all.","Yes, of course.","Yes, I mind."],
      y:"על Would you mind…? עונים Not at all או Of course not כשמסכימים: ״לא אכפת לי״. Yes פירושו ״כן, אכפת לי״, כלומר סירוב. Yes, of course מבלבל, גם כשהכוונה טובה."},
     {t:"sft", h:"תהיתי אם תוכל לעזור לי.", w:"I was wondering if you can to help me.", o:["I was wondering if you could help me.","I was wondering if you can to help me.","I wondering if you could help me."],
      y:"I was wondering if you could + בסיס. could מתאים לעבר הרך של wondering, ואחרי can או could אין to. בלי was (I wondering) המשפט חסר."},

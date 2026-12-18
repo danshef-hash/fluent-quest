@@ -255,7 +255,7 @@ window.UNITS.push({
       {e:"There's too much information in this report.", h:"יש יותר מדי מידע בדוח הזה.", c:"work", r:1},
       {e:"How much experience do you have?", h:"כמה ניסיון יש לך?", c:"work", r:1},
       {e:"Too many choices confuse people.", h:"יותר מדי אפשרויות מבלבלות אנשים.", c:"feel", r:1},
-      {e:"He puts too much pressure on himself.", h:"הוא מפעיל יותר מדי לחץ על עצמו.", c:"feel", r:1},
+      {e:"He puts too much pressure on his team.", h:"הוא מפעיל יותר מדי לחץ על הצוות שלו.", c:"work", r:1},
       {e:"How many countries does the company operate in?", h:"בכמה מדינות החברה פועלת?", c:"work", r:1},
       {e:"We don't have much influence on prices.", h:"אין לנו הרבה השפעה על המחירים.", c:"work", r:1},
       {e:"Not many teachers use this method.", h:"לא הרבה מורים משתמשים בשיטה הזאת.", c:"learn", r:1},

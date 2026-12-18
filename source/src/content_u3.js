@@ -144,7 +144,7 @@ window.TOOLS = [
     {e:"Who did you go with?", h:"עם מי נסעת / הלכת?"},
     {e:"It was amazing. / It wasn't easy.", h:"היה מדהים. / לא היה קל."},
     {e:"… ago", h:"לפני … (משך זמן מעכשיו)", n:"two years ago, ולא before two years."},
-    {e:"Has anyone called? — Yes, … an hour ago.", h:"מישהו התקשר? כן, לפני שעה."}
+    {e:"Has anyone called? Yes, … an hour ago.", h:"מישהו התקשר? כן, לפני שעה."}
   ],
   sections: [
     {h:"מה זה אומר", p:[

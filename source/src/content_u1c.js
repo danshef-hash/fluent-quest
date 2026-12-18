@@ -129,14 +129,14 @@ window.UNITS.push({
       {e:"Do you cook at home?", h:"אתה מבשל בבית?", c:"food"},
       /* richer words, the same grammar */
       {e:"Does the company provide training?", h:"החברה מספקת הכשרה?", c:"work", r:1},
-      {e:"Do you consider yourself a patient person?", h:"אתה מחשיב את עצמך אדם סבלני?", c:"feel", r:1},
+      {e:"Do you find this method useful?", h:"השיטה הזאת נראית לך שימושית?", c:"learn", r:1},
       {e:"Does this method actually work?", h:"השיטה הזאת באמת עובדת?", c:"learn", r:1},
       {e:"Do your clients pay in advance?", h:"הלקוחות שלך משלמים מראש?", c:"work", r:1},
       {e:"Does the ticket include insurance?", h:"הכרטיס כולל ביטוח?", c:"travel", r:1},
       {e:"Do they accept foreign currency?", h:"הם מקבלים מטבע זר?", c:"travel", r:1},
       {e:"Does your manager encourage new ideas?", h:"המנהלת שלך מעודדת רעיונות חדשים?", c:"work", r:1},
       {e:"Do most students finish the course?", h:"רוב התלמידים מסיימים את הקורס?", c:"learn", r:1},
-      {e:"Does the program save my work automatically?", h:"התוכנה שומרת את העבודה שלי אוטומטית?", c:"tech", r:1},
+      {e:"Does the program save my work in the cloud?", h:"התוכנה שומרת את העבודה שלי בענן?", c:"tech", r:1},
       {e:"Do you recommend this restaurant?", h:"אתה ממליץ על המסעדה הזאת?", c:"food", r:1},
       {e:"Does he deserve another chance?", h:"מגיע לו עוד סיכוי?", c:"feel", r:1, n:"״מגיע לו״ הוא he deserves. בשאלה ה־s עוברת אל Does."},
       {e:"Do the neighbors complain about the noise?", h:"השכנים מתלוננים על הרעש?", c:"home", r:1}

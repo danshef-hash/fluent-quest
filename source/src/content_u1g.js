@@ -226,7 +226,7 @@ She keeps {her} documents on a cloud drive.|היא שומרת את המסמכי�
 +Every parent worries about {their} children's future.|כל הורה דואג לעתיד של הילדים שלו.|home|כשלא יודעים אם זה אבא או אימא, אומרים their גם על אדם אחד.
 +I keep {my} passport in a drawer.|אני שומר את הדרכון שלי במגירה.|travel
 +We update {our} software every month.|אנחנו מעדכנים את התוכנה שלנו כל חודש.|tech
-+Most people don't change {their} habits easily.|רוב האנשים לא משנים את ההרגלים שלהם בקלות.|feel
++Most people never change {their} habits.|רוב האנשים אף פעם לא משנים את ההרגלים שלהם.|feel
 +That black umbrella is {hers}.|המטרייה השחורה ההיא שלה.|daily
 +The last two seats are {ours}.|שני המקומות האחרונים שלנו.|travel
 +{Dana's} flight lands at noon.|הטיסה של דנה נוחתת בצהריים.|travel

@@ -24,7 +24,7 @@ function sandbox(stored, tts) {
     "\nglobalThis.__t={canon,same,bd,fmt,formulaHTML,paraHTML,exRuns,distract,v3opts,merge,migrate,blank,fix,deckUpdate,build,pool,mk,transferCode,loadTransfer," +
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
-    "SET,gramOn,KEYD,curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
+    "SET,gramOn,KEYD,bkDue,curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
     "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
@@ -735,6 +735,25 @@ test("a decision that the tool marks: the question is about it, both mistakes ar
 test("the order of the course: every structure is taught before the structures that stand on it", () => {
   const at = id => TOOLS.findIndex(x => x.id === id), need = { doq: "ps obj own ths", whq: "doq", plc: "be1 ps", tim: "ps", psc: "pst pc", whn: "psc pst", vto: "ps pst gt", ving: "vto pc", adv: "ps pst", sos: "qty mm cmp", ever: "pst", tag: "ever just pst wil can", sod: "ever pst wil", mby: "can wil", bet: "mby must pc", wantto: "vto obj", hdd: "pst ever just", hbn: "hdd dur psc", shh: "hdd", if3: "if2 hdd", mh: "bet", mgh: "mby", rep: "hdd", stry: "hdd psc", hsd: "pas pasm", slf: "obj own", fcn: "wil psc", fpf: "wil hdd", nrl: "rel conn", ptc: "hdd pas psc", eml: "nrl", mix: "if2 if3", rth: "cmp if2" };
   for (const id in need) for (const p of need[id].split(" ")) assert.ok(at(p) >= 0 && at(id) >= 0 && at(p) < at(id), id + " needs " + p + " before it");
+});
+test("the backup reminder: after 3 days of use, 7 days with no backup or 14 since the last one, and \"in a week\" moves it on", () => {
+  const P = t.blank(); t.setP(P); const day = 864e5, now = Date.parse("2026-12-30T12:00:00");
+  P.days = ["2026-12-28", "2026-12-29"]; assert.strictEqual(t.bkDue(now, 0), 0, "two days of use: too early");
+  P.days = ["2026-12-26", "2026-12-28", "2026-12-29"]; assert.strictEqual(t.bkDue(now, 0), 0, "4 days since the first day, no backup yet: still early");
+  P.days = ["2026-12-20", "2026-12-28", "2026-12-29"]; assert.strictEqual(t.bkDue(now, 0), -1, "10 days, never backed up");
+  assert.strictEqual(t.bkDue(now, now - 5 * day), 0, "a backup 5 days ago");
+  assert.strictEqual(t.bkDue(now, now - 15 * day), 15, "a backup 15 days ago");
+  assert.strictEqual(t.bkDue(now, null), 0, "no backup tool on the page");
+  P.bks = now + 7 * day; assert.strictEqual(t.bkDue(now, now - 15 * day), 0, "in a week");
+  assert.strictEqual(t.bkDue(now + 8 * day, now - 15 * day), 23, "and back after the week");
+});
+test("a reason that names who never takes a word that comes after a small word (The umbrella by the door is…)", () => {
+  const bad = []; let n = 0;
+  for (const tool of TOOLS) tool.examples.forEach((e, i) => { for (let k = 0; k < 8; k++) { const g = t.mk("gap:" + tool.id + ":" + i + ":" + k); if (!g) continue; n++; t.mcqQ(g);
+    for (const o in g._why) { const m = String(g._why[o]).match(/עם ([a-zA-Z][a-zA-Z '’]*?) (אומרים|הפועל)/); if (!m) continue; const at = e.e.toLowerCase().indexOf(m[1].trim().toLowerCase()); if (at < 0) continue;
+      const before = e.e.slice(0, at).trim().split(/\s+/).pop().toLowerCase();
+      if (/^(about |almost |nearly |over )?(most|half|all|some|none|many|several|both|lots|plenty|the majority|the rest|a lot|a third|a quarter|two thirds|one third|\d+%|\d+ percent) of$/i.test(e.e.slice(0, at).trim().replace(/^.*[,.;:] /, ""))) continue; /* "Most of our clients are": the clients decide */ if (/^(by|with|in|on|at|of|near|for|from|to|behind|under|about|without|like|next)$/.test(before)) bad.push(tool.id + ":" + i + " " + e.e + " (" + m[1] + ")"); } } });
+  assert.ok(n > 6000, "questions checked: " + n); assert.deepStrictEqual(bad, []);
 });
 test("words: 16 for every unit, no word twice, each with its Hebrew and a sentence that really has it", () => {
   const P = t.blank(); t.setP(P); const seen = new Set();

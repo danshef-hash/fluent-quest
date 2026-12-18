@@ -55,6 +55,7 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'notalk':noTalkNow();break;
  case 'mute':muteNow();break;
  case 'goal':P.goal=+el.dataset.v;save();render();break;
+ case 'bklater':P.bks=Date.now()+7*864e5;save();render();break;
  case 'setb':SET[el.dataset.k]=SET[el.dataset.k]===false;saveSet();render();if(el.dataset.k==='snd')sfx('ok');if(el.dataset.k==='fx'&&SET.fx)party(60);break;
  case 'resume':if(!resumeSession()){toast('לא הצלחתי לשחזר את השיעור. אפשר להתחיל אותו מחדש.');render()}break;
  case 'wag':wagTap(el);break;
@@ -172,4 +173,5 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(
 document.addEventListener('input',e=>{if(e.target&&e.target.id){const er=$('#err');if(er)er.textContent='';const er2=$('#err2');if(er2)er2.textContent=''}});
 document.addEventListener('visibilitychange',ttsWake);
 try{history.scrollRestoration='manual'}catch(e){}
+if(window.DG_APP)window.DG_APP.backedUp=()=>{if(cur==='home')render()};
 lookInit();boot();route();meetTrolley();aiChip();loadKey();regSW();

@@ -56,10 +56,17 @@ function pathRail(N,cur){const P0=[];let y=18,j=0;N.forEach((x,i)=>{if(x.sign)y+
  const d=k=>P0.slice(0,k).map((p,i)=>i?`C${P0[i-1][0]} ${(P0[i-1][1]+p[1])/2} ${p[0]} ${(P0[i-1][1]+p[1])/2} ${p[0]} ${p[1]}`:`M${p[0]} ${p[1]}`).join('');const full=d(N.length),done=cur<0?full:cur>0?d(cur+1):'';
  return {H,svg:`<svg class="rails" viewBox="-110 0 220 ${H}" width="220" height="${H}" aria-hidden="true"><path class="tie" d="${full}"/><path class="rl" d="${full}"/><path class="rg" d="${full}"/>${done?`<path class="tie on" d="${done}"/><path class="rl on" d="${done}"/><path class="rg" d="${done}"/>`:''}</svg>`}}
 function signHTML(x){const t=x.sign,m=t.id&&passed(t.id)?memInfo(t.id):null;return `<div class="sign" style="top:${x.y-92}px">${t.id?`<a href="#tool-${t.id}" aria-label="המדריך: ${esc(t.name)}"><b>${fmt(t.name)}</b>${m?`<span class="mk ${m.k}">${m.t}</span>`:uIcon('book')}</a>`:`<span><b>${esc(t.name)}</b></span>`}</div>`}
+/* A reminder to back up to a file, because the progress lives only on this phone. Only after 3 days of use; then after 7 days
+   without any backup, or 14 days since the last one. "In a week" moves it on 7 days (P.bks). Returns the days since the last
+   backup, -1 when there has never been one, and 0 when there is nothing to remind. */
+function bkDue(now=Date.now(),last=window.DG&&DG.last?DG.last():null){const day=864e5;if(last===null||!P.days||P.days.length<3||(P.bks||0)>now)return 0;
+ if(last)return now-last>=14*day?Math.floor((now-last)/day):0;
+ return now-new Date(P.days[0]+'T12:00:00').getTime()>=7*day?-1:0}
+function bkHTML(){const n=bkDue();if(!n)return'';return `<section class="bkr" role="note"><b>${n<0?'עוד לא גיבית':`עברו ${n} ימים מהגיבוי האחרון`}</b><p>ההתקדמות שמורה רק בטלפון הזה. קובץ גיבוי שומר עליה אם הטלפון יתאפס, יאבד או יוחלף.</p><div class="grid2"><button class="btn2" data-dgopen>לגבות עכשיו</button><button class="ghost" data-act="bklater">בעוד שבוע</button></div></section>`}
 function vHome(){rollDay();const u=curUnit(),N=nodesOf(u),cur=curIdx(N),nu=nextUp(),R=pathRail(N,cur),nx=nextUnit(u),fresh=!P.place&&!learnedTools().length&&!Object.keys(P.nd).length;
  const must=N.filter(x=>!x.opt||x.done),dn=must.filter(x=>x.done).length;
  return `<section class="uhead scene" data-w="${u.world}">${horizonHTML(u.world)}<div class="uh"><div style="flex:1"><div class="kicker">${esc(unitKicker(u))}</div><h1>${esc(u.title)}</h1></div><a class="uhb" href="#map" aria-label="כל היחידות">${IC.map}<span>יחידות</span></a></div><div class="ubar" role="img" aria-label="${dn} מתוך ${must.length} תחנות"><i style="width:${Math.round(100*dn/must.length)}%"></i></div></section>
- ${fresh?`<section class="welcome">${trolley('joy',{cls:'hop'})}<h2>ברוך הבא! אני טרולי</h2><p>לוחצים על הכפתור הצהוב, ומתחילים. כבר יודע קצת אנגלית? מבחן קצר ימצא לך את נקודת ההתחלה.</p><a href="#place" class="btn2">לבדוק את הרמה שלי</a></section>`:''}
+ ${fresh?`<section class="welcome">${trolley('joy',{cls:'hop'})}<h2>ברוך הבא! אני טרולי</h2><p>לוחצים על הכפתור הצהוב, ומתחילים. כבר יודע קצת אנגלית? מבחן קצר ימצא לך את נקודת ההתחלה.</p><a href="#place" class="btn2">לבדוק את הרמה שלי</a></section>`:bkHTML()}
  <section class="line" data-w="${u.world}" style="height:${R.H}px">${R.svg}${N.filter(x=>x.sign).map(signHTML).join('')}
  ${N.map((x,i)=>`<button class="nd ${x.done?'done':i===cur?'now':x.opt?'opt':''} k-${x.k}" style="top:${x.y}px;--x:${x.x}px" data-act="node" data-i="${i}" aria-label="${esc(x.t)}${x.tool?', '+esc(TM[x.tool].name):''}${x.done?', הושלם':''}">${i===cur?`<span class="ndb">${['resume','warm','boost'].includes(nu.k)?'כאן':'התחל'}</span>`:''}<span class="nc">${uIcon(x.done&&!['check','gate','boss','chest'].includes(x.k)?'check':x.ic)}</span><span class="nl">${esc(x.t)}</span></button>`).join('')}${cur>=0?trolSpot(N,cur,u):''}</section>
  <section class="band unext">${nx?`<div class="card" data-w="${nx.world}"><span class="small mut">${cur<0?'מוכן ליחידה הבאה':'בהמשך הדרך'}</span><h2>${esc(nx.title)}</h2><div class="grid2"><a class="btn2" href="#unit-${nx.id}">לעבור אליה</a><button class="btn2" data-act="gate" data-u="${u.id}">${P.nd['g:'+u.id]?'מבחן היחידה שוב':'לדלג עם מבחן'}</button></div></div>`:''}</section>
@@ -72,7 +79,7 @@ function run(attr){const d=document.createElement('div');d.innerHTML=`<button ${
 function modal(h){modalOff();const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="msheet" role="dialog" aria-modal="true"><button class="x" data-act="mclose" aria-label="סגירה">${uIcon('close')}</button>${h}</div>`;d.addEventListener('click',e=>{if(e.target===d)modalOff()});document.body.appendChild(d);const b=d.querySelector('.btn');if(b)b.focus({preventScroll:true})}
 function modalOff(){document.querySelectorAll('.modal').forEach(x=>x.remove())}
 /* when the path opens, the next station is in the middle of the screen */
-function pathScroll(){const n=document.querySelector('.line .now');if(!n||document.querySelector('.welcome'))return;const y=n.getBoundingClientRect().top+scrollY-innerHeight*.42;if(y>120)window.scrollTo({top:y,behavior:'auto'})}
+function pathScroll(){const n=document.querySelector('.line .now');if(!n||document.querySelector('.welcome,.bkr'))return;const y=n.getBoundingClientRect().top+scrollY-innerHeight*.42;if(y>120)window.scrollTo({top:y,behavior:'auto'})}
 
 /* ---------- Trolley on the path: next to the next station, and after a station is done it rides there along the rails ---------- */
 let LASTH=null,RIDE=null;

@@ -88,15 +88,15 @@ Was she crying?|היא בכתה?|feel
 I was studying for a test last week.|למדתי למבחן בשבוע שעבר.|learn
 He was wearing a blue shirt.|הוא לבש חולצה כחולה.|daily|״לבש״ כאן הוא מצב שנמשך כל אותו זמן, ולכן was wearing. wore מתאים להרגל או לאירוע שלם.
 Were they arguing again?|הם שוב התווכחו?|home
-The baby was sleeping, so we spoke quietly.|התינוק ישן, אז דיברנו בשקט.|home
+The baby was sleeping, so we turned off the music.|התינוק ישן, אז כיבינו את המוזיקה.|home
 I was waiting in line for an hour.|חיכיתי בתור שעה.|daily
 At midnight we were still working.|בחצות עוד עבדנו.|work
 +The team was testing a new version all week.|הצוות בדק גרסה חדשה כל השבוע.|tech
 +I was explaining the rules, but nobody was paying attention.|הסברתי את הכללים, אבל אף אחד לא הקשיב.|learn
 +She was negotiating with two suppliers at the same time.|היא ניהלה משא ומתן עם שני ספקים באותו זמן.|work
-+We weren't expecting so many visitors.|לא ציפינו לכל כך הרבה מבקרים.|travel
-+What were you planning to say at the interview?|מה תכננת לומר בריאיון?|work
-+The server was responding slowly the whole morning.|השרת הגיב לאט כל הבוקר.|tech
++We weren't expecting twenty visitors.|לא ציפינו לעשרים מבקרים.|travel
++She was preparing for the interview all week.|היא התכוננה לריאיון כל השבוע.|work
++The server wasn't responding the whole morning.|השרת לא הגיב כל הבוקר.|tech
 +He was recovering from an injury last summer.|הוא החלים מפציעה בקיץ האחרון.|feel
 +Customers were complaining about the delay.|לקוחות התלוננו על העיכוב.|work`)
   },

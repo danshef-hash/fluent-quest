@@ -548,3 +548,8 @@ body .needai{display:none!important}body.has-ai .needai{display:block!important}
 #aiChip{display:none}body.has-ai #aiChip{display:inline-flex}body button.mic{display:none}body.has-dict button.mic{display:grid}
 @media (min-width:620px){.labg{grid-template-columns:repeat(4,minmax(0,1fr))}.labg .gtile:last-child:nth-child(odd){grid-column:auto}.scene{border-radius:0 0 22px 22px}.hz{height:160px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* plain text links: a bigger area for the finger, the text does not move */
+main a:not([class]),.view a:not([class]){padding:10px 3px;margin:-10px -3px;-webkit-tap-highlight-color:transparent}
+.bkr{margin:14px 16px 0;padding:14px 16px;background:var(--card);border:2px solid var(--sky);border-radius:var(--r)}.bkr b{display:block;font-size:16px}.bkr p{margin:4px 0 12px;font-size:15px;color:var(--mut)}.bkr .grid2{gap:8px}
+#top .brand{white-space:nowrap}@media (max-width:340px){#top .brand{font-size:23px}}
