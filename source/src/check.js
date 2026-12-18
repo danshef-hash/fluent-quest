@@ -92,9 +92,24 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
  R.push(()=>{for(let i=0;i<n-1;i++){const w=L[i];if(CKSUB[w]!==3||!cst(i))continue;if(i>0&&(CKAUX.has(L[i-1])||/^(let|make|made|help|watch|saw|see|hear|heard|have|had|get|got)$/.test(L[i-1])))continue;
   let j=i+1;if(CKADV.has(L[j]))j++;const v=L[j];if(j>=n||brk(j-1)||!isV(v)||CKNOTV.has(v)&&!/^(live|like)$/.test(v)||CKIRR[v]&&CKIRR[v].p===v||v==='be')continue;
   if(w==='it'&&!/^(work|works|cost|take|look|sound|seem|mean|matter|happen|depend|rain|snow|help|start|begin|open|close|smell|taste|feel|make)$/.test(v))continue;
-  if(L[j+1]==='to'&&v!=='want'&&v!=='need'&&v!=='have'&&v!=='like'&&v!=='love'&&v!=='try')continue;
+  if(L[j+1]==='to'&&!/^(want|need|have|like|love|try|go|come|walk|drive|move|talk|listen|belong|travel|fly|run|return|speak|write|send|explain|agree)$/.test(v))continue;
   if(pastCtx){fix(j,1,ckPast(v),`יש במשפט מילת זמן של עבר (yesterday, ago, last), ולכן הפועל בעבר: ${ckPast(v)}.`);continue}
   fix(j,1,s3(v),`אחרי he / she / it בהווה הפועל מקבל s: She works, He likes, It costs. זה הסימן באנגלית שמדובר באחד (לא אני ולא אתה). בעברית הפועל משתנה לפי מי עושה בכל מצב, ובאנגלית רק כאן, ולכן קל לשכוח.`)}});
+
+ /* I / you / we / they + a verb with s: I works → I work. The s belongs only to he / she / it */
+ const CKNSUB=i=>i>0&&(CKAUX.has(L[i-1])||/^(let|make|made|help|helps|watch|saw|see|hear|heard|have|had|get|got|than|as|like|thank|with|for|to|from|about|at|of)$/.test(L[i-1]));
+ R.push(()=>{for(let i=0;i<n-1;i++){const w=L[i],p=CKSUB[w];if(!(p===1||p===2)||!cst(i)||CKNSUB(i))continue;
+  let j=i+1;if(CKADV.has(L[j]))j++;const v=L[j];if(j>=n||brk(j-1)||!v)continue;const b=v==='has'?'have':v==='does'?'do':v==='goes'?'go':b3(v);
+  if(!b||b===v||!(CKVS.has(b)||/^(have|do|go|work|live|like|love|want|need|play|use|watch|take|make|cook|drive|study|teach|eat|drink|sleep|read|write|speak|know|think)$/.test(b)))continue;
+  fix(j,1,b,`s בסוף הפועל באה רק אחרי he / she / it (She works). אחרי I / you / we / they הפועל עומד בלי s: ${w==='i'?'I':w[0].toUpperCase()+w.slice(1)} ${b}.`)}});
+/* verbs of thinking and feeling: I know what happened yesterday is right, the past is in the other verb */
+ const CKTHINK=/^(know|think|believe|remember|understand|hope|guess|mean|wonder|wish|suppose|doubt|realize|imagine|bet|feel|like|love|hate|miss|say|hear|agree|forget|see)$/;
+ /* a past time word, and an action verb that stayed in the present: Yesterday I go → I went */
+ R.push(()=>{if(!pastCtx||/\b(every|usually|always|often|sometimes|never|now|today|tomorrow|tonight|next|will|since|for)\b/i.test(text))return;
+  for(let i=0;i<n-1;i++){const w=L[i],p=CKSUB[w];if(!(p===1||p===2)||!(cst(i)||/^(yesterday|ago|night|week|month|year|weekend|summer|winter|time|then)$/.test(L[i-1]||''))||CKNSUB(i))continue;let j=i+1;if(CKADV.has(L[j])&&L[j]!=='never')j++;const v=L[j];if(j>=n||brk(j-1))continue;
+   if(!/^(go|come|eat|buy|visit|watch|play|work|meet|cook|walk|call|stay|start|finish|travel|move|drive|fly|leave|arrive|sleep|swim|write|sell|send|spend|pay|bring|lose|win|find|give|run|sit|talk|study|learn|open|close|help|ask|wait|cry|laugh|dance|sing|drink|fall|break|build|wake|see|take|make|do|decide|get|begin)$/.test(v))continue;
+   if(/^(get|do|make|take|see)$/.test(v)&&/^(it|that|this|what|why|how)$/.test(L[j+1]||''))continue;
+   fix(j,1,ckPast(v),`יש במשפט מילת זמן של עבר (yesterday, ago, last), ולכן הפועל בעבר: ${w==='i'?'I':w[0].toUpperCase()+w.slice(1)} ${ckPast(v)}.`)}});
 
  /* do / does / did carry the s and the past: Does she works? She doesn't works. Did you went? I didn't saw. */
  R.push(()=>{for(let i=0;i<n-1;i++){const a=L[i];if(!/^(does|doesn't|did|didn't|do|don't)$/.test(a)||brk(i))continue;if(/^(did|didn't)$/.test(a)&&PASV.has(L[i+1])&&thing(i)){fix(i,2,(a==="didn't"?"wasn't ":'was ')+L[i+1],`המייל לא שלח משהו, אלא שלחו אותו, ולכן סביל: The email wasn't sent. אם התכוונת שמישהו לא שלח: I didn't send the email.`);continue}let j=i+1;
@@ -367,7 +382,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
   /* I go yesterday → I went yesterday; I eat now → I'm eating now */
   if(CKSUB[w]&&x==='have'&&L[i-1]==='if'&&(CKPPB[L[i+2]]||ckEdB(L[i+2]))&&!brk(i+1)){fix(i+1,1,'had',`על משהו שלא קרה בעבר: If I had slept, I wouldn't be tired. אחרי if על העבר בא had + V3.`);continue}
   if(CKSUB[w]&&cst(i)&&w!=='it'&&isV(x)&&!CKNOTV.has(x)&&!CKMOD.has(x)&&!brk(i)&&!(CKIRR[x]&&CKIRR[x].p===x)&&x!=='be'){if(x==='have'&&(CKPPB[L[i+2]]||ckEdB(L[i+2])))continue;let e=i+1;while(e<n-1&&!brk(e)&&!CKCONJ.has(L[e+1]))e++;const cl=L.slice(i,e+1).join(' ');const s=CKSUB[w];
-   if(/\b(yesterday|ago|last (night|week|month|year|summer|monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/.test(cl)&&!/\b(will|going|every|usually|always|since|than|like|as|was|were|is|it's|if)\b/.test(cl)){fix(i+1,1,ckPast(x),`יש כאן זמן שכבר עבר (yesterday, ago, last), ולכן הפועל בעבר: ${ckPast(x)}. בעברית העבר ברור מהפועל, ובאנגלית צריך לשנות אותו בעצמו.`);continue}
+   if(!CKTHINK.test(x)&&/\b(yesterday|ago|last (night|week|month|year|summer|monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/.test(cl)&&!/\b(will|going|every|usually|always|since|than|like|as|was|were|is|it's|if)\b/.test(cl)){fix(i+1,1,ckPast(x),`יש כאן זמן שכבר עבר (yesterday, ago, last), ולכן הפועל בעבר: ${ckPast(x)}. בעברית העבר ברור מהפועל, ובאנגלית צריך לשנות אותו בעצמו.`);continue}
    if(ACTV.test(x)&&(/\b(right now|at the moment)\b/.test(cl)||L[e]==='now'&&e<=i+4)&&!/\b(every|usually|always|never|often)\b/.test(cl)){fix(i,2,`${pron(w)==='I'?"I'm":pron(w)+(s===3?"'s":"'re")} ${ing(x)}`,`משהו שקורה עכשיו, ברגע הזה, בונים עם am / is / are + ing: I'm eating now. ${x} לבד (I ${x}) מספר על הרגל, מה שעושים בדרך כלל.`);continue}}
   /* My brother live in Haifa → lives */
   if(/^(my|your|his|her|our|their|the)$/.test(w)&&/^(mother|father|mom|dad|brother|sister|son|daughter|wife|husband|friend|boss|teacher|neighbor|neighbour|partner|dog|cat|grandmother|grandfather|grandma|grandpa|uncle|aunt|cousin|baby|manager|doctor|girlfriend|boyfriend|family|company)$/.test(x||'')&&cst(i)&&!brk(i+1)){let j=i+2;if(CKADV.has(L[j]))j++;const v=L[j];if(v&&!brk(j-1)&&isV(v)&&!CKNOTV.has(v)&&!CKMOD.has(v)&&!(CKIRR[v]&&CKIRR[v].p===v)&&v!=='be'&&L[j-1]!=='and'){fix(j,1,pastCtx?ckPast(v):s3(v),pastCtx?`יש במשפט זמן של עבר, ולכן הפועל בעבר: ${ckPast(v)}.`:`${x} זה אחד (כמו he / she), ולכן בהווה הפועל מקבל s: My ${x} ${s3(v)}.`);continue}}
@@ -446,7 +461,7 @@ function ckLex(){if(CKSET)return;DX();CKSET=new Set(String(window.LEX||'').split
 function ckKnown(w){ckLex();if(CKSET.has(w))return true;const c=new Set();for(let k=1;k<=5;k++){const st=w.slice(0,-k);if(st.length<2)break;c.add(st);c.add(st+'e');c.add(st+'y');if(/(.)\1$/.test(st))c.add(st.slice(0,-1))}if(/^(un|re|dis|pre|over|under|out|mis|non|im|in)/.test(w)){const r=w.replace(/^(un|re|dis|pre|over|under|out|mis|non|im|in)/,'');if(r.length>2&&CKSET.has(r))return true}
  for(const b of c)if(b.length>1&&CKSET.has(b)&&ckInfl(b).has(w))return true;return false}
 /* the closest known word: a swap of two letters is the cheapest, a missing or extra letter next, a wrong letter last */
-function ckNear(w){ckLex();const lim=w.length>=7?2:1;let best=null,bd=9;const f=w[0];
+function ckNear(w){ckLex();/* usualy, realy, finaly: the ly of these words has two l */if(/[^l]aly$/.test(w)&&CKSET.has(w.slice(0,-1)+'ly'))return w.slice(0,-1)+'ly';const lim=w.length>=7?2:1;let best=null,bd=9;const f=w[0];
  for(const k of CKLEX){if(Math.abs(k.length-w.length)>lim)continue;let d=ckDist(w,k,lim+0.3);if(d>lim+0.3)continue;if(k[0]!==f)d+=0.2;if(!CKCORE.has(k))d+=0.3;if(d<bd){bd=d;best=k}}return bd<=lim+0.3?best:null}
 function ckDist(a,b,lim){const m=a.length,n=b.length;let p2=null,p=Array.from({length:n+1},(_,j)=>j);
  for(let i=1;i<=m;i++){const c=[i];let mn=i;for(let j=1;j<=n;j++){let v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1.25));if(p2&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+0.75);c[j]=v;if(v<mn)mn=v}if(mn>lim)return 9;p2=p;p=c}return p[n]}

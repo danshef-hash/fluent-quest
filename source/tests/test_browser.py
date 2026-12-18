@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "dist"))
 FIX = os.path.join(HERE, "fixtures")
-VIEWS = ["home", "map", "unit", "place", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "progress", "glossary", "scene", "mission",
+VIEWS = ["home", "map", "unit", "place", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "chat", "progress", "glossary", "scene", "mission",
          "unit-u1a", "unit-u1b", "unit-u1c", "unit-u3", "tool-be1", "tool-beq", "tool-ps", "tool-psn", "tool-doq", "tool-whq",
          "scene-u1a", "scene-u1b", "scene-u1c", "scene-u3", "mission-w1", "mission-u3",
          "lab", "compass", "sounds", "sound-th", "sound-ed", "listen", "listen-0", "words", "sixty", "record", "debate", "ladder", "story"]
@@ -477,6 +477,34 @@ def main():
         pg.click("[data-act=gpsk][data-k=shh]")
         pg.wait_for_timeout(100)
         check("should have" in pg.inner_text("#gpsc .gpsb") and "called" in pg.inner_text("#gpsc .gpsb"), "the answer to the GPS question did not build the sentence")
+
+        # a conversation with Sam: the fixed answer said back with the fix marked, a short answer asked again, the summary and saving
+        pg.evaluate("location.hash='#chat'")
+        pg.wait_for_timeout(200)
+        check(pg.locator(".chtop").count() >= 10, "the conversation has no topics")
+        pg.click("[data-act=chgo][data-k=day]")
+        pg.wait_for_selector("#chA")
+        check("What time do you usually get up?" in pg.inner_text(".chlog"), "Sam did not ask the first question")
+        n0 = pg.evaluate("JSON.parse(localStorage.getItem('fq:mine')).length")
+        pg.fill("#chA", "I gets up at seven.")
+        pg.click("[data-act=chsend]")
+        pg.wait_for_timeout(150)
+        check(pg.locator(".chre mark.chfx").count() >= 1 and "get up at seven" in pg.inner_text(".chlog .sline:last-of-type"), "Sam did not say the fixed answer back: " + pg.inner_text(".chlog")[-200:])
+        check(pg.inner_text("#chA") == "" and pg.evaluate("document.getElementById('chA').value") == "", "the answer stayed in the box")
+        pg.fill("#chA", "Eggs.")
+        pg.click("[data-act=chsend]")
+        pg.wait_for_timeout(150)
+        check("full sentence" in pg.inner_text(".chlog") and pg.locator(".chhint").count() == 1, "a short answer was not asked again")
+        for _ in range(12):
+            if pg.locator(".chsum").count():
+                break
+            pg.click("[data-act=chskip]")
+            pg.wait_for_timeout(80)
+        check(pg.locator(".chsum").count() == 1 and "I get up at seven." in pg.inner_text(".chsum"), "no summary of the conversation")
+        pg.click("[data-act=chsave]")
+        pg.wait_for_timeout(200)
+        check(pg.evaluate("JSON.parse(localStorage.getItem('fq:mine')).length") == n0 + 1, "the fixed answer was not saved")
+        check(pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).chat.done.day") == 1, "the conversation was not counted")
 
         # the coach's part ends here; practice modes of the new steps
         for m in ("pick", "wag", "chain", "tiles", "shadow", "weak"):

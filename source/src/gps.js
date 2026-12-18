@@ -197,6 +197,8 @@ function gpsRead(raw){const he=heNorm(raw),T=heToks(raw),has=s=>hb(s).test(he);c
 const GPSADJ='tired|bored|interested|excited|worried|married|surprised|scared|pleased|confused|stressed|relaxed|annoyed|amazed|shocked|disappointed|embarrassed|satisfied|organized|crowded|located|qualified|experienced|involved|retired|exhausted|frustrated|motivated|prepared|used|done|closed|engaged|divorced|dressed|injured|tied|stuck|gone|supposed|related|based|delighted|thrilled|impressed|overwhelmed|convinced|concerned|limited|advanced|detailed|complicated|talented|educated|skilled';
 /* a verb in the past after who: went, saw, worked (not tired or interested after be) */
 function gpsPastIn(s){const W=String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:]/g,' ').split(/\s+/).filter(Boolean);for(let i=0;i<W.length;i++){const w=W[i],p=W[i-1]||'';if(/^(am|is|are|was|were|be|been|being|'m|'re|'s|get|gets|got|feel|feels|felt|look|looks|looked|seem|seems|seemed|sound|sounds|become|becomes|became|stay|stays|stayed|keep|keeps|have|has|had|'ve|'d|the|a|an|my|your|his|her|our|their|this|that|very|so|too|more|most|to|will|would|can|could|should|must|might|may|did|didn't)$/.test(p)||/'(m|re|s|ve|d)$/.test(p))continue;const nx=W[i+1]||'';if(w==='had'&&!(CKPPB[nx]||ckEdB(nx)||/^(been|to|just|already|never)$/.test(nx)))return true;if(w!=='was'&&w!=='were'&&w!=='had'&&(CKPB[w]&&CKPB[w]!==w||ckEdB(w)&&WBASE.has(ckEdB(w))||/^[a-z]{3,}ed$/.test(w)&&(/^(i|you|he|she|it|we|they|who)$/.test(p)||/^(the|my|your|his|her|our|their|this|that)$/.test(W[i-2]||'')&&!/^(with|for|of|in|on|at|by|to|from|about|very|so|more|most)$/.test(p))))return true}return false}
+/* -ing words that describe (It was amazing): not a continuous tense */
+const GPSING='amazing|interesting|boring|exciting|relaxing|surprising|tiring|annoying|confusing|disappointing|embarrassing|frightening|shocking|terrifying|charming|missing|outstanding|satisfying|depressing|refreshing|inspiring|challenging|rewarding|entertaining|fascinating|overwhelming|encouraging|frustrating|amusing|astonishing|convincing|demanding|exhausting|promising|touching|welcoming|willing|loving|caring|striking|upcoming|ongoing|existing|appealing|stunning|thrilling|worrying|puzzling|alarming|irritating|disgusting|pleasing|calming|interesting|good-looking|easygoing|outgoing';
 function gpsEn(s){const t=(' '+String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:]/g,' ')+' ').replace(/(\w)'(m|re|s|ve|ll|d) /g,"$1 '$2 ").replace(/\s+/g,' ');const r=x=>new RegExp(x).test(t);
  const PPF="(?:\\w+ed|been|gone|done|seen|known|had|made|taken|given|eaten|written|spoken|bought|brought|thought|told|sent|met|found|left|lost|paid|read|heard|come|become|run|begun|drunk|driven|flown|forgotten|got|gotten|grown|kept|slept|sold|spent|stood|sat|taught|understood|won|worn|broken|chosen|fallen|felt|held|said|shown|caught|built|stolen|cut|put|set|hurt|hit|shut|bitten|hidden|forgiven|frozen|ridden|risen|shaken|sung|sunk|stuck|struck|sworn|swept|swum|torn|thrown|woken|withdrawn|drawn|fed|fought|led|lent|meant|sought|shot|spun|split|spread)";
  const ifc=r(' (if|unless) ')&&!r(' (wonder|wondering|know|sure|ask|asked|see|check|whether) if ');
@@ -214,7 +216,7 @@ function gpsEn(s){const t=(' '+String(s||'').toLowerCase().replace(/[’‘]/g,"
  if(r(" (have|has|'ve|'s|haven't|hasn't) (just |already |never |ever |not |been )?been \\w+ing "))return 'ppc';
  if((r(" (have|has|'ve|haven't|hasn't) (just |already |never |ever |not |also |recently |always |often |sometimes |finally |still )?"+PPF+" ")||r("^ (have|has|haven't|hasn't) \\w+ (ever |never |just |already |not )?"+PPF+" "))&&!r(' (have|has) to ')&&!r(" (have|has) got ")||r(" (he|she) 's (just |already |never |not |always |ever )?(been|gone|left|seen|eaten|taken|given|written|bought|met|told|sent|forgotten|lost|found|broken|\\w+ed) ")&&!r(" 's ("+GPSADJ+") "))return 'pp';
  if(r(" (am|is|are|was|were|be|been|being|'m|'re|'s|isn't|aren't|wasn't|weren't) (not |never |always |often |usually |also |still |already |just )?"+PPF+" ")&&!r(" (am|'m|are|'re|is|'s|was|were|be|been|isn't|aren't|wasn't|weren't) (very |so |really |not |too |a bit )?("+GPSADJ+") ")&&!r(" (he|she) 's (\\w+ed|been|gone|done|seen|eaten|taken|left) "))return 'pas';
- if(r(" (was|were|wasn't|weren't) (\\w+ )?\\w+ing "))return 'pastc';
+ if(r(" (was|were|wasn't|weren't) (\\w+ )?(?!(?:"+GPSING+") )\\w+ing "))return 'pastc';
  if(r(" (am|is|are|'m|'re|'s|isn't|aren't) (not )?going to "))return 'going';
  if(r(" (will|'ll|won't) "))return 'will';
  if(r(" (would|'d|wouldn't) ")&&!r(" 'd (better|rather) "))return 'would';
@@ -224,7 +226,7 @@ function gpsEn(s){const t=(' '+String(s||'').toLowerCase().replace(/[’‘]/g,"
  if(r(" (could|couldn't|was able to|were able to) "))return 'could';
  if(r(" (can|can't|cannot|able to) "))return 'can';
  if(r(" there (is|are|'s|isn't|aren't) | (is|are) there "))return 'thr';
- if(r(" (am|is|are|'m|'re|'s|isn't|aren't) (not |still |always |just |really )?\\w+ing "))return 'pc';
+ if(r(" (am|is|are|'m|'re|'s|isn't|aren't) (not |still |always |just |really )?(?!(?:"+GPSING+") )\\w+ing "))return 'pc';
  if(r(" (was|were|wasn't|weren't) ")&&!gpsPastIn(s))return 'was';
  if(r(" (did|didn't) ")||gpsPastIn(s))return 'past';
  if(r(" (am|is|are|isn't|aren't|'m|'re) ")||r(" (it|that|he|she|there|what|who|where) 's "))return 'be';

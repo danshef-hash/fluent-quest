@@ -589,6 +589,40 @@ main a:not([class]),.view a:not([class]){padding:10px 3px;margin:-10px -3px;-web
 .gpsin{flex:1;min-width:120px;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
 #gpsV2{width:100%}
 a.card.gpsin1{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-bottom:12px}.gpsin1 b{display:block;font-size:16px}.gpsin1 .gico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--nobg);color:var(--sky);flex:none}.gpsin1 .gico svg{width:26px;height:26px}.gpsin1 .lgo{margin-inline-start:auto;color:var(--mut)}
+/* ---- the conversation with Sam ---- */
+.chset{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.chsw{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.chsw i{width:30px;height:18px;border-radius:9px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.chsw i::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:14px;height:14px;border-radius:50%;background:var(--card);transition:inset-inline-start .2s}
+.chsw[aria-pressed="true"] i{background:var(--teal)}.chsw[aria-pressed="true"] i::after{inset-inline-start:14px}
+.chtops{display:grid;gap:10px;margin:12px 0 14px}
+button.card.chtop{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;width:100%;font:inherit;color:var(--ink);cursor:pointer;margin:0}
+.chtt{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.chtt b{font-size:17px}
+.chlv{font-size:13px;color:var(--teal);font-weight:600}.chlv.hard{color:var(--orange,#d97706)}
+.chhead{display:flex;align-items:center;gap:10px;margin:8px 0 2px}.chhead .sav{background:hsl(var(--h) 55% 38%)}
+.chlog{margin:6px 0 4px}
+.chre mark,.chfx{background:color-mix(in srgb,var(--teal) 28%,transparent);color:inherit;border-radius:4px;padding:0 2px;font-weight:700}
+.chme{display:flex;flex-direction:column;align-items:flex-end;margin:10px 0}.chme .bubble{margin:0}
+.chskip{opacity:.7;font-size:15px;direction:rtl}
+.chtags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
+.cht{font-size:12.5px;border-radius:999px;padding:3px 9px;background:var(--card2);color:var(--mut)}
+.cht.ok{background:color-mix(in srgb,var(--teal) 18%,transparent);color:var(--teal);font-weight:700}
+.cht.no,.cht.short{background:color-mix(in srgb,#f59e0b 20%,transparent);color:var(--ink)}
+.cht.fx{background:color-mix(in srgb,var(--sky) 18%,transparent);color:var(--ink)}
+.chtip{align-self:stretch;margin-top:8px;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card)}
+.chtip summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--teal)}.chtip p{margin:8px 0}
+.chtip .ck{margin-top:8px}.chlink{display:inline-block;margin-top:6px;font-size:14px}
+.chmd{margin:4px 0;flex-wrap:nowrap}
+.chbox{padding:8px 0 4px}
+.chbox textarea{font-size:17px}
+.chhint{margin:6px 0;padding:8px 12px;border-radius:12px;background:var(--card2)}.chst{font-size:17px;font-weight:700;color:var(--sky)}
+.chbtn{display:flex;gap:8px;margin-top:8px}.chbtn .btn,.chbtn .ghost{margin:0;min-width:0}.chbtn .btn{flex:2}.chbtn .ghost{flex:1.2;padding-inline:8px}
+.chhf{margin:6px 0 0}
+.chsum{margin-top:14px}.chsum h3{margin-top:14px}
+.chstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}
+.chstat span{background:var(--card2);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:2px}.chstat b{font-size:22px;color:var(--ink)}
+.chfxr{border-top:1px solid var(--line);padding:10px 0}.chfxr .btn2{margin-top:6px}
+.chhome.due .gico{background:color-mix(in srgb,var(--teal) 20%,transparent);color:var(--teal)}
 </style>
 <script>/* Fluent Quest storage guard. Runs before every other script on the page.
    1. All of the app's keys start with "fq:". The address danshef-hash.github.io is shared by several apps, so the prefix
@@ -1014,7 +1048,7 @@ if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-schem
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-18f";
+const APP_VERSION="fq-2026-12-18g";
 /* ---- content_common.js ---- */
 /* Shared by every unit file. Loaded first. */
 window.FQ_CTX = {work:"עבודה",tech:"טכנולוגיה",travel:"טיולים",food:"אוכל",home:"בית ומשפחה",friends:"חברים",fun:"פנאי",feel:"רגשות",learn:"לימודים",daily:"יומיום"};
@@ -18415,6 +18449,108 @@ window.WORLDS = [
    boss:"ההרצאה בכנס", m:"w6"}
 ];
 
+/* ---- content_chat.js ---- */
+/* ---------- a conversation with Sam (chat.js) ----------
+   Every topic is a short conversation about the learner's own life. A question:
+   e = what Sam asks, h = the question in Hebrew, k = the structure of a good answer (a kind of gpsEn), t = the tool that teaches
+   it (a question waits until the path reaches its tool), m = an answer for example, which passes the checker and gpsEn reads as k.
+   ok = more structures that are a fine answer too (on top of CHATOK[k]); fu = a plan: Sam remembers the answer and asks next
+   time how it went; nm = the answer is a name; any = every structure is a fine answer (it is about what someone said). test_logic checks every line. */
+window.CHATS=[
+ {id:'meet',e:'Nice to meet you',t:'להכיר',d:'מי אתה, מאיפה ומה אתה אוהב',open:"Let's get to know each other.",q:[
+  {e:"I'm Sam. What's your name?",h:'אני סם. איך קוראים לך?',k:'be',t:'be1',m:'My name is Dan.',nm:1},
+  {e:'Where are you from?',h:'מאיפה אתה?',k:'be',t:'be1',m:"I'm from Israel. I live in a small town.",ok:['ps']},
+  {e:'What do you do?',h:'במה אתה עובד?',k:'ps',t:'ps',m:"I'm a teacher. I work with kids.",ok:['be','pc']},
+  {e:'What do you do in your free time?',h:'מה אתה עושה בזמן הפנוי שלך?',k:'ps',t:'ps',m:'I play games and watch movies.'},
+  {e:'Do you have any brothers or sisters?',h:'יש לך אחים או אחיות?',k:'ps',t:'hv',m:'Yes, I have two brothers and a sister.',ok:['thr','be']},
+  {e:'Can you cook?',h:'אתה יודע לבשל?',k:'can',t:'can',m:"Yes, I can make pasta, but I can't bake."},
+  {e:'What did you do yesterday?',h:'מה עשית אתמול?',k:'past',t:'pst',m:'I worked in the morning and watched a movie in the evening.'}]},
+ {id:'day',e:'My day',t:'היום שלי',d:'בוקר, עבודה, ומה קורה עכשיו',open:"Tell me about your day.",q:[
+  {e:'What time do you usually get up?',h:'באיזו שעה אתה קם בדרך כלל?',k:'ps',t:'ps',m:'I usually get up at seven.'},
+  {e:'What do you usually eat for breakfast?',h:'מה אתה אוכל בדרך כלל לארוחת בוקר?',k:'ps',t:'ps',m:'I usually eat eggs and drink coffee.'},
+  {e:'How do you get to work?',h:'איך אתה מגיע לעבודה?',k:'ps',t:'ps',m:'I drive to work. It takes twenty minutes.'},
+  {e:'Is there a good café near your home?',h:'יש בית קפה טוב ליד הבית שלך?',k:'thr',t:'thr',m:"Yes, there's a nice café near my home."},
+  {e:'What are you doing right now?',h:'מה אתה עושה ממש עכשיו?',k:'pc',t:'pc',m:"I'm sitting on the sofa and talking to you."},
+  {e:'What did you have for lunch today?',h:'מה אכלת היום בצהריים?',k:'past',t:'pst',m:'I had a salad and some bread.'},
+  {e:'What are you going to do this evening?',h:'מה אתה הולך לעשות הערב?',k:'going',t:'gt',m:"I'm going to watch a movie with my wife.",fu:1}]},
+ {id:'weekend',e:'The weekend',t:'סוף השבוע',d:'מה עשית, ומה אתה מתכנן',open:"Let's talk about weekends.",q:[
+  {e:'What do you like to do on the weekend?',h:'מה אתה אוהב לעשות בסוף השבוע?',k:'ps',t:'vto',m:'I like to sleep late and go to the beach.',ok:['want']},
+  {e:'What did you do last weekend?',h:'מה עשית בסוף השבוע שעבר?',k:'past',t:'pst',m:'I visited my parents and we had a big dinner.'},
+  {e:'Was it fun?',h:'היה כיף?',k:'was',t:'pstq',m:'Yes, it was really fun.'},
+  {e:'What were you doing at eight last night?',h:'מה עשית אתמול בשמונה בערב (באמצע מה היית)?',k:'pastc',t:'psc',m:'I was watching TV with my wife.'},
+  {e:'Do you prefer the beach or the mountains?',h:'מה אתה מעדיף, ים או הרים?',k:'ps',t:'cmp',m:"I prefer the beach. It's more relaxing than the mountains.",ok:['be']},
+  {e:'What are you going to do next weekend?',h:'מה אתה הולך לעשות בסוף השבוע הבא?',k:'going',t:'gt',m:"I'm going to visit my friends in Tel Aviv.",fu:1}]},
+ {id:'work',e:'Work',t:'עבודה',d:'מה אתה עושה, ממתי ולאן',open:"I'd love to hear about your work.",q:[
+  {e:'What do you do for a living?',h:'במה אתה עובד (ממה אתה מתפרנס)?',k:'ps',t:'ps',m:"I'm a teacher, and I build apps in my free time.",ok:['be','pc']},
+  {e:'How long have you been doing it?',h:'כמה זמן אתה עושה את זה?',k:'ppc',t:'dur',m:"I've been teaching for three years."},
+  {e:'What did you do before that?',h:'מה עשית לפני זה?',k:'past',t:'pst',m:'I studied education at college.'},
+  {e:'What are you working on these days?',h:'על מה אתה עובד בתקופה הזו?',k:'pc',t:'pc',m:"I'm working on an app that teaches English."},
+  {e:'Do you have to work on weekends?',h:'אתה חייב לעבוד בסופי שבוע?',k:'must',t:'must',m:"No, I don't have to work on weekends."},
+  {e:'What should a new teacher learn first?',h:'מה מורה חדש צריך (כדאי לו) ללמוד קודם?',k:'should',t:'shd',m:'They should learn to listen to the kids.'},
+  {e:'Where do you think you will work in five years?',h:'איפה אתה חושב שתעבוד בעוד חמש שנים?',k:'will',t:'wil',m:"I think I'll work in AI.",ok:['might']},
+  {e:'If you could change one thing at work, what would it be?',h:'אילו יכולת לשנות דבר אחד בעבודה, מה זה היה?',k:'if2',t:'if2',m:'I would work fewer hours.'}]},
+ {id:'travel',e:'Travel',t:'טיולים',d:'איפה היית, ולאן תרצה להגיע',open:"Do you like to travel? Let's talk about it.",q:[
+  {e:'Have you ever been abroad?',h:'היית פעם בחו״ל?',k:'pp',t:'ever',m:"Yes, I've been to Italy and Greece.",ok:['past','was']},
+  {e:'When did you go there?',h:'מתי נסעת לשם?',k:'past',t:'past',m:'I went to Italy three years ago.'},
+  {e:'What was the best thing about the trip?',h:'מה היה הדבר הכי טוב בטיול?',k:'was',t:'pstq',m:'The food was amazing.'},
+  {e:'Have you ever lost your passport?',h:'איבדת פעם את הדרכון?',k:'pp',t:'ever',m:"No, I've never lost my passport.",ok:['past']},
+  {e:'Is it better to travel alone or with friends?',h:'עדיף לטייל לבד או עם חברים?',k:'be',t:'cmp',m:"It's better to travel with friends. It's more fun."},
+  {e:'Where would you like to go next?',h:'לאן היית רוצה לנסוע בפעם הבאה?',k:'would',t:'vto',m:"I'd like to go to Japan.",ok:['want','ps']},
+  {e:'Where are you going to go on your next vacation?',h:'לאן אתה הולך לנסוע בחופשה הבאה?',k:'going',t:'gt',m:"I'm going to go to Eilat with my family.",fu:1}]},
+ {id:'kid',e:'When I was a kid',t:'כשהייתי ילד',d:'איך זה היה פעם, ומה השתנה',open:"Let's go back in time a little.",q:[
+  {e:'Where did you grow up?',h:'איפה גדלת?',k:'past',t:'pst',m:'I grew up in a small town in the south.'},
+  {e:'What did you use to do after school?',h:'מה היית עושה (נוהג לעשות) אחרי בית הספר?',k:'used',t:'usd',m:'I used to play football with my friends.'},
+  {e:'Were you a good student?',h:'היית תלמיד טוב?',k:'was',t:'pstq',m:'Yes, I was a good student, but I was very shy.'},
+  {e:'What were you afraid of when you were a kid?',h:'ממה פחדת כשהיית ילד?',k:'was',t:'pstq',m:'I was afraid of the dark.'},
+  {e:'What did you want to be when you were young?',h:'מה רצית להיות כשהיית צעיר?',k:'past',t:'pst',m:'I wanted to be a pilot.'},
+  {e:'What is different in your life now?',h:'מה שונה בחיים שלך היום?',k:'ps',t:'ps',m:'Now I have a family and I work a lot.',ok:['be','pp']},
+  {e:'If you could talk to your younger self, what would you tell him?',h:'אילו יכולת לדבר עם עצמך הצעיר, מה היית אומר לו?',k:'if2',t:'if2',m:'I would tell him to practice English every day.',ok:['want']}]},
+ {id:'food',e:'Food',t:'אוכל',d:'מה אתה אוהב, מבשל וממליץ',open:"Let's talk about food. I'm a little hungry!",q:[
+  {e:"What's your favorite food?",h:'מה האוכל האהוב עליך?',k:'be',t:'be1',m:'My favorite food is pizza.',ok:['ps']},
+  {e:'How often do you cook?',h:'כמה פעמים אתה מבשל?',k:'ps',t:'ps',m:'I cook three times a week.'},
+  {e:'What did you eat last night?',h:'מה אכלת אתמול בערב?',k:'past',t:'pst',m:'I ate chicken and rice.'},
+  {e:'Have you ever tried sushi?',h:'טעמת פעם סושי?',k:'pp',t:'ever',m:"Yes, I've tried it, and I loved it.",ok:['past']},
+  {e:'Where should I eat in your town?',h:'איפה כדאי לי לאכול בעיר שלך?',k:'should',t:'shd',m:'You should try the small Italian place on the main street.',ok:['ps','be']},
+  {e:'What are you going to eat tomorrow?',h:'מה אתה הולך לאכול מחר?',k:'going',t:'gt',m:"I'm going to make a big salad.",fu:1},
+  {e:'If you opened a restaurant, what would you serve?',h:'אילו פתחת מסעדה, מה היית מגיש?',k:'if2',t:'if2',m:'I would serve fresh pasta and good coffee.'}]},
+ {id:'tech',e:'Tech and AI',t:'טכנולוגיה ו־AI',d:'אפליקציות, AI ומה שאתה לומד',open:"I want to hear what you think about technology.",q:[
+  {e:'How often do you use your phone?',h:'כמה אתה משתמש בטלפון?',k:'ps',t:'ps',m:'I use my phone all the time.'},
+  {e:'When did you get your first phone?',h:'מתי קיבלת את הטלפון הראשון שלך?',k:'past',t:'pst',m:'I got my first phone when I was fourteen.'},
+  {e:'Have you ever used AI at work?',h:'השתמשת פעם ב־AI בעבודה?',k:'pp',t:'ever',m:"Yes, I've used it to plan lessons.",ok:['past','ps']},
+  {e:'What are you learning about these days?',h:'על מה אתה לומד בתקופה הזו?',k:'pc',t:'pc',m:"I'm learning about AI agents and automation."},
+  {e:'Do you think AI will change your job?',h:'אתה חושב שה־AI ישנה את העבודה שלך?',k:'will',t:'wil',m:'Yes, I think it will change it a lot.',ok:['might']},
+  {e:'What should people be careful about online?',h:'ממה אנשים צריכים להיזהר ברשת?',k:'should',t:'shd',m:'They should be careful with their passwords.'},
+  {e:'If you could build any app, what would it do?',h:'אילו יכולת לבנות כל אפליקציה, מה היא הייתה עושה?',k:'if2',t:'if2',m:'It would help people speak English with confidence.'}]},
+ {id:'home',e:'Home',t:'הבית',d:'איפה אתה גר, וממתי',open:"Tell me about your home.",q:[
+  {e:'Do you live in a house or an apartment?',h:'אתה גר בבית או בדירה?',k:'ps',t:'ps',m:'I live in an apartment.'},
+  {e:'How long have you lived there?',h:'כמה זמן אתה גר שם?',k:'pp',t:'dur',m:"I've lived there for two years."},
+  {e:'How many rooms are there in your home?',h:'כמה חדרים יש בבית שלך?',k:'thr',t:'thr',m:'There are four rooms.'},
+  {e:"What's your favorite place in your home?",h:'מה המקום האהוב עליך בבית?',k:'be',t:'be1',m:'My favorite place is the balcony.',ok:['ps']},
+  {e:'Have you bought anything new for your home lately?',h:'קנית משהו חדש לבית לאחרונה?',k:'pp',t:'just',m:"Yes, we've just bought a new sofa.",ok:['past']},
+  {e:'What do you have to do at home every week?',h:'מה אתה חייב לעשות בבית כל שבוע?',k:'must',t:'must',m:'I have to clean the kitchen and take out the trash.'},
+  {e:'If you could add one room, what would it be?',h:'אילו יכולת להוסיף חדר אחד, מה הוא היה?',k:'if2',t:'if2',m:'It would be a quiet room for work.'}]},
+ {id:'plans',e:'Plans',t:'תוכניות',d:'מחר, השנה ובעוד עשר שנים',open:"Let's talk about the future.",q:[
+  {e:'What are you doing tomorrow?',h:'מה אתה עושה מחר (מה כבר קבעת)?',k:'pc',t:'pc',m:"I'm meeting a friend for coffee.",ok:['going','will'],fu:1},
+  {e:'Do you think it will rain tomorrow?',h:'אתה חושב שירד גשם מחר?',k:'will',t:'wil',m:"I don't think it will rain.",ok:['might']},
+  {e:'What will you do if it rains?',h:'מה תעשה אם ירד גשם?',k:'if1',t:'if1',m:"If it rains, I'll stay at home."},
+  {e:'What do you want to learn this year?',h:'מה אתה רוצה ללמוד השנה?',k:'ps',t:'vto',m:'I want to learn to speak English fluently.',ok:['want']},
+  {e:'What might you do next year?',h:'מה אולי תעשה בשנה הבאה?',k:'might',t:'mby',m:'I might start a new job.',ok:['will']},
+  {e:'What are you going to do this summer?',h:'מה אתה הולך לעשות בקיץ?',k:'going',t:'gt',m:"I'm going to take a short trip with my family.",fu:1},
+  {e:'Where will you be in ten years?',h:'איפה תהיה בעוד עשר שנים?',k:'will',t:'wil',m:"I'll probably live in a bigger house.",ok:['might']}]},
+ {id:'looking',e:'Looking back',t:'במבט לאחור',d:'מה היית עושה אחרת',open:"Let's look back for a minute.",q:[
+  {e:"What's something you should have done earlier?",h:'מה משהו שהיה כדאי לך לעשות מוקדם יותר?',k:'shh',t:'shh',m:'I should have started English earlier.'},
+  {e:"What would you have studied if you hadn't become a teacher?",h:'מה היית לומד אילו לא היית נהיה מורה?',k:'if3',t:'if3',m:'I would have studied computer science.'},
+  {e:'What did your best teacher tell you?',h:'מה המורה הכי טוב שלך אמר לך?',k:'past',t:'rep',m:'She told me that I was good at math.',any:1},
+  {e:'What do you wish you had more time for?',h:'למה היית רוצה שיהיה לך יותר זמן?',k:'wish',t:'if2',m:'I wish I had more time for my family.'},
+  {e:'What must it be like to live in New York?',h:'איך זה בטח לגור בניו יורק?',k:'deduce',t:'mh',m:'It must be exciting, but it must be expensive.'},
+  {e:'Who has helped you the most in your life?',h:'מי עזר לך הכי הרבה בחיים?',k:'pp',t:'ever',m:'My parents have helped me the most.',ok:['past']}]}
+];
+/* how Sam reacts: by what the answer says. Short, and the same few lines a friend would use */
+window.CHAT_RE={good:['That sounds great!','Nice!','Cool!','I love that!',"That's really nice."],
+ plain:['I see.','Cool.','Okay, got it.','Nice.','Interesting.'],
+ bad:['Oh no!',"I'm sorry to hear that.",'Oh, that sounds hard.'],
+ no:['Oh, I see.',"That's okay.",'Really?'],never:['Really? Never?','Oh, never? Okay.']};
+
 /* ---- core.js ---- */
 /* Units: every unit file pushes itself to window.UNITS, in world order. TM = tool by id, TU = the unit of a tool.
    The unit marked legacy (u3, the first one built) keeps card keys without a unit id; every later unit uses type:unit:index. */
@@ -19313,7 +19449,9 @@ const blank=()=>({v:SCHEMA,u:0,days:[],spoken:0,answers:0,correct:0,recent:[],to
  /* rt = the last answers of every tool, wk = sentences aloud and the time to start, week by week */
  rt:{},wk:{},
  /* the fun part: tickets, what was bought, what Trolley wears, the days of the stamps, and whether he introduced himself */
- tix:0,own:{},wear:{},stp:{},hi:0});
+ tix:0,own:{},wear:{},stp:{},hi:0,
+ /* the conversation with Sam (chat.js) */
+ chat:{name:'',plan:null,n:0,hf:0,read:1,done:{}}});
 function lsGet(k){try{const v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function fix(o){const b=blank();if(!o||typeof o!=='object'||Array.isArray(o))return b;for(const k in b){if(o[k]===undefined||o[k]===null&&b[k]!==null)o[k]=b[k]}
@@ -19438,7 +19576,7 @@ function ttsPlay(L,o={}){if(!HAS_TTS||!L.length)return;const s=speechSynthesis,k
    TTSU=L.map((x,i)=>{const u=new SpeechSynthesisUtterance(x.e);u.lang=v?v.lang:'en-US';if(v)u.voice=v;u.rate=x.r||.95;u.pitch=x.p||1;
     u.onstart=()=>{if(!live(a))return;/* the first line was skipped: its voice is silent */if(i&&!j.on){again(a,true);return}if(!i){j.at=t0=Date.now();if(!bad)TTSG=Math.max(TTSG,TGAP[a])}j.on=true;TTSBAD=false;clearTimeout(TTST);ttsShow('on');TTSE=setTimeout(()=>ttsShow(),4000+x.e.length*130);if(!i&&j.o.on)j.o.on(true)};
     /* a sentence that ends the moment it starts was not read: the voice is listed, but it is not on the phone */
-    u.onend=()=>{if(!live(a))return;if(!i&&t0&&x.e.length>8&&Date.now()-t0<90){again(a,true);return}j.on=true;if(i===L.length-1){TTSJ=null;ttsShow()}};
+    u.onend=()=>{if(!live(a))return;if(!i&&t0&&x.e.length>8&&Date.now()-t0<90){again(a,true);return}j.on=true;if(i===L.length-1){TTSJ=null;ttsShow();if(j.o.end)j.o.end()}};
     u.onerror=e=>{if(j.on||!live(a))return;const c=e&&e.error;/* the browser waits for the first tap on the screen: not a fault of the voice */if(c==='not-allowed'){clearTimeout(TTST);TTSJ=null;ttsShow();if(j.o.on)j.o.on(false);return}again(a,c!=='interrupted'&&c!=='canceled')};return u});
    TTSU.forEach(u=>s.speak(u));if(s.paused)s.resume();j.at=Date.now();clearTimeout(TTST);TTST=setTimeout(()=>{if(!j.on)again(a)},2500)}catch(e){again(a)}}
  if(s.speaking||s.pending)ttsCut();wait()}
@@ -19457,16 +19595,16 @@ function voiceTips(k){const [t,L]=VTIP[k];modal(`<div class="gsh">${trolley('thi
 function voiceCheck(){if(!HAS_TTS){voiceTips('eng');return}modal(`<div class="gsh">${trolley('happy',{cls:'big idle',wear:Object.assign({},wearNow(),{h:'phones'})})}<h2>בדיקת קול</h2><p id="vst" role="status">אני מנסה להקריא משפט…</p><div id="vbt"></div></div>`);
  ttsPlay([{e:'Hello! Can you hear me?'}],{on:ok=>{const a=$('#vst'),b=$('#vbt');if(!a||!b)return;if(!ok){voiceTips('eng');return}a.innerHTML='הטלפון הקריא: <bdi dir="ltr"><b>Hello! Can you hear me?</b></bdi>';b.innerHTML='<button class="btn wide" data-act="mclose">שמעתי</button><button class="btn2 wide" data-act="novoice">לא שמעתי</button>'}})}
 let REC=null;
-function toggleDict(id,btn){const f=document.getElementById(id);if(!SR||!f)return;
+function toggleDict(id,btn,o={}){const f=document.getElementById(id);if(!SR||!f)return;
  if(REC){try{REC.stop()}catch(e){}return}
  if(navigator.onLine===false){toast('זיהוי דיבור צריך אינטרנט. בלי חיבור אפשר להקליד.');return}
  const base=f.value.trim()?f.value.trim()+' ':'';let fin='';
  let r;try{r=new SR()}catch(e){return}
  REC=r;const he=btn.dataset.lang==='he-IL';r.lang=he?'he-IL':'en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
  btn.classList.add('rec');btn.setAttribute('aria-pressed','true');
- r.onresult=e=>{let inter='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){fin+=x[0].transcript.trim()+' ';if(!he)MICUSED=true}else inter+=x[0].transcript}f.value=(base+fin+inter).trim()};
+ r.onresult=e=>{if(o.first){o.first();o.first=null}let inter='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){fin+=x[0].transcript.trim()+' ';if(!he)MICUSED=true}else inter+=x[0].transcript}f.value=(base+fin+inter).trim()};
  r.onerror=e=>{const c=e&&e.error;if(c==='not-allowed'||c==='service-not-allowed')toast('המיקרופון לא אושר. אפשר לאשר בהגדרות האתר בדפדפן, או להקליד.');else if(c==='network')toast('זיהוי דיבור צריך אינטרנט. בלי חיבור אפשר להקליד.');else if(c==='no-speech')toast('לא שמעתי כלום. נסה שוב, קרוב יותר לטלפון.')};
- r.onend=()=>{REC=null;document.querySelectorAll('.mic').forEach(b=>{b.classList.remove('rec');b.setAttribute('aria-pressed','false')})};
+ r.onend=()=>{REC=null;document.querySelectorAll('.mic').forEach(b=>{b.classList.remove('rec');b.setAttribute('aria-pressed','false')});if(o.end)o.end(fin.trim())};
  try{r.start()}catch(e){REC=null;btn.classList.remove('rec')}}
 const micBtn=(id,lang)=>`<button class="play mic" data-mic="${id}"${lang?` data-lang="${lang}"`:''} aria-label="${lang==='he-IL'?'אמור בעברית במקום להקליד':'דבר במקום להקליד'}" aria-pressed="false">${IC.mic}</button>`;
 const playBtn=s=>`<button class="play" data-say="${esc(s)}" aria-label="השמע">${IC.vol}</button>`;
@@ -19554,10 +19692,11 @@ const QUESTS={
  race:{t:'שחק ב״מרוץ הזוגות״',n:1,v:se('race'),go:()=>'data-act="race"'},
  bridge:{t:'שחק ב״גשר״',n:1,v:se('bridge'),go:()=>'data-act="bridge"'},
  trip:{t:'סיים מסע של משפט',n:1,v:se('trip'),go:()=>'data-act="trip"'},
+ chat:{t:'נהל שיחה אחת עם Sam',n:1,v:se('chat'),go:()=>'data-act="go" data-h="chat"'},
  listen:{t:'הקשב לשיחה וענה',n:1,v:se('listen'),go:()=>'data-act="go" data-h="listen-'+nextTalk()+'"'}
 };
 function pickQuests(day){const r=seeded('fq'+day);const pick=a=>a[Math.floor(r()*a.length)];
- const c=['lesson','lesson','lesson','talk','talk','pick','mixed','shadow','trap5','tiles4','trans','listen','listen','flow','flow','trip','race','race','bridge','bridge'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
+ const c=['lesson','lesson','lesson','talk','talk','pick','mixed','shadow','trap5','tiles4','trans','listen','listen','flow','flow','trip','race','race','bridge','bridge','chat','chat'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
  return [pick(['correct15','correct15','correct25']),pick(['spoken5','spoken10','speak3']),pick(c)]}
 function blankDaily(d){return {d,correct:0,spoken:0,mine:0,sess:{},types:{},q:pickQuests(d),done:{},all:0,clear:0}}
 function rollDay(){const t=today();if(!P.daily||P.daily.d!==t)P.daily=blankDaily(t);else if(P.daily.q.some(q=>!QUESTS[q]))P.daily.q=P.daily.q.filter(q=>QUESTS[q]);
@@ -19767,7 +19906,7 @@ const sceneTrack=(n,tr)=>`<div class="track">${horizonHTML(n)}<div class="train 
 const LOCO='<svg class="loco" viewBox="0 0 52 22" aria-hidden="true"><path d="M11 3h14v14H2c0-8 3-14 9-14z" fill="var(--amber)"/><path d="M29 3h19a2 2 0 0 1 2 2v12H29z" fill="var(--sky)"/><path d="M25 13h4v2h-4z" fill="var(--rail)"/><path d="M11 6h4v5H6c1-3 2.5-5 5-5zM18 6h4v5h-4z" fill="#14213d"/><path d="M32 6h6v5h-6zM41 6h6v5h-6z" fill="#fff"/><circle cx="8" cy="18.5" r="3" /><circle cx="20" cy="18.5" r="3"/><circle cx="34" cy="18.5" r="3"/><circle cx="45" cy="18.5" r="3"/></svg>';
 
 /* ---------- icons of the tools and games ---------- */
-const UIC={gift:'<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"/><path d="M12 7c-5 0-6-4-3.500-4.500S12 7 12 7zM12 7c5 0 6-4 3.500-4.500S12 7 12 7z"/>',pairs:'<rect x="3" y="4" width="8" height="6" rx="1.500"/><rect x="13" y="14" width="8" height="6" rx="1.500"/><path d="M11 7h3v10"/>',bridge:'<path d="M2 9c3 0 4 5 10 5s7-5 10-5M2 14h20M6 14v6M18 14v6M12 14v3"/>',case:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/>',blocks:'<rect x="3" y="13" width="8" height="8" rx="1.500"/><rect x="13" y="13" width="8" height="8" rx="1.500"/><rect x="8" y="3" width="8" height="8" rx="1.500"/>',scales:'<path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',flag:'<path d="M6 21V4M6 4h12l-3 4 3 4H6"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6M9 12h4"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.500l-2 5-5 2 2-5z"/>',swap:'<path d="M4 8h14l-4-4M20 16H6l4 4"/>',line:'<path d="M2 12h20"/><circle cx="7" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/><path d="M7 5v3M16 16v3"/>',chunk:'<path d="M3 8h8v8H3zM13 8h8v8h-8zM11 12h2"/>',ear:'<path d="M7 9a5 5 0 0 1 10 0c0 4-4 4-4 8a3 3 0 0 1-5 2"/><path d="M10 10a2 2 0 0 1 4 0"/>',write:'<path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/>',wave:'<path d="M3 12h2M7 8v8M11 4v16M15 8v8M19 10v4"/>',mask:'<path d="M4 5c5 2 11 2 16 0v7c0 5-4 8-8 8s-8-3-8-8z"/><path d="M8 11h2M14 11h2M9 15c2 1.5 4 1.5 6 0"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',talk:'<path d="M3 4h12v8H8l-5 4zM18 9h3v11l-4-3h-7v-2"/>',rec:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>',ladder:'<path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10"/>',words:'<path d="M4 6h16M4 12h10M4 18h13"/>',repeat:'<path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/>',flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>',forms:'<path d="M4 5h6v6H4zM14 5h6v6h-6zM9 14h6v6H9z"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',go:'<path d="M15 5l-7 7 7 7"/>'};
+const UIC={duo:'<path d="M4 4h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M19 9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v3l-4-3h-3a2 2 0 0 1-2-2"/>',gift:'<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"/><path d="M12 7c-5 0-6-4-3.500-4.500S12 7 12 7zM12 7c5 0 6-4 3.500-4.500S12 7 12 7z"/>',pairs:'<rect x="3" y="4" width="8" height="6" rx="1.500"/><rect x="13" y="14" width="8" height="6" rx="1.500"/><path d="M11 7h3v10"/>',bridge:'<path d="M2 9c3 0 4 5 10 5s7-5 10-5M2 14h20M6 14v6M18 14v6M12 14v3"/>',case:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/>',blocks:'<rect x="3" y="13" width="8" height="8" rx="1.500"/><rect x="13" y="13" width="8" height="8" rx="1.500"/><rect x="8" y="3" width="8" height="8" rx="1.500"/>',scales:'<path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',flag:'<path d="M6 21V4M6 4h12l-3 4 3 4H6"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6M9 12h4"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.500l-2 5-5 2 2-5z"/>',swap:'<path d="M4 8h14l-4-4M20 16H6l4 4"/>',line:'<path d="M2 12h20"/><circle cx="7" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/><path d="M7 5v3M16 16v3"/>',chunk:'<path d="M3 8h8v8H3zM13 8h8v8h-8zM11 12h2"/>',ear:'<path d="M7 9a5 5 0 0 1 10 0c0 4-4 4-4 8a3 3 0 0 1-5 2"/><path d="M10 10a2 2 0 0 1 4 0"/>',write:'<path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/>',wave:'<path d="M3 12h2M7 8v8M11 4v16M15 8v8M19 10v4"/>',mask:'<path d="M4 5c5 2 11 2 16 0v7c0 5-4 8-8 8s-8-3-8-8z"/><path d="M8 11h2M14 11h2M9 15c2 1.5 4 1.5 6 0"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',talk:'<path d="M3 4h12v8H8l-5 4zM18 9h3v11l-4-3h-7v-2"/>',rec:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>',ladder:'<path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10"/>',words:'<path d="M4 6h16M4 12h10M4 18h13"/>',repeat:'<path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/>',flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>',forms:'<path d="M4 5h6v6H4zM14 5h6v6h-6zM9 14h6v6H9z"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',go:'<path d="M15 5l-7 7 7 7"/>'};
 const uIcon=k=>SV+(UIC[k]||ACH_IC[k]||UIC.go)+'</svg>';
 const jumpTabs=(list,label)=>`<div class="tabs" role="group" aria-label="${label}">${list.map(([id,l,c])=>`<button data-act="jump" data-i="${id}" class="${c||''}">${l}</button>`).join('')}</div>`;
 
@@ -20937,9 +21076,24 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
  R.push(()=>{for(let i=0;i<n-1;i++){const w=L[i];if(CKSUB[w]!==3||!cst(i))continue;if(i>0&&(CKAUX.has(L[i-1])||/^(let|make|made|help|watch|saw|see|hear|heard|have|had|get|got)$/.test(L[i-1])))continue;
   let j=i+1;if(CKADV.has(L[j]))j++;const v=L[j];if(j>=n||brk(j-1)||!isV(v)||CKNOTV.has(v)&&!/^(live|like)$/.test(v)||CKIRR[v]&&CKIRR[v].p===v||v==='be')continue;
   if(w==='it'&&!/^(work|works|cost|take|look|sound|seem|mean|matter|happen|depend|rain|snow|help|start|begin|open|close|smell|taste|feel|make)$/.test(v))continue;
-  if(L[j+1]==='to'&&v!=='want'&&v!=='need'&&v!=='have'&&v!=='like'&&v!=='love'&&v!=='try')continue;
+  if(L[j+1]==='to'&&!/^(want|need|have|like|love|try|go|come|walk|drive|move|talk|listen|belong|travel|fly|run|return|speak|write|send|explain|agree)$/.test(v))continue;
   if(pastCtx){fix(j,1,ckPast(v),`יש במשפט מילת זמן של עבר (yesterday, ago, last), ולכן הפועל בעבר: ${ckPast(v)}.`);continue}
   fix(j,1,s3(v),`אחרי he / she / it בהווה הפועל מקבל s: She works, He likes, It costs. זה הסימן באנגלית שמדובר באחד (לא אני ולא אתה). בעברית הפועל משתנה לפי מי עושה בכל מצב, ובאנגלית רק כאן, ולכן קל לשכוח.`)}});
+
+ /* I / you / we / they + a verb with s: I works → I work. The s belongs only to he / she / it */
+ const CKNSUB=i=>i>0&&(CKAUX.has(L[i-1])||/^(let|make|made|help|helps|watch|saw|see|hear|heard|have|had|get|got|than|as|like|thank|with|for|to|from|about|at|of)$/.test(L[i-1]));
+ R.push(()=>{for(let i=0;i<n-1;i++){const w=L[i],p=CKSUB[w];if(!(p===1||p===2)||!cst(i)||CKNSUB(i))continue;
+  let j=i+1;if(CKADV.has(L[j]))j++;const v=L[j];if(j>=n||brk(j-1)||!v)continue;const b=v==='has'?'have':v==='does'?'do':v==='goes'?'go':b3(v);
+  if(!b||b===v||!(CKVS.has(b)||/^(have|do|go|work|live|like|love|want|need|play|use|watch|take|make|cook|drive|study|teach|eat|drink|sleep|read|write|speak|know|think)$/.test(b)))continue;
+  fix(j,1,b,`s בסוף הפועל באה רק אחרי he / she / it (She works). אחרי I / you / we / they הפועל עומד בלי s: ${w==='i'?'I':w[0].toUpperCase()+w.slice(1)} ${b}.`)}});
+/* verbs of thinking and feeling: I know what happened yesterday is right, the past is in the other verb */
+ const CKTHINK=/^(know|think|believe|remember|understand|hope|guess|mean|wonder|wish|suppose|doubt|realize|imagine|bet|feel|like|love|hate|miss|say|hear|agree|forget|see)$/;
+ /* a past time word, and an action verb that stayed in the present: Yesterday I go → I went */
+ R.push(()=>{if(!pastCtx||/\b(every|usually|always|often|sometimes|never|now|today|tomorrow|tonight|next|will|since|for)\b/i.test(text))return;
+  for(let i=0;i<n-1;i++){const w=L[i],p=CKSUB[w];if(!(p===1||p===2)||!(cst(i)||/^(yesterday|ago|night|week|month|year|weekend|summer|winter|time|then)$/.test(L[i-1]||''))||CKNSUB(i))continue;let j=i+1;if(CKADV.has(L[j])&&L[j]!=='never')j++;const v=L[j];if(j>=n||brk(j-1))continue;
+   if(!/^(go|come|eat|buy|visit|watch|play|work|meet|cook|walk|call|stay|start|finish|travel|move|drive|fly|leave|arrive|sleep|swim|write|sell|send|spend|pay|bring|lose|win|find|give|run|sit|talk|study|learn|open|close|help|ask|wait|cry|laugh|dance|sing|drink|fall|break|build|wake|see|take|make|do|decide|get|begin)$/.test(v))continue;
+   if(/^(get|do|make|take|see)$/.test(v)&&/^(it|that|this|what|why|how)$/.test(L[j+1]||''))continue;
+   fix(j,1,ckPast(v),`יש במשפט מילת זמן של עבר (yesterday, ago, last), ולכן הפועל בעבר: ${w==='i'?'I':w[0].toUpperCase()+w.slice(1)} ${ckPast(v)}.`)}});
 
  /* do / does / did carry the s and the past: Does she works? She doesn't works. Did you went? I didn't saw. */
  R.push(()=>{for(let i=0;i<n-1;i++){const a=L[i];if(!/^(does|doesn't|did|didn't|do|don't)$/.test(a)||brk(i))continue;if(/^(did|didn't)$/.test(a)&&PASV.has(L[i+1])&&thing(i)){fix(i,2,(a==="didn't"?"wasn't ":'was ')+L[i+1],`המייל לא שלח משהו, אלא שלחו אותו, ולכן סביל: The email wasn't sent. אם התכוונת שמישהו לא שלח: I didn't send the email.`);continue}let j=i+1;
@@ -21212,7 +21366,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
   /* I go yesterday → I went yesterday; I eat now → I'm eating now */
   if(CKSUB[w]&&x==='have'&&L[i-1]==='if'&&(CKPPB[L[i+2]]||ckEdB(L[i+2]))&&!brk(i+1)){fix(i+1,1,'had',`על משהו שלא קרה בעבר: If I had slept, I wouldn't be tired. אחרי if על העבר בא had + V3.`);continue}
   if(CKSUB[w]&&cst(i)&&w!=='it'&&isV(x)&&!CKNOTV.has(x)&&!CKMOD.has(x)&&!brk(i)&&!(CKIRR[x]&&CKIRR[x].p===x)&&x!=='be'){if(x==='have'&&(CKPPB[L[i+2]]||ckEdB(L[i+2])))continue;let e=i+1;while(e<n-1&&!brk(e)&&!CKCONJ.has(L[e+1]))e++;const cl=L.slice(i,e+1).join(' ');const s=CKSUB[w];
-   if(/\b(yesterday|ago|last (night|week|month|year|summer|monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/.test(cl)&&!/\b(will|going|every|usually|always|since|than|like|as|was|were|is|it's|if)\b/.test(cl)){fix(i+1,1,ckPast(x),`יש כאן זמן שכבר עבר (yesterday, ago, last), ולכן הפועל בעבר: ${ckPast(x)}. בעברית העבר ברור מהפועל, ובאנגלית צריך לשנות אותו בעצמו.`);continue}
+   if(!CKTHINK.test(x)&&/\b(yesterday|ago|last (night|week|month|year|summer|monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/.test(cl)&&!/\b(will|going|every|usually|always|since|than|like|as|was|were|is|it's|if)\b/.test(cl)){fix(i+1,1,ckPast(x),`יש כאן זמן שכבר עבר (yesterday, ago, last), ולכן הפועל בעבר: ${ckPast(x)}. בעברית העבר ברור מהפועל, ובאנגלית צריך לשנות אותו בעצמו.`);continue}
    if(ACTV.test(x)&&(/\b(right now|at the moment)\b/.test(cl)||L[e]==='now'&&e<=i+4)&&!/\b(every|usually|always|never|often)\b/.test(cl)){fix(i,2,`${pron(w)==='I'?"I'm":pron(w)+(s===3?"'s":"'re")} ${ing(x)}`,`משהו שקורה עכשיו, ברגע הזה, בונים עם am / is / are + ing: I'm eating now. ${x} לבד (I ${x}) מספר על הרגל, מה שעושים בדרך כלל.`);continue}}
   /* My brother live in Haifa → lives */
   if(/^(my|your|his|her|our|their|the)$/.test(w)&&/^(mother|father|mom|dad|brother|sister|son|daughter|wife|husband|friend|boss|teacher|neighbor|neighbour|partner|dog|cat|grandmother|grandfather|grandma|grandpa|uncle|aunt|cousin|baby|manager|doctor|girlfriend|boyfriend|family|company)$/.test(x||'')&&cst(i)&&!brk(i+1)){let j=i+2;if(CKADV.has(L[j]))j++;const v=L[j];if(v&&!brk(j-1)&&isV(v)&&!CKNOTV.has(v)&&!CKMOD.has(v)&&!(CKIRR[v]&&CKIRR[v].p===v)&&v!=='be'&&L[j-1]!=='and'){fix(j,1,pastCtx?ckPast(v):s3(v),pastCtx?`יש במשפט זמן של עבר, ולכן הפועל בעבר: ${ckPast(v)}.`:`${x} זה אחד (כמו he / she), ולכן בהווה הפועל מקבל s: My ${x} ${s3(v)}.`);continue}}
@@ -21291,7 +21445,7 @@ function ckLex(){if(CKSET)return;DX();CKSET=new Set(String(window.LEX||'').split
 function ckKnown(w){ckLex();if(CKSET.has(w))return true;const c=new Set();for(let k=1;k<=5;k++){const st=w.slice(0,-k);if(st.length<2)break;c.add(st);c.add(st+'e');c.add(st+'y');if(/(.)\1$/.test(st))c.add(st.slice(0,-1))}if(/^(un|re|dis|pre|over|under|out|mis|non|im|in)/.test(w)){const r=w.replace(/^(un|re|dis|pre|over|under|out|mis|non|im|in)/,'');if(r.length>2&&CKSET.has(r))return true}
  for(const b of c)if(b.length>1&&CKSET.has(b)&&ckInfl(b).has(w))return true;return false}
 /* the closest known word: a swap of two letters is the cheapest, a missing or extra letter next, a wrong letter last */
-function ckNear(w){ckLex();const lim=w.length>=7?2:1;let best=null,bd=9;const f=w[0];
+function ckNear(w){ckLex();/* usualy, realy, finaly: the ly of these words has two l */if(/[^l]aly$/.test(w)&&CKSET.has(w.slice(0,-1)+'ly'))return w.slice(0,-1)+'ly';const lim=w.length>=7?2:1;let best=null,bd=9;const f=w[0];
  for(const k of CKLEX){if(Math.abs(k.length-w.length)>lim)continue;let d=ckDist(w,k,lim+0.3);if(d>lim+0.3)continue;if(k[0]!==f)d+=0.2;if(!CKCORE.has(k))d+=0.3;if(d<bd){bd=d;best=k}}return bd<=lim+0.3?best:null}
 function ckDist(a,b,lim){const m=a.length,n=b.length;let p2=null,p=Array.from({length:n+1},(_,j)=>j);
  for(let i=1;i<=m;i++){const c=[i];let mn=i;for(let j=1;j<=n;j++){let v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1.25));if(p2&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+0.75);c[j]=v;if(v<mn)mn=v}if(mn>lim)return 9;p2=p;p=c}return p[n]}
@@ -21541,6 +21695,8 @@ function gpsRead(raw){const he=heNorm(raw),T=heToks(raw),has=s=>hb(s).test(he);c
 const GPSADJ='tired|bored|interested|excited|worried|married|surprised|scared|pleased|confused|stressed|relaxed|annoyed|amazed|shocked|disappointed|embarrassed|satisfied|organized|crowded|located|qualified|experienced|involved|retired|exhausted|frustrated|motivated|prepared|used|done|closed|engaged|divorced|dressed|injured|tied|stuck|gone|supposed|related|based|delighted|thrilled|impressed|overwhelmed|convinced|concerned|limited|advanced|detailed|complicated|talented|educated|skilled';
 /* a verb in the past after who: went, saw, worked (not tired or interested after be) */
 function gpsPastIn(s){const W=String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:]/g,' ').split(/\s+/).filter(Boolean);for(let i=0;i<W.length;i++){const w=W[i],p=W[i-1]||'';if(/^(am|is|are|was|were|be|been|being|'m|'re|'s|get|gets|got|feel|feels|felt|look|looks|looked|seem|seems|seemed|sound|sounds|become|becomes|became|stay|stays|stayed|keep|keeps|have|has|had|'ve|'d|the|a|an|my|your|his|her|our|their|this|that|very|so|too|more|most|to|will|would|can|could|should|must|might|may|did|didn't)$/.test(p)||/'(m|re|s|ve|d)$/.test(p))continue;const nx=W[i+1]||'';if(w==='had'&&!(CKPPB[nx]||ckEdB(nx)||/^(been|to|just|already|never)$/.test(nx)))return true;if(w!=='was'&&w!=='were'&&w!=='had'&&(CKPB[w]&&CKPB[w]!==w||ckEdB(w)&&WBASE.has(ckEdB(w))||/^[a-z]{3,}ed$/.test(w)&&(/^(i|you|he|she|it|we|they|who)$/.test(p)||/^(the|my|your|his|her|our|their|this|that)$/.test(W[i-2]||'')&&!/^(with|for|of|in|on|at|by|to|from|about|very|so|more|most)$/.test(p))))return true}return false}
+/* -ing words that describe (It was amazing): not a continuous tense */
+const GPSING='amazing|interesting|boring|exciting|relaxing|surprising|tiring|annoying|confusing|disappointing|embarrassing|frightening|shocking|terrifying|charming|missing|outstanding|satisfying|depressing|refreshing|inspiring|challenging|rewarding|entertaining|fascinating|overwhelming|encouraging|frustrating|amusing|astonishing|convincing|demanding|exhausting|promising|touching|welcoming|willing|loving|caring|striking|upcoming|ongoing|existing|appealing|stunning|thrilling|worrying|puzzling|alarming|irritating|disgusting|pleasing|calming|interesting|good-looking|easygoing|outgoing';
 function gpsEn(s){const t=(' '+String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:]/g,' ')+' ').replace(/(\w)'(m|re|s|ve|ll|d) /g,"$1 '$2 ").replace(/\s+/g,' ');const r=x=>new RegExp(x).test(t);
  const PPF="(?:\\w+ed|been|gone|done|seen|known|had|made|taken|given|eaten|written|spoken|bought|brought|thought|told|sent|met|found|left|lost|paid|read|heard|come|become|run|begun|drunk|driven|flown|forgotten|got|gotten|grown|kept|slept|sold|spent|stood|sat|taught|understood|won|worn|broken|chosen|fallen|felt|held|said|shown|caught|built|stolen|cut|put|set|hurt|hit|shut|bitten|hidden|forgiven|frozen|ridden|risen|shaken|sung|sunk|stuck|struck|sworn|swept|swum|torn|thrown|woken|withdrawn|drawn|fed|fought|led|lent|meant|sought|shot|spun|split|spread)";
  const ifc=r(' (if|unless) ')&&!r(' (wonder|wondering|know|sure|ask|asked|see|check|whether) if ');
@@ -21558,7 +21714,7 @@ function gpsEn(s){const t=(' '+String(s||'').toLowerCase().replace(/[’‘]/g,"
  if(r(" (have|has|'ve|'s|haven't|hasn't) (just |already |never |ever |not |been )?been \\w+ing "))return 'ppc';
  if((r(" (have|has|'ve|haven't|hasn't) (just |already |never |ever |not |also |recently |always |often |sometimes |finally |still )?"+PPF+" ")||r("^ (have|has|haven't|hasn't) \\w+ (ever |never |just |already |not )?"+PPF+" "))&&!r(' (have|has) to ')&&!r(" (have|has) got ")||r(" (he|she) 's (just |already |never |not |always |ever )?(been|gone|left|seen|eaten|taken|given|written|bought|met|told|sent|forgotten|lost|found|broken|\\w+ed) ")&&!r(" 's ("+GPSADJ+") "))return 'pp';
  if(r(" (am|is|are|was|were|be|been|being|'m|'re|'s|isn't|aren't|wasn't|weren't) (not |never |always |often |usually |also |still |already |just )?"+PPF+" ")&&!r(" (am|'m|are|'re|is|'s|was|were|be|been|isn't|aren't|wasn't|weren't) (very |so |really |not |too |a bit )?("+GPSADJ+") ")&&!r(" (he|she) 's (\\w+ed|been|gone|done|seen|eaten|taken|left) "))return 'pas';
- if(r(" (was|were|wasn't|weren't) (\\w+ )?\\w+ing "))return 'pastc';
+ if(r(" (was|were|wasn't|weren't) (\\w+ )?(?!(?:"+GPSING+") )\\w+ing "))return 'pastc';
  if(r(" (am|is|are|'m|'re|'s|isn't|aren't) (not )?going to "))return 'going';
  if(r(" (will|'ll|won't) "))return 'will';
  if(r(" (would|'d|wouldn't) ")&&!r(" 'd (better|rather) "))return 'would';
@@ -21568,7 +21724,7 @@ function gpsEn(s){const t=(' '+String(s||'').toLowerCase().replace(/[’‘]/g,"
  if(r(" (could|couldn't|was able to|were able to) "))return 'could';
  if(r(" (can|can't|cannot|able to) "))return 'can';
  if(r(" there (is|are|'s|isn't|aren't) | (is|are) there "))return 'thr';
- if(r(" (am|is|are|'m|'re|'s|isn't|aren't) (not |still |always |just |really )?\\w+ing "))return 'pc';
+ if(r(" (am|is|are|'m|'re|'s|isn't|aren't) (not |still |always |just |really )?(?!(?:"+GPSING+") )\\w+ing "))return 'pc';
  if(r(" (was|were|wasn't|weren't) ")&&!gpsPastIn(s))return 'was';
  if(r(" (did|didn't) ")||gpsPastIn(s))return 'past';
  if(r(" (am|is|are|isn't|aren't|'m|'re) ")||r(" (it|that|he|she|there|what|who|where) 's "))return 'be';
@@ -21698,6 +21854,200 @@ function gpsSave(){if(!GP||!GP.r)return;const r=GP.r,en=r.ck.fixed&&r.ck.fixed!=
 function renderGps(){const b=$('#mbox');if(b)b.innerHTML=gpsHTML()}
 /* reading the boxes before a change: the verb that was typed stays */
 function gpsSync(){const v=$('#gpsV'),v2=$('#gpsV2'),t=$('#gpsT');if(v&&v.value.trim())GP.v=v.value.trim().toLowerCase();if(v2)GP.v2=v2.value.trim().toLowerCase();if(t)GP.try=t.value}
+
+/* ---- chat.js ---- */
+/* ---------- a conversation with Sam: about the learner's own life, on the phone, with no AI ----------
+   Sam asks (content_chat.js), the learner answers aloud or in writing, and Sam answers the way a friend who is also a good
+   teacher would: a short reaction, and the answer said back in his words, already fixed by the checker, with the fix marked.
+   Every question has a structure that a good answer uses. gpsEn reads the answer, and when it is another structure, a short
+   tip under the answer says why and gives an example. A short answer gets one more try as a full sentence.
+   A plan the learner told Sam comes back next time ("So, how did it go?"), and is answered in the past.
+   Hands-free: Sam's line is read aloud, the microphone opens when it ends, and the answer goes when the learner stops.
+   P.chat = {name, plan:{e,d}, n: answers, hf: hands-free, read: Sam reads aloud, done:{topic: times}}. CH = the conversation. */
+let CH=null;
+const chatP=()=>{if(!P.chat||typeof P.chat!=='object'||Array.isArray(P.chat))P.chat={};const c=P.chat;if(!c.done||typeof c.done!=='object')c.done={};if(c.read===undefined)c.read=1;return c};
+/* what else is a good answer to a question of this structure, on top of GPSOK */
+const CHX={if2:['would','wish'],would:['if2','want'],wish:['if2']};
+const chatAcc=q=>new Set([q.k,...(GPSOK[q.k]||[]),...(CHX[q.k]||[]),...(q.ok||[])]);
+const chatReach=t=>!TU[t]||uIdx(TU[t])<=reach();
+/* the questions of a topic that the path has reached; with fewer than four, all of them, as a challenge */
+function chatQs(c){const known=chatP().name;const all=c.q.filter(q=>!(q.nm&&known)),r=all.filter(q=>chatReach(q.t));return r.length>=4?{q:r,hard:false}:{q:all,hard:true}}
+const chatPlanDue=()=>{const p=chatP().plan;return !!(p&&p.e&&Date.now()-(p.d||0)>=8*36e5)};
+
+/* why this structure, in Hebrew: by the tool first, then by the structure */
+const CHWHY={dur:'השאלה היא **How long have you…**: משהו שהתחיל בעבר ועדיין נמשך. עונים ב־**I\'ve been** + פועל עם ing, או ב־**I\'ve** + V3, ואחר כך **for** (כמה זמן) או **since** (ממתי).',
+ ever:'השאלה היא **Have you (ever)…**: ניסיון בחיים, עד היום, בלי זמן מסוים. עונים ב־**I\'ve** + V3 (I\'ve been, I\'ve never tried). כשמוסיפים מתי זה היה, עוברים לעבר: I went there in 2019.',
+ just:'השאלה היא על משהו חדש שקרה לאחרונה (lately, recently). עונים ב־**I\'ve (just)** + V3, ואם אומרים מתי, בעבר: We bought it last week.',
+ ps:'השאלה היא על הרגל או על מה שנכון תמיד (usually, every, do you…). עונים ב־**present simple**: I + הפועל עצמו (I work, I live), בלי am ובלי ing.',
+ pc:'השאלה היא על עכשיו או על התקופה הזו (now, these days, are you …ing). עונים ב־**I\'m** + פועל עם ing.',
+ past:'השאלה היא על משהו שנגמר (did, yesterday, last, ago, when). עונים ב־**past simple**: הצורה השנייה של הפועל (went, worked), בלי did.',
+ was:'השאלה היא על איך משהו היה, או מה היית, בעבר. עונים ב־**was / were**: I was, it was, they were.',
+ pastc:'השאלה היא באמצע מה היית ברגע מסוים בעבר (What were you doing at…). עונים ב־**I was** + פועל עם ing.',
+ going:'השאלה היא על תוכנית (going to). עונים ב־**I\'m going to** + פועל.',
+ will:'השאלה היא על מה שאתה חושב שיקרה (will, do you think). עונים ב־**will** + פועל: I think I\'ll…, I don\'t think it will…',
+ used:'השאלה היא על מה שהיה פעם ונגמר (used to). עונים ב־**I used to** + פועל.',
+ can:'השאלה היא **Can you…**. עונים ב־**I can / I can\'t** + פועל, בלי to.',
+ must:'השאלה היא על חובה (have to). עונים ב־**I have to / I don\'t have to** + פועל.',
+ should:'מבקשים עצה (should). עונים ב־**You should / They should** + פועל, בלי to.',
+ might:'השאלה היא על מה שאולי יקרה. עונים ב־**I might** + פועל.',
+ if1:'השאלה היא מה יקרה אם: **If** + הווה, ואחר כך **will**: If it rains, I\'ll stay home.',
+ if2:'השאלה היא דמיון (would, if you could). עונים ב־**I would (I\'d)** + פועל.',
+ if3:'השאלה היא על עבר שלא קרה (would have). עונים ב־**I would have** + V3.',
+ shh:'השאלה היא על חרטה (should have). עונים ב־**I should have** + V3.',
+ wish:'זו משאלה על ההווה. עונים ב־**I wish** + עבר: I wish I had more time.',
+ deduce:'מבקשים ניחוש בטוח (must be). עונים ב־**It must be** + תיאור.',
+ be:'השאלה היא ב־is / are: מה משהו, או איך הוא. עונים ב־**am / is / are**: My favorite… is…, I\'m from…',
+ thr:'השאלה היא **Is there / Are there**: מה יש. עונים ב־**There is / There are**.',
+ would:'השאלה היא **Would you like…**: מה היית רוצה. עונים ב־**I\'d like to** + פועל.'};
+const chatWhy=q=>CHWHY[q.t]||CHWHY[q.k]||'';
+
+/* ---------- reading an answer ---------- */
+const chW=w=>String(w).toLowerCase().replace(/[’‘]/g,"'").replace(/^[("'“]+|[.,!?;:)"'”…]+$/g,'');
+const chToks=s=>String(s).replace(/[’‘]/g,"'").trim().split(/\s+/).filter(Boolean);
+const CHLEAD=/^(yes|no|yeah|yep|nope|well|um|uh|hmm|actually|ok|okay|sure|oh|so)$/;
+function chatJudge(q,said){const r=ckRun(said),real=r.issues.filter(x=>!x.soft),fixed=real.length&&r.fixed?r.fixed:said;
+ const T=chToks(fixed).map(chW).filter(Boolean);let k=0;while(k<T.length-1&&CHLEAD.test(T[k]))k++;if(T[k]==='of'&&T[k+1]==='course')k+=2;
+ const short=!q.nm&&T.length-k<3,kind=gpsEn(fixed),fit=q.nm||short?null:q.any?true:chatAcc(q).has(kind);
+ return {said,fixed,ck:r,real:real.length,spell:r.spell.length,kind,fit,short}}
+/* a name: "My name is Dan", "I'm Dan", or only "Dan" */
+function chatName(s){s=String(s).trim().replace(/[.!]+$/,'');const m=s.match(/(?:my name is|my name's|i'm|i am|call me|it's|it is|name is)\s+([A-Za-z][A-Za-z'-]{1,15})/i)||(/^[A-Za-z][A-Za-z'-]{1,15}$/.test(s)?[0,s]:null);
+ if(!m)return '';const n=m[1];if(/^(a|an|the|from|not|fine|good|ok|okay|here|happy|sam|very|so|really|just|called|named)$/i.test(n))return '';return n[0].toUpperCase()+n.slice(1).toLowerCase()}
+/* the first sentence of an answer */
+const chatFirst=s=>{const m=String(s).trim().match(/^.*?[.!?](?=\s|$)/);return (m?m[0]:String(s).trim()).replace(/[.!?]+$/,'')};
+
+/* ---------- Sam says it back: I → you, and the words the checker fixed are marked ----------
+   Only the first sentence, up to 12 words (or its first part), and not when it speaks about "you" (it would turn around). */
+const CHSW={i:'you',me:'you',my:'your',mine:'yours',myself:'yourself',we:'you',us:'you',our:'your',ours:'yours',ourselves:'yourselves',"i'm":"you're","i've":"you've","i'll":"you'll","i'd":"you'd","we're":"you're","we've":"you've","we'll":"you'll","we'd":"you'd"};
+function chatEcho(said,fixed){const A=chToks(said).map(chW),B=chToks(fixed||said),b=B.map(chW),n=A.length,m=b.length;
+ const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=A[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const ch=new Array(m).fill(true);{let i=0,j=0;while(i<n&&j<m){if(A[i]===b[j]){ch[j]=false;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}}
+ const end=B.findIndex(w=>/[.!?]["”]?$/.test(w));let T=B.slice(0,end<0?m:end+1).map((w,k)=>({w,c:ch[k]}));
+ while(T.length>1&&(CHLEAD.test(chW(T[0].w))||/,$/.test(T[0].w)&&/^(maybe|honestly|basically|hmm|um)$/.test(chW(T[0].w))))T.shift();if(T.length>2&&chW(T[0].w)==='of'&&chW(T[1].w)==='course')T=T.slice(2);
+ if(T.length>12){const k=T.findIndex((x,k)=>k>=3&&k<=12&&(/,$/.test(T[k-1].w)||/^(and|but|because|so)$/.test(chW(x.w))));if(k<0)return null;T=T.slice(0,k)}
+ if(T.length<3||T.some(x=>/[:"“”]/.test(x.w)))return null;const low=T.map(x=>chW(x.w));if(low.some(w=>/^(you|your|yours|yourself|you're|you've|you'll|you'd|sam)$/.test(w)))return null;
+ const out=T.map((x,k)=>{const p=x.w.match(/^([("'“]*)(.*?)([.,!?;:)"'”…]*)$/),l=chW(x.w),prev=k?low[k-1]:'';let r=CHSW[l];
+  if(!r&&prev==='i'){r=l==='am'?'are':l==='was'?'were':l==="wasn't"?"weren't":null}
+  let w=r||p[2];if(r&&k===0&&/^[A-Z]/.test(p[2])&&l!=='i')w=r;return {w:p[1]+w+p[3],c:x.c}});
+ /* the first word starts low, unless it is a name, a language or a place */
+ const f=out[0],fl=chW(f.w),fb=fl.split("'")[0];if(/^[A-Z][a-z']*$/.test(f.w.replace(/[^A-Za-z']/g,''))&&!CKCAP[fb]&&!CKPLACE.has(fb)&&(CHSW[low[0]]||/^you/.test(fl)||ckKnown(fb)))f.w=f.w[0].toLowerCase()+f.w.slice(1);
+ const last=out[out.length-1];last.w=last.w.replace(/[.!?,;:]+$/,'');
+ return {t:out.map(x=>x.w).join(' '),h:out.map(x=>x.c?`<mark class="chfx">${esc(x.w)}</mark>`:enW(x.w)).join(' '),fix:out.some(x=>x.c)}}
+
+/* how Sam reacts to what the answer says */
+const CHBAD=/\b(sick|tired|sad|terrible|awful|hate|lost|broke|broken|worried|stressed|lonely|died|hurt|exhausted|boring|bored)\b/i;
+const CHGOOD=/\b(love|loved|like|liked|enjoy|enjoyed|great|fun|amazing|happy|beautiful|favorite|best|nice|wonderful|cool|delicious|relaxing|exciting|excited)\b/i;
+function chatReact(j,q,n){const R=window.CHAT_RE,s=j.fixed,pick=a=>a[n%a.length];
+ const pool=/\bnever\b/i.test(s)?R.never:/^\s*no\b/i.test(s)?R.no:CHBAD.test(s)?R.bad:CHGOOD.test(s)?R.good:R.plain;
+ if(j.fit===false||j.short){const t=pick(R.plain);return {t,h:esc(t)}}
+ const r=pick(pool),e=chatEcho(j.said,j.fixed);/* Sam never says back a sentence that the checker would fix */if(!e||ckRun(e.t).issues.some(x=>!x.soft)||j.ck.spell.some(s=>/^[a-z]/.test(s.w)))return {t:r,h:esc(r)};
+ const ask=n%2&&pool!==R.never&&pool!==R.no;
+ return ask?{t:`Oh, ${e.t}? ${r}`,h:`Oh, ${e.h}? ${esc(r)}`,fix:e.fix}:{t:`${r} So ${e.t}.`,h:`${esc(r)} So ${e.h}.`,fix:e.fix}}
+
+/* ---------- a plan, back in the past: "I'm going to visit my parents" → "I visited my parents" ---------- */
+function chatBase(w){const c=[w.slice(0,-3),w.slice(0,-3)+'e',w.slice(0,-4),w.replace(/ying$/,'ie')];return c.find(b=>b.length>1&&WBASE.has(b))||null}
+function chatPast(s){const fall="It was great! I had a lot of fun.";let t=chatFirst(s).replace(/\b(tomorrow|tonight|this (evening|morning|afternoon|weekend|summer|week|month|year)|next (week|weekend|month|year|summer|time|vacation)|on the weekend|soon|later)\b/gi,'').replace(/\s+([,.])/g,'$1').replace(/\s+/g,' ').trim();
+ const m=t.match(/^(I|We)\s*(?:'m|'re| am| are) going to (\w+)(.*)$/i)||t.match(/^(I|We)\s*(?:'ll| will) (?:probably )?(\w+)(.*)$/i)||t.match(/^(I|We)\s*(?:'m|'re| am| are) (\w+ing)(.*)$/i);
+ if(!m)return fall;let v=m[2].toLowerCase();if(/ing$/.test(v)&&!WBASE.has(v))v=chatBase(v);if(!v||!WBASE.has(v)&&v!=='be')return fall;
+ const who=m[1].toLowerCase()==='we'?'We':'I',p=v==='be'?(who==='We'?'were':'was'):ckPast(v),rest=m[3].replace(/[,\s]+$/,'');
+ return `It was great! ${who} ${p}${rest}.`}
+
+/* ---------- the conversation ---------- */
+const chatSam=(re,q,add)=>({r:'them',re:re||{t:'',h:''},e:q?q.e:'',h:q?q.h:'',say:[re&&re.t,q&&q.e].filter(Boolean).join(' '),add:add||''});
+function chatBegin(id){const c=window.CHATS.find(x=>x.id===id)||window.CHATS[0],PC=chatP(),{q,hard}=chatQs(c),qs=q.slice();let cb=null;
+ if(chatPlanDue()){const pl=PC.plan;cb={e:`Last time you told me: "${pl.e}." So, how did it go?`,h:'בפעם הקודמת סיפרת לי על תוכנית. איך היה? ספר על זה בעבר.',k:'past',t:'pst',ok:['was','pastc','pp','ps'],m:chatPast(pl.e),cb:1};qs.unshift(cb);PC.plan=null}
+ CH={id:c.id,c,q:qs,hard,i:0,log:[],tries:0,hint:0,said:-1,stage:'talk',x0:P.xp,t0:0,lat:0,voice:false,tok:0,draft:''};
+ const hi=`Hi${PC.name?' '+PC.name:''}!`;CH.log.push(chatSam({t:cb?hi:`${hi} ${c.open}`,h:esc(cb?hi:`${hi} ${c.open}`)},qs[0]));save()}
+const chatLead=q=>chToks(q.m).slice(0,/^(yes|no),?$/i.test(chToks(q.m)[0])?4:3).join(' ').replace(/[.,!?]+$/,'')+'…';
+function chatSend(){const f=$('#chA');if(!CH||CH.stage!=='talk'||!f)return;const v=f.value.trim();
+ if(!v){const e=$('#err');if(e)e.textContent='כתוב או אמור תשובה. אם קשה, ״תן לי התחלה״.';return}
+ CH.tok++;chatStopMic();const PC=chatP(),q=CH.q[CH.i],j=chatJudge(q,v),voice=!!CH.voice,n=PC.n=(PC.n||0)+1;
+ CH.log.push({r:'me',said:v,j,q,voice,lat:voice?CH.lat:0,open:j.fit===false||!!j.real||!!j.spell});CH.draft='';f.value='';CH.voice=false;CH.lat=0;
+ if(voice)addSpoken();
+ if(q.nm){const nm=chatName(v);if(nm)PC.name=nm}
+ /* a short answer: once more, as a whole sentence */
+ if(j.short&&!CH.tries){CH.tries=1;CH.hint=Math.max(CH.hint,1);const r=chatReact(j,q,n),t=`${r.t} Can you say that in a full sentence?`;CH.log.push(chatSam({t,h:esc(t)},null));save();chatRender();return}
+ if(q.fu&&j.fit&&!j.short)PC.plan={e:chatFirst(j.fixed),d:Date.now()};
+ CH.i++;CH.tries=0;CH.hint=0;
+ const re=q.nm&&PC.name?{t:`Nice to meet you, ${PC.name}!`,h:esc(`Nice to meet you, ${PC.name}!`)}:chatReact(j,q,n),nx=CH.q[CH.i];
+ if(q.cb&&nx){re.t+=' '+CH.c.open;re.h+=' '+esc(CH.c.open)}
+ if(nx)CH.log.push(chatSam(re,nx));else chatClose(re);save();chatRender()}
+function chatSkip(){if(!CH||CH.stage!=='talk')return;CH.tok++;chatStopMic();const f=$('#chA');if(f)f.value='';const q=CH.q[CH.i];CH.log.push({r:'me',skip:1,q});CH.i++;CH.tries=0;CH.hint=0;CH.draft='';
+ const nx=CH.q[CH.i],re={t:'No problem.',h:'No problem.'};if(nx)CH.log.push(chatSam(re,nx));else chatClose(re);chatRender()}
+function chatClose(re){const PC=chatP(),bye=`Thanks${PC.name?', '+PC.name:''}! I really enjoyed talking with you. See you next time!`;
+ CH.log.push(chatSam({t:re.t+' '+bye,h:re.h+' '+esc(bye)},null));CH.stage='end';
+ const A=CH.log.filter(m=>m.r==='me'&&!m.skip),last={};A.forEach(m=>last[m.q.e]=m);const fin=Object.values(last),n=fin.length,ok=fin.filter(m=>m.j.fit||m.q.nm).length;
+ PC.done[CH.id]=(PC.done[CH.id]||0)+1;
+ if(n){addXP(8*n+4*ok);markDay();gameAct('chat');wrapUp({h:'דיברת עם Sam!',sub:CH.c.t,n:[[n,'תשובות'],[ok,'במבנה של השאלה']],tix:4+n,x0:CH.x0,mood:ok===n?'star':'joy',again:['עוד שיחה','data-act="chnew"']})}else save()}
+function chatSave(i){const m=CH&&CH.log[i];if(!m||m.r!=='me'||m.saved)return;const en=m.j.fixed,K=m.q.t;
+ storeMine('בשיחה עם Sam: '+m.q.h,{english:en,alternatives:[],parts:bd(en).map(([k,t])=>({part:k,why:t})),explanation:`תשובה בשיחה עם Sam. המבנה: ${GPSNAME[m.j.kind]||m.j.kind}. ${chatWhy(m.q).replace(/\*\*/g,'')}`,more:[],tool:TM[K]?K:'other'});m.saved=1;chatRender()}
+
+/* ---------- the microphone ---------- */
+function chatStopMic(){if(REC){try{REC.stop()}catch(e){}}}
+function chatMic(btn){if(!CH||!btn)return;const tok=CH.tok;
+ toggleDict('chA',btn,{first:()=>{if(CH&&CH.t0&&!CH.lat)CH.lat=Date.now()-CH.t0},end:txt=>{if(!CH||CH.tok!==tok||CH.stage!=='talk')return;if(txt)CH.voice=true;
+  if(txt&&chatP().hf){CH.tok++;const t2=CH.tok;setTimeout(()=>{if(CH&&CH.tok===t2&&CH.stage==='talk'&&cur==='chat')chatSend()},700)}}})}
+function chatListen(){const b=$('#chMic');if(!b||REC||!CH||CH.stage!=='talk'||navigator.onLine===false||document.visibilityState==='hidden')return;chatMic(b)}
+function chatOff(){if(CH){CH.tok++;chatStopMic()}ttsStop()}
+
+/* ---------- the screen ---------- */
+function chatRender(){const f=$('#chA');if(f&&CH&&CH.stage==='talk')CH.draft=f.value;render();chatAfter()}
+function chatAfter(){if(!CH||cur!=='chat'||CH.stage==='pick')return;const box=$('.chbox')||$('.chsum'),log=$('#chat');
+ if(log&&log.lastElementChild){const t=CH.stage==='end'?log.lastElementChild:(box||log.lastElementChild);try{t.scrollIntoView({block:CH.stage==='end'?'start':'end',behavior:calm()?'auto':'smooth'})}catch(e){}}
+ const k=CH.log.length-1;if(CH.said===k)return;CH.said=k;const m=CH.log[k],PC=chatP();if(!m||m.r!=='them')return;CH.t0=Date.now();
+ const hf=()=>{if(CH&&CH.stage==='talk'&&chatP().hf)chatListen()};
+ if(PC.read&&HAS_TTS)ttsPlay([{e:m.say,r:slowR()}],{quiet:true,end:()=>{if(!CH)return;CH.t0=Date.now();hf()},on:ok=>{if(!ok)hf()}});else hf()}
+const SAMH=200;
+const chatSamHTML=m=>`<div class="sline chs" style="--h:${SAMH}"><span class="sav nowd" aria-hidden="true">S</span><div class="bubble them"><div class="swho"><b>Sam</b>${m.h?'<button data-act="strans" class="strb" aria-expanded="false">תרגום</button>':''}${playBtn(m.say)}</div>${m.re.h?`<span class="chre">${m.re.h}</span>${m.e?' ':''}`:''}${m.e?`<span class="chq">${enW(m.e)}</span>`:''}${m.h?`<p class="strh" hidden>${esc(m.h)}</p>`:''}</div></div>`;
+const chatModel=q=>`<div class="row chmd">${playBtn(q.m)}<div class="ltr" style="flex:1">${enW(q.m)}</div></div>`;
+function chatTip(m){const q=m.q,j=m.j;let h='';
+ if(j.short&&!q.nm)h+=`<p>בשיחה אמיתית תשובה קצרה זה טבעי, אבל כאן מתאמנים על משפט מלא, כדי שהמבנה ייצא לך מעצמו. למשל:</p>${chatModel(q)}`;
+ else if(j.fit===false)h+=`<p>${fmt(chatWhy(q)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p><p class="mut small">אם התכוונת למשהו אחר, ייתכן שזה בסדר. ככה עונים במבנה של השאלה:</p>${chatModel(q)}${TM[q.t]?`<a class="chlink" href="#tool-${q.t}">לשיעור: ${fmt(TM[q.t].name)}</a>`:''}`;
+ if(j.real||j.spell)h+=ckHTML(j.ck,{note:false,mini:1});return h}
+function chatMeHTML(m,i){if(m.skip)return `<div class="chme"><div class="bubble me chskip">דילגתי</div></div>`;const j=m.j,tg=[];
+ if(j.short&&!m.q.nm)tg.push(['short','תשובה קצרה']);else if(j.fit===true)tg.push(['ok',GPSNAME[j.kind]||j.kind]);else if(j.fit===false)tg.push(['no','מבנה אחר']);
+ if(j.real)tg.push(['fx',j.real===1?'תיקון אחד':j.real+' תיקונים']);if(m.voice)tg.push(['mic','בקול']);const tip=chatTip(m);
+ return `<div class="chme"><div class="bubble me">${esc(m.said)}</div>${tg.length?`<div class="chtags">${tg.map(([k,t])=>`<span class="cht nowd ${k}">${k==='ok'?'✓ ':''}<bdi>${esc(t)}</bdi></span>`).join('')}</div>`:''}${tip?`<details class="chtip"${m.open?' open':''}><summary>טיפ מהמאמן</summary>${tip}</details>`:''}</div>`}
+function chatInHTML(){const q=CH.q[CH.i],PC=chatP();
+ return `<div class="chbox"><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><textarea id="chA" rows="2" dir="ltr" placeholder="Your answer" autocomplete="off" spellcheck="false" aria-label="התשובה שלך">${esc(CH.draft||'')}</textarea>${HAS_SR?`<button class="play mic" id="chMic" data-act="chmic" aria-label="דבר במקום להקליד" aria-pressed="false">${IC.mic}</button>`:''}</div><div id="err" class="small" style="color:var(--red)"></div>
+ ${CH.hint?`<div class="chhint">${CH.hint>1?`<p class="mut small">תשובה לדוגמה (אפשר להתאים לחיים שלך):</p>${chatModel(q)}`:`<p class="mut small">המבנה: <bdi>${esc(GPSNAME[q.k]||q.k)}</bdi>. אפשר להתחיל ככה:</p><div class="ltr chst">${esc(chatLead(q))}</div>`}</div>`:''}
+ <div class="chbtn"><button class="btn" data-act="chsend">שלח</button>${CH.hint<2?`<button class="ghost" data-act="chhint">${CH.hint?'תשובה לדוגמה':'תן לי התחלה'}</button>`:''}<button class="ghost" data-act="chskip">דלג</button></div>
+ ${PC.hf?`<p class="mut small chhf">בלי ידיים: כש־Sam מסיים, המיקרופון נפתח, והתשובה נשלחת כשאתה מסיים לדבר.</p>`:''}</div>`}
+function chatSumHTML(){const A=CH.log.map((m,i)=>[m,i]).filter(([m])=>m.r==='me'&&!m.skip),last={};A.forEach(x=>last[x[0].q.e]=x);const fin=Object.values(last),n=fin.length;
+ if(!n)return `<div class="card chsum"><h2>השיחה נגמרה</h2><p>לא נשלחו תשובות הפעם. בפעם הבאה נסה לענות, אפילו במשפט קצר.</p>${acts('<button class="btn wide" data-act="chnew">שיחה אחרת</button>')}</div>`;
+ const ok=fin.filter(([m])=>m.j.fit||m.q.nm).length,fx=fin.filter(([m])=>m.j.real),miss=fin.filter(([m])=>m.j.fit===false),L=fin.filter(([m])=>m.lat>0),lat=L.length?(L.reduce((a,[m])=>a+m.lat,0)/L.length/1000).toFixed(1):'';
+ return `<div class="card chsum"><h2>השיחה שלך עם Sam</h2><div class="chstat"><span><b>${n}</b>תשובות</span><span><b>${ok}</b>במבנה של השאלה</span><span><b>${fx.length}</b>עם תיקון</span>${lat?`<span><b>${lat}</b>שניות עד שהתחלת לדבר</span>`:''}</div>
+ ${fx.length?`<h3>ככה זה נשמע נכון</h3><p class="mut small">אפשר לשמור משפט, והוא יחזור אליך בחימום.</p>${fx.map(([m,i])=>`<div class="chfxr"><div class="ltr mut"><s>${esc(m.said)}</s></div><div class="row">${playBtn(m.j.fixed)}<div class="ltr" style="flex:1;font-weight:700;color:var(--teal)">${esc(m.j.fixed)}</div></div>${m.saved?'<p class="mut small">נשמר ב״המשפטים שלך״</p>':`<button class="btn2" data-act="chsave" data-i="${i}">לשמור למשפטים שלי</button>`}</div>`).join('')}`:''}
+ ${miss.length?`<h3>מבנה לנסות בפעם הבאה</h3>${miss.map(([m])=>`<div class="chfxr"><div class="ltr">${enW(m.q.e)}</div><p class="mut small">${esc(GPSNAME[m.q.k]||m.q.k)}</p>${chatModel(m.q)}</div>`).join('')}`:''}
+ ${!fx.length&&!miss.length?`<p>כל התשובות במבנה הנכון ובלי טעויות שהבודק מכיר. ככה מדברים!</p>`:''}
+ ${chatP().plan?`<p class="mut small">Sam זוכר את התוכנית שסיפרת לו, ובשיחה הבאה ישאל איך היה.</p>`:''}
+ <div class="grid2"><button class="btn2" data-act="chnew">עוד שיחה</button><button class="btn" data-act="go" data-h="end">לסיום</button></div></div>`}
+function vChat(){const PC=chatP(),C=window.CHATS;setTimeout(chatAfter,30);
+ const sw=(act,on,t)=>`<button class="chsw" data-act="${act}" aria-pressed="${!!on}"><i aria-hidden="true"></i>${t}</button>`;
+ const bar=`<div class="chset">${HAS_TTS?sw('chread',PC.read,'Sam מקריא'):''}${HAS_TTS&&HAS_SR?sw('chhf',PC.hf,'בלי ידיים'):''}</div>`;
+ if(!CH||CH.stage==='pick'){const due=chatPlanDue();
+  return `<section class="band"><div class="kicker"><a href="#practice">תרגול</a></div><h1>שיחה עם Sam</h1>${hostHTML(due?'Sam זוכר שסיפרת לו על תוכנית. בחר נושא, והוא ישאל קודם איך היה.':'Sam שואל על החיים שלך, ואתה עונה בקול או בכתב. הוא מגיב, אומר את המשפט שלך בחזרה כשהוא כבר מתוקן, ושואל עוד.',{mood:due?'joy':'happy'})}
+  ${bar}<p class="mut small">${HAS_SR?'בלי ידיים: Sam מקריא, המיקרופון נפתח לבד, והתשובה נשלחת כשאתה מסיים. כמו שיחת טלפון.':'אפשר לענות בכתב, או במיקרופון של המקלדת.'}</p>
+  <div class="chtops">${C.map(c=>{const {q,hard}=chatQs(c),d=PC.done[c.id]||0;return `<button class="card chtop" data-act="chgo" data-k="${c.id}"><span class="chtt"><b>${esc(c.t)}</b><span class="ltr mut small">${esc(c.e)}</span></span><span class="small mut">${esc(c.d)}</span><span class="chlv${hard?' hard':''}">${hard?'אתגר: מבנים שעוד לא הגעת אליהם':q.length+' שאלות ברמה שלך'}${d?` · שוחחתם ${d===1?'פעם אחת':d+' פעמים'}`:''}</span></button>`}).join('')}</div>
+  <button class="btn wide" data-act="chgo" data-k="">הפתעה: נושא אקראי</button></section>`}
+ const pct=CH.stage==='end'?100:100*CH.i/CH.q.length;
+ return `<section class="play1 chat">${shead(pct,'chleave')}<div class="chhead"><span class="sav nowd" style="--h:${SAMH}" aria-hidden="true">S</span><span><b>Sam</b><span class="mut small"> · ${esc(CH.c.t)}${CH.hard?' · אתגר':''}</span></span></div>${bar}
+ <div id="chat" class="chlog" aria-live="polite">${CH.log.map((m,i)=>m.r==='them'?chatSamHTML(m):chatMeHTML(m,i)).join('')}</div>
+ ${CH.stage==='talk'?chatInHTML():chatSumHTML()}</section>`}
+function chatGo(id){const C=window.CHATS,PC=chatP();if(!id){const o=C.filter(c=>!chatQs(c).hard);const pool=(o.length?o:C).slice().sort((a,b)=>(PC.done[a.id]||0)-(PC.done[b.id]||0));const lo=PC.done[pool[0].id]||0;const L=pool.filter(c=>(PC.done[c.id]||0)===lo);id=L[Math.floor(Math.random()*L.length)].id}
+ chatBegin(id);if(cur!=='chat')location.hash='#chat';else chatRender();window.scrollTo(0,0)}
+function chatAct(a,el){switch(a){
+ case 'chgo':chatGo(el.dataset.k);break;
+ case 'chsend':chatSend();break;
+ case 'chskip':chatSkip();break;
+ case 'chhint':if(CH&&CH.stage==='talk'){CH.hint=Math.min(2,CH.hint+1);chatRender()}break;
+ case 'chmic':chatMic(el);break;
+ case 'chsave':chatSave(+el.dataset.i);break;
+ case 'chnew':chatOff();CH=null;if(cur!=='chat')location.hash='#chat';else{render();window.scrollTo(0,0)}break;
+ case 'chleave':chatOff();CH=null;location.hash='#'+(inPath()?'home':BACK);break;
+ case 'chread':{const PC=chatP();PC.read=PC.read?0:1;if(!PC.read){PC.hf=0;chatOff()}save();chatRender();break}
+ case 'chhf':{const PC=chatP();PC.hf=PC.hf?0:1;if(PC.hf)PC.read=1;else chatOff();save();chatRender();if(PC.hf&&CH&&CH.stage==='talk'&&!(HAS_TTS&&speechSynthesis.speaking))chatListen();break}}}
+/* the card on the home screen: Sam asks how a plan went, or offers a conversation */
+function chatHome(){const due=chatPlanDue();return `<a class="card gpsin1 chhome${due?' due':''}" href="#chat"><span class="gico">${uIcon('duo')}</span><span><b>${due?'Sam רוצה לשמוע איך היה':'שיחה עם Sam'}</b><span class="small mut">${due?'סיפרת לו על תוכנית. ספר לו בעבר איך היה.':'על החיים שלך, בקול. הוא מגיב, מתקן בעדינות ושואל עוד.'}</span></span><span class="lgo">${uIcon('go')}</span></a>`}
 
 /* ---- lesson.js ---- */
 /* ---------- lessons, memory and the path ----------
@@ -22186,7 +22536,7 @@ let FIN=null;
 let BACK='home';
 const BACKRX=/^(home|unit|learn|map|practice|progress|story|listen|sounds|sound-.*|words|tool-.*|forms|mine|ladder|record|compass|glossary|debate)$|^unit-/;
 /* nothing that was earned covers one of these screens: it waits for the end */
-const BUSYRX=/^#(end$|scene|mission|sixty|debate|listen-|sound-)/;
+const BUSYRX=/^#(end$|scene|mission|sixty|debate|listen-|sound-|chat$)/;
 const inPath=()=>/^(home|unit|learn|map)/.test(BACK);
 
 /* Trolley says one thing at the top of a screen */
@@ -22356,7 +22706,7 @@ function vHome(){rollDay();const u=curUnit(),N=nodesOf(u),cur=curIdx(N),nu=nextU
  ${fresh?`<section class="welcome">${trolley('joy',{cls:'hop'})}<h2>ברוך הבא! אני טרולי</h2><p>לוחצים על הכפתור הצהוב, ומתחילים. כבר יודע קצת אנגלית? מבחן קצר ימצא לך את נקודת ההתחלה.</p><a href="#place" class="btn2">לבדוק את הרמה שלי</a></section>`:bkHTML()}
  <section class="line" data-w="${u.world}" style="height:${R.H}px">${R.svg}${N.filter(x=>x.sign).map(signHTML).join('')}
  ${N.map((x,i)=>`<button class="nd ${x.done?'done':i===cur?'now':x.opt?'opt':''} k-${x.k}" style="top:${x.y}px;--x:${x.x}px" data-act="node" data-i="${i}" aria-label="${esc(x.t)}${x.tool?', '+esc(TM[x.tool].name):''}${x.done?', הושלם':''}">${i===cur?`<span class="ndb">${['resume','warm','boost'].includes(nu.k)?'כאן':'התחל'}</span>`:''}<span class="nc">${uIcon(x.done&&!['check','gate','boss','chest'].includes(x.k)?'check':x.ic)}</span><span class="nl">${esc(x.t)}</span></button>`).join('')}${cur>=0?trolSpot(N,cur,u):''}</section>
- <section class="band unext"><a class="card gpsin1" href="#mine"><span class="gico">${uIcon('compass')}</span><span><b>יש לך משפט משלך?</b><span class="small mut">כתוב אותו בעברית, ואגיד לך באיזה מבנה להשתמש ולמה</span></span><span class="lgo">${uIcon('go')}</span></a>${nx?`<div class="card" data-w="${nx.world}"><span class="small mut">${cur<0?'מוכן ליחידה הבאה':'בהמשך הדרך'}</span><h2>${esc(nx.title)}</h2><div class="grid2"><a class="btn2" href="#unit-${nx.id}">לעבור אליה</a><button class="btn2" data-act="gate" data-u="${u.id}">${P.nd['g:'+u.id]?'מבחן היחידה שוב':'לדלג עם מבחן'}</button></div></div>`:''}</section>
+ <section class="band unext">${chatHome()}<a class="card gpsin1" href="#mine"><span class="gico">${uIcon('compass')}</span><span><b>יש לך משפט משלך?</b><span class="small mut">כתוב אותו בעברית, ואגיד לך באיזה מבנה להשתמש ולמה</span></span><span class="lgo">${uIcon('go')}</span></a>${nx?`<div class="card" data-w="${nx.world}"><span class="small mut">${cur<0?'מוכן ליחידה הבאה':'בהמשך הדרך'}</span><h2>${esc(nx.title)}</h2><div class="grid2"><a class="btn2" href="#unit-${nx.id}">לעבור אליה</a><button class="btn2" data-act="gate" data-u="${u.id}">${P.nd['g:'+u.id]?'מבחן היחידה שוב':'לדלג עם מבחן'}</button></div></div>`:''}</section>
  <div class="gobar"><button class="btn cta" ${nu.attr}><span><small>${esc(nu.s)}</small><b>${fmt(nu.t)}</b></span>${uIcon('go')}</button></div>`}
 /* a station that is not the next one: what it is, and a button */
 function nodeSheet(i){const u=curUnit(),N=nodesOf(u),x=N[i];if(!x)return;const cur=curIdx(N);if(i===cur){run(x.attr);return}
@@ -22427,7 +22777,7 @@ const modeAttr=(m,t)=>`data-act="start" data-mode="${m}" data-title="${esc(t)}"`
 let PTAB='talk';
 const heard=()=>Object.keys(P.lst).length;
 const PSHELF={
- talk:['לדבר',()=>[gTile('chat','המשפט שלי','מעברית: המבנה הנכון ולמה','#mine'),gTile('mic','לדבר','7 משפטים בקול','data-act="talk"'),gTile('case','הסיפור','פרקים שאתה מדבר בהם','#story'),gTile('line','מסע של משפט','רעיון אחד, חמש צורות','data-act="trip"'),gTile('repeat','הקשב וחזור','8 משפטים',modeAttr('shadow','הקשב וחזור')),gTile('clock','דקה לדבר','60 שניות בלי לעצור','data-act="sixty"'),gTile('talk','דיבייט','בעד או נגד?','#debate'),gTile('rec','ההקלטה החודשית','לשמוע איך אתה משתפר','#record'),gTile('ladder','סולם הביטחון',Object.keys(P.ladder).length+' מתוך '+window.LADDER.length+' אתגרים','#ladder'),...(MIS[curUnit().mission]?[gTile('trophy','משימת בוס',esc(MIS[curUnit().mission].title),'#mission-'+MIS[curUnit().mission].id)]:[])]],
+ talk:['לדבר',()=>[gTile('duo','שיחה עם Sam','על החיים שלך, בקול','#chat'),gTile('chat','המשפט שלי','מעברית: המבנה הנכון ולמה','#mine'),gTile('mic','לדבר','7 משפטים בקול','data-act="talk"'),gTile('case','הסיפור','פרקים שאתה מדבר בהם','#story'),gTile('line','מסע של משפט','רעיון אחד, חמש צורות','data-act="trip"'),gTile('repeat','הקשב וחזור','8 משפטים',modeAttr('shadow','הקשב וחזור')),gTile('clock','דקה לדבר','60 שניות בלי לעצור','data-act="sixty"'),gTile('talk','דיבייט','בעד או נגד?','#debate'),gTile('rec','ההקלטה החודשית','לשמוע איך אתה משתפר','#record'),gTile('ladder','סולם הביטחון',Object.keys(P.ladder).length+' מתוך '+window.LADDER.length+' אתגרים','#ladder'),...(MIS[curUnit().mission]?[gTile('trophy','משימת בוס',esc(MIS[curUnit().mission].title),'#mission-'+MIS[curUnit().mission].id)]:[])]],
  ear:['להקשיב',()=>[gTile('ear','שיחות קצרות',heard()+' מתוך '+window.LISTEN.length+' מאחוריך','#listen'),...(HAS_TTS?[gTile('target','מה שמעת?','משפטים שנשמעים דומה',modeAttr('hear','מה שמעת?')),gTile('write','הכתבה','שומעים וכותבים',modeAttr('dict','הכתבה'))]:[]),gTile('wave','צלילים והגייה',Object.keys(P.snd).length+' מתוך '+window.SOUNDS.length+' צלילים','#sounds'),gTile('mask','מה הוא התכוון?','ביטויים עם משמעות אחרת',modeAttr('real','מה הוא באמת התכוון'))]],
  build:['לבנות',()=>[gTile('compass','איזה מבנה?','מה רוצים להגיד?',modeAttr('pick','איזה מבנה?')),gTile('write','בונה משפטים','מסדרים מילים',modeAttr('tiles','בונה משפטים')),gTile('blocks','קרון אחר קרון','בונים רכבת',modeAttr('wag','קרון אחר קרון')),gTile('swap','שרשרת','משפט שמשתנה',modeAttr('chain','שרשרת')),gTile('repeat','מכונת ההמרה','לשלילה, לשאלה, לעבר',modeAttr('trans','מכונת ההמרה')),gTile('line','ציר הזמן','מתי זה קורה?',modeAttr('timeline','ציר הזמן')),gTile('chunk','צייד הגושים','ביטויים מוכנים',modeAttr('chunks','צייד הגושים')),gTile('scales','נקודות חולשה','מה שהכי קשה לך',modeAttr('weak','נקודות חולשה')),...(practiceTools().some(x=>x.forms)?[gTile('forms','הצורה השלישית','been, seen, done',modeAttr('v3','הצורה השלישית'))]:[]),gTile('bulb','מצפן הדקדוק','בוחרים, והמשפט נבנה','#compass')]],
  words:['מילים',()=>[gTile('words','המילים שלי',vocKnown()?vocKnown()+' מילים אצלך':'מתמלא מהמסלול',vocKnown()>=4?modeAttr('voc','המילים שלי'):'#words'),gTile('pairs','100 המילים','הכי שימושיות','#words'),gTile('book','מילון מונחים','בעברית פשוטה','#glossary')]]};
@@ -22560,7 +22910,7 @@ function vGloss(){const G=window.GLOSS_GROUPS||[['',Object.keys(GL)]],seen=new S
 /* ---------- router & events ---------- */
 let cur='home';
 const NAV=[['home','המסלול',IC.map],['practice','תרגול',IC.target],['progress','אני',IC.chart]];
-function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'home',unit:'home',learn:'home',forms:'home',glossary:'practice',scene:'home',place:'home',tool:'home',practice:'practice',session:'practice',mission:'practice',lab:'practice',compass:'practice',sounds:'practice',sound:'practice',listen:'practice',words:'practice',sixty:'practice',story:'practice',race:'practice',bridge:'practice',shop:'progress',end:'home',record:'practice',debate:'practice',ladder:'practice',mine:'practice',progress:'progress'}[base]||'home';
+function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'home',unit:'home',learn:'home',forms:'home',glossary:'practice',scene:'home',place:'home',tool:'home',practice:'practice',session:'practice',mission:'practice',lab:'practice',compass:'practice',sounds:'practice',sound:'practice',listen:'practice',words:'practice',sixty:'practice',story:'practice',race:'practice',bridge:'practice',shop:'progress',end:'home',record:'practice',debate:'practice',ladder:'practice',mine:'practice',chat:'practice',progress:'progress'}[base]||'home';
  $('#nav').innerHTML=NAV.map(([h,l,i])=>`<a href="#${h}" class="${sec===h?'cur':''}" ${sec===h?'aria-current="page"':''}>${i}<span>${l}</span></a>`).join('')}
 /* Routes: unit-<id>, tool-<id>, scene-<unit id>, mission-<mission id>. unit, learn, scene and mission alone mean the current unit. */
 function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')+1)],has=h.includes('-');
@@ -22568,11 +22918,11 @@ function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')
  /* the old lab is part of the practice screen now; #end without an activity has nothing to show */
  if(h==='lab'){location.replace('#practice');return}if(h==='end'&&!FIN){location.replace('#home');return}
  let html;
- if(base==='learn'||base==='unit')html=vHome();else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='end')html=vEnd();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='words')html=vWords();else if(h==='sixty')html=vSixty();else if(h==='story')html=vStory();else if(h==='shop')html=vShop();else if(h==='race')html=vRace();else if(h==='bridge')html=vBridge();else if(h==='record')html=vRecord();else if(h==='debate')html=vDebate();else if(h==='ladder')html=vLadder();else html=vHome();
+ if(base==='learn'||base==='unit')html=vHome();else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='chat')html=vChat();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='end')html=vEnd();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='words')html=vWords();else if(h==='sixty')html=vSixty();else if(h==='story')html=vStory();else if(h==='shop')html=vShop();else if(h==='race')html=vRace();else if(h==='bridge')html=vBridge();else if(h==='record')html=vRecord();else if(h==='debate')html=vDebate();else if(h==='ladder')html=vLadder();else html=vHome();
  view.style.paddingBottom='';view.innerHTML=html;nav();topBar();aiChip();tabSpy();if(html&&view.querySelector('.line'))homeRide()}
 /* the train rolls in once, when a screen opens, and not when the same screen is drawn again */
 let ENTER=0,ROUTED=false;
-function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;if(changed){if(BACKRX.test(cur))BACK=cur;labStop();stageOff();POST=[];if(ARC&&h!==ARC.k)arcStop();setTimeout(celFlush,0)}cur=h;const base=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);
+function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;if(changed){if(BACKRX.test(cur))BACK=cur;labStop();if(cur==='chat')chatOff();stageOff();POST=[];if(ARC&&h!==ARC.k)arcStop();setTimeout(celFlush,0)}cur=h;const base=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);
  if(base==='scene'&&changed)SCN={uid:h.includes('-')?arg:curUnit().id,i:0,ans:[]};
  /* opening a unit makes it the one on the home screen */
  if(base==='unit'&&h.includes('-')&&UM[arg]&&P.cu!==arg){P.cu=arg;save()}
@@ -22585,6 +22935,7 @@ function act(a,el){const it=S&&S.items[S.i];
  if(POST.length&&el.closest&&el.closest('.finb')){const L=POST;POST=[];stage(L,()=>act(a,el));return}
  switch(a){
  case 'go':location.hash='#'+el.dataset.h;break;
+ case 'chgo':case 'chsend':case 'chskip':case 'chhint':case 'chmic':case 'chsave':case 'chnew':case 'chleave':case 'chread':case 'chhf':chatAct(a,el);break;
  case 'start':startSession(el.dataset.mode,el.dataset.tool||null,el.dataset.title);break;
  case 'quit':clearTimer();if(S&&GUIDED.has(S.mode)){if(S.i>0&&S.i<S.items.length&&S.mode!=='flow')toast('נשמר. הכפתור הצהוב יחזיר אותך לאותו מקום.');else if(S.mode!=='flow')P.res=null;save();S=null;location.hash='#home';break}if(S&&S.done)summary();else{S=null;location.hash='#'+(inPath()?'home':BACK)}break;
  case 'leave':if(SND)SND.cur=null;location.hash='#'+(inPath()?'home':BACK);break;

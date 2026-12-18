@@ -41,10 +41,11 @@ const QUESTS={
  race:{t:'שחק ב״מרוץ הזוגות״',n:1,v:se('race'),go:()=>'data-act="race"'},
  bridge:{t:'שחק ב״גשר״',n:1,v:se('bridge'),go:()=>'data-act="bridge"'},
  trip:{t:'סיים מסע של משפט',n:1,v:se('trip'),go:()=>'data-act="trip"'},
+ chat:{t:'נהל שיחה אחת עם Sam',n:1,v:se('chat'),go:()=>'data-act="go" data-h="chat"'},
  listen:{t:'הקשב לשיחה וענה',n:1,v:se('listen'),go:()=>'data-act="go" data-h="listen-'+nextTalk()+'"'}
 };
 function pickQuests(day){const r=seeded('fq'+day);const pick=a=>a[Math.floor(r()*a.length)];
- const c=['lesson','lesson','lesson','talk','talk','pick','mixed','shadow','trap5','tiles4','trans','listen','listen','flow','flow','trip','race','race','bridge','bridge'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
+ const c=['lesson','lesson','lesson','talk','talk','pick','mixed','shadow','trap5','tiles4','trans','listen','listen','flow','flow','trip','race','race','bridge','bridge','chat','chat'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
  return [pick(['correct15','correct15','correct25']),pick(['spoken5','spoken10','speak3']),pick(c)]}
 function blankDaily(d){return {d,correct:0,spoken:0,mine:0,sess:{},types:{},q:pickQuests(d),done:{},all:0,clear:0}}
 function rollDay(){const t=today();if(!P.daily||P.daily.d!==t)P.daily=blankDaily(t);else if(P.daily.q.some(q=>!QUESTS[q]))P.daily.q=P.daily.q.filter(q=>QUESTS[q]);

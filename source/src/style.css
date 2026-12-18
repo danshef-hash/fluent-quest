@@ -572,3 +572,37 @@ main a:not([class]),.view a:not([class]){padding:10px 3px;margin:-10px -3px;-web
 .gpsin{flex:1;min-width:120px;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
 #gpsV2{width:100%}
 a.card.gpsin1{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-bottom:12px}.gpsin1 b{display:block;font-size:16px}.gpsin1 .gico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--nobg);color:var(--sky);flex:none}.gpsin1 .gico svg{width:26px;height:26px}.gpsin1 .lgo{margin-inline-start:auto;color:var(--mut)}
+/* ---- the conversation with Sam ---- */
+.chset{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.chsw{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.chsw i{width:30px;height:18px;border-radius:9px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.chsw i::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:14px;height:14px;border-radius:50%;background:var(--card);transition:inset-inline-start .2s}
+.chsw[aria-pressed="true"] i{background:var(--teal)}.chsw[aria-pressed="true"] i::after{inset-inline-start:14px}
+.chtops{display:grid;gap:10px;margin:12px 0 14px}
+button.card.chtop{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;width:100%;font:inherit;color:var(--ink);cursor:pointer;margin:0}
+.chtt{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.chtt b{font-size:17px}
+.chlv{font-size:13px;color:var(--teal);font-weight:600}.chlv.hard{color:var(--orange,#d97706)}
+.chhead{display:flex;align-items:center;gap:10px;margin:8px 0 2px}.chhead .sav{background:hsl(var(--h) 55% 38%)}
+.chlog{margin:6px 0 4px}
+.chre mark,.chfx{background:color-mix(in srgb,var(--teal) 28%,transparent);color:inherit;border-radius:4px;padding:0 2px;font-weight:700}
+.chme{display:flex;flex-direction:column;align-items:flex-end;margin:10px 0}.chme .bubble{margin:0}
+.chskip{opacity:.7;font-size:15px;direction:rtl}
+.chtags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
+.cht{font-size:12.5px;border-radius:999px;padding:3px 9px;background:var(--card2);color:var(--mut)}
+.cht.ok{background:color-mix(in srgb,var(--teal) 18%,transparent);color:var(--teal);font-weight:700}
+.cht.no,.cht.short{background:color-mix(in srgb,#f59e0b 20%,transparent);color:var(--ink)}
+.cht.fx{background:color-mix(in srgb,var(--sky) 18%,transparent);color:var(--ink)}
+.chtip{align-self:stretch;margin-top:8px;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card)}
+.chtip summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--teal)}.chtip p{margin:8px 0}
+.chtip .ck{margin-top:8px}.chlink{display:inline-block;margin-top:6px;font-size:14px}
+.chmd{margin:4px 0;flex-wrap:nowrap}
+.chbox{padding:8px 0 4px}
+.chbox textarea{font-size:17px}
+.chhint{margin:6px 0;padding:8px 12px;border-radius:12px;background:var(--card2)}.chst{font-size:17px;font-weight:700;color:var(--sky)}
+.chbtn{display:flex;gap:8px;margin-top:8px}.chbtn .btn,.chbtn .ghost{margin:0;min-width:0}.chbtn .btn{flex:2}.chbtn .ghost{flex:1.2;padding-inline:8px}
+.chhf{margin:6px 0 0}
+.chsum{margin-top:14px}.chsum h3{margin-top:14px}
+.chstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}
+.chstat span{background:var(--card2);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:2px}.chstat b{font-size:22px;color:var(--ink)}
+.chfxr{border-top:1px solid var(--line);padding:10px 0}.chfxr .btn2{margin-top:6px}
+.chhome.due .gico{background:color-mix(in srgb,var(--teal) 20%,transparent);color:var(--teal)}

@@ -43,7 +43,7 @@ function ttsPlay(L,o={}){if(!HAS_TTS||!L.length)return;const s=speechSynthesis,k
    TTSU=L.map((x,i)=>{const u=new SpeechSynthesisUtterance(x.e);u.lang=v?v.lang:'en-US';if(v)u.voice=v;u.rate=x.r||.95;u.pitch=x.p||1;
     u.onstart=()=>{if(!live(a))return;/* the first line was skipped: its voice is silent */if(i&&!j.on){again(a,true);return}if(!i){j.at=t0=Date.now();if(!bad)TTSG=Math.max(TTSG,TGAP[a])}j.on=true;TTSBAD=false;clearTimeout(TTST);ttsShow('on');TTSE=setTimeout(()=>ttsShow(),4000+x.e.length*130);if(!i&&j.o.on)j.o.on(true)};
     /* a sentence that ends the moment it starts was not read: the voice is listed, but it is not on the phone */
-    u.onend=()=>{if(!live(a))return;if(!i&&t0&&x.e.length>8&&Date.now()-t0<90){again(a,true);return}j.on=true;if(i===L.length-1){TTSJ=null;ttsShow()}};
+    u.onend=()=>{if(!live(a))return;if(!i&&t0&&x.e.length>8&&Date.now()-t0<90){again(a,true);return}j.on=true;if(i===L.length-1){TTSJ=null;ttsShow();if(j.o.end)j.o.end()}};
     u.onerror=e=>{if(j.on||!live(a))return;const c=e&&e.error;/* the browser waits for the first tap on the screen: not a fault of the voice */if(c==='not-allowed'){clearTimeout(TTST);TTSJ=null;ttsShow();if(j.o.on)j.o.on(false);return}again(a,c!=='interrupted'&&c!=='canceled')};return u});
    TTSU.forEach(u=>s.speak(u));if(s.paused)s.resume();j.at=Date.now();clearTimeout(TTST);TTST=setTimeout(()=>{if(!j.on)again(a)},2500)}catch(e){again(a)}}
  if(s.speaking||s.pending)ttsCut();wait()}
@@ -62,16 +62,16 @@ function voiceTips(k){const [t,L]=VTIP[k];modal(`<div class="gsh">${trolley('thi
 function voiceCheck(){if(!HAS_TTS){voiceTips('eng');return}modal(`<div class="gsh">${trolley('happy',{cls:'big idle',wear:Object.assign({},wearNow(),{h:'phones'})})}<h2>בדיקת קול</h2><p id="vst" role="status">אני מנסה להקריא משפט…</p><div id="vbt"></div></div>`);
  ttsPlay([{e:'Hello! Can you hear me?'}],{on:ok=>{const a=$('#vst'),b=$('#vbt');if(!a||!b)return;if(!ok){voiceTips('eng');return}a.innerHTML='הטלפון הקריא: <bdi dir="ltr"><b>Hello! Can you hear me?</b></bdi>';b.innerHTML='<button class="btn wide" data-act="mclose">שמעתי</button><button class="btn2 wide" data-act="novoice">לא שמעתי</button>'}})}
 let REC=null;
-function toggleDict(id,btn){const f=document.getElementById(id);if(!SR||!f)return;
+function toggleDict(id,btn,o={}){const f=document.getElementById(id);if(!SR||!f)return;
  if(REC){try{REC.stop()}catch(e){}return}
  if(navigator.onLine===false){toast('זיהוי דיבור צריך אינטרנט. בלי חיבור אפשר להקליד.');return}
  const base=f.value.trim()?f.value.trim()+' ':'';let fin='';
  let r;try{r=new SR()}catch(e){return}
  REC=r;const he=btn.dataset.lang==='he-IL';r.lang=he?'he-IL':'en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
  btn.classList.add('rec');btn.setAttribute('aria-pressed','true');
- r.onresult=e=>{let inter='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){fin+=x[0].transcript.trim()+' ';if(!he)MICUSED=true}else inter+=x[0].transcript}f.value=(base+fin+inter).trim()};
+ r.onresult=e=>{if(o.first){o.first();o.first=null}let inter='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){fin+=x[0].transcript.trim()+' ';if(!he)MICUSED=true}else inter+=x[0].transcript}f.value=(base+fin+inter).trim()};
  r.onerror=e=>{const c=e&&e.error;if(c==='not-allowed'||c==='service-not-allowed')toast('המיקרופון לא אושר. אפשר לאשר בהגדרות האתר בדפדפן, או להקליד.');else if(c==='network')toast('זיהוי דיבור צריך אינטרנט. בלי חיבור אפשר להקליד.');else if(c==='no-speech')toast('לא שמעתי כלום. נסה שוב, קרוב יותר לטלפון.')};
- r.onend=()=>{REC=null;document.querySelectorAll('.mic').forEach(b=>{b.classList.remove('rec');b.setAttribute('aria-pressed','false')})};
+ r.onend=()=>{REC=null;document.querySelectorAll('.mic').forEach(b=>{b.classList.remove('rec');b.setAttribute('aria-pressed','false')});if(o.end)o.end(fin.trim())};
  try{r.start()}catch(e){REC=null;btn.classList.remove('rec')}}
 const micBtn=(id,lang)=>`<button class="play mic" data-mic="${id}"${lang?` data-lang="${lang}"`:''} aria-label="${lang==='he-IL'?'אמור בעברית במקום להקליד':'דבר במקום להקליד'}" aria-pressed="false">${IC.mic}</button>`;
 const playBtn=s=>`<button class="play" data-say="${esc(s)}" aria-label="השמע">${IC.vol}</button>`;

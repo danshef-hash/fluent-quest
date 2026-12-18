@@ -25,7 +25,7 @@ function sandbox(stored, tts) {
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
     "SET,gramOn,KEYD,bkDue,curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
-    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
+    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,chatJudge,chatEcho,chatPast,chatName,chatReact,chatAcc,chatQs,chatFirst,chatLead,CHWHY,getCH:()=>CH,chatBegin,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
 }
@@ -1131,6 +1131,68 @@ test("the transformation accepts every right way to say it", () => {
     if (x.st === "pp" && x.task === "q") ok(k, x.to.text.replace(" ever ", " ").replace("?", " before?"));
     if (x.st === "ppc" && (x.task === "neg" || x.task === "q")) ok(k, x.to.text.replace("for long", "for two hours")); }
   assert.ok(a > 50);
+});
+
+test("every question Sam asks has a tool, a Hebrew line and an example answer in its own structure, with no remark of the checker", () => {
+  const C = win.CHATS, ids = new Set(); assert.ok(C.length >= 10);
+  for (const c of C) {
+    assert.ok(c.id && !ids.has(c.id), c.id); ids.add(c.id); assert.ok(c.t && c.e && c.d && c.open, c.id); assert.ok(c.q.length >= 6, c.id);
+    assert.strictEqual(t.ckRun(c.open).issues.length, 0, c.open);
+    for (const q of c.q) {
+      const w = c.id + ": " + q.e;
+      assert.ok(t.TM[q.t], w + " tool " + q.t); assert.ok(/[א-ת]/.test(q.h) && !/[A-Za-z]{4,}/.test(q.h.replace(/AI/g, "")), w + " Hebrew");
+      assert.ok(t.CHWHY[q.t] || t.CHWHY[q.k], w + " has no explanation");
+      const r = t.ckRun(q.m); assert.strictEqual(r.issues.length + r.spell.length, 0, w + " model: " + q.m);
+      const q2 = t.ckRun(q.e); assert.strictEqual(q2.issues.length + q2.spell.length, 0, w);
+      const j = t.chatJudge(q, q.m); assert.ok(j.fit === true || q.nm, w + " model is read as " + j.kind); assert.ok(!j.short, w);
+      assert.ok(t.chatLead(q).endsWith("…"), w);
+    }
+  }
+  /* a beginner gets the easy questions, and a topic with too few of them comes as a challenge */
+  const meet = C.find(c => c.id === "meet"); const r = t.chatQs(meet); assert.ok(r.q.length >= 4);
+});
+
+test("Sam says the answer back in the second person, fixed, and never says back a mistake", () => {
+  const q = { k: "ps", t: "ps", m: "I usually get up at seven." };
+  const echo = s => { const j = t.chatJudge(q, s), e = t.chatEcho(j.said, j.fixed); return e && e.t; };
+  assert.strictEqual(echo("I usually get up at seven."), "you usually get up at seven");
+  assert.strictEqual(echo("Yes, I have two brothers and a sister."), "you have two brothers and a sister");
+  assert.strictEqual(echo("I'm a teacher. I work with kids."), "you're a teacher");
+  assert.strictEqual(echo("My favorite food is pizza."), "your favorite food is pizza");
+  assert.strictEqual(echo("I was afraid of the dark."), "you were afraid of the dark");
+  assert.strictEqual(echo("Italy is my favorite country."), "Italy is your favorite country");
+  assert.strictEqual(echo("I goes to work by bus every day."), "you go to work by bus every day");
+  assert.strictEqual(echo("I live here for three years."), "you've lived here for three years");
+  assert.strictEqual(echo("I think you will like it."), null);
+  assert.strictEqual(echo("Yes, it was."), null);
+  const j = t.chatJudge(q, "I goes to work by bus every day."), e = t.chatEcho(j.said, j.fixed);
+  assert.ok(e.fix && /<mark class="chfx">go<\/mark>/.test(e.h), e.h);
+  /* what Sam says is English that the checker passes */
+  ["I usually get up at seven.", "I goes to work.", "No, I've never lost my passport.", "I live here for three years.", "We visited my parents and we had a big dinner."].forEach((s, i) => {
+    const r = t.chatReact(t.chatJudge(q, s), q, i); assert.strictEqual(t.ckRun(r.t).issues.filter(x => !x.soft).length, 0, r.t); });
+  /* a short answer and an answer in another structure: a reaction only */
+  const pq = { k: "pp", t: "ever", m: "Yes, I've been to Italy.", ok: ["past", "was"] };
+  assert.ok(t.chatJudge(pq, "Yes, I have.").short); assert.strictEqual(t.chatJudge(pq, "I go to Italy every year.").fit, false);
+  assert.strictEqual(t.chatJudge(pq, "Yes, I went to Italy in 2019.").fit, true);
+  assert.ok(!/ So /.test(t.chatReact(t.chatJudge(pq, "I go to Italy every year."), pq, 0).t));
+});
+
+test("Sam remembers a plan and asks about it in the past, and a name", () => {
+  const P = [["I'm going to watch a movie with my wife.", "It was great! I watched a movie with my wife."],
+    ["I'm going to go to Eilat with my family next weekend.", "It was great! I went to Eilat with my family."],
+    ["I'm meeting a friend for coffee tomorrow.", "It was great! I met a friend for coffee."],
+    ["We're going to visit my parents.", "It was great! We visited my parents."],
+    ["I'll probably stay home.", "It was great! I stayed home."],
+    ["Maybe I'll play games.", "It was great! I had a lot of fun."]];
+  for (const [a, b] of P) { assert.strictEqual(t.chatPast(a), b); const r = t.ckRun(b); assert.strictEqual(r.issues.length + r.spell.length, 0, b); }
+  for (const c of win.CHATS) for (const q of c.q) if (q.fu) { const p = t.chatPast(q.m); assert.ok(!/had a lot of fun/.test(p), q.m + " → " + p); assert.strictEqual(t.ckRun(p).issues.length, 0, p); }
+  assert.strictEqual(t.chatName("My name is Daniel."), "Daniel"); assert.strictEqual(t.chatName("I'm Dan"), "Dan"); assert.strictEqual(t.chatName("dan"), "Dan");
+  assert.strictEqual(t.chatName("I am fine"), ""); assert.strictEqual(t.chatName("It's a long story."), "");
+  /* a plan from yesterday opens the next conversation */
+  const S = sandbox(); const p = S.t.getP(); p.chat = { name: "Dan", plan: { e: "I'm going to watch a movie with my wife", d: Date.now() - 20 * 36e5 }, done: {} };
+  S.t.chatBegin("food"); const ch = S.t.getCH(); assert.ok(ch.q[0].cb && /Last time you told me: "I'm going to watch a movie with my wife\."/.test(ch.q[0].e), ch.q[0].e);
+  assert.strictEqual(ch.q[0].m, "It was great! I watched a movie with my wife."); assert.ok(/^Hi Dan!/.test(ch.log[0].say)); assert.strictEqual(p.chat.plan, null);
+  assert.ok(!ch.q.some(q => q.nm));
 });
 
 console.log(`${passed} passed, ${failed} failed`);
