@@ -94,7 +94,7 @@ function lessonKeys(id,n){const t=TM[id],u=UM[TU[id]],E=easyEx(id),WG=wagEx(id).
  const or=(...k)=>k.find(x=>x&&mk(x))||null;
  const out=n===0?['tip:'+id+':0',or(gp(A0[0]),ch[0]),ex('hear',A2[0],':1'),'tip:'+id+':1',or(gp(A0[1]),ch[1]),'match:'+id+':0',me[0],or(ex('best',A0[2]),tr[0]),ex('tiles',A1[0]),ch[0],or(ex('rep',A0[0]),ex('rep',A2[0]))]
   :n===1?['tip:'+id+':2',or(gp(B0[0]),ch[1]),ex('tiles',B1[0]),ex('say',B1[0],':1'),tr[0],ex('wag',B2[0]),or(ex('hear',A0[1],':2'),ex('hear',A1[0],':1')),ch[1],ex('tiles',B1[1]),or(ex('best',B0[1]),me[1]),ex('htiles',A1[0]),ex('say',B1[1],':1'),ex('tiles',B1[2])]
-  :n===2?['tip:'+id+':3',pqKey(id,0),pk[0]||me[2],tr[1],or(gp(C0[0]),ch[3]),pqKey(id,1),pk[1]||ch[3],ex('say',B1[2],':2'),tr[2],ex('wag',C1[0]),ex('say',C1[0],':2'),ch[3],tr[3]||me[2]]
+  :n===2?(()=>{/* two of the traps become "fix the mistake": the typical mistake of this structure, in its own sentences */const fx=fxKeys(id,2);return ['tip:'+id+':3',pqKey(id,0),pk[0]||me[2],tr[1],or(gp(C0[0]),ch[3]),pqKey(id,1),pk[1]||ch[3],ex('say',B1[2],':2'),fx[0]||tr[2],ex('wag',C1[0]),ex('say',C1[0],':2'),ch[3],fx[1]||tr[3]||me[2]]})()
   :n===3?[ex('rep',B1[1]),ex('say',A1[0],':2'),ex('say',B1[0],':2'),cn[0],ex('say',D0[0],':2'),ex('say',D0[1],':2'),or(ex('htiles',B1[2]),ex('tiles',B1[2])),pk[2]||or(ex('best',B0[0]),me[1]),ex('say',D1[0],':3'),ex('say',D1[1],':3'),'me:'+id]
   :(()=>{/* the test: sentences the lessons did not use come first, in a new order every time */
    const met=new Set([0,1,2,3].flatMap(k=>lessonKeys(id,k)).filter(k=>/^(choose|trap|meaning|pick):/.test(k)));const no=l=>pick(l.filter(k=>k&&!met.has(k)),99);
@@ -133,6 +133,8 @@ function warmItems(){const out=[],used=new Set(),tail=[];const add=(k,m)=>{if(!k
  memDue().slice(0,2).forEach(id=>{add(one(far(id)?['trap','choose']:['gap','choose','meaning'],id),id);add(one(far(id)?['tiles']:['best','tiles'],id),id);add(sayOf(id),id)});
  pick(nearDue().filter(k=>!/^v[hesm]:/.test(k)),4).forEach(k=>add(k));
  vocDue().slice(0,5).forEach(w=>add(wordQ(w)));
+ /* the learner's own mistakes that keep coming back: fix them */
+ fxWarm(2).forEach(k=>add(k));
  const L=nearTools();let g=0;while(out.length<8&&L.length&&g++<40){const id=L[Math.floor(Math.random()*L.length)];add(one([['gap','meaning'],['best','choose'],['tiles','wag'],['pick','chunk']][g%4],id))}
  /* and at the end, whole sentences aloud: from what was said least */
  const sd=id=>(P.tools[id]||{}).say||0;nearTools().filter(id=>!memDue().slice(0,2).includes(id)).sort((a,b)=>sd(a)-sd(b)+Math.random()*6-3).slice(0,3).forEach(id=>tail.push(sayOf(id)));
@@ -219,11 +221,12 @@ function meHTML(it){const t=it.src,m=P.me[t.id]||'';return `<p style="font-size:
 /* the learner's own sentence: the first tap checks it on the phone (check.js), the next one saves.
    With a fix, the main button puts the fixed sentence in the box (and checks it again); saving as written stays one tap away */
 function meActs(st){const A=document.querySelector('#view .acts');if(!A)return;const B=(act,cls,txt,id)=>`<button class="${cls} wide" data-act="${act}"${id?` id="${id}"`:''}>${txt}</button>`;
- A.innerHTML=st==='fix'?B('mefix','btn','להשתמש במשפט המתוקן')+B('mesave','ghost','לשמור כמו שכתבתי','meGo'):st==='ok'?B('mesave','btn','לשמור ולהמשיך','meGo')+B('next','ghost','לדלג'):st==='asis'?B('mesave','btn','לשמור כמו שכתבתי','meGo')+B('next','ghost','לדלג'):B('mesave','btn','לבדוק שוב','meGo')+B('next','ghost','לדלג')}
+ A.innerHTML=st==='fix'?B('mefocus','btn','לתקן בעצמי')+B('mefix','btn2','להשתמש בתיקון של הבודק')+B('mesave','ghost','לשמור כמו שכתבתי','meGo'):st==='ok'?B('mesave','btn','לשמור ולהמשיך','meGo')+B('next','ghost','לדלג'):st==='asis'?B('mesave','btn','לשמור כמו שכתבתי','meGo')+B('next','ghost','לדלג'):B('mesave','btn','לבדוק שוב','meGo')+B('next','ghost','לדלג')}
 function meCheck(){const f=$('#meT'),v=(f&&f.value||'').trim(),it=S.items[S.i];if(!v){toast('כתוב או הכתב משפט אחד, או לחץ ״לדלג״.');return}
  if(it._ck===v){P.me[it.t]=v;addSpoken();next();return}
- it._ck=v;const r=ckRun(v,it.t),bad=r.issues.some(x=>!x.soft)||r.spell.length>0;it._fix=bad&&r.fixed&&r.fixed!==v?r.fixed:null;
- const box=$('#mefb');if(box)box.innerHTML=ckHTML(r,{tag:(TM[it.t]||{}).tag});meActs(it._fix?'fix':bad?'asis':'ok');sfx(bad?'tap':'clack');
+ it._ck=v;const r=ckRun(v,it.t,{speech:!!MICUSED}),bad=r.issues.some(x=>!x.soft)||r.spell.length>0,fx=bad&&r.fixed?ckEnd(r):null;it._fix=fx&&fx!==v?fx:null;
+ /* the mistakes marked, with the rule and not the answer: the learner fixes first, and the checker's fix is one tap away */
+ const box=$('#mefb');if(box)box.innerHTML=ckHTML(r,{tag:(TM[it.t]||{}).tag,self:!!it._fix});meActs(it._fix?'fix':bad?'asis':'ok');sfx(bad?'tap':'clack');
  if(f&&!f._ckw){f._ckw=1;f.addEventListener('input',()=>{if(it._ck!==(f.value||'').trim()&&it._ck!==null){it._ck=null;it._fix=null;meActs('again')}})}}
 function meFix(){const f=$('#meT'),it=S.items[S.i];if(f&&it._fix){f.value=it._fix;meCheck()}}
 /* the guided builder: one wagon at a time; a wrong one says why, and stays out */
@@ -250,7 +253,7 @@ function sayMic(btn){const it=S.items[S.i];earStart(btn,h=>{if(!S||S.items[S.i]!
  if(r>=.85){it._done=true;addSpoken();finish(it,true);putSheet(sheet(true,{t:r===1?'מושלם. שמעתי כל מילה!':'נכון!',en:it.src.e,full:(it.src.n?`<p class="note">${fmt(it.src.n)}</p>`:'')+bdHTML(it.src.e)}),it.src.e);if(it.type==='flow')S._auto=setTimeout(next,1500)}else sayReveal(h[0])})}
 const selfBar=(a,b)=>`<div class="nextbar selfb"><p class="selfq"><b>יצא לך אותו דבר?</b></p><div class="grid2"><button class="btn" data-act="${a}" data-v="1">כן</button><button class="btn2" data-act="${a}" data-v="0">${b}</button></div></div>`;
 function sayReveal(heard){const it=S.items[S.i];if(!it||it._done)return;const s=it.src;if(it.type==='flow'&&it._ms===undefined)it._ms=Date.now()-it._t0;earStop();addSpoken();
- putSheet(sheet(null,{t:'ככה אומרים את זה:',en:s.e,pre:heard?`<p class="mut small" style="margin:0 0 6px">שמעתי: <bdi dir="ltr">${esc(heard)}</bdi></p>`:'',full:`${arr(s.a).length?`<p class="mut small">גם נכון: <bdi dir="ltr">${arr(s.a).map(esc).join(' / ')}</bdi></p>`:''}${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e)}`,btn:selfBar('sayself','לא בדיוק')}),s.e)}
+ putSheet(sheet(null,{t:'ככה אומרים את זה:',en:s.e,pre:heard?`<p class="mut small" style="margin:0 0 6px">שמעתי: <bdi dir="ltr">${esc(heard)}</bdi></p>${ckMini(heard,{speech:true})}`:'',full:`${arr(s.a).length?`<p class="mut small">גם נכון: <bdi dir="ltr">${arr(s.a).map(esc).join(' / ')}</bdi></p>`:''}${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e)}`,btn:selfBar('sayself','לא בדיוק')}),s.e)}
 function saySelf(v){const it=S.items[S.i];if(!it||it._done)return;it._done=true;finish(it,v);if(v)next();else{const s=it.src;putSheet(sheet(false,{t:S.items.slice(S.i+1).some(x=>x.key===it.key)?'בסדר. זה יחזור עוד מעט.':'בסדר. זה יחזור אליך מחר.',en:s.e,short:'הקשב, ואמור את המשפט פעם אחת נכון.',full:`<h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}${bdHTML(s.e)}`}),s.e)}}
 const keepSeen=q=>{const e=$(q);if(e&&e.scrollIntoView)e.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'})};
 /* the chain */

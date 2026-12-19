@@ -485,7 +485,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
  /* the sentence again, with the fixes */
  let fixed=null;if(out.length||spell.length){const parts=[];for(let i=0;i<n;i++){const f=out.find(x=>x.i===i);if(f){const last=T[i+f.n-1];const tw=f.to;if(tw)parts.push(T[i].a+tw+last.b);else if(last.b&&parts.length)parts[parts.length-1]+=last.b;i+=f.n-1}else{const sp=spell.find(x=>x.i===i);parts.push(T[i].a+(sp?sp.to:T[i].w)+T[i].b)}}
   fixed=parts.join(' ').replace(/\s+([.,!?;:])/g,'$1').replace(/^\s*([a-z])/,(m,c)=>m.replace(c,c.toUpperCase()));}
- return {said:String(text).trim(),fixed,issues:out,spell:spell.map(x=>({w:x.w,to:x.to})),spi:spell.map(x=>x.i),uses:tool?ckUses(String(text),tool):null}}
+ return {said:String(text).trim(),fixed,issues:out,spell:spell.map(x=>({w:x.w,to:x.to})),spi:spell.map(x=>x.i),speech:!!o.speech,uses:tool?ckUses(String(text),tool):null}}
 
 /* is it a word? The tap dictionary, the irregular verbs and the common-words list (content_lex.js), and their endings,
    built the right way (shop → shopping, study → studying, so "shoping" and "studing" are not words) */
@@ -540,14 +540,20 @@ function ckUses(s,tool){const f=CKUSE[tool];if(!f)return null;let r;try{r=f(s)}c
 /* ---------- what the learner sees ---------- */
 function ckHTML(r,o={}){if(typeof ckLog==='function')ckLog(r);const real=r.issues.filter(x=>!x.soft),soft=r.issues.filter(x=>x.soft),ns=r.spell.length;let h='';
  if(real.length)h+=`<h3>${real.length===1?'מצאתי דבר אחד לתקן':`מצאתי ${real.length} דברים לתקן`}</h3>`;else if(ns)h+=`<h3>${ns===1?'מילה אחת לבדוק':`${ns} מילים לבדוק`}</h3>`;else if(soft.length&&!o.mini)h+=`<h3>לא מצאתי טעויות, רק ${soft.length===1?'טיפ אחד':soft.length+' טיפים'}</h3>`;else if(!soft.length)h+=`<h3>לא מצאתי טעויות מוכרות</h3>`;
- h+=real.concat(soft).map(x=>`<div class="ckx${x.soft?' soft':''}"><div class="ckp"><bdi dir="ltr" class="ckf">${esc(x.from)}</bdi><span aria-hidden="true">←</span><bdi dir="ltr" class="ckt">${x.to?esc(x.to):'<s>מוחקים</s>'}</bdi></div><p>${x.soft?'<b>טיפ: </b>':''}${fmt(x.why)}</p></div>`).join('');
+ if(real.length||soft.length||ns)h+=`<p class="ltr ckl cks1">${ckMarkS(r)}</p>`;
+ h+=real.concat(soft).map(x=>`<div class="ckx${x.soft?' soft':''}">${!x.soft&&typeof ckKind==='function'&&CKK[ckKind(x)]?`<span class="cht nowd">${esc(CKK[ckKind(x)][0])}</span>`:''}<div class="ckp"><bdi dir="ltr" class="ckf">${esc(x.from)}</bdi>${o.self?'':`<span aria-hidden="true">←</span><bdi dir="ltr" class="ckt">${x.to?esc(x.to):'<s>מוחקים</s>'}</bdi>`}</div><p>${x.soft?'<b>טיפ: </b>':''}${fmt(o.self&&!x.soft&&typeof ckHint==='function'?ckHint(x):x.why)}</p></div>`).join('');
  if(r.spell.length)h+=`<div class="ckx soft"><p>${r.spell.map(s=>`את המילה <bdi dir="ltr">${esc(s.w)}</bdi> אני לא מכיר. אולי <bdi dir="ltr" class="ckt">${esc(s.to)}</bdi>?`).join(' ')} אם אתה בטוח במילה, הכל בסדר.</p></div>`;
- if(r.fixed&&r.fixed!==r.said)h+=`<p class="mut small" style="margin:10px 0 4px">ככה המשפט נשמע נכון:</p><div class="row">${playBtn(r.fixed)}<div class="ltr" style="flex:1;font-size:18px;font-weight:700;color:var(--teal)">${esc(r.fixed)}</div></div>`;
+ const fx=r.fixed&&!o.self?ckEnd(r):null;if(fx&&fx!==r.said)h+=`<p class="mut small" style="margin:10px 0 4px">ככה המשפט נשמע נכון:</p><div class="row">${playBtn(fx)}<div class="ltr" style="flex:1;font-size:18px;font-weight:700;color:var(--teal)">${esc(fx)}</div></div>`;
  if(r.uses===false&&o.tag)h+=`<p class="cku">לא מצאתי במשפט את המבנה <bdi dir="ltr">${esc(o.tag)}</bdi>. אם השתמשת בו בדרך אחרת, זה בסדר. אם לא, נסה עוד משפט שבו הוא מופיע.</p>`;
  else if(r.uses===true&&!real.length&&o.tag)h+=`<p class="cku ok">השתמשת במבנה <bdi dir="ltr">${esc(o.tag)}</bdi>.</p>`;
  if(o.note!==false)h+=`<p class="mut small" style="margin:8px 0 0">הבודק עובד בטלפון, בלי חיבור. הוא מכיר את הטעויות הנפוצות של דוברי עברית, ולא בודק משמעות, ולכן יכול לפספס דברים.</p>`;
  return `<div class="ck${o.mini?' mini':''}"${o.mini?'':' aria-live="polite"'}>${h}</div>`}
 
+/* the learner's sentence with every mistake marked in place: red a mistake, orange spelling, blue a tip */
+function ckMarkS(r){const T=ckToks(r.said),M=[];r.issues.forEach(x=>M.push({i:x.i,n:x.n||1,c:x.soft?'soft':'real'}));arr(r.spi).forEach(i=>M.push({i,n:1,c:'sp'}));
+ let h='';for(let i=0;i<T.length;i++){const m=M.find(z=>z.i===i);if(m){const w=T.slice(i,i+m.n).map((t,j)=>(j?t.a:'')+t.w+(j<m.n-1?t.b:'')).join(' ');h+=`${esc(T[i].a)}<span class="ckm ${m.c}">${esc(w)}</span>${esc(T[i+m.n-1].b)} `;i+=m.n-1}else h+=esc(T[i].a+T[i].w+T[i].b)+' '}return h.trim()}
+/* the fix to the end: a fix can show the next mistake (since three years → for → I've lived) */
+function ckEnd(r){let s=r.fixed||r.said;for(let k=0;k<2;k++){const q=ckRun(s,null,{speech:r.speech});if(!q.fixed||q.fixed===s)break;s=q.fixed}return s}
 /* a short block for an answer inside a list (scenes, missions, debate, 60 seconds): nothing when the checker found nothing */
 function ckMini(text,o={}){const t=String(text||'').trim();if(!t)return '';const r=ckRun(t,null,o);if(!r.issues.length&&!r.spell.length)return '';return ckHTML(r,{note:false,mini:1})}
 /* the answer to a practice question that was not the expected one: what the checker sees in it, when it sees something */

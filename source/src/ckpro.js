@@ -19,6 +19,22 @@ const CKK={
  calque:['עברית בתחפושת','open the light, I have 34 years, It\'s depend','phr'],pass:['סביל ונולדתי','I born, The bug has fixed','pas'],if:['if + will, ואילו','If it will rain, I wish I have','if1'],
  perf:['הווה מושלם: since, for, yesterday','I live here since 2019, I\'ve seen him yesterday','dur'],conn:['מילות קישור','because of I, the app that I use it','conn'],
  open:['פתיחת משפט','Raining. Is a pool?','thr'],formal:['ניסוח רשמי','','frm'],caps:['אותיות גדולות','i, monday, english',''],spell:['כתיב','becuase, freind',''],misc:['עוד','','']};
+/* for the second try in the path: the rule, without the word that fixes it */
+const CKHINT={s3:'אחרי he, she, it (או אדם אחד, כמו my brother) הפועל בהווה מקבל s, וגם do הופך ל־does. אחרי I, you, we, they אין s.',
+ bev:'בהווה פשוט אין am / is / are לפני פועל רגיל. הם באים לפני תיאור (I am happy), או לפני פועל עם ing.',nobe:'לפני פועל עם ing, או לפני תיאור, חייבים am / is / are.',
+ state:'פעלים של מצב (know, want, need, like) לא מקבלים ing, גם כשמדברים על עכשיו.',past:'יש במשפט מילת זמן של עבר (yesterday, ago, last…), ולכן הפועל צריך להיות בעבר.',
+ dodid:'אחרי do, does ו־did הפועל חוזר לצורה הבסיסית שלו.',modal:'אחרי can, must, should, will ו־might בא הפועל בצורה הבסיסית, בלי to ובלי s.',
+ neg:'שלילה בונים עם don\'t / doesn\'t / didn\'t לפני הפועל, ובמשפט באנגלית יש מילת שלילה אחת בלבד.',q:'בשאלה, העוזר (do, does, did, is, can…) בא לפני מי שעושה.',
+ art:'a לפני צליל של עיצור, an לפני צליל של תנועה. לפני מקצוע ולפני תיאור של דבר אחד צריך a, ולפני שם של מדינה או אחרי my אין the.',
+ adj:'מילה שכבר אומרת ״יותר״ (bigger, better) לא מקבלת more. more ו־most באים רק לפני מילים ארוכות.',adv:'כשמתארים איך עושים משהו, מוסיפים ly, ו־good הופך ל־well.',
+ qty:'many לדברים שסופרים, much לדברים שלא סופרים, ואחרי a lot בא of.',prep:'מילות הזמן והמקום שונות מעברית: at לשעה, on ליום, in לחודש, go home בלי to, for למשך ו־since לנקודת התחלה.',
+ obj:'הפועל הזה בא באנגלית עם מילה קטנה אחרת מאשר בעברית, או בלי מילה בכלל. בדוק מה בא אחריו.',to:'אחרי want, need ו־decide בא to + פועל. אחרי enjoy, finish ו־mind בא פועל עם ing.',
+ agr:'הפועל מתאים למי שעושה: you were (ולא was), is ליחיד ו־are לרבים (people are).',if:'אחרי if ו־when שמדברים על העתיד לא באה will.',
+ perf:'משהו שהתחיל בעבר ועדיין נמשך: have + V3, עם for או since. משהו שנגמר בזמן מסוים בעבר (yesterday, last week): עבר פשוט.',pass:'כשמשהו נעשה למישהו או למשהו, צריך be + V3.',
+ calque:'זה תרגום מילה במילה מעברית. באנגלית אומרים את זה אחרת.',forms:'הצורה הזו לא קיימת באנגלית: לפועל או למילה הזו יש צורה מיוחדת.',
+ open:'משפט באנגלית צריך מי שעושה ופועל, גם כשבעברית אפשר בלי.',conn:'מילת הקישור לא מתאימה למה שבא אחריה.',makedo:'יש צירופים קבועים עם make ועם do, והם לא כמו בעברית.',
+ caps:'באנגלית I, ימים, חודשים, שפות ומדינות כותבים באות גדולה.'};
+const ckHint=x=>CKHINT[ckKind(x)]||'יש במילה המסומנת טעות שדוברי עברית עושים הרבה. נסה לשנות אותה.';
 /* the kind of one mistake: the rule's kind, made sharper by what changed */
 function ckKind(x){const f=String(x.from||'').toLowerCase(),t=String(x.to||'').toLowerCase(),c=x.c||'misc';
  if((/^(a|an|such a|such an) /.test(t)&&t.endsWith(f.replace(/^so /,'')))||/^(a|an|the)$/.test(f)&&(!t||/^(a|an|the)$/.test(t)))return 'art';
@@ -159,3 +175,38 @@ function ckAct(a,el){if(!CK)CK={stage:'in',txt:'',pro:false};const X=CK;
  case 'ckdnext':{const D=X.drill;if(D.i+1<D.L.length){D.i++;break}const ok=D.L.filter(x=>x.ok).length;markDay();gameAct('check');X.stage='dna';
   wrapUp({h:'אימנת טעות!',sub:(CKK[D.k]||CKK.misc)[0],n:[[ok,'תיקונים נכונים'],[D.L.length,'משפטים']],tix:3+ok,x0:D.x0,mood:ok===D.L.length?'star':'joy',again:['עוד אימון','data-act="ckdrill" data-k="'+D.k+'"']});location.hash='#end';return}}
  render();if(/^(ckgo|cksample|ckall|cknew|ckdna|ckback|ckdrill|ckdnext)$/.test(a))window.scrollTo(0,0)}
+
+/* ---------- the checker inside the path ----------
+   1. A wrong answer that has a typical mistake gets one more try before the answer is shown: the learner's sentence with
+      the mistake marked and the reason, and "fix it and check again" (not in tests). Fixed on the second try = fixed alone.
+   2. "Fix the mistake" (fixit): a sentence of the tool with the typical Hebrew-speaker mistake of that structure, which the
+      learner fixes. In the lesson "להבחין" of every tool, in the warm-up (the learner's own mistakes that keep coming back)
+      and in the coach's round. Its key is stable (fixit:tool:example, or fixit:own:the sentence), so it can come back. */
+const TCK={ps:['s3','bev'],psn:['s3','neg'],be1:['agr','bev'],beq:['q','agr'],doq:['q','s3'],whq:['q'],hv:['s3'],thr:['agr'],pst:['past','dodid'],pstq:['dodid'],past:['perf','past'],
+ pc:['nobe','state'],pcs:['state'],psc:['agr'],whn:['agr'],gt:['nobe'],wil:['modal','if'],can:['modal'],canr:['modal'],must:['modal'],shd:['modal'],mby:['modal'],
+ vto:['to'],ving:['to'],wantto:['to'],letmake:['to'],cmp:['adj'],sup:['adj'],art:['art'],the:['art'],ever:['perf'],dur:['perf','prep'],just:['perf'],yet:['perf'],
+ if1:['if'],if2:['if'],tim:['prep'],plc:['prep'],obj:['obj'],usd:['to'],sos:['adj'],qty:['agr']};
+const CKTEST=/^(indep|check|gate|story)$/;
+function ckSelf(it,v,fn){if(!it||it._ck2||!S||CKTEST.test(S.mode))return false;const r=ckRun(v,TM[it.t]?it.t:null,{speech:!!MICUSED});if(!r.issues.some(x=>!x.soft))return false;
+ it._ck2=v;it._ck2r=r;it._ckfn=fn;ckLog(r);const fb=$('#fb');if(fb)fb.innerHTML=`<div class="ckself"><h3>רגע לפני התשובה: יש כאן טעות שדוברי עברית עושים</h3>${ckHTML(r,{note:false,mini:1,self:1})}<p><b>תקן במשפט שלך, ובדוק שוב.</b></p><button class="ghost small" data-act="ckgive">תראה לי את התשובה</button></div>`;
+ sfx('tap');const b=document.querySelector(`#view [data-act=${fn}]`);if(b)b.textContent='בדוק שוב';const f=$('#sp');if(f)try{f.focus()}catch(e){}return true}
+/* the second try was right: the kinds of the first mistake count as fixed */
+function ckSelfOk(it){if(!it||!it._ck2r)return;const D=ckdP();it._ck2r.issues.filter(x=>!x.soft).forEach(x=>{const e=D.k[ckKind(x)];if(e)e.fx=(e.fx||0)+1});save()}
+function fxMk(p,key){
+ if(p[1]==='own'){let bad='';try{bad=decodeURIComponent(p.slice(2).join(':'))}catch(e){return null}if(!bad)return null;const r=ckRun(bad),x=r.issues.find(y=>!y.soft);if(!x)return null;const k=ckKind(x),tl=(CKK[k]||[])[2];
+  return {type:'fixit',key,t:TM[tl]?tl:'other',src:{e:ckEnd(r),h:''},bad,good:ckEnd(r),why:x.why,kind:k,own:1,spot:xrSpot(bad,ckEnd(r))}}
+ const id=p[1],i=+p[2],e=TM[id]&&TM[id].examples[i];if(!e||typeof e.e!=='string'||e.x)return null;const s=e.e.replace(/[{}]/g,'').replace(/\s+/g,' ').trim();if(words(s).length>16)return null;
+ const ids=arr(TCK[id]).flatMap(k=>CKX[k]||[]);if(!ids.length)return null;const b=ckBreak(s,ids);if(!b)return null;const x=ckRun(b.bad).issues.find(y=>!y.soft);
+ return {type:'fixit',key,t:id,src:{e:s,h:e.h||''},bad:b.bad,good:s,why:b.why,kind:x?ckKind(x):'misc',spot:xrSpot(b.bad,s)}}
+/* the keys of a tool's sentences that can carry its typical mistake */
+function fxKeys(id,n,skip){if(!TCK[id])return [];const t=TM[id],o=[];for(const i of shuffle(t.examples.map((e,i)=>i))){if(o.length>=n)break;if(skip&&skip.has(i))continue;const k='fixit:'+id+':'+i;if(mk(k))o.push(k)}return o}
+/* for the warm-up: the learner's own sentences, of the kinds that came back in the last two weeks */
+function fxWarm(n=2){const D=ckdP(),now=dayNum(today()),o=[];ckTop().filter(k=>k!=='spell'&&D.k[k].d&&now-dayNum(D.k[k].d)<=14).forEach(k=>{arr(D.k[k].ex).forEach(e=>{if(o.length>=n||!e.s)return;const key='fixit:own:'+encodeURIComponent(e.s);if(!o.includes(key)&&!RECENT.includes(key)&&mk(key))o.push(key)})});return o.slice(0,n)}
+function fxHTML(it){const K=CKK[it.kind]||CKK.misc;it._done=false;
+ return `${it.src.h?`<div class="q">${esc(it.src.h)}</div>`:''}<p class="fxk"><span class="cht nowd">${it.own?'משפט שלך מהעבר · ':''}${esc(K[0])}</span></p><div class="ckbad ltr">${esc(it.bad)}</div><div id="fxh" class="small"></div>
+ <div class="row" style="align-items:flex-start;flex-wrap:nowrap;margin-top:10px"><textarea id="fxA" rows="2" dir="ltr" autocomplete="off" spellcheck="false" aria-label="המשפט המתוקן" data-g="${esc(it.good)}">${esc(it.bad)}</textarea>${micBtn('fxA')}</div>
+ <div id="err" class="small" style="color:var(--red)"></div><div id="fb"></div>${acts('<button class="btn wide" data-act="fxcheck">בדוק</button>'+(it.spot&&it.spot.length?'<button class="ghost wide" data-act="fxhint">איפה הטעות?</button>':''))}`}
+function fxCheck(){const it=S&&S.items[S.i];if(!it||it._done)return;const f=$('#fxA'),v=(f&&f.value||'').trim();if(!v){$('#err').textContent='כתוב את המשפט המתוקן.';return}$('#err').textContent='';
+ const ok=ckOk(v,it);it._done=true;f.disabled=true;if(MICUSED)markSpoken(it);finish(it,ok);if(ok){const e=ckdP().k[it.kind];if(e){e.fx=(e.fx||0)+1;save()}}
+ putSheet(sheet(ok,{t:ok?'תיקנת!':XRN(v)===XRN(it.bad)?'המשפט נשאר עם הטעות. ככה זה נכון:':'כמעט. ככה זה נכון:',en:it.good,pre:ok||XRN(v)===XRN(it.bad)?'':`<p class="mut small" style="margin:0 0 6px">כתבת: <bdi dir="ltr">${esc(v)}</bdi></p>`,full:`<p>${fmt(it.why)}</p>${bdHTML(it.good)}`}),it.good)}
+function fxHint(){const it=S&&S.items[S.i];if(!it)return;const W=it.bad.split(/\s+/),h=$('#fxh');if(h)h.innerHTML=`הטעות ${it.spot.length>1?'באזור':'במילה'}: <bdi dir="ltr"><b>${esc(it.spot.map(i=>W[i]).filter(Boolean).join(' '))}</b></bdi>`}

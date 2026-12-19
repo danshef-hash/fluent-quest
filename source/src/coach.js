@@ -59,6 +59,7 @@ function coachItems(ids){const keys=[],items=[];
  const add=(id,n,W)=>{const k0=keys.length;fill(keys,k0+n,W,{[id]:1});keys.slice(k0).forEach(k=>{const it=mk(k);if(!it)return;if(it.type==='trans')it.t=id;items.push(it)})};
  ids.forEach(id=>add(id,ids.length>2?4:5,CLW[Math.max(1,Math.min(3,flLv(id)))]));
  if(items.length<5)ids.forEach(id=>add(id,3,{speak:2,trans:2,tiles:2,gap:1,trap:1}));
+ {const fk=ids.map(id=>fxKeys(id,1)[0]).find(Boolean);const fi=fk&&mk(fk);if(fi)items.push(fi)}
  return spread(items)}
 function coachClimb(ids,title){const c=coachDay(),own=!ids;ids=(ids||arr(c.tg)).filter(id=>TM[id]);if(!ids.length){toast('אחרי השיעור הראשון יהיה למאמן מה לקדם.');return}
  /* the first target already said aloud: the fast train makes it flow */

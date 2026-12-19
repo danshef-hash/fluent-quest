@@ -61,7 +61,7 @@ function transHTML(it){const x=it.src;it._done=false;
  return `<p class="mut">${esc(x.how)}:</p><div class="row">${playBtn(x.from.text)}<div class="q ltr" style="flex:1;margin:0">${esc(x.from.text)}</div></div>${carsHTML(x.from.cars)}
  <div class="row" style="align-items:flex-start;margin-top:10px;flex-wrap:nowrap"><textarea id="sp" rows="2" dir="ltr" placeholder="Your sentence" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>${micBtn('sp')}</div><div id="err" class="small" style="color:var(--red)"></div><button class="btn" data-act="trcheck">בדוק</button><div id="fb"></div>`}
 function trcheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp'),v=(f.value||'').trim();if(!v){$('#err').textContent='כתוב או הכתב את המשפט קודם.';return}
- if(MICUSED)markSpoken(it);const x=it.src,ok=[x.to.text,...x.alt].some(a=>same(a,v));it._done=true;f.disabled=true;finish(it,ok);const E=ESTR[x.target];
+ if(MICUSED)markSpoken(it);const x=it.src,ok=[x.to.text,...x.alt].some(a=>same(a,v));if(!ok&&!it._give&&ckSelf(it,v,'trcheck'))return;if(ok&&it._ck2)ckSelfOk(it);it._done=true;f.disabled=true;finish(it,ok);const E=ESTR[x.target];
  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?'נכון!':'כמעט. הנה המשפט וההסבר:'}</h3>${ok?'':diffHTML(v,[x.to.text,...x.alt])+ckOwn(v)}<div class="row" style="margin-top:10px">${playBtn(x.to.text)}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(x.to.text)}</div></div>${carsHTML(x.to.cars)}
  <h3 style="margin-top:10px">מה השתנה</h3><p>${fmt((x.task==='neg'||x.task==='q'?'':'המבנה: '+E.n+' ('+E.s+'). ')+x.to.rule)}</p>${bdHTML(x.to.text)}<button class="btn2 wide" data-act="spoke1">אמרתי את המשפט הנכון בקול</button>${nextBtn}</div>`}
 

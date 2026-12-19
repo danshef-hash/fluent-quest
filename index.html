@@ -1132,7 +1132,7 @@ if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-schem
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-19c";
+const APP_VERSION="fq-2026-12-19d";
 /* ---- content_common.js ---- */
 /* Shared by every unit file. Loaded first. */
 window.FQ_CTX = {work:"עבודה",tech:"טכנולוגיה",travel:"טיולים",food:"אוכל",home:"בית ומשפחה",friends:"חברים",fun:"פנאי",feel:"רגשות",learn:"לימודים",daily:"יומיום"};
@@ -18754,7 +18754,7 @@ const accuracy=()=>{const r=P.recent.slice(-20);return r.length<5?0.75:r.reduce(
 const accPct=()=>P.answers?Math.round(100*P.correct/P.answers)+'%':'—';
 function rec(it,ok,o={}){const sb=starSnap(),l0=TM[it.t]?flLv(it.t):0;P.answers++;if(ok)P.correct++;P.recent.push(ok?1:0);if(P.recent.length>30)P.recent.shift();markDay();
  const tt=P.tools[it.t];
- if(ok&&tt){if(o.quick)tt.fast=(tt.fast||0)+1;if(o.speed)tt.fast=(tt.fast||0)+1;else if(it.type==='tiles'||it.type==='htiles'||it.type==='wag')tt.build++;else if(['speak','trans','say','chain','flow'].includes(it.type))tt.say++;else tt.rec++}
+ if(ok&&tt){if(o.quick)tt.fast=(tt.fast||0)+1;if(o.speed)tt.fast=(tt.fast||0)+1;else if(it.type==='tiles'||it.type==='htiles'||it.type==='wag'||it.type==='fixit')tt.build++;else if(['speak','trans','say','chain','flow'].includes(it.type))tt.say++;else tt.rec++}
  rtNote(it,ok);if(!ok){P.err[it.t]=(P.err[it.t]||0)+1;P.err['type_'+it.type]=(P.err['type_'+it.type]||0)+1}
  it._prev=P.deck[it.key]?JSON.parse(JSON.stringify(P.deck[it.key])):null;
  deckUpdate(it.key,ok);if(TM[it.t])flWatch(it.t,l0);gameAnswer(it,ok,sb);save()}
@@ -20227,6 +20227,7 @@ function mk(key){const p=String(key).split(':'),ty=p[0];
  const a=p[1],b=p[2];
  if((ty==='tiles'||ty==='speak'||ty==='shadow')&&TM[a]&&TM[a].examples[+b])return {type:ty,key,t:a,src:TM[a].examples[+b]};
  if(ty==='v3'&&V3.verbs[+a])return {type:ty,key,t:'v3',src:V3.verbs[+a]};
+ if(ty==='fixit')return fxMk(p,key);
  if(ty==='mine'){const m=MINE.find(x=>x.id===a);if(m&&m.en)return {type:'speak',key,t:TM[m.tool]?m.tool:'other',src:{e:m.en,h:m.he,a:arr(m.alts),c:''}}}
  const z=mkS(p,key);return z!==undefined?z:mkX(key)}
 /* tool: null (every unit), one tool id, or a Set of tool ids. */
@@ -20280,7 +20281,7 @@ function startSession(mode,tool,title){const items=build(mode,tool);if(!items.le
  if(location.hash==='#session')renderSession();else location.hash='#session'}
 function clearTimer(){if(S&&S._auto){clearTimeout(S._auto);S._auto=null}}
 /* what to do on this screen, in a few words */
-const ASK={meaning:'מה זה אומר?',choose:'מה חסר?',gap:'מה חסר?',trap:'איך אומרים את זה נכון?',best:'איך אומרים את זה?',v3:'איזו צורה באה אחרי have?',tiles:'בנה את המשפט',htiles:'בנה את מה שאתה שומע',speak:'אמור את זה באנגלית',shadow:'הקשב וחזור בקול',rep:'הקשב וחזור בקול',time:'מתי זה קורה?',chunk:'איך אומרים את זה?',dict:'כתוב את מה שאתה שומע',trans:'שנה את המשפט',real:'מה הוא באמת התכוון?',word:'מה זה אומר?',idea:'הרעיון',see:'הקשב וחזור בקול',card:'הסבר קצר',pair:'מה ההבדל?',bridge:'מעברית לאנגלית',me:'משפט עליך',wag:'בנה את המשפט, חלק אחרי חלק',say:'אמור את זה באנגלית',chain:'שנה את המשפט, בקול',pick:'מה המשפט הזה אומר?',tip:'',hear:'מה שמעת?',match:'חבר זוגות',pq:'איזה משפט מתאים?',vf:'מילה חדשה',vh:'מה זה אומר?',ve:'איך אומרים את זה?',vs:'איזו מילה חסרה?',vm:'חבר זוגות'};
+const ASK={fixit:'תקן את הטעות',meaning:'מה זה אומר?',choose:'מה חסר?',gap:'מה חסר?',trap:'איך אומרים את זה נכון?',best:'איך אומרים את זה?',v3:'איזו צורה באה אחרי have?',tiles:'בנה את המשפט',htiles:'בנה את מה שאתה שומע',speak:'אמור את זה באנגלית',shadow:'הקשב וחזור בקול',rep:'הקשב וחזור בקול',time:'מתי זה קורה?',chunk:'איך אומרים את זה?',dict:'כתוב את מה שאתה שומע',trans:'שנה את המשפט',real:'מה הוא באמת התכוון?',word:'מה זה אומר?',idea:'הרעיון',see:'הקשב וחזור בקול',card:'הסבר קצר',pair:'מה ההבדל?',bridge:'מעברית לאנגלית',me:'משפט עליך',wag:'בנה את המשפט, חלק אחרי חלק',say:'אמור את זה באנגלית',chain:'שנה את המשפט, בקול',pick:'מה המשפט הזה אומר?',tip:'',hear:'מה שמעת?',match:'חבר זוגות',pq:'איזה משפט מתאים?',vf:'מילה חדשה',vh:'מה זה אומר?',ve:'איך אומרים את זה?',vs:'איזו מילה חסרה?',vm:'חבר זוגות'};
 const MCQT=new Set(['meaning','choose','trap','v3','time','chunk','real','word','pick','gap','best','hear','pq','vh','ve','vs']);
 function renderSession(){clearTimer();earStop();document.querySelectorAll('.wpop,.cbo').forEach(x=>x.remove());if(!S){location.hash='#practice';return}
  if(S.i>=S.items.length){summary();return}
@@ -20314,7 +20315,7 @@ function answerMCQ(btn){const it=S.items[S.i];if(it._done)return;clearTimer();co
  it._done=true;it._pick=v;document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok');else if(b===btn)b.classList.add('no')});
  finish(it,ok&&!it._try);putSheet(fbHTML(it,ok),fbEn(it))}
 const nextBtn='<div class="nextbar"><button class="btn wide" data-act="next">המשך</button></div>';
-const STEPH={idea:it=>ideaHTML(it),see:it=>seeHTML(it),card:it=>cardHTML(it),pair:it=>pairHTML2(it),bridge:it=>bridgeHTML(it),me:it=>meHTML(it),wag:it=>wagHTML(it),say:it=>sayHTML(it),chain:it=>chainHTML(it),tip:it=>tipHTML(it),vf:it=>vfHTML(it),match:it=>matchHTML(it),vm:it=>matchHTML(it),rep:it=>repHTML(it)};
+const STEPH={fixit:it=>fxHTML(it),idea:it=>ideaHTML(it),see:it=>seeHTML(it),card:it=>cardHTML(it),pair:it=>pairHTML2(it),bridge:it=>bridgeHTML(it),me:it=>meHTML(it),wag:it=>wagHTML(it),say:it=>sayHTML(it),chain:it=>chainHTML(it),tip:it=>tipHTML(it),vf:it=>vfHTML(it),match:it=>matchHTML(it),vm:it=>matchHTML(it),rep:it=>repHTML(it)};
 /* the English sentence that the answer is about */
 function fbEn(it){const s=it.src;if(it.type==='choose')return s.o[0]==='(בלי מילה)'?s.s.replace(/___ ?/,''):s.s.replace('___',s.o[0]);if(it.type==='trap')return s.o[0];if(it.type==='vh'||it.type==='ve')return s.w;if(it.type==='vs')return it.ex.e;if(it.type==='v3')return s.b+', '+s.p.replace(' / ',', ')+', '+s.pp;if(it.type==='real'||it.type==='time'||it.type==='word'||it.type==='chunk')return String(s.e).replace(/…/g,'');return s.e||''}
 /* why the right answer is right: what the breakdown of the sentence says about the word that was asked */
@@ -20355,10 +20356,10 @@ function speakHTML(it){const s=it.src,ind=S.mode==='indep'||S.mode==='check'||S.
  <div id="err" class="small" style="color:var(--red)"></div>${ind?'':'<div class="row"><button class="ghost small" data-act="hint2">רמז</button></div><div id="hint" class="small" style="margin:6px 0"></div>'}<div id="fb"></div>${acts('<button class="btn wide" data-act="scheck">בדוק</button>'+(ind?'':'<button class="ghost wide" data-act="sprev">אמרתי בקול. הראה לי</button>'))}`}
 function markSpoken(it){if(it&&!it._said){it._said=true;addSpoken()}}
 async function scheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp');const val=(f.value||'').trim();if(!val){$('#err').textContent='כתוב או הכתב משפט קודם.';return}$('#err').textContent='';
- if(MICUSED)markSpoken(it);const std=it._acc.some(a=>same(a,val)),ok=std||sayRight(it,val);it._done=true;f.disabled=true;finish(it,ok);
+ if(MICUSED)markSpoken(it);const std=it._acc.some(a=>same(a,val)),ok=std||sayRight(it,val);if(!ok&&!it._give&&ckSelf(it,val,'scheck'))return;if(ok&&it._ck2)ckSelfOk(it);it._done=true;f.disabled=true;finish(it,ok);
  const s=it.src,canSelf=S.mode!=='indep';
  const full=`${arr(s.a).length?`<p class="mut small">גם נכון: <bdi dir="ltr">${arr(s.a).map(esc).join(' / ')}</bdi></p>`:''}${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e)}${ok?'':`<h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}`}`;
- putSheet(sheet(ok,{t:ok?null:'כמעט. ככה אומרים את זה:',en:s.e,pre:std?'':ok?alsoLine(val):mineLine(val),full:(ok?'':diffHTML(val,it._acc))+full,post:ok?'':`<div id="aibox"><p class="mut small needai">המאמן כותב לך הסבר אישי על המשפט שלך…</p></div>${hasAI()?'':ckOwn(val)}${canSelf?'<button class="ghost small noai" data-act="selfok" style="margin-top:8px">גם המשפט שלי נכון</button>':''}`}),s.e);
+ putSheet(sheet(ok,{t:ok?(it._ck2?'תיקנת בעצמך!':null):'כמעט. ככה אומרים את זה:',en:s.e,pre:std?'':ok?alsoLine(val):mineLine(val),full:(ok?'':diffHTML(val,it._acc))+full,post:ok?'':`<div id="aibox"><p class="mut small needai">המאמן כותב לך הסבר אישי על המשפט שלך…</p></div>${hasAI()?'':ckOwn(val)}${canSelf?'<button class="ghost small noai" data-act="selfok" style="margin-top:8px">גם המשפט שלי נכון</button>':''}`}),s.e);
  if(!ok&&hasAI()){try{const r=await aiJSON(checkPrompt(s.h,it._acc,val,unitOf(it.t)||curUnit()));if(S&&S.items[S.i]===it){const box=$('#aibox');if(box)box.innerHTML=aiCheckHTML(r);padSheet();if(r.correct===true&&!it._flipped)flip(it)}}catch(e){const box=$('#aibox');if(box)box.innerHTML=`<p class="mut small">${esc(aiErr(e))}</p>`}}}
 function flip(it){it._flipped=true;P.correct++;addXP(XP.answer);if(P.daily){P.daily.correct++;P.daily.types.speak=(P.daily.types.speak||0)+1;questCheck()}if(P.recent.length)P.recent[P.recent.length-1]=1;const tt=P.tools[it.t];if(tt)tt.say++;if(P.err[it.t])P.err[it.t]--;if(P.err['type_'+it.type])P.err['type_'+it.type]--;if(it._prev)P.deck[it.key]=it._prev;else delete P.deck[it.key];S.ok++;S.log[S.log.length-1]=1;const wi=S.wrong.lastIndexOf(it.key);if(wi>=0)S.wrong.splice(wi,1);save();const h=$('#fb h3');if(h)h.innerHTML='<span class="fi">'+ICOK+'</span>המשפט שלך נכון!';const fbx=$('#fb .fb');if(fbx){fbx.classList.remove('no');fbx.classList.add('ok')}}
 function shadowHTML(it){return repHTML(it)}
@@ -20463,7 +20464,7 @@ function transHTML(it){const x=it.src;it._done=false;
  return `<p class="mut">${esc(x.how)}:</p><div class="row">${playBtn(x.from.text)}<div class="q ltr" style="flex:1;margin:0">${esc(x.from.text)}</div></div>${carsHTML(x.from.cars)}
  <div class="row" style="align-items:flex-start;margin-top:10px;flex-wrap:nowrap"><textarea id="sp" rows="2" dir="ltr" placeholder="Your sentence" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>${micBtn('sp')}</div><div id="err" class="small" style="color:var(--red)"></div><button class="btn" data-act="trcheck">בדוק</button><div id="fb"></div>`}
 function trcheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp'),v=(f.value||'').trim();if(!v){$('#err').textContent='כתוב או הכתב את המשפט קודם.';return}
- if(MICUSED)markSpoken(it);const x=it.src,ok=[x.to.text,...x.alt].some(a=>same(a,v));it._done=true;f.disabled=true;finish(it,ok);const E=ESTR[x.target];
+ if(MICUSED)markSpoken(it);const x=it.src,ok=[x.to.text,...x.alt].some(a=>same(a,v));if(!ok&&!it._give&&ckSelf(it,v,'trcheck'))return;if(ok&&it._ck2)ckSelfOk(it);it._done=true;f.disabled=true;finish(it,ok);const E=ESTR[x.target];
  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?'נכון!':'כמעט. הנה המשפט וההסבר:'}</h3>${ok?'':diffHTML(v,[x.to.text,...x.alt])+ckOwn(v)}<div class="row" style="margin-top:10px">${playBtn(x.to.text)}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(x.to.text)}</div></div>${carsHTML(x.to.cars)}
  <h3 style="margin-top:10px">מה השתנה</h3><p>${fmt((x.task==='neg'||x.task==='q'?'':'המבנה: '+E.n+' ('+E.s+'). ')+x.to.rule)}</p>${bdHTML(x.to.text)}<button class="btn2 wide" data-act="spoke1">אמרתי את המשפט הנכון בקול</button>${nextBtn}</div>`}
 
@@ -21587,7 +21588,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
  /* the sentence again, with the fixes */
  let fixed=null;if(out.length||spell.length){const parts=[];for(let i=0;i<n;i++){const f=out.find(x=>x.i===i);if(f){const last=T[i+f.n-1];const tw=f.to;if(tw)parts.push(T[i].a+tw+last.b);else if(last.b&&parts.length)parts[parts.length-1]+=last.b;i+=f.n-1}else{const sp=spell.find(x=>x.i===i);parts.push(T[i].a+(sp?sp.to:T[i].w)+T[i].b)}}
   fixed=parts.join(' ').replace(/\s+([.,!?;:])/g,'$1').replace(/^\s*([a-z])/,(m,c)=>m.replace(c,c.toUpperCase()));}
- return {said:String(text).trim(),fixed,issues:out,spell:spell.map(x=>({w:x.w,to:x.to})),spi:spell.map(x=>x.i),uses:tool?ckUses(String(text),tool):null}}
+ return {said:String(text).trim(),fixed,issues:out,spell:spell.map(x=>({w:x.w,to:x.to})),spi:spell.map(x=>x.i),speech:!!o.speech,uses:tool?ckUses(String(text),tool):null}}
 
 /* is it a word? The tap dictionary, the irregular verbs and the common-words list (content_lex.js), and their endings,
    built the right way (shop → shopping, study → studying, so "shoping" and "studing" are not words) */
@@ -21642,14 +21643,20 @@ function ckUses(s,tool){const f=CKUSE[tool];if(!f)return null;let r;try{r=f(s)}c
 /* ---------- what the learner sees ---------- */
 function ckHTML(r,o={}){if(typeof ckLog==='function')ckLog(r);const real=r.issues.filter(x=>!x.soft),soft=r.issues.filter(x=>x.soft),ns=r.spell.length;let h='';
  if(real.length)h+=`<h3>${real.length===1?'מצאתי דבר אחד לתקן':`מצאתי ${real.length} דברים לתקן`}</h3>`;else if(ns)h+=`<h3>${ns===1?'מילה אחת לבדוק':`${ns} מילים לבדוק`}</h3>`;else if(soft.length&&!o.mini)h+=`<h3>לא מצאתי טעויות, רק ${soft.length===1?'טיפ אחד':soft.length+' טיפים'}</h3>`;else if(!soft.length)h+=`<h3>לא מצאתי טעויות מוכרות</h3>`;
- h+=real.concat(soft).map(x=>`<div class="ckx${x.soft?' soft':''}"><div class="ckp"><bdi dir="ltr" class="ckf">${esc(x.from)}</bdi><span aria-hidden="true">←</span><bdi dir="ltr" class="ckt">${x.to?esc(x.to):'<s>מוחקים</s>'}</bdi></div><p>${x.soft?'<b>טיפ: </b>':''}${fmt(x.why)}</p></div>`).join('');
+ if(real.length||soft.length||ns)h+=`<p class="ltr ckl cks1">${ckMarkS(r)}</p>`;
+ h+=real.concat(soft).map(x=>`<div class="ckx${x.soft?' soft':''}">${!x.soft&&typeof ckKind==='function'&&CKK[ckKind(x)]?`<span class="cht nowd">${esc(CKK[ckKind(x)][0])}</span>`:''}<div class="ckp"><bdi dir="ltr" class="ckf">${esc(x.from)}</bdi>${o.self?'':`<span aria-hidden="true">←</span><bdi dir="ltr" class="ckt">${x.to?esc(x.to):'<s>מוחקים</s>'}</bdi>`}</div><p>${x.soft?'<b>טיפ: </b>':''}${fmt(o.self&&!x.soft&&typeof ckHint==='function'?ckHint(x):x.why)}</p></div>`).join('');
  if(r.spell.length)h+=`<div class="ckx soft"><p>${r.spell.map(s=>`את המילה <bdi dir="ltr">${esc(s.w)}</bdi> אני לא מכיר. אולי <bdi dir="ltr" class="ckt">${esc(s.to)}</bdi>?`).join(' ')} אם אתה בטוח במילה, הכל בסדר.</p></div>`;
- if(r.fixed&&r.fixed!==r.said)h+=`<p class="mut small" style="margin:10px 0 4px">ככה המשפט נשמע נכון:</p><div class="row">${playBtn(r.fixed)}<div class="ltr" style="flex:1;font-size:18px;font-weight:700;color:var(--teal)">${esc(r.fixed)}</div></div>`;
+ const fx=r.fixed&&!o.self?ckEnd(r):null;if(fx&&fx!==r.said)h+=`<p class="mut small" style="margin:10px 0 4px">ככה המשפט נשמע נכון:</p><div class="row">${playBtn(fx)}<div class="ltr" style="flex:1;font-size:18px;font-weight:700;color:var(--teal)">${esc(fx)}</div></div>`;
  if(r.uses===false&&o.tag)h+=`<p class="cku">לא מצאתי במשפט את המבנה <bdi dir="ltr">${esc(o.tag)}</bdi>. אם השתמשת בו בדרך אחרת, זה בסדר. אם לא, נסה עוד משפט שבו הוא מופיע.</p>`;
  else if(r.uses===true&&!real.length&&o.tag)h+=`<p class="cku ok">השתמשת במבנה <bdi dir="ltr">${esc(o.tag)}</bdi>.</p>`;
  if(o.note!==false)h+=`<p class="mut small" style="margin:8px 0 0">הבודק עובד בטלפון, בלי חיבור. הוא מכיר את הטעויות הנפוצות של דוברי עברית, ולא בודק משמעות, ולכן יכול לפספס דברים.</p>`;
  return `<div class="ck${o.mini?' mini':''}"${o.mini?'':' aria-live="polite"'}>${h}</div>`}
 
+/* the learner's sentence with every mistake marked in place: red a mistake, orange spelling, blue a tip */
+function ckMarkS(r){const T=ckToks(r.said),M=[];r.issues.forEach(x=>M.push({i:x.i,n:x.n||1,c:x.soft?'soft':'real'}));arr(r.spi).forEach(i=>M.push({i,n:1,c:'sp'}));
+ let h='';for(let i=0;i<T.length;i++){const m=M.find(z=>z.i===i);if(m){const w=T.slice(i,i+m.n).map((t,j)=>(j?t.a:'')+t.w+(j<m.n-1?t.b:'')).join(' ');h+=`${esc(T[i].a)}<span class="ckm ${m.c}">${esc(w)}</span>${esc(T[i+m.n-1].b)} `;i+=m.n-1}else h+=esc(T[i].a+T[i].w+T[i].b)+' '}return h.trim()}
+/* the fix to the end: a fix can show the next mistake (since three years → for → I've lived) */
+function ckEnd(r){let s=r.fixed||r.said;for(let k=0;k<2;k++){const q=ckRun(s,null,{speech:r.speech});if(!q.fixed||q.fixed===s)break;s=q.fixed}return s}
 /* a short block for an answer inside a list (scenes, missions, debate, 60 seconds): nothing when the checker found nothing */
 function ckMini(text,o={}){const t=String(text||'').trim();if(!t)return '';const r=ckRun(t,null,o);if(!r.issues.length&&!r.spell.length)return '';return ckHTML(r,{note:false,mini:1})}
 /* the answer to a practice question that was not the expected one: what the checker sees in it, when it sees something */
@@ -22478,6 +22485,7 @@ function coachItems(ids){const keys=[],items=[];
  const add=(id,n,W)=>{const k0=keys.length;fill(keys,k0+n,W,{[id]:1});keys.slice(k0).forEach(k=>{const it=mk(k);if(!it)return;if(it.type==='trans')it.t=id;items.push(it)})};
  ids.forEach(id=>add(id,ids.length>2?4:5,CLW[Math.max(1,Math.min(3,flLv(id)))]));
  if(items.length<5)ids.forEach(id=>add(id,3,{speak:2,trans:2,tiles:2,gap:1,trap:1}));
+ {const fk=ids.map(id=>fxKeys(id,1)[0]).find(Boolean);const fi=fk&&mk(fk);if(fi)items.push(fi)}
  return spread(items)}
 function coachClimb(ids,title){const c=coachDay(),own=!ids;ids=(ids||arr(c.tg)).filter(id=>TM[id]);if(!ids.length){toast('אחרי השיעור הראשון יהיה למאמן מה לקדם.');return}
  /* the first target already said aloud: the fast train makes it flow */
@@ -22539,6 +22547,22 @@ const CKK={
  calque:['עברית בתחפושת','open the light, I have 34 years, It\'s depend','phr'],pass:['סביל ונולדתי','I born, The bug has fixed','pas'],if:['if + will, ואילו','If it will rain, I wish I have','if1'],
  perf:['הווה מושלם: since, for, yesterday','I live here since 2019, I\'ve seen him yesterday','dur'],conn:['מילות קישור','because of I, the app that I use it','conn'],
  open:['פתיחת משפט','Raining. Is a pool?','thr'],formal:['ניסוח רשמי','','frm'],caps:['אותיות גדולות','i, monday, english',''],spell:['כתיב','becuase, freind',''],misc:['עוד','','']};
+/* for the second try in the path: the rule, without the word that fixes it */
+const CKHINT={s3:'אחרי he, she, it (או אדם אחד, כמו my brother) הפועל בהווה מקבל s, וגם do הופך ל־does. אחרי I, you, we, they אין s.',
+ bev:'בהווה פשוט אין am / is / are לפני פועל רגיל. הם באים לפני תיאור (I am happy), או לפני פועל עם ing.',nobe:'לפני פועל עם ing, או לפני תיאור, חייבים am / is / are.',
+ state:'פעלים של מצב (know, want, need, like) לא מקבלים ing, גם כשמדברים על עכשיו.',past:'יש במשפט מילת זמן של עבר (yesterday, ago, last…), ולכן הפועל צריך להיות בעבר.',
+ dodid:'אחרי do, does ו־did הפועל חוזר לצורה הבסיסית שלו.',modal:'אחרי can, must, should, will ו־might בא הפועל בצורה הבסיסית, בלי to ובלי s.',
+ neg:'שלילה בונים עם don\'t / doesn\'t / didn\'t לפני הפועל, ובמשפט באנגלית יש מילת שלילה אחת בלבד.',q:'בשאלה, העוזר (do, does, did, is, can…) בא לפני מי שעושה.',
+ art:'a לפני צליל של עיצור, an לפני צליל של תנועה. לפני מקצוע ולפני תיאור של דבר אחד צריך a, ולפני שם של מדינה או אחרי my אין the.',
+ adj:'מילה שכבר אומרת ״יותר״ (bigger, better) לא מקבלת more. more ו־most באים רק לפני מילים ארוכות.',adv:'כשמתארים איך עושים משהו, מוסיפים ly, ו־good הופך ל־well.',
+ qty:'many לדברים שסופרים, much לדברים שלא סופרים, ואחרי a lot בא of.',prep:'מילות הזמן והמקום שונות מעברית: at לשעה, on ליום, in לחודש, go home בלי to, for למשך ו־since לנקודת התחלה.',
+ obj:'הפועל הזה בא באנגלית עם מילה קטנה אחרת מאשר בעברית, או בלי מילה בכלל. בדוק מה בא אחריו.',to:'אחרי want, need ו־decide בא to + פועל. אחרי enjoy, finish ו־mind בא פועל עם ing.',
+ agr:'הפועל מתאים למי שעושה: you were (ולא was), is ליחיד ו־are לרבים (people are).',if:'אחרי if ו־when שמדברים על העתיד לא באה will.',
+ perf:'משהו שהתחיל בעבר ועדיין נמשך: have + V3, עם for או since. משהו שנגמר בזמן מסוים בעבר (yesterday, last week): עבר פשוט.',pass:'כשמשהו נעשה למישהו או למשהו, צריך be + V3.',
+ calque:'זה תרגום מילה במילה מעברית. באנגלית אומרים את זה אחרת.',forms:'הצורה הזו לא קיימת באנגלית: לפועל או למילה הזו יש צורה מיוחדת.',
+ open:'משפט באנגלית צריך מי שעושה ופועל, גם כשבעברית אפשר בלי.',conn:'מילת הקישור לא מתאימה למה שבא אחריה.',makedo:'יש צירופים קבועים עם make ועם do, והם לא כמו בעברית.',
+ caps:'באנגלית I, ימים, חודשים, שפות ומדינות כותבים באות גדולה.'};
+const ckHint=x=>CKHINT[ckKind(x)]||'יש במילה המסומנת טעות שדוברי עברית עושים הרבה. נסה לשנות אותה.';
 /* the kind of one mistake: the rule's kind, made sharper by what changed */
 function ckKind(x){const f=String(x.from||'').toLowerCase(),t=String(x.to||'').toLowerCase(),c=x.c||'misc';
  if((/^(a|an|such a|such an) /.test(t)&&t.endsWith(f.replace(/^so /,'')))||/^(a|an|the)$/.test(f)&&(!t||/^(a|an|the)$/.test(t)))return 'art';
@@ -22680,6 +22704,41 @@ function ckAct(a,el){if(!CK)CK={stage:'in',txt:'',pro:false};const X=CK;
   wrapUp({h:'אימנת טעות!',sub:(CKK[D.k]||CKK.misc)[0],n:[[ok,'תיקונים נכונים'],[D.L.length,'משפטים']],tix:3+ok,x0:D.x0,mood:ok===D.L.length?'star':'joy',again:['עוד אימון','data-act="ckdrill" data-k="'+D.k+'"']});location.hash='#end';return}}
  render();if(/^(ckgo|cksample|ckall|cknew|ckdna|ckback|ckdrill|ckdnext)$/.test(a))window.scrollTo(0,0)}
 
+/* ---------- the checker inside the path ----------
+   1. A wrong answer that has a typical mistake gets one more try before the answer is shown: the learner's sentence with
+      the mistake marked and the reason, and "fix it and check again" (not in tests). Fixed on the second try = fixed alone.
+   2. "Fix the mistake" (fixit): a sentence of the tool with the typical Hebrew-speaker mistake of that structure, which the
+      learner fixes. In the lesson "להבחין" of every tool, in the warm-up (the learner's own mistakes that keep coming back)
+      and in the coach's round. Its key is stable (fixit:tool:example, or fixit:own:the sentence), so it can come back. */
+const TCK={ps:['s3','bev'],psn:['s3','neg'],be1:['agr','bev'],beq:['q','agr'],doq:['q','s3'],whq:['q'],hv:['s3'],thr:['agr'],pst:['past','dodid'],pstq:['dodid'],past:['perf','past'],
+ pc:['nobe','state'],pcs:['state'],psc:['agr'],whn:['agr'],gt:['nobe'],wil:['modal','if'],can:['modal'],canr:['modal'],must:['modal'],shd:['modal'],mby:['modal'],
+ vto:['to'],ving:['to'],wantto:['to'],letmake:['to'],cmp:['adj'],sup:['adj'],art:['art'],the:['art'],ever:['perf'],dur:['perf','prep'],just:['perf'],yet:['perf'],
+ if1:['if'],if2:['if'],tim:['prep'],plc:['prep'],obj:['obj'],usd:['to'],sos:['adj'],qty:['agr']};
+const CKTEST=/^(indep|check|gate|story)$/;
+function ckSelf(it,v,fn){if(!it||it._ck2||!S||CKTEST.test(S.mode))return false;const r=ckRun(v,TM[it.t]?it.t:null,{speech:!!MICUSED});if(!r.issues.some(x=>!x.soft))return false;
+ it._ck2=v;it._ck2r=r;it._ckfn=fn;ckLog(r);const fb=$('#fb');if(fb)fb.innerHTML=`<div class="ckself"><h3>רגע לפני התשובה: יש כאן טעות שדוברי עברית עושים</h3>${ckHTML(r,{note:false,mini:1,self:1})}<p><b>תקן במשפט שלך, ובדוק שוב.</b></p><button class="ghost small" data-act="ckgive">תראה לי את התשובה</button></div>`;
+ sfx('tap');const b=document.querySelector(`#view [data-act=${fn}]`);if(b)b.textContent='בדוק שוב';const f=$('#sp');if(f)try{f.focus()}catch(e){}return true}
+/* the second try was right: the kinds of the first mistake count as fixed */
+function ckSelfOk(it){if(!it||!it._ck2r)return;const D=ckdP();it._ck2r.issues.filter(x=>!x.soft).forEach(x=>{const e=D.k[ckKind(x)];if(e)e.fx=(e.fx||0)+1});save()}
+function fxMk(p,key){
+ if(p[1]==='own'){let bad='';try{bad=decodeURIComponent(p.slice(2).join(':'))}catch(e){return null}if(!bad)return null;const r=ckRun(bad),x=r.issues.find(y=>!y.soft);if(!x)return null;const k=ckKind(x),tl=(CKK[k]||[])[2];
+  return {type:'fixit',key,t:TM[tl]?tl:'other',src:{e:ckEnd(r),h:''},bad,good:ckEnd(r),why:x.why,kind:k,own:1,spot:xrSpot(bad,ckEnd(r))}}
+ const id=p[1],i=+p[2],e=TM[id]&&TM[id].examples[i];if(!e||typeof e.e!=='string'||e.x)return null;const s=e.e.replace(/[{}]/g,'').replace(/\s+/g,' ').trim();if(words(s).length>16)return null;
+ const ids=arr(TCK[id]).flatMap(k=>CKX[k]||[]);if(!ids.length)return null;const b=ckBreak(s,ids);if(!b)return null;const x=ckRun(b.bad).issues.find(y=>!y.soft);
+ return {type:'fixit',key,t:id,src:{e:s,h:e.h||''},bad:b.bad,good:s,why:b.why,kind:x?ckKind(x):'misc',spot:xrSpot(b.bad,s)}}
+/* the keys of a tool's sentences that can carry its typical mistake */
+function fxKeys(id,n,skip){if(!TCK[id])return [];const t=TM[id],o=[];for(const i of shuffle(t.examples.map((e,i)=>i))){if(o.length>=n)break;if(skip&&skip.has(i))continue;const k='fixit:'+id+':'+i;if(mk(k))o.push(k)}return o}
+/* for the warm-up: the learner's own sentences, of the kinds that came back in the last two weeks */
+function fxWarm(n=2){const D=ckdP(),now=dayNum(today()),o=[];ckTop().filter(k=>k!=='spell'&&D.k[k].d&&now-dayNum(D.k[k].d)<=14).forEach(k=>{arr(D.k[k].ex).forEach(e=>{if(o.length>=n||!e.s)return;const key='fixit:own:'+encodeURIComponent(e.s);if(!o.includes(key)&&!RECENT.includes(key)&&mk(key))o.push(key)})});return o.slice(0,n)}
+function fxHTML(it){const K=CKK[it.kind]||CKK.misc;it._done=false;
+ return `${it.src.h?`<div class="q">${esc(it.src.h)}</div>`:''}<p class="fxk"><span class="cht nowd">${it.own?'משפט שלך מהעבר · ':''}${esc(K[0])}</span></p><div class="ckbad ltr">${esc(it.bad)}</div><div id="fxh" class="small"></div>
+ <div class="row" style="align-items:flex-start;flex-wrap:nowrap;margin-top:10px"><textarea id="fxA" rows="2" dir="ltr" autocomplete="off" spellcheck="false" aria-label="המשפט המתוקן" data-g="${esc(it.good)}">${esc(it.bad)}</textarea>${micBtn('fxA')}</div>
+ <div id="err" class="small" style="color:var(--red)"></div><div id="fb"></div>${acts('<button class="btn wide" data-act="fxcheck">בדוק</button>'+(it.spot&&it.spot.length?'<button class="ghost wide" data-act="fxhint">איפה הטעות?</button>':''))}`}
+function fxCheck(){const it=S&&S.items[S.i];if(!it||it._done)return;const f=$('#fxA'),v=(f&&f.value||'').trim();if(!v){$('#err').textContent='כתוב את המשפט המתוקן.';return}$('#err').textContent='';
+ const ok=ckOk(v,it);it._done=true;f.disabled=true;if(MICUSED)markSpoken(it);finish(it,ok);if(ok){const e=ckdP().k[it.kind];if(e){e.fx=(e.fx||0)+1;save()}}
+ putSheet(sheet(ok,{t:ok?'תיקנת!':XRN(v)===XRN(it.bad)?'המשפט נשאר עם הטעות. ככה זה נכון:':'כמעט. ככה זה נכון:',en:it.good,pre:ok||XRN(v)===XRN(it.bad)?'':`<p class="mut small" style="margin:0 0 6px">כתבת: <bdi dir="ltr">${esc(v)}</bdi></p>`,full:`<p>${fmt(it.why)}</p>${bdHTML(it.good)}`}),it.good)}
+function fxHint(){const it=S&&S.items[S.i];if(!it)return;const W=it.bad.split(/\s+/),h=$('#fxh');if(h)h.innerHTML=`הטעות ${it.spot.length>1?'באזור':'במילה'}: <bdi dir="ltr"><b>${esc(it.spot.map(i=>W[i]).filter(Boolean).join(' '))}</b></bdi>`}
+
 /* ---- lesson.js ---- */
 /* ---------- lessons, memory and the path ----------
    A lesson is 10 to 15 small screens (about 3 minutes) on one tool: an idea, and right after it something to do with it.
@@ -22777,7 +22836,7 @@ function lessonKeys(id,n){const t=TM[id],u=UM[TU[id]],E=easyEx(id),WG=wagEx(id).
  const or=(...k)=>k.find(x=>x&&mk(x))||null;
  const out=n===0?['tip:'+id+':0',or(gp(A0[0]),ch[0]),ex('hear',A2[0],':1'),'tip:'+id+':1',or(gp(A0[1]),ch[1]),'match:'+id+':0',me[0],or(ex('best',A0[2]),tr[0]),ex('tiles',A1[0]),ch[0],or(ex('rep',A0[0]),ex('rep',A2[0]))]
   :n===1?['tip:'+id+':2',or(gp(B0[0]),ch[1]),ex('tiles',B1[0]),ex('say',B1[0],':1'),tr[0],ex('wag',B2[0]),or(ex('hear',A0[1],':2'),ex('hear',A1[0],':1')),ch[1],ex('tiles',B1[1]),or(ex('best',B0[1]),me[1]),ex('htiles',A1[0]),ex('say',B1[1],':1'),ex('tiles',B1[2])]
-  :n===2?['tip:'+id+':3',pqKey(id,0),pk[0]||me[2],tr[1],or(gp(C0[0]),ch[3]),pqKey(id,1),pk[1]||ch[3],ex('say',B1[2],':2'),tr[2],ex('wag',C1[0]),ex('say',C1[0],':2'),ch[3],tr[3]||me[2]]
+  :n===2?(()=>{/* two of the traps become "fix the mistake": the typical mistake of this structure, in its own sentences */const fx=fxKeys(id,2);return ['tip:'+id+':3',pqKey(id,0),pk[0]||me[2],tr[1],or(gp(C0[0]),ch[3]),pqKey(id,1),pk[1]||ch[3],ex('say',B1[2],':2'),fx[0]||tr[2],ex('wag',C1[0]),ex('say',C1[0],':2'),ch[3],fx[1]||tr[3]||me[2]]})()
   :n===3?[ex('rep',B1[1]),ex('say',A1[0],':2'),ex('say',B1[0],':2'),cn[0],ex('say',D0[0],':2'),ex('say',D0[1],':2'),or(ex('htiles',B1[2]),ex('tiles',B1[2])),pk[2]||or(ex('best',B0[0]),me[1]),ex('say',D1[0],':3'),ex('say',D1[1],':3'),'me:'+id]
   :(()=>{/* the test: sentences the lessons did not use come first, in a new order every time */
    const met=new Set([0,1,2,3].flatMap(k=>lessonKeys(id,k)).filter(k=>/^(choose|trap|meaning|pick):/.test(k)));const no=l=>pick(l.filter(k=>k&&!met.has(k)),99);
@@ -22816,6 +22875,8 @@ function warmItems(){const out=[],used=new Set(),tail=[];const add=(k,m)=>{if(!k
  memDue().slice(0,2).forEach(id=>{add(one(far(id)?['trap','choose']:['gap','choose','meaning'],id),id);add(one(far(id)?['tiles']:['best','tiles'],id),id);add(sayOf(id),id)});
  pick(nearDue().filter(k=>!/^v[hesm]:/.test(k)),4).forEach(k=>add(k));
  vocDue().slice(0,5).forEach(w=>add(wordQ(w)));
+ /* the learner's own mistakes that keep coming back: fix them */
+ fxWarm(2).forEach(k=>add(k));
  const L=nearTools();let g=0;while(out.length<8&&L.length&&g++<40){const id=L[Math.floor(Math.random()*L.length)];add(one([['gap','meaning'],['best','choose'],['tiles','wag'],['pick','chunk']][g%4],id))}
  /* and at the end, whole sentences aloud: from what was said least */
  const sd=id=>(P.tools[id]||{}).say||0;nearTools().filter(id=>!memDue().slice(0,2).includes(id)).sort((a,b)=>sd(a)-sd(b)+Math.random()*6-3).slice(0,3).forEach(id=>tail.push(sayOf(id)));
@@ -22902,11 +22963,12 @@ function meHTML(it){const t=it.src,m=P.me[t.id]||'';return `<p style="font-size:
 /* the learner's own sentence: the first tap checks it on the phone (check.js), the next one saves.
    With a fix, the main button puts the fixed sentence in the box (and checks it again); saving as written stays one tap away */
 function meActs(st){const A=document.querySelector('#view .acts');if(!A)return;const B=(act,cls,txt,id)=>`<button class="${cls} wide" data-act="${act}"${id?` id="${id}"`:''}>${txt}</button>`;
- A.innerHTML=st==='fix'?B('mefix','btn','להשתמש במשפט המתוקן')+B('mesave','ghost','לשמור כמו שכתבתי','meGo'):st==='ok'?B('mesave','btn','לשמור ולהמשיך','meGo')+B('next','ghost','לדלג'):st==='asis'?B('mesave','btn','לשמור כמו שכתבתי','meGo')+B('next','ghost','לדלג'):B('mesave','btn','לבדוק שוב','meGo')+B('next','ghost','לדלג')}
+ A.innerHTML=st==='fix'?B('mefocus','btn','לתקן בעצמי')+B('mefix','btn2','להשתמש בתיקון של הבודק')+B('mesave','ghost','לשמור כמו שכתבתי','meGo'):st==='ok'?B('mesave','btn','לשמור ולהמשיך','meGo')+B('next','ghost','לדלג'):st==='asis'?B('mesave','btn','לשמור כמו שכתבתי','meGo')+B('next','ghost','לדלג'):B('mesave','btn','לבדוק שוב','meGo')+B('next','ghost','לדלג')}
 function meCheck(){const f=$('#meT'),v=(f&&f.value||'').trim(),it=S.items[S.i];if(!v){toast('כתוב או הכתב משפט אחד, או לחץ ״לדלג״.');return}
  if(it._ck===v){P.me[it.t]=v;addSpoken();next();return}
- it._ck=v;const r=ckRun(v,it.t),bad=r.issues.some(x=>!x.soft)||r.spell.length>0;it._fix=bad&&r.fixed&&r.fixed!==v?r.fixed:null;
- const box=$('#mefb');if(box)box.innerHTML=ckHTML(r,{tag:(TM[it.t]||{}).tag});meActs(it._fix?'fix':bad?'asis':'ok');sfx(bad?'tap':'clack');
+ it._ck=v;const r=ckRun(v,it.t,{speech:!!MICUSED}),bad=r.issues.some(x=>!x.soft)||r.spell.length>0,fx=bad&&r.fixed?ckEnd(r):null;it._fix=fx&&fx!==v?fx:null;
+ /* the mistakes marked, with the rule and not the answer: the learner fixes first, and the checker's fix is one tap away */
+ const box=$('#mefb');if(box)box.innerHTML=ckHTML(r,{tag:(TM[it.t]||{}).tag,self:!!it._fix});meActs(it._fix?'fix':bad?'asis':'ok');sfx(bad?'tap':'clack');
  if(f&&!f._ckw){f._ckw=1;f.addEventListener('input',()=>{if(it._ck!==(f.value||'').trim()&&it._ck!==null){it._ck=null;it._fix=null;meActs('again')}})}}
 function meFix(){const f=$('#meT'),it=S.items[S.i];if(f&&it._fix){f.value=it._fix;meCheck()}}
 /* the guided builder: one wagon at a time; a wrong one says why, and stays out */
@@ -22933,7 +22995,7 @@ function sayMic(btn){const it=S.items[S.i];earStart(btn,h=>{if(!S||S.items[S.i]!
  if(r>=.85){it._done=true;addSpoken();finish(it,true);putSheet(sheet(true,{t:r===1?'מושלם. שמעתי כל מילה!':'נכון!',en:it.src.e,full:(it.src.n?`<p class="note">${fmt(it.src.n)}</p>`:'')+bdHTML(it.src.e)}),it.src.e);if(it.type==='flow')S._auto=setTimeout(next,1500)}else sayReveal(h[0])})}
 const selfBar=(a,b)=>`<div class="nextbar selfb"><p class="selfq"><b>יצא לך אותו דבר?</b></p><div class="grid2"><button class="btn" data-act="${a}" data-v="1">כן</button><button class="btn2" data-act="${a}" data-v="0">${b}</button></div></div>`;
 function sayReveal(heard){const it=S.items[S.i];if(!it||it._done)return;const s=it.src;if(it.type==='flow'&&it._ms===undefined)it._ms=Date.now()-it._t0;earStop();addSpoken();
- putSheet(sheet(null,{t:'ככה אומרים את זה:',en:s.e,pre:heard?`<p class="mut small" style="margin:0 0 6px">שמעתי: <bdi dir="ltr">${esc(heard)}</bdi></p>`:'',full:`${arr(s.a).length?`<p class="mut small">גם נכון: <bdi dir="ltr">${arr(s.a).map(esc).join(' / ')}</bdi></p>`:''}${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e)}`,btn:selfBar('sayself','לא בדיוק')}),s.e)}
+ putSheet(sheet(null,{t:'ככה אומרים את זה:',en:s.e,pre:heard?`<p class="mut small" style="margin:0 0 6px">שמעתי: <bdi dir="ltr">${esc(heard)}</bdi></p>${ckMini(heard,{speech:true})}`:'',full:`${arr(s.a).length?`<p class="mut small">גם נכון: <bdi dir="ltr">${arr(s.a).map(esc).join(' / ')}</bdi></p>`:''}${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e)}`,btn:selfBar('sayself','לא בדיוק')}),s.e)}
 function saySelf(v){const it=S.items[S.i];if(!it||it._done)return;it._done=true;finish(it,v);if(v)next();else{const s=it.src;putSheet(sheet(false,{t:S.items.slice(S.i+1).some(x=>x.key===it.key)?'בסדר. זה יחזור עוד מעט.':'בסדר. זה יחזור אליך מחר.',en:s.e,short:'הקשב, ואמור את המשפט פעם אחת נכון.',full:`<h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}${bdHTML(s.e)}`}),s.e)}}
 const keepSeen=q=>{const e=$(q);if(e&&e.scrollIntoView)e.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'})};
 /* the chain */
@@ -23574,6 +23636,10 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'again':if(S&&S.mode==='coach')coachClimb(S.coach?null:S.ids,S.title);else if(S)startSession(S.mode,S.tool,S.title);break;
  case 'coach':modalOff();coachAct(a,el);break;
  case 'coachopen':case 'flab':case 'flclimb':coachAct(a,el);break;
+ case 'fxcheck':fxCheck();break;
+ case 'mefocus':{const f=$('#meT');if(f){f.focus();const n=f.value.length;try{f.setSelectionRange(n,n)}catch(e){}}break}
+ case 'fxhint':fxHint();break;
+ case 'ckgive':{const it=S&&S.items[S.i];if(it&&it._ckfn){it._give=1;if(it._ckfn==='scheck')scheck();else trcheck()}break}
  case 'ckgo':case 'cksample':case 'ckpick':case 'ckfix':case 'cktone':case 'ckall':case 'ckedit':case 'cknew':case 'ckpro':case 'ckdna':case 'ckback':case 'ckdrill':case 'ckdhint':case 'ckdcheck':case 'ckdnext':ckAct(a,el);break;
  case 'next':next();break;
  case 'lesson':startGuided('lesson',el.dataset.tool,+el.dataset.n);break;

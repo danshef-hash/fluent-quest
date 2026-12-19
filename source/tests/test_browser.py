@@ -108,6 +108,14 @@ def special(pg, step=0):
         return True
     if pg.locator("[data-act=srev]").count():
         pg.click("[data-act=srev]")
+    elif pg.locator("#fxA").count():
+        # fix the mistake: the right sentence, or the wrong one left as it was
+        v = pg.get_attribute("#fxA", "data-g") if step % 3 != 2 else pg.input_value("#fxA")
+        pg.fill("#fxA", v)
+        pg.click("[data-act=fxcheck]")
+        pg.wait_for_timeout(40)
+        assert pg.locator("#fb .fb").count() == 1, pg.inner_text("#view")[:160]
+        return False
     elif pg.locator("#meT").count():
         # the checker on the phone: a typical mistake, the fix it offers, and saving the fixed sentence
         pg.fill("#meT", "I am work near my home.")
@@ -622,6 +630,22 @@ def main():
         pg.wait_for_timeout(150)
         check(pg.locator(".ach.got").count() >= 3, "progress: achievements not shown")
 
+        # the checker inside a round: a wrong answer with a typical mistake gets one more try, before the answer is shown
+        pg.evaluate("location.hash='#practice'")
+        pg.wait_for_timeout(150)
+        pg.click("[data-act=ptab][data-k=build]")
+        pg.locator("[data-act=start][data-mode=trans]").first.click()
+        pg.wait_for_timeout(200)
+        pg.fill("#sp", "She work in a bank every day.")
+        pg.click("[data-act=trcheck]")
+        pg.wait_for_timeout(150)
+        check(pg.locator(".ckself .ckm.real").count() >= 1 and pg.inner_text("[data-act=trcheck]") == "בדוק שוב" and pg.locator("#sp:disabled").count() == 0, "no second try with the mistake marked")
+        check("works" not in pg.inner_text(".ckself"), "the second try gives the answer away")
+        pg.click("[data-act=ckgive]")
+        pg.wait_for_timeout(150)
+        check(pg.locator(".ckself").count() == 0 and pg.locator("#fb .fb.no").count() == 1, "'show me the answer' did not show it")
+        pg.click("[data-act=quit]")
+        pg.wait_for_timeout(150)
         # phase 5 lab: game modes, compass, sounds, listening, 60 seconds, recording, debate, ladder
         for m in ["trans", "timeline", "chunks", "real", "dict"]:
             check(run_session(pg, m, shelf="ear" if m in ("real", "dict") else "build"), f"lab mode {m} did not reach the summary")

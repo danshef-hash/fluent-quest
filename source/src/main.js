@@ -34,6 +34,10 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'again':if(S&&S.mode==='coach')coachClimb(S.coach?null:S.ids,S.title);else if(S)startSession(S.mode,S.tool,S.title);break;
  case 'coach':modalOff();coachAct(a,el);break;
  case 'coachopen':case 'flab':case 'flclimb':coachAct(a,el);break;
+ case 'fxcheck':fxCheck();break;
+ case 'mefocus':{const f=$('#meT');if(f){f.focus();const n=f.value.length;try{f.setSelectionRange(n,n)}catch(e){}}break}
+ case 'fxhint':fxHint();break;
+ case 'ckgive':{const it=S&&S.items[S.i];if(it&&it._ckfn){it._give=1;if(it._ckfn==='scheck')scheck();else trcheck()}break}
  case 'ckgo':case 'cksample':case 'ckpick':case 'ckfix':case 'cktone':case 'ckall':case 'ckedit':case 'cknew':case 'ckpro':case 'ckdna':case 'ckback':case 'ckdrill':case 'ckdhint':case 'ckdcheck':case 'ckdnext':ckAct(a,el);break;
  case 'next':next();break;
  case 'lesson':startGuided('lesson',el.dataset.tool,+el.dataset.n);break;

@@ -6,6 +6,7 @@ function mk(key){const p=String(key).split(':'),ty=p[0];
  const a=p[1],b=p[2];
  if((ty==='tiles'||ty==='speak'||ty==='shadow')&&TM[a]&&TM[a].examples[+b])return {type:ty,key,t:a,src:TM[a].examples[+b]};
  if(ty==='v3'&&V3.verbs[+a])return {type:ty,key,t:'v3',src:V3.verbs[+a]};
+ if(ty==='fixit')return fxMk(p,key);
  if(ty==='mine'){const m=MINE.find(x=>x.id===a);if(m&&m.en)return {type:'speak',key,t:TM[m.tool]?m.tool:'other',src:{e:m.en,h:m.he,a:arr(m.alts),c:''}}}
  const z=mkS(p,key);return z!==undefined?z:mkX(key)}
 /* tool: null (every unit), one tool id, or a Set of tool ids. */
@@ -59,7 +60,7 @@ function startSession(mode,tool,title){const items=build(mode,tool);if(!items.le
  if(location.hash==='#session')renderSession();else location.hash='#session'}
 function clearTimer(){if(S&&S._auto){clearTimeout(S._auto);S._auto=null}}
 /* what to do on this screen, in a few words */
-const ASK={meaning:'מה זה אומר?',choose:'מה חסר?',gap:'מה חסר?',trap:'איך אומרים את זה נכון?',best:'איך אומרים את זה?',v3:'איזו צורה באה אחרי have?',tiles:'בנה את המשפט',htiles:'בנה את מה שאתה שומע',speak:'אמור את זה באנגלית',shadow:'הקשב וחזור בקול',rep:'הקשב וחזור בקול',time:'מתי זה קורה?',chunk:'איך אומרים את זה?',dict:'כתוב את מה שאתה שומע',trans:'שנה את המשפט',real:'מה הוא באמת התכוון?',word:'מה זה אומר?',idea:'הרעיון',see:'הקשב וחזור בקול',card:'הסבר קצר',pair:'מה ההבדל?',bridge:'מעברית לאנגלית',me:'משפט עליך',wag:'בנה את המשפט, חלק אחרי חלק',say:'אמור את זה באנגלית',chain:'שנה את המשפט, בקול',pick:'מה המשפט הזה אומר?',tip:'',hear:'מה שמעת?',match:'חבר זוגות',pq:'איזה משפט מתאים?',vf:'מילה חדשה',vh:'מה זה אומר?',ve:'איך אומרים את זה?',vs:'איזו מילה חסרה?',vm:'חבר זוגות'};
+const ASK={fixit:'תקן את הטעות',meaning:'מה זה אומר?',choose:'מה חסר?',gap:'מה חסר?',trap:'איך אומרים את זה נכון?',best:'איך אומרים את זה?',v3:'איזו צורה באה אחרי have?',tiles:'בנה את המשפט',htiles:'בנה את מה שאתה שומע',speak:'אמור את זה באנגלית',shadow:'הקשב וחזור בקול',rep:'הקשב וחזור בקול',time:'מתי זה קורה?',chunk:'איך אומרים את זה?',dict:'כתוב את מה שאתה שומע',trans:'שנה את המשפט',real:'מה הוא באמת התכוון?',word:'מה זה אומר?',idea:'הרעיון',see:'הקשב וחזור בקול',card:'הסבר קצר',pair:'מה ההבדל?',bridge:'מעברית לאנגלית',me:'משפט עליך',wag:'בנה את המשפט, חלק אחרי חלק',say:'אמור את זה באנגלית',chain:'שנה את המשפט, בקול',pick:'מה המשפט הזה אומר?',tip:'',hear:'מה שמעת?',match:'חבר זוגות',pq:'איזה משפט מתאים?',vf:'מילה חדשה',vh:'מה זה אומר?',ve:'איך אומרים את זה?',vs:'איזו מילה חסרה?',vm:'חבר זוגות'};
 const MCQT=new Set(['meaning','choose','trap','v3','time','chunk','real','word','pick','gap','best','hear','pq','vh','ve','vs']);
 function renderSession(){clearTimer();earStop();document.querySelectorAll('.wpop,.cbo').forEach(x=>x.remove());if(!S){location.hash='#practice';return}
  if(S.i>=S.items.length){summary();return}
@@ -93,7 +94,7 @@ function answerMCQ(btn){const it=S.items[S.i];if(it._done)return;clearTimer();co
  it._done=true;it._pick=v;document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok');else if(b===btn)b.classList.add('no')});
  finish(it,ok&&!it._try);putSheet(fbHTML(it,ok),fbEn(it))}
 const nextBtn='<div class="nextbar"><button class="btn wide" data-act="next">המשך</button></div>';
-const STEPH={idea:it=>ideaHTML(it),see:it=>seeHTML(it),card:it=>cardHTML(it),pair:it=>pairHTML2(it),bridge:it=>bridgeHTML(it),me:it=>meHTML(it),wag:it=>wagHTML(it),say:it=>sayHTML(it),chain:it=>chainHTML(it),tip:it=>tipHTML(it),vf:it=>vfHTML(it),match:it=>matchHTML(it),vm:it=>matchHTML(it),rep:it=>repHTML(it)};
+const STEPH={fixit:it=>fxHTML(it),idea:it=>ideaHTML(it),see:it=>seeHTML(it),card:it=>cardHTML(it),pair:it=>pairHTML2(it),bridge:it=>bridgeHTML(it),me:it=>meHTML(it),wag:it=>wagHTML(it),say:it=>sayHTML(it),chain:it=>chainHTML(it),tip:it=>tipHTML(it),vf:it=>vfHTML(it),match:it=>matchHTML(it),vm:it=>matchHTML(it),rep:it=>repHTML(it)};
 /* the English sentence that the answer is about */
 function fbEn(it){const s=it.src;if(it.type==='choose')return s.o[0]==='(בלי מילה)'?s.s.replace(/___ ?/,''):s.s.replace('___',s.o[0]);if(it.type==='trap')return s.o[0];if(it.type==='vh'||it.type==='ve')return s.w;if(it.type==='vs')return it.ex.e;if(it.type==='v3')return s.b+', '+s.p.replace(' / ',', ')+', '+s.pp;if(it.type==='real'||it.type==='time'||it.type==='word'||it.type==='chunk')return String(s.e).replace(/…/g,'');return s.e||''}
 /* why the right answer is right: what the breakdown of the sentence says about the word that was asked */
@@ -134,10 +135,10 @@ function speakHTML(it){const s=it.src,ind=S.mode==='indep'||S.mode==='check'||S.
  <div id="err" class="small" style="color:var(--red)"></div>${ind?'':'<div class="row"><button class="ghost small" data-act="hint2">רמז</button></div><div id="hint" class="small" style="margin:6px 0"></div>'}<div id="fb"></div>${acts('<button class="btn wide" data-act="scheck">בדוק</button>'+(ind?'':'<button class="ghost wide" data-act="sprev">אמרתי בקול. הראה לי</button>'))}`}
 function markSpoken(it){if(it&&!it._said){it._said=true;addSpoken()}}
 async function scheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp');const val=(f.value||'').trim();if(!val){$('#err').textContent='כתוב או הכתב משפט קודם.';return}$('#err').textContent='';
- if(MICUSED)markSpoken(it);const std=it._acc.some(a=>same(a,val)),ok=std||sayRight(it,val);it._done=true;f.disabled=true;finish(it,ok);
+ if(MICUSED)markSpoken(it);const std=it._acc.some(a=>same(a,val)),ok=std||sayRight(it,val);if(!ok&&!it._give&&ckSelf(it,val,'scheck'))return;if(ok&&it._ck2)ckSelfOk(it);it._done=true;f.disabled=true;finish(it,ok);
  const s=it.src,canSelf=S.mode!=='indep';
  const full=`${arr(s.a).length?`<p class="mut small">גם נכון: <bdi dir="ltr">${arr(s.a).map(esc).join(' / ')}</bdi></p>`:''}${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e)}${ok?'':`<h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}`}`;
- putSheet(sheet(ok,{t:ok?null:'כמעט. ככה אומרים את זה:',en:s.e,pre:std?'':ok?alsoLine(val):mineLine(val),full:(ok?'':diffHTML(val,it._acc))+full,post:ok?'':`<div id="aibox"><p class="mut small needai">המאמן כותב לך הסבר אישי על המשפט שלך…</p></div>${hasAI()?'':ckOwn(val)}${canSelf?'<button class="ghost small noai" data-act="selfok" style="margin-top:8px">גם המשפט שלי נכון</button>':''}`}),s.e);
+ putSheet(sheet(ok,{t:ok?(it._ck2?'תיקנת בעצמך!':null):'כמעט. ככה אומרים את זה:',en:s.e,pre:std?'':ok?alsoLine(val):mineLine(val),full:(ok?'':diffHTML(val,it._acc))+full,post:ok?'':`<div id="aibox"><p class="mut small needai">המאמן כותב לך הסבר אישי על המשפט שלך…</p></div>${hasAI()?'':ckOwn(val)}${canSelf?'<button class="ghost small noai" data-act="selfok" style="margin-top:8px">גם המשפט שלי נכון</button>':''}`}),s.e);
  if(!ok&&hasAI()){try{const r=await aiJSON(checkPrompt(s.h,it._acc,val,unitOf(it.t)||curUnit()));if(S&&S.items[S.i]===it){const box=$('#aibox');if(box)box.innerHTML=aiCheckHTML(r);padSheet();if(r.correct===true&&!it._flipped)flip(it)}}catch(e){const box=$('#aibox');if(box)box.innerHTML=`<p class="mut small">${esc(aiErr(e))}</p>`}}}
 function flip(it){it._flipped=true;P.correct++;addXP(XP.answer);if(P.daily){P.daily.correct++;P.daily.types.speak=(P.daily.types.speak||0)+1;questCheck()}if(P.recent.length)P.recent[P.recent.length-1]=1;const tt=P.tools[it.t];if(tt)tt.say++;if(P.err[it.t])P.err[it.t]--;if(P.err['type_'+it.type])P.err['type_'+it.type]--;if(it._prev)P.deck[it.key]=it._prev;else delete P.deck[it.key];S.ok++;S.log[S.log.length-1]=1;const wi=S.wrong.lastIndexOf(it.key);if(wi>=0)S.wrong.splice(wi,1);save();const h=$('#fb h3');if(h)h.innerHTML='<span class="fi">'+ICOK+'</span>המשפט שלך נכון!';const fbx=$('#fb .fb');if(fbx){fbx.classList.remove('no');fbx.classList.add('ok')}}
 function shadowHTML(it){return repHTML(it)}
