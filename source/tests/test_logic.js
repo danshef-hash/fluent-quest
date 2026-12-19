@@ -25,7 +25,7 @@ function sandbox(stored, tts) {
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
     "SET,gramOn,KEYD,bkDue,curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
-    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,chatJudge,chatEcho,chatPast,chatName,chatReact,chatAcc,chatQs,chatFirst,chatLead,CHWHY,getCH:()=>CH,chatBegin,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
+    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,XRSAMPLES,GPSNAME,xrSplit,xrKinds,xrBreak,xrSpot,xrDrill,xrRead,xrPieces,XRRULES,xrWords,chatJudge,chatEcho,chatPast,chatName,chatReact,chatAcc,chatQs,chatFirst,chatLead,CHWHY,getCH:()=>CH,chatBegin,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
 }
@@ -1193,6 +1193,38 @@ test("Sam remembers a plan and asks about it in the past, and a name", () => {
   S.t.chatBegin("food"); const ch = S.t.getCH(); assert.ok(ch.q[0].cb && /Last time you told me: "I'm going to watch a movie with my wife\."/.test(ch.q[0].e), ch.q[0].e);
   assert.strictEqual(ch.q[0].m, "It was great! I watched a movie with my wife."); assert.ok(/^Hi Dan!/.test(ch.log[0].say)); assert.strictEqual(p.chat.plan, null);
   assert.ok(!ch.q.some(q => q.nm));
+});
+
+test("the X-ray splits a text into sentences and names the structures of each part", () => {
+  assert.strictEqual(JSON.stringify(t.xrSplit("Hi Dan,\nDr. Smith said it works. Where do you live? שלום לכולם\n- We have been testing it since Monday.\nThanks")), JSON.stringify(["Dr. Smith said it works.", "Where do you live?", "We have been testing it since Monday."]));
+  const K = s => JSON.stringify(t.xrKinds(s));
+  assert.strictEqual(K("We've been testing the new version since Monday, and most of the bugs have already been fixed."), '["ppc","pp"]');
+  assert.strictEqual(K("When we arrived, the movie had already started."), '["ppf","past"]');
+  assert.strictEqual(K("The client asked us to add one more feature before the launch."), '["want"]');
+  assert.strictEqual(K("If we finish it by Thursday, we'll be able to release on Sunday."), '["if1"]');
+  assert.strictEqual(K("Thanks a lot,"), "[]");
+  assert.ok(!/and<\/span>/.test(t.xrWords("We have worked here since Monday, and it is fine.")));
+});
+
+test("every mistake of the X-ray is one the checker fixes back to the sentence of the text, and the practice of each sample is complete", () => {
+  const N = s => s.toLowerCase().replace(/[.!?]+$/, "");
+  for (const x of t.XRSAMPLES) {
+    const R = t.xrRead(x.e); assert.ok(R.S.length >= 6, x.t);
+    for (const y of R.S) { assert.strictEqual(t.ckRun(y.s).issues.filter(i => !i.soft).length, 0, y.s); }
+    const D = t.xrDrill(R.S), ty = new Set(D.map(d => d.t)); assert.ok(D.length >= 5 && ty.size === 3, x.t + ": " + D.map(d => d.t));
+    for (const d of D) {
+      if (d.t === "fix") { const r = t.ckRun(d.bad); assert.ok(r.issues.some(i => !i.soft) && r.fixed, d.bad); assert.ok(d.spot.length > 0 && d.why, d.bad); }
+      if (d.t === "kind") { assert.strictEqual(new Set(d.opts).size, 3); assert.ok(d.opts.includes(d.k)); d.opts.forEach(k => assert.ok(t.GPSNAME[k], k)); }
+      if (d.t === "ord") { assert.strictEqual(d.Q.join(" "), d.s.replace(/[.!?]+$/, "")); assert.ok(d.sh.some((v, i) => v !== i)); }
+    }
+  }
+  /* over the course: the mistake is always found, and there is always a place to tap */
+  const ok = []; for (const u of t.UNITS) for (const tl of u.tools) (tl.examples || []).slice(0, 4).forEach(e => { if (e && typeof e.e === "string") ok.push(e.e); });
+  let n = 0;
+  for (const s of ok.slice(0, 1500)) for (const b of t.xrBreak(s)) { n++; assert.ok(t.xrSpot(b.bad, s).length > 0, b.bad); assert.notStrictEqual(N(b.bad), N(s)); }
+  assert.ok(n > 100, "only " + n + " mistakes");
+  /* a sentence that already has a mistake gets no other one */
+  assert.strictEqual(t.xrBreak("She work from home.").length, 0);
 });
 
 console.log(`${passed} passed, ${failed} failed`);

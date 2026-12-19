@@ -9,13 +9,13 @@ and comes back after localStorage is wiped; the app opens and works offline; the
 Claude loads; and the AI coach (with a fake Claude API) shows its explanations, runs the interview, builds "my sentence",
 and drops a key the API refuses. Set CHROME=/path/to/chrome to use a local browser instead of Playwright's.
 """
-import functools, http.server, json, os, socketserver, sys, threading, time
+import functools, http.server, json, os, socketserver, sys, threading, time, urllib.parse
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "dist"))
 FIX = os.path.join(HERE, "fixtures")
-VIEWS = ["home", "map", "unit", "place", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "chat", "progress", "glossary", "scene", "mission",
+VIEWS = ["home", "map", "unit", "place", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "chat", "xray", "progress", "glossary", "scene", "mission",
          "unit-u1a", "unit-u1b", "unit-u1c", "unit-u3", "tool-be1", "tool-beq", "tool-ps", "tool-psn", "tool-doq", "tool-whq",
          "scene-u1a", "scene-u1b", "scene-u1c", "scene-u3", "mission-w1", "mission-u3",
          "lab", "compass", "sounds", "sound-th", "sound-ed", "listen", "listen-0", "words", "sixty", "record", "debate", "ladder", "story"]
@@ -505,6 +505,45 @@ def main():
         pg.wait_for_timeout(200)
         check(pg.evaluate("JSON.parse(localStorage.getItem('fq:mine')).length") == n0 + 1, "the fixed answer was not saved")
         check(pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).chat.done.day") == 1, "the conversation was not counted")
+
+        # the grammar X-ray: a text, its structures, the reason of a sentence, and a practice made of it
+        pg.evaluate("location.hash='#xray'")
+        pg.wait_for_timeout(200)
+        pg.click("[data-act=xrsample][data-i='2']")
+        pg.wait_for_timeout(200)
+        check(pg.locator(".xrsn").count() >= 6 and pg.locator(".xrfp .xrc").count() >= 4, "the X-ray did not read the text")
+        check("past perfect" in pg.inner_text(".xrfp") and "should have" in pg.inner_text(".xrfp"), "the X-ray missed structures: " + pg.inner_text(".xrfp"))
+        pg.click("[data-act=xropen][data-i='1']")
+        pg.wait_for_timeout(150)
+        check(pg.locator(".xrsn.on .track").count() == 1 and pg.locator(".xrsn.on .bd li").count() >= 2, "a sentence of the X-ray has no train or reasons")
+        pg.click(".xrfp [data-act=xrf] >> nth=0")
+        pg.wait_for_timeout(100)
+        check(pg.evaluate("[...document.querySelectorAll('.xrsn')].filter(x=>!x.hidden).length") < pg.locator(".xrsn").count(), "the structure filter showed every sentence")
+        pg.click("[data-act=xrdrill]")
+        pg.wait_for_timeout(150)
+        kinds = set()
+        for _ in range(12):
+            if pg.locator("[data-act=xrans]").count():
+                kinds.add("kind"); pg.click("[data-act=xrans] >> nth=0")
+            elif pg.locator("[data-act=xrput]").count() or pg.locator("[data-act=xrun]").count():
+                kinds.add("ord")
+                while pg.locator("[data-act=xrput]").count() and not pg.locator("[data-act=xrnext]").count():
+                    pg.click("[data-act=xrput] >> nth=0"); pg.wait_for_timeout(40)
+            elif pg.locator("[data-act=xrtap]").count():
+                kinds.add("fix"); pg.click("[data-act=xrtap] >> nth=0")
+            pg.wait_for_timeout(80)
+            check(pg.locator(".fb").count() == 1, "an X-ray exercise gave no answer")
+            pg.click("[data-act=xrnext]")
+            pg.wait_for_timeout(120)
+            if pg.locator("[data-act=xrnext]").count() == 0 and pg.locator("[data-act=xrans],[data-act=xrtap],[data-act=xrput]").count() == 0:
+                break
+        check(kinds == {"kind", "fix", "ord"} and "תרגלת את הטקסט" in pg.inner_text("main"), "the practice of a text: " + str(kinds))
+        # a text shared from another app opens in the X-ray
+        sp = pg.context.new_page()
+        sp.goto(url.split("#")[0].split("?")[0] + "?title=Hi&text=" + urllib.parse.quote("We have finished the tests, and the release is ready. If you agree, we will publish it tomorrow."))
+        sp.wait_for_timeout(700)
+        check(sp.evaluate("location.hash") == "#xray" and "?" not in sp.evaluate("location.href") and sp.locator(".xrsn").count() == 2, "a shared text did not open in the X-ray")
+        sp.close()
 
         # the coach's part ends here; practice modes of the new steps
         for m in ("pick", "wag", "chain", "tiles", "shadow", "weak"):

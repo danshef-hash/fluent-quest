@@ -100,10 +100,13 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
  const CKNSUB=i=>i>0&&(CKAUX.has(L[i-1])||/^(let|make|made|help|helps|watch|saw|see|hear|heard|have|had|get|got|than|as|like|thank|with|for|to|from|about|at|of)$/.test(L[i-1]));
  R.push(()=>{for(let i=0;i<n-1;i++){const w=L[i],p=CKSUB[w];if(!(p===1||p===2)||!cst(i)||CKNSUB(i))continue;
   let j=i+1;if(CKADV.has(L[j]))j++;const v=L[j];if(j>=n||brk(j-1)||!v)continue;const b=v==='has'?'have':v==='does'?'do':v==='goes'?'go':b3(v);
-  if(!b||b===v||!(CKVS.has(b)||/^(have|do|go|work|live|like|love|want|need|play|use|watch|take|make|cook|drive|study|teach|eat|drink|sleep|read|write|speak|know|think)$/.test(b)))continue;
+  if(!b||b===v||b==='be'||!(CKVS.has(b)||/^(have|do|go|work|live|like|love|want|need|play|use|watch|take|make|cook|drive|study|teach|eat|drink|sleep|read|write|speak|know|think)$/.test(b)))continue;
   fix(j,1,b,`s בסוף הפועל באה רק אחרי he / she / it (She works). אחרי I / you / we / they הפועל עומד בלי s: ${w==='i'?'I':w[0].toUpperCase()+w.slice(1)} ${b}.`)}});
 /* verbs of thinking and feeling: I know what happened yesterday is right, the past is in the other verb */
  const CKTHINK=/^(know|think|believe|remember|understand|hope|guess|mean|wonder|wish|suppose|doubt|realize|imagine|bet|feel|like|love|hate|miss|say|hear|agree|forget|see)$/;
+ /* he / she / it with don't, and Do he…? : the s of he / she / it goes to do (doesn't, Does) */
+ R.push(()=>{for(let i=0;i<n-1;i++){const w=L[i];if(!/^(he|she|it)$/.test(w)||!cst(i)||CKNSUB(i))continue;if(L[i+1]==="don't")fix(i+1,1,"doesn't",`אחרי ${w} בא doesn't ולא don't: ה־s של he / she / it עוברת ל־do (${w} doesn't know).`)}
+  if(L[0]==='do'&&/^(he|she|it)$/.test(L[1]||'')&&isV(L[2]||''))fix(0,1,'does',`בשאלה על ${L[1]} בא Does ולא Do: ה־s של he / she / it עוברת ל־do (Does ${L[1]} like it?).`)});
  /* a past time word, and an action verb that stayed in the present: Yesterday I go → I went */
  R.push(()=>{if(!pastCtx||/\b(every|usually|always|often|sometimes|never|now|today|tomorrow|tonight|next|will|since|for)\b/i.test(text))return;
   for(let i=0;i<n-1;i++){const w=L[i],p=CKSUB[w];if(!(p===1||p===2)||!(cst(i)||/^(yesterday|ago|night|week|month|year|weekend|summer|winter|time|then)$/.test(L[i-1]||''))||CKNSUB(i))continue;let j=i+1;if(CKADV.has(L[j])&&L[j]!=='never')j++;const v=L[j];if(j>=n||brk(j-1))continue;

@@ -14,6 +14,7 @@ const GPSX={
  wish:{n:'משאלה: הלוואי',s:'I wish + עבר (על העבר: I wish + had + V3)',tool:'if2',f:'I wish I had more time.'},
  shh:{n:'חרטה: היה נכון, ולא קרה',s:'should have / could have + V3',tool:'shh',f:'I should have called you.'},
  had:{n:'חובה בעבר: הייתי חייב, וזה קרה',s:'had to + פועל',tool:'must',f:'I had to work late yesterday.'},
+ ppf:{n:'משהו שקרה עוד לפני רגע אחר בעבר',s:'had + V3',tool:'hdd',f:'When we arrived, the movie had already started.'},
  could:{n:'יכולת בעבר: הצלחתי, זה היה אפשרי',s:'could / was able to + פועל',tool:'can',f:'I could swim when I was five.'},
  mustnt:{n:'איסור: אסור',s:"mustn't / can't + פועל",tool:'must',f:"You mustn't smoke here."},
  might:{n:'אולי: אפשרות',s:'might + פועל',tool:'mby',f:'It might rain later.'},
@@ -211,6 +212,8 @@ function gpsEn(s){const t=(' '+String(s||'').toLowerCase().replace(/[’‘]/g,"
  if(r(" (mustn't|must not) "))return 'mustnt';
  if(r(" (must|can't|cannot|couldn't) be ")&&!(r(" (must|can't) be \\w+(ed|en|t) ")&&!r(" be ("+GPSADJ+") ")))return 'deduce';
  if(r(' had to '))return 'had';
+ /* had + V3: before another moment in the past (the X-ray reads real texts, where it is common) */
+ if(r(" (had|hadn't|had not) (just |already |never |not |ever |since )?"+PPF+" ")||r(" '?d (just |already |never )?(been|gone|done|seen|known|taken|given|eaten|written|spoken|forgotten|begun|driven|flown|broken|chosen|finished|left|told|started|decided|arrived) "))return 'ppf';
  if(r(" (might|may) ")||r("^ maybe ")&&!r(" (should|must|can|could|will|'ll|would|have to) "))return 'might';
  if(r(" (want|wants|wanted|asked|asks|ask|need|needs|told|tells|tell|like|invited|invite|reminded|remind|advised|advise|allow|allows|allowed|expect|expects|expected|encouraged|encourage|let) (me|you|him|her|us|them|the \\w+|my \\w+|\\w+) (not )?to "))return 'want';
  if(r(" (have|has|'ve|'s|haven't|hasn't) (just |already |never |ever |not |been )?been \\w+ing "))return 'ppc';
@@ -232,9 +235,9 @@ function gpsEn(s){const t=(' '+String(s||'').toLowerCase().replace(/[’‘]/g,"
  if(r(" (am|is|are|isn't|aren't|'m|'re) ")||r(" (it|that|he|she|there|what|who|where) 's "))return 'be';
  return 'ps'}
 /* the structures that are the same plan, or a fine way to say it */
-const GPSOK={ppc:['ppc','pp'],pp:['pp','ppc'],going:['going','pc','will'],will:['will','going'],pc:['pc'],ps:['ps'],past:['past','pastc','used'],pastc:['pastc','past'],used:['used','would','past'],was:['was','past'],be:['be','thr'],
+const GPSOK={ppf:['ppf'],ppc:['ppc','pp'],pp:['pp','ppc'],going:['going','pc','will'],will:['will','going'],pc:['pc'],ps:['ps'],past:['past','pastc','used'],pastc:['pastc','past'],used:['used','would','past'],was:['was','past'],be:['be','thr'],
  can:['can'],could:['could','can','past'],must:['must'],had:['had'],should:['should','must'],mustnt:['mustnt','can'],might:['might','will'],deduce:['deduce'],if1:['if1','will'],if2:['if2'],if3:['if3','wish'],wish:['wish'],shh:['shh'],pas:['pas'],born:['born'],want:['want'],thr:['thr','be'],would:['would','if2']};
-const GPSNAME={ps:'present simple',pc:'present continuous',past:'past simple',pastc:'past continuous',pp:'present perfect',ppc:'present perfect continuous',going:'going to',will:'will',be:'am / is / are',was:'was / were',can:'can',could:'could',must:'have to',had:'had to',should:'should',mustnt:"mustn't",might:'might',deduce:'must be',if1:'If + הווה, will',if2:'If + עבר, would',if3:'If + had + V3, would have',wish:'I wish',shh:'should have / could have',pas:'סביל (be + V3)',born:'was born',want:'want + מי + to',thr:'there is',would:'would',used:'used to'};
+const GPSNAME={ps:'present simple',pc:'present continuous',past:'past simple',pastc:'past continuous',pp:'present perfect',ppc:'present perfect continuous',going:'going to',will:'will',be:'am / is / are',was:'was / were',can:'can',could:'could',must:'have to',had:'had to',should:'should',mustnt:"mustn't",might:'might',deduce:'must be',if1:'If + הווה, will',if2:'If + עבר, would',if3:'If + had + V3, would have',wish:'I wish',shh:'should have / could have',pas:'סביל (be + V3)',born:'was born',want:'want + מי + to',thr:'there is',would:'would',used:'used to',ppf:'past perfect'};
 
 /* the start of the sentence, built for who and the verb: the verb engine for its structures, and a formula for the rest */
 function gpsVerb(en){en=String(en||'').trim().toLowerCase().replace(/[^a-z' ]/g,'');if(!en)return null;const w=en.split(' ');const b=w[0],r=w.slice(1).join(' ');const I=CKIRR[b];
@@ -292,7 +295,7 @@ function gpsTrain(en){const W=String(en||'').replace(/[.!?]+$/,'').split(/\s+/).
   if(CKMOD.has(w)||/^(might|may|must|mustn't|ought)$/.test(w))return push(w0,'have','עוזר');
   if(/^(yesterday|today|tomorrow|now|tonight|ago|always|usually|often|sometimes|never|already|yet|just|still|ever|recently|soon|later|lately|before)$/.test(w))return push(w0,'time','זמן');
   if(/^(every|last|next|this)$/.test(w)&&/^(day|morning|evening|night|week|month|year|weekend|time|summer|winter|sunday|monday|tuesday|wednesday|thursday|friday|saturday)$/.test((W[i+1]||'').toLowerCase().replace(/[,.]$/,''))){out.push([w0+' '+W[i+1],'time','זמן']);W[i+1]='';prev='time';return}
-  if(/^(for|since)$/.test(w)&&/^(\d+|a|an|two|three|four|five|six|seven|eight|nine|ten|many|several|a few|years|months|weeks|days|hours|ages|long|the|last|this|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|\d{4}|morning|yesterday)$/.test((W[i+1]||'').toLowerCase().replace(/[,.]$/,''))){let ph=w0;let j=i+1;while(j<W.length&&j<i+4&&/^(\d+|a|an|two|three|four|five|six|seven|eight|nine|ten|many|several|few|half|years?|months?|weeks?|days?|hours?|minutes?|ages|long|time|the|last|this|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|\d{4}|morning|yesterday|and)$/.test(W[j].toLowerCase().replace(/[,.]$/,''))){ph+=' '+W[j];W[j]='';j++}out.push([ph,'time',w==='for'?'משך':'מאז']);prev='time';return}
+  if(/^(for|since)$/.test(w)&&/^(\d+|a|an|two|three|four|five|six|seven|eight|nine|ten|many|several|a few|years|months|weeks|days|hours|ages|long|the|last|this|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|\d{4}|morning|yesterday)$/.test((W[i+1]||'').toLowerCase().replace(/[,.]$/,''))){let ph=w0;let j=i+1;while(j<W.length&&j<i+4&&/^(\d+|a|an|two|three|four|five|six|seven|eight|nine|ten|many|several|few|half|years?|months?|weeks?|days?|hours?|minutes?|ages|long|time|the|last|this|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|\d{4}|morning|yesterday|and)$/.test(W[j].toLowerCase().replace(/[,.]$/,''))&&!(/^and$/i.test(W[j])&&(/,$/.test(W[j-1])||!/^(a|half)$/i.test(W[j+1]||'')))){ph+=' '+W[j];W[j]='';j++}out.push([ph,'time',w==='for'?'משך':'מאז']);prev='time';return}
   if(!w)return;
   if(/ing$/.test(w)&&/^(be|have)$/.test(prev)||/ing$/.test(w)&&/^(am|is|are|was|were|been|'m|'re|'s)$/.test(p))return push(w0,'ing','ing');
   if(prev==='have'&&(CKPPB[w]||ckEdB(w)))return push(w0,'v3','צורה שלישית');
