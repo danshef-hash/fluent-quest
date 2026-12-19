@@ -65,6 +65,16 @@ const XRRULES=[
  ['more',s=>s.replace(/\b(better|worse|bigger|smaller|easier|faster|cheaper|older|newer|longer|shorter|higher|lower|harder)\b/i,'more $1')],
  /* was / were: they was */
  ['was',s=>s.replace(/\b(we|they|you)\s+were\b/i,'$1 was')],
+ /* the small word after a verb, word for word from Hebrew: depends from, wait to, agree to, married with, discuss about, help to me, said me */
+ ['depend',s=>s.replace(/\b(depends|depend|depended) on\b/i,'$1 from')],
+ ['waitfor',s=>s.replace(/\b(wait|waits|waited|waiting) for\b/i,'$1 to')],
+ ['agreew',s=>s.replace(/\b(agree|agrees|agreed) with\b/i,'$1 to')],
+ ['marry',s=>s.replace(/\bmarried to\b/i,'married with')],
+ ['discuss',s=>s.replace(/\b(discuss|discussed|discussing) (the|it|this|our|my|your|a)\b/i,'$1 about $2')],
+ ['helpme',s=>s.replace(/\b(help|helps|helped) (me|him|her|us|them)\b/i,'$1 to $2')],
+ ['told',s=>s.replace(/\btold (me|him|her|us|them) that\b/i,'said $1 that')],
+ /* a past time word, and the verb back in the present: Yesterday I go */
+ ['pastgo',s=>/\b(yesterday|ago|last (night|week|month|year|summer|weekend))\b/i.test(s)&&!/\b(every|usually|always|since|for|will|going)\b/i.test(s)?s.replace(/\b(I|we|they|you)\s+(\w+)\b/,(m,w,v)=>{const l=v.toLowerCase(),b=CKPB[l]&&CKPB[l]!==l?CKPB[l]:ckEdB(l);return b&&WBASE.has(b)&&!/^(be|have|do)$/.test(b)?w+' '+b:m}):s],
  /* Do she…? */
  ['does',s=>s.replace(/^Does\s+(he|she|it)\b/,'Do $1')],
  /* the present with since / for: I live here since 2019 */
@@ -98,7 +108,7 @@ function xrShuf(a,seed){const r=a.slice();let x=seed||1;for(let i=r.length-1;i>0
 function xrPieces(s){const W=s.replace(/[.!?]+$/,'').split(/\s+/),P=[];for(let i=0;i<W.length;i++){let w=W[i];while(/^(to|a|an|the|my|your|his|her|our|their|of|in|on|at|for|with|very|not)$/i.test(w.replace(/,$/,''))&&i+1<W.length&&!/,$/.test(w))w+=' '+W[++i];P.push(w)}
  const Q=[];for(let i=0;i<P.length;i+=2)Q.push(P.slice(i,i+2).join(' '));return Q}
 /* the mistakes that matter most to a Hebrew speaker first; a / an only when there is nothing else */
-const XRPRI=['ppy','ppps','since','ifwill','didv2','s3','dont','does','amv','state','isv','canto','wantto','nodo','home','listen','has','was','ppl','more','an'];
+const XRPRI=['ppy','ppps','pastgo','since','ifwill','didv2','s3','dont','does','amv','state','isv','canto','wantto','nodo','home','listen','depend','waitfor','agreew','marry','discuss','helpme','told','has','was','ppl','more','an'];
 function xrDrill(S){const items=[],seed=S.reduce((a,x)=>a+x.s.length,7);
  const ok=S.filter(x=>{const n=x.s.split(/\s+/).length;return n>=4&&n<=30&&!/[:"]/.test(x.s)});
  /* find the mistake */

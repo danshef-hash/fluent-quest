@@ -102,7 +102,7 @@ function chatBegin(id){const c=window.CHATS.find(x=>x.id===id)||window.CHATS[0],
 const chatLead=q=>chToks(q.m).slice(0,/^(yes|no),?$/i.test(chToks(q.m)[0])?4:3).join(' ').replace(/[.,!?]+$/,'')+'…';
 function chatSend(){const f=$('#chA');if(!CH||CH.stage!=='talk'||!f)return;const v=f.value.trim();
  if(!v){const e=$('#err');if(e)e.textContent='כתוב או אמור תשובה. אם קשה, ״תן לי התחלה״.';return}
- CH.tok++;chatStopMic();const PC=chatP(),q=CH.q[CH.i],j=chatJudge(q,v),voice=!!CH.voice,n=PC.n=(PC.n||0)+1;
+ CH.tok++;chatStopMic();const PC=chatP(),q=CH.q[CH.i],j=chatJudge(q,v);ckLog(j.ck);const voice=!!CH.voice,n=PC.n=(PC.n||0)+1;
  CH.log.push({r:'me',said:v,j,q,voice,lat:voice?CH.lat:0,open:j.fit===false||!!j.real||!!j.spell});CH.draft='';f.value='';CH.voice=false;CH.lat=0;
  if(voice)addSpoken();
  if(q.nm){const nm=chatName(v);if(nm)PC.name=nm}

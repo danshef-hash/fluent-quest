@@ -8,7 +8,7 @@ let FIN=null;
 let BACK='home';
 const BACKRX=/^(home|unit|learn|map|practice|progress|story|listen|sounds|sound-.*|words|tool-.*|forms|mine|ladder|record|compass|glossary|debate)$|^unit-/;
 /* nothing that was earned covers one of these screens: it waits for the end */
-const BUSYRX=/^#(end$|scene|mission|sixty|debate|listen-|sound-|chat$|xray$)/;
+const BUSYRX=/^#(end$|scene|mission|sixty|debate|listen-|sound-|chat$|xray$|check$)/;
 const inPath=()=>/^(home|unit|learn|map)/.test(BACK);
 
 /* Trolley says one thing at the top of a screen */

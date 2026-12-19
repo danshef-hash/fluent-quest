@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "dist"))
 FIX = os.path.join(HERE, "fixtures")
-VIEWS = ["home", "map", "unit", "place", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "chat", "xray", "fluency", "progress", "glossary", "scene", "mission",
+VIEWS = ["home", "map", "unit", "place", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "chat", "xray", "check", "fluency", "progress", "glossary", "scene", "mission",
          "unit-u1a", "unit-u1b", "unit-u1c", "unit-u3", "tool-be1", "tool-beq", "tool-ps", "tool-psn", "tool-doq", "tool-whq",
          "scene-u1a", "scene-u1b", "scene-u1c", "scene-u3", "mission-w1", "mission-u3",
          "lab", "compass", "sounds", "sound-th", "sound-ed", "listen", "listen-0", "words", "sixty", "record", "debate", "ladder", "story"]
@@ -538,6 +538,39 @@ def main():
             if pg.locator("[data-act=xrnext]").count() == 0 and pg.locator("[data-act=xrans],[data-act=xrtap],[data-act=xrput]").count() == 0:
                 break
         check(kinds == {"kind", "fix", "ord"} and "תרגלת את הטקסט" in pg.inner_text("main"), "the practice of a text: " + str(kinds))
+        # the checker: marks in place, a card for one mark, one fix, fix all, professional wording, the learner's mistakes and a workout
+        pg.evaluate("location.hash='#check'")
+        pg.wait_for_timeout(200)
+        pg.fill("#ckT", "Yesterday I go to the beach and we was happy. I live in Gedera since three years. Send me the report ASAP.")
+        pg.click("[data-act=ckgo]")
+        pg.wait_for_timeout(200)
+        check(pg.locator(".ckm.real").count() == 3 and pg.locator(".ckscore").count() == 1, "the checker did not mark the mistakes: " + str(pg.locator(".ckm").count()))
+        pg.click(".ckm.real >> nth=0")
+        pg.wait_for_timeout(100)
+        check(pg.locator(".ckcard").count() == 1 and "went" in pg.inner_text(".ckcard"), "no card for a mark")
+        pg.click(".ckcard [data-act=ckfix]")
+        pg.wait_for_timeout(150)
+        check(pg.locator(".ckm.real").count() == 2 and "I went" in pg.inner_text(".ckout"), "one fix did not change only its word")
+        pg.click("[data-act=ckall]")
+        pg.wait_for_timeout(200)
+        check(pg.locator(".ckm.real").count() == 0 and "I've lived in Gedera for three years" in pg.inner_text(".ckout"), "fix all did not go to the end: " + pg.inner_text(".ckout")[:200])
+        check(pg.locator(".cktone").count() == 0 and pg.locator(".cknote").count() == 1, "professional wording shows before it is asked for")
+        pg.click("[data-act=ckpro]")
+        pg.wait_for_timeout(100)
+        check(pg.locator(".cktone").count() >= 2, "no professional wording")
+        pg.click(".cktone [data-act=cktone] >> nth=0")
+        pg.wait_for_timeout(150)
+        check("Could you send me the report" in pg.inner_text(".ckout"), "the professional wording was not put in")
+        pg.click("[data-act=ckdna]")
+        pg.wait_for_timeout(200)
+        check(pg.locator(".ckk").count() >= 3, "the learner's mistakes are not counted")
+        pg.click(".ckk [data-act=ckdrill] >> nth=0")
+        pg.wait_for_timeout(300)
+        check(pg.locator(".ckbad").count() == 1 and pg.locator("#ckA").count() == 1, "no workout for a kind of mistake")
+        pg.click("[data-act=ckdcheck]")
+        pg.wait_for_timeout(150)
+        check(pg.locator(".fb.no").count() == 1, "an unchanged wrong sentence was not marked as wrong")
+
         # a text shared from another app opens in the X-ray
         sp = pg.context.new_page()
         sp.goto(url.split("#")[0].split("?")[0] + "?title=Hi&text=" + urllib.parse.quote("We have finished the tests, and the release is ready. If you agree, we will publish it tomorrow."))

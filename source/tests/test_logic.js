@@ -25,7 +25,7 @@ function sandbox(stored, tts) {
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
     "SET,gramOn,KEYD,bkDue,curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
-    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,TU,flLv,flWatch,flBump,flScore,flAll,coachSteps,coachTargets,coachItems,coachDay,FLN,XRSAMPLES,GPSNAME,xrSplit,xrKinds,xrBreak,xrSpot,xrDrill,xrRead,xrPieces,XRRULES,xrWords,chatJudge,chatEcho,chatPast,chatName,chatReact,chatAcc,chatQs,chatFirst,chatLead,CHWHY,getCH:()=>CH,chatBegin,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
+    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,ckKind,ckLog,ckTop,ckTone,ckRead,ckApply,ckDrillItems,ckOk,CKK,CKX,CKSAMPLES,TU,flLv,flWatch,flBump,flScore,flAll,coachSteps,coachTargets,coachItems,coachDay,FLN,XRSAMPLES,GPSNAME,xrSplit,xrKinds,xrBreak,xrSpot,xrDrill,xrRead,xrPieces,XRRULES,xrWords,chatJudge,chatEcho,chatPast,chatName,chatReact,chatAcc,chatQs,chatFirst,chatLead,CHWHY,getCH:()=>CH,chatBegin,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
 }
@@ -1272,6 +1272,45 @@ test("the coach writes a day: the next lesson, a round that pushes the right str
   assert.ok(sp.filter(i => /^(speak|trans|chain)$/.test(i.type)).length >= sp.length / 2, sp.map(i => i.type).join(","));
   P.tools.thr = { rec: 8, build: 0, say: 0, fast: 0 };
   const bl2 = x.coachItems(["thr"]); assert.ok(bl2.filter(i => /^(tiles|htiles|wag|gap|trap|pick|choose)$/.test(i.type)).length >= bl2.length / 2, bl2.map(i => i.type).join(","));
+});
+
+test("the checker names the kind of every mistake, and its fixes go to the end", () => {
+  const d = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "checker.json"), "utf8")); let all = 0, misc = 0;
+  for (const [s] of d.bad) for (const x of t.ckRun(s).issues.filter(i => !i.soft)) { const k = t.ckKind(x); assert.ok(t.CKK[k], s + " → " + k); all++; if (k === "misc") misc++; }
+  assert.ok(misc / all < 0.06, misc + " of " + all + " without a kind");
+  const K = x => t.ckKind(t.ckRun(x).issues.find(i => !i.soft));
+  assert.strictEqual(K("She work in a bank."), "s3"); assert.strictEqual(K("I'm teacher."), "art"); assert.strictEqual(K("Yesterday I go to the beach."), "past");
+  assert.strictEqual(K("I can to swim."), "modal"); assert.strictEqual(K("If it will rain, we'll stay home."), "if"); assert.strictEqual(K("He speaks English good."), "adv");
+  for (const s of t.CKSAMPLES) { const R = t.ckRead(s); assert.ok(R.real + R.sp + R.R.reduce((a, x) => a + x.tone.length, 0) > 0, s); }
+  const s = "I live in Gedera since three years and I very like it.", f = t.ckRead(s).R[0];
+  assert.strictEqual(t.ckApply(s, f.r.issues.find(i => i.from === "very")), "I live in Gedera since three years and I really like it.");
+});
+
+test("professional wording: a better way that the checker passes, and none where the sentence is already fine", () => {
+  const W = x => t.ckTone(x).map(y => y.full);
+  assert.ok(W("Send me the report ASAP.").includes("Could you send me the report ASAP, please?"));
+  assert.ok(W("Send me the report ASAP.").includes("Send me the report as soon as possible."));
+  assert.strictEqual(JSON.stringify(W("I need you to check it.")), '["Could you please check it?"]');
+  assert.strictEqual(JSON.stringify(W("I want a coffee.")), '["I\'d like a coffee."]');
+  assert.strictEqual(W("Please send me the file.").length, 0); assert.strictEqual(W("Could you check it, please?").length, 0);
+  for (const x of ["Hey, the results are very good.", "As I said, you are wrong.", "Sorry for the late answer.", "We're gonna need more time."]) for (const y of t.ckTone(x)) assert.strictEqual(t.ckRun(y.full).issues.filter(i => !i.soft).length, 0, y.full);
+});
+
+test("the learner's mistakes are counted by kind, once a day for a text, and every kind has a workout of real sentences", () => {
+  const S = sandbox(), x = S.t, P = x.getP(); x.rollDay();
+  ["She work in a bank.", "He go to work.", "She work in a bank.", "I can to swim."].forEach(s => x.ckLog(x.ckRun(s)));
+  assert.strictEqual(P.ckd.k.s3.n, 2); assert.strictEqual(P.ckd.k.modal.n, 1); assert.strictEqual(JSON.stringify(x.ckTop()), '["s3","modal"]');
+  assert.strictEqual(P.ckd.k.s3.ex[0].f, "He goes to work."); assert.strictEqual(P.ckd.k.s3.ex[0].a, "go");
+  /* the own sentence first, then sentences of the course with the same mistake put in */
+  const L = x.ckDrillItems("s3"); assert.ok(L.length >= 4 && L[0].own, L.map(i => i.bad).join(" | "));
+  for (const k of Object.keys(t.CKX)) {
+    const D = t.ckDrillItems(k, 6); assert.ok(D.length >= 3, k + ": " + D.length);
+    for (const it of D) {
+      const r = t.ckRun(it.bad); assert.ok(r.issues.some(i => !i.soft && t.ckKind(i) === k) || r.issues.some(i => !i.soft), k + ": " + it.bad);
+      assert.strictEqual(t.ckRun(it.good).issues.filter(i => !i.soft).length, 0, it.good);
+      assert.ok(t.ckOk(it.good, it) && !t.ckOk(it.bad, it), it.bad);
+    }
+  }
 });
 
 console.log(`${passed} passed, ${failed} failed`);

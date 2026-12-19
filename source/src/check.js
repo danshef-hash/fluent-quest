@@ -59,16 +59,18 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
  const W=(i,k)=>T.slice(i,i+k).map(x=>x.w).join(' ');
  /* the fix keeps the capital of the first word and the punctuation around the words it replaces */
  const fix=(i,k,to,why,o={})=>{for(let j=i;j<i+k;j++)if(taken.has(j))return false;for(let j=i;j<i+k;j++)taken.add(j);if(to&&/^[A-Z]/.test(T[i].w)&&!/^i\b/.test(L[i]))to=to[0].toUpperCase()+to.slice(1);if(to&&i>0&&!/^(I|I'm|I've|I'll|I'd)\b/.test(to)&&/^[A-Z]/.test(to)&&!/^[A-Z]/.test(T[i].w)&&!CKCAP[to.toLowerCase().split(' ')[0]]&&!CKPLACE.has(to.toLowerCase().split(' ')[0]))to=to[0].toLowerCase()+to.slice(1);
-  out.push({i,n:k,from:W(i,k),to,why,soft:!!o.soft});return true};
+  out.push({i,n:k,from:W(i,k),to,why,soft:!!o.soft,c:o.c||CKC});return true};
  const isV=w=>!!w&&WBASE.has(w),b3=w=>w?WS[w]||S3B[w]||null:null,bP=w=>w?CKPB[w]||ckEdB(w):null;
  const subjAt=i=>{const c=CKCON[L[i]];return c?{p:CKSUB[c[0]],w:c[0],v:c[1],k:1}:CKSUB[L[i]]?{p:CKSUB[L[i]],w:L[i],v:null,k:0}:null};
  const pron=w=>w==='i'?'I':w;
  const s3x=(p,b)=>p===3?s3(b):b;
  const dont=(p,past)=>past?"didn't":p===3?"doesn't":"don't";
  const pastCtx=/\b(yesterday|ago|last (night|week|month|year|summer|winter|time|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/i.test(text);
- const R=[];
+ /* every rule has a kind of mistake (c): the learner's map of mistakes counts by it */
+ const R=[];let CKC='';R.c=c=>{CKC=c};const rpush=R.push.bind(R);R.push=f=>{f.c=CKC;return rpush(f)};
 
  /* irregular forms that do not exist: goed, buyed, childs, informations, cans */
+ R.c('forms');
  R.push(()=>{for(let i=0;i<n;i++){const w=L[i];if(CKREG[w])fix(i,1,CKREG[w],`${bP(CKREG[w])||'הפועל'} הוא פועל חריג: העבר שלו ${CKREG[w]}, לא ${w}. בפעלים החריגים העבר לא נבנה עם ed, ולכן לומדים אותם בעל פה.`);
   else if(CKUNC[w]&&/^(show|are|were|have|suggest|indicate|prove|say)$/.test(L[i+1]||'')&&!brk(i))fix(i,2,CKUNC[w]+' '+({are:'is',were:'was',have:'has'}[L[i+1]]||L[i+1]+'s'),`${CKUNC[w]} היא מילה שלא סופרים באנגלית, ולכן אין לה s, והיא הולכת עם פועל של אחד: ${CKUNC[w]} ${({are:'is',were:'was',have:'has'}[L[i+1]]||L[i+1]+'s')}.`);
   else if(CKUNC[w])fix(i,1,CKUNC[w],`${CKUNC[w]} היא מילה שלא סופרים באנגלית (כמו ״מים״), ולכן אין לה s ואין לפניה a. אומרים some ${CKUNC[w]}, או a piece of ${CKUNC[w]} כשרוצים אחד.`);
@@ -78,6 +80,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
   else if(w==='hisself'||w==='theirselves'||w==='ourself'){const p={hisself:'himself',theirselves:'themselves',ourself:'ourselves'}[w];fix(i,1,p,`הצורה הנכונה היא ${p}.`)}}});
 
  /* be + a plain verb: I am live, She is work, I'm not understand, I was sleep */
+ R.c('bev');
  R.push(()=>{for(let i=0;i<n-1;i++){const s=subjAt(i);if(!s||s.w==='it'||!cst(i))continue;let j=i+1,be=s.v;if(!be){if(CKBEV[L[j]]===undefined&&CKBEP[L[j]]===undefined)continue;be=L[j];j++}
   if(!(be in CKBEV||be in CKBEP))continue;if(s.v&&be==='is'&&!/'s$/.test(L[i]))continue;let neg=false,adv='';if(L[j]==='not'){neg=true;j++}else if(/n't$/.test(be))neg=true;if(CKADV.has(L[j])&&L[j]!=='just'){adv=L[j];j++}
   const v=L[j];if(j>=n||brk(j-1))continue;if(CKFEEL.has(v)&&!(v in CKIRR)){fix(j,1,ckPP(v),`${v} הוא פועל או שם. כדי לתאר איך מישהו מרגיש או מה המצב שלו, משתמשים בצורה עם ed אחרי am / is / are: I'm worried, I'm tired, She's interested.`);continue}if(!isV(v)||CKNOTV.has(v)||v==='like'&&/^(a|an|the|my|your|his|her|him|them|me|us|that|this)$/.test(L[j+1]||''))continue;if(L[j+1]==='to'&&!CKVS.has(v))continue;if(s.v&&/'s$/.test(L[i])&&CKPPB[v])continue;
@@ -89,6 +92,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
   fix(i,k,`${S} ${adv?adv+' ':''}${s3x(s.p,v)}`,`am / is / are לא באים לפני פועל רגיל. בעברית אין ״להיות״ בהווה, ולכן קל להוסיף אותו מתוך הרגל. באנגלית am / is / are באים לפני תיאור (I'm tired) או לפני פועל עם ing (I'm working), ופועל רגיל עומד לבד: ${S} ${s3x(s.p,v)}.${s.p===3?' אחרי he / she / it הפועל מקבל s.':''}${CKSTATE.has(v)||/^(like|love|hate|have|agree|mean|cost|seem|belong)$/.test(v)?'':` ואם התכוונת למשהו שקורה עכשיו, מוסיפים ing: ${S==='I'?"I'm":S+(s.p===3?"'s":"'re")} ${ing(v)}.`}`)}});
 
  /* he / she / it + a plain verb: She work → She works */
+ R.c('s3');
  R.push(()=>{for(let i=0;i<n-1;i++){const w=L[i];if(CKSUB[w]!==3||!cst(i))continue;if(i>0&&(CKAUX.has(L[i-1])||/^(let|make|made|help|watch|saw|see|hear|heard|have|had|get|got)$/.test(L[i-1])))continue;
   let j=i+1;if(CKADV.has(L[j]))j++;const v=L[j];if(j>=n||brk(j-1)||!isV(v)||CKNOTV.has(v)&&!/^(live|like)$/.test(v)||CKIRR[v]&&CKIRR[v].p===v||v==='be')continue;
   if(w==='it'&&!/^(work|works|cost|take|look|sound|seem|mean|matter|happen|depend|rain|snow|help|start|begin|open|close|smell|taste|feel|make)$/.test(v))continue;
@@ -98,6 +102,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
 
  /* I / you / we / they + a verb with s: I works → I work. The s belongs only to he / she / it */
  const CKNSUB=i=>i>0&&(CKAUX.has(L[i-1])||/^(let|make|made|help|helps|watch|saw|see|hear|heard|have|had|get|got|than|as|like|thank|with|for|to|from|about|at|of)$/.test(L[i-1]));
+ R.c('s3');
  R.push(()=>{for(let i=0;i<n-1;i++){const w=L[i],p=CKSUB[w];if(!(p===1||p===2)||!cst(i)||CKNSUB(i))continue;
   let j=i+1;if(CKADV.has(L[j]))j++;const v=L[j];if(j>=n||brk(j-1)||!v)continue;const b=v==='has'?'have':v==='does'?'do':v==='goes'?'go':b3(v);
   if(!b||b===v||b==='be'||!(CKVS.has(b)||/^(have|do|go|work|live|like|love|want|need|play|use|watch|take|make|cook|drive|study|teach|eat|drink|sleep|read|write|speak|know|think)$/.test(b)))continue;
@@ -105,9 +110,11 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
 /* verbs of thinking and feeling: I know what happened yesterday is right, the past is in the other verb */
  const CKTHINK=/^(know|think|believe|remember|understand|hope|guess|mean|wonder|wish|suppose|doubt|realize|imagine|bet|feel|like|love|hate|miss|say|hear|agree|forget|see)$/;
  /* he / she / it with don't, and Do he…? : the s of he / she / it goes to do (doesn't, Does) */
+ R.c('s3');
  R.push(()=>{for(let i=0;i<n-1;i++){const w=L[i];if(!/^(he|she|it)$/.test(w)||!cst(i)||CKNSUB(i))continue;if(L[i+1]==="don't")fix(i+1,1,"doesn't",`אחרי ${w} בא doesn't ולא don't: ה־s של he / she / it עוברת ל־do (${w} doesn't know).`)}
   if(L[0]==='do'&&/^(he|she|it)$/.test(L[1]||'')&&isV(L[2]||''))fix(0,1,'does',`בשאלה על ${L[1]} בא Does ולא Do: ה־s של he / she / it עוברת ל־do (Does ${L[1]} like it?).`)});
  /* a past time word, and an action verb that stayed in the present: Yesterday I go → I went */
+ R.c('past');
  R.push(()=>{if(!pastCtx||/\b(every|usually|always|often|sometimes|never|now|today|tomorrow|tonight|next|will|since|for)\b/i.test(text))return;
   for(let i=0;i<n-1;i++){const w=L[i],p=CKSUB[w];if(!(p===1||p===2)||!(cst(i)||/^(yesterday|ago|night|week|month|year|weekend|summer|winter|time|then)$/.test(L[i-1]||''))||CKNSUB(i))continue;let j=i+1;if(CKADV.has(L[j])&&L[j]!=='never')j++;const v=L[j];if(j>=n||brk(j-1))continue;
    if(!/^(go|come|eat|buy|visit|watch|play|work|meet|cook|walk|call|stay|start|finish|travel|move|drive|fly|leave|arrive|sleep|swim|write|sell|send|spend|pay|bring|lose|win|find|give|run|sit|talk|study|learn|open|close|help|ask|wait|cry|laugh|dance|sing|drink|fall|break|build|wake|see|take|make|do|decide|get|begin)$/.test(v))continue;
@@ -115,6 +122,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
    fix(j,1,ckPast(v),`יש במשפט מילת זמן של עבר (yesterday, ago, last), ולכן הפועל בעבר: ${w==='i'?'I':w[0].toUpperCase()+w.slice(1)} ${ckPast(v)}.`)}});
 
  /* do / does / did carry the s and the past: Does she works? She doesn't works. Did you went? I didn't saw. */
+ R.c('dodid');
  R.push(()=>{for(let i=0;i<n-1;i++){const a=L[i];if(!/^(does|doesn't|did|didn't|do|don't)$/.test(a)||brk(i))continue;if(/^(did|didn't)$/.test(a)&&PASV.has(L[i+1])&&thing(i)){fix(i,2,(a==="didn't"?"wasn't ":'was ')+L[i+1],`המייל לא שלח משהו, אלא שלחו אותו, ולכן סביל: The email wasn't sent. אם התכוונת שמישהו לא שלח: I didn't send the email.`);continue}let j=i+1;
   if(/^(does|did|do)$/.test(a)){if(CKSUB[L[j]])j++;else if(/^(the|my|your|his|her|our|their|this|that)$/.test(L[j])&&!brk(j)&&!isV(L[j+1]))j+=2;else continue;if(L[j]==='not')j++}
   if(CKADV.has(L[j]))j++;if(j>=n||!span(i,j))continue;const v=L[j];let b=null,kind='';
@@ -122,6 +130,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
   if(!b)continue;fix(j,1,b,kind==='p'?`did / didn't כבר אומרים שזה עבר, ולכן הפועל שאחריהם חוזר לצורה הבסיסית: Did you go? I didn't see. העבר לא נכתב פעמיים.`:`does / doesn't כבר נושאים את ה־s, ולכן הפועל שאחריהם בלי s: Does she work? She doesn't work. ה־s לא נכתבת פעמיים.`)}});
 
  /* can / must / should / will + to, s, ing or past */
+ R.c('modal');
  R.push(()=>{for(let i=0;i<n-1;i++){const m=L[i];if(!CKMOD.has(m)&&!/'ll$/.test(m))continue;if(m==='would'&&/^(like|love|rather|prefer)$/.test(L[i+1]))continue;let j=i+1;if(CKSUB[L[j]]&&/^(can|could|will|would|should|must|might|may|shall)$/.test(m)&&i===0||CKSUB[L[j]]&&st(i))j++;if(L[j]==='not')j++;if(CKADV.has(L[j]))j++;if(j>=n||brk(j-1))continue;const v=L[j],M0=m.replace(/^.*'ll$/,'will');
   if(v==='to'&&isV(L[j+1])&&!brk(j)&&!/^(ought|have|used)$/.test(m)){fix(j,1,'',`אחרי ${M0} בא פועל בסיסי בלי to: I can swim, You should rest. בעברית אומרים ״יכול לשחות״, וה־ל׳ נשמעת כמו to, אבל באנגלית היא מיותרת. (have to ו־need to הם יוצאי הדופן: I have to go.)`);continue}
   if(b3(v)&&!CKNOTV.has(b3(v))&&v!=='is'&&v!=='has'){fix(j,1,b3(v),`אחרי ${M0} בא תמיד הפועל הבסיסי, בלי s, גם אחרי he / she / it: She can swim, He will call.`);continue}
@@ -134,20 +143,24 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
    if(!qst&&(/^(should|could|must|might|may|shouldn't|mustn't)$/.test(M0)||/^(would|wouldn't)$/.test(M0)&&/\b(if|wish|yesterday|ago)\b/.test(sen0))){fix(j,1,'have '+ckPP(pb),`כשמדברים על העבר אחרי ${M0}, מוסיפים have ואז V3: I should have called (הייתי צריך להתקשר). ${M0} + עבר לבד לא קיים באנגלית.`)}else fix(j,1,pb,`אחרי ${M0} בא הפועל הבסיסי, לא עבר: I can go, I couldn't sleep.${/^(would|wouldn't)$/.test(M0)?' (על משהו שהיה יכול לקרות בעבר אומרים would have + V3.)':''}`)}}});
 
  /* the modal itself: She cans, Do you can, I didn't can, will can */
+ R.c('modal');
  R.push(()=>{for(let i=0;i<n-1;i++){if(/^(do|does|did)$/.test(L[i])&&CKSUB[L[i+1]]&&at(i+2,'can|must|should')){const s=L[i+1];fix(i,3,(L[i+2]==='can'&&L[i]==='did'?'could':L[i+2])+' '+pron(s),`${L[i+2]} לא צריך do: הופכים את הסדר: ${L[i+2]==='can'?'Can you swim?':'Should I go?'} כמו בשאלה עם be.`)}
   else if(/^(didn't|don't|doesn't)$/.test(L[i])&&L[i+1]==='can')fix(i,2,L[i]==="didn't"?"couldn't":"can't",`can לא צריך do. השלילה של can היא can't, ובעבר couldn't: I couldn't come.`);
   else if(/^(will|'ll|won't)$/.test(L[i])&&L[i+1]==='can')fix(i,2,(L[i]==="won't"?"won't":'will')+' be able to',`אחרי will לא בא can. בעתיד אומרים will be able to: I'll be able to help.`);
   else if(L[i]==='no'&&at(i+1,'can|must|should|will')&&i>0&&CKSUB[L[i-1]])fix(i,2,L[i+1]==='will'?"won't":L[i+1]==='can'?"can't":L[i+1]+"n't",`השלילה נבנית עם not אחרי ${L[i+1]}: ${L[i+1]==='can'?"can't":L[i+1]+"n't"}. no לפני פועל זה תרגום של ״לא״ מילה במילה.`)}});
 
  /* I not like → I don't like; I no have → I don't have */
+ R.c('neg');
  R.push(()=>{for(let i=0;i<n-2;i++){const s=CKSUB[L[i]];if(!s||!cst(i)||!/^(not|no)$/.test(L[i+1]))continue;const v=L[i+2];if(!isV(v)||CKNOTV.has(v)&&!/^(like|live|mind)$/.test(v)||CKMOD.has(v))continue;const b=b3(v)||v;
   fix(i,3,`${pron(L[i])} ${pastCtx?"didn't":dont(s)} ${b}`,`שלילה של פועל רגיל בונים עם ${pastCtx?"didn't":"don't / doesn't"}: I don't like, She doesn't work. ${L[i+1]} לבד לפני פועל זה ״לא״ בתרגום מילה במילה, ובאנגלית צריך את העוזר.`)}});
 
  /* double negatives: I don't have no time, I don't never, Nobody doesn't know */
+ R.c('neg');
  R.push(()=>{const NEGW={never:'ever',nothing:'anything',nobody:'anybody','no':'any',nowhere:'anywhere',none:'any'};for(let i=0;i<n;i++){if(!/n't$/.test(L[i])&&L[i]!=='not')continue;for(let j=i+1;j<Math.min(n,i+4);j++){if(brk(j-1))break;const w=L[j];if(NEGW[w]&&!(w==='no'&&(L[j+1]==='one'||ends(j)||/^(longer|more|matter|way|problem)$/.test(L[j+1])))){fix(j,1,NEGW[w],`באנגלית שלילה אחת מספיקה. אחרי ${T[i].w} באים any, ever, anything, anyone: I don't have any time. I didn't see anyone. בעברית ״אין לי שום זמן״ עם שתי שלילות, ובאנגלית זה נשמע כמו שלילה כפולה.`);break}}}
   for(let i=0;i<n-2;i++)if(/^(nobody|nothing|no one)$/.test(L[i])&&/^(doesn't|don't|didn't)$/.test(L[i+1])&&isV(L[i+2])&&cst(i))fix(i+1,2,L[i+1]==="didn't"?ckPast(L[i+2]):s3(L[i+2]),`${L[i]} כבר שלילה, ולכן הפועל בחיוב: Nobody knows. Nothing happened. עם doesn't זה נשמע כמו שלילה כפולה.`)});
 
  /* questions: Where you live? What means this word? Who does live here? Are you like…? Do you are…? */
+ R.c('q');
  R.push(()=>{for(let i=0;i<n-2;i++){if(!st(i))continue;const q=L[i];const qq=/[?]/.test((T.slice(i).find(x=>/[.!?]/.test(x.b))||{b:''}).b);
   if(QW.has(q)&&q!=='who'){const s=CKSUB[L[i+1]];const v=L[i+2];if(s&&s!==undefined&&!brk(i+1)&&qq){let b=null,aux='';if(isV(v)&&!CKNOTV.has(v)&&!CKMOD.has(v)){b=v;aux=s===3?'does':'do'}else if(b3(v)&&!CKNOTV.has(b3(v))&&v!=='is'){b=b3(v);aux='does'}else if(bP(v)&&bP(v)!==v&&!/^(was|were)$/.test(v)){b=bP(v);aux='did'}
     if(b&&!/^(be)$/.test(b)){fix(i,3,`${q} ${aux} ${pron(L[i+1])} ${b}`,`שאלה באנגלית צריכה עוזר לפני מי שעושה: Where do you live? What does she do? Where did you go? בעברית שואלים רק בטון (״איפה אתה גר?״), ולכן קל לשכוח את do / does / did.`);continue}}
@@ -157,20 +170,24 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
   if(/^(do|does)$/.test(q)&&CKSUB[L[i+1]]&&/^(are|is|am)$/.test(L[i+2]))fix(i,3,`${L[i+2][0].toUpperCase()+L[i+2].slice(1)} ${pron(L[i+1])}`,`עם be לא צריך do: הופכים את הסדר: Are you ready? Is she here?`)}});
 
  /* a question by tone only: You speak English? (fine in speech) */
+ R.c('q');
  R.push(()=>{for(let i=0;i<n-1;i++){if(!st(i))continue;const s=CKSUB[L[i]];if(!s||s===1||L[i]==='it')continue;let e=i;while(e<n&&!/[.!?]/.test(T[e].b))e++;if(e>=n||!/\?/.test(T[e].b)||e-i>8||!span(i,e))continue;const v=L[i+1];let b=null,aux='';
   if(isV(v)&&!CKNOTV.has(v)&&!CKMOD.has(v)){b=v;aux=s===3?'does':'do'}else if(s===3&&b3(v)&&!CKNOTV.has(b3(v))&&!/^(is|has)$/.test(v)){b=b3(v);aux='does'}if(!b||b==='be')continue;
   fix(i,2,`${aux} ${pron(L[i])} ${b}`,`בדיבור אמריקאי מבינים את זה עם טון של שאלה, אבל השאלה הרגילה מתחילה בעוזר: ${aux==='do'?'Do you':'Does she'} ${b}…? כדאי להתרגל לצורה הזאת, כי היא זו שתצטרך בכל שאלה עם מילת שאלה.`,{soft:1})}});
 
  /* short answers: Yes, I'm. Yes, I like. */
+ R.c('q');
  R.push(()=>{for(let i=0;i<n;i++){const c=CKCON[L[i]];if(c&&/^(am|is|are|have|will)$/.test(c[1])&&ends(i)&&i>0&&/^(yes|no)$/.test(L[i-1]))fix(i,1,`${pron(c[0])} ${c[1]}`,`בתשובה קצרה, כשהעוזר בסוף, לא מקצרים: Yes, I am. Yes, she is. הקיצור I'm בא רק כשיש משהו אחריו (I'm tired).`);
   else if(i>1&&/^(yes|no)$/.test(L[i-2])&&CKSUB[L[i-1]]&&/^(like|love|want|need|enjoy|prefer|hate|likes|loves|wants|needs)$/.test(L[i])&&ends(i)){const s=CKSUB[L[i-1]],neg=L[i-2]==='no';fix(i,1,neg?dont(s):s===3?'does':'do',`בתשובה קצרה עונים עם העוזר של השאלה: Do you like it? ${neg?"No, I don't.":'Yes, I do.'} ${L[i]} בלי מה אוהבים או רוצים נשאר תלוי באוויר.`)}}});
 
  /* a / an by the sound */
+ R.c('art');
  R.push(()=>{for(let i=0;i<n-1;i++){const a=L[i],w=L[i+1];if(!/^(a|an)$/.test(a)||brk(i)||/^[A-Z0-9]{2,}$/.test(T[i+1].w)||/^\d/.test(w)||!/^[a-z]/.test(w))continue;if(i>0&&/^(vitamin|plan|type|grade|class|section|part|letter)$/.test(L[i-1]))continue;
   const vow=CKVOW.test(w)&&!CKCONS.test(w);if(a==='a'&&vow)fix(i,1,'an',`לפני מילה שמתחילה בצליל של תנועה (a, e, i, o, u כמו ב־apple, hour) אומרים an: an ${w}. הכלל הולך לפי הצליל, לא לפי האות.`);
   else if(a==='an'&&!vow&&!/^h/.test(w))fix(i,1,'a',`an בא רק לפני צליל של תנועה (an apple, an hour). לפני צליל של עיצור אומרים a: a ${w}${/^u|^eu|^one/.test(w)?' (המילה מתחילה בצליל ״יו״ או ״וו״, שהוא עיצור)':''}.`)}});
 
  /* adjectives: bigs houses, more bigger, more big, the most big, more good, then / from after a comparison, very better */
+ R.c('adj');
  R.push(()=>{for(let i=0;i<n;i++){const w=L[i];
   if(/s$/.test(w)&&(ADJ0.has(w.slice(0,-1))||CKMORE.has(w.slice(0,-1)))&&!/^(goods|news|olds|lows|highs|greats|finals|fasts)$/.test(w)&&/s$/.test(L[i+1]||'')&&!brk(i)){fix(i,1,w.slice(0,-1),`תיאור באנגלית לא מקבל s, גם לפני רבים: big houses, good friends. רק השם מקבל s.`);continue}
   if(w==='more'&&i<n-1&&!brk(i)){const a=L[i+1];if(/er$/.test(a)&&(CMPR&&Object.values(CMPR).includes(a)||/^(better|worse|bigger|easier|cheaper|faster)$/.test(a))){fix(i,1,'',`${a} כבר אומר ״יותר״, ולכן more מיותר. תיאור קצר מקבל er, ארוך מקבל more, ולא את שניהם.`);continue}
@@ -183,6 +200,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
   if(/^(expensiver|expensivest|interestinger|beautifuler|importanter|difficulter)$/.test(w)){const b=w.replace(/(er|est)$/,'');fix(i,1,(/est$/.test(w)?'the most ':'more ')+b,`${b} היא מילה ארוכה, ולכן לא מוסיפים לה ${/est$/.test(w)?'est':'er'}. אומרים ${(/est$/.test(w)?'the most ':'more ')+b}.`)}}});
 
  /* much / many, a lot of, too much + adjective, enough + adjective */
+ R.c('qty');
  R.push(()=>{for(let i=0;i<n-1;i++){const w=L[i],x=L[i+1];if(brk(i))continue;
   if(w==='much'&&(/^(people|children|men|women|friends|things|books|cars|problems|questions|years|days|hours|times|ideas|languages|countries|places|kids|students|users|words|mistakes|emails|messages|apps|games|movies|songs)$/.test(x))&&!/^(very|so|as|too|how)$/.test(L[i-1]||'')||w==='much'&&x&&/^(people|children)$/.test(x)){fix(i,1,'many',`much הולך עם מה שלא סופרים (much time, much money), ו־many עם מה שסופרים, ברבים: many ${x}.`);continue}
   if(w==='much'&&/^(how|so|too)$/.test(L[i-1]||'')&&/^(people|children|friends|things|books|cars|problems|questions|years|days|hours|times|ideas|languages|countries|kids|students|words|mistakes|emails|messages)$/.test(x)){fix(i,1,'many',`${x} זה משהו שסופרים, ולכן ${L[i-1]} many ${x}. much בא עם מה שלא סופרים: ${L[i-1]} much time.`);continue}
@@ -193,10 +211,12 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
   if(w==='an'&&/^(advice|information|homework|furniture|news|research)$/.test(x)){fix(i,2,(x==='advice'?'some advice':'some '+x),`${x} היא מילה שלא סופרים, ולכן אין לפניה a / an. אומרים some ${x}, או a piece of ${x}.`);continue}}});
 
  /* very + verb, like very much X */
+ R.c('adj');
  R.push(()=>{for(let i=0;i<n-1;i++){const w=L[i],x=L[i+1];if(w==='very'&&/^(like|love|enjoy|want|hate|miss|need|appreciate|agree|liked|loved|enjoyed|wanted|hated|missed|likes|loves|enjoys|wants)$/.test(x)&&!brk(i))fix(i,1,'really',`very בא לפני תיאור (very good), לא לפני פועל. כדי לחזק פועל אומרים really: I really ${x} it, או בסוף: I ${x} it very much.`);
   else if(/^(like|love|enjoy|likes|loves|enjoys|liked|loved|enjoyed)$/.test(w)&&at(i+1,'very','much')&&i+3<n&&!brk(i+2)){let e=i+3;while(e<n-1&&!brk(e))e++;fix(i+1,e-i,W(i+3,e-i-2).replace(/[.,!?]$/,'')+' very much',`very much בא בסוף, אחרי מה שאוהבים: I ${w} music very much. באנגלית לא שמים כלום בין הפועל לבין מה שהוא עושה בו.`)}}});
 
  /* time and place: in Monday, go to home, in home, in next week, at the morning, arrive to, since two years, before two years */
+ R.c('prep');
  R.push(()=>{for(let i=0;i<n-1;i++){const w=L[i],x=L[i+1];if(brk(i))continue;
   if((w==='in'||w==='at')&&CKDAY.has(x.replace(/s$/,''))){fix(i,1,'on',`לפני יום בשבוע ולפני תאריך אומרים on: on ${T[i+1].w}. in בא לפני חודש ושנה (in May, in 2020), ו־at לפני שעה (at five).`);continue}
   if(w==='on'&&CKMON.has(x)&&!/^\d/.test(L[i+2]||'')&&!/^(the)$/.test(L[i+2]||'')){fix(i,1,'in',`לפני חודש בלי תאריך אומרים in: in ${T[i+1].w}. on בא רק כשיש יום: on ${T[i+1].w} 5th.`);continue}
@@ -213,15 +233,18 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
   if(/^(one|two|three|four|five|six|seven|eight|nine)$/.test(w)&&x==='from'&&(CKNUM.has(L[i+2])||/^\d+$/.test(L[i+2]||''))&&/^(one|two|three|four|five|six|seven|eight|nine|ten|\d+)$/.test(L[i+2])){fix(i+1,1,'in',`״אחד מכל חמישה״ באנגלית: one in five, או one out of five. from לא בא כאן.`);continue}}});
 
  /* the my phone, the Israel */
+ R.c('art');
  R.push(()=>{for(let i=0;i<n-1;i++){if(L[i]!=='the'||brk(i))continue;const x=L[i+1];if(POSS.has(x))fix(i,1,'',`${x} כבר אומר של מי זה, ולכן לא מוסיפים the: ${x} phone.`);else if(CKPLACE.has(x)&&!/^(of)$/.test(L[i+2]||''))fix(i,1,'',`לפני שם של ארץ או עיר לא שמים the: ${T[i+1].w}. (יוצאי הדופן: the US, the UK.)`)}});
 
  /* me / him / her after a verb or a preposition: I know he. with she. */
+ R.c('obj');
  R.push(()=>{const VT=/^(know|knows|knew|like|likes|liked|love|loves|loved|see|saw|seen|help|helps|helped|call|calls|called|meet|met|miss|missed|thank|ask|asked|visit|visited|invite|invited|tell|told|need|hate|understand|understood|trust|remember|follow|follows|followed)$/,PR=/^(with|for|to|from|about|without|like|behind|near|after|before|between|against)$/,ADVT=/^(yesterday|today|tomorrow|well|very|every|last|now|again|too|so|a|at|in|on|there|here)$/;
   for(let i=0;i<n-1;i++){const x=L[i+1];if(!CKOBJ[x]||x==='i'&&L[i]!=='with'&&L[i]!=='for'&&L[i]!=='to')continue;if(brk(i))continue;const w=L[i];const after=L[i+2];
    if(VT.test(w)&&(ends(i+1)||ADVT.test(after||''))&&!(x==='you'))fix(i+1,1,CKOBJ[x],`אחרי פועל באים me / him / her / us / them: I know ${CKOBJ[x]}. he / she / we / they באים רק לפני הפועל, כמי שעושה את הפעולה.`);
    else if(PR.test(w)&&(ends(i+1)||!after||!(isV(after)||b3(after)||bP(after)||/^(is|are|was|were|has|had|will|would|can|could|'s|'re)$/.test(after)))&&!(w==='like'&&L[i-1]&&/^(look|looks|looked|sound|sounds|seem|seems|feel|feels)$/.test(L[i-1])===false&&false))fix(i+1,1,CKOBJ[x],`אחרי מילת יחס (with, for, to, about) באים me / him / her / us / them: with ${CKOBJ[x]}, for ${CKOBJ[x]}.`)}});
 
  /* help to me, explain me, said me, asked from him, call to him */
+ R.c('obj');
  R.push(()=>{const OB=/^(me|him|her|us|them)$/;for(let i=0;i<n-1;i++){const w=L[i],x=L[i+1];if(brk(i))continue;
   if(/^(help|helps|helped|call|calls|called|ask|asks|asked|thank|thanks|thanked|meet|meets|met|tell|tells|told|answer|answered|phone|text|texted|invite|invited|love|loves|hug|kiss|marry|married|remind|reminded|contact|contacted)$/.test(w)&&x==='to'&&OB.test(L[i+2]||'')&&!(w==='married'&&false)){fix(i+1,1,'',`${w} בא ישר עם מי, בלי to: ${w} ${L[i+2]}. בעברית ״עוזרת לי״ או ״מתקשר אליו״ עם מילת יחס, ובאנגלית אין כאן מילת יחס.`);continue}
   if(/^(say|says|said|saying)$/.test(w)&&OB.test(x)&&L[i-1]!=='to'){const t={say:'tell',says:'tells',said:'told',saying:'telling'}[w];fix(i,1,t,`say לא בא ישר עם מי. כשאומרים למישהו, משתמשים ב־tell: He ${t==='told'?'told':'tells'} me to wait. או: He said to me.`);continue}
@@ -244,6 +267,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
   if(w==='thank'&&x==='you'&&L[i+2]==='that'&&CKSUB[L[i+3]]&&(bP(L[i+4])||isV(L[i+4]))){const b=bP(L[i+4])&&bP(L[i+4])!==L[i+4]?bP(L[i+4]):L[i+4];fix(i+2,3,'for '+ing(b),`״תודה שבאת״ באנגלית: Thank you for coming. אחרי thank you בא for ופועל עם ing, לא that.`,{soft:1});continue}}});
 
  /* to + verb or verb + ing: enjoy to cook, want go, know to swim, used to work, let me to, made me to, decided to don't */
+ R.c('to');
  R.push(()=>{for(let i=0;i<n-1;i++){const w=L[i],x=L[i+1];if(brk(i))continue;
   if(/^(enjoy|enjoys|enjoyed|finish|finished|finishes|avoid|avoided|mind|keep|kept|suggest|suggested|practice|practiced|miss|missed|consider|considered|imagine|recommend|recommended|admit|admitted|deny|denied|quit)$/.test(w)&&x==='to'&&isV(L[i+2]||'')&&!(w==='miss'||w==='missed')&&!/^(the|a|my)$/.test(L[i+2])){fix(i+1,2,ing(L[i+2]),`אחרי ${w} בא פועל עם ing, לא to: I enjoy cooking. She finished eating. אלו פעלים שאחריהם תמיד ing, ולומדים אותם כרשימה.`);continue}
   if(/^(want|wants|wanted|hope|hopes|hoped|decide|decided|try|tried|forgot|learned)$/.test(w)&&CKVS.has(x)&&x!=='sleep'){if(L[i-1]==='to'||L[i-1]==='the'||L[i-1]==='a')continue;fix(i,2,`${w} to ${x}`,`אחרי ${w} בא to לפני הפועל: I want to go. בעברית ״רוצה ללכת״, וה־ל׳ של ״ללכת״ היא ה־to.`);continue}
@@ -264,16 +288,19 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
  function OB2(x){return /^(me|him|her|us|them|you|people|everyone)$/.test(x||'')}
 
  /* missing be: I tired, She very busy, I going to, I working */
+ R.c('nobe');
  R.push(()=>{for(let i=0;i<n-1;i++){const s=CKSUB[L[i]];if(!s||!cst(i)||i>0&&/^(that|which|who)$/.test(L[i-1])&&false)continue;let j=i+1;const adv=/^(very|so|really|too|not)$/.test(L[j])?L[j++]:'';const x=L[j];if(j>=n||brk(j-1))continue;const be=s===1?'am':s===3?'is':'are',S=pron(L[i]),SB=S==='I'?"I'm":S+(s===3?"'s":"'re");
   if(CKPRED.has(x)&&!/^(here|there|home|right|fine|good|bad|great|ok|okay)$/.test(x)&&!(L[i]==='it'&&!/^(cold|hot|late|nice|good|bad|ok|great|fine)$/.test(x))&&!(isV(x))){if(i>0&&isV(L[i-1])&&!CKCONJ.has(L[i-1]))continue;fix(i,1,SB,`חסר ${be}. בעברית אומרים ״אני עייף״ בלי פועל, ובאנגלית תמיד יש פועל: ${S==='I'?"I'm":S+' '+be} ${adv?adv+' ':''}${x}. כשאין פועל אחר במשפט, am / is / are הם הפועל.`);continue}
   if(x==='going'&&L[j+1]==='to'&&!adv){fix(i,1,SB,`לפני going to צריך am / is / are: ${S==='I'?"I'm":S+' '+be} going to. בלעדיהם חסר החלק שמחבר את מי לפעולה.`);continue}
   if(/ing$/.test(x)&&!NOTING.has(x)&&!adv&&L[i]!=='it'){const b=[x.replace(/ing$/,''),x.replace(/ing$/,'e'),x.replace(/(.)\1ing$/,'$1')].find(y=>isV(y)&&ing(y)===x);if(!b||i>0&&!CKCONJ.has(L[i-1])&&!cst(i))continue;if(i>0&&/^(saw|see|heard|hear|watch|watched|found|imagine|left|keep|kept|felt|feel|noticed|caught)$/.test(L[i-2]||''))continue;{let e=j;while(e<n-1&&!brk(e))e++;if(/,/.test(T[e].b)&&CKSUB[L[e+1]])continue}fix(i,1,SB,`פעולה שקורה עכשיו בונים עם am / is / are + ing: ${S==='I'?"I'm":S+' '+be} ${x}. בלי ${be} חסר החלק שאומר מי ומתי.`)}}});
 
  /* am / is / are + know-ing: I'm knowing, She is needing */
+ R.c('state');
  R.push(()=>{for(let i=0;i<n-1;i++){const s=subjAt(i);if(!s)continue;let j=i+1,be=s.v;if(!be){be=L[j];j++}if(!(be in CKBEV||be in CKBEP))continue;const x=L[j];if(!x||!/ing$/.test(x))continue;const b=[x.replace(/ing$/,''),x.replace(/ing$/,'e')].find(y=>CKSTATE.has(y)&&ing(y)===x);if(!b)continue;
   const past=be in CKBEP,S=pron(s.w);fix(i,j-i+1,`${S} ${past?ckPast(b):s3x(s.p,b)}`,`${b} הוא פועל של מצב (מה שיודעים, צריכים, רוצים), ולא בא עם ing גם כשמדברים על עכשיו: ${S} ${past?ckPast(b):s3x(s.p,b)}. ing מתאים לפעולה שקורה וזזה: I'm working.`)}});
 
  /* agreement: you was, people is, everyone are, there is two, he are, I is */
+ R.c('agr');
  R.push(()=>{for(let i=0;i<n-1;i++){const w=L[i],x=L[i+1];if(brk(i))continue;if(i>0&&/^(if|wish|as|though)$/.test(L[i-1]))continue;
   if(/^(you|we|they)$/.test(w)&&x==='was'&&cst(i)){fix(i+1,1,'were',`עם you / we / they בעבר בא were. רק I / he / she / it הולכים עם was.`);continue}
   if(/^(he|she|it|i)$/.test(w)&&x==='were'&&cst(i)&&!(i>0&&/^(if|wish|as|though)$/.test(L[i-1]))&&!/\b(if|wish)\b/.test(L.slice(Math.max(0,i-4),i).join(' '))){fix(i+1,1,'was',`עם ${pron(w)} בעבר בא was. were הולך עם you / we / they (ואחרי if: If I were you).`);continue}
@@ -286,12 +313,14 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
   if(w==="there's"&&/^(two|three|four|five|six|seven|eight|nine|ten|many|several|\d+)$/.test(x)){fix(i,1,'there are',`לפני רבים אומרים there are: There are two beds. there's בא לפני אחד.`);continue}}});
 
  /* make / do */
+ R.c('makedo');
  R.push(()=>{const MK=new Set('decision decisions mistake mistakes progress effort money friends plan plans suggestion suggestions noise difference choice choices'.split(' ')),DO=new Set('homework research business favor favour exercise dishes laundry shopping job work test'.split(' '));
   for(let i=0;i<n-1;i++){const w=L[i];const isDo=COLF[w]&&COLF[w].includes('do'),isMk=COLF[w]&&COLF[w].includes('make');if(!isDo&&!isMk)continue;let j=i+1;if(/^(a|an|the|my|your|his|her|our|their|some|no|any|many|big|lot|lots|of|this|that|good|bad|great|huge|important)$/.test(L[j]))j++;if(/^(a|an|the|my|of|lot|lots|big|good|important)$/.test(L[j]))j++;if(j>i+3||j>=n||!span(i,j)||isV(L[j+1]||'')&&!brk(j))continue;const x=L[j];
    if(isDo&&MK.has(x)&&!(x==='money'&&false)&&!/^(work)$/.test(x)){const f=COLV.make.split(' ')[COLV.do.split(' ').indexOf(w)]||'make';fix(i,1,f,`עם ${x} אומרים make, לא do: make a decision, make a mistake, make progress. אלו צירופים קבועים: אין כלל, לומדים אותם כיחידה.`)}
    else if(isMk&&DO.has(x)&&!/^(work|job|test)$/.test(x)){const f=COLV.do.split(' ')[COLV.make.split(' ').indexOf(w)]||'do';fix(i,1,f,`עם ${x} אומרים do, לא make: do homework, do research, do a favor. אלו צירופים קבועים שלומדים כיחידה.`)}}});
 
  /* word for word from Hebrew: open the light, lose the bus, I feel myself good, How do you call, It's depend, I have 34 years, It's cold to me, There is to me */
+ R.c('calque');
  R.push(()=>{for(let i=0;i<n-1;i++){const w=L[i],x=L[i+1];
   if(/^(open|opened|opens|close|closed|closes)$/.test(w)&&(x==='the'||POSS.has(x))&&/^(light|lights|tv|television|computer|ac|air|radio|phone)$/.test(L[i+2]||'')&&!(L[i+2]==='phone'||L[i+2]==='computer'&&/^open/.test(w))){const on=/^open/.test(w),t=(/ed$/.test(w)?'turned':/s$/.test(w)?'turns':'turn')+(on?' on':' off');fix(i,1,t,`מכשירים ואור מדליקים ומכבים עם turn on / turn off: ${t} the ${L[i+2]}. open ו־close הם לדלת, לחלון ולקובץ.`);continue}
   if(/^(lose|lost|losing|loses)$/.test(w)&&(x==='the'||x==='my')&&/^(bus|train|flight|plane|meeting|class|lesson|show)$/.test(L[i+2]||'')){const t={lose:'miss',lost:'missed',losing:'missing',loses:'misses'}[w];fix(i,1,t,`״לפספס״ אוטובוס, רכבת, טיסה או פגישה: ${t}. lose זה לאבד משהו (I lost my keys).`);continue}
@@ -304,6 +333,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
    let k=j;while(k<n-1&&!brk(k)&&!(L[k]==='to'&&/^(me|us)$/.test(L[k+1]||'')))k++;if(k<n-1&&L[k]==='to'&&/^(me|us)$/.test(L[k+1])&&ends(k+1)&&k>j){const who=L[k+1]==='me'?'I':'We';const no=L[j]==='no';const obj=W(no?j+1:j,k-(no?j+1:j));fix(i,k+2-i,`${who} ${no?"don't have":'have'} ${obj}`,`״אין לי זמן״ באנגלית: I don't have time. ״יש לי״ זה I have. there is מספר שמשהו קיים במקום, לא מה שיש למישהו.`);continue}}}});
 
  /* born, passive with a plain verb: I born in, Where did you born, was build */
+ R.c('pass');
  R.push(()=>{for(let i=0;i<n;i++){const w=L[i];if(w==='born'&&i>0){const p=L[i-1];if(CKSUB[p]&&p!=='it'&&cst(i-1)){fix(i-1,2,`${pron(p)} ${CKSUB[p]===2?'were':'was'} born`,`״נולדתי״ באנגלית: I was born. born היא צורה סבילה (נעשה לי), ולכן צריך לפניה was / were.`);continue}
    if(CKSUB[p]&&/^(did|do|does)$/.test(L[i-2]||'')){fix(i-2,3,`${CKSUB[p]===2?'were':'was'} ${pron(p)} born`,`״איפה נולדת?״ באנגלית: Where were you born? born בא עם was / were, לא עם did.`);continue}}
   if(/^(was|were|been|be|is|are)$/.test(w)&&i>0&&!CKSUB[L[i-1]]&&!/^(i'm|it's|he's|she's|you're|we're|they're|there|it|this|that|what|which|who|here|how|where)$/.test(L[i-1])&&!/'s$/.test(L[i-1])){const x=L[i+1];if(x&&CKIRR[x]&&CKIRR[x].pp!==x&&!CKNOTV.has(x)&&CKVS.has(x)&&!brk(i)&&!/^(to)$/.test(L[i+2]||'')&&L[i+2]!=='you'){const who=(()=>{for(let k=i-1;k>=Math.max(0,i-4);k--){if(CKSUB[L[k]])return L[k];if(brk(k))break}return ''})();
@@ -312,6 +342,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
     fix(i+1,1,CKIRR[x].pp,`בסביל (הבית נבנה, המייל נשלח) בא V3 אחרי was / is / been: was built, is written, has been sent. ${x} היא הצורה הבסיסית, ו־V3 שלה ${CKIRR[x].pp}.`)}}}});
 
  /* if / when + will at the start: If it will rain, When I will get home. If I would have, I wish I have */
+ R.c('if');
  R.push(()=>{for(let i=0;i<n-2;i++){if(!st(i))continue;const w=L[i];let j=i+1;if(w==='as'&&L[i+1]==='soon'&&L[i+2]==='as')j=i+3;else if(!/^(if|when|unless|once|after|before|until)$/.test(w))continue;
   const s=subjAt(j);let k,mod;if(s&&s.v){k=j+1;mod=s.v}else if(s||/^(the|my|your|it|we|you)$/.test(L[j])){k=s?j+1:j+2;mod=L[k];k++}else continue;
   if(mod==='will'&&s&&s.v||mod==='will'){const v=L[k];if(!v||!isV(v))continue;const S=s?pron(s.w):W(j,2);const p=s?s.p:3;fix(j,k-j+1,`${S} ${s3x(p,v)}`,`אחרי ${w==='as'?'as soon as':w} מדברים על העתיד בהווה: ${w==='as'?'As soon as I know':w==='if'?'If it rains':'When I get home'}, I'll… ה־will בא רק בחלק השני של המשפט.`);continue}
@@ -319,6 +350,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
   for(let i=0;i<n-2;i++){if(/^(wish|wishes|wished)$/.test(L[i])&&CKSUB[L[i+1]]){const x=L[i+2];const t={have:'had',has:'had',am:'were',is:'were',are:'were',can:'could',will:'would',know:'knew'}[x];if(t&&!(x==='have'&&/ed$|en$|wn$/.test(L[i+3]||''))){fix(i+2,1,t,`אחרי wish מדברים על ההווה בעבר, כי זה לא המצב האמיתי: I wish I had more time. I wish I were taller.`)}}}});
 
  /* the perfect: have just send, has went, I've lost it yesterday, I live here since 2019 */
+ R.c('perf');
  R.push(()=>{for(let i=0;i<n-1;i++){const c=CKCON[L[i]];const isH=/^(have|has|had|haven't|hasn't|hadn't)$/.test(L[i])||c&&c[1]==='have';if(!isH)continue;let j=i+1;if(CKSUB[L[j]]&&/^(have|has|had)$/.test(L[i]))j++;if(/^(just|already|never|ever|not|recently|finally|also)$/.test(L[j]))j++;if(j>=n||brk(j-1))continue;const v=L[j];
   if(CKPB[v]&&CKIRR[CKPB[v]]&&CKIRR[CKPB[v]].pp!==v&&!/^(was|were|had|got)$/.test(v)&&!(CKPPB[v])){fix(j,1,CKIRR[CKPB[v]].pp,`אחרי have / has / had בא V3, לא עבר: has gone, have seen, had written. ${v} הוא העבר הפשוט, ו־V3 של ${CKPB[v]} הוא ${CKIRR[CKPB[v]].pp}.`);continue}
   if(CKVS.has(v)&&CKIRR[v]&&CKIRR[v].pp!==v&&(j>i+1||/^(have|has|had)$/.test(L[i])&&!/^(to)$/.test(L[j+1]||'')&&!['have','has','had'].includes(L[i])===false)&&!/^(to)$/.test(L[j+1]||'')&&(j>i+1||!/^(have|has|had)$/.test(L[i])||/^(just|already|never|ever)$/.test(L[j-1]))){if(j===i+1&&/^(have|has|had)$/.test(L[i]))continue;fix(j,1,CKIRR[v].pp,`אחרי have / has בא V3: I've just sent it, Have you seen it? ${v} היא הצורה הבסיסית, ו־V3 שלה ${CKIRR[v].pp}.`);continue}}
@@ -328,11 +360,13 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
    if(L.slice(i,sinceAt).some(x=>/^(have|has|had|'ve|been|was|were|did|will)$/.test(x)||/'ve$/.test(x)))continue;fix(i,k,to,`כשמשהו התחיל בעבר ועדיין נמשך, עם since או for, משתמשים ב־have + V3: I've lived here since 2019. I've been here since Monday. בעברית אומרים ״אני גר כאן מ־2019״ בהווה, ובאנגלית ההווה לבד אומר שזה לא קשור לעבר.`)}});
 
  /* I live here for three years → I've lived here for three years */
+ R.c('perf');
  R.push(()=>{for(let i=0;i<n-3;i++){const s=CKSUB[L[i]];if(!s||!cst(i)||L[i]==='it')continue;let j=i+1;if(CKADV.has(L[j])&&L[j]!=='still')j++;const v=L[j];const b=/^(live|lives|work|works|study|studies|know|knows|teach|teaches)$/.test(v||'')?(b3(v)||v):null;if(!b||brk(j-1))continue;
   let f=-1;for(let k=j+1;k<Math.min(n,j+8);k++){if(L[k]==='for'&&/^(\d+|a|an|two|three|four|five|six|seven|eight|nine|ten|many|several|almost|over|about)$/.test(L[k+1]||'')&&/^(years?|months?|weeks?|days?|hours?|long|a)$/.test(L[k+2]||'')){f=k;break}if(brk(k))break}if(f<0||!span(i,f))continue;
   let e=f;while(e<n-1&&!brk(e))e++;const cl=L.slice(i,e+1).join(' ');if(/\b(every|each|per|usually|always|often|sometimes|next|more|another|will|going|until|a (day|week|month|year)|during)\b/.test(cl.replace(/^.*?\bfor\b/,m=>m.slice(0,-3)+'for'))&&/\b(every|each|per|usually|always|often|sometimes|next|more|another|will|going|until|during)\b|for \S+ \S+ a (day|week|month|year)/.test(cl))continue;
   const S=pron(L[i]);fix(i,j-i+1,`${S}${s===3?"'s":"'ve"}${j>i+1?' '+L[i+1]:''} ${ckPP(b)}`,`כשמשהו התחיל בעבר ועדיין נמשך, עם for ומשך זמן, משתמשים ב־have + V3: I've lived here for three years. בעברית אומרים בהווה (״אני גר פה שלוש שנים״), ובאנגלית ההווה לבד אומר שזה הרגל, ולא כמה זמן זה כבר נמשך.`)}});
  /* who for people, that after thing, the app that I use it, although…, but, because the rain, because of I */
+ R.c('conn');
  R.push(()=>{for(let i=0;i<n-1;i++){const w=L[i],x=L[i+1];
   if(x==='which'&&/^(friend|friends|man|woman|person|people|guy|girl|boy|teacher|doctor|mother|father|brother|sister|kid|kids|children|student|students|colleague|colleagues|neighbor|neighbors|boss|manager|customer|customers|client|clients|user|users)$/.test(w)&&!brk(i)&&!/,/.test(T[i].b)){fix(i+1,1,'who',`על אנשים אומרים who (או that), לא which: a friend who lives in Haifa. which בא על דברים ובעלי חיים.`);continue}
   if(x==='what'&&/^(thing|something|everything|anything|all|nothing)$/.test(w)&&!brk(i)&&CKSUB[L[i+2]]){fix(i+1,1,'that',`אחרי ${w} אומרים that (או כלום), לא what: the thing that I need, everything (that) I know. what עומד לבד, בלי מילה לפניו: What I need is time.`);continue}
@@ -342,6 +376,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
   if(st(0)&&/^(although|though)$/.test(L[0])||/^(even)$/.test(L[0])&&L[1]==='though'){for(let i=1;i<n;i++)if(L[i]==='but'&&brk(i-1)){fix(i,1,'',`although כבר אומר ״למרות ש…״, ולכן לא מוסיפים but בחלק השני. בעברית ״למרות ש…, אבל…״, ובאנגלית אחד מהם מספיק.`);break}}});
 
  /* the opening of a sentence: Raining. / Is cold. / Possible to…? / Have questions? / Is a pool? / In the hotel have a pool / Never I have seen / What I need it is */
+ R.c('open');
  R.push(()=>{for(let i=0;i<n;i++){if(!st(i))continue;const w=L[i],x=L[i+1];let e=i;while(e<n-1&&!/[.!?]/.test(T[e].b))e++;const q=/\?/.test(T[e].b);
   if(/^(raining|snowing)$/.test(w)&&(ends(i)||/^(again|today|now|outside|hard)$/.test(x||''))){fix(i,1,"it's "+w,`במזג אוויר צריך מי שעושה, גם כשאין כזה: It's raining. It's cold. ה־it לא מצביע על משהו, הוא שם רק כי באנגלית כל משפט צריך אותו.`);continue}
   if(w==='is'&&/^(raining|snowing|cold|hot|late|early|possible|important|nice|true|ok|okay|good|bad|fine|interesting|hard|easy|sunny|windy|warm|dark|boring)$/.test(x||'')&&(ends(i+1)||/^(to|that|today|now|here|outside|in|for)$/.test(L[i+2]||''))&&!q){fix(i,1,"it's",`צריך it בהתחלה: It's ${x}. באנגלית אין משפט בלי מי, גם כשבעברית אומרים רק ״קר״ או ״חשוב״.`);continue}
@@ -358,11 +393,13 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
   if(/^(like)$/.test(w)&&x==='you'&&/^(see|can)$/.test(L[i+2]||'')){fix(i,1,'as',`״כמו שאתם רואים״ באנגלית: As you can see. like לפני משפט שלם נשמע לא רשמי, וב־as נשמע טבעי במצגת.`,{soft:1});continue}}});
 
  /* reported and indirect questions: Do you know where is the station? He asked where do I live */
+ R.c('q');
  R.push(()=>{for(let i=0;i<n-3;i++){if(brk(i)||brk(i+1)&&/^(me|him|her|us|them|you)$/.test(L[i+1]))continue;if(!/^(know|tell|wonder|wondering|idea|remember|asked|ask|understand|sure|explain|show|find)$/.test(L[i])&&!(L[i]==='me'&&/^(tell|show|ask)$/.test(L[i-1]||'')))continue;let j=i+1;if(/^(me|him|her|us|them|you)$/.test(L[j]))j++;const qw=L[j];if(!QW.has(qw)&&qw!=='if')continue;
   const a=L[j+1];if(/^(is|are|was|were)$/.test(a)&&!/^(the|a)$/.test(L[j+2]||'zz')===false){let e=j+2;while(e<n-1&&!brk(e))e++;if(e-j<=5&&!QW.has(L[j+2])){const np=W(j+2,e-j-1).replace(/[.,!?]$/,'');fix(j+1,e-j,`${np} ${a}`,`בתוך משפט (Do you know where…?) השאלה הופכת לסדר של משפט רגיל: מי, ואז הפועל: Do you know where the station is? הסדר של שאלה (where is) בא רק בשאלה ישירה.`);continue}}
   if(/^(do|does|did)$/.test(a)&&CKSUB[L[j+2]]&&(isV(L[j+3]||'')||b3(L[j+3]||''))){const s=CKSUB[L[j+2]],v=L[j+3];const t=a==='did'?ckPast(v):s===3?s3(v):v;fix(j+1,3,`${pron(L[j+2])} ${t}`,`בתוך משפט (He asked where…) השאלה בסדר של משפט רגיל, בלי do / does / did: He asked where I lived. Do you know what she wants?`)}}});
 
  /* formal and presentation phrases */
+ R.c('formal');
  R.push(()=>{for(let i=0;i<n-1;i++){const w=L[i],x=L[i+1];
   if(/^(rose|rise|rises|increased|decreased|fell|grew|dropped|went)$/.test(w)&&x==='in'&&/%$|^\d+(\.\d+)?$/.test(L[i+2]||'')){fix(i+1,1,'by',`את גודל השינוי אומרים עם by: Sales rose by 20%. in בא לפני מה שהשתנה: an increase in sales.`);continue}
   if(/^(increase|decrease|rise|drop|growth|fall|decline|improvement)$/.test(w)&&x==='of'&&/^(the|sales|prices|revenue|users|costs|profits|traffic|demand|income|numbers)$/.test(L[i+2]||'')&&!/^\d/.test(L[i-1]||'')){fix(i+1,1,'in',`אחרי increase / decrease / rise באה in לפני מה שהשתנה: an increase in sales. of בא לפני הגודל: an increase of 20%.`);continue}
@@ -374,6 +411,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
   if(w==='can'&&x==='you'&&L[i+2]==='help'&&L[i+3]==='you'){fix(i+1,1,'I',`״אפשר לעזור לך?״ באנגלית: Can I help you? מי שעוזר הוא I.`);continue}}});
 
  /* capitals: i, days, months, languages, countries */
+ R.c('caps');
  R.push(()=>{if(o.speech)return;for(let i=0;i<n;i++){const w=T[i].w;if(w==='i'||/^i'(m|ve|ll|d)$/.test(w))fix(i,1,'I'+w.slice(1),`I (״אני״) נכתב תמיד באות גדולה, גם באמצע המשפט.`,{soft:1});else if(CKCAP[w]&&w===w.toLowerCase()&&!(w==='english'&&false))fix(i,1,CKCAP[w],`${CKDAY.has(w)?'ימים בשבוע':CKMON.has(w)?'חודשים':/^(english|hebrew|arabic|french|spanish|russian|german|italian|chinese|japanese)$/.test(w)?'שפות':'שמות של מקומות ואנשים מכל מקום'} נכתבים באנגלית באות גדולה: ${CKCAP[w]}.`,{soft:1})}});
 
 
@@ -381,6 +419,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
  const ACTV=/^(eat|cook|sleep|watch|read|write|play|talk|run|walk|drive|study|wait|rain|snow|drink|sit|stand|listen|dance|sing|swim|shower|clean|wash|do|make)$/;
  const PASV=new Set('sent made built written signed fixed delivered approved paid done taken given sold bought found stolen cancelled canceled booked printed installed checked tested repaired shipped received published translated invited hired told asked informed updated solved'.split(' '));
  const thing=i=>{const a=L[i-1],b=L[i-2];if(/^(it|this|that)$/.test(a||''))return true;if(a&&/^(the|my|your|his|her|our|their|this|that|a|an)$/.test(b||'')&&!CKJOBN.has(a)&&!/^(man|woman|guy|boy|girl|people|kids|children|team|boss|client|customer|friend|user|manager|teacher)$/.test(a)&&!CKSUB[a])return true;return false};
+ R.c('misc');
  R.push(()=>{for(let i=0;i<n;i++){const w=L[i],x=L[i+1];
   /* I go yesterday → I went yesterday; I eat now → I'm eating now */
   if(CKSUB[w]&&x==='have'&&L[i-1]==='if'&&(CKPPB[L[i+2]]||ckEdB(L[i+2]))&&!brk(i+1)){fix(i+1,1,'had',`על משהו שלא קרה בעבר: If I had slept, I wouldn't be tired. אחרי if על העבר בא had + V3.`);continue}
@@ -439,14 +478,14 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
   /* speaks well English, drives careful, speaks English good */
   if(/^(speak|speaks|spoke|speaking)$/.test(w)&&x==='well'&&/^(english|hebrew|french|arabic|spanish|russian|german)$/.test(L[i+2]||'')){fix(i+1,2,`${CKCAP[L[i+2]]||T[i+2].w} well`,`באנגלית לא שמים כלום בין הפועל לבין מה שהוא עושה בו: She speaks English well.`);continue}
   if(/^(drive|drives|drove|speak|speaks|spoke|work|works|worked|sing|sings|sang|talk|talks|talked|write|writes|wrote|play|plays|played|walk|walks|walked|cook|cooks|cooked|answer|answered|explain|explains|explained|dance|dances|danced|swim|swims|swam|type|types|typed|move|moves|moved|run|runs|ran|learn|learns|learned)$/.test(w)){let k=i+1;if(/^(english|hebrew|french|it|the|this|that)$/.test(L[k]||'')&&!brk(i))k++;if(L[k-1]==='the')k++;const a=L[k];const AD={careful:'carefully',quick:'quickly',slow:'slowly',quiet:'quietly',bad:'badly',good:'well',easy:'easily',loud:'loudly',clear:'clearly',nice:'nicely',beautiful:'beautifully',perfect:'perfectly',terrible:'terribly',polite:'politely',safe:'safely',serious:'seriously',fluent:'fluently',correct:'correctly',careless:'carelessly',calm:'calmly',fluently:null};if(AD[a]&&ends(k)&&span(i,k)){fix(k,1,AD[a],`תיאור של איך עושים פעולה מקבל ly: She drives carefully. ${a==='good'?'good הוא חריג: ״טוב״ על פעולה זה well: He speaks English well.':`${a} בלי ly מתאר דבר או אדם: a ${a} driver.`}`);continue}}}});
- R.forEach(f=>f());
+ R.forEach(f=>{CKC=f.c||'';f()});
  out.sort((a,b)=>a.i-b.i);
  /* words the dictionary does not know, and one close word that it knows */
  const spell=[];if(!o.speech)T.forEach((t,i)=>{const w=t.l;if(taken.has(i)||w.length<3&&!CKMIS[w]||!/^[a-z]+$/.test(w)||/^[A-Z]/.test(t.w))return;if(CKMIS[w]){spell.push({w:t.w,to:CKMIS[w],i});return}if(ckKnown(w))return;const c=ckNear(w);if(c)spell.push({w:t.w,to:c,i})});
  /* the sentence again, with the fixes */
  let fixed=null;if(out.length||spell.length){const parts=[];for(let i=0;i<n;i++){const f=out.find(x=>x.i===i);if(f){const last=T[i+f.n-1];const tw=f.to;if(tw)parts.push(T[i].a+tw+last.b);else if(last.b&&parts.length)parts[parts.length-1]+=last.b;i+=f.n-1}else{const sp=spell.find(x=>x.i===i);parts.push(T[i].a+(sp?sp.to:T[i].w)+T[i].b)}}
   fixed=parts.join(' ').replace(/\s+([.,!?;:])/g,'$1').replace(/^\s*([a-z])/,(m,c)=>m.replace(c,c.toUpperCase()));}
- return {said:String(text).trim(),fixed,issues:out,spell:spell.map(x=>({w:x.w,to:x.to})),uses:tool?ckUses(String(text),tool):null}}
+ return {said:String(text).trim(),fixed,issues:out,spell:spell.map(x=>({w:x.w,to:x.to})),spi:spell.map(x=>x.i),uses:tool?ckUses(String(text),tool):null}}
 
 /* is it a word? The tap dictionary, the irregular verbs and the common-words list (content_lex.js), and their endings,
    built the right way (shop → shopping, study → studying, so "shoping" and "studing" are not words) */
@@ -499,7 +538,7 @@ function ckUses(s,tool){const f=CKUSE[tool];if(!f)return null;let r;try{r=f(s)}c
  if(CKSURE[tool]===undefined){const ex=((TM[tool]||{}).examples||[]).map(e=>e.e);let ok=0;ex.forEach(e=>{try{if(f(e))ok++}catch(x){}});CKSURE[tool]=ex.length>=10&&ok/ex.length>=0.95}return CKSURE[tool]?false:null}
 
 /* ---------- what the learner sees ---------- */
-function ckHTML(r,o={}){const real=r.issues.filter(x=>!x.soft),soft=r.issues.filter(x=>x.soft),ns=r.spell.length;let h='';
+function ckHTML(r,o={}){if(typeof ckLog==='function')ckLog(r);const real=r.issues.filter(x=>!x.soft),soft=r.issues.filter(x=>x.soft),ns=r.spell.length;let h='';
  if(real.length)h+=`<h3>${real.length===1?'מצאתי דבר אחד לתקן':`מצאתי ${real.length} דברים לתקן`}</h3>`;else if(ns)h+=`<h3>${ns===1?'מילה אחת לבדוק':`${ns} מילים לבדוק`}</h3>`;else if(soft.length&&!o.mini)h+=`<h3>לא מצאתי טעויות, רק ${soft.length===1?'טיפ אחד':soft.length+' טיפים'}</h3>`;else if(!soft.length)h+=`<h3>לא מצאתי טעויות מוכרות</h3>`;
  h+=real.concat(soft).map(x=>`<div class="ckx${x.soft?' soft':''}"><div class="ckp"><bdi dir="ltr" class="ckf">${esc(x.from)}</bdi><span aria-hidden="true">←</span><bdi dir="ltr" class="ckt">${x.to?esc(x.to):'<s>מוחקים</s>'}</bdi></div><p>${x.soft?'<b>טיפ: </b>':''}${fmt(x.why)}</p></div>`).join('');
  if(r.spell.length)h+=`<div class="ckx soft"><p>${r.spell.map(s=>`את המילה <bdi dir="ltr">${esc(s.w)}</bdi> אני לא מכיר. אולי <bdi dir="ltr" class="ckt">${esc(s.to)}</bdi>?`).join(' ')} אם אתה בטוח במילה, הכל בסדר.</p></div>`;
