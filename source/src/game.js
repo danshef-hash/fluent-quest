@@ -129,7 +129,7 @@ function celebrate(o){CEL.push(o);if(CEL.length>6)CEL.splice(1,CEL.length-6);if(
 /* nothing covers a round or an activity: what was earned waits for its end */
 const celHold=()=>(ARC&&ARC.hold)||typeof location==='object'&&(location.hash==='#session'?!!S&&!S._fin:BUSYRX.test(location.hash||''));
 function nextCel(){if(celHold()){CELON=false;return}const o=CEL.shift();if(!o){CELON=false;return}CELON=true;const d=document.createElement('div');d.className='cel cel-'+o.k;d.setAttribute('role','status');
- const ic=o.k==='level'?'trophy':o.k==='freeze'?'snow':o.k==='quest'?'target':'trophy';
+ const ic=o.k==='level'?'trophy':o.k==='freeze'?'snow':o.k==='quest'?'target':o.k==='flup'?'bolt':'trophy';
  d.innerHTML=`<span class="celt">${trolley(o.k==='level'||o.k==='ach'?'star':'joy',{cls:'hop'})}</span><span class="celx"><b>${esc(o.t)}</b>${o.d?`<br><span class="small">${esc(o.d)}</span>`:''}</span><span class="celic">${achIcon(ic)}</span>`;
  document.body.appendChild(d);sfx('coin');d._t=setTimeout(()=>{d.remove();nextCel()},o.k==='level'?4200:3200)}
 

@@ -108,6 +108,7 @@ function chatSend(){const f=$('#chA');if(!CH||CH.stage!=='talk'||!f)return;const
  if(q.nm){const nm=chatName(v);if(nm)PC.name=nm}
  /* a short answer: once more, as a whole sentence */
  if(j.short&&!CH.tries){CH.tries=1;CH.hint=Math.max(CH.hint,1);const r=chatReact(j,q,n),t=`${r.t} Can you say that in a full sentence?`;CH.log.push(chatSam({t,h:esc(t)},null));save();chatRender();return}
+ if(j.fit&&!j.short&&!j.real&&!q.nm)flBump(q.t,voice?'say':'build');
  if(q.fu&&j.fit&&!j.short)PC.plan={e:chatFirst(j.fixed),d:Date.now()};
  CH.i++;CH.tries=0;CH.hint=0;
  const re=q.nm&&PC.name?{t:`Nice to meet you, ${PC.name}!`,h:esc(`Nice to meet you, ${PC.name}!`)}:chatReact(j,q,n),nx=CH.q[CH.i];
@@ -118,7 +119,7 @@ function chatSkip(){if(!CH||CH.stage!=='talk')return;CH.tok++;chatStopMic();cons
 function chatClose(re){const PC=chatP(),bye=`Thanks${PC.name?', '+PC.name:''}! I really enjoyed talking with you. See you next time!`;
  CH.log.push(chatSam({t:re.t+' '+bye,h:re.h+' '+esc(bye)},null));CH.stage='end';
  const A=CH.log.filter(m=>m.r==='me'&&!m.skip),last={};A.forEach(m=>last[m.q.e]=m);const fin=Object.values(last),n=fin.length,ok=fin.filter(m=>m.j.fit||m.q.nm).length;
- PC.done[CH.id]=(PC.done[CH.id]||0)+1;
+ PC.done[CH.id]=(PC.done[CH.id]||0)+1;if(n)coachMark('talk');
  if(n){addXP(8*n+4*ok);markDay();gameAct('chat');wrapUp({h:'דיברת עם Sam!',sub:CH.c.t,n:[[n,'תשובות'],[ok,'במבנה של השאלה']],tix:4+n,x0:CH.x0,mood:ok===n?'star':'joy',again:['עוד שיחה','data-act="chnew"']})}else save()}
 function chatSave(i){const m=CH&&CH.log[i];if(!m||m.r!=='me'||m.saved)return;const en=m.j.fixed,K=m.q.t;
  storeMine('בשיחה עם Sam: '+m.q.h,{english:en,alternatives:[],parts:bd(en).map(([k,t])=>({part:k,why:t})),explanation:`תשובה בשיחה עם Sam. המבנה: ${GPSNAME[m.j.kind]||m.j.kind}. ${chatWhy(m.q).replace(/\*\*/g,'')}`,more:[],tool:TM[K]?K:'other'});m.saved=1;chatRender()}

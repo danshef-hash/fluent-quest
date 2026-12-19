@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "dist"))
 FIX = os.path.join(HERE, "fixtures")
-VIEWS = ["home", "map", "unit", "place", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "chat", "xray", "progress", "glossary", "scene", "mission",
+VIEWS = ["home", "map", "unit", "place", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "chat", "xray", "fluency", "progress", "glossary", "scene", "mission",
          "unit-u1a", "unit-u1b", "unit-u1c", "unit-u3", "tool-be1", "tool-beq", "tool-ps", "tool-psn", "tool-doq", "tool-whq",
          "scene-u1a", "scene-u1b", "scene-u1c", "scene-u3", "mission-w1", "mission-u3",
          "lab", "compass", "sounds", "sound-th", "sound-ed", "listen", "listen-0", "words", "sixty", "record", "debate", "ladder", "story"]
@@ -692,6 +692,62 @@ def main():
 
         # the path: a new learner in unit u1b, from the first lesson to a tool that stays in memory, words and the unit test
         b = p.chromium.launch(**kw)
+        # the coach: the day's steps above the main button and on the practice screen, a round that pushes structures, and the map
+        cx = b.new_context(viewport={"width": 360, "height": 780})
+        cx.add_init_script(AUTO)
+        pc = cx.new_page()
+        errc = []
+        pc.on("pageerror", lambda e: errc.append(str(e)))
+        pc.goto(url)
+        pc.wait_for_timeout(900)
+        pc.evaluate("""() => { const P = JSON.parse(localStorage.getItem('fq:progress')); P.cu = 'u2a'; const n = Math.floor(Date.now() / 864e5);
+          ['be1', 'beq', 'ps', 'psn', 'doq', 'whq', 'thr', 'hv', 'can'].forEach(id => { P.mem[id] = { b: 2, d: n + 5 }; P.les[id] = { d: 15, t: 1 };
+            P.tools[id] = Object.assign(P.tools[id] || {}, { rec: 8, build: 6, say: id === 'ps' ? 6 : 1, fast: 0 }) });
+          P.xp = 500; localStorage.setItem('fq:progress', JSON.stringify(P)); }""")
+        pc.reload()
+        pc.wait_for_timeout(900)
+        check(pc.locator(".gobar .costrip").count() == 1 and pc.locator(".cta").count() == 1, "home: no coach line above the main button, or a second main button")
+        pc.click(".costrip")
+        pc.wait_for_timeout(200)
+        steps = pc.locator(".modal .costeps li").all_inner_texts()
+        check(len(steps) == 3 and "לקדם שלב" in steps[1] and "Sam" in steps[2], "the coach's day: " + " | ".join(steps))
+        pc.click(".modal .costeps li:nth-child(2) [data-act=coach]")
+        pc.wait_for_timeout(400)
+        check(pc.evaluate("location.hash") == "#session" and pc.locator(".modal").count() == 0, "the coach's round did not start")
+        for step in range(40):
+            if pc.locator(".fin h1").count():
+                break
+            if pc.locator("#opts").count():
+                pc.locator("#opts button:not(:disabled)").first.click()
+            elif pc.locator("#bank").count():
+                pc.locator("#bank button").first.click()
+                pc.click("[data-act=tcheck]")
+            elif pc.locator("#sp").count():
+                pc.fill("#sp", "I work here")
+                for act in ("scheck", "trcheck", "dcheck"):
+                    if pc.locator(f"[data-act={act}]").count():
+                        pc.click(f"[data-act={act}]")
+                        break
+                pc.wait_for_timeout(200)
+            elif special(pc, step):
+                continue
+            pc.wait_for_timeout(60)
+            if pc.locator("[data-act=next]").count():
+                pc.locator("[data-act=next]").last.click()
+            pc.wait_for_timeout(60)
+        check(pc.locator(".fin h1").count() == 1, "the coach's round did not end: " + pc.inner_text("#view")[:160])
+        pc.evaluate("location.hash = '#practice'")
+        pc.wait_for_timeout(300)
+        check(pc.locator(".coachc .costeps li.done").count() == 1 and pc.locator(".cta").count() == 1, "the practice screen: the coach's round is not marked done")
+        pc.evaluate("location.hash = '#fluency'")
+        pc.wait_for_timeout(300)
+        check(pc.locator(".flab").count() >= 5 and pc.locator(".fl4 div").count() == 4, "the map of what I can say is empty")
+        pc.click("[data-act=flab][data-k=routine]")
+        pc.wait_for_timeout(150)
+        check(pc.locator(".flab.on .flr").count() >= 2, "an ability does not show its structures")
+        check(pc.evaluate("document.documentElement.scrollWidth") <= 360, "the map is wider than the screen")
+        check(not errc, "the coach: script errors " + " | ".join(errc[:3]))
+        cx.close()
         ctx3 = b.new_context(viewport={"width": 320, "height": 600})
         pg = ctx3.new_page()
         err3 = []

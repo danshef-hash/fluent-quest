@@ -54,7 +54,7 @@ function vPractice(){const w=warmWait(),due=dueKeys().length+vocDue().length,lef
  const cta=w&&!planOf().warm?['data-act="warm"','מה שחזר היום','חימום קצר']:due?[modeAttr('review','חזרה'),due+' דברים מחכים לך','עוד חזרה']:[modeAttr('mixed','אימון מעורב'),'קצת מהכול, לפי הרמה שלך','אימון מעורב'];
  const say=!learnedTools().length?'אחרי התחנה הראשונה במסלול יהיה לנו כאן המון מה לעשות.':left?(left===1?'נשארה לך משימה אחת להיום.':'נשארו לך '+left+' משימות להיום.')+' כל אחת שווה כרטיסים.':'סיימת את כל המשימות! עכשיו משחקים בשביל הכיף.';
  return `<section class="band"><h1>תרגול</h1>${hostHTML(say,{mood:left?'happy':'star'})}
- ${questsHTML()}
+ ${coachCard()}${questsHTML()}
  <button class="btn cta" ${cta[0]}><span><small>${cta[1]}</small><b>${cta[2]}</b></span>${uIcon('go')}</button>
  <h2 class="ph">משחקים</h2><div class="gcards"><button class="gcard r" data-act="race"><span class="gci"><i lang="en">door</i><i>דלת</i></span><b>מרוץ הזוגות</b><small>${P.stat.raceBest?'שיא: '+P.stat.raceBest+' זוגות':'דקה אחת'}</small></button><button class="gcard b" data-act="bridge"><span class="gci">${LOCO}</span><b>הגשר</b><small>${P.stat.bridgeBest?'שיא: '+P.stat.bridgeBest+' משפטים':'לפני שהרכבת מגיעה'}</small></button><button class="gcard f" data-act="flow"><span class="gck">${uIcon('bolt')}</span><span><b>רכבת מהירה</b><small>${P.stat.flowBest?'שיא: '+P.stat.flowBest+' קמ״ש':'כמה מהר המשפט יוצא לך?'}</small></span></button></div>
  <h2 class="ph">לפי מה שבא לך</h2><div class="shtabs four" role="group" aria-label="סוגי תרגול">${Object.keys(PSHELF).map(k=>`<button data-act="ptab" data-k="${k}" aria-pressed="${k===PTAB}">${PSHELF[k][0]}</button>`).join('')}</div>

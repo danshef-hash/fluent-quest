@@ -82,12 +82,12 @@ function deckUpdate(key,ok){if(!key)return;const d=P.deck[key],now=dayNum(today(
 const dueKeys=()=>{const now=dayNum(today());return Object.keys(P.deck).filter(k=>P.deck[k].d<=now)};
 const accuracy=()=>{const r=P.recent.slice(-20);return r.length<5?0.75:r.reduce((a,b)=>a+b,0)/r.length};
 const accPct=()=>P.answers?Math.round(100*P.correct/P.answers)+'%':'—';
-function rec(it,ok,o={}){const sb=starSnap();P.answers++;if(ok)P.correct++;P.recent.push(ok?1:0);if(P.recent.length>30)P.recent.shift();markDay();
+function rec(it,ok,o={}){const sb=starSnap(),l0=TM[it.t]?flLv(it.t):0;P.answers++;if(ok)P.correct++;P.recent.push(ok?1:0);if(P.recent.length>30)P.recent.shift();markDay();
  const tt=P.tools[it.t];
  if(ok&&tt){if(o.quick)tt.fast=(tt.fast||0)+1;if(o.speed)tt.fast=(tt.fast||0)+1;else if(it.type==='tiles'||it.type==='htiles'||it.type==='wag')tt.build++;else if(['speak','trans','say','chain','flow'].includes(it.type))tt.say++;else tt.rec++}
  rtNote(it,ok);if(!ok){P.err[it.t]=(P.err[it.t]||0)+1;P.err['type_'+it.type]=(P.err['type_'+it.type]||0)+1}
  it._prev=P.deck[it.key]?JSON.parse(JSON.stringify(P.deck[it.key])):null;
- deckUpdate(it.key,ok);gameAnswer(it,ok,sb);save()}
+ deckUpdate(it.key,ok);if(TM[it.t])flWatch(it.t,l0);gameAnswer(it,ok,sb);save()}
 function stars(id){const t=P.tools[id];if(!t)return 0;if(id==='v3')return (t.rec>=20?1:0)+(t.fast>=15?1:0);return (t.rec>=6?1:0)+(t.build>=6?1:0)+(t.say>=6?1:0)+(t.fast>=8?1:0)+(t.indep?1:0)}
 /* The unit on the home screen: the one the learner opened last, or the first built unit of the world the placement chose. */
 function curUnit(){if(P.cu&&UM[P.cu])return UM[P.cu];const w=P.place?P.place.world:-1;return UNITS.find(u=>u.world>=w)||UNITS[UNITS.length-1]}

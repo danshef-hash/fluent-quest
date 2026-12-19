@@ -373,7 +373,7 @@ mark{background:var(--amber);color:var(--onamber);border-radius:5px;padding:0 4p
 .nd.opt{opacity:.7}
 .ndb{position:absolute;top:-40px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;border-radius:10px;padding:4px 14px;z-index:2;animation:bob 1.6s ease-in-out infinite}.ndb::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;margin-left:-6px;background:inherit;transform:rotate(45deg);border-radius:2px}
 @keyframes bob{50%{transform:translateY(-5px)}}
-.unext{padding:10px 16px 90px}
+.unext{padding:10px 16px 90px}.unext.cos{padding-bottom:140px}
 .gobar{position:fixed;left:0;right:0;bottom:calc(63px + env(safe-area-inset-bottom,0px));max-width:760px;margin:0 auto;padding:10px 16px 10px;z-index:5;background:linear-gradient(transparent,var(--bg) 22px)}
 .gobar .cta{min-height:62px;padding:8px 18px 12px!important}.gobar .cta b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gobar .cta small{font-size:13.500px}
 .ring{width:24px;height:24px;transform:rotate(-90deg);flex:none}.ring circle{fill:none;stroke:currentColor;stroke-width:3.500;opacity:.3}.ring .v{opacity:1;stroke:var(--amber);stroke-linecap:round}.ring path{fill:none;stroke:var(--amber);stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round;transform:rotate(90deg);transform-origin:center}
@@ -650,6 +650,32 @@ button.card.chtop{display:flex;flex-direction:column;align-items:flex-start;gap:
 .xrw.on{background:var(--pick);border-color:var(--sky)}
 .xrw.bad{border-color:var(--red);background:var(--nobg)}.xrw.miss{border-style:dashed;border-color:var(--sky)}
 .xrw:disabled{opacity:1;cursor:default}
+/* ---- the coach and the map of fluency ---- */
+.costrip{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 8px;padding:7px 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:start;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.costrip .coi,.costeps .coi{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal);flex:none}
+.costrip .coi svg,.costeps .coi svg{width:20px;height:20px}
+.cost{flex:1;display:flex;flex-direction:column;min-width:0}.cost b{font-size:15px}.cost small{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cosc{display:flex;flex-direction:column;align-items:center;line-height:1.1;text-decoration:none;color:var(--teal)}.cosc b{font-size:18px}.cosc small{font-size:11.5px;color:var(--mut)}
+.coachc{margin:10px 0 14px}.coh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.coh h2{margin:2px 0 6px}
+.coh .cosc{border:2px solid var(--teal);border-radius:14px;padding:6px 10px}
+.costeps{list-style:none;padding:0;margin:8px 0 6px;display:grid;gap:8px}
+.costeps li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--card2)}
+.costeps li.now{background:color-mix(in srgb,var(--teal) 12%,var(--card));border:1px solid var(--teal)}
+.costeps li.done{opacity:.7}.costeps li.done .coi{background:var(--teal);color:#fff}
+.cot{flex:1;display:flex;flex-direction:column;min-width:0}.cot b{font-size:15.5px}.cot small{font-size:13px}
+.cogo{margin:0;min-height:40px;padding:6px 14px;white-space:nowrap}
+.cof{margin:6px 0 0}.insheet .coachc{margin:4px 0 0;border:0;box-shadow:none;padding:0}.insheet .coh .cosc{margin-inline-end:44px}.costeps .ghost.cogo{min-height:36px;font-size:14px;padding:4px 12px}
+.flsum{display:grid;gap:12px}.flbig{display:flex;align-items:center;gap:14px}.flbig b{font-size:40px;color:var(--teal);line-height:1}
+.fl4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fl4 div{background:var(--card2);border-radius:12px;padding:8px 6px;display:flex;flex-direction:column;gap:2px;text-align:center}.fl4 b{font-size:20px}.fl4 span{font-weight:700;font-size:14px}.fl4 small{font-size:11px;line-height:1.3}
+.flab{padding:0;overflow:hidden;margin:10px 0}.flab.on{border-color:var(--teal)}
+.flah{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;background:none;border:0;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.flat{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}.flat b{font-size:16px}
+.flalv{display:flex;flex-direction:column;align-items:center;gap:3px}.flalv small{font-size:12px;color:var(--mut)}
+.fld{display:inline-flex;gap:3px}.fld i{width:10px;height:10px;border-radius:3px;background:var(--line)}.fld i.on{background:var(--teal)}
+.flbar{height:4px;background:var(--line)}.flbar i{display:block;height:100%;background:var(--teal)}
+.flx{padding:10px 14px 14px}.flr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.flown{margin:6px 0}.flx h3{margin:12px 0 4px}.flx .grid2{margin-top:12px}
+.fllater{display:flex;flex-wrap:wrap;gap:6px}
 </style>
 <script>/* Fluent Quest storage guard. Runs before every other script on the page.
    1. All of the app's keys start with "fq:". The address danshef-hash.github.io is shared by several apps, so the prefix
@@ -1075,7 +1101,7 @@ if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-schem
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-19a";
+const APP_VERSION="fq-2026-12-19b";
 /* ---- content_common.js ---- */
 /* Shared by every unit file. Loaded first. */
 window.FQ_CTX = {work:"עבודה",tech:"טכנולוגיה",travel:"טיולים",food:"אוכל",home:"בית ומשפחה",friends:"חברים",fun:"פנאי",feel:"רגשות",learn:"לימודים",daily:"יומיום"};
@@ -18578,6 +18604,38 @@ window.CHAT_RE={good:['That sounds great!','Nice!','Cool!','I love that!',"That'
  bad:['Oh no!',"I'm sorry to hear that.",'Oh, that sounds hard.'],
  no:['Oh, I see.',"That's okay.",'Really?'],never:['Really? Never?','Oh, never? Okay.']};
 
+/* ---- content_coach.js ---- */
+/* ---------- what I can already say (coach.js) ----------
+   The structures of the course, as abilities: what a learner can say with them in real life. t = the ability in Hebrew,
+   e = an example in English, tools = the tools that build it, in the order of the path. Every tool of the course is in one
+   ability at least (test_logic checks it), and the example passes the checker. */
+window.ABIL=[
+ {id:'basic',t:'לבנות משפט פשוט: מי, מה ולמי',e:'I love this song. Give it to me.',tools:['svo','adjn','obj','own','ths','art','the']},
+ {id:'me',t:'להציג את עצמי',e:"I'm Dan. I'm a teacher, and I have a daughter.",tools:['be1','hv','beq']},
+ {id:'routine',t:'לספר על השגרה וההרגלים שלי',e:"I usually get up at seven, but I don't work on Fridays.",tools:['ps','psn','tim','adv','sos']},
+ {id:'ask',t:'לשאול שאלות',e:'Where do you work? Did you like it?',tools:['doq','whq','pstq','tag','sod']},
+ {id:'place',t:'לתאר מה יש ואיפה',e:"There's a small park near my home, and there are a few good cafés.",tools:['thr','plc','qty','mm']},
+ {id:'can',t:'להגיד מה אני יכול, ולבקש',e:"I can't come today. Could you send me the file?",tools:['can','canr','letmake']},
+ {id:'past',t:'לספר מה עשיתי',e:'I visited my parents yesterday, and we had a big dinner.',tools:['pst','pstq','past']},
+ {id:'now',t:'לתאר מה קורה עכשיו ובתקופה הזו',e:"I'm working on a new app these days.",tools:['pc','pcs']},
+ {id:'story',t:'לספר סיפור',e:'I was driving home when my phone rang. I had forgotten my wallet.',tools:['psc','whn','hdd','hbn','stry','hook']},
+ {id:'plans',t:'לדבר על תוכניות ועל העתיד',e:"I'm going to visit Eilat next month. I think it'll be hot.",tools:['gt','wil','mby','fcn','fpf']},
+ {id:'likes',t:'להגיד מה אני אוהב ורוצה',e:'I enjoy cooking, and I want you to try my pasta.',tools:['vto','ving','wantto','rth']},
+ {id:'compare',t:'להשוות',e:'My new phone is faster than the old one. It is the best phone I have had.',tools:['cmp','sup']},
+ {id:'must',t:'חובות ועצות',e:'I have to finish it today. You should try it.',tools:['must','shd']},
+ {id:'exp',t:'לספר על ניסיון ועל מה שחדש',e:"I've never been to Japan, but I've just booked a ticket.",tools:['ever','just','yet']},
+ {id:'dur',t:'להגיד כמה זמן משהו נמשך',e:"I've lived in Gedera for three years.",tools:['dur']},
+ {id:'used',t:'לספר איך היה פעם',e:"I used to play football. Now I'm used to working at night.",tools:['usd','beus']},
+ {id:'if',t:'תנאים ודמיון',e:"If it rains, we'll stay home. If I had more time, I'd travel more.",tools:['if1','if2','mix']},
+ {id:'regret',t:'חרטה וניחושים על מה שקרה',e:'I should have called her. She must have been busy.',tools:['shh','if3','bet','mh','mgh']},
+ {id:'report',t:'לספר מה מישהו אמר או שאל',e:'She told me that she was busy, and she asked if I could wait.',tools:['rep','repq']},
+ {id:'passive',t:'לספר מה נעשה, בלי מי עשה',e:'The report was sent yesterday. I had my car fixed.',tools:['pas','pasm','hsd']},
+ {id:'connect',t:'לחבר רעיונות במשפט אחד',e:'I stayed home because it was raining, which was a good idea.',tools:['conn','rel','nrl','ptc','slf']},
+ {id:'polite',t:'לדבר בנימוס ובמקצועיות',e:'I was wondering if you could help me with the report.',tools:['pol','sft','eml','emf','frm','hedge','polite']},
+ {id:'natural',t:'לדבר טבעי, כמו דובר אנגלית',e:"Let's figure it out. We're on the same page.",tools:['phr','col','idm','iron','wit','inv','cleft']},
+ {id:'present',t:'להציג, לשכנע ולהתווכח',e:"Let's move on to the numbers. Sales rose by 20 percent.",tools:['sig','data','qa','brg','prs','evd','arg','reb','open','clos']}
+];
+
 /* ---- core.js ---- */
 /* Units: every unit file pushes itself to window.UNITS, in world order. TM = tool by id, TU = the unit of a tool.
    The unit marked legacy (u3, the first one built) keeps card keys without a unit id; every later unit uses type:unit:index. */
@@ -18663,12 +18721,12 @@ function deckUpdate(key,ok){if(!key)return;const d=P.deck[key],now=dayNum(today(
 const dueKeys=()=>{const now=dayNum(today());return Object.keys(P.deck).filter(k=>P.deck[k].d<=now)};
 const accuracy=()=>{const r=P.recent.slice(-20);return r.length<5?0.75:r.reduce((a,b)=>a+b,0)/r.length};
 const accPct=()=>P.answers?Math.round(100*P.correct/P.answers)+'%':'—';
-function rec(it,ok,o={}){const sb=starSnap();P.answers++;if(ok)P.correct++;P.recent.push(ok?1:0);if(P.recent.length>30)P.recent.shift();markDay();
+function rec(it,ok,o={}){const sb=starSnap(),l0=TM[it.t]?flLv(it.t):0;P.answers++;if(ok)P.correct++;P.recent.push(ok?1:0);if(P.recent.length>30)P.recent.shift();markDay();
  const tt=P.tools[it.t];
  if(ok&&tt){if(o.quick)tt.fast=(tt.fast||0)+1;if(o.speed)tt.fast=(tt.fast||0)+1;else if(it.type==='tiles'||it.type==='htiles'||it.type==='wag')tt.build++;else if(['speak','trans','say','chain','flow'].includes(it.type))tt.say++;else tt.rec++}
  rtNote(it,ok);if(!ok){P.err[it.t]=(P.err[it.t]||0)+1;P.err['type_'+it.type]=(P.err['type_'+it.type]||0)+1}
  it._prev=P.deck[it.key]?JSON.parse(JSON.stringify(P.deck[it.key])):null;
- deckUpdate(it.key,ok);gameAnswer(it,ok,sb);save()}
+ deckUpdate(it.key,ok);if(TM[it.t])flWatch(it.t,l0);gameAnswer(it,ok,sb);save()}
 function stars(id){const t=P.tools[id];if(!t)return 0;if(id==='v3')return (t.rec>=20?1:0)+(t.fast>=15?1:0);return (t.rec>=6?1:0)+(t.build>=6?1:0)+(t.say>=6?1:0)+(t.fast>=8?1:0)+(t.indep?1:0)}
 /* The unit on the home screen: the one the learner opened last, or the first built unit of the world the placement chose. */
 function curUnit(){if(P.cu&&UM[P.cu])return UM[P.cu];const w=P.place?P.place.world:-1;return UNITS.find(u=>u.world>=w)||UNITS[UNITS.length-1]}
@@ -19807,7 +19865,7 @@ function celebrate(o){CEL.push(o);if(CEL.length>6)CEL.splice(1,CEL.length-6);if(
 /* nothing covers a round or an activity: what was earned waits for its end */
 const celHold=()=>(ARC&&ARC.hold)||typeof location==='object'&&(location.hash==='#session'?!!S&&!S._fin:BUSYRX.test(location.hash||''));
 function nextCel(){if(celHold()){CELON=false;return}const o=CEL.shift();if(!o){CELON=false;return}CELON=true;const d=document.createElement('div');d.className='cel cel-'+o.k;d.setAttribute('role','status');
- const ic=o.k==='level'?'trophy':o.k==='freeze'?'snow':o.k==='quest'?'target':'trophy';
+ const ic=o.k==='level'?'trophy':o.k==='freeze'?'snow':o.k==='quest'?'target':o.k==='flup'?'bolt':'trophy';
  d.innerHTML=`<span class="celt">${trolley(o.k==='level'||o.k==='ach'?'star':'joy',{cls:'hop'})}</span><span class="celx"><b>${esc(o.t)}</b>${o.d?`<br><span class="small">${esc(o.d)}</span>`:''}</span><span class="celic">${achIcon(ic)}</span>`;
  document.body.appendChild(d);sfx('coin');d._t=setTimeout(()=>{d.remove();nextCel()},o.k==='level'?4200:3200)}
 
@@ -20272,7 +20330,7 @@ async function scheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp'
 function flip(it){it._flipped=true;P.correct++;addXP(XP.answer);if(P.daily){P.daily.correct++;P.daily.types.speak=(P.daily.types.speak||0)+1;questCheck()}if(P.recent.length)P.recent[P.recent.length-1]=1;const tt=P.tools[it.t];if(tt)tt.say++;if(P.err[it.t])P.err[it.t]--;if(P.err['type_'+it.type])P.err['type_'+it.type]--;if(it._prev)P.deck[it.key]=it._prev;else delete P.deck[it.key];S.ok++;S.log[S.log.length-1]=1;const wi=S.wrong.lastIndexOf(it.key);if(wi>=0)S.wrong.splice(wi,1);save();const h=$('#fb h3');if(h)h.innerHTML='<span class="fi">'+ICOK+'</span>המשפט שלך נכון!';const fbx=$('#fb .fb');if(fbx){fbx.classList.remove('no');fbx.classList.add('ok')}}
 function shadowHTML(it){return repHTML(it)}
 function next(){clearTimer();if(!S)return;ttsStop();S.i++;renderSession()}
-function summary(){clearTimer();view.style.paddingBottom='';if(GUIDED.has(S.mode)){guidedSummary();return}const pct=S.done?Math.round(100*S.ok/S.done):0,first=!S._fin,M=S.mode;
+function summary(){clearTimer();view.style.paddingBottom='';if(S&&S.coach)coachMark('climb');if(GUIDED.has(S.mode)){guidedSummary();return}const pct=S.done?Math.round(100*S.ok/S.done):0,first=!S._fin,M=S.mode;
  if(first){const good=pct>=80&&S.done>=5,all=S.done>=8&&S.ok===S.done&&M!=='shadow',ind=M==='indep'&&S.ok>=5&&S.done>=5,tl=P.tools[S.tool];let n=(good?5:2)+(all?3:0);
   if(ind){S._ind=1;if(tl&&!tl.indep){tl.indep=1;addXP(XP.indep);n+=15}}
   if(M==='v3'&&S.done>=10)P.nd.v3=1;if(M==='words'&&good)P.nd.wd=1;
@@ -21880,9 +21938,9 @@ function gpsResHTML(){const r=GP.r,K=gpsK(GP.k,GP.a);const ok=(GPSOK[GP.k]||[GP.
 function gpsDiff(plan,got){const T=k=>(ESTR[k]&&ESTR[k].n)||(GPSX[k]&&GPSX[k].n)||'';return T(got)?`המבנה הזה אומר ״${T(got)}״, ומה שרצית להגיד הוא ״${T(plan)}״. אם התכוונת למה שבנית, הכול בסדר. אם לא, נסה עם המבנה שלמעלה.`:`נסה לבנות את המשפט לפי הרכבת שלמעלה.`}
 function gpsCheck(){const f=$('#gpsT'),v=(f&&f.value||'').trim();if(!v){toast('כתוב או אמור את המשפט באנגלית.');return}if(MICUSED)addSpoken();
  GP.try=v;const ck=ckRun(v,(gpsK(GP.k,GP.a)||{}).tool);GP.r={en:v,st:gpsEn(v),ck};GP.saved=false;sfx(ck.issues.some(x=>!x.soft)?'tap':'clack');renderGps();const r=$('#gpsr');if(r)r.scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'})}
-function gpsSave(){if(!GP||!GP.r)return;const r=GP.r,en=r.ck.fixed&&r.ck.fixed!==r.en?r.ck.fixed:r.en,K=gpsK(GP.k,GP.a),T=TM[K.tool];
+function gpsSave(){if(!GP||!GP.r)return;const r=GP.r,en=r.ck.fixed&&r.ck.fixed!==r.en?r.ck.fixed:r.en,K=gpsK(GP.k,GP.a),T=TM[K.tool];const l0=T?flLv(K.tool):0;
  const why=GP.a.cues.map(c=>c.why).concat(GP.a.note?[GP.a.note]:[]).join(' ');
- storeMine(GP.he,{english:en,alternatives:[],parts:bd(en).map(([k,t])=>({part:k,why:t})),explanation:`המבנה: ${GPSNAME[GP.k]||K.s} (${K.n}). ${why}`,more:T?(T.examples||[]).filter(e=>e.r).slice(0,2).map(e=>({en:e.e.replace(/[{}]/g,''),he:e.h})):[],tool:K.tool||'other'});
+ storeMine(GP.he,{english:en,alternatives:[],parts:bd(en).map(([k,t])=>({part:k,why:t})),explanation:`המבנה: ${GPSNAME[GP.k]||K.s} (${K.n}). ${why}`,more:T?(T.examples||[]).filter(e=>e.r).slice(0,2).map(e=>({en:e.e.replace(/[{}]/g,''),he:e.h})):[],tool:K.tool||'other'});if(T)flWatch(K.tool,l0);
  if(GP.pid){MINE=MINE.filter(x=>x.id!==GP.pid);saveMine();GP.pid=null}GP.saved=true;if(cur==='mine'){render();const r=$('#gpsr');if(r)r.scrollIntoView({block:'start'})}}
 function renderGps(){const b=$('#mbox');if(b)b.innerHTML=gpsHTML()}
 /* reading the boxes before a change: the verb that was typed stays */
@@ -21999,6 +22057,7 @@ function chatSend(){const f=$('#chA');if(!CH||CH.stage!=='talk'||!f)return;const
  if(q.nm){const nm=chatName(v);if(nm)PC.name=nm}
  /* a short answer: once more, as a whole sentence */
  if(j.short&&!CH.tries){CH.tries=1;CH.hint=Math.max(CH.hint,1);const r=chatReact(j,q,n),t=`${r.t} Can you say that in a full sentence?`;CH.log.push(chatSam({t,h:esc(t)},null));save();chatRender();return}
+ if(j.fit&&!j.short&&!j.real&&!q.nm)flBump(q.t,voice?'say':'build');
  if(q.fu&&j.fit&&!j.short)PC.plan={e:chatFirst(j.fixed),d:Date.now()};
  CH.i++;CH.tries=0;CH.hint=0;
  const re=q.nm&&PC.name?{t:`Nice to meet you, ${PC.name}!`,h:esc(`Nice to meet you, ${PC.name}!`)}:chatReact(j,q,n),nx=CH.q[CH.i];
@@ -22009,7 +22068,7 @@ function chatSkip(){if(!CH||CH.stage!=='talk')return;CH.tok++;chatStopMic();cons
 function chatClose(re){const PC=chatP(),bye=`Thanks${PC.name?', '+PC.name:''}! I really enjoyed talking with you. See you next time!`;
  CH.log.push(chatSam({t:re.t+' '+bye,h:re.h+' '+esc(bye)},null));CH.stage='end';
  const A=CH.log.filter(m=>m.r==='me'&&!m.skip),last={};A.forEach(m=>last[m.q.e]=m);const fin=Object.values(last),n=fin.length,ok=fin.filter(m=>m.j.fit||m.q.nm).length;
- PC.done[CH.id]=(PC.done[CH.id]||0)+1;
+ PC.done[CH.id]=(PC.done[CH.id]||0)+1;if(n)coachMark('talk');
  if(n){addXP(8*n+4*ok);markDay();gameAct('chat');wrapUp({h:'דיברת עם Sam!',sub:CH.c.t,n:[[n,'תשובות'],[ok,'במבנה של השאלה']],tix:4+n,x0:CH.x0,mood:ok===n?'star':'joy',again:['עוד שיחה','data-act="chnew"']})}else save()}
 function chatSave(i){const m=CH&&CH.log[i];if(!m||m.r!=='me'||m.saved)return;const en=m.j.fixed,K=m.q.t;
  storeMine('בשיחה עם Sam: '+m.q.h,{english:en,alternatives:[],parts:bd(en).map(([k,t])=>({part:k,why:t})),explanation:`תשובה בשיחה עם Sam. המבנה: ${GPSNAME[m.j.kind]||m.j.kind}. ${chatWhy(m.q).replace(/\*\*/g,'')}`,more:[],tool:TM[K]?K:'other'});m.saved=1;chatRender()}
@@ -22263,7 +22322,7 @@ function xrAct(a,el){const X=XR||(XR={stage:'in',txt:''});
  case 'xropen':{const i=+el.dataset.i;X.open=X.open===i?-1:i;render();const li=document.querySelectorAll('.xrsn')[i];if(li&&X.open===i)try{li.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'})}catch(e){}return}
  case 'xrdrill':X.D=xrDrill(X.S).map(it=>Object.assign({},it,{a:null,ok:false,pick:[]}));if(!X.D.length)return;X.i=0;X.x0=P.xp;X.stage='drill';break;
  case 'xrsee':ttsStop();X.stage='see';break;
- case 'xrans':{const it=X.D[X.i];if(it.a!=null)return;it.a=el.dataset.k;it.ok=it.a===it.k;xrMark(it.ok);break}
+ case 'xrans':{const it=X.D[X.i];if(it.a!=null)return;it.a=el.dataset.k;it.ok=it.a===it.k;xrMark(it.ok);if(it.ok&&xrTool(it.k))flBump(xrTool(it.k),'rec');break}
  case 'xrtap':{const it=X.D[X.i];if(it.a!=null)return;it.a=+el.dataset.i;it.ok=it.spot.includes(it.a);xrMark(it.ok);break}
  case 'xrput':{const it=X.D[X.i];if(it.a!=null)return;it.pick.push(+el.dataset.q);if(it.pick.length===it.Q.length){it.ok=it.a=it.pick.every((q,i)=>it.Q[q]===it.Q[i]);xrMark(it.ok)}break}
  case 'xrun':{const it=X.D[X.i];if(it.a!=null)return;it.pick.splice(+el.dataset.i,1);break}
@@ -22274,6 +22333,107 @@ function xrDone(){const X=XR,ok=X.D.filter(i=>i.ok).length;X.stage='done';markDa
  wrapUp({h:'תרגלת טקסט אמיתי!',sub:'רנטגן דקדוק',n:[[ok,'נכונות'],[X.D.length,'תרגילים']],tix:3+ok,x0:X.x0,mood:ok===X.D.length?'star':'joy',again:['תרגל שוב','data-act="xrdrill"']});render();window.scrollTo(0,0)}
 /* the card on the home screen, until the X-ray has been used once (then the card of the GPS comes back) */
 const xrHome=()=>`<a class="card gpsin1" href="#xray"><span class="gico">${uIcon('scan')}</span><span><b>רנטגן דקדוק</b><span class="small mut">הדבק או שתף כל טקסט באנגלית, וראה את הדקדוק של כל משפט. ואז תרגל אותו.</span></span><span class="lgo">${uIcon('go')}</span></a>`;
+
+/* ---- coach.js ---- */
+/* ---------- the fluency engine: one ladder for every structure, and a coach for every day ----------
+   The goal of the app is to build and say any sentence, without thinking about the rule. So every structure climbs the same
+   four steps, and everything in the app moves it:
+     מבין (understands it when it appears) → בונה (builds a sentence with it, in writing) → אומר (says it aloud) →
+     זורם (it comes out fast and right, without thinking).
+   The evidence is what the app already counts for every tool (P.tools: rec, build, say, fast), the memory of its test
+   (P.mem), the last answers (P.rt), and the learner's own sentences (MINE). A conversation with Sam, a sentence of the GPS
+   and the X-ray add to the same counters (flBump). A step up anywhere is celebrated at the end of that activity.
+   The coach (P.daily.coach) writes the day: a warm-up when one waits, the next lesson of the path, a round that pushes two
+   or three structures exactly one step up (build, say, or the fast train), and a real talk about the learner's life.
+   The abilities (content_coach.js) turn the ladder into what the learner can already say: "to tell what I did". */
+const FLN=['חדש','מבין','בונה','אומר','זורם'];
+const FLD=['עוד לא נפגשתם','מבין אותו כשהוא מופיע','בונה איתו משפט בכתב','אומר אותו בקול','יוצא לך מהר ונכון, בלי לחשוב'];
+const flName=id=>TM[id]?String(TM[id].name).replace(/\*\*/g,''):id;
+const flOwn=id=>MINE.filter(m=>m&&m.tool===id&&m.en).length;
+/* the step of a structure, 0 to 4 */
+function flLv(id){const t=P.tools[id]||{},rec=t.rec||0,b=t.build||0,s=t.say||0,f=t.fast||0;
+ if(!(passed(id)||lesCount(id)>=2||rec>=4||b>=2||s>=2))return 0;
+ if(!(b>=5||s>=5||flOwn(id)>=1))return 1;
+ if(s<5)return 2;
+ return f>=5&&rtOf(id)>=.7?4:3}
+/* a structure that waits for its memory check, or went badly lately, needs a refresh */
+const flFade=id=>{const m=P.mem[id];return !!(m&&m.d<=dayNum(today()))||shaky(id)};
+const flReach=id=>!!TU[id]&&uIdx(TU[id])<=reach();
+/* every structure of the path so far, with its step */
+function flAll(){return T.map(t=>t.id).filter(id=>TU[id]&&(flReach(id)||flLv(id)>0)).map(id=>({id,lv:flLv(id),fade:flFade(id)}))}
+/* one number for the whole picture: the steps climbed, out of all the steps of the structures met */
+function flScore(){const A=flAll().filter(x=>x.lv>0);if(!A.length)return 0;return Math.round(100*A.reduce((a,x)=>a+x.lv,0)/(4*A.length))}
+/* a step up: kept for the coach, and celebrated at the end of the activity it happened in */
+function flWatch(id,l0){const lv=flLv(id);if(lv<=l0||lv<2)return;const d=P.daily;if(!d)return;d.flup=arr(d.flup).concat([[id,lv]]).slice(-30);
+ if(typeof celHold==='function'&&celHold())celebrate({k:'flup',t:`${flName(id)}: ${FLN[lv]}`,d:FLD[lv]})}
+/* evidence from outside the rounds: a conversation, an own sentence, the X-ray */
+function flBump(id,k){if(!TM[id])return;const l0=flLv(id),t=P.tools[id]=P.tools[id]||{};t[k]=(t[k]||0)+1;flWatch(id,l0);save()}
+
+/* ---------- the coach of the day ---------- */
+const coachDay=()=>{rollDay();const d=P.daily;if(!d.coach||typeof d.coach!=='object')d.coach={};return d.coach};
+/* the structures to push today: met, not yet flowing, and the ones that need it most first */
+function coachTargets(n=2,pool){const seed=dayNum(today()),cu=curUnit(),w=cu.world;
+ const ids=(pool||T.map(t=>t.id)).filter(id=>TM[id]&&id!=='v3'&&(pool||flReach(id))&&flLv(id)>=1&&flLv(id)<4);
+ const sc=id=>{const lv=flLv(id),u=UM[TU[id]];let s=[0,3,4,2.5,0][lv];if(flFade(id))s+=3;if(shaky(id))s+=2;if(u&&u.world===w)s+=1.5;if(cu.tools.some(t=>t.id===id))s+=2;if(arr(P.daily.flup).some(x=>x[0]===id))s-=2;return s+((seed*31+id.length*7+id.charCodeAt(0))%10)/10};
+ return ids.sort((a,b)=>sc(b)-sc(a)).slice(0,n)}
+/* the Sam topic that asks the most about these structures */
+function coachTopic(ids){const C=window.CHATS||[];let best=null,bs=-1;C.forEach(c=>{const s=c.q.filter(q=>ids.includes(q.t)).length*3+chatQs(c).q.length-(chatQs(c).hard?6:0)-((chatP().done||{})[c.id]||0);if(s>bs){bs=s;best=c}});return best?best.id:'meet'}
+/* the steps of today. They are fixed when the day starts, so that "done" means the same thing all day */
+function coachSteps(){const c=coachDay();
+ if(!c.made){c.made=1;c.warm=!!warmWait()&&!planOf().warm?1:0;const u=curUnit(),N=nodesOf(u),i=curIdx(N),x=i>=0?N[i]:null;
+  if(x&&(x.k==='lesson'||x.k==='check')&&x.tool)c.learn=[x.tool,x.n];c.tg=coachTargets(c.learn?2:3);c.topic=coachTopic(c.tg);save()}
+ const st=[];
+ if(c.warm)st.push({k:'warm',ic:'repeat',t:'חימום',s:'מה שחוזר אליך היום · 2 דקות',done:!!planOf().warm,attr:'data-act="warm"'});
+ if(c.learn&&TM[c.learn[0]]){const [tl,n]=c.learn;st.push({k:'learn',ic:'book',t:flName(tl),s:'חדש: '+LES[n][0]+' · 3 דקות',done:n===4?passed(tl):lesDone(tl,n)||passed(tl),attr:`data-act="lesson" data-tool="${tl}" data-n="${n}"`})}
+ const tg=arr(c.tg).filter(id=>TM[id]);
+ if(tg.length)st.push({k:'climb',ic:'bolt',t:'לקדם שלב',s:tg.map(id=>`${flName(id).split(':')[0]} → ${FLN[Math.min(4,flLv(id)+1)]}`).join(' · '),done:!!c.climb,attr:'data-act="coach"'});
+ const tp=(window.CHATS||[]).find(x=>x.id===c.topic);if(tp)st.push({k:'talk',ic:'duo',t:'לדבר על החיים שלך',s:'שיחה עם Sam: '+tp.t,done:!!c.talk,attr:`data-act="chgo" data-k="${tp.id}"`});
+ return st}
+const coachMark=k=>{const c=coachDay();if(!c[k]){c[k]=1;save()}};
+/* the round that pushes the targets one step: to build, to say, or (for a structure that is said already) the fast train */
+const CLW=[null,{tiles:3,htiles:2,wag:2,gap:2,trap:2,pick:1,choose:1},{speak:4,trans:3,chain:1,tiles:1,pick:1},{speak:3,trans:3,pick:2,chain:1}];
+function coachItems(ids){const keys=[],items=[];
+ const add=(id,n,W)=>{const k0=keys.length;fill(keys,k0+n,W,{[id]:1});keys.slice(k0).forEach(k=>{const it=mk(k);if(!it)return;if(it.type==='trans')it.t=id;items.push(it)})};
+ ids.forEach(id=>add(id,ids.length>2?4:5,CLW[Math.max(1,Math.min(3,flLv(id)))]));
+ if(items.length<5)ids.forEach(id=>add(id,3,{speak:2,trans:2,tiles:2,gap:1,trap:1}));
+ return spread(items)}
+function coachClimb(ids,title){const c=coachDay(),own=!ids;ids=(ids||arr(c.tg)).filter(id=>TM[id]);if(!ids.length){toast('אחרי השיעור הראשון יהיה למאמן מה לקדם.');return}
+ /* the first target already said aloud: the fast train makes it flow */
+ if(own&&flLv(ids[0])===3){startGuided('flow',ids[0]);if(S){S.coach=1;S.title='לזרום: '+flName(ids[0])}return}
+ const items=coachItems(ids);if(items.length<3){toast('אין כרגע מספיק תרגילים לכלים האלה.');return}
+ S={mode:'coach',tool:null,title:title||'לקדם שלב',items,i:0,ok:0,done:0,log:[],re:new Set(),wrong:[],mem:{},voc:{},combo:0,best:0,t0:Date.now(),x0:P.xp,coach:own?1:0,ids};
+ items.forEach(it=>RECENT.push(it.key));while(RECENT.length>45)RECENT.shift();if(location.hash==='#session')renderSession();else location.hash='#session'}
+
+/* ---------- on the home screen ---------- */
+function coachCard(){if(!learnedTools().length)return '';const st=coachSteps();if(!st.length)return '';const nx=st.find(x=>!x.done),dn=st.filter(x=>x.done).length,up=arr(P.daily.flup).length,sc=flScore();
+ return `<div class="card coachc"><div class="coh"><span><span class="kicker">המאמן שלך</span><h2>${nx?'האימון של היום':'האימון של היום הושלם!'}</h2></span><a class="cosc" href="#fluency" aria-label="מדד השטף ${sc}%, למפה"><b>${sc}%</b><small>שטף</small></a></div>
+ <ol class="costeps">${st.map(x=>`<li class="${x.done?'done':x===nx?'now':''}"><span class="coi">${uIcon(x.done?'check':x.ic)}</span><span class="cot"><b>${esc(x.t)}</b><small class="mut">${esc(x.s)}</small></span>${x.done?'':`<button class="${x===nx?'btn2':'ghost'} cogo" ${x.attr}>התחל</button>`}</li>`).join('')}</ol>
+ <p class="small mut cof">${up?`היום עלית ${up===1?'שלב אחד':up+' שלבים'}. `:''}${dn}/${st.length} · <a href="#fluency">מה אני כבר יכול להגיד</a></p></div>`}
+
+/* ---------- the map: what I can already say ---------- */
+let FLO='';
+function flAbil(a){const ids=a.tools.filter(id=>TM[id]),L=ids.map(id=>({id,lv:flLv(id),fade:flFade(id),reach:flReach(id)})),met=L.filter(x=>x.lv>0||x.reach);
+ const lv=met.length?met.reduce((s,x)=>s+x.lv,0)/met.length:0,own=MINE.filter(m=>m&&ids.includes(m.tool)&&m.en);return {ids,L,met,lv,own,open:met.length>0}}
+const flDots=lv=>`<span class="fld" aria-label="${FLN[lv]}">${[1,2,3,4].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</span>`;
+function vFluency(){const A=window.ABIL||[],all=flAll(),cnt=[1,2,3,4].map(l=>all.filter(x=>x.lv===l).length),sc=flScore(),R=A.map(a=>[a,flAbil(a)]),open=R.filter(([,r])=>r.open),later=R.filter(([,r])=>!r.open);
+ const card=([a,r])=>{const on=FLO===a.id,lvi=Math.round(r.lv);return `<div class="card flab${on?' on':''}"><button class="flah" data-act="flab" data-k="${a.id}" aria-expanded="${on}"><span class="flat"><b>${esc(a.t)}</b><span class="ltr small mut">${esc(a.e)}</span></span><span class="flalv">${flDots(lvi)}<small>${FLN[lvi]}</small></span></button>
+  <div class="flbar" aria-hidden="true"><i style="width:${Math.round(100*r.lv/4)}%"></i></div>
+  ${on?`<div class="flx">${r.L.map(x=>`<a class="flr" href="#tool-${x.id}"><span style="flex:1"><b>${fmt(TM[x.id].name)}</b><br><span class="small mut">${x.lv?FLD[x.lv]:x.reach?'עוד לא התחלת':'בהמשך הדרך'}${x.fade?' · צריך רענון':''}</span></span>${flDots(x.lv)}</a>`).join('')}
+   ${r.own.length?`<h3>המשפטים שלך</h3>${r.own.slice(0,5).map(m=>`<div class="row flown">${playBtn(m.en)}<div class="ltr" style="flex:1">${esc(m.en)}</div></div>`).join('')}`:`<p class="small mut">עוד אין לך כאן משפט משלך. משפט אמיתי על החיים שלך הוא הדרך הכי טובה לזכור מבנה.</p>`}
+   <div class="grid2"><button class="btn2" data-act="flclimb" data-k="${a.id}"${r.met.some(x=>x.lv>=1&&x.lv<4)?'':' disabled'}>לקדם את היכולת</button><button class="btn2" data-act="chgo" data-k="${coachTopic(r.ids)}">לדבר על זה עם Sam</button></div></div>`:''}</div>`};
+ return `<section class="band flu"><div class="kicker"><a href="#progress">אני</a></div><h1>מה אני כבר יכול להגיד</h1>${hostHTML('כל מבנה עולה בארבעה שלבים, עד שהוא יוצא לך לבד. כל מה שאתה עושה באפליקציה מקדם אותו: שיעור, תרגול, משחק, שיחה עם Sam, משפט משלך.',{mood:sc>=50?'star':'happy'})}
+ <div class="card flsum"><div class="flbig"><b>${sc}%</b><span>מדד השטף<br><small class="mut">השלבים שעלית, מתוך כל השלבים של המבנים שפגשת</small></span></div>
+ <div class="fl4">${[1,2,3,4].map(l=>`<div><b>${cnt[l-1]}</b><span>${FLN[l]}</span><small class="mut">${esc(FLD[l])}</small></div>`).join('')}</div></div>
+ <h2 class="ph">היכולות שלך</h2>${open.length?open.map(card).join(''):'<p class="mut">אחרי השיעור הראשון יופיעו כאן היכולות שלך.</p>'}
+ ${later.length?`<h2 class="ph">בהמשך הדרך</h2><div class="fllater">${later.map(([a])=>`<span class="cht nowd">${esc(a.t)}</span>`).join('')}</div>`:''}</section>`}
+function coachAct(a,el){switch(a){
+ case 'coach':coachClimb();break;
+ case 'coachopen':modal(`<div class="coach insheet">${coachCard()}</div>`);break;
+ case 'flab':FLO=FLO===el.dataset.k?'':el.dataset.k;render();break;
+ case 'flclimb':{const A=(window.ABIL||[]).find(x=>x.id===el.dataset.k);if(A){const ids=coachTargets(3,A.tools.filter(id=>TM[id]&&flLv(id)>=1));coachClimb(ids,'לקדם: '+A.t)}break}}}
+/* on the home screen: one line above the main button, and the whole day in a sheet */
+function coachStrip(){if(!learnedTools().length)return '';const st=coachSteps();if(!st.length)return '';const nx=st.find(x=>!x.done),dn=st.filter(x=>x.done).length;
+ return `<button class="costrip" data-act="coachopen" aria-haspopup="dialog"><span class="coi">${uIcon('bolt')}</span><span class="cost"><b>האימון של היום ${dn}/${st.length}</b><small>${nx?'הבא: '+esc(nx.t):'הושלם. כל הכבוד!'}</small></span><span class="cosc"><b>${flScore()}%</b><small>שטף</small></span></button>`}
 
 /* ---- lesson.js ---- */
 /* ---------- lessons, memory and the path ----------
@@ -22775,7 +22935,7 @@ const finBtn=()=>acts('<button class="btn wide" data-act="go" data-h="end">לס�
    body = html, again = [label, attributes], mood, big = more confetti */
 function wrapUp(o){FIN=Object.assign({},o,{tix:addTix(o.tix||0),xp:P.xp-(o.x0??P.xp),seen:false});save();return FIN}
 const goalLine=()=>{const g=goalNow();return `<div class="goalr">${goalRing()}<span>${g.n>=g.of?'<b>היעד היומי הושלם!</b>':`<b>${g.n} מתוך ${g.of}</b> ביעד היומי`}</span></div>`};
-const wonHTML=L=>L.length?`<div class="won">${L.slice(0,3).map(o=>`<div class="memr"><span class="wi">${achIcon(o.k==='freeze'?'snow':o.k==='quest'?'target':'trophy')}</span><b style="flex:1">${esc(o.t)}</b>${o.x?`<span class="tixs">${tixIcon()}+${o.x}</span>`:''}</div>`).join('')}</div>`:'';
+const wonHTML=L=>L.length?`<div class="won">${L.slice(0,3).map(o=>`<div class="memr"><span class="wi">${achIcon(o.k==='freeze'?'snow':o.k==='quest'?'target':o.k==='flup'?'bolt':'trophy')}</span><b style="flex:1">${esc(o.t)}</b>${o.x?`<span class="tixs">${tixIcon()}+${o.x}</span>`:''}</div>`).join('')}</div>`:'';
 const num3=L=>`<div class="fin3">${L.map(([v,l,q,tk])=>{const pre=q==='+'?'+':'',post=q&&q!=='+'?q:'';return `<div>${tk?`<b class="tn"><span data-cu="${v}" data-p="+">+${v}</span>${tixIcon()}</b>`:`<b data-cu="${v}" data-p="${pre}" data-q="${post}">${pre}${v}${post}</b>`}<span>${l}</span></div>`}).join('')}</div>`;
 const items=n=>n===1?'פריט אחד':n+' פריטים';
 const ctaHTML=nx=>`<button class="btn cta" ${nx.attr}><span><small>${esc(nx.s)}</small><b>${fmt(nx.t)}</b></span>${uIcon('go')}</button>`;
@@ -22932,8 +23092,8 @@ function vHome(){rollDay();const u=curUnit(),N=nodesOf(u),cur=curIdx(N),nu=nextU
  ${fresh?`<section class="welcome">${trolley('joy',{cls:'hop'})}<h2>ברוך הבא! אני טרולי</h2><p>לוחצים על הכפתור הצהוב, ומתחילים. כבר יודע קצת אנגלית? מבחן קצר ימצא לך את נקודת ההתחלה.</p><a href="#place" class="btn2">לבדוק את הרמה שלי</a></section>`:bkHTML()}
  <section class="line" data-w="${u.world}" style="height:${R.H}px">${R.svg}${N.filter(x=>x.sign).map(signHTML).join('')}
  ${N.map((x,i)=>`<button class="nd ${x.done?'done':i===cur?'now':x.opt?'opt':''} k-${x.k}" style="top:${x.y}px;--x:${x.x}px" data-act="node" data-i="${i}" aria-label="${esc(x.t)}${x.tool?', '+esc(TM[x.tool].name):''}${x.done?', הושלם':''}">${i===cur?`<span class="ndb">${['resume','warm','boost'].includes(nu.k)?'כאן':'התחל'}</span>`:''}<span class="nc">${uIcon(x.done&&!['check','gate','boss','chest'].includes(x.k)?'check':x.ic)}</span><span class="nl">${esc(x.t)}</span></button>`).join('')}${cur>=0?trolSpot(N,cur,u):''}</section>
- <section class="band unext">${chatHome()}${P.stat.xr?`<a class="card gpsin1" href="#mine"><span class="gico">${uIcon('compass')}</span><span><b>יש לך משפט משלך?</b><span class="small mut">כתוב אותו בעברית, ואגיד לך באיזה מבנה להשתמש ולמה</span></span><span class="lgo">${uIcon('go')}</span></a>`:xrHome()}${nx?`<div class="card" data-w="${nx.world}"><span class="small mut">${cur<0?'מוכן ליחידה הבאה':'בהמשך הדרך'}</span><h2>${esc(nx.title)}</h2><div class="grid2"><a class="btn2" href="#unit-${nx.id}">לעבור אליה</a><button class="btn2" data-act="gate" data-u="${u.id}">${P.nd['g:'+u.id]?'מבחן היחידה שוב':'לדלג עם מבחן'}</button></div></div>`:''}</section>
- <div class="gobar"><button class="btn cta" ${nu.attr}><span><small>${esc(nu.s)}</small><b>${fmt(nu.t)}</b></span>${uIcon('go')}</button></div>`}
+ <section class="band unext${fresh?"":" cos"}">${chatHome()}${P.stat.xr?`<a class="card gpsin1" href="#mine"><span class="gico">${uIcon('compass')}</span><span><b>יש לך משפט משלך?</b><span class="small mut">כתוב אותו בעברית, ואגיד לך באיזה מבנה להשתמש ולמה</span></span><span class="lgo">${uIcon('go')}</span></a>`:xrHome()}${nx?`<div class="card" data-w="${nx.world}"><span class="small mut">${cur<0?'מוכן ליחידה הבאה':'בהמשך הדרך'}</span><h2>${esc(nx.title)}</h2><div class="grid2"><a class="btn2" href="#unit-${nx.id}">לעבור אליה</a><button class="btn2" data-act="gate" data-u="${u.id}">${P.nd['g:'+u.id]?'מבחן היחידה שוב':'לדלג עם מבחן'}</button></div></div>`:''}</section>
+ <div class="gobar">${fresh?'':coachStrip()}<button class="btn cta" ${nu.attr}><span><small>${esc(nu.s)}</small><b>${fmt(nu.t)}</b></span>${uIcon('go')}</button></div>`}
 /* a station that is not the next one: what it is, and a button */
 function nodeSheet(i){const u=curUnit(),N=nodesOf(u),x=N[i];if(!x)return;const cur=curIdx(N);if(i===cur){run(x.attr);return}
  modal(`<div class="msi">${uIcon(x.ic)}</div><h2>${esc(x.t)}</h2>${x.tool?`<p class="mut" style="margin:0 0 4px">${fmt(TM[x.tool].name)}</p>`:''}<p>${fmt(x.d)}</p>${x.lock?'':x.k==='chest'?(x.done?'<p class="mut">כבר פתחת אותה.</p>':`<button class="btn wide" ${x.attr}>לפתוח</button>`):`<button class="btn wide" ${x.attr}>${x.done?'לעשות שוב':'להתחיל'} · ${x.m===1?'דקה':x.m+' דקות'}</button>`}${x.tool?`<button class="btn2 wide" data-act="go" data-h="tool-${x.tool}">המדריך: הסבר ודוגמאות</button>`:x.k==='forms'?'<button class="btn2 wide" data-act="go" data-h="forms">המדריך: כל הצורות</button>':''}${!x.done&&cur>=0&&i>cur?'<p class="mut small" style="text-align:center;margin:10px 0 0">מומלץ לפי הסדר, אבל הכול פתוח.</p>':''}`)}
@@ -23012,7 +23172,7 @@ function vPractice(){const w=warmWait(),due=dueKeys().length+vocDue().length,lef
  const cta=w&&!planOf().warm?['data-act="warm"','מה שחזר היום','חימום קצר']:due?[modeAttr('review','חזרה'),due+' דברים מחכים לך','עוד חזרה']:[modeAttr('mixed','אימון מעורב'),'קצת מהכול, לפי הרמה שלך','אימון מעורב'];
  const say=!learnedTools().length?'אחרי התחנה הראשונה במסלול יהיה לנו כאן המון מה לעשות.':left?(left===1?'נשארה לך משימה אחת להיום.':'נשארו לך '+left+' משימות להיום.')+' כל אחת שווה כרטיסים.':'סיימת את כל המשימות! עכשיו משחקים בשביל הכיף.';
  return `<section class="band"><h1>תרגול</h1>${hostHTML(say,{mood:left?'happy':'star'})}
- ${questsHTML()}
+ ${coachCard()}${questsHTML()}
  <button class="btn cta" ${cta[0]}><span><small>${cta[1]}</small><b>${cta[2]}</b></span>${uIcon('go')}</button>
  <h2 class="ph">משחקים</h2><div class="gcards"><button class="gcard r" data-act="race"><span class="gci"><i lang="en">door</i><i>דלת</i></span><b>מרוץ הזוגות</b><small>${P.stat.raceBest?'שיא: '+P.stat.raceBest+' זוגות':'דקה אחת'}</small></button><button class="gcard b" data-act="bridge"><span class="gci">${LOCO}</span><b>הגשר</b><small>${P.stat.bridgeBest?'שיא: '+P.stat.bridgeBest+' משפטים':'לפני שהרכבת מגיעה'}</small></button><button class="gcard f" data-act="flow"><span class="gck">${uIcon('bolt')}</span><span><b>רכבת מהירה</b><small>${P.stat.flowBest?'שיא: '+P.stat.flowBest+' קמ״ש':'כמה מהר המשפט יוצא לך?'}</small></span></button></div>
  <h2 class="ph">לפי מה שבא לך</h2><div class="shtabs four" role="group" aria-label="סוגי תרגול">${Object.keys(PSHELF).map(k=>`<button data-act="ptab" data-k="${k}" aria-pressed="${k===PTAB}">${PSHELF[k][0]}</button>`).join('')}</div>
@@ -23136,7 +23296,7 @@ function vGloss(){const G=window.GLOSS_GROUPS||[['',Object.keys(GL)]],seen=new S
 /* ---------- router & events ---------- */
 let cur='home';
 const NAV=[['home','המסלול',IC.map],['practice','תרגול',IC.target],['progress','אני',IC.chart]];
-function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'home',unit:'home',learn:'home',forms:'home',glossary:'practice',scene:'home',place:'home',tool:'home',practice:'practice',session:'practice',mission:'practice',lab:'practice',compass:'practice',sounds:'practice',sound:'practice',listen:'practice',words:'practice',sixty:'practice',story:'practice',race:'practice',bridge:'practice',shop:'progress',end:'home',record:'practice',debate:'practice',ladder:'practice',mine:'practice',chat:'practice',xray:'practice',progress:'progress'}[base]||'home';
+function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'home',unit:'home',learn:'home',forms:'home',glossary:'practice',scene:'home',place:'home',tool:'home',practice:'practice',session:'practice',mission:'practice',lab:'practice',compass:'practice',sounds:'practice',sound:'practice',listen:'practice',words:'practice',sixty:'practice',story:'practice',race:'practice',bridge:'practice',shop:'progress',end:'home',record:'practice',debate:'practice',ladder:'practice',mine:'practice',chat:'practice',xray:'practice',fluency:'progress',progress:'progress'}[base]||'home';
  $('#nav').innerHTML=NAV.map(([h,l,i])=>`<a href="#${h}" class="${sec===h?'cur':''}" ${sec===h?'aria-current="page"':''}>${i}<span>${l}</span></a>`).join('')}
 /* Routes: unit-<id>, tool-<id>, scene-<unit id>, mission-<mission id>. unit, learn, scene and mission alone mean the current unit. */
 function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')+1)],has=h.includes('-');
@@ -23144,7 +23304,7 @@ function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')
  /* the old lab is part of the practice screen now; #end without an activity has nothing to show */
  if(h==='lab'){location.replace('#practice');return}if(h==='end'&&!FIN){location.replace('#home');return}
  let html;
- if(base==='learn'||base==='unit')html=vHome();else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='chat')html=vChat();else if(h==='xray')html=vXray();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='end')html=vEnd();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='words')html=vWords();else if(h==='sixty')html=vSixty();else if(h==='story')html=vStory();else if(h==='shop')html=vShop();else if(h==='race')html=vRace();else if(h==='bridge')html=vBridge();else if(h==='record')html=vRecord();else if(h==='debate')html=vDebate();else if(h==='ladder')html=vLadder();else html=vHome();
+ if(base==='learn'||base==='unit')html=vHome();else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='chat')html=vChat();else if(h==='xray')html=vXray();else if(h==='fluency')html=vFluency();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='end')html=vEnd();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='words')html=vWords();else if(h==='sixty')html=vSixty();else if(h==='story')html=vStory();else if(h==='shop')html=vShop();else if(h==='race')html=vRace();else if(h==='bridge')html=vBridge();else if(h==='record')html=vRecord();else if(h==='debate')html=vDebate();else if(h==='ladder')html=vLadder();else html=vHome();
  view.style.paddingBottom='';view.innerHTML=html;nav();topBar();aiChip();tabSpy();if(html&&view.querySelector('.line'))homeRide()}
 /* the train rolls in once, when a screen opens, and not when the same screen is drawn again */
 let ENTER=0,ROUTED=false;
@@ -23166,7 +23326,9 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'start':startSession(el.dataset.mode,el.dataset.tool||null,el.dataset.title);break;
  case 'quit':clearTimer();if(S&&GUIDED.has(S.mode)){if(S.i>0&&S.i<S.items.length&&S.mode!=='flow')toast('נשמר. הכפתור הצהוב יחזיר אותך לאותו מקום.');else if(S.mode!=='flow')P.res=null;save();S=null;location.hash='#home';break}if(S&&S.done)summary();else{S=null;location.hash='#'+(inPath()?'home':BACK)}break;
  case 'leave':if(SND)SND.cur=null;location.hash='#'+(inPath()?'home':BACK);break;
- case 'again':if(S)startSession(S.mode,S.tool,S.title);break;
+ case 'again':if(S&&S.mode==='coach')coachClimb(S.coach?null:S.ids,S.title);else if(S)startSession(S.mode,S.tool,S.title);break;
+ case 'coach':modalOff();coachAct(a,el);break;
+ case 'coachopen':case 'flab':case 'flclimb':coachAct(a,el);break;
  case 'next':next();break;
  case 'lesson':startGuided('lesson',el.dataset.tool,+el.dataset.n);break;
  case 'warm':startGuided('warm');break;

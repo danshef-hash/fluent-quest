@@ -21,7 +21,7 @@ const finBtn=()=>acts('<button class="btn wide" data-act="go" data-h="end">לס�
    body = html, again = [label, attributes], mood, big = more confetti */
 function wrapUp(o){FIN=Object.assign({},o,{tix:addTix(o.tix||0),xp:P.xp-(o.x0??P.xp),seen:false});save();return FIN}
 const goalLine=()=>{const g=goalNow();return `<div class="goalr">${goalRing()}<span>${g.n>=g.of?'<b>היעד היומי הושלם!</b>':`<b>${g.n} מתוך ${g.of}</b> ביעד היומי`}</span></div>`};
-const wonHTML=L=>L.length?`<div class="won">${L.slice(0,3).map(o=>`<div class="memr"><span class="wi">${achIcon(o.k==='freeze'?'snow':o.k==='quest'?'target':'trophy')}</span><b style="flex:1">${esc(o.t)}</b>${o.x?`<span class="tixs">${tixIcon()}+${o.x}</span>`:''}</div>`).join('')}</div>`:'';
+const wonHTML=L=>L.length?`<div class="won">${L.slice(0,3).map(o=>`<div class="memr"><span class="wi">${achIcon(o.k==='freeze'?'snow':o.k==='quest'?'target':o.k==='flup'?'bolt':'trophy')}</span><b style="flex:1">${esc(o.t)}</b>${o.x?`<span class="tixs">${tixIcon()}+${o.x}</span>`:''}</div>`).join('')}</div>`:'';
 const num3=L=>`<div class="fin3">${L.map(([v,l,q,tk])=>{const pre=q==='+'?'+':'',post=q&&q!=='+'?q:'';return `<div>${tk?`<b class="tn"><span data-cu="${v}" data-p="+">+${v}</span>${tixIcon()}</b>`:`<b data-cu="${v}" data-p="${pre}" data-q="${post}">${pre}${v}${post}</b>`}<span>${l}</span></div>`}).join('')}</div>`;
 const items=n=>n===1?'פריט אחד':n+' פריטים';
 const ctaHTML=nx=>`<button class="btn cta" ${nx.attr}><span><small>${esc(nx.s)}</small><b>${fmt(nx.t)}</b></span>${uIcon('go')}</button>`;

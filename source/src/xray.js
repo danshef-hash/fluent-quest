@@ -178,7 +178,7 @@ function xrAct(a,el){const X=XR||(XR={stage:'in',txt:''});
  case 'xropen':{const i=+el.dataset.i;X.open=X.open===i?-1:i;render();const li=document.querySelectorAll('.xrsn')[i];if(li&&X.open===i)try{li.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'})}catch(e){}return}
  case 'xrdrill':X.D=xrDrill(X.S).map(it=>Object.assign({},it,{a:null,ok:false,pick:[]}));if(!X.D.length)return;X.i=0;X.x0=P.xp;X.stage='drill';break;
  case 'xrsee':ttsStop();X.stage='see';break;
- case 'xrans':{const it=X.D[X.i];if(it.a!=null)return;it.a=el.dataset.k;it.ok=it.a===it.k;xrMark(it.ok);break}
+ case 'xrans':{const it=X.D[X.i];if(it.a!=null)return;it.a=el.dataset.k;it.ok=it.a===it.k;xrMark(it.ok);if(it.ok&&xrTool(it.k))flBump(xrTool(it.k),'rec');break}
  case 'xrtap':{const it=X.D[X.i];if(it.a!=null)return;it.a=+el.dataset.i;it.ok=it.spot.includes(it.a);xrMark(it.ok);break}
  case 'xrput':{const it=X.D[X.i];if(it.a!=null)return;it.pick.push(+el.dataset.q);if(it.pick.length===it.Q.length){it.ok=it.a=it.pick.every((q,i)=>it.Q[q]===it.Q[i]);xrMark(it.ok)}break}
  case 'xrun':{const it=X.D[X.i];if(it.a!=null)return;it.pick.splice(+el.dataset.i,1);break}

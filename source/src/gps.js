@@ -352,9 +352,9 @@ function gpsResHTML(){const r=GP.r,K=gpsK(GP.k,GP.a);const ok=(GPSOK[GP.k]||[GP.
 function gpsDiff(plan,got){const T=k=>(ESTR[k]&&ESTR[k].n)||(GPSX[k]&&GPSX[k].n)||'';return T(got)?`המבנה הזה אומר ״${T(got)}״, ומה שרצית להגיד הוא ״${T(plan)}״. אם התכוונת למה שבנית, הכול בסדר. אם לא, נסה עם המבנה שלמעלה.`:`נסה לבנות את המשפט לפי הרכבת שלמעלה.`}
 function gpsCheck(){const f=$('#gpsT'),v=(f&&f.value||'').trim();if(!v){toast('כתוב או אמור את המשפט באנגלית.');return}if(MICUSED)addSpoken();
  GP.try=v;const ck=ckRun(v,(gpsK(GP.k,GP.a)||{}).tool);GP.r={en:v,st:gpsEn(v),ck};GP.saved=false;sfx(ck.issues.some(x=>!x.soft)?'tap':'clack');renderGps();const r=$('#gpsr');if(r)r.scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'})}
-function gpsSave(){if(!GP||!GP.r)return;const r=GP.r,en=r.ck.fixed&&r.ck.fixed!==r.en?r.ck.fixed:r.en,K=gpsK(GP.k,GP.a),T=TM[K.tool];
+function gpsSave(){if(!GP||!GP.r)return;const r=GP.r,en=r.ck.fixed&&r.ck.fixed!==r.en?r.ck.fixed:r.en,K=gpsK(GP.k,GP.a),T=TM[K.tool];const l0=T?flLv(K.tool):0;
  const why=GP.a.cues.map(c=>c.why).concat(GP.a.note?[GP.a.note]:[]).join(' ');
- storeMine(GP.he,{english:en,alternatives:[],parts:bd(en).map(([k,t])=>({part:k,why:t})),explanation:`המבנה: ${GPSNAME[GP.k]||K.s} (${K.n}). ${why}`,more:T?(T.examples||[]).filter(e=>e.r).slice(0,2).map(e=>({en:e.e.replace(/[{}]/g,''),he:e.h})):[],tool:K.tool||'other'});
+ storeMine(GP.he,{english:en,alternatives:[],parts:bd(en).map(([k,t])=>({part:k,why:t})),explanation:`המבנה: ${GPSNAME[GP.k]||K.s} (${K.n}). ${why}`,more:T?(T.examples||[]).filter(e=>e.r).slice(0,2).map(e=>({en:e.e.replace(/[{}]/g,''),he:e.h})):[],tool:K.tool||'other'});if(T)flWatch(K.tool,l0);
  if(GP.pid){MINE=MINE.filter(x=>x.id!==GP.pid);saveMine();GP.pid=null}GP.saved=true;if(cur==='mine'){render();const r=$('#gpsr');if(r)r.scrollIntoView({block:'start'})}}
 function renderGps(){const b=$('#mbox');if(b)b.innerHTML=gpsHTML()}
 /* reading the boxes before a change: the verb that was typed stays */

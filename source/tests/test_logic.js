@@ -25,7 +25,7 @@ function sandbox(stored, tts) {
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
     "SET,gramOn,KEYD,bkDue,curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
-    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,XRSAMPLES,GPSNAME,xrSplit,xrKinds,xrBreak,xrSpot,xrDrill,xrRead,xrPieces,XRRULES,xrWords,chatJudge,chatEcho,chatPast,chatName,chatReact,chatAcc,chatQs,chatFirst,chatLead,CHWHY,getCH:()=>CH,chatBegin,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
+    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,TU,flLv,flWatch,flBump,flScore,flAll,coachSteps,coachTargets,coachItems,coachDay,FLN,XRSAMPLES,GPSNAME,xrSplit,xrKinds,xrBreak,xrSpot,xrDrill,xrRead,xrPieces,XRRULES,xrWords,chatJudge,chatEcho,chatPast,chatName,chatReact,chatAcc,chatQs,chatFirst,chatLead,CHWHY,getCH:()=>CH,chatBegin,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
 }
@@ -1225,6 +1225,53 @@ test("every mistake of the X-ray is one the checker fixes back to the sentence o
   assert.ok(n > 100, "only " + n + " mistakes");
   /* a sentence that already has a mistake gets no other one */
   assert.strictEqual(t.xrBreak("She work from home.").length, 0);
+});
+
+test("every tool of the course is in an ability, and every ability says something true", () => {
+  const A = win.ABIL, seen = new Set(), ids = new Set();
+  for (const a of A) {
+    assert.ok(a.id && !ids.has(a.id) && /[א-ת]/.test(a.t) && a.tools.length, a.id); ids.add(a.id);
+    a.tools.forEach(id => { assert.ok(t.TM[id], a.id + ": no tool " + id); seen.add(id); });
+    const r = t.ckRun(a.e); assert.strictEqual(r.issues.filter(x => !x.soft).length + r.spell.length, 0, a.e);
+  }
+  const miss = Object.keys(t.TM).filter(id => id !== "v3" && t.TU[id] && !seen.has(id)); assert.deepStrictEqual(miss, []);
+});
+
+test("a structure climbs the ladder: understands, builds, says, flows", () => {
+  const S = sandbox(), x = S.t, P = x.getP(); const id = "pc";
+  P.tools[id] = { rec: 0, build: 0, say: 0, fast: 0 }; assert.strictEqual(x.flLv(id), 0);
+  P.tools[id].rec = 4; assert.strictEqual(x.flLv(id), 1);
+  P.tools[id].build = 5; assert.strictEqual(x.flLv(id), 2);
+  P.tools[id].say = 5; assert.strictEqual(x.flLv(id), 3);
+  P.tools[id].fast = 5; P.rt[id] = "1111111111"; assert.strictEqual(x.flLv(id), 4);
+  P.rt[id] = "1010000000"; assert.strictEqual(x.flLv(id), 3);
+  /* an own sentence is building */
+  P.tools.gt = { rec: 4, build: 0, say: 0, fast: 0 }; assert.strictEqual(x.flLv("gt"), 1);
+  x.getMine().push({ id: "m1", he: "x", en: "I'm going to visit my parents.", tool: "gt" }); assert.strictEqual(x.flLv("gt"), 2);
+  /* a step up anywhere is kept for the coach */
+  x.rollDay(); P.tools.wil = { rec: 4, build: 4, say: 0, fast: 0 };
+  const it = x.mk(x.TM.wil.examples.map((e, i) => "tiles:wil:" + i)[0]); x.rec(it, true);
+  assert.strictEqual(x.flLv("wil"), 2); assert.ok(P.daily.flup.some(([k, l]) => k === "wil" && l === 2), JSON.stringify(P.daily.flup));
+  /* evidence from a conversation */
+  P.tools.can = { rec: 4, build: 5, say: 4, fast: 0 }; x.flBump("can", "say"); assert.strictEqual(x.flLv("can"), 3);
+  assert.ok(x.flScore() > 0 && x.flScore() <= 100);
+});
+
+test("the coach writes a day: the next lesson, a round that pushes the right structures one step, and a talk", () => {
+  const S = sandbox(), x = S.t, P = x.getP();
+  P.cu = "u2a"; ["be1", "beq", "ps", "psn", "doq", "whq", "thr", "hv", "can"].forEach(id => { P.mem[id] = { b: 2, d: x.dayNum(x.today()) + 5 }; P.tools[id] = { rec: 8, build: 6, say: id === "ps" ? 6 : 1, fast: 0 }; });
+  x.rollDay(); const st = x.coachSteps(), ks = st.map(s => s.k);
+  assert.ok(ks.includes("learn") && ks.includes("climb") && ks.includes("talk"), ks.join(","));
+  const learn = st.find(s => s.k === "learn"); assert.ok(/data-act="lesson" data-tool="pst"/.test(learn.attr), learn.attr);
+  const tg = x.coachDay().tg; assert.ok(tg.length >= 2); tg.forEach(id => { const l = x.flLv(id); assert.ok(l >= 1 && l <= 3, id + " " + l); });
+  assert.strictEqual(JSON.stringify(x.coachSteps().map(s => s.k)), JSON.stringify(ks), "the day changed");
+  const items = x.coachItems(tg); assert.ok(items.length >= 6, "only " + items.length);
+  items.forEach(it => assert.ok(tg.includes(it.t), it.key));
+  /* a structure that is said already gets speaking, one that is only understood gets building */
+  const sp = x.coachItems(["ps"]), bl = x.coachItems(["thr"]);
+  assert.ok(sp.filter(i => /^(speak|trans|chain)$/.test(i.type)).length >= sp.length / 2, sp.map(i => i.type).join(","));
+  P.tools.thr = { rec: 8, build: 0, say: 0, fast: 0 };
+  const bl2 = x.coachItems(["thr"]); assert.ok(bl2.filter(i => /^(tiles|htiles|wag|gap|trap|pick|choose)$/.test(i.type)).length >= bl2.length / 2, bl2.map(i => i.type).join(","));
 });
 
 console.log(`${passed} passed, ${failed} failed`);
