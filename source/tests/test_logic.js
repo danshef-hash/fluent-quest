@@ -25,7 +25,7 @@ function sandbox(stored, tts) {
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
     "SET,gramOn,KEYD,bkDue,curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
-    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,fxKeys,fxWarm,ckHTML,ckMarkS,ckEnd,TCK,ckKind,ckLog,ckTop,ckTone,ckRead,ckApply,ckDrillItems,ckOk,CKK,CKX,CKSAMPLES,TU,flLv,flWatch,flBump,flScore,flAll,coachSteps,coachTargets,coachItems,coachDay,FLN,XRSAMPLES,GPSNAME,xrSplit,xrKinds,xrBreak,xrSpot,xrDrill,xrRead,xrPieces,XRRULES,xrWords,chatJudge,chatEcho,chatPast,chatName,chatReact,chatAcc,chatQs,chatFirst,chatLead,CHWHY,getCH:()=>CH,chatBegin,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
+    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,fxKeys,fxWarm,ckHTML,ckMarkS,ckEnd,TCK,ckKind,ckLog,ckTop,ckTone,ckRead,ckApply,ckDrillItems,ckOk,ckHint,CKK,CKX,CKSAMPLES,TU,flLv,flWatch,flBump,flScore,flAll,coachSteps,coachTargets,coachItems,coachDay,FLN,XRSAMPLES,GPSNAME,xrSplit,xrKinds,xrBreak,xrSpot,xrDrill,xrRead,xrPieces,XRRULES,xrWords,chatJudge,chatEcho,chatPast,chatName,chatReact,chatAcc,chatQs,chatFirst,chatLead,CHWHY,getCH:()=>CH,chatBegin,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
 }
@@ -1337,6 +1337,31 @@ test("the checker inside the path: every result marks the mistakes in place, and
   const S = sandbox(), x = S.t, P = x.getP(); x.rollDay(); x.ckLog(x.ckRun("My brother work in Haifa."));
   const W = x.fxWarm(2); assert.ok(W.length === 1 && /^fixit:own:/.test(W[0]), JSON.stringify(W));
   const it = x.mk(W[0]); assert.strictEqual(it.good, "My brother works in Haifa."); assert.ok(it.own);
+});
+
+test("a fix of the mistake is a fix: not the wrong word taken out, and the rule of the second try is the rule of this mistake", () => {
+  const g = { bad: "He go to the gym three times a week.", good: "He goes to the gym three times a week." };
+  for (const [v, ok] of [["He to the gym three times a week.", 0], ["He goes to gym three times a week.", 0], ["he goes to the gym 3 times a week", 1], ["He goes to the gym three times a week.", 1]]) assert.strictEqual(t.ckOk(v, g), !!ok, v);
+  const d = { bad: "He don't respond to emails on weekends.", good: "He doesn't respond to emails on weekends." };
+  assert.ok(t.ckOk("He does not respond to emails on weekends.", d) && !t.ckOk("He respond to emails on weekends.", d));
+  const p = { bad: "I live in Gedera since three years.", good: "I've lived in Gedera for three years." };
+  assert.ok(t.ckOk("I have been living in Gedera for three years.", p) && !t.ckOk("I live in Gedera for three years.", p));
+  assert.ok(t.ckOk("I watched a great movie last week.", { bad: "I see a great movie last week.", good: "I saw a great movie last week." }));
+  /* every fix-it step: the wrong word taken out is no fix */
+  for (const id of Object.keys(t.TCK)) {
+    if (!t.TM[id]) continue;
+    t.TM[id].examples.forEach((e, i) => {
+      const it = t.mk("fixit:" + id + ":" + i); if (!it) return; const W = it.bad.split(/\s+/), cut = W.filter((w, j) => !it.spot.includes(j)).join(" ");
+      if (cut.toLowerCase().replace(/[.!?]/g, "") !== it.good.toLowerCase().replace(/[.!?]/g, "")) assert.ok(!t.ckOk(cut, it), it.bad + " → " + cut);
+    });
+  }
+  /* the hint is the rule of this very mistake, without the fixed sentence */
+  const hint = s => { const r = t.ckRun(s), x = r.issues.find(i => !i.soft); return t.ckHint(x, s) };
+  const q = hint("Do you know where is the station?"); assert.ok(/סדר של משפט רגיל/.test(q) && !/the station is/.test(q), q);
+  const v = hint("I very like music."); assert.ok(/really/.test(v) && !/I really like/.test(v), v);
+  const pst = hint("Yesterday I go to the beach."); assert.ok(/בעבר/.test(pst) && !/went/.test(pst), pst);
+  const b = hint("It's the most big city."); assert.ok(!/biggest/.test(b), b);
+  for (const [s] of require("./fixtures/checker.json").bad) { const r = t.ckRun(s); r.issues.filter(i => !i.soft && t.canon(i.from)[0] !== t.canon(i.to)[0]).forEach(i => { const h = t.ckHint(i, s); assert.ok(h && h.length > 10 && !h.includes(t.ckEnd(r).replace(/[.!?]$/, "")), s + " → " + h) }) }
 });
 
 console.log(`${passed} passed, ${failed} failed`);

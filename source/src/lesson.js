@@ -226,7 +226,7 @@ function meCheck(){const f=$('#meT'),v=(f&&f.value||'').trim(),it=S.items[S.i];i
  if(it._ck===v){P.me[it.t]=v;addSpoken();next();return}
  it._ck=v;const r=ckRun(v,it.t,{speech:!!MICUSED}),bad=r.issues.some(x=>!x.soft)||r.spell.length>0,fx=bad&&r.fixed?ckEnd(r):null;it._fix=fx&&fx!==v?fx:null;
  /* the mistakes marked, with the rule and not the answer: the learner fixes first, and the checker's fix is one tap away */
- const box=$('#mefb');if(box)box.innerHTML=ckHTML(r,{tag:(TM[it.t]||{}).tag,self:!!it._fix});meActs(it._fix?'fix':bad?'asis':'ok');sfx(bad?'tap':'clack');
+ const box=$('#mefb');if(box)box.innerHTML=ckHTML(r,{tag:(TM[it.t]||{}).tag,self:!!it._fix});meActs(it._fix?'fix':bad?'asis':'ok');sfx(bad?'tap':'clack');if(f&&it._fix)f.dataset.mrep='1';
  if(f&&!f._ckw){f._ckw=1;f.addEventListener('input',()=>{if(it._ck!==(f.value||'').trim()&&it._ck!==null){it._ck=null;it._fix=null;meActs('again')}})}}
 function meFix(){const f=$('#meT'),it=S.items[S.i];if(f&&it._fix){f.value=it._fix;meCheck()}}
 /* the guided builder: one wagon at a time; a wrong one says why, and stays out */

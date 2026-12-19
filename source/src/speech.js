@@ -65,7 +65,7 @@ let REC=null;
 function toggleDict(id,btn,o={}){const f=document.getElementById(id);if(!SR||!f)return;
  if(REC){try{REC.stop()}catch(e){}return}
  if(navigator.onLine===false){toast('זיהוי דיבור צריך אינטרנט. בלי חיבור אפשר להקליד.');return}
- const base=f.value.trim()?f.value.trim()+' ':'';let fin='';
+ const base=f.dataset.mrep||!f.value.trim()?'':f.value.trim()+' ';let fin='';
  let r;try{r=new SR()}catch(e){return}
  REC=r;const he=btn.dataset.lang==='he-IL';r.lang=he?'he-IL':'en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
  btn.classList.add('rec');btn.setAttribute('aria-pressed','true');

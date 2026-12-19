@@ -34,7 +34,28 @@ const CKHINT={s3:'אחרי he, she, it (או אדם אחד, כמו my brother) �
  calque:'זה תרגום מילה במילה מעברית. באנגלית אומרים את זה אחרת.',forms:'הצורה הזו לא קיימת באנגלית: לפועל או למילה הזו יש צורה מיוחדת.',
  open:'משפט באנגלית צריך מי שעושה ופועל, גם כשבעברית אפשר בלי.',conn:'מילת הקישור לא מתאימה למה שבא אחריה.',makedo:'יש צירופים קבועים עם make ועם do, והם לא כמו בעברית.',
  caps:'באנגלית I, ימים, חודשים, שפות ומדינות כותבים באות גדולה.'};
-const ckHint=x=>CKHINT[ckKind(x)]||'יש במילה המסומנת טעות שדוברי עברית עושים הרבה. נסה לשנות אותה.';
+/* The rule's own reason, which fits this mistake exactly, with the answer hidden: an example that holds the words of the
+   fix (right after a colon, or of three words and more), and a form of the learner's own word that the fix makes
+   (big → biggest, send → sent). Rule words (a / an, there are, have + V3) stay. When too little is left, the kind's rule. */
+const ckTk=s=>(canon(s)[0]||'').split(' ').filter(Boolean);
+function ckHint(x,said){const k=ckKind(x),SD=said?new Set(ckTk(said)):null,dflt=CKHINT[k]||'יש במילה המסומנת טעות שדוברי עברית עושים הרבה. נסה לשנות אותה.',w=String(x&&x.why||'');if(!w)return dflt;
+ const FR=ckTk(x.from||''),to=ckTk(x.to||''),N=to.filter(a=>!FR.includes(a)),ph=' '+to.join(' ')+' ',own=a=>FR.some(f=>a!==f&&f.length>1&&a.length>=f.length&&a.slice(0,3)===f.slice(0,3));
+ if(!N.length&&to.join(' ')===FR.join(' '))return w;
+ let GAP='';if(said&&!N.length&&to.length<FR.length&&x.i>=0){const L=ckToks(said).map(t=>lc(t.w)),q=[L[x.i-1],...toks(x.to||''),L[x.i+(x.n||1)]].filter(Boolean);if(q.length>1)GAP=' '+q.join(' ')+' '}
+ const re=/(?:(?:Yes|No|Well|Oh|OK|Sorry),\s+)?[A-Za-z0-9][A-Za-z0-9'’%\- ]*(?::\d+)?[A-Za-z0-9'’%]*(?:\s*\/\s*[A-Za-z][A-Za-z'’\- ]*[A-Za-z'’])*/g;let o='',last=0,m,hid=0;
+ while((m=re.exec(w))){const s=m[0].trimEnd(),T=ckTk(s);if(!T.length||s.includes('/'))continue;
+  const nw=T.filter(a=>N.includes(a)),has=nw.length>0||to.length>1&&(' '+T.join(' ')+' ').includes(ph),col=/:\s*$/.test(w.slice(0,m.index));
+  /* an example later on is the answer when it is like the learner's sentence: two more of its words. When the fix only takes
+     words away, an example with the words around the gap side by side (came for to help → came to) is the answer too */
+  const like=SD?T.filter(a=>!nw.includes(a)&&SD.has(a)).length>=2:T.length>2,fixd=GAP&&(' '+toks(s).join(' ')+' ').includes(GAP.trimEnd());
+  if(has&&(col||like||nw.some(own))||fixd){let e=m.index+s.length,c='\u0001';if(w[e]==='…')e++;if(/[?!.]/.test(w[e]||'')){c='\u0002';e++}o+=w.slice(last,m.index)+c;last=e;hid++}}
+ o+=w.slice(last);if(!hid)return w;
+ /* hidden examples right after a colon go with it (and an "או" between them); a hidden one later in a list goes with its comma */
+ o=o.replace(/:\s*([\u0001\u0002](?:\s*,?\s*(?:או\s+)?[\u0001\u0002])*)(\s*,)?\s*(או\s+)?/g,(a,c,cm,ow,at,str)=>c.endsWith('\u0002')?'. '+(ow||''):ow?(/^[A-Za-z]/.test(str.slice(at+a.length))?': ':', '+ow):cm?(/^[A-Za-z' ]+…/.test(str.slice(at+a.length))?'\u0003':': '):' ')
+  .replace(/\u0003[A-Za-z' ]+…\s*/g,'. ').replace(/^[\u0001\u0002]\s*,\s*/,'')
+  .replace(/,\s*[\u0001\u0002]/g,a=>a.endsWith('\u0002')?'.':'').replace(/[\u0001\u0002]/g,'…').replace(/\(\s*(…\s*,?\s*)+\)/g,'')
+  .replace(/([.?!])\s*…\.?(?=\s|$)/g,'$1').replace(/\s+([.,):?])/g,'$1').replace(/\.(\s*\.)+/g,'.').replace(/\s{2,}/g,' ').trim();
+ return (o.match(/[\u0590-\u05FF]+/g)||[]).length<2||/…\s*,\s*…/.test(o)?dflt:o}
 /* the kind of one mistake: the rule's kind, made sharper by what changed */
 function ckKind(x){const f=String(x.from||'').toLowerCase(),t=String(x.to||'').toLowerCase(),c=x.c||'misc';
  if((/^(a|an|such a|such an) /.test(t)&&t.endsWith(f.replace(/^so /,'')))||/^(a|an|the)$/.test(f)&&(!t||/^(a|an|the)$/.test(t)))return 'art';
@@ -113,19 +134,25 @@ function ckDrillItems(k,n=8){const D=ckdP(),out=[],seen=new Set();
 function ckBreak(s,ids){const want=XRN(s);for(const [id,f] of XRRULES){if(!ids.includes(id))continue;const b=f(s);if(!b||b===s)continue;const r=ckRun(b),real=r.issues.filter(x=>!x.soft);
   if(real.length&&r.fixed&&XRN(r.fixed)===want&&!ckRun(s).issues.some(x=>!x.soft))return {id,bad:b,why:real[0].why}}return null}
 const ckCan=k=>!!CKX[k]||arr((ckdP().k[k]||{}).ex).length>0;
-/* the answer is the right sentence, or a sentence the checker finds no mistake in and that is almost the same */
-function ckOk(v,it){if(XRN(v)===XRN(it.good))return true;const r=ckRun(v);return !r.issues.some(x=>!x.soft)&&!r.spell.length&&XRN(v)!==XRN(it.bad)&&auNearW(it.good,v)>=.85}
+/* The answer is the right sentence, or another fix of the same mistake: a sentence the checker finds no mistake in, that keeps
+   every word of the right one but those the fix puts in (I watched for I saw), and that puts in words of its own where the fix
+   does. Taking the wrong word out (He to the gym) or another word with it (He goes to gym) is no fix. */
+function ckOk(v,it){const end=s=>String(s).trim().replace(/[.!?\s]+$/,'');if(XRN(it.good)===XRN(it.bad))return end(v)===end(it.good);if(XRN(v)===XRN(it.good))return true;
+ const r=ckRun(v);if(r.issues.some(x=>!x.soft)||r.spell.length||XRN(v)===XRN(it.bad))return false;
+ const B=ckTk(it.bad),G=ckTk(it.good),V=ckTk(v),bg=lcs(B,G),gv=lcs(G,V),need=G.filter((a,i)=>!bg.ub[i]);
+ if(G.some((a,i)=>{if(gv.ua[i])return false;const k=need.indexOf(a);if(k<0)return true;need.splice(k,1);return false}))return false;
+ return V.length-lcs(B,V).len>=G.length-bg.len&&gv.len/Math.max(G.length,V.length)>=.7}
 const auNearW=(a,b)=>{const A=words(a).map(lc),B=words(b).map(lc);return A.length?lcs(A,B).len/Math.max(A.length,B.length):0};
 
 /* ---------- the screen ---------- */
 const CKSAMPLES=["Yesterday I go to the beach with my wife and we was very happy.","I live in Gedera since three years and I very like it.","Hey, send me the report ASAP. I want to check it before the meeting.","She don't know how to use the new app, so I explained her the main steps."];
-function ckGo(t){const v=String(t||'').trim();if(!v)return false;const res=ckRead(v,{speech:!!CK&&CK.voice});CK=Object.assign(CK||{},{txt:v,res,pick:null,stage:'res',voice:false});res.R.forEach(x=>ckLog(x.r));
+function ckGo(t,o={}){const v=String(t||'').trim();if(!v)return false;const res=ckRead(v,{speech:!!CK&&CK.voice});CK=Object.assign(CK||{},{txt:v,res,pick:null,stage:'res',voice:false});if(!o.sample)res.R.forEach(x=>ckLog(x.r));
  P.stat.ck=(P.stat.ck||0)+1;save();return true}
 function vCheck(){if(!CK)CK={stage:'in',txt:'',pro:false};const X=CK;
  if(X.stage==='drill'){const D=X.drill,it=D.L[D.i],done=it.a!=null;
   return `<section class="play1 ckdr">${shead(100*D.i/D.L.length,'ckdna')}<p class="kicker">${esc((CKK[D.k]||CKK.misc)[0])}</p><h2>${it.own?'משפט שלך מהעבר. תקן אותו:':'תקן את המשפט:'}</h2>
   <div class="ckbad ltr">${esc(it.bad)}</div>${it.hint&&!done&&it.spot?`<p class="small mut">הטעות במילה: <bdi dir="ltr"><b>${esc(it.bad.split(/\s+/)[it.spot[0]]||'')}</b></bdi></p>`:''}
-  <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><textarea id="ckA" rows="2" dir="ltr" spellcheck="false" aria-label="המשפט המתוקן"${done?' disabled':''}>${esc(it.a!=null?it.a:it.bad)}</textarea>${HAS_SR&&!done?micBtn('ckA'):''}</div><div id="err" class="small" style="color:var(--red)"></div>
+  <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><textarea id="ckA" rows="2" dir="ltr" spellcheck="false" aria-label="המשפט המתוקן" data-mrep="1"${done?' disabled':''}>${esc(it.a!=null?it.a:it.bad)}</textarea>${HAS_SR&&!done?micBtn('ckA'):''}</div><div id="err" class="small" style="color:var(--red)"></div>
   ${done?`<div class="fb ${it.ok?'ok':'no'}"><b>${it.ok?'תיקנת!':'כמעט. ככה זה נכון:'}</b><div class="row" style="margin-top:8px">${playBtn(it.good)}<div class="ltr" style="flex:1;font-weight:700;color:var(--teal)">${esc(it.good)}</div></div><p>${fmt(it.why)}</p></div>${acts(`<button class="btn wide" data-act="ckdnext">${D.i+1<D.L.length?'הבא':'סיום'}</button>`)}`
   :acts(`<button class="btn wide" data-act="ckdcheck">בדוק</button>${it.spot&&!it.hint?'<button class="ghost wide" data-act="ckdhint">איפה הטעות?</button>':''}`)}</section>`}
  if(X.stage==='dna'){const D=ckdP(),K=ckTop(),[a,b]=ckTrend(),mx=Math.max(1,...K.map(k=>D.k[k].n));
@@ -157,7 +184,7 @@ function ckAct(a,el){if(!CK)CK={stage:'in',txt:'',pro:false};const X=CK;
  const reread=()=>{const t=X.res.R.map(x=>x.s).join(' ');X.res=ckRead(t);X.txt=t;X.pick=null};
  switch(a){
  case 'ckgo':{const f=$('#ckT'),v=f?f.value:'';X.voice=!!MICUSED;MICUSED=false;if(!ckGo(v)){const e=$('#err');if(e)e.textContent='כתוב משפט באנגלית קודם.';return}break}
- case 'cksample':X.voice=false;ckGo(CKSAMPLES[+el.dataset.i]);break;
+ case 'cksample':X.voice=false;ckGo(CKSAMPLES[+el.dataset.i],{sample:1});break;
  case 'ckpick':X.pick=el.dataset.k||null;break;
  case 'ckfix':{const [si,k]=el.dataset.k.split(':'),x=X.res.R[+si];if(!x)return;const isS=k[0]==='s',j=+k.slice(1);
   const s=isS?ckApply(x.s,{i:x.r.spi[j],n:1,to:x.r.spell[j].to}):ckApply(x.s,x.r.issues[j]);X.res.R[+si].s=s;reread();sfx('ok');break}
@@ -189,12 +216,14 @@ const TCK={ps:['s3','bev'],psn:['s3','neg'],be1:['agr','bev'],beq:['q','agr'],do
 const CKTEST=/^(indep|check|gate|story)$/;
 function ckSelf(it,v,fn){if(!it||it._ck2||!S||CKTEST.test(S.mode))return false;const r=ckRun(v,TM[it.t]?it.t:null,{speech:!!MICUSED});if(!r.issues.some(x=>!x.soft))return false;
  it._ck2=v;it._ck2r=r;it._ckfn=fn;ckLog(r);const fb=$('#fb');if(fb)fb.innerHTML=`<div class="ckself"><h3>רגע לפני התשובה: יש כאן טעות שדוברי עברית עושים</h3>${ckHTML(r,{note:false,mini:1,self:1})}<p><b>תקן במשפט שלך, ובדוק שוב.</b></p><button class="ghost small" data-act="ckgive">תראה לי את התשובה</button></div>`;
- sfx('tap');const b=document.querySelector(`#view [data-act=${fn}]`);if(b)b.textContent='בדוק שוב';const f=$('#sp');if(f)try{f.focus()}catch(e){}return true}
+ sfx('tap');const b=document.querySelector(`#view [data-act=${fn}]`);if(b)b.textContent='בדוק שוב';const f=$('#sp');if(f){f.dataset.mrep='1';try{f.focus()}catch(e){}}return true}
+/* fixed on the second try counts as not known yet: it comes back later in the round, or in the reviews */
+const selfAgain=it=>`<p class="mut small" style="margin:0 0 6px">המשפט יחזור ${S&&S.items.slice(S.i+1).some(x=>x.key===it.key)?'עוד מעט':'בחזרות'}, כדי שתגיד אותו נכון כבר בפעם הראשונה.</p>`;
 /* the second try was right: the kinds of the first mistake count as fixed */
 function ckSelfOk(it){if(!it||!it._ck2r)return;const D=ckdP();it._ck2r.issues.filter(x=>!x.soft).forEach(x=>{const e=D.k[ckKind(x)];if(e)e.fx=(e.fx||0)+1});save()}
 function fxMk(p,key){
  if(p[1]==='own'){let bad='';try{bad=decodeURIComponent(p.slice(2).join(':'))}catch(e){return null}if(!bad)return null;const r=ckRun(bad),x=r.issues.find(y=>!y.soft);if(!x)return null;const k=ckKind(x),tl=(CKK[k]||[])[2];
-  return {type:'fixit',key,t:TM[tl]?tl:'other',src:{e:ckEnd(r),h:''},bad,good:ckEnd(r),why:x.why,kind:k,own:1,spot:xrSpot(bad,ckEnd(r))}}
+  const good=ckEnd(r);if(XRN(good)===XRN(bad))return null;return {type:'fixit',key,t:TM[tl]?tl:'other',src:{e:good,h:''},bad,good,why:x.why,kind:k,own:1,spot:xrSpot(bad,good)}}
  const id=p[1],i=+p[2],e=TM[id]&&TM[id].examples[i];if(!e||typeof e.e!=='string'||e.x)return null;const s=e.e.replace(/[{}]/g,'').replace(/\s+/g,' ').trim();if(words(s).length>16)return null;
  const ids=arr(TCK[id]).flatMap(k=>CKX[k]||[]);if(!ids.length)return null;const b=ckBreak(s,ids);if(!b)return null;const x=ckRun(b.bad).issues.find(y=>!y.soft);
  return {type:'fixit',key,t:id,src:{e:s,h:e.h||''},bad:b.bad,good:s,why:b.why,kind:x?ckKind(x):'misc',spot:xrSpot(b.bad,s)}}
@@ -204,7 +233,7 @@ function fxKeys(id,n,skip){if(!TCK[id])return [];const t=TM[id],o=[];for(const i
 function fxWarm(n=2){const D=ckdP(),now=dayNum(today()),o=[];ckTop().filter(k=>k!=='spell'&&D.k[k].d&&now-dayNum(D.k[k].d)<=14).forEach(k=>{arr(D.k[k].ex).forEach(e=>{if(o.length>=n||!e.s)return;const key='fixit:own:'+encodeURIComponent(e.s);if(!o.includes(key)&&!RECENT.includes(key)&&mk(key))o.push(key)})});return o.slice(0,n)}
 function fxHTML(it){const K=CKK[it.kind]||CKK.misc;it._done=false;
  return `${it.src.h?`<div class="q">${esc(it.src.h)}</div>`:''}<p class="fxk"><span class="cht nowd">${it.own?'משפט שלך מהעבר · ':''}${esc(K[0])}</span></p><div class="ckbad ltr">${esc(it.bad)}</div><div id="fxh" class="small"></div>
- <div class="row" style="align-items:flex-start;flex-wrap:nowrap;margin-top:10px"><textarea id="fxA" rows="2" dir="ltr" autocomplete="off" spellcheck="false" aria-label="המשפט המתוקן" data-g="${esc(it.good)}">${esc(it.bad)}</textarea>${micBtn('fxA')}</div>
+ <div class="row" style="align-items:flex-start;flex-wrap:nowrap;margin-top:10px"><textarea id="fxA" rows="2" dir="ltr" autocomplete="off" spellcheck="false" aria-label="המשפט המתוקן" data-mrep="1" data-g="${esc(it.good)}">${esc(it.bad)}</textarea>${micBtn('fxA')}</div>
  <div id="err" class="small" style="color:var(--red)"></div><div id="fb"></div>${acts('<button class="btn wide" data-act="fxcheck">בדוק</button>'+(it.spot&&it.spot.length?'<button class="ghost wide" data-act="fxhint">איפה הטעות?</button>':''))}`}
 function fxCheck(){const it=S&&S.items[S.i];if(!it||it._done)return;const f=$('#fxA'),v=(f&&f.value||'').trim();if(!v){$('#err').textContent='כתוב את המשפט המתוקן.';return}$('#err').textContent='';
  const ok=ckOk(v,it);it._done=true;f.disabled=true;if(MICUSED)markSpoken(it);finish(it,ok);if(ok){const e=ckdP().k[it.kind];if(e){e.fx=(e.fx||0)+1;save()}}
