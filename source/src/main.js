@@ -25,7 +25,13 @@ let ROUTED0=false;
 window.addEventListener('hashchange',route);
 let undo=null;
 function toast(msg,undoFn,label){const old=document.querySelector('.toast');if(old)old.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');const s=document.createElement('span');s.textContent=msg;d.appendChild(s);if(undoFn){const b=document.createElement('button');b.textContent=label||'בטל';b.className='btn2';b.onclick=()=>{undoFn();d.remove()};d.appendChild(b)}document.body.appendChild(d);setTimeout(()=>d.remove(),undoFn?6000:4500)}
-function act(a,el){const it=S&&S.items[S.i];
+/* A button must never die. When its action breaks, the error is kept (fq:errs, the last 8, with the version and the screen),
+   the learner is told in one line, and a round can always go on. */
+function errKeep(e,where){try{const L=JSON.parse(localStorage.getItem('fq:errs')||'[]');L.push({t:Date.now(),v:APP_VERSION,h:location.hash,w:where||'',m:String(e&&e.message||e).slice(0,200),s:String(e&&e.stack||'').split('\n').slice(0,4).join(' | ').slice(0,500)});localStorage.setItem('fq:errs',JSON.stringify(L.slice(-8)))}catch(x){}}
+addEventListener('error',e=>errKeep(e.error||e.message,'page'));addEventListener('unhandledrejection',e=>errKeep(e.reason,'promise'));
+function act(a,el){try{act0(a,el)}catch(e){errKeep(e,a);const it=S&&S.items[S.i];
+ const why=' ('+String(e&&e.message||e).slice(0,60)+')';if(cur==='session'&&it&&it._done)toast('משהו השתבש, אבל ממשיכים.'+why,()=>next(),'המשך');else toast('משהו השתבש בכפתור הזה. נסה שוב.'+why)}}
+function act0(a,el){const it=S&&S.items[S.i];
  if(POST.length&&el.closest&&el.closest('.finb')){const L=POST;POST=[];stage(L,()=>act(a,el));return}
  /* what is ahead on the path is locked: say why, and do nothing */
  if(el&&el.dataset&&lockGuard(a,el.dataset))return;

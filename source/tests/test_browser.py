@@ -285,6 +285,13 @@ def main():
         pg.wait_for_timeout(100)
         check(pg.locator(".modal .msi.lk").count() == 1 and pg.evaluate("location.hash") == "#tool-ps", "a locked lesson started")
         pg.click(".modal .x")
+        # a button whose action breaks does not die silently: the error is kept, the learner is told, and the page goes on
+        pg.evaluate("(() => { const b = document.createElement('button'); b.dataset.act = 'lesson'; b.dataset.tool = 'nope'; b.dataset.n = '0'; b.id = 'badb'; document.querySelector('#view').prepend(b) })()")
+        pg.click("#badb")
+        pg.wait_for_timeout(150)
+        errs = pg.evaluate("JSON.parse(localStorage.getItem('fq:errs') || '[]')")
+        check(pg.locator(".toast").count() == 1 and "השתבש" in pg.inner_text(".toast") and errs and errs[-1]["w"] == "lesson" and errs[-1]["v"].startswith("fq-"), "a broken button: no message, or the error was not kept: " + str(errs))
+        pg.evaluate("localStorage.removeItem('fq:errs'); document.querySelectorAll('.toast').forEach(x => x.remove())")
         # from here on every unit is begun (its first lesson done), so that every screen can be seen
         pg.evaluate("""() => { const P = JSON.parse(localStorage.getItem('fq:progress')); for (const u of window.UNITS) P.les[u.tools[0].id] = { d: 1, t: 1 }; P.u = Date.now() + 1; localStorage.setItem('fq:progress', JSON.stringify(P)) }""")
         pg.reload()
