@@ -23,7 +23,7 @@ function wpick(W){const ks=Object.keys(W).filter(k=>W[k]>0);const tot=ks.reduce(
 function spread(items){const out=[],rest=items.slice();while(rest.length){let i=rest.findIndex(x=>!out.length||x.type!==out[out.length-1].type);if(i<0)i=0;out.push(rest.splice(i,1)[0])}return out}
 function build(mode,tool){let keys=[];let act=activeTools();
  /* mixed practice brings only what was already met: a tool that was not opened yet waits for its first lesson */
- {const met=Object.keys(act).filter(id=>exposed(id)||P.read[id]);if(met.length)act=Object.fromEntries(met.map(id=>[id,act[id]]))}
+ {const met=Object.keys(act).filter(id=>exposed(id)||P.read[id]&&toolOpen(id));/* reading the explanation of a tool ahead does not bring it in */if(met.length)act=Object.fromEntries(met.map(id=>[id,act[id]]))}
  const AS=new Set(Object.keys(act));
  /* the forms drill (v3) joins only when the unit that teaches it is in play */
  const v3on=tool?tool==='ever':[...AS].some(id=>{const u=unitOf(id);return u&&u.forms});

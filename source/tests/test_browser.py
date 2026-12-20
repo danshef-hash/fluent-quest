@@ -262,6 +262,34 @@ def main():
         check(pg.locator(".uhead h1").inner_text() == first, "home of a new learner: " + pg.locator(".uhead h1").inner_text())
         check(pg.locator(".welcome").count() == 1 and pg.locator(".gobar .cta").count() == 1, "home of a new learner: no welcome or no button")
 
+        # what is ahead is locked: the units on the map, the address of a unit, the stations ahead, and the lessons of a tool ahead
+        pg.evaluate("location.hash='#map'")
+        pg.wait_for_timeout(150)
+        check(pg.locator(".unit.lk:not(.boss)").count() == pg.evaluate("window.UNITS.length") - 1 and pg.locator("a.unit.ready[href^='#unit-']").count() == 1, "the map of a new learner: not one open unit and the rest locked")
+        pg.evaluate("location.hash='#unit-u3'")
+        pg.wait_for_timeout(200)
+        check(pg.evaluate("location.hash") == "#map" and pg.locator(".modal .msi.lk").count() == 1 and pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).cu || ''") != "u3", "a locked unit opened from its address")
+        pg.click(".modal [data-act=lkgo]")
+        pg.wait_for_timeout(200)
+        check(pg.evaluate("location.hash") == "#home" and pg.locator(".modal").count() == 0, "the lock card does not lead back to the path")
+        check(pg.locator(".line .nd.lk").count() >= 8 and pg.locator(".line .nd.now").count() == 1 and pg.locator(".line .nd.k-gate.lk").count() == 0, "the stations ahead are not locked, or the unit test is")
+        lk = pg.locator(".line .nd.lk").first
+        lk.scroll_into_view_if_needed()
+        lk.click()
+        check(pg.locator(".modal .lkwhy").count() == 1 and pg.locator(".modal .btn").count() == 1, "a locked station does not say why")
+        pg.click(".modal .x")
+        pg.evaluate("location.hash='#tool-ps'")
+        pg.wait_for_timeout(150)
+        check(pg.locator(".lesr.lk").count() == 5 and pg.locator("#s-go .lkwhy").count() == 1 and pg.locator(".exs, .ex").count() > 0, "a tool ahead: its lessons and practice are not locked, or its explanation is")
+        pg.locator(".lesr.lk").first.click()
+        pg.wait_for_timeout(100)
+        check(pg.locator(".modal .msi.lk").count() == 1 and pg.evaluate("location.hash") == "#tool-ps", "a locked lesson started")
+        pg.click(".modal .x")
+        # from here on every unit is begun (its first lesson done), so that every screen can be seen
+        pg.evaluate("""() => { const P = JSON.parse(localStorage.getItem('fq:progress')); for (const u of window.UNITS) P.les[u.tools[0].id] = { d: 1, t: 1 }; P.u = Date.now() + 1; localStorage.setItem('fq:progress', JSON.stringify(P)) }""")
+        pg.reload()
+        pg.wait_for_timeout(800)
+
         # every screen, no sideways scroll: the fixed list, then every unit, tool, scene and mission of the build
         dyn = pg.evaluate("""() => { const o = []; for (const u of window.UNITS) { o.push('unit-' + u.id, 'scene-' + u.id); for (const t of u.tools) o.push('tool-' + t.id); }
             for (const m of Object.keys(window.MISSIONS)) o.push('mission-' + m); return o; }""")
@@ -413,6 +441,10 @@ def main():
         pg.wait_for_timeout(800)
         check(pg.evaluate("document.getElementById('aiChip').textContent") == "מאמן AI: לא מוגדר", "a refused key was kept")
 
+        # the practice of a tool opens when you get to it: the unit test of u3 opens all of it
+        pg.evaluate("() => { const P = JSON.parse(localStorage.getItem('fq:progress')); P.nd['g:u3'] = 1; P.u = Date.now() + 1; localStorage.setItem('fq:progress', JSON.stringify(P)) }")
+        pg.reload()
+        pg.wait_for_timeout(800)
         # a working key (fake API): coach explanation, interview, my sentence, more examples
         pg.unroute("https://api.anthropic.com/**")
         pg.route("https://api.anthropic.com/**", fake_api)
@@ -757,7 +789,7 @@ def main():
         pc.on("pageerror", lambda e: errc.append(str(e)))
         pc.goto(url)
         pc.wait_for_timeout(900)
-        pc.evaluate("""() => { const P = JSON.parse(localStorage.getItem('fq:progress')); P.cu = 'u2a'; const n = Math.floor(Date.now() / 864e5);
+        pc.evaluate("""() => { const P = JSON.parse(localStorage.getItem('fq:progress')); P.cu = 'u2a'; P.nd['g:u1f'] = 1; P.missions.w1 = Object.assign(P.missions.w1 || {}, { done: 1 }); const n = Math.floor(Date.now() / 864e5);
           ['be1', 'beq', 'ps', 'psn', 'doq', 'whq', 'thr', 'hv', 'can'].forEach(id => { P.mem[id] = { b: 2, d: n + 5 }; P.les[id] = { d: 15, t: 1 };
             P.tools[id] = Object.assign(P.tools[id] || {}, { rec: 8, build: 6, say: id === 'ps' ? 6 : 1, fast: 0 }) });
           P.xp = 500; localStorage.setItem('fq:progress', JSON.stringify(P)); }""")
@@ -823,6 +855,11 @@ def main():
             go("home")
             pg.click(".gobar .cta")
             pg.wait_for_timeout(200)
+        pg.wait_for_function("!!localStorage.getItem('fq:progress')")
+        # u1b opens after the unit test of u1a
+        pg.evaluate("() => { const P = JSON.parse(localStorage.getItem('fq:progress')); P.nd['g:u1a'] = 1; P.u = Date.now() + 1; localStorage.setItem('fq:progress', JSON.stringify(P)) }")
+        pg.reload()
+        pg.wait_for_timeout(700)
         go("unit-u1b")
         go("home")
         cta()
@@ -968,7 +1005,7 @@ def main():
         guided(pg, right=True)
         check(has("הגעת לתחנה") and get()["stat"]["flowBest"] == 0, "the quiet train did not end well")
         # a tool that went badly is strengthened before the next station
-        pg.evaluate("() => { const P = JSON.parse(localStorage.getItem('fq:progress')); P.rt.ps = '1100010000'; P.daily.plan = { warm: 1 }; P.u = Date.now() + 1; localStorage.setItem('fq:progress', JSON.stringify(P)) }")
+        pg.evaluate("() => { const P = JSON.parse(localStorage.getItem('fq:progress')); P.rt.ps = '1100010000'; P.daily.plan = { warm: 1 }; P.nd['g:u1g'] = 1; P.u = Date.now() + 1; localStorage.setItem('fq:progress', JSON.stringify(P)) }")
         pg.reload()
         pg.wait_for_timeout(700)
         go("home")

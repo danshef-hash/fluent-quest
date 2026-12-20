@@ -707,6 +707,14 @@ button.card.gpsin1{display:flex;align-items:center;gap:12px;width:100%;text-alig
 .ckk{margin:10px 0}.ckk .bar{margin:6px 0}.ckex{margin:6px 0 8px;font-size:15px}.ckk .btn2{margin-top:4px}
 .ckbad{font-size:18px;background:color-mix(in srgb,var(--red) 8%,var(--card));border-radius:12px;padding:10px 12px;margin:8px 0}
 .ckdr textarea{font-size:17px}
+/* what is ahead is locked: the station, the unit on the map, a lesson on a tool's page */
+.nd.lk .nc{background:var(--bg2);border-style:dashed;box-shadow:none;color:var(--mut)}.nd.lk .nc svg{width:24px;height:24px}.nd.lk .nl{color:var(--mut)}.nd.lk:active .nc{transform:none}
+button.unit{width:100%;border:0;border-radius:0;background:transparent;text-align:start;padding-inline-end:0}
+.unit.lk{opacity:.6}.unit.lk::after{background:var(--bg2)}.unit.lk .us svg{width:18px;height:18px;display:block}
+.lesr.lk{opacity:.62}.lesr.lk .sn svg{width:16px;height:16px}
+.lkwhy{display:flex;gap:8px;align-items:flex-start;color:var(--mut)}.lkwhy svg{width:18px;height:18px;flex:none;margin-top:3px}
+.msi.lk{background:var(--bg2);color:var(--mut)}
+.lkb{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--mut)}.lkb svg{width:18px;height:18px}
 </style>
 <script>/* Fluent Quest storage guard. Runs before every other script on the page.
    1. All of the app's keys start with "fq:". The address danshef-hash.github.io is shared by several apps, so the prefix
@@ -1132,7 +1140,7 @@ if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-schem
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-19e";
+const APP_VERSION="fq-2026-12-20a";
 /* ---- content_common.js ---- */
 /* Shared by every unit file. Loaded first. */
 window.FQ_CTX = {work:"עבודה",tech:"טכנולוגיה",travel:"טיולים",food:"אוכל",home:"בית ומשפחה",friends:"חברים",fun:"פנאי",feel:"רגשות",learn:"לימודים",daily:"יומיום"};
@@ -18760,10 +18768,11 @@ function rec(it,ok,o={}){const sb=starSnap(),l0=TM[it.t]?flLv(it.t):0;P.answers+
  deckUpdate(it.key,ok);if(TM[it.t])flWatch(it.t,l0);gameAnswer(it,ok,sb);save()}
 function stars(id){const t=P.tools[id];if(!t)return 0;if(id==='v3')return (t.rec>=20?1:0)+(t.fast>=15?1:0);return (t.rec>=6?1:0)+(t.build>=6?1:0)+(t.say>=6?1:0)+(t.fast>=8?1:0)+(t.indep?1:0)}
 /* The unit on the home screen: the one the learner opened last, or the first built unit of the world the placement chose. */
-function curUnit(){if(P.cu&&UM[P.cu])return UM[P.cu];const w=P.place?P.place.world:-1;return UNITS.find(u=>u.world>=w)||UNITS[UNITS.length-1]}
+/* the unit on the home screen: the one opened last, if it is open; otherwise the first one that is not passed yet */
+function curUnit(){if(P.cu&&UM[P.cu]&&unitOpen(UM[P.cu]))return UM[P.cu];return frontier()}
 const nextUnit=u=>UNITS[UNITS.indexOf(u)+1]||null;
 /* Practice draws on the current unit, plus every unit the learner has already started (interleaving keeps them alive). */
-const started=u=>u.tools.some(t=>{const x=P.tools[t.id]||{};return x.rec||x.build||x.say||x.fast||x.indep||P.read[t.id]});
+const started=u=>u.tools.some(t=>{const x=P.tools[t.id]||{};return x.rec||x.build||x.say||x.fast||x.indep||P.read[t.id]&&unitOpen(u)});
 function activeTools(){const c=curUnit(),w={};
  UNITS.forEach(u=>{const on=u!==c&&started(u);u.tools.forEach(t=>{const s=stars(t.id);
   if(u===c)w[t.id]=Math.max(2,(6-s)*3);else if(on)w[t.id]=Math.max(1,6-s)})});
@@ -19976,14 +19985,14 @@ function placeResHTML(r){if(!r)return '';const W=window.WORLDS[r.world];const ga
 
 /* ---------- the map ---------- */
 function vMap(){const cu=curUnit(),here=cu.world,pw=P.place?P.place.world:null;
- const uLink=x=>{const u=UM[x.u],g=unitGo(u);const on=u===cu;return `<a class="unit ready${on?' on':''}${g.n>=g.of?' full':''}" href="#unit-${u.id}"><b>${esc(x.t)}</b><bdi class="en small" dir="ltr">${esc(x.e)}</bdi><span class="us">${on?`<span class="herechip" style="margin:0">אתה כאן</span>${trolley('happy')}`:stamped(u)?`<span class="ustp">${achIcon('check')}חותמת</span>`:`${g.n}/${g.of}`}</span></a>`};
+ const uLink=x=>{const u=UM[x.u],g=unitGo(u);const on=u===cu;if(!on&&!unitOpen(u))return `<button class="unit lk" data-act="ulock" data-u="${u.id}" aria-label="${esc(x.t)}, נעולה"><b>${esc(x.t)}</b><bdi class="en small" dir="ltr">${esc(x.e)}</bdi><span class="us">${uIcon('lock')}</span></button>`;return `<a class="unit ready${on?' on':''}${g.n>=g.of?' full':''}" href="#unit-${u.id}"><b>${esc(x.t)}</b><bdi class="en small" dir="ltr">${esc(x.e)}</bdi><span class="us">${on?`<span class="herechip" style="margin:0">אתה כאן</span>${trolley('happy')}`:stamped(u)?`<span class="ustp">${achIcon('check')}חותמת</span>`:`${g.n}/${g.of}`}</span></a>`};
  const hDone=h=>h==='#sounds'?Object.keys(P.snd).length+'/'+window.SOUNDS.length:h==='#words'&&P.nd.wd?'✓':'';
- return `<section class="band"><h1>כל היחידות</h1><p class="mut">לחץ על יחידה, ואני נוסע איתך לשם.</p>
+ return `<section class="band"><h1>כל היחידות</h1><p class="mut">לחץ על יחידה, ואני נוסע איתך לשם. יחידה נפתחת אחרי מבחן היחידה שלפניה.</p>
  ${P.place?'':'<a href="#place" class="btn" style="margin-bottom:12px">מבחן אבחון: איפה אני על המפה?</a>'}
  <div class="map">${window.WORLDS.map(W=>{const ready=W.units.filter(u=>(u.u&&UM[u.u])||u.href).length;const M=W.m&&MIS[W.m];const wu=UNITS.filter(u=>u.world===W.n);return `<details class="world ${W.n===here?'here':''}" data-w="${W.n}"${W.n===here?' open':''}><summary class="fold">${horizonHTML(W.n)}<span class="wnum">${W.n}</span><span class="wt"><h2>${esc(W.t)}</h2><span class="small"><bdi class="en" dir="ltr">${esc(W.lv)}</bdi>, ${W.units.length} יחידות, ${wu.filter(u=>{const g=unitGo(u);return g.n>=g.of}).length} הושלמו</span>${pw===W.n?`<span class="herechip rec">המלצת האבחון</span>`:''}</span></summary>
  <div class="wbody"><p style="margin:0 0 6px">${esc(W.story)}</p><p class="small mut" style="margin:0"><b>בסוף העולם תדע:</b> ${esc(W.can)}</p>
  <div class="units">${W.units.map(u=>u.u&&UM[u.u]?uLink(u):u.href?`<a class="unit ready" href="${esc(u.href)}"><b>${esc(u.t)}</b><bdi class="en small" dir="ltr">${esc(u.e)}</bdi><span class="us">${hDone(u.href)}</span></a>`:`<div class="unit off"><b>${esc(u.t)}</b><bdi class="en small" dir="ltr">${esc(u.e)}</bdi><span class="us">בבנייה</span></div>`).join('')}
- ${M?`<a class="unit boss" href="#mission-${M.id}"><b>משימת בוס: ${esc(W.boss)}</b><span class="us">${missionOf(M.id).done?'✓':''}</span></a>`:`<div class="unit boss off"><b>משימת בוס: ${esc(W.boss)}</b><span class="us">בבנייה</span></div>`}</div></div></details>`}).join('')}</div></section>`}
+ ${M?(()=>{const bu=UNITS.find(x=>bossOf(x)===M);return bu&&!unitOpen(bu)?`<button class="unit boss lk" data-act="ulock" data-u="${bu.id}" aria-label="משימת בוס: ${esc(W.boss)}, נעולה"><b>משימת בוס: ${esc(W.boss)}</b><span class="us">${uIcon('lock')}</span></button>`:`<a class="unit boss" href="#mission-${M.id}"><b>משימת בוס: ${esc(W.boss)}</b><span class="us">${missionOf(M.id).done?'✓':''}</span></a>`})():`<div class="unit boss off"><b>משימת בוס: ${esc(W.boss)}</b><span class="us">בבנייה</span></div>`}</div></div></details>`}).join('')}</div></section>`}
 
 /* ---- art.js ---- */
 /* ---------- the look: themes, the train, the skyline of every world, icons ----------
@@ -20024,7 +20033,7 @@ const sceneTrack=(n,tr)=>`<div class="track">${horizonHTML(n)}<div class="train 
 const LOCO='<svg class="loco" viewBox="0 0 52 22" aria-hidden="true"><path d="M11 3h14v14H2c0-8 3-14 9-14z" fill="var(--amber)"/><path d="M29 3h19a2 2 0 0 1 2 2v12H29z" fill="var(--sky)"/><path d="M25 13h4v2h-4z" fill="var(--rail)"/><path d="M11 6h4v5H6c1-3 2.5-5 5-5zM18 6h4v5h-4z" fill="#14213d"/><path d="M32 6h6v5h-6zM41 6h6v5h-6z" fill="#fff"/><circle cx="8" cy="18.5" r="3" /><circle cx="20" cy="18.5" r="3"/><circle cx="34" cy="18.5" r="3"/><circle cx="45" cy="18.5" r="3"/></svg>';
 
 /* ---------- icons of the tools and games ---------- */
-const UIC={scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8M8 12h5M8 15h7"/>',duo:'<path d="M4 4h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M19 9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v3l-4-3h-3a2 2 0 0 1-2-2"/>',gift:'<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"/><path d="M12 7c-5 0-6-4-3.500-4.500S12 7 12 7zM12 7c5 0 6-4 3.500-4.500S12 7 12 7z"/>',pairs:'<rect x="3" y="4" width="8" height="6" rx="1.500"/><rect x="13" y="14" width="8" height="6" rx="1.500"/><path d="M11 7h3v10"/>',bridge:'<path d="M2 9c3 0 4 5 10 5s7-5 10-5M2 14h20M6 14v6M18 14v6M12 14v3"/>',case:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/>',blocks:'<rect x="3" y="13" width="8" height="8" rx="1.500"/><rect x="13" y="13" width="8" height="8" rx="1.500"/><rect x="8" y="3" width="8" height="8" rx="1.500"/>',scales:'<path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',flag:'<path d="M6 21V4M6 4h12l-3 4 3 4H6"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6M9 12h4"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.500l-2 5-5 2 2-5z"/>',swap:'<path d="M4 8h14l-4-4M20 16H6l4 4"/>',line:'<path d="M2 12h20"/><circle cx="7" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/><path d="M7 5v3M16 16v3"/>',chunk:'<path d="M3 8h8v8H3zM13 8h8v8h-8zM11 12h2"/>',ear:'<path d="M7 9a5 5 0 0 1 10 0c0 4-4 4-4 8a3 3 0 0 1-5 2"/><path d="M10 10a2 2 0 0 1 4 0"/>',write:'<path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/>',wave:'<path d="M3 12h2M7 8v8M11 4v16M15 8v8M19 10v4"/>',mask:'<path d="M4 5c5 2 11 2 16 0v7c0 5-4 8-8 8s-8-3-8-8z"/><path d="M8 11h2M14 11h2M9 15c2 1.5 4 1.5 6 0"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',talk:'<path d="M3 4h12v8H8l-5 4zM18 9h3v11l-4-3h-7v-2"/>',rec:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>',ladder:'<path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10"/>',words:'<path d="M4 6h16M4 12h10M4 18h13"/>',repeat:'<path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/>',flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>',forms:'<path d="M4 5h6v6H4zM14 5h6v6h-6zM9 14h6v6H9z"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',go:'<path d="M15 5l-7 7 7 7"/>'};
+const UIC={lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8M8 12h5M8 15h7"/>',duo:'<path d="M4 4h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M19 9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v3l-4-3h-3a2 2 0 0 1-2-2"/>',gift:'<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"/><path d="M12 7c-5 0-6-4-3.500-4.500S12 7 12 7zM12 7c5 0 6-4 3.500-4.500S12 7 12 7z"/>',pairs:'<rect x="3" y="4" width="8" height="6" rx="1.500"/><rect x="13" y="14" width="8" height="6" rx="1.500"/><path d="M11 7h3v10"/>',bridge:'<path d="M2 9c3 0 4 5 10 5s7-5 10-5M2 14h20M6 14v6M18 14v6M12 14v3"/>',case:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/>',blocks:'<rect x="3" y="13" width="8" height="8" rx="1.500"/><rect x="13" y="13" width="8" height="8" rx="1.500"/><rect x="8" y="3" width="8" height="8" rx="1.500"/>',scales:'<path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',flag:'<path d="M6 21V4M6 4h12l-3 4 3 4H6"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6M9 12h4"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.500l-2 5-5 2 2-5z"/>',swap:'<path d="M4 8h14l-4-4M20 16H6l4 4"/>',line:'<path d="M2 12h20"/><circle cx="7" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/><path d="M7 5v3M16 16v3"/>',chunk:'<path d="M3 8h8v8H3zM13 8h8v8h-8zM11 12h2"/>',ear:'<path d="M7 9a5 5 0 0 1 10 0c0 4-4 4-4 8a3 3 0 0 1-5 2"/><path d="M10 10a2 2 0 0 1 4 0"/>',write:'<path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/>',wave:'<path d="M3 12h2M7 8v8M11 4v16M15 8v8M19 10v4"/>',mask:'<path d="M4 5c5 2 11 2 16 0v7c0 5-4 8-8 8s-8-3-8-8z"/><path d="M8 11h2M14 11h2M9 15c2 1.5 4 1.5 6 0"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',talk:'<path d="M3 4h12v8H8l-5 4zM18 9h3v11l-4-3h-7v-2"/>',rec:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>',ladder:'<path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10"/>',words:'<path d="M4 6h16M4 12h10M4 18h13"/>',repeat:'<path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/>',flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/>',forms:'<path d="M4 5h6v6H4zM14 5h6v6h-6zM9 14h6v6H9z"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',go:'<path d="M15 5l-7 7 7 7"/>'};
 const uIcon=k=>SV+(UIC[k]||ACH_IC[k]||UIC.go)+'</svg>';
 const jumpTabs=(list,label)=>`<div class="tabs" role="group" aria-label="${label}">${list.map(([id,l,c])=>`<button data-act="jump" data-i="${id}" class="${c||''}">${l}</button>`).join('')}</div>`;
 
@@ -20244,7 +20253,7 @@ function wpick(W){const ks=Object.keys(W).filter(k=>W[k]>0);const tot=ks.reduce(
 function spread(items){const out=[],rest=items.slice();while(rest.length){let i=rest.findIndex(x=>!out.length||x.type!==out[out.length-1].type);if(i<0)i=0;out.push(rest.splice(i,1)[0])}return out}
 function build(mode,tool){let keys=[];let act=activeTools();
  /* mixed practice brings only what was already met: a tool that was not opened yet waits for its first lesson */
- {const met=Object.keys(act).filter(id=>exposed(id)||P.read[id]);if(met.length)act=Object.fromEntries(met.map(id=>[id,act[id]]))}
+ {const met=Object.keys(act).filter(id=>exposed(id)||P.read[id]&&toolOpen(id));/* reading the explanation of a tool ahead does not bring it in */if(met.length)act=Object.fromEntries(met.map(id=>[id,act[id]]))}
  const AS=new Set(Object.keys(act));
  /* the forms drill (v3) joins only when the unit that teaches it is in play */
  const v3on=tool?tool==='ever':[...AS].some(id=>{const u=unitOf(id);return u&&u.forms});
@@ -23359,7 +23368,7 @@ function arcOpen(k,u){if(!nearTools().length){toast('קודם שיעור אחד,
 /* ---- path.js ---- */
 /* ---------- the path: the home screen ----------
    One line of stations for the unit that is open, from its first lesson to its last conversation, and one big button
-   that always leads to the next thing. Nothing is locked: every station can be opened.
+   that always leads to the next thing. What is ahead is locked: a station opens when you get to it (see "what is open").
    A unit: for every tool four lessons and a test; between them two word lessons, a short dialogue to listen to and the
    fast train; then the part where everything is used: the journey of a sentence, an episode of the story, a minute of
    free speaking, the conversation of the unit (the scene), and the unit test. The boss mission closes a world. */
@@ -23388,9 +23397,52 @@ function nodesOf(u){const N=[],all=!!P.nd['g:'+u.id],li=listenOf(u),M=MIS[u.miss
  if(u.scene)N.push({k:'scene',t:'שיחה אמיתית',d:(u.scene.who||'')+'. 6 שאלות, ואתה עונה.',ic:'chat',m:4,done:!!(sceneOf(u.id).last||(sceneOf(u.id).first&&u.tools.every(t=>passed(t.id)))),attr:`data-act="go" data-h="scene-${u.id}"`});
  N.push({k:'gate',t:'מבחן היחידה',d:'מכל הכלים של היחידה. עוברים עם 80%.',ic:'flag',m:5,done:all,attr:`data-act="gate" data-u="${u.id}"`});
  if(all)N.forEach(x=>{if(!x.done)x.opt=true});
- const last=!UNITS.some(x=>x.world===u.world&&UNITS.indexOf(x)>UNITS.indexOf(u));
- if(M&&(M.id===u.id||last))N.push({k:'boss',t:'משימת בוס',d:M.title+'. שיחה אחת שמשתמשת בכל מה שלמדת בעולם.',ic:'trophy',m:8,done:missionOf(M.id).done>0,attr:`data-act="go" data-h="mission-${M.id}"`});
+ if(bossOf(u))N.push({k:'boss',t:'משימת בוס',d:M.title+'. שיחה אחת שמשתמשת בכל מה שלמדת בעולם.',ic:'trophy',m:8,done:missionOf(M.id).done>0,attr:`data-act="go" data-h="mission-${M.id}"`});
  return N}
+/* the boss mission that closes a world sits in the last unit of the world (or in the unit that is its own) */
+const bossOf=u=>{const M=MIS[u.mission];return M&&(M.id===u.id||!UNITS.some(x=>x.world===u.world&&UNITS.indexOf(x)>UNITS.indexOf(u)))?M:null};
+
+/* ---------- what is open ----------
+   A unit opens when the one before it is passed (its unit test, and the boss mission where it closes a world), when the
+   placement test put you there or further, or when something in it was already done. In an open unit a station opens when
+   you get to it: what is done, and everything up to the next station. Two tests stay open, to go on by passing them: the
+   unit test, and the test of a tool you got to. Nothing that was done is ever locked again. Explanations, the libraries
+   (listening, words, sounds), Sam, the checker, the X-ray and the GPS are not stations, and stay open. */
+const placeAt=()=>{if(!P.place)return 0;const k=UNITS.findIndex(u=>u.world>=P.place.world);return k<0?UNITS.length-1:k};
+/* read without making an empty record, as sceneOf and missionOf do */
+const scRec=id=>id===LEGACY?P.scene:P.scenes[id],misRec=id=>id===LEGACY?P.mission:P.missions[id];
+function unitPassed(u){if(!P.nd['g:'+u.id])return false;const M=bossOf(u),m=M&&misRec(M.id);return !M||!!m&&m.done>0}
+function unitBegun(u){const sc=scRec(u.id);return u.tools.some(t=>lesOf(t.id).d>0||passed(t.id))||Object.keys(P.nd).some(k=>k.split(':')[1]===u.id)||!!(sc&&sc.last)}
+function unitOpen(u){const k=UNITS.indexOf(u);return k<=0||k<=placeAt()||unitPassed(UNITS[k-1])||unitBegun(u)}
+/* the first unit, from where the placement test put you, that is not passed yet */
+function frontier(){for(let k=placeAt();k<UNITS.length;k++)if(!unitPassed(UNITS[k]))return UNITS[k];return UNITS[UNITS.length-1]}
+/* which stations of a unit are open */
+function openOf(u,N,c=curIdx(N)){const uo=unitOpen(u);return N.map((x,i)=>x.done||uo&&(c<0||i<=c||x.k==='gate'||x.k==='check'&&N.findIndex(y=>y.tool===x.tool)<=c))}
+/* a lesson or the test of a tool (n = 4) */
+function lessonOpen(id,n){const u=unitOf(id);if(!u)return true;const N=nodesOf(u),i=N.findIndex(x=>x.tool===id&&x.n===n&&(x.k==='lesson'||x.k==='check'));return i<0||openOf(u,N)[i]}
+const toolOpen=id=>lessonOpen(id,0);
+/* why it is locked, in words */
+function unitWhy(u){const k=UNITS.indexOf(u),p=UNITS[k-1];if(!p)return '';const M=bossOf(p);
+ return P.nd['g:'+p.id]&&M?`היא נפתחת אחרי משימת הבוס של עולם ${p.world}: ${esc(M.title)}.`:`היא נפתחת אחרי מבחן היחידה של ״${esc(p.title)}״${M?` ומשימת הבוס של עולם ${p.world}`:''}.`}
+function stationWhy(N,c){const x=N[c];return x?`היא נפתחת כשתגיע אליה במסלול. התחנה הבאה שלך: ${x.tool?fmt(TM[x.tool].name)+', '+esc(x.t):esc(x.t)}.`:''}
+function lockSheet(h,why){modal(`<div class="msi lk">${uIcon('lock')}</div><h2>${h}</h2><p>${why}</p><button class="btn wide" data-act="lkgo">להמשיך במסלול</button>`)}
+const unitLock=u=>lockSheet('״'+esc(u.title)+'״ עוד נעולה',unitWhy(u));
+/* The station that a button opens. Lessons and the stations of the path open by the station; an episode, a conversation and
+   a boss mission open by their unit, because they are also in their own lists; the practice of a tool opens when you got to
+   the tool. Returns true when it showed why it is locked. */
+const LOCKA=new Set(['lesson','gate','trip','sixty','words','race','bridge','flow']);
+function lockGuard(a,ds){
+ if(a==='story'){const u=UM[ds.u];if(u&&!unitOpen(u)){unitLock(u);return true}return false}
+ if(a==='start'){if(ds.tool&&/^(tool|shadow|indep)$/.test(ds.mode||'')&&!toolOpen(ds.tool)){lockSheet('התרגול של הכלי הזה עוד נעול',`הוא נפתח כשתגיע לכלי במסלול. בינתיים אפשר לקרוא את ההסבר.`);return true}return false}
+ if(!LOCKA.has(a))return false;
+ /* only the unit that the button belongs to: a lesson by its tool, the rest by data-u (the fast train of a tool by its tool) */
+ const u=ds.tool?unitOf(ds.tool):UM[ds.u];if(!u)return false;
+ const N=nodesOf(u),i=N.findIndex(x=>{const m=x.attr.match(/data-([a-z]+)="([^"]*)"/g)||[];return m.length>1&&m.every(q=>{const [,k,v]=q.match(/data-([a-z]+)="([^"]*)"/);return String(k==='act'?a:ds[k])===v})});
+ if(i<0)return false;const c=curIdx(N);if(openOf(u,N,c)[i])return false;if(!unitOpen(u))unitLock(u);else lockSheet('התחנה הזו עוד נעולה',stationWhy(N,c));return true}
+/* an address: a unit, its conversation, or a boss mission */
+function routeLock(h){const b=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);if(!h.includes('-'))return null;
+ const u=b==='unit'||b==='scene'?UM[arg]:b==='mission'?UNITS.find(x=>{const M=bossOf(x);return M&&M.id===arg}):null;return u&&!unitOpen(u)?u:null}
+
 /* how much of a unit is done, in stations */
 const unitGo=u=>{const N=nodesOf(u).filter(x=>!x.opt||x.done),n=N.filter(x=>x.done||P.nd['g:'+u.id]).length;return {n,of:N.length}};
 const curIdx=N=>N.findIndex(x=>!x.done&&!x.opt);
@@ -23422,17 +23474,18 @@ function bkDue(now=Date.now(),last=window.DG&&DG.last?DG.last():null){const day=
  if(last)return now-last>=14*day?Math.floor((now-last)/day):0;
  return now-new Date(P.days[0]+'T12:00:00').getTime()>=7*day?-1:0}
 function bkHTML(){const n=bkDue();if(!n)return'';return `<section class="bkr" role="note"><b>${n<0?'עוד לא גיבית':`עברו ${n} ימים מהגיבוי האחרון`}</b><p>ההתקדמות שמורה רק בטלפון הזה. קובץ גיבוי שומר עליה אם הטלפון יתאפס, יאבד או יוחלף.</p><div class="grid2"><button class="btn2" data-dgopen>לגבות עכשיו</button><button class="ghost" data-act="bklater">בעוד שבוע</button></div></section>`}
-function vHome(){rollDay();const u=curUnit(),N=nodesOf(u),cur=curIdx(N),nu=nextUp(),R=pathRail(N,cur),nx=nextUnit(u),fresh=!P.place&&!learnedTools().length&&!Object.keys(P.nd).length;
+function vHome(){rollDay();const u=curUnit(),N=nodesOf(u),cur=curIdx(N),O=openOf(u,N,cur),nu=nextUp(),R=pathRail(N,cur),nx=nextUnit(u),nxo=nx&&unitOpen(nx),fresh=!P.place&&!learnedTools().length&&!Object.keys(P.nd).length;
  const must=N.filter(x=>!x.opt||x.done),dn=must.filter(x=>x.done).length;
  return `<section class="uhead scene" data-w="${u.world}">${horizonHTML(u.world)}<div class="uh"><div style="flex:1"><div class="kicker">${esc(unitKicker(u))}</div><h1>${esc(u.title)}</h1></div><a class="uhb" href="#map" aria-label="כל היחידות">${IC.map}<span>יחידות</span></a></div><div class="ubar" role="img" aria-label="${dn} מתוך ${must.length} תחנות"><i style="width:${Math.round(100*dn/must.length)}%"></i></div></section>
  ${fresh?`<section class="welcome">${trolley('joy',{cls:'hop'})}<h2>ברוך הבא! אני טרולי</h2><p>לוחצים על הכפתור הצהוב, ומתחילים. כבר יודע קצת אנגלית? מבחן קצר ימצא לך את נקודת ההתחלה.</p><a href="#place" class="btn2">לבדוק את הרמה שלי</a></section>`:bkHTML()}
  <section class="line" data-w="${u.world}" style="height:${R.H}px">${R.svg}${N.filter(x=>x.sign).map(signHTML).join('')}
- ${N.map((x,i)=>`<button class="nd ${x.done?'done':i===cur?'now':x.opt?'opt':''} k-${x.k}" style="top:${x.y}px;--x:${x.x}px" data-act="node" data-i="${i}" aria-label="${esc(x.t)}${x.tool?', '+esc(TM[x.tool].name):''}${x.done?', הושלם':''}">${i===cur?`<span class="ndb">${['resume','warm','boost'].includes(nu.k)?'כאן':'התחל'}</span>`:''}<span class="nc">${uIcon(x.done&&!['check','gate','boss','chest'].includes(x.k)?'check':x.ic)}</span><span class="nl">${esc(x.t)}</span></button>`).join('')}${cur>=0?trolSpot(N,cur,u):''}</section>
- <section class="band unext${fresh?"":" cos"}">${chatHome()}${P.stat.xr?`<a class="card gpsin1" href="#mine"><span class="gico">${uIcon('compass')}</span><span><b>יש לך משפט משלך?</b><span class="small mut">כתוב אותו בעברית, ואגיד לך באיזה מבנה להשתמש ולמה</span></span><span class="lgo">${uIcon('go')}</span></a>`:xrHome()}${nx?`<div class="card" data-w="${nx.world}"><span class="small mut">${cur<0?'מוכן ליחידה הבאה':'בהמשך הדרך'}</span><h2>${esc(nx.title)}</h2><div class="grid2"><a class="btn2" href="#unit-${nx.id}">לעבור אליה</a><button class="btn2" data-act="gate" data-u="${u.id}">${P.nd['g:'+u.id]?'מבחן היחידה שוב':'לדלג עם מבחן'}</button></div></div>`:''}</section>
+ ${N.map((x,i)=>`<button class="nd ${x.done?'done':i===cur?'now':!O[i]?'lk':x.opt?'opt':''} k-${x.k}" style="top:${x.y}px;--x:${x.x}px" data-act="node" data-i="${i}" aria-label="${esc(x.t)}${x.tool?', '+esc(TM[x.tool].name):''}${x.done?', הושלם':!O[i]?', נעול':''}">${i===cur?`<span class="ndb">${['resume','warm','boost'].includes(nu.k)?'כאן':'התחל'}</span>`:''}<span class="nc">${uIcon(x.done&&!['check','gate','boss','chest'].includes(x.k)?'check':!O[i]?'lock':x.ic)}</span><span class="nl">${esc(x.t)}</span></button>`).join('')}${cur>=0?trolSpot(N,cur,u):''}</section>
+ <section class="band unext${fresh?"":" cos"}">${chatHome()}${P.stat.xr?`<a class="card gpsin1" href="#mine"><span class="gico">${uIcon('compass')}</span><span><b>יש לך משפט משלך?</b><span class="small mut">כתוב אותו בעברית, ואגיד לך באיזה מבנה להשתמש ולמה</span></span><span class="lgo">${uIcon('go')}</span></a>`:xrHome()}${nx?`<div class="card" data-w="${nx.world}"><span class="small mut">${cur<0?'מוכן ליחידה הבאה':'בהמשך הדרך'}</span><h2>${esc(nx.title)}</h2><div class="grid2">${nxo?`<a class="btn2" href="#unit-${nx.id}">לעבור אליה</a>`:`<button class="btn2 lkb" data-act="ulock" data-u="${nx.id}">${uIcon('lock')}נעולה</button>`}<button class="btn2" data-act="gate" data-u="${u.id}">${P.nd['g:'+u.id]?'מבחן היחידה שוב':'לדלג עם מבחן'}</button></div></div>`:''}</section>
  <div class="gobar">${fresh?'':coachStrip()}<button class="btn cta" ${nu.attr}><span><small>${esc(nu.s)}</small><b>${fmt(nu.t)}</b></span>${uIcon('go')}</button></div>`}
 /* a station that is not the next one: what it is, and a button */
 function nodeSheet(i){const u=curUnit(),N=nodesOf(u),x=N[i];if(!x)return;const cur=curIdx(N);if(i===cur){run(x.attr);return}
- modal(`<div class="msi">${uIcon(x.ic)}</div><h2>${esc(x.t)}</h2>${x.tool?`<p class="mut" style="margin:0 0 4px">${fmt(TM[x.tool].name)}</p>`:''}<p>${fmt(x.d)}</p>${x.lock?'':x.k==='chest'?(x.done?'<p class="mut">כבר פתחת אותה.</p>':`<button class="btn wide" ${x.attr}>לפתוח</button>`):`<button class="btn wide" ${x.attr}>${x.done?'לעשות שוב':'להתחיל'} · ${x.m===1?'דקה':x.m+' דקות'}</button>`}${x.tool?`<button class="btn2 wide" data-act="go" data-h="tool-${x.tool}">המדריך: הסבר ודוגמאות</button>`:x.k==='forms'?'<button class="btn2 wide" data-act="go" data-h="forms">המדריך: כל הצורות</button>':''}${!x.done&&cur>=0&&i>cur?'<p class="mut small" style="text-align:center;margin:10px 0 0">מומלץ לפי הסדר, אבל הכול פתוח.</p>':''}`)}
+ if(!openOf(u,N,cur)[i]){const nu=nextUp();modal(`<div class="msi lk">${uIcon('lock')}</div><h2>${esc(x.t)}</h2>${x.tool?`<p class="mut" style="margin:0 0 4px">${fmt(TM[x.tool].name)}</p>`:''}<p>${fmt(x.d)}</p><p class="lkwhy">${uIcon('lock')}<span>${stationWhy(N,cur)}</span></p><button class="btn wide" ${nu.attr}>לתחנה הבאה שלי</button>${x.tool?`<button class="btn2 wide" data-act="go" data-h="tool-${x.tool}">המדריך: הסבר ודוגמאות</button>`:''}`);return}
+ modal(`<div class="msi">${uIcon(x.ic)}</div><h2>${esc(x.t)}</h2>${x.tool?`<p class="mut" style="margin:0 0 4px">${fmt(TM[x.tool].name)}</p>`:''}<p>${fmt(x.d)}</p>${x.lock?'':x.k==='chest'?(x.done?'<p class="mut">כבר פתחת אותה.</p>':`<button class="btn wide" ${x.attr}>לפתוח</button>`):`<button class="btn wide" ${x.attr}>${x.done?'לעשות שוב':'להתחיל'} · ${x.m===1?'דקה':x.m+' דקות'}</button>`}${x.tool?`<button class="btn2 wide" data-act="go" data-h="tool-${x.tool}">המדריך: הסבר ודוגמאות</button>`:x.k==='forms'?'<button class="btn2 wide" data-act="go" data-h="forms">המדריך: כל הצורות</button>':''}${!x.done&&cur>=0&&i>cur?`<p class="mut small" style="text-align:center;margin:10px 0 0">${x.k==='gate'?'מבחן היחידה פתוח תמיד: מי שעובר אותו, היחידה הבאה נפתחת.':'המבחן פתוח כבר עכשיו: מי שעובר אותו ממשיך הלאה.'}</p>`:''}`)}
 /* runs the action written in an attribute string, as if its button was pressed */
 function run(attr){const d=document.createElement('div');d.innerHTML=`<button ${attr}></button>`;const b=d.firstChild;act(b.dataset.act,b)}
 function modal(h){modalOff();const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="msheet" role="dialog" aria-modal="true"><button class="x" data-act="mclose" aria-label="סגירה">${uIcon('close')}</button>${h}</div>`;d.addEventListener('click',e=>{if(e.target===d)modalOff()});document.body.appendChild(d);const b=d.querySelector('.btn');if(b)b.focus({preventScroll:true})}
@@ -23458,10 +23511,10 @@ const statBox=(v,l)=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></
 function dotsHTML(id){const m=memInfo(id),ps=passed(id);return `<span class="dotrow"><span class="dots" role="img" aria-label="${lesCount(id)} מתוך 4 שיעורים${ps?', ומבחן התחנה עבר':''}">${[0,1,2,3].map(n=>`<i class="${lesDone(id,n)?'on':''}"></i>`).join('')}<i class="t${ps?' on':''}"></i></span><span class="mk ${m.k}">${m.t}</span>${((P.tools[id]||{}).fast||0)>=8?'<span class="mk master">יוצא מהר</span>':''}${ps?`<span class="mut small">${m.d}</span>`:''}</span>`}
 function unitKicker(u){const W=worldOf(u.world);const n=(W.units||[]).findIndex(x=>x.u===u.id);return 'עולם '+W.n+(n>=0?', יחידה '+(n+1)+' מתוך '+W.units.length:': '+W.t)}
 /* the lessons of a tool, at the top of its page */
-function toolLessons(id){const nx=passed(id)?-1:(()=>{const n=[0,1,2,3].find(i=>!lesDone(id,i));return n===undefined?4:n})(),m=P.mem[id],me=P.me[id];
+function toolLessons(id){const nx=passed(id)?-1:(()=>{const n=[0,1,2,3].find(i=>!lesDone(id,i));return n===undefined?4:n})(),m=P.mem[id],me=P.me[id],O=[0,1,2,3,4].map(n=>lessonOpen(id,n));
  return `<section class="band" style="padding-bottom:0"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">השיעורים</h2>${dotsHTML(id)}</div>
- <div class="lesl">${LES.map(([a,b],n)=>{const dn=n<4?lesDone(id,n):passed(id);return `<button class="lesr ${dn?'done':n===nx?'now':''}" data-act="lesson" data-tool="${id}" data-n="${n}"><span class="sn">${dn?achIcon('check'):n===4?achIcon('star'):n+1}</span><span class="st"><b>${a}</b><span class="mut small">${b}</span></span>${n===nx?'<span class="go">להתחיל</span>':dn?'<span class="mut small">לחזור</span>':''}</button>`}).join('')}</div>
- ${!passed(id)&&lesCount(id)<4?`<p class="mut small" style="margin:8px 0 0">כבר יודע את זה? אפשר ללכת ישר למבחן.</p>`:''}
+ <div class="lesl">${LES.map(([a,b],n)=>{const dn=n<4?lesDone(id,n):passed(id);return `<button class="lesr ${dn?'done':!O[n]?'lk':n===nx?'now':''}" data-act="lesson" data-tool="${id}" data-n="${n}"${O[n]?'':' aria-label="'+a+', נעול"'}><span class="sn">${dn?achIcon('check'):!O[n]?uIcon('lock'):n===4?achIcon('star'):n+1}</span><span class="st"><b>${a}</b><span class="mut small">${b}</span></span>${n===nx&&O[n]?'<span class="go">להתחיל</span>':dn?'<span class="mut small">לחזור</span>':''}</button>`}).join('')}</div>
+ ${!O[0]?`<p class="mut small" style="margin:8px 0 0">השיעורים נפתחים כשתגיע לכלי הזה במסלול. ההסבר והדוגמאות פתוחים כבר עכשיו.</p>`:!passed(id)&&lesCount(id)<4&&O[4]?`<p class="mut small" style="margin:8px 0 0">כבר יודע את זה? אפשר ללכת ישר למבחן.</p>`:''}
  ${m?`<div class="card"><h3>נשאר בזיכרון?</h3><div class="memt">${MEMI.slice(0,5).map((d,i)=>`<span class="${i<m.b||m.b>4?'on':i===m.b?'now':''}"><i></i>${d===1?'יום':d===7?'שבוע':d+' ימים'}</span>`).join('')}</div><p class="mut small" style="margin:8px 0 0">${memInfo(id).d}. הבדיקה מופיעה ב״חימום״, בשלוש שאלות.</p></div>`:''}
  ${me?`<div class="card"><h3>המשפט שלך</h3><div class="row" style="flex-wrap:nowrap">${playBtn(me)}<div class="ltr" style="flex:1;font-size:18px">${esc(me)}</div></div></div>`:''}</section>`}
 /* progress: every tool that was started, by how well it stays in memory */
@@ -23487,8 +23540,8 @@ function vTool(id){const t=TM[id];if(!P.read[id]){P.read[id]=1;save()}const ctxs
  </details><details class="sec" id="s-wa"><summary class="fold"><h2>קיר הדוגמאות</h2></summary><div class="filters" role="group" aria-label="סינון לפי נושא"><button data-act="filter" data-id="${id}" data-c="all" aria-pressed="${(FIL[id]||'all')==='all'}">הכול</button>${ctxs.map(c=>`<button data-act="filter" data-id="${id}" data-c="${c}" aria-pressed="${FIL[id]===c}">${esc(CTX[c]||c)}</button>`).join('')}</div>
  <div id="exlist">${exList(id)}</div>
  <div class="needai" style="margin-top:12px"><button class="btn2 wide" data-act="more" data-id="${id}">עוד 5 דוגמאות חדשות מהמאמן</button><div id="morebox"></div></div>
- </details><div class="sec" id="s-go"><h2>תרגול חופשי</h2><div class="grid2"><button class="btn" data-act="start" data-mode="tool" data-tool="${id}" data-title="${esc(t.name)}">תרגל את הכלי</button><button class="btn2" data-act="start" data-mode="shadow" data-tool="${id}" data-title="הקשב וחזור: ${esc(t.name)}">הקשב וחזור</button></div>
- <button class="card chal${P.tools[id].indep?' got':''}" data-act="start" data-mode="indep" data-tool="${id}" data-title="בלי רמזים: ${esc(t.name)}"><span class="celic">${achIcon(P.tools[id].indep?'check':'bolt')}</span><span style="flex:1"><b>אתגר: בלי רמזים</b><br><span class="mut small">${P.tools[id].indep?'עמדת בו. אפשר לנסות שוב.':'5 משפטים חדשים, 5 מתוך 5.'}</span></span>${P.tools[id].indep?'':`<span class="tixs">${tixIcon()}15</span>`}</button></div></section>`}
+ </details>${toolOpen(id)?`<div class="sec" id="s-go"><h2>תרגול חופשי</h2><div class="grid2"><button class="btn" data-act="start" data-mode="tool" data-tool="${id}" data-title="${esc(t.name)}">תרגל את הכלי</button><button class="btn2" data-act="start" data-mode="shadow" data-tool="${id}" data-title="הקשב וחזור: ${esc(t.name)}">הקשב וחזור</button></div>
+ <button class="card chal${P.tools[id].indep?' got':''}" data-act="start" data-mode="indep" data-tool="${id}" data-title="בלי רמזים: ${esc(t.name)}"><span class="celic">${achIcon(P.tools[id].indep?'check':'bolt')}</span><span style="flex:1"><b>אתגר: בלי רמזים</b><br><span class="mut small">${P.tools[id].indep?'עמדת בו. אפשר לנסות שוב.':'5 משפטים חדשים, 5 מתוך 5.'}</span></span>${P.tools[id].indep?'':`<span class="tixs">${tixIcon()}15</span>`}</button></div>`:`<div class="sec" id="s-go"><h2>תרגול חופשי</h2><p class="lkwhy">${uIcon('lock')}<span>התרגול נפתח כשתגיע לכלי הזה במסלול.</span></p></div>`}</section>`}
 function vForms(){if(!P.read.v3){P.read.v3=1;save()}
  return `<section class="hero scene" data-w="${UM[LEGACY].world}"><div class="kicker"><a href="#unit-${LEGACY}">${esc(UM[LEGACY].title)}</a></div><h1>הצורה השלישית</h1><p class="lead">${fmt('הצורה שבאה אחרי have: been, seen, eaten. לא משננים רשימה. מזהים משפחות, שומעים, ומשתמשים, עד שזה יוצא לבד.')}</p>${sceneTrack(UM[LEGACY].world,[["I've","have","אני + have"],["seen","v3","הצורה השלישית"],["it","rest","השאר"]])}</section>
  <section class="band">${V3.families.map(f=>`<div class="card"><h2>${esc(f.t)}</h2><p>${fmt(f.d)}</p>${V3.verbs.filter(v=>v.f===f.id).map(v=>`<div class="ex">${playBtn(v.b+', '+v.p.replace(' / ',', ')+', '+v.pp)}<div class="t"><div class="e">${esc(v.b)} · ${esc(v.p)} · <span style="color:var(--sky)">${esc(v.pp)}</span></div><div class="h">${esc(v.h)}</div>${v.n?`<div class="n">${fmt(v.n)}</div>`:''}</div></div>`).join('')}</div>`).join('')}
@@ -23644,17 +23697,22 @@ function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')
  view.style.paddingBottom='';view.innerHTML=html;nav();topBar();aiChip();tabSpy();if(html&&view.querySelector('.line'))homeRide()}
 /* the train rolls in once, when a screen opens, and not when the same screen is drawn again */
 let ENTER=0,ROUTED=false;
-function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;if(changed){if(BACKRX.test(cur))BACK=cur;labStop();if(cur==='chat')chatOff();stageOff();POST=[];if(ARC&&h!==ARC.k)arcStop();setTimeout(celFlush,0)}cur=h;const base=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);
+function route(){let h=(location.hash||'#home').slice(1)||'home';
+ /* a locked unit, its conversation or its boss mission: stay where you were, and say why */
+ const lk=routeLock(h);if(lk){h=cur&&cur!==h&&!routeLock(cur)?cur:'home';history.replaceState(null,'','#'+h)}
+ const changed=h!==cur;if(changed){if(BACKRX.test(cur))BACK=cur;labStop();if(cur==='chat')chatOff();stageOff();POST=[];if(ARC&&h!==ARC.k)arcStop();setTimeout(celFlush,0)}cur=h;const base=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);
  if(base==='scene'&&changed)SCN={uid:h.includes('-')?arg:curUnit().id,i:0,ans:[]};
  /* opening a unit makes it the one on the home screen */
  if(base==='unit'&&h.includes('-')&&UM[arg]&&P.cu!==arg){P.cu=arg;save()}
- if(h==='place'&&changed&&(!PL||PL.stage==='res')){placeNew();if(P.place)PL.stage='res'}clearTimer();if(h!=='session'&&S&&changed&&S.i>=S.items.length)S=null;modalOff();document.querySelectorAll('.wpop').forEach(x=>x.remove());if(changed||!ROUTED){view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter');clearTimeout(ENTER);ENTER=setTimeout(()=>view.classList.remove('enter'),1000)}ROUTED=true;const first=!ROUTED0;ROUTED0=true;render();if(changed)window.scrollTo(0,0);if((changed||first)&&(base==='home'||base==='unit'||base==='learn'))pathScroll()}
+ if(h==='place'&&changed&&(!PL||PL.stage==='res')){placeNew();if(P.place)PL.stage='res'}clearTimer();if(h!=='session'&&S&&changed&&S.i>=S.items.length)S=null;modalOff();document.querySelectorAll('.wpop').forEach(x=>x.remove());if(changed||!ROUTED){view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter');clearTimeout(ENTER);ENTER=setTimeout(()=>view.classList.remove('enter'),1000)}ROUTED=true;const first=!ROUTED0;ROUTED0=true;render();if(changed)window.scrollTo(0,0);if((changed||first)&&(base==='home'||base==='unit'||base==='learn'))pathScroll();if(lk)unitLock(lk)}
 let ROUTED0=false;
 window.addEventListener('hashchange',route);
 let undo=null;
 function toast(msg,undoFn,label){const old=document.querySelector('.toast');if(old)old.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');const s=document.createElement('span');s.textContent=msg;d.appendChild(s);if(undoFn){const b=document.createElement('button');b.textContent=label||'בטל';b.className='btn2';b.onclick=()=>{undoFn();d.remove()};d.appendChild(b)}document.body.appendChild(d);setTimeout(()=>d.remove(),undoFn?6000:4500)}
 function act(a,el){const it=S&&S.items[S.i];
  if(POST.length&&el.closest&&el.closest('.finb')){const L=POST;POST=[];stage(L,()=>act(a,el));return}
+ /* what is ahead on the path is locked: say why, and do nothing */
+ if(el&&el.dataset&&lockGuard(a,el.dataset))return;
  switch(a){
  case 'go':location.hash='#'+el.dataset.h;break;
  case 'chgo':case 'chsend':case 'chskip':case 'chhint':case 'chmic':case 'chsave':case 'chnew':case 'chleave':case 'chread':case 'chhf':chatAct(a,el);break;
@@ -23685,6 +23743,8 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'sixty':SXU=el.dataset.u||'';SX=null;location.hash='#sixty';break;
  case 'gate':startGuided('gate',null,0,el.dataset.u);break;
  case 'node':nodeSheet(+el.dataset.i);break;
+ case 'ulock':{const u=UM[el.dataset.u];if(u)unitLock(u);break}
+ case 'lkgo':modalOff();if(cur!=='home')location.hash='#home';break;
  case 'mclose':modalOff();break;
  case 'wd':wordPop(el);break;
  case 'mt':matchTap(el);break;

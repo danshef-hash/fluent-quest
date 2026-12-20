@@ -13,17 +13,22 @@ function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')
  view.style.paddingBottom='';view.innerHTML=html;nav();topBar();aiChip();tabSpy();if(html&&view.querySelector('.line'))homeRide()}
 /* the train rolls in once, when a screen opens, and not when the same screen is drawn again */
 let ENTER=0,ROUTED=false;
-function route(){const h=(location.hash||'#home').slice(1)||'home';const changed=h!==cur;if(changed){if(BACKRX.test(cur))BACK=cur;labStop();if(cur==='chat')chatOff();stageOff();POST=[];if(ARC&&h!==ARC.k)arcStop();setTimeout(celFlush,0)}cur=h;const base=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);
+function route(){let h=(location.hash||'#home').slice(1)||'home';
+ /* a locked unit, its conversation or its boss mission: stay where you were, and say why */
+ const lk=routeLock(h);if(lk){h=cur&&cur!==h&&!routeLock(cur)?cur:'home';history.replaceState(null,'','#'+h)}
+ const changed=h!==cur;if(changed){if(BACKRX.test(cur))BACK=cur;labStop();if(cur==='chat')chatOff();stageOff();POST=[];if(ARC&&h!==ARC.k)arcStop();setTimeout(celFlush,0)}cur=h;const base=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);
  if(base==='scene'&&changed)SCN={uid:h.includes('-')?arg:curUnit().id,i:0,ans:[]};
  /* opening a unit makes it the one on the home screen */
  if(base==='unit'&&h.includes('-')&&UM[arg]&&P.cu!==arg){P.cu=arg;save()}
- if(h==='place'&&changed&&(!PL||PL.stage==='res')){placeNew();if(P.place)PL.stage='res'}clearTimer();if(h!=='session'&&S&&changed&&S.i>=S.items.length)S=null;modalOff();document.querySelectorAll('.wpop').forEach(x=>x.remove());if(changed||!ROUTED){view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter');clearTimeout(ENTER);ENTER=setTimeout(()=>view.classList.remove('enter'),1000)}ROUTED=true;const first=!ROUTED0;ROUTED0=true;render();if(changed)window.scrollTo(0,0);if((changed||first)&&(base==='home'||base==='unit'||base==='learn'))pathScroll()}
+ if(h==='place'&&changed&&(!PL||PL.stage==='res')){placeNew();if(P.place)PL.stage='res'}clearTimer();if(h!=='session'&&S&&changed&&S.i>=S.items.length)S=null;modalOff();document.querySelectorAll('.wpop').forEach(x=>x.remove());if(changed||!ROUTED){view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter');clearTimeout(ENTER);ENTER=setTimeout(()=>view.classList.remove('enter'),1000)}ROUTED=true;const first=!ROUTED0;ROUTED0=true;render();if(changed)window.scrollTo(0,0);if((changed||first)&&(base==='home'||base==='unit'||base==='learn'))pathScroll();if(lk)unitLock(lk)}
 let ROUTED0=false;
 window.addEventListener('hashchange',route);
 let undo=null;
 function toast(msg,undoFn,label){const old=document.querySelector('.toast');if(old)old.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');const s=document.createElement('span');s.textContent=msg;d.appendChild(s);if(undoFn){const b=document.createElement('button');b.textContent=label||'בטל';b.className='btn2';b.onclick=()=>{undoFn();d.remove()};d.appendChild(b)}document.body.appendChild(d);setTimeout(()=>d.remove(),undoFn?6000:4500)}
 function act(a,el){const it=S&&S.items[S.i];
  if(POST.length&&el.closest&&el.closest('.finb')){const L=POST;POST=[];stage(L,()=>act(a,el));return}
+ /* what is ahead on the path is locked: say why, and do nothing */
+ if(el&&el.dataset&&lockGuard(a,el.dataset))return;
  switch(a){
  case 'go':location.hash='#'+el.dataset.h;break;
  case 'chgo':case 'chsend':case 'chskip':case 'chhint':case 'chmic':case 'chsave':case 'chnew':case 'chleave':case 'chread':case 'chhf':chatAct(a,el);break;
@@ -54,6 +59,8 @@ function act(a,el){const it=S&&S.items[S.i];
  case 'sixty':SXU=el.dataset.u||'';SX=null;location.hash='#sixty';break;
  case 'gate':startGuided('gate',null,0,el.dataset.u);break;
  case 'node':nodeSheet(+el.dataset.i);break;
+ case 'ulock':{const u=UM[el.dataset.u];if(u)unitLock(u);break}
+ case 'lkgo':modalOff();if(cur!=='home')location.hash='#home';break;
  case 'mclose':modalOff();break;
  case 'wd':wordPop(el);break;
  case 'mt':matchTap(el);break;

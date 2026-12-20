@@ -690,3 +690,11 @@ button.card.gpsin1{display:flex;align-items:center;gap:12px;width:100%;text-alig
 .ckk{margin:10px 0}.ckk .bar{margin:6px 0}.ckex{margin:6px 0 8px;font-size:15px}.ckk .btn2{margin-top:4px}
 .ckbad{font-size:18px;background:color-mix(in srgb,var(--red) 8%,var(--card));border-radius:12px;padding:10px 12px;margin:8px 0}
 .ckdr textarea{font-size:17px}
+/* what is ahead is locked: the station, the unit on the map, a lesson on a tool's page */
+.nd.lk .nc{background:var(--bg2);border-style:dashed;box-shadow:none;color:var(--mut)}.nd.lk .nc svg{width:24px;height:24px}.nd.lk .nl{color:var(--mut)}.nd.lk:active .nc{transform:none}
+button.unit{width:100%;border:0;border-radius:0;background:transparent;text-align:start;padding-inline-end:0}
+.unit.lk{opacity:.6}.unit.lk::after{background:var(--bg2)}.unit.lk .us svg{width:18px;height:18px;display:block}
+.lesr.lk{opacity:.62}.lesr.lk .sn svg{width:16px;height:16px}
+.lkwhy{display:flex;gap:8px;align-items:flex-start;color:var(--mut)}.lkwhy svg{width:18px;height:18px;flex:none;margin-top:3px}
+.msi.lk{background:var(--bg2);color:var(--mut)}
+.lkb{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--mut)}.lkb svg{width:18px;height:18px}

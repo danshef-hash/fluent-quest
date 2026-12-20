@@ -90,10 +90,11 @@ function rec(it,ok,o={}){const sb=starSnap(),l0=TM[it.t]?flLv(it.t):0;P.answers+
  deckUpdate(it.key,ok);if(TM[it.t])flWatch(it.t,l0);gameAnswer(it,ok,sb);save()}
 function stars(id){const t=P.tools[id];if(!t)return 0;if(id==='v3')return (t.rec>=20?1:0)+(t.fast>=15?1:0);return (t.rec>=6?1:0)+(t.build>=6?1:0)+(t.say>=6?1:0)+(t.fast>=8?1:0)+(t.indep?1:0)}
 /* The unit on the home screen: the one the learner opened last, or the first built unit of the world the placement chose. */
-function curUnit(){if(P.cu&&UM[P.cu])return UM[P.cu];const w=P.place?P.place.world:-1;return UNITS.find(u=>u.world>=w)||UNITS[UNITS.length-1]}
+/* the unit on the home screen: the one opened last, if it is open; otherwise the first one that is not passed yet */
+function curUnit(){if(P.cu&&UM[P.cu]&&unitOpen(UM[P.cu]))return UM[P.cu];return frontier()}
 const nextUnit=u=>UNITS[UNITS.indexOf(u)+1]||null;
 /* Practice draws on the current unit, plus every unit the learner has already started (interleaving keeps them alive). */
-const started=u=>u.tools.some(t=>{const x=P.tools[t.id]||{};return x.rec||x.build||x.say||x.fast||x.indep||P.read[t.id]});
+const started=u=>u.tools.some(t=>{const x=P.tools[t.id]||{};return x.rec||x.build||x.say||x.fast||x.indep||P.read[t.id]&&unitOpen(u)});
 function activeTools(){const c=curUnit(),w={};
  UNITS.forEach(u=>{const on=u!==c&&started(u);u.tools.forEach(t=>{const s=stars(t.id);
   if(u===c)w[t.id]=Math.max(2,(6-s)*3);else if(on)w[t.id]=Math.max(1,6-s)})});
