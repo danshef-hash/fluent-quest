@@ -25,7 +25,7 @@ function sandbox(stored, tts) {
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "placeNew,placeBlock,placeNext,placeLevel,speakLevel,getPL:()=>PL,pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
     "SET,gramOn,KEYD,bkDue,curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,placeFinish,UNITS,MIS,LEGACY,storyOf,tripOf,storyItems,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,turnKey,EPIS,weekNow,rtOf,forkPick,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,racePool,bridgeItems,stampHTML,posts,getPOST:()=>POST,RSTAR,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
-    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,fxKeys,fxWarm,ckHTML,ckMarkS,ckEnd,TCK,ckKind,ckLog,ckTop,ckTone,ckRead,ckApply,ckDrillItems,ckOk,ckHint,unitOpen,openOf,lessonOpen,toolOpen,routeLock,frontier,CKK,CKX,CKSAMPLES,TU,flLv,flWatch,flBump,flScore,flAll,coachSteps,coachTargets,coachItems,coachDay,FLN,XRSAMPLES,GPSNAME,xrSplit,xrKinds,xrBreak,xrSpot,xrDrill,xrRead,xrPieces,XRRULES,xrWords,chatJudge,chatEcho,chatPast,chatName,chatReact,chatAcc,chatQs,chatFirst,chatLead,CHWHY,getCH:()=>CH,chatBegin,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
+    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,fxKeys,fxWarm,ckHTML,ckMarkS,ckEnd,TCK,ckKind,ckLog,ckTop,ckTone,ckRead,ckApply,ckDrillItems,ckOk,ckHint,unitOpen,unitOn,openOf,lessonOpen,toolOpen,routeLock,frontier,CKK,CKX,CKSAMPLES,TU,flLv,flWatch,flBump,flScore,flAll,coachSteps,coachTargets,coachItems,coachDay,FLN,XRSAMPLES,GPSNAME,xrSplit,xrKinds,xrBreak,xrSpot,xrDrill,xrRead,xrPieces,XRRULES,xrWords,chatJudge,chatEcho,chatPast,chatName,chatReact,chatAcc,chatQs,chatFirst,chatLead,CHWHY,getCH:()=>CH,chatBegin,v3opts,sayRight,rightWays,same,arr,words,storyOf,wOrders,vSame,heSame,sameSound,pqSide,pqKey,TNO,formOf,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,VOC,VOCU,vocOf,vocPart,vocEx,vocPass,vocDue,wordItems,wordQ,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
 }
@@ -424,6 +424,11 @@ test("what is ahead is locked: a unit after its unit test, a station when you ge
   /* a world is passed with its boss mission */
   const R = t.blank(); t.setP(R); R.nd["g:u1f"] = 1; assert.ok(!t.unitOpen(U("u2a")), "the unit test of the last unit, without the boss mission");
   t.missionOf("w1").done = 1; assert.ok(t.unitOpen(U("u2a")));
+  /* a unit passed moves the home screen on, past units that are passed already; the end of a world waits for its boss */
+  const H = t.blank(); t.setP(H); H.cu = "u1a"; H.nd["g:u1a"] = 1; H.nd["g:u1b"] = 1;
+  assert.strictEqual(t.unitOn(U("u1a")).id, "u1g"); assert.strictEqual(H.cu, "u1g");
+  H.cu = "u1f"; H.nd["g:u1f"] = 1; assert.strictEqual(t.unitOn(U("u1f")), null); assert.strictEqual(H.cu, "u1f", "the boss mission is left");
+  t.missionOf("w1").done = 1; assert.strictEqual(t.unitOn(U("u1f")).id, "u2a");
   /* reading the explanation of a tool ahead does not bring it into practice */
   const S2 = t.blank(); t.setP(S2); S2.read.pst = 1;
   for (let i = 0; i < 4; i++) for (const it of t.build("mixed", null)) assert.notStrictEqual(it.t, "pst");
@@ -892,7 +897,7 @@ test("the path: one next station at a time, lessons and words in order, up to th
   const P = t.blank(); t.setP(P); P.nd["g:u1a"] = 1; P.cu = "u1b"; const u = t.curUnit(), kinds = [];
   const first = t.nextUp(); assert.ok(first.k === "lesson" && first.tool === "ps" && first.n === 0, JSON.stringify(first));
   for (let g = 0; g < 40; g++) {
-    P.daily && (P.daily.plan = { warm: 1 }); const x = t.nextUp(); if (x.k === "unit") break; kinds.push(x.k + (x.k === "lesson" ? x.tool + x.n : "")); assert.ok(x.t && x.s && /data-act=/.test(x.attr), JSON.stringify(x));
+    P.daily && (P.daily.plan = { warm: 1 }); if (t.curUnit().id !== "u1b") break; const x = t.nextUp(); if (x.k === "unit") break; kinds.push(x.k + (x.k === "lesson" ? x.tool + x.n : "")); assert.ok(x.t && x.s && /data-act=/.test(x.attr), JSON.stringify(x));
     if (x.k === "lesson" || x.k === "check") t.setS(round({ mode: x.k, tool: x.tool, n: x.n, uid: "u1b" }));
     else if (["words", "gate", "story", "trip"].includes(x.k)) t.setS(round({ mode: x.k === "words" ? "vocab" : x.k, n: x.n || 0, uid: "u1b" }));
     else if (x.k === "chest") { P.nd["c:" + x.attr.match(/data-c="(\w+)"/)[1]] = 1; continue; } else if (x.k === "race" || x.k === "bridge") { P.nd[(x.k === "race" ? "r:" : "i:") + "u1b"] = 1; continue; }
@@ -901,7 +906,8 @@ test("the path: one next station at a time, lessons and words in order, up to th
     const res = t.finishGuided(); if (x.k === "check" || x.k === "gate") assert.ok(res.pass);
   }
   assert.deepStrictEqual(kinds, ["lessonps0", "words", "lessonps1", "lessonps2", "lessonps3", "check", "flow", "chest", "lessonpsn0", "lessonpsn1", "words", "listen", "lessonpsn2", "race", "lessonpsn3", "check", "chest", "bridge", "trip", "story", "scene", "gate"]);
-  const nx = t.nextUp(); assert.ok(nx.k === "unit" && /unit-u1g/.test(nx.attr)); assert.strictEqual(Object.keys(P.voc).length, 16);
+  /* the unit test passed: the home screen is on the next unit by itself, at its first lesson */
+  const nx = t.nextUp(), g1 = UNITS.find(x => x.id === "u1g").tools[0].id; assert.strictEqual(t.curUnit().id, "u1g"); assert.ok(nx.k === "lesson" && nx.tool === g1 && nx.n === 0, JSON.stringify(nx)); assert.strictEqual(Object.keys(P.voc).length, 16);
   for (const v of UNITS) { const N = t.nodesOf(v); assert.ok(N.length >= 15 && N.length <= 31, v.id + ": " + N.length); assert.strictEqual(N.filter(x => x.k === "check").length, v.tools.length); assert.ok(N.every(x => x.t && x.d && x.ic && (x.m || x.k === "chest") && x.attr), v.id); }
   for (let w = 0; w < 7; w++) assert.strictEqual(UNITS.filter(v => v.world === w).filter(v => t.nodesOf(v).some(x => x.k === "boss")).length >= 1, true, "no boss at the end of world " + w);
 });
@@ -1028,7 +1034,7 @@ test("the practice screen holds everything that was in the lab, once, and nothin
 test("the unit test covers every tool, opens the unit for someone who knows it, and needs 80%", () => {
   for (const u of UNITS) { t.setP(t.blank()); const g = t.gateItems(u); assert.ok(g.length >= 8 && g.length <= 13, u.id + ": " + g.length); for (const x of u.tools) assert.ok(g.filter(y => y.t === x.id).length >= 3, u.id + " " + x.id); assert.ok(g.filter(y => y.type === "speak").length === u.tools.length, u.id); }
   const P = t.blank(); t.setP(P); P.cu = "u1b"; t.setS(round({ mode: "gate", uid: "u1b", ok: 7, done: 9 })); assert.strictEqual(t.finishGuided().pass, false); assert.ok(!t.passed("ps") && !P.nd["g:u1b"]);
-  t.setS(round({ mode: "gate", uid: "u1b", ok: 8, done: 10 })); const r = t.finishGuided(); assert.ok(r.pass && r.jump && t.passed("ps") && t.passed("psn")); assert.strictEqual(t.curIdx(t.nodesOf(t.curUnit())), -1); assert.ok(/unit-u1g/.test(t.nextUp().attr));
+  t.setS(round({ mode: "gate", uid: "u1b", ok: 8, done: 10 })); const r = t.finishGuided(); assert.ok(r.pass && r.jump && t.passed("ps") && t.passed("psn")); assert.strictEqual(t.curIdx(t.nodesOf(UNITS.find(x => x.id === "u1b"))), -1); assert.ok(r.nu && r.nu.id === "u1g" && P.cu === "u1g" && t.curUnit().id === "u1g", "on to the next unit");
 });
 test("the test again on the same day does not move the memory forward", () => {
   const P = t.blank(); t.setP(P); const n = t.dayNum(t.today()), run = ok => { t.setS({ mode: "check", tool: "ps", n: 4, ok, done: 8, mem: {}, wrong: [], items: [], log: [] }); t.finishGuided(); };

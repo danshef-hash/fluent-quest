@@ -715,6 +715,8 @@ button.unit{width:100%;border:0;border-radius:0;background:transparent;text-alig
 .lkwhy{display:flex;gap:8px;align-items:flex-start;color:var(--mut)}.lkwhy svg{width:18px;height:18px;flex:none;margin-top:3px}
 .msi.lk{background:var(--bg2);color:var(--mut)}
 .lkb{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--mut)}.lkb svg{width:18px;height:18px}
+/* the end of a unit test: the next unit is open */
+.unlk{display:flex;gap:8px;align-items:flex-start;background:var(--bg2);border-radius:14px;padding:10px 12px;text-align:start;margin:10px 0}.unlk svg{width:20px;height:20px;flex:none;margin-top:2px}
 </style>
 <script>/* Fluent Quest storage guard. Runs before every other script on the page.
    1. All of the app's keys start with "fq:". The address danshef-hash.github.io is shared by several apps, so the prefix
@@ -1140,7 +1142,7 @@ if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-schem
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-20b";
+const APP_VERSION="fq-2026-12-20c";
 /* ---- content_common.js ---- */
 /* Shared by every unit file. Loaded first. */
 window.FQ_CTX = {work:"עבודה",tech:"טכנולוגיה",travel:"טיולים",food:"אוכל",home:"בית ומשפחה",friends:"חברים",fun:"פנאי",feel:"רגשות",learn:"לימודים",daily:"יומיום"};
@@ -20395,7 +20397,7 @@ function guidedSummary(){const first=!S._fin;if(first){S._r=finishGuided();gameS
  let b='';
  if(bad)b=`<p>צריך ${r.need} מתוך ${S.done}. השאלות מתחלפות בכל פעם, והטעויות יחזרו אליך בחימום.</p>`;
  else if(r.k==='check')b=`<p>${r.again?'עברת גם הפעם.':'מחר נבדוק שזה נשאר, בשלוש שאלות קצרות.'}</p>`;
- else if(r.k==='gate')b=`<p>${r.jump?'הכלים של היחידה סומנו כנלמדו, והם יחזרו אליך לבדיקות קצרות.':'כל הכלים של היחידה אצלך.'}</p>`;
+ else if(r.k==='gate')b=`<p>${r.jump?'הכלים של היחידה סומנו כנלמדו, והם יחזרו אליך לבדיקות קצרות.':'כל הכלים של היחידה אצלך.'}</p>${r.nu?`<p class="unlk">${uIcon('map')}<span>היחידה הבאה נפתחה: <b>${esc(r.nu.title)}</b>. המסלול כבר מחכה לך שם.</span></p>`:r.boss?`<p class="unlk">${uIcon('map')}<span>נשארה משימת הבוס של העולם: <b>${esc(r.boss.title)}</b>. אחריה העולם הבא נפתח.</span></p>`:''}`;
  else if(r.k==='warm'&&r.mem.length)b=`<div class="card">${r.mem.map(m=>`<div class="memr"><span class="mk ${m.p?m.info.k:'miss'}">${m.p?m.info.t:'עוד קצת'}</span><span style="flex:1"><b>${fmt(TM[m.id].name)}</b><br><span class="mut small">${m.p?m.info.d:'יחזור מחר'}</span></span></div>`).join('')}</div>`;
  else if(['story','trip','flow'].includes(r.k))b=storyNote(r);
  else if(wr)b=`<p class="mut">${wr===1?'טעות אחת תחזור':wr+' טעויות יחזרו'} אליך מחר, בחימום.</p>`;
@@ -22977,7 +22979,9 @@ function finishGuided(){const r={k:S.mode};P.res=null;const n=dayNum(today()),V=
  if(S.mode==='vocab'){const L=vocPart(S.uid,S.n),k='w:'+S.uid+':'+S.n;r.fresh=L.filter(w=>!P.voc[w]).length;L.forEach(w=>{if(!P.voc[w])vocPass(w,true);if(V[w]===0)P.voc[w].d=n+1});if(!P.nd[k])addXP(XP.lesson);P.nd[k]=1}
  else Object.keys(V).forEach(w=>{if(VOC[w]&&(P.voc[w]||S.mode!=='warm'))vocPass(w,!!V[w])});
  if(S.mode==='gate'){const u=UM[S.uid],need=Math.ceil(S.done*.8);r.need=need;r.pass=S.done>0&&S.ok>=need;r.jump=u.tools.some(t=>!passed(t.id));
-  if(r.pass){if(!P.nd['g:'+u.id])addXP(XP.check);P.nd['g:'+u.id]=1;u.tools.forEach(t=>{if(!passed(t.id)){memPass(t.id,true);P.les[t.id]=Object.assign({d:0,t:0},P.les[t.id],{t:Date.now()})}})}}
+  if(r.pass){const was=!!P.nd['g:'+u.id];if(!was)addXP(XP.check);P.nd['g:'+u.id]=1;u.tools.forEach(t=>{if(!passed(t.id)){memPass(t.id,true);P.les[t.id]=Object.assign({d:0,t:0},P.les[t.id],{t:Date.now()})}});
+   /* the first time: on to the next unit, or the boss mission that is left in this world */
+   if(!was){r.nu=unitOn(u);r.boss=!r.nu&&bossOf(u)&&!unitPassed(u)?bossOf(u):null}}}
  if(S.mode!=='warm')planMark('learn');
  save();return r}
 
@@ -23414,6 +23418,9 @@ const scRec=id=>id===LEGACY?P.scene:P.scenes[id],misRec=id=>id===LEGACY?P.missio
 function unitPassed(u){if(!P.nd['g:'+u.id])return false;const M=bossOf(u),m=M&&misRec(M.id);return !M||!!m&&m.done>0}
 function unitBegun(u){const sc=scRec(u.id);return u.tools.some(t=>lesOf(t.id).d>0||passed(t.id))||Object.keys(P.nd).some(k=>k.split(':')[1]===u.id)||!!(sc&&sc.last)}
 function unitOpen(u){const k=UNITS.indexOf(u);return k<=0||k<=placeAt()||unitPassed(UNITS[k-1])||unitBegun(u)}
+/* A unit that is passed now (its unit test, and the boss mission where it closes a world) moves the home screen on, to the
+   next unit that is not passed yet. Returns that unit. */
+function unitOn(u){if(!u||!unitPassed(u))return null;let k=UNITS.indexOf(u)+1;while(k<UNITS.length&&unitPassed(UNITS[k]))k++;const n=UNITS[k];if(!n)return null;P.cu=n.id;return n}
 /* the first unit, from where the placement test put you, that is not passed yet */
 function frontier(){for(let k=placeAt();k<UNITS.length;k++)if(!unitPassed(UNITS[k]))return UNITS[k];return UNITS[UNITS.length-1]}
 /* which stations of a unit are open */
@@ -23610,7 +23617,9 @@ async function mFeedback(){const M=curM();const ans=MS.log.filter(m=>m.r==='me')
  MS.busy=true;render();const tr=MS.log.map(m=>(m.r==='them'?M.them+': ':M.me+': ')+m.t).join('\n');
  const prompt=coachFor({world:M.world,coach:'Boss mission of world '+M.world+': '+M.focus})+`\n\nTask: ${M.task}\n${tr}\n\nGive feedback on the learner's English. Return JSON: {"summary": "Hebrew, 2-3 warm and honest sentences", "good": ["Hebrew: specific things done well, quoting the learner's English"], "fixes": [{"said": "what the learner said", "better": "natural version", "why": "Hebrew, detailed: what changed, why by meaning, why Hebrew speakers do this, how a native speaker hears it", "more": [{"en": "...", "he": "..."}, {"en": "...", "he": "..."}]}], "tools_used": ${JSON.stringify(M.tools)}, "next": "Hebrew: one concrete tip for next time"}. Give at most 3 fixes, prioritized: first errors that hurt understanding, then the structures of this mission (${M.focus}), then anything else. If there are no errors, return an empty fixes list.`;
  try{const fb=await aiJSON(prompt);MS.fb=fb;finishMission(M,fb,ans)}catch(e){MS.fb={offline:true,ans};finishMission(M,MS.fb,ans);toast(aiErr(e))}MS.busy=false;render()}
-function finishMission(M,fb,ans){const st=missionOf(M.id),x0=P.xp,was=st.done>0;MS.got=true;st.done=(st.done||0)+1;st.fb=fb;st.t=Date.now();if(M.scene){const sc=sceneOf(M.scene);sc.last=ans;sc.lt=Date.now()}markDay();addXP(XP.mission);gameAct('mission');wrapUp({h:'ניצחת את הבוס!',sub:M.title,n:[[ans.length,'תשובות']],tix:was?10:30,x0,mood:'star',big:true,again:[esc(M.again),`data-act="mreset" data-m="${M.id}"`]});window.scrollTo(0,0)}
+function finishMission(M,fb,ans){const st=missionOf(M.id),x0=P.xp,was=st.done>0;MS.got=true;st.done=(st.done||0)+1;st.fb=fb;st.t=Date.now();
+ /* the boss closes the world: when its unit test is passed too, the home screen moves on to the next world */
+ if(!was){const bu=UNITS.find(x=>bossOf(x)===M),nu=bu&&unitOn(bu);if(nu)celebrate({k:'level',t:'עולם חדש נפתח!',d:'היחידה הבאה שלך: '+nu.title})}if(M.scene){const sc=sceneOf(M.scene);sc.last=ans;sc.lt=Date.now()}markDay();addXP(XP.mission);gameAct('mission');wrapUp({h:'ניצחת את הבוס!',sub:M.title,n:[[ans.length,'תשובות']],tix:was?10:30,x0,mood:'star',big:true,again:[esc(M.again),`data-act="mreset" data-m="${M.id}"`]});window.scrollTo(0,0)}
 
 /* ---------- my sentence ---------- */
 let MB=null;
@@ -23874,6 +23883,8 @@ function act0(a,el){const it=S&&S.items[S.i];
  case 'ldsave':if(!LDF){toast('בחר איך זה הרגיש.');break}ldSave(el.dataset.id);break;
  }}
 function boot(){const mig=!!P._mig;rollDay();const had=Object.keys(P.ach).length;achCheck(true);streakTick();
+ /* the home unit is passed already (from before the home screen moved on by itself): on to the next one */
+ {const u=curUnit();if(unitPassed(u))unitOn(u)}
  if(mig){const n=Object.keys(P.ach).length-had;celebrate({k:'level',t:'ברוכים הבאים לגרסה החדשה',d:'ההתקדמות שלך נספרה: '+P.xp+' נקודות'+(n?' ו־'+n+' הישגים':'')+'.'});delete P._mig}
  save()}
 async function testKey(){const msg=$('#aimsg');if(msg){msg.style.color='';msg.textContent='בודק את החיבור…'}

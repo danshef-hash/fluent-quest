@@ -46,6 +46,9 @@ const scRec=id=>id===LEGACY?P.scene:P.scenes[id],misRec=id=>id===LEGACY?P.missio
 function unitPassed(u){if(!P.nd['g:'+u.id])return false;const M=bossOf(u),m=M&&misRec(M.id);return !M||!!m&&m.done>0}
 function unitBegun(u){const sc=scRec(u.id);return u.tools.some(t=>lesOf(t.id).d>0||passed(t.id))||Object.keys(P.nd).some(k=>k.split(':')[1]===u.id)||!!(sc&&sc.last)}
 function unitOpen(u){const k=UNITS.indexOf(u);return k<=0||k<=placeAt()||unitPassed(UNITS[k-1])||unitBegun(u)}
+/* A unit that is passed now (its unit test, and the boss mission where it closes a world) moves the home screen on, to the
+   next unit that is not passed yet. Returns that unit. */
+function unitOn(u){if(!u||!unitPassed(u))return null;let k=UNITS.indexOf(u)+1;while(k<UNITS.length&&unitPassed(UNITS[k]))k++;const n=UNITS[k];if(!n)return null;P.cu=n.id;return n}
 /* the first unit, from where the placement test put you, that is not passed yet */
 function frontier(){for(let k=placeAt();k<UNITS.length;k++)if(!unitPassed(UNITS[k]))return UNITS[k];return UNITS[UNITS.length-1]}
 /* which stations of a unit are open */

@@ -197,7 +197,9 @@ function finishGuided(){const r={k:S.mode};P.res=null;const n=dayNum(today()),V=
  if(S.mode==='vocab'){const L=vocPart(S.uid,S.n),k='w:'+S.uid+':'+S.n;r.fresh=L.filter(w=>!P.voc[w]).length;L.forEach(w=>{if(!P.voc[w])vocPass(w,true);if(V[w]===0)P.voc[w].d=n+1});if(!P.nd[k])addXP(XP.lesson);P.nd[k]=1}
  else Object.keys(V).forEach(w=>{if(VOC[w]&&(P.voc[w]||S.mode!=='warm'))vocPass(w,!!V[w])});
  if(S.mode==='gate'){const u=UM[S.uid],need=Math.ceil(S.done*.8);r.need=need;r.pass=S.done>0&&S.ok>=need;r.jump=u.tools.some(t=>!passed(t.id));
-  if(r.pass){if(!P.nd['g:'+u.id])addXP(XP.check);P.nd['g:'+u.id]=1;u.tools.forEach(t=>{if(!passed(t.id)){memPass(t.id,true);P.les[t.id]=Object.assign({d:0,t:0},P.les[t.id],{t:Date.now()})}})}}
+  if(r.pass){const was=!!P.nd['g:'+u.id];if(!was)addXP(XP.check);P.nd['g:'+u.id]=1;u.tools.forEach(t=>{if(!passed(t.id)){memPass(t.id,true);P.les[t.id]=Object.assign({d:0,t:0},P.les[t.id],{t:Date.now()})}});
+   /* the first time: on to the next unit, or the boss mission that is left in this world */
+   if(!was){r.nu=unitOn(u);r.boss=!r.nu&&bossOf(u)&&!unitPassed(u)?bossOf(u):null}}}
  if(S.mode!=='warm')planMark('learn');
  save();return r}
 

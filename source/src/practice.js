@@ -165,7 +165,7 @@ function guidedSummary(){const first=!S._fin;if(first){S._r=finishGuided();gameS
  let b='';
  if(bad)b=`<p>צריך ${r.need} מתוך ${S.done}. השאלות מתחלפות בכל פעם, והטעויות יחזרו אליך בחימום.</p>`;
  else if(r.k==='check')b=`<p>${r.again?'עברת גם הפעם.':'מחר נבדוק שזה נשאר, בשלוש שאלות קצרות.'}</p>`;
- else if(r.k==='gate')b=`<p>${r.jump?'הכלים של היחידה סומנו כנלמדו, והם יחזרו אליך לבדיקות קצרות.':'כל הכלים של היחידה אצלך.'}</p>`;
+ else if(r.k==='gate')b=`<p>${r.jump?'הכלים של היחידה סומנו כנלמדו, והם יחזרו אליך לבדיקות קצרות.':'כל הכלים של היחידה אצלך.'}</p>${r.nu?`<p class="unlk">${uIcon('map')}<span>היחידה הבאה נפתחה: <b>${esc(r.nu.title)}</b>. המסלול כבר מחכה לך שם.</span></p>`:r.boss?`<p class="unlk">${uIcon('map')}<span>נשארה משימת הבוס של העולם: <b>${esc(r.boss.title)}</b>. אחריה העולם הבא נפתח.</span></p>`:''}`;
  else if(r.k==='warm'&&r.mem.length)b=`<div class="card">${r.mem.map(m=>`<div class="memr"><span class="mk ${m.p?m.info.k:'miss'}">${m.p?m.info.t:'עוד קצת'}</span><span style="flex:1"><b>${fmt(TM[m.id].name)}</b><br><span class="mut small">${m.p?m.info.d:'יחזור מחר'}</span></span></div>`).join('')}</div>`;
  else if(['story','trip','flow'].includes(r.k))b=storyNote(r);
  else if(wr)b=`<p class="mut">${wr===1?'טעות אחת תחזור':wr+' טעויות יחזרו'} אליך מחר, בחימום.</p>`;

@@ -1027,6 +1027,11 @@ def main():
         guided(pg, right=True)
         P = get()
         check(has("היחידה הושלמה") and P["nd"].get("g:u1c") == 1 and "doq" in P["mem"] and "whq" in P["mem"], "the unit test did not open the unit: " + str(P["nd"]))
+        # passing the unit test moves the home screen on to the next unit by itself
+        nxu = pg.evaluate("(() => { const U = window.UNITS; return U[U.findIndex(u => u.id === 'u1c') + 1] })()")
+        check(P["cu"] == nxu["id"] and has("היחידה הבאה נפתחה") and has(nxu["title"]), "the home screen did not move on to the next unit: " + str(P["cu"]))
+        go("home")
+        check(nxu["title"] in pg.inner_text("#view") and pg.locator(".line .nd.now").count() == 1, "home after a unit is not the next unit")
         go("progress")
         check(pg.locator(".talkc").count() == 1, "no card about the speech")
         check(pg.locator("#p-me .memr").count() == 3, "the memory board does not list the tools")
