@@ -41,7 +41,7 @@ window.UNITS.push({
       {h:"make או do", p:[
         "make מתאים כשנוצר משהו שלא היה קודם: make a decision (להחליט), make a mistake (לטעות), make progress (להתקדם), make money (להרוויח כסף), make an effort (להתאמץ), make a plan (לתכנן), make a suggestion (להציע), make friends (להכיר חברים).",
         "do מתאים לפעילות או למשימה: do research (לערוך מחקר), do business (לעשות עסקים), do homework (להכין שיעורי בית), do the dishes (לשטוף כלים), do a favor (לעשות טובה), do your best (לעשות כמיטב יכולתך).",
-        "בעברית לשניהם מתאים לעיתים קרובות ״לעשות״, ולכן זו הטעות הנפוצה ביותר. אם אתה מתלבט, שאל: נוצר משהו חדש? make. אני מבצע משימה? do."
+        "בעברית לשניהם מתאים לעתים קרובות ״לעשות״, ולכן זו הטעות הנפוצה ביותר. אם אתה מתלבט, שאל: נוצר משהו חדש? make. אני מבצע משימה? do."
       ]},
       {h:"take, pay, meet ועוד", p:[
         "take a risk (לקחת סיכון), take a break (לעשות הפסקה), take a photo (לצלם), take a seat (לשבת), pay attention (לשים לב), pay a visit (לבקר), pay a compliment (להחמיא), meet a deadline (לעמוד בזמנים), meet a need (לענות על צורך).",
@@ -49,7 +49,7 @@ window.UNITS.push({
         "לכן, כשאתה לומד שם חדש, למד איתו מיד את הפועל שלו: לא רק goal, אלא set a goal."
       ]},
       {h:"תיאור + שם", p:[
-        "גם לפני שם יש תיאור קבוע: heavy rain (גשם חזק), strong coffee (קפה חזק), strong wind (רוח חזקה), a tough decision (החלטה קשה), a close friend (חבר קרוב), a big mistake (טעות גדולה), a narrow escape (להינצל בנס).",
+        "גם לפני שם יש תיאור קבוע: heavy rain (גשם חזק), strong coffee (קפה חזק), strong wind (רוח חזקה), a tough decision (החלטה קשה), a close friend (חבר קרוב), a big mistake (טעות גדולה), a narrow escape (הינצלות בנס).",
         "על מחיר אומרים high ולא expensive: a high price (מחיר גבוה). expensive מתאר את הדבר שקונים: an expensive car (מכונית יקרה)."
       ]},
       {h:"מחזקים", p:[
@@ -196,7 +196,7 @@ window.UNITS.push({
       {e:"The new manager hit the ground running.", h:"המנהלת החדשה התחילה במלוא המרץ.", c:"work"},
       {e:"Nobody talked about the elephant in the room.", h:"אף אחד לא דיבר על הנושא שכולם נמנעו ממנו.", c:"home"},
       {e:"Don't cut corners on safety.", h:"אל תעגל פינות בבטיחות.", c:"work"},
-      {e:"Cooking for ten people? That's a piece of cake for my mom.", h:"לבשל לעשרה אנשים? בשביל אמא שלי זה קל מאוד.", c:"food"},
+      {e:"Cooking for ten people? That's a piece of cake for my mom.", h:"לבשל לעשרה אנשים? בשביל אימא שלי זה קל מאוד.", c:"food"},
       {e:"Our trip is still up in the air.", h:"הטיול שלנו עוד לא סגור.", c:"travel"},
       {e:"It took me a while to get the hang of the new app.", h:"לקח לי זמן להתרגל לאפליקציה החדשה.", c:"tech"},
       {e:"The bug came back, so we're back to square one.", h:"הבאג חזר, אז חזרנו להתחלה.", c:"tech"},
@@ -205,10 +205,10 @@ window.UNITS.push({
       {e:"In a nutshell, the movie is about friendship.", h:"בקיצור, הסרט עוסק בחברות.", c:"fun"},
       {e:"She was over the moon when she got the job.", h:"היא הייתה בעננים כשקיבלה את העבודה.", c:"feel"},
       {e:"It costs an arm and a leg to eat there.", h:"לאכול שם עולה הון.", c:"food"},
-      {e:"Let's get the ball rolling.", h:"בוא נתחיל לגלגל את זה.", c:"work"},
+      {e:"Let's get the ball rolling.", h:"בוא נניע את העניינים.", c:"work"},
       {e:"I'll sleep on it and tell you tomorrow.", h:"אחשוב על זה בלילה ואגיד לך מחר.", c:"daily"},
       {e:"The kids were as good as gold today.", h:"הילדים היו מלאכים היום.", c:"home"},
-      {e:"Better late than never.", h:"מוטב מאוחר מאשר אף פעם.", c:"daily"}
+      {e:"Better late than never.", h:"מוטב מאוחר מלעולם לא.", c:"daily"}
     ]
   }
   ],
@@ -216,7 +216,7 @@ window.UNITS.push({
     {t:"col", h:"אנחנו צריכים לקבל החלטה.", w:"We need to do a decision.", o:["We need to make a decision.","We need to do a decision.","We need to receive a decision."],
      y:"decision הולך עם make: make a decision. בעברית ״לעשות״ ו״לקבל״ מתחלפים, ולכן יוצא do או receive. receive a decision פירושו לקבל החלטה ממישהו אחר (מכתב מבית משפט), ולא להחליט בעצמך."},
     {t:"col", h:"עשיתי טעות גדולה.", w:"I did a big mistake.", o:["I made a big mistake.","I did a big mistake.","I made a big wrong."],
-     y:"mistake הולך עם make: make a mistake. זו אחת הטעויות הכי נפוצות של דוברי עברית, כי בעברית ״עשיתי טעות״. wrong הוא תיאור (״שגוי״), לא שם של דבר, ולכן a big wrong לא קיים במשמעות הזאת. לכן גם I did a big mistake שגוי, גם אם הוא נשמע הגיוני בעברית."},
+     y:"mistake הולך עם make: make a mistake. זו אחת הטעויות הכי נפוצות של דוברי עברית, כי בעברית ״עשיתי טעות״. wrong הוא תיאור (״שגוי״), לא שם של דבר, ולכן a big wrong לא קיים במשמעות הזאת. ו־I did a big mistake נשאר שגוי, גם אם הוא נשמע הגיוני בעברית."},
     {t:"col", h:"עשינו הרבה מחקר.", w:"We made a lot of researches.", o:["We did a lot of research.","We made a lot of researches.","We did many researches."],
      y:"research הולך עם do: do research. וגם: research היא מילה שלא סופרים, כמו information, ולכן אין לה s: a lot of research, ולא researches או many researches. רוצים לספור? a study, two studies."},
     {t:"col", h:"היו פקקים כבדים.", w:"There were strong traffics.", o:["There was heavy traffic.","There were strong traffics.","There was a heavy traffics."],
@@ -260,8 +260,8 @@ window.UNITS.push({
     {t:"col", e:"She raised an important question.", o:["היא העלתה שאלה חשובה","היא גידלה שאלה חשובה","היא הרימה את היד"], y:"raise a question = להעלות שאלה או נושא. raise כאן לא אומר לגדל (raise kids) או להרים יד. עם money: raise money = לגייס כסף. ״לגדל״ ילדים או צמחים הוא raise או grow, אבל שאלה אי אפשר לגדל."},
     {t:"col", e:"We reached an agreement.", o:["הגענו להסכמה","הגענו למקום","הושטנו יד להסכם"], y:"reach an agreement = להגיע להסכמה. reach כאן לא מדבר על מקום או על הושטת יד. גם reach a decision = להגיע להחלטה. ״הושטנו יד״ הוא We reached out, עם out."},
     {t:"idm", e:"The ball is in your court.", o:["תורך להחליט או לפעול","הכדור במגרש שלך, לך להביא אותו","אתה בבית משפט"], y:"הניב מגיע מטניס: אחרי שהכדור עבר אליך, תורך לפעול. הוא לא מדבר על כדור אמיתי ולא על בית משפט."},
-    {t:"idm", e:"It's a long shot.", o:["הסיכוי קלוש","זו זריקה ארוכה ומוצלחת","זה ייקח הרבה זמן"], y:"a long shot = סיכוי קלוש, משהו שכנראה לא יצליח. זה לא מדבר על זמן ולא על הצלחה. בדרך כלל אומרים: It's a long shot, but… ״זריקה ארוכה ומוצלחת״ היא המשמעות המילולית, מספורט. בשיחה כמעט תמיד מתכוונים לסיכוי קטן."},
-    {t:"idm", e:"I'm feeling a bit under the weather.", o:["אני מרגיש קצת חולה","אני מרגיש את מזג האוויר","אני מתחת לגשם"], y:"under the weather = קצת חולה, לא מרגיש טוב. זה לא מדבר על מזג אוויר אמיתי. מתאים כשמבטלים פגישה בנימוס. ״אני בגשם״ הוא I'm in the rain."},
+    {t:"idm", e:"It's a long shot.", o:["הסיכוי קלוש","זו זריקה ארוכה ומוצלחת","זה ייקח הרבה זמן"], y:"a long shot = סיכוי קלוש, משהו שכנראה לא יצליח. זה לא מדבר על זמן ולא על הצלחה. בדרך כלל אומרים: It's a long shot, but… ״זריקה ארוכה״ היא רק המשמעות המילולית, מספורט, ודווקא קשה לקלוע ממרחק. בשיחה כמעט תמיד מתכוונים לסיכוי קטן."},
+    {t:"idm", e:"I'm feeling a bit under the weather.", o:["אני מרגיש קצת חולה","אני מרגיש את מזג האוויר","אני מתחת לגשם"], y:"under the weather = קצת חולה, לא מרגיש טוב. זה לא מדבר על מזג אוויר אמיתי. מתאים כשמבטלים פגישה בנימוס. ״אני מתחת לגשם״ הוא I'm in the rain."},
     {t:"idm", e:"Stop beating around the bush.", o:["תפסיק לדבר מסביב, תגיד את זה ישר","תפסיק להכות את השיח","תפסיק להסתובב בגינה"], y:"beat around the bush = לדבר מסביב בלי להגיע לעניין. אין כאן שיח אמיתי ולא גינה. המשמעות: תגיד את זה ישר."}
   ],
   scene: {
@@ -269,7 +269,7 @@ window.UNITS.push({
     intro: "ג׳ייק, עמית אמריקאי מהקרן, מזמין אותך לארוחת צהריים עם הצוות. הוא מדבר מהר ועם הרבה ניבים. ענה כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תעשה את זה שוב.",
     after: "שים לב לתשובות לדוגמה: make a decision, take a risk ו־heavy traffic הם צירופים שלא מנחשים, שומעים. on the same page, a piece of cake ו־back to square one הם ניבים שלמים, ולא משנים בהם אף מילה.",
     q: [
-      {e:"Sorry I'm late. The traffic was crazy.", h:"הסכם: היו פקקים כבדים גם הבוקר שלך.", m:"Yes, there was heavy traffic this morning."},
+      {e:"Sorry I'm late. The traffic was crazy.", h:"הסכם: כן, היו פקקים כבדים הבוקר.", m:"Yes, there was heavy traffic this morning."},
       {e:"So, have you guys decided on the new office yet?", h:"אמור שתקבלו החלטה בשבוע הבא.", m:"We'll make a decision next week."},
       {e:"How was the demo yesterday? Hard?", h:"אמור עם ניב שזה היה קל מאוד.", m:"It was a piece of cake."},
       {e:"And the big client? Did they sign?", h:"אמור עם ניב שזה עוד לא הוחלט.", m:"It's still up in the air."},

@@ -8,7 +8,7 @@
 (function () {
   if (window.DG) return;
   var LBK = "dg:lastBackup", PRE = "dg:prerestore", FMT = "danshef-apps-backup";
-  var APPS = "Mind Gauge, שפת הפרומפט, סדנת התפקידים, מדריך ה-Prompt Injection ו-Fluent Quest";
+  var APPS = "Mind Gauge, שפת הפרומפט, סדנת התפקידים, מדריך ה־Prompt Injection ו־Fluent Quest";
   function L() { try { return window.localStorage; } catch (e) { return null; } }
   function get(k) { try { return L().getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { L().setItem(k, v); return true; } catch (e) { return false; } }
@@ -175,7 +175,7 @@
     else h += "<b>אחסון קבוע: לא ידוע</b><span>הדפדפן הזה לא מדווח אם האחסון קבוע. כדאי לגבות לקובץ מדי פעם.</span>";
     h += "</div></div>";
     if (PST === false) h += '<button class="dg-b" type="button" data-dg="ask">לבקש שוב אחסון קבוע</button>';
-    h += '<div class="dg-st" data-s="' + (t ? "ok" : "warn") + '"><i class="dg-dot"></i><div><b>' + (t ? "גיבוי אחרון לקובץ: " + ago(t) : "עוד לא נעשה גיבוי לקובץ") + "</b><span>הנתונים תופסים כ-" + sizeKB() + " ק״ב.</span></div></div>";
+    h += '<div class="dg-st" data-s="' + (t ? "ok" : "warn") + '"><i class="dg-dot"></i><div><b>' + (t ? "גיבוי אחרון לקובץ: " + ago(t) : "עוד לא נעשה גיבוי לקובץ") + "</b><span>הנתונים תופסים כ־" + sizeKB() + " ק״ב.</span></div></div>";
     h += "<h3>גיבוי לקובץ</h3><p>הקובץ כולל את ההתקדמות של כל האפליקציות בכתובת הזו: " + APPS + ". אפשר לשחזר אותו מכל אחת מהן, גם בטלפון אחר.</p>";
     h += '<button class="dg-b pri" type="button" data-dg="dl">הורדת קובץ גיבוי</button>';
     if (canShareFiles()) h += '<button class="dg-b" type="button" data-dg="share">שיתוף הקובץ, למשל לדרייב או לוואטסאפ לעצמי</button>';
@@ -183,7 +183,7 @@
     if (PENDING) {
       var n = 0; for (var k in PENDING.keys) n++;
       var sp = appSplit(PENDING.keys), an = APP() ? esc(APP().name || "האפליקציה הזו") : "";
-      h += "<p>נבחר גיבוי מ-<b><bdi dir=\"ltr\">" + esc(fmtDate(PENDING.created)) + "</bdi></b>, עם " + n + " פריטים. השחזור יחליף את ההתקדמות הנוכחית בזו שבקובץ. לפני כן תישמר העתקה של המצב הנוכחי, כדי שאפשר יהיה לבטל.</p>";
+      h += "<p>נבחר גיבוי מ־<b><bdi dir=\"ltr\">" + esc(fmtDate(PENDING.created)) + "</bdi></b>, עם " + n + " פריטים. השחזור יחליף את ההתקדמות הנוכחית בזו שבקובץ. לפני כן תישמר העתקה של המצב הנוכחי, כדי שאפשר יהיה לבטל.</p>";
       if (sp.mine && sp.other) {
         h += "<p>בקובץ יש נתונים גם של אפליקציות אחרות. אפשר לשחזר רק את <b><bdi>" + an + "</bdi></b> ולהשאיר את האחרות כמו שהן עכשיו, או לשחזר את כולן.</p>";
         h += '<button class="dg-b pri" type="button" data-dg="restore-app">שחזור של <bdi>' + an + '</bdi> בלבד</button><button class="dg-b" type="button" data-dg="restore">שחזור של כל האפליקציות שבקובץ</button><button class="dg-b" type="button" data-dg="cancel">ביטול</button>';

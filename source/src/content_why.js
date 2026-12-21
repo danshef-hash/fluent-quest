@@ -57,7 +57,7 @@ psn:[
   {b:"2.0 2.1", m:"5* 8.0 8.1", x:[
    ["She doesn't has time.","She doesn't have time.","has היא have שכבר קיבלה s. אחרי doesn't, שלקחה את ה־s, חוזרים לצורה שבמילון: have. כך גם does ו־goes: He doesn't do, he doesn't go."]]},
   {b:"4.0", m:"4.1 4.2 7*", x:[
-   ["It's not matter.","It doesn't matter.","״זה לא משנה״ נראה כמו ״זה לא חשוב״, אבל matter הוא פועל (״לשנות, להיות חשוב״), ולכן doesn't. important הוא תיאור, ולכן be: It's not important. שני המשפטים נכונים, וכל אחד עם השלילה שלו."]]},
+   ["It's not matter.","It doesn't matter.","״זה לא משנה״ נראה כמו ״זה לא חשוב״, אבל matter הוא פועל (״להיות חשוב״), ולכן doesn't. important הוא תיאור, ולכן be: It's not important. שני המשפטים נכונים, וכל אחד עם השלילה שלו."]]},
   {b:"6.0 6.1", m:"8.2", x:[
    ["I don't have no time.","I don't have any time.","בעברית ״אין לי שום זמן״ יש שתי מילים של שלילה. באנגלית תקנית שוללים פעם אחת: או don't עם any, או no בלי don't: I have no time."]]}],
 doq:[
@@ -308,15 +308,15 @@ beus:[
   {b:"3.0 3.1", m:"3.2", x:[
    ["I used this app yesterday.","השתמשתי באפליקציה הזאת אתמול.","I'm used to this app.","אני רגיל לאפליקציה הזאת.","יש גם שלישי: used בלי to הוא פשוט העבר של use, ״להשתמש״. לכן בודקים שני דברים: האם יש am לפני used, והאם יש to אחריה."]]}],
 if1:[
-  {b:" | בעברית שני החלקים בעתיד: ״אם יירד גשם, נישאר בבית״. באנגלית רק התוצאה בעתיד, עם will. אחרי if בא הפועל בהווה, גם כשמדובר במחר: If it rains, we'll stay home. If it will rain היא הטעות הנפוצה ביותר כאן, כי היא תרגום ישיר מעברית.", m:"0.0 1* 4* 6*", x:[
+  {b:" | בעברית שני החלקים בעתיד: ״אם ירד גשם, נישאר בבית״. באנגלית רק התוצאה בעתיד, עם will. אחרי if בא הפועל בהווה, גם כשמדובר במחר: If it rains, we'll stay home. If it will rain היא הטעות הנפוצה ביותר כאן, כי היא תרגום ישיר מעברית.", m:"0.0 1* 4* 6*", x:[
    ["If it rains tomorrow, we stay home.","If it rains tomorrow, we'll stay home.","ההווה שייך רק לחלק של if. אם גם התוצאה בהווה, יוצא חוק קבוע: ״כשיורד גשם אנחנו נשארים בבית״. על מחר, על פעם אחת, התוצאה צריכה will."]]},
   {b:"2.0", m:"2.1 7.0", x:[
    ["If he come, call me.","If he comes, call me.","אחרי if בא הווה פשוט רגיל, עם כל הכללים שלו. he מקבל s, ובשלילה אומרים doesn't: If he doesn't come, call me."]]},
   {b:"3.0 3.1", m:"7.1", x:[
    ["When I got home, I called.","כשהגעתי הביתה, התקשרתי.","When I get home, I'll call.","כשאגיע הביתה, אתקשר.","when מתאימה גם לעבר וגם לעתיד. הפועל שאחריה מספר באיזה מהם מדובר: got זה כבר קרה, get עוד לא. החלק השני מסתדר לפיו."]]},
   {b:"5.0 5.1", m:"", x:[
-   ["I'll go unless it rains.","אלך, אלא אם כן יירד גשם.","I'll go if it rains.","אלך אם יירד גשם (ורק אז).","unless ו־if נותנות כאן תוצאה הפוכה. הראשון אומר שאתה הולך כשיבש. unless שווה ל־if עם not: I'll go if it doesn't rain."],
-   ["I'll take an umbrella unless it rains.","I'll take an umbrella in case it rains.","״למקרה ש…״ הוא in case: לוקחים מטרייה מראש, כי אולי יירד גשם. unless היה אומר שלוקחים מטרייה רק כשיבש. גם אחרי in case הפועל בהווה."]]}],
+   ["I'll go unless it rains.","אלך, אלא אם כן ירד גשם.","I'll go if it rains.","אלך אם ירד גשם (ורק אז).","unless ו־if נותנות כאן תוצאה הפוכה. הראשון אומר שאתה הולך כשיבש. unless שווה ל־if עם not: I'll go if it doesn't rain."],
+   ["I'll take an umbrella unless it rains.","I'll take an umbrella in case it rains.","״למקרה ש…״ הוא in case: לוקחים מטרייה מראש, כי אולי ירד גשם. unless היה אומר שלוקחים מטרייה רק כשיבש. גם אחרי in case הפועל בהווה."]]}],
 if2:[
   {b:" | אחרי if בא הפועל בצורת העבר, אבל לא מדובר על אתמול. צורת העבר מסמנת ״זה לא המצב, אני רק מדמיין״: If I had more time, I would learn piano (אם היה לי יותר זמן, הייתי לומד פסנתר). גם בעברית עושים את זה: ״אם היה לי״.", m:"0.0 1* 4* 7* 8*", x:[
    ["If I had time, I will travel.","If I had time, I'd travel.","שני החלקים צריכים להיות מאותו עולם. עולם אמיתי: If I have time, I'll travel. עולם דמיוני: If I had time, I'd travel. מערבבים? השומע לא יודע אם הנסיעה באמת אפשרית."]]},
@@ -772,7 +772,7 @@ whn:[
   {b:"3.0", m:"3.1 5.1 6.1", x:[
    ["I slept during two hours.","I slept for two hours.","״במשך״ ו״במהלך״ קרובות בעברית. during עונה על ״מתי?״: during the flight. for עונה על ״כמה זמן?״: for two hours. אחרי during לא בא מספר."]]},
   {b:"4.0", m:"4.1", x:[
-   ["When she walked in, we laughed.","כשהיא נכנסה, צחקנו. (בגללה, או מיד אחריה)","When she walked in, we were laughing.","כשהיא נכנסה, צחקנו. (כבר לפני כן)","בעברית המשפט אותו דבר, ורק הסוגריים מבדילים. באנגלית הצורה של הפועל מספרת מי בא קודם, ולפעמים גם חוסכת אי הבנה."]]}],
+   ["When she walked in, we laughed.","כשהיא נכנסה, צחקנו. (בגללה, או מיד אחריה)","When she walked in, we were laughing.","כשהיא נכנסה, צחקנו. (כבר לפני כן)","בעברית המשפט אותו דבר, ורק הסוגריים מבדילים. באנגלית הצורה של הפועל מספרת מי בא קודם, ולפעמים גם חוסכת אי־הבנה."]]}],
 adv:[
   {b:"0.0", m:"0.1 1.0 1.1 6.1", x:[
    ["He's a slowly driver.","He's a slow driver.","גם ההפך הוא טעות. לפני אדם או דבר בא תיאור רגיל, בלי ly. שאל על מה המילה מדברת. על הנהג? slow. על הנהיגה? slowly."]]},
@@ -894,7 +894,7 @@ fpf:[
    ["He'll have gone home.","הוא בטח כבר הלך הביתה.","He must have gone home.","הוא בטח כבר הלך הביתה.","שתיהן ניחוש. will have נשענת על הרגלים ועל השעון: בשעה כזאת הוא תמיד בבית. must have נשענת על סימן שרואים: התיק שלו לא כאן."]]}],
 nrl:[
   {b:"0.0", m:"0.1 1.0 6*", x:[
-   ["My mother who lives alone is eighty.","My mother, who lives alone, is eighty.","בלי פסיקים זה נשמע כאילו יש לך כמה אימהות, ואתה מבהיר איזו. לכל מי שיש רק אחד ממנו, אימא, בוס, עיר הולדת, הפרט בא בין פסיקים."]]},
+   ["My mother who lives alone is eighty.","My mother, who lives alone, is eighty.","בלי פסיקים זה נשמע כאילו יש לך כמה אימהות, ואתה מבהיר איזו. לכל מה שיש לך רק אחד ממנו, כמו אימא, בוס או עיר הולדת, הפרט בא בין פסיקים."]]},
   {b:"2.0 2.1", m:"5.0", x:[
    ["My car, I bought last year, is blue.","My car, which I bought last year, is blue.","בלי הפסיקים מותר להשמיט: the car I bought. עם פסיקים which היא הציר שמחזיק את הפרט. בלעדיה נשארים שני משפטים שנתקעו זה בזה."]]},
   {b:"3.0", m:"1.1 3.1 5.1", x:[

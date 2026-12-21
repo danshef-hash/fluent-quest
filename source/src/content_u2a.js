@@ -29,7 +29,7 @@ window.UNITS.push({
       {e:"I had a great time.", h:"נהניתי מאוד.", n:"״היה לי״ הוא I had. המשפט כולו אומר ״נהניתי מאוד״."},
       {e:"It was …", h:"זה היה … / היה …", n:"למזג אוויר ולתיאור: It was cold. It was amazing."},
       {e:"yesterday / last night / last week", h:"אתמול / אתמול בלילה / בשבוע שעבר", n:"last בלי the ובלי in: last week, last summer."},
-      {e:"… ago", h:"לפני … (מעכשיו)", n:"קודם המשך, ואחריו ago: two days ago."},
+      {e:"… ago", h:"לפני … (מעכשיו)", n:"קודם משך הזמן, ואחריו ago: two days ago."},
       {e:"First, … Then, … After that, …", h:"קודם … אחר כך … אחרי זה …", n:"פסיק אחרי כל אחת מהן. הן נותנות לך רגע לחשוב על המשפט הבא."},
       {e:"When I was a kid, …", h:"כשהייתי ילד, …", n:"a לפני kid, ופסיק לפני ההמשך: When I was a kid, we lived in Haifa."},
       {e:"We were …", h:"היינו …", n:"were עם we, you, they. לא We was."}
@@ -64,7 +64,7 @@ window.UNITS.push({
       ]},
       {h:"מילות זמן בעבר", p:[
         "yesterday (אתמול), last night (אתמול בלילה), last week, last year, last summer: last בלי the ובלי in.",
-        "two days ago (לפני יומיים): המשך הזמן, ואחריו ago. ago נמדד מעכשיו. before two days שגוי.",
+        "two days ago (לפני יומיים): קודם משך הזמן, ואחריו ago. ago נמדד מעכשיו. before two days שגוי.",
         "in לפני שנה או חודש: in 2019, in May. on לפני יום: on Monday. at לפני שעה: at nine. when לפני משפט: when I was a kid (כשהייתי ילד).",
         "שים לב להבדל קטן: last week הוא ״בשבוע שעבר״, שבוע שכבר נגמר. in the last week הוא ״בשבוע האחרון, עד עכשיו״, וזה בא עם מבנה אחר (have), שתלמד בעולם 3."
       ]},
@@ -73,7 +73,7 @@ window.UNITS.push({
         "המילים first, then, after that, later, finally עוזרות לשומע לעקוב, ונותנות לך שנייה לחשוב על המשפט הבא."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית אין פעלים חריגים: כל פועל מתנהג לפי הבניין שלו. באנגלית צריך להכיר את החריגים, ולכן יוצא goed, buyed, eated, כמו אצל ילדים דוברי אנגלית.",
+        "בעברית כמעט כל פועל מתנהג לפי הבניין שלו, ואין רשימה של פעלים חריגים לשנן. באנגלית צריך להכיר את החריגים, ולכן יוצא goed, buyed, eated, כמו אצל ילדים דוברי אנגלית.",
         "טעות נפוצה: להשאיר את הפועל בהווה ולסמוך על מילת הזמן: I go to the beach yesterday. דובר אנגלית יבין, אבל המשפט צורם: הפועל אומר הווה, ו־yesterday אומר עבר.",
         "He telled me: השומע יבין מיד, אבל זה נשמע ילדותי. אומרים He told me."
       ]}
@@ -89,7 +89,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["I work from home.","אני עובד מהבית (בדרך כלל)."], b:["I worked from home yesterday.","עבדתי מהבית אתמול."], w:"הפועל לבד מספר מה קורה בדרך כלל. ה־ed מעביר אותו לאתמול: קרה פעם אחת ונגמר."},
-      {a:["I have a car.","יש לי רכב."], b:["I had a car.","היה לי רכב (ועכשיו כבר אין)."], w:"I have a car: יש לי מכונית היום. I had a car אומר שזה כבר לא ככה, ודובר אנגלית יבין שהיום אין לך רכב. כדי לומר שהייתה לך בעבר ויש לך גם היום, צריך להוסיף את זה במפורש: I still have it."},
+      {a:["I have a car.","יש לי רכב."], b:["I had a car.","היה לי רכב (ועכשיו כבר אין)."], w:"I have a car: יש לי מכונית היום. I had a car אומר שזה כבר לא ככה, ודובר אנגלית יבין שהיום אין לך רכב. כדי לומר שהיה לך רכב בעבר ויש לך גם היום, צריך להוסיף את זה במפורש: I still have it."},
       {a:["It was cold.","היה קר (מזג האוויר)."], b:["I was cold.","היה לי קר."], w:"It was מדבר על מה שמסביב: מזג האוויר, החדר. I was מדבר עליך ועל מה שהרגשת."},
       {a:["I left two hours ago.","יצאתי לפני שעתיים."], b:["I left after two hours.","יצאתי אחרי שעתיים."], w:"ago סופר אחורה מהרגע הזה: השעה עכשיו שמונה, יצאתי בשש. after סופר קדימה מנקודה בסיפור: הגעתי, ואחרי שעתיים יצאתי."}
     ],
@@ -97,7 +97,7 @@ window.UNITS.push({
       {e:"I went to the beach yesterday.", h:"הלכתי לים אתמול.", c:"fun", n:"פועל חריג: go ← went. הצורה שונה לגמרי, ולכן כדאי לזכור אותה כמילה בפני עצמה."},
       {e:"We had a great weekend.", h:"היה לנו סוף שבוע נהדר.", c:"fun", n:"״היה לנו״ הוא we had. had הוא העבר של have, והוא זהה לכולם: I had, she had."},
       {e:"She called me last night.", h:"היא התקשרה אליי אתמול בלילה.", c:"friends"},
-      {e:"I worked from home on Monday.", h:"עבדתי מהבית ביום שני.", c:"work", n:"הסיומת ed נשמעת כאן ״ט״, בלי הברה נוספת: worked נשמע ״ווֹרקט״, לא ״ווֹרקֶד״."},
+      {e:"I worked from home on Monday.", h:"עבדתי מהבית ביום שני.", c:"work", n:"הסיומת ed נשמעת כאן ״ט״, בלי הברה נוספת: worked נשמע ״וֶורקט״, לא ״וֶורקֶד״."},
       {e:"It was really cold.", h:"היה ממש קר.", c:"daily"},
       {e:"They moved to Haifa two years ago.", h:"הם עברו לחיפה לפני שנתיים.", c:"home", n:"בעברית ״לפני שנתיים״, באנגלית הסדר הפוך: קודם כמה זמן, ואז ago."},
       {e:"I saw a great movie last week.", h:"ראיתי סרט מעולה בשבוע שעבר.", c:"fun", n:"פועל חריג: see ← saw."},
@@ -170,13 +170,13 @@ window.UNITS.push({
         "זה בדיוק כמו do ו־does בהווה, רק עם did. did מתאים לכל מי שעושה: Did you, Did she, Did they. didn't הוא קיצור של did not."
       ]},
       {h:"did לוקח את העבר", p:[
-        "זוכר את הכלל של ה־s? רק מילה אחת במשפט מסמנת אותו. אותו דבר כאן: רק מילה אחת מסמנת עבר.",
+        "זוכר את הכלל של ה־s? רק מילה אחת במשפט מקבלת אותה. אותו דבר כאן: רק מילה אחת מסמנת עבר.",
         "בשאלה ובשלילה, did כבר אומר ״עבר״, ולכן הפועל חוזר לצורה שבמילון: Did you go? ולא Did you went? וכך גם I didn't see him, ולא I didn't saw him.",
         "Did you went זה כמו לומר ״עבר״ פעמיים, ודובר אנגלית שומע את זה מיד."
       ]},
       {h:"was ו־were: בלי did", p:[
         "עם be הכלל לא משתנה בעבר: be קופץ קדימה בשאלה ומקבל not בשלילה, בלי did.",
-        "was ו־were קופצים בשאלה ומקבלים not בשלילה, בלי did: Was it good? (זה היה טוב?) Were you at home? (היית בבית?) It wasn't expensive (זה לא היה יקר). We weren't ready (לא היינו מוכנים).",
+        "למשל: Was it good? (זה היה טוב?) Were you at home? (היית בבית?) It wasn't expensive (זה לא היה יקר). We weren't ready (לא היינו מוכנים).",
         "Did it was? ו־Did you were? שגויים. מבחן: יש בחיוב was או were? אז בשאלה הם קופצים. יש פועל אחר? אז did."
       ]},
       {h:"שאלות מידע", p:[
@@ -270,7 +270,7 @@ window.UNITS.push({
     {t:"pst", h:"קניתי טלפון חדש.", w:"I buyed a new phone.", o:["I bought a new phone.","I buyed a new phone.","I was buy a new phone."],
      y:"buy הוא פועל חריג, וצורת העבר שלו היא bought (נשמע ״בוֹט״). buyed נשמע כמו ילד שעוד לומד לדבר, כי הוא מוסיף ed לפועל שאין לו ed. I was buy שגוי כי was לא בא לפני פועל רגיל. אותה משפחה של צלילים: think ← thought · bring ← brought."},
     {t:"pst", h:"הם עברו דירה לפני שנתיים.", w:"They moved before two years.", o:["They moved two years ago.","They moved before two years.","They moved ago two years."],
-     y:"״לפני שנתיים״ (מעכשיו) באנגלית: two years ago. קודם המשך הזמן, ואחריו ago. before two years הוא תרגום מילה במילה, ונשמע לדובר אנגלית כמו ״לפני שעברו שנתיים״, שזו משמעות אחרת. ago two years הוא הסדר ההפוך, וגם הוא שגוי."},
+     y:"״לפני שנתיים״ (מעכשיו) באנגלית: two years ago. קודם משך הזמן, ואחריו ago. before two years הוא תרגום מילה במילה, ונשמע לדובר אנגלית כמו ״לפני שעברו שנתיים״, שזו משמעות אחרת. ago two years הוא הסדר ההפוך, וגם הוא שגוי."},
     {t:"pst", h:"בשבוע שעבר הייתי בחיפה.", w:"In the last week I was in Haifa.", o:["Last week I was in Haifa.","In the last week I was in Haifa.","The last week I was in Haifa."],
      y:"״בשבוע שעבר״ באנגלית: last week, בלי in ובלי the. in the last week פירושו ״במהלך השבוע האחרון, עד עכשיו״, וזו משמעות אחרת, שבאה בדרך כלל עם have (עולם 3). the last week לבד נשמע כמו ״השבוע האחרון (של משהו)״."},
     {t:"pst", h:"הייתי עייף.", w:"I were tired.", o:["I was tired.","I were tired.","I tired."],

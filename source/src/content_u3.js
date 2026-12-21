@@ -38,7 +38,7 @@ window.TOOLS = [
     ]},
     {h:"איך בונים את זה", p:[
       "§מי + have / has + V3 + השאר",
-      "בעברית: מי שעושה, אחריו have או has, אחריו הצורה השלישית של הפועל, ואחריה שאר המשפט. למשל: I + have + seen + that movie.",
+      "במילים: מי שעושה, אחריו have או has, אחריו הצורה השלישית של הפועל, ואחריה שאר המשפט. למשל: I + have + seen + that movie.",
       "עם I, you, we, they משתמשים ב־have. בדיבור מקצרים: I've, you've, we've, they've.",
       "עם he, she, it משתמשים ב־has. בדיבור מקצרים: he's, she's, it's. שים לב: she's יכול להיות גם she is וגם she has. מבינים לפי המילה שאחריו. אם אחריו בא פועל בצורה שלישית, כמו been או seen, זה has.",
       "הצורה השלישית: בפעלים רגילים מוסיפים ed, למשל worked, visited, tried, וזו אותה מילה כמו בעבר. לפעלים חריגים יש צורה משלהם, למשל been, seen, eaten, done, written. לא צריך לשנן רשימה. יש משפחות של צורות שחוזרות על עצמן, ותרגול ״הצורה השלישית״ מלמד אותן דרך שימוש."
@@ -160,7 +160,7 @@ window.TOOLS = [
     ]},
     {h:"איך בונים עבר פשוט", p:[
       "§מי + V2 + השאר → I went, she saw, we stayed",
-      "בעברית: מי שעושה, ואחריו הפועל בעבר, שנקרא גם ״הצורה השנייה״. בפעלים רגילים היא נגמרת ב־ed (stayed), ובחריגים היא מילה אחרת (go ← went).",
+      "במילים: מי שעושה, ואחריו הפועל בעבר, שנקרא גם ״הצורה השנייה״. בפעלים רגילים היא נגמרת ב־ed (stayed), ובחריגים היא מילה אחרת (go ← went).",
       "בשאלה ובשלילה נכנס did, והפועל חוזר לצורת הבסיס: Did you go? I didn't go. לא אומרים Did you went, כי did כבר מסמן שזה עבר ואין צורך לסמן את זה פעמיים.",
       "ל־be יש שתי צורות בעבר. was עם I, he, she, it, ו־were עם you, we, they. כאן אין did: בשאלה was או were קופצים קדימה (Was it good?), ובשלילה not בא אחריהם (It wasn't easy)."
     ]},
@@ -234,7 +234,7 @@ window.TOOLS = [
     {e:"We visited my grandparents' village when I was ten.", h:"ביקרנו בכפר של סבא וסבתא שלי כשהייתי בן עשר.", c:"home"},
     {e:"What did you do last weekend?", h:"מה עשית בסוף השבוע שעבר?", c:"fun"},
     {e:"We went hiking in the north.", h:"יצאנו לטיול בצפון.", c:"fun"},
-    {e:"Your mom called an hour ago.", h:"אמא שלך התקשרה לפני שעה.", c:"home"},
+    {e:"Your mom called an hour ago.", h:"אימא שלך התקשרה לפני שעה.", c:"home"},
     {e:"This year I've read four books. Last year I read only one.", h:"השנה קראתי ארבעה ספרים. בשנה שעברה קראתי רק אחד.", c:"learn", x:1}
   ]
 },
@@ -261,7 +261,7 @@ window.TOOLS = [
     ]},
     {h:"איך בונים את זה", p:[
       "§מי + have / has + been + verb-ing + for / since + זמן",
-      "בעברית: מי שעושה, אחריו have או has, אחריו been, אחריו הפועל עם ing, ובסוף for או since עם הזמן.",
+      "במילים: מי שעושה, אחריו have או has, אחריו been, אחריו הפועל עם ing, ובסוף for או since עם הזמן.",
       "בדיבור מקצרים את have ואת has ומחברים אותם למי שעושה: I've been working, she's been living, we've been waiting. ה־s ב־she's היא כאן has, כי אחריה בא been.",
       "שאלה: How long have you been working here? קודם How long (כמה זמן), ואחריו הקרון הראשון (have) קופץ לפני מי שעושה."
     ]},
@@ -407,7 +407,7 @@ window.V3 = {
     {b:"spend",h:"להוציא / לבלות זמן",p:"spent",pp:"spent",f:"same23"},
     {b:"win",h:"לנצח / לזכות",p:"won",pp:"won",f:"same23"},
     {b:"make",h:"להכין / לעשות",p:"made",pp:"made",f:"same23"},
-    {b:"have",h:"שיהיה לי / לאכול ארוחה",p:"had",pp:"had",f:"same23"},
+    {b:"have",h:"יש ל… / לאכול (ארוחה)",p:"had",pp:"had",f:"same23"},
     {b:"read",h:"לקרוא",p:"read",pp:"read",f:"same23",n:"נכתב אותו דבר, אבל בעבר ובצורה השלישית נשמע ״רֶד״."},
     {b:"come",h:"לבוא",p:"came",pp:"come",f:"back"},
     {b:"run",h:"לרוץ",p:"ran",pp:"run",f:"back"},
@@ -455,7 +455,7 @@ window.TRAPS = [
   {t:"dur", h:"הוא גר בברלין שנתיים (ועכשיו כבר לא).", w:"He has lived in Berlin for two years.", o:["He lived in Berlin for two years.","He has lived in Berlin for two years.","He has live in Berlin two years."],
    y:"התקופה נגמרה, ולכן עבר פשוט: He lived... for two years. for יכול לבוא גם עם עבר פשוט, כשמדובר בתקופה סגורה. He has lived אומר שהוא עדיין גר שם, וזה לא מה שרצית להגיד."},
   {t:"dur", h:"אני רוצה ללמוד גיטרה כבר הרבה זמן.", w:"I want to learn guitar already a lot of time.", o:["I've wanted to learn the guitar for a long time.","I'm wanting to learn guitar for a long time.","I want to learn guitar since a lot of time."],
-   y:"הרצון התחיל בעבר ועדיין קיים, ולכן have. want הוא פועל של מצב, ולכן הוא לא מקבל ing: wanted, ולא wanting. ״הרבה זמן״ כמשך הוא for a long time. ״כבר״ כאן לא מתורגם ל־already: היא נבלעת בתוך have ו־for."},
+   y:"הרצון התחיל בעבר ועדיין קיים, ולכן have. want הוא פועל של מצב, ולכן הוא לא מקבל ing: wanted, ולא wanting. ״הרבה זמן״ כמשך הוא for a long time. ״כבר״ כאן לא מתורגמת ל־already: היא נבלעת בתוך have ו־for."},
   {t:"past", h:"מה עשית בסוף השבוע שעבר?", w:"What have you done last weekend?", o:["What did you do last weekend?","What have you done last weekend?","What did you did last weekend?"],
    y:"last weekend הוא זמן מוגדר שכבר נגמר, ולכן עבר פשוט: What did you do last weekend? בשאלה בעבר פשוט נכנס did, והפועל חוזר לצורת הבסיס (do). What have you done last weekend סותר את עצמו: have אומר ״עד עכשיו״ ו־last weekend אומר ״אז״, ודובר אנגלית שומע את זה מיד כטעות. What did you did מסמן את העבר פעמיים, פעם ב־did ופעם בפועל."},
   {t:"ever", h:"הוא אף פעם לא היה בחו״ל.", w:"He hasn't never been to abroad.", o:["He's never been abroad.","He hasn't never been abroad.","He's never been to abroad."],

@@ -102,7 +102,7 @@ window.UNITS.push({
       {e:"He's looking for a new job.", h:"הוא מחפש עבודה חדשה.", c:"work", n:"הוא לא מחפש ברגע זה ממש, אלא בתקופה הזאת. גם לזה מתאים be + ing."},
       {e:"I'm learning English these days.", h:"אני לומד אנגלית בימים אלה.", c:"learn"},
       {e:"Are you listening?", h:"אתה מקשיב?", c:"daily"},
-      {e:"I'm not watching, you can turn it off.", h:"אני לא צופה, אפשר לכבות.", c:"fun"},
+      {e:"I'm not watching. You can turn it off.", h:"אני לא צופה, אפשר לכבות.", c:"fun"},
       {e:"Is it working now?", h:"זה עובד עכשיו?", c:"tech"},
       {e:"They're building a new mall near us.", h:"בונים קניון חדש לידנו.", c:"home", n:"בעברית ״בונים״ בלי לומר מי. באנגלית חייב להיות מי שעושה, ולכן They."},
       {e:"My phone is charging.", h:"הטלפון שלי בטעינה.", c:"tech"},
@@ -152,7 +152,7 @@ window.UNITS.push({
       {e:"every day / usually / always", h:"כל יום / בדרך כלל / תמיד", n:"שלושתם רומזים לפועל לבד, בלי ing."},
       {e:"I think … / I'm thinking about …", h:"אני חושב ש… (דעה) / אני שוקל …", n:"think לבד הוא דעה. thinking about הוא שקילה."},
       {e:"You look …", h:"אתה נראה …", n:"look הוא כאן ״להיראות״, מצב ולא פעולה. לכן בלי ing: You look tired."},
-      {e:"I know. / I understand. / I need …", h:"אני יודע. / אני מבין. / אני צריך …", n:"לדעת, להבין ולצטרך הם מצבים, לא פעולות שאפשר לראות. לכן הם באים בלי ing."}
+      {e:"I know. / I understand. / I need …", h:"אני יודע. / אני מבין. / אני צריך …", n:"לדעת, להבין ולהצטרך הם מצבים, לא פעולות שאפשר לראות. לכן הם באים בלי ing."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
@@ -166,7 +166,7 @@ window.UNITS.push({
         "§right now, today, these days → I'm working"
       ]},
       {h:"המילים שעוזרות", p:[
-        "מילים שמרמזות על הרגל: every day (כל יום), usually (בדרך כלל), always (תמיד), often (לעיתים קרובות), sometimes (לפעמים), never (אף פעם), on Mondays (בימי שני).",
+        "מילים שמרמזות על הרגל: every day (כל יום), usually (בדרך כלל), always (תמיד), often (לעתים קרובות), sometimes (לפעמים), never (אף פעם), on Mondays (בימי שני).",
         "מילים שמרמזות על עכשיו: now (עכשיו), right now (ברגע זה), at the moment (כרגע), today (היום), this week (השבוע), these days (בימים אלה), Look! (תראה!), Listen! (תקשיב!)",
         "אפשר לחבר את שניהם במשפט אחד, וזה תרגיל מצוין: I usually drive to work, but today I'm taking the train. החצי הראשון מספר על ההרגל, והשני על היום."
       ]},
@@ -200,7 +200,7 @@ window.UNITS.push({
       {h:"אני חושב שזה טוב", e:"I think it's good.", n:"כאן ״חושב ש…״ הוא הדעה שלך. דעה היא מצב, ולכן בלי ing."},
       {h:"אני חושב על זה (שוקל)", e:"I'm thinking about it.", n:"כאן אתה באמצע לשקול משהו. זה תהליך, ולכן עם ing."},
       {h:"אתה נראה עייף", e:"You look tired.", n:"look כאן הוא ״להיראות״ ולא ״להסתכל״. זה מצב, ולכן בלי ing."},
-      {h:"אני צריך הפסקה", e:"I need a break.", n:"״לצטרך״ הוא מצב, גם אם צריך ברגע זה. לכן I need, ולא I'm needing."}
+      {h:"אני צריך הפסקה", e:"I need a break.", n:"״להצטרך״ הוא מצב, גם אם צריך ברגע זה. לכן I need, ולא I'm needing."}
     ],
     pairs: [
       {a:["I live in Tel Aviv.","אני גר בתל אביב (זה הבית שלי)."], b:["I'm living with my parents right now.","אני גר אצל ההורים שלי כרגע (באופן זמני)."], w:"live לבד אומר שזה הבית הקבוע שלי. I'm living אומר שאני שם בינתיים, עד שאמצא משהו אחר. אותו פועל ואותו מקום, אבל ing מוסיף את הרעיון ״זמני״. לכן על הבית הרגיל שלך אומרים I live."},
@@ -223,7 +223,7 @@ window.UNITS.push({
       {e:"You look tired.", h:"אתה נראה עייף.", c:"feel"},
       {e:"What are you looking at?", h:"על מה אתה מסתכל?", c:"daily"},
       {e:"I have two brothers.", h:"יש לי שני אחים.", c:"home"},
-      {e:"We're having a great time here.", h:"אנחנו נהנים פה מאוד.", c:"fun", n:"have a great time הוא ״ליהנות״, פעולה שקורית עכשיו. לכן having, אף ש״יש לי״ בא בלי ing."},
+      {e:"We're having a great time here.", h:"אנחנו נהנים פה מאוד.", c:"fun", n:"have a great time הוא ״ליהנות״, פעולה שקורה עכשיו. לכן having, אף ש״יש לי״ בא בלי ing."},
       {e:"This coffee tastes great.", h:"הקפה הזה טעים מאוד.", c:"food", n:"taste הוא כאן ״יש לו טעם״, תכונה של הקפה ולא פעולה. לכן tastes בלי ing."},
       {e:"She's always complaining about her job.", h:"היא כל הזמן מתלוננת על העבודה שלה.", c:"work", n:"always עם be + ing מביע תלונה: ״היא כל הזמן מתלוננת, וזה מעצבן״. בלי ing זו רק עובדה."},
       {e:"It rains a lot in winter.", h:"יורד הרבה גשם בחורף.", c:"daily"},
@@ -242,7 +242,7 @@ window.UNITS.push({
       {e:"Do you see that man over there?", h:"אתה רואה את האיש ההוא שם?", c:"friends", n:"see הוא מה שהעיניים קולטות, בלי מאמץ, ולכן הוא מצב ובא בלי ing. גם כשזה קורה עכשיו."},
       /* richer words, the same grammar */
       {e:"I usually work remotely, but this week I'm working at the office.", h:"אני בדרך כלל עובד מרחוק, אבל השבוע אני עובד במשרד.", c:"work", r:1},
-      {e:"She rarely complains, but today she's complaining about everything.", h:"היא מתלוננת לעיתים רחוקות, אבל היום היא מתלוננת על הכול.", c:"feel", r:1},
+      {e:"She rarely complains, but today she's complaining about everything.", h:"היא מתלוננת לעתים רחוקות, אבל היום היא מתלוננת על הכול.", c:"feel", r:1},
       {e:"The company sells software, and now it's developing an app.", h:"החברה מוכרת תוכנות, ועכשיו היא מפתחת אפליקציה.", c:"tech", r:1},
       {e:"I believe he's telling the truth.", h:"אני מאמין שהוא אומר את האמת.", c:"friends", r:1, n:"believe מתאר מצב ולא פעולה, ולכן הווה פשוט. telling היא פעולה באמצע."},
       {e:"He teaches history, but this year he's teaching math.", h:"הוא מלמד היסטוריה, אבל השנה הוא מלמד מתמטיקה.", c:"learn", r:1},
@@ -305,7 +305,7 @@ window.UNITS.push({
     {t:"pc", e:"He's looking for a job.", o:["הוא מחפש עבודה (בתקופה הזאת)","הוא מסתכל על העבודה שלו","הוא מצא עבודה"], y:"look for פירושו לחפש, ו־be + ing מתאר תהליך בתקופה הזאת. ״מסתכל על״ הוא look at, ו״מצא״ הוא found."},
     {t:"pcs", e:"She's always complaining.", o:["היא כל הזמן מתלוננת (וזה מעצבן)","היא תמיד צודקת","היא התלוננה פעם אחת"], y:"always עם be + ing מביע תלונה: משהו שקורה שוב ושוב ומעצבן. ״תמיד צודקת״ הוא She's always right, ו״התלוננה פעם אחת״ הוא She complained once."},
     {t:"pcs", e:"I'm thinking about it.", o:["אני שוקל את זה","אני חושב שזה טוב","חשבתי על זה"], y:"think עם ing פירושו שקילה, תהליך. ״אני חושב שזה טוב״ הוא דעה: I think it's good, בלי ing. ״חשבתי על זה״ הוא I thought about it."},
-    {t:"pcs", e:"I'm having lunch.", o:["אני אוכל ארוחת צהריים עכשיו","יש לי ארוחת צהריים בתיק","אכלתי צהריים"], y:"have עם ing הוא פעולה, כאן ״לאכול״. ״יש לי ארוחה בתיק״ הוא I have lunch in my bag, בלי ing, ו״אכלתי״ הוא I had lunch."},
+    {t:"pcs", e:"I'm having lunch.", o:["אני אוכל ארוחת צהריים עכשיו","יש לי ארוחת צהריים בתיק","אכלתי צהריים"], y:"have עם ing הוא פעולה, כאן ״לאכול״. ״יש לי ארוחת צהריים בתיק״ הוא I have lunch in my bag, בלי ing, ו״אכלתי״ הוא I had lunch."},
     {t:"pcs", e:"He plays the guitar.", o:["הוא מנגן בגיטרה (יודע, באופן קבוע)","הוא מנגן בגיטרה עכשיו","הוא ניגן אתמול"], y:"הפועל לבד מתאר יכולת או הרגל: הוא יודע לנגן, ומנגן מדי פעם. ״עכשיו״ הוא He's playing the guitar, ו״ניגן״ הוא He played."}
   ],
   scene: {

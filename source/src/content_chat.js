@@ -86,11 +86,11 @@ window.CHATS=[
   {e:'What are you going to do this summer?',h:'מה אתה הולך לעשות בקיץ?',k:'going',t:'gt',m:"I'm going to take a short trip with my family.",fu:1},
   {e:'Where will you be in ten years?',h:'איפה תהיה בעוד עשר שנים?',k:'will',t:'wil',m:"I'll probably live in a bigger house.",ok:['might']}]},
  {id:'looking',e:'Looking back',t:'במבט לאחור',d:'מה היית עושה אחרת',open:"Let's look back for a minute.",q:[
-  {e:"What's something you should have done earlier?",h:'מה משהו שהיה כדאי לך לעשות מוקדם יותר?',k:'shh',t:'shh',m:'I should have started English earlier.'},
+  {e:"What's something you should have done earlier?",h:'מה היה כדאי לך לעשות מוקדם יותר?',k:'shh',t:'shh',m:'I should have started English earlier.'},
   {e:"What would you have studied if you hadn't become a teacher?",h:'מה היית לומד אילו לא היית נהיה מורה?',k:'if3',t:'if3',m:'I would have studied computer science.'},
   {e:'What did your best teacher tell you?',h:'מה המורה הכי טוב שלך אמר לך?',k:'past',t:'rep',m:'She told me that I was good at math.',any:1},
-  {e:'What do you wish you had more time for?',h:'למה היית רוצה שיהיה לך יותר זמן?',k:'wish',t:'if2',m:'I wish I had more time for my family.'},
-  {e:'What must it be like to live in New York?',h:'איך זה בטח לגור בניו יורק?',k:'deduce',t:'mh',m:'It must be exciting, but it must be expensive.'},
+  {e:'What do you wish you had more time for?',h:'בשביל מה היית רוצה שיהיה לך יותר זמן?',k:'wish',t:'if2',m:'I wish I had more time for my family.'},
+  {e:'What must it be like to live in New York?',h:'איך זה בטח מרגיש, לגור בניו יורק?',k:'deduce',t:'mh',m:'It must be exciting, but it must be expensive.'},
   {e:'Who has helped you the most in your life?',h:'מי עזר לך הכי הרבה בחיים?',k:'pp',t:'ever',m:'My parents have helped me the most.',ok:['past']}]}
 ];
 /* how Sam reacts: by what the answer says. Short, and the same few lines a friend would use */

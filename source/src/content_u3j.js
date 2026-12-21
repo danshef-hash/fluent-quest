@@ -34,8 +34,8 @@ window.UNITS.push({
     chunks: FQ_ROWS("e h n", `
 The train had left.|הרכבת כבר נסעה.|had שמה את היציאה לפני הרגע שהגעת. גם בלי already שומעים ״כבר״.
 I had already eaten.|כבר אכלתי. (אז)|already באה בין had לבין הפועל, כמו עם have.
-I'd never seen snow before.|אף פעם לא ראיתי שלג לפני כן.|never ו־before מקיפות את הפועל. I'd הוא כאן I had.
-by the time we arrived|עד שהגענו|פותח משפט עם had כמעט תמיד: By the time we arrived, they had left.
+I'd never seen snow before.|אף פעם לא ראיתי שלג לפני כן.|never באה לפני הפועל, ו־before בסוף. I'd הוא כאן I had.
+by the time we arrived|עד שהגענו|בחלק השני של המשפט בא אחריו כמעט תמיד had: By the time we arrived, they had left.
 because I hadn't slept|כי לא ישנתי|הסיבה קרתה לפני התוצאה, ולכן had.
 Had you met before?|הכרתם לפני כן?|שאלה על עבר שלפני העבר. had קופצת להתחלה.
 I realized I had forgotten it.|הבנתי ששכחתי את זה.|קודם שכחת ורק אחר כך הבנת, ולכן had.`),

@@ -51,7 +51,7 @@ He did well in the test.|הוא הצליח במבחן.|do well הוא ״להצל
         "בדיבור תשמע גם Drive slow או Come quick, בלי ly. זה קיים ברמה יומיומית, עם כמה מילים קצרות. slowly ו־quickly נכונות תמיד, גם במייל וגם במבחן."]},
       {h:"אלה שלא מקבלות ly", p:[
         "good הופכת ל־well: She's a good singer. She sings well (היא זמרת טובה. היא שרה טוב). fast, hard, late ו־early לא משתנות בכלל: a fast car, drive fast (מכונית מהירה, לנסוע מהר).",
-        "שימו לב לזוגות מטעים. hardly היא ״כמעט לא״: He hardly works (הוא כמעט לא עובד). lately היא ״לאחרונה״: I'm busy lately (אני עסוק לאחרונה)."]},
+        "שים לב לזוגות מטעים. hardly היא ״כמעט לא״: He hardly works (הוא כמעט לא עובד). lately היא ״לאחרונה״: I've been busy lately (אני עסוק לאחרונה)."]},
       {h:"איפה שמים אותה", p:[
         "אחרי הפועל, ואם יש דבר, אחרי הדבר: She speaks English well (היא מדברת אנגלית טוב). בעברית אפשר ״מדברת טוב אנגלית״. באנגלית שום דבר לא מפריד בין הפועל לדבר.",
         "כשמתארים גם איך וגם מתי, קודם איך: She worked hard yesterday (היא עבדה קשה אתמול)."]},
@@ -106,11 +106,11 @@ She studied {hard} for the exam.|היא למדה קשה לבחינה.|learn
 +The file uploads {automatically} every night.|הקובץ עולה אוטומטית כל לילה.|tech
 +She handled the complaint {professionally}.|היא טיפלה בתלונה במקצועיות.|work
 +He explained the rules {clearly} and patiently.|הוא הסביר את הכללים בבהירות ובסבלנות.|learn
-+The two departments communicate {poorly}.|שתי המחלקות מתקשרות גרוע.|work
++The two departments communicate {poorly}.|התקשורת בין שתי המחלקות גרועה.|work
 +The manager responded {immediately} to the crisis.|המנהלת הגיבה מיד למשבר.|work
-+Prices are rising {steadily} this year.|המחירים עולים בהדרגה השנה.|work
++Prices are rising {steadily} this year.|המחירים עולים בהתמדה השנה.|work
 +Your explanation sounds {reasonable}.|ההסבר שלך נשמע הגיוני.|feel
-+The students worked {independently} for an hour.|התלמידים עבדו באופן עצמאי שעה.|learn`)
++The students worked {independently} for an hour.|התלמידים עבדו באופן עצמאי במשך שעה.|learn`)
   },
   {
     id: "sos",
@@ -137,7 +137,7 @@ She studied {hard} for the exam.|היא למדה קשה לבחינה.|learn
     chunks: FQ_ROWS("e h n", `
 It's so good!|זה כל כך טוב!|אומרים so לפני תיאור שאין אחריו דבר.
 It's such a good idea!|זה רעיון כל כך טוב!|יש דבר אחרי התיאור, ולכן such a.
-Thank you so much.|תודה רבה כל כך.|אחרי פועל או אחרי תודה אומרים so much.
+Thank you so much.|תודה רבה מאוד.|אחרי פועל או אחרי תודה אומרים so much.
 so many people / so much work|כל כך הרבה אנשים / עבודה|many לדברים שסופרים, much למה שלא סופרים.
 too expensive|יקר מדי|too היא בעיה: לא קונים. very expensive הוא רק יקר מאוד.
 good enough|מספיק טוב|אחרי תיאור enough באה שנייה, הפוך מהעברית.
@@ -149,7 +149,7 @@ so … that|כל כך… ש…|מחבר את המצב לתוצאה: I was so tir
         "§so + תיאור → so tired / so expensive",
         "§such a + תיאור + דבר אחד → such a nice day",
         "§such + תיאור + כמה דברים → such nice people / such good weather",
-        "שימו לב ל־a. היא באה אחרי such, ולא לפניה: such a nice day. a such nice day לא קיים."]},
+        "שים לב ל־a. היא באה אחרי such, ולא לפניה: such a nice day. a such nice day לא קיים."]},
       {h:"כל כך הרבה", p:[
         "כשמדובר בכמות, so מתחברת ל־many ול־much: so many emails (כל כך הרבה מיילים), so much noise (כל כך הרבה רעש). הבחירה ביניהן היא לפי הספירה, בדיוק כמו ביחידה הקודמת, בשאלה How many? ו־How much?",
         "so much באה גם אחרי פועל: I miss you so much (אני כל כך מתגעגע אליך). She helped me so much (היא כל כך עזרה לי)."]},
@@ -209,7 +209,7 @@ I missed you {so much}.|כל כך התגעגעתי אליך.|feel
 +There isn't {enough} evidence to support that claim.|אין מספיק ראיות כדי לתמוך בטענה הזאת.|learn
 +The deadline is {too} tight for such a big project.|לוח הזמנים צפוף מדי לפרויקט כל כך גדול.|work
 +The results were {so} impressive that we expanded the program.|התוצאות היו כל כך מרשימות שהרחבנו את התוכנית.|work
-+Our budget isn't {strong enough} for another mistake.|התקציב שלנו לא מספיק חזק לעוד טעות.|work
++Our budget isn't {strong enough} for another mistake.|התקציב שלנו לא מספיק חזק בשביל עוד טעות.|work
 +Teachers have {so much} responsibility and so little time.|למורים יש כל כך הרבה אחריות וכל כך מעט זמן.|learn`)
   }
   ],
@@ -220,7 +220,7 @@ I missed you {so much}.|כל כך התגעגעתי אליך.|feel
 אתה נראה עייף.|You look tired.|You look tiredly.|You are look tired.|look כאן הוא ״להיראות״, ואחריו מתארים את האדם, בלי ly. מבחן: You are tired נשמע הגיוני. You are look הוא שני פעלים במקום אחד: look הוא כבר הפועל.
 הגענו באיחור.|We arrived late.|We arrived lately.|We arrived in late.|late לא משתנה. lately היא מילה אחרת, ״לאחרונה״, והיא לא מדברת על השעון. ה״ב״ של ״באיחור״ לא מתורגמת, ולכן אין in: late היא כבר כל הביטוי.`, sos: `
 זה רעיון כל כך טוב!|It's such a good idea!|It's so good idea!|It's a so good idea!|אחרי התיאור יש דבר, idea, ולכן such a. so מתאימה כשהתיאור הוא סוף המשפט: The idea is so good. ה־a באה אחרי such, ולא לפניה.
-הוא מספיק גדול כדי לנהוג.|He's old enough to drive.|He's enough old to drive.|He's old enough for drive.|אחרי תיאור enough באה שנייה, הפוך מהעברית. לפני דבר היא ראשונה: enough money. ההמשך ״כדי ל…״ הוא to ופועל, ולא for, ש־for מחכה לשם של דבר.
+הוא מספיק גדול כדי לנהוג.|He's old enough to drive.|He's enough old to drive.|He's old enough for drive.|אחרי תיאור enough באה שנייה, הפוך מהעברית. לפני דבר היא ראשונה: enough money. ההמשך ״כדי ל…״ הוא to ופועל, ולא for, כי for מחכה לשם של דבר.
 האוכל היה כל כך טוב! (מחמאה)|The food was so good!|The food was too good!|The food was such good!|מחמאה היא so או really. too אומרת שיש בעיה, כמו too salty, ולכן היא לא מחמאה. such חייבת דבר אחרי התיאור: It was such good food.
 יש פה כל כך הרבה אנשים.|There are so many people here.|There are so much people here.|There are such people here.|אנשים סופרים אחד־אחד, ולכן many. much מתאימה למה שלא סופרים: so much noise. such people היא ״אנשים כאלה״, וזה כבר משפט עם משמעות אחרת.
 התיק קטן מדי.|The bag is too small.|The bag is too much small.|The bag is small too.|לפני תיאור אומרים רק too. too much באה לפני דבר: too much luggage. small too, עם too בסוף, פירושו ״גם התיק קטן״, כלומר משפט אחר.`}),

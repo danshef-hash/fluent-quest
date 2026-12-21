@@ -37,7 +37,7 @@ window.SOUNDS = [
    pairs:[["low","law"],["coat","caught"],["boat","bought"],["woke","walk"],["so","saw"]],
    say:["go","no","home","phone","know","road","old","only"], tw:"I know the old road home."},
   {id:"uu", t:"full או fool", s:"ʊ uː",
-   d:["גם ב״אוּ״ יש באנגלית שניים: קצר ורפוי, כמו ב־full, look, book, ו־ארוך ומתוח, כמו ב־fool, pool, food. הקצר דומה ל״אוּ״ חטוף, כמעט בלי לעגל את השפתיים."],
+   d:["גם ב״אוּ״ יש באנגלית שניים: קצר ורפוי, כמו ב־full, look, book, וארוך ומתוח, כמו ב־fool, pool, food. הקצר דומה ל״אוּ״ חטוף, כמעט בלי לעגל את השפתיים."],
    tip:"הקצר: שפתיים רפויות, קצר: full, good. הארוך: עגל את השפתיים קדימה והאריך: fool, food.",
    pairs:[["full","fool"],["pull","pool"],["look","Luke"],["would","wooed"]],
    say:["good","book","could","should","food","school","two","new"], tw:"Could you look at the good book about food?"},

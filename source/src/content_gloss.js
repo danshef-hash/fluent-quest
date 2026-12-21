@@ -24,7 +24,7 @@ window.GLOSS_MORE = {
   count: ["סופרים ולא סופרים","שם שאפשר לספור (a car, two cars) מקבל a, רבים, many ו־a few. שם שלא סופרים (water, money, advice, information, furniture) לא מקבל a ולא s, ומקבל much ו־a little. לכן an advice ו־informations שגויים: some advice, a piece of advice."],
   oblig: ["חובה ועצה: have to, must, should","have to: חובה שבאה מבחוץ, חוק או לו״ז (I have to work on Friday). must: חובה חזקה, לרוב מבפנים או כלל כתוב. should: עצה (You should rest). השלילה הפוכה: don't have to = לא חייב, mustn't = אסור."],
 
-  usedto: ["used to","used to + בסיס: הרגל או מצב בעבר שכבר לא קיים: I used to smoke (פעם עישנתי). be used to + שם או ing: רגיל ל־: I'm used to the heat. get used to: מתרגל ל־. זה שלושה מבנים שונים, למרות שהמילים דומות."],
+  usedto: ["used to","used to + בסיס: הרגל או מצב בעבר שכבר לא קיים: I used to smoke (פעם עישנתי). be used to + שם או ing: רגיל ל־: I'm used to the heat. get used to: מתרגל ל־. אלה שלושה מבנים שונים, למרות שהמילים דומות."],
   pattern: ["תבנית פועל (want you to, let me…)","יש פעלים שאחריהם בא מי + to + בסיס: I want you to come. She asked me to wait. ויש פעלים שאחריהם בא מי + בסיס בלי to: Let me go. It made me laugh. התבנית שייכת לפועל, ולכן לומדים אותה יחד איתו. אחרי want לא בא that: I want that you come שגוי."],
   cond: ["משפט תנאי (if)","if + הווה, ואז will: אפשרות אמיתית: If it rains, we'll stay home. if + עבר, ואז would: דמיון, משהו לא סביר עכשיו: If I had more time, I'd travel. בחלק של if בדרך כלל לא שמים will ולא would."],
   passive: ["סביל (passive)","be + צורה שלישית. משתמשים בו כשמה שקרה לדבר חשוב יותר ממי שעשה: The car was stolen. English is spoken here. The report will be sent tomorrow. אם חשוב גם מי עשה, מוסיפים by: It was built by my grandfather."],
@@ -36,7 +36,7 @@ window.GLOSS_MORE = {
   modalpast: ["ניחוש על העבר: must have, might have","must have + צורה שלישית: כמעט בטוח שקרה (She must have forgotten). might, may או could have: אולי קרה. can't have: בטוח שלא קרה. should have: היה צריך, ולא קרה (I should have called)."],
   reported: ["דיבור עקיף (reported speech)","מספרים מה מישהו אמר, בלי ציטוט: She said (that) she was tired. אחרי said הזמן בדרך כלל זז צעד אחד אחורה: is ← was, will ← would, has done ← had done. בשאלה: He asked if I was ready, בלי do ובלי סימן שאלה."],
   indirq: ["שאלה עקיפה","שאלה בתוך משפט מנומס: Can you tell me where the station is? Do you know what time it starts? אחרי הפתיחה הסדר חוזר להיות כמו במשפט רגיל: where the station is, ולא where is the station, ובלי do: what time it starts."],
-  soften: ["ריכוך","מילים שמורידות את הלחץ מבקשה, מביקורת או מאי הסכמה: I was wondering if…, Would you mind…?, maybe, a bit, I'm not sure that… בעברית ישירות היא עניין רגיל, ובאנגלית אותו משפט בלי ריכוך נשמע לא פעם גס."],
+  soften: ["ריכוך","מילים שמורידות את הלחץ מבקשה, מביקורת או מאי־הסכמה: I was wondering if…, Would you mind…?, maybe, a bit, I'm not sure that… בעברית ישירות היא עניין רגיל, ובאנגלית אותו משפט בלי ריכוך נשמע לא פעם גס."],
   signpost: ["תמרורים (signposting)","משפטים שמראים לשומע איפה הוא נמצא בדיבור או במצגת: First of all…, Let's move on to…, That brings me to…, To sum up… הם מחזיקים את הקהל איתך, במיוחד כשהאנגלית שלו (או שלך) לא מושלמת."],
 
   cleft: ["משפט הדגשה (cleft)","בונים את המשפט כך שהחלק החשוב יבלוט בסוף: What I need is time (ולא I need time). It was Dana who fixed it (דווקא דנה). The reason I called is… שימושי במצגת, בוויכוח ובכל פעם שרוצים שמשהו אחד ייזכר."],
@@ -47,7 +47,7 @@ window.GLOSS_MORE = {
   colloc: ["צירוף קבוע (collocation)","מילים שפשוט הולכות יחד: make a decision (ולא do a decision), heavy rain (ולא strong rain), highly likely, take a break. אין בזה היגיון שאפשר לנחש: זה מה שדוברי אנגלית אומרים, ולכן לומדים את הצירוף שלם."],
   idiom: ["ניב (idiom)","ביטוי שהמשמעות שלו לא יוצאת מהמילים: It's a piece of cake (זה קל מאוד), on the same page (מתואמים), break the ice (לשבור את הקרח). בעבודה הם נפוצים מאוד, ובדרך כלל אין להם תרגום מילולי לעברית."],
 
-  hook: ["פתיח (hook)","המשפט הראשון בדיבור, שתופס את תשומת הלב: שאלה (Imagine…, What if…?), מספר מפתיע (One in five…) או סיפור קצר. אחריו אומרים במשפט אחד על מה הדיבור ומה השומע ירוויח."],
+  hook: ["פתיח (hook)","המשפט הראשון בדיבור, שתופס את תשומת הלב: תמונה או שאלה (Imagine…, What if…?), מספר מפתיע (One in five…) או סיפור קצר. אחריו אומרים במשפט אחד על מה הדיבור ומה השומע ירוויח."],
   irony: ["אירוניה והקטנה","אומרים הפוך ממה שמתכוונים, או הרבה פחות: Well, that went well (אחרי כישלון). It's not ideal (כשזה ממש רע). נפוץ מאוד באנגלית, במיוחד הבריטית, ומי שלא מזהה את זה מבין את ההפך."],
   rebuttal: ["להפריך טיעון (rebuttal)","קודם מכירים בטיעון של הצד השני, ואז עונים עליו: That may be true, but…, I see your point. However… זה נשמע בטוח ומקצועי, בלי תוקפנות, והשומע מוכן יותר להקשיב."]
 };

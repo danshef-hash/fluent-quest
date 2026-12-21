@@ -94,7 +94,7 @@ window.UNITS.push({
       {e:"My boss wants me to finish by Friday.", h:"הבוס שלי רוצה שאסיים עד יום שישי.", c:"work"},
       {e:"Can you ask her to call me back?", h:"תוכל לבקש ממנה לחזור אליי?", c:"work"},
       {e:"The doctor told me to rest.", h:"הרופא אמר לי לנוח.", c:"feel"},
-      {e:"My mom wants us to come for dinner.", h:"אמא שלי רוצה שנבוא לארוחת ערב.", c:"home"},
+      {e:"My mom wants us to come for dinner.", h:"אימא שלי רוצה שנבוא לארוחת ערב.", c:"home"},
       {e:"I asked them not to make noise.", h:"ביקשתי מהם לא לעשות רעש.", c:"home"},
       {e:"Do you want me to pick you up?", h:"אתה רוצה שאאסוף אותך?", c:"friends"},
       {e:"The teacher told us to read chapter five.", h:"המורה אמרה לנו לקרוא את פרק חמש.", c:"learn"},
@@ -112,10 +112,10 @@ window.UNITS.push({
       {e:"They don't allow us to use phones here.", h:"לא מרשים לנו להשתמש בטלפונים פה.", c:"learn"},
       {e:"Would you like me to book a table?", h:"תרצה שאזמין שולחן?", c:"food"},
       {e:"The guide told us not to touch anything.", h:"המדריך אמר לנו לא לגעת בשום דבר.", c:"travel"},
-      {e:"I expect you to be honest.", h:"אני מצפה שתהיה כן.", c:"feel"},
+      {e:"I expect you to be honest.", h:"אני מצפה שתהיה ישר איתי.", c:"feel"},
       {e:"She asked the waiter to bring the bill.", h:"היא ביקשה מהמלצר להביא את החשבון.", c:"food"},
       {e:"Do you want me to explain again?", h:"אתה רוצה שאסביר שוב?", c:"learn"},
-      {e:"The hotel asked us to leave by eleven.", h:"המלון ביקש מאיתנו לצאת עד אחת עשרה.", c:"travel"}
+      {e:"The hotel asked us to leave by eleven.", h:"המלון ביקש מאיתנו לצאת עד אחת־עשרה.", c:"travel"}
     ]
   },
   {
@@ -214,7 +214,7 @@ window.UNITS.push({
       {e:"Let me try again.", h:"תן לי לנסות שוב.", c:"tech"},
       {e:"My friend helped me move.", h:"חבר שלי עזר לי לעבור דירה.", c:"friends"},
       {e:"They let the kids play outside.", h:"הם נותנים לילדים לשחק בחוץ.", c:"home"},
-      {e:"The noise makes it hard to sleep.", h:"הרעש מקשה לישון.", c:"home"},
+      {e:"The noise makes it hard to sleep.", h:"בגלל הרעש קשה לישון.", c:"home"},
       {e:"Let me explain.", h:"תן לי להסביר.", c:"learn"},
       {e:"Exercise makes me feel better.", h:"ספורט גורם לי להרגיש טוב יותר.", c:"feel"},
       {e:"Please let me finish.", h:"בבקשה תן לי לסיים.", c:"feel"}

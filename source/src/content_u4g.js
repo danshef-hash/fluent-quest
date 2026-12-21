@@ -67,18 +67,18 @@ I'll be thinking of you.|אחשוב עליך.|נאמר לפני ניתוח, מב
     pairs: FQ_PAIRS(`
 I'll teach at ten.|אלמד בעשר. (אתחיל)|I'll be teaching at ten.|בעשר אהיה באמצע שיעור.|בראשון השיעור מתחיל בעשר. בשני הוא התחיל קודם, ובעשר אתה בתוכו.
 I was working at nine.|עבדתי בתשע. (הייתי באמצע)|I'll be working at nine.|אעבוד בתשע. (אהיה באמצע)|אותה תמונה בשני צדי הציר. was הופכת ל־will be, וה־ing נשארת.
-Will you help us tomorrow?|תעזור לנו מחר?|Will you be helping us tomorrow?|אתה מתוכנן לעזור לנו מחר?|הראשונה מבקשת. השנייה רק בודקת מה התוכנית, ולכן היא עדינה יותר.
+Will you help us tomorrow?|תעזור לנו מחר?|Will you be helping us tomorrow?|זה בתוכנית שלך לעזור לנו מחר?|הראשונה מבקשת. השנייה רק בודקת מה התוכנית, ולכן היא עדינה יותר.
 I won't come.|לא אבוא.|I won't be coming.|לא אגיע.|הראשון יכול להישמע כמו סירוב: אני לא מוכן. השני רק מודיע שכך יצא.`),
     examples: FQ_EX(`
 I'll {be working} at nine tomorrow.|מחר בתשע אהיה באמצע העבודה.|work
-This time next week we'll {be lying} on the beach.|בשבוע הבא בשעה הזאת נשכב על החוף.|travel
+This time next week we'll {be lying} on the beach.|בשבוע הבא בשעה הזאת נהיה שרועים על החוף.|travel
 Don't call at eight. We'll {be having} dinner.|אל תתקשר בשמונה. נהיה באמצע ארוחת הערב.|food
 She'll {be teaching} all morning.|היא תלמד כל הבוקר.|learn
 Will you {be using} the car tonight?|אתה צריך את הרכב הערב?|home|שאלה על תוכניות, ולא בקשה ישירה. לכן היא מנומסת יותר מ־Can I have the car?
 I'll {be thinking} of you tomorrow.|אחשוב עליך מחר.|feel
 They'll {be waiting} for us at the station.|הם יחכו לנו בתחנה.|travel
 He won't {be joining} us for lunch.|הוא לא יצטרף אלינו לארוחת צהריים.|food
-The kids will {be sleeping} when you get home.|הילדים כבר ישנו כשתחזור הביתה.|home
+The kids will {be sleeping} when you get home.|הילדים כבר יישנו כשתחזור הביתה.|home
 I'll {be wearing} a red jacket.|אלבש מעיל אדום.|friends|כך אומרים למי שצריך לזהות אתכם: ברגע הפגישה, זה מה שתראה עליי.
 We'll {be driving} all night.|ננהג כל הלילה.|travel
 What will you {be doing} on Friday evening?|מה תעשה ביום שישי בערב?|fun
@@ -86,13 +86,13 @@ I won't {be using} my laptop, so take it.|אני לא אשתמש במחשב של
 My team will {be playing} in the final.|הקבוצה שלי תשחק בגמר.|fun
 She'll still {be studying} at midnight.|היא עדיין תלמד בחצות.|learn
 I'll {be passing} the bakery. Do you want anything?|אני ממילא עובר ליד המאפייה. אתה רוצה משהו?|food
-We'll {be staying} at the same hotel.|נתארח באותו מלון.|travel
+We'll {be staying} at the same hotel.|נתאכסן באותו מלון.|travel
 He'll {be running} in the park at six.|בשש הוא ירוץ בפארק.|daily
 Tomorrow at noon I'll {be sitting} in a meeting.|מחר בצהריים אשב בישיבה.|work
 Will you {be coming} to the wedding?|תגיעו לחתונה?|friends
 They'll {be moving} into the new house in May.|הם יעברו לבית החדש במאי.|home
 I'll {be watching} the game at that hour.|בשעה הזאת אהיה באמצע המשחק.|fun
-You'll {be speaking} like a native soon.|בקרוב תדבר כמו דובר ילידי.|learn
+You'll {be speaking} like a native soon.|בקרוב תדבר כמו דובר שפת אם.|learn
 The app won't {be working} during the update.|האפליקציה לא תעבוד בזמן העדכון.|tech
 +We'll {be monitoring} the system throughout the weekend.|נעקוב אחרי המערכת לאורך כל סוף השבוע.|tech
 +The minister will {be addressing} the conference at noon.|השר ינאם בכנס בצהריים.|work
@@ -179,7 +179,7 @@ By Christmas, she'll {have moved} to London.|עד חג המולד היא כבר 
 He'll {have fixed} the problem by tomorrow.|עד מחר הוא כבר יתקן את הבעיה.|tech
 The kids will {have grown} so much by then.|הילדים כבר כל כך יגדלו עד אז.|home
 By June, I'll {have taught} here for five years.|ביוני ימלאו חמש שנים שאני מלמד פה.|learn
-You'll {have felt} better by the weekend, I'm sure.|עד סוף השבוע כבר תרגיש טוב יותר, אני בטוח.|feel
+You'll {have recovered} by the weekend, I'm sure.|עד סוף השבוע כבר תחלים, אני בטוח.|feel
 We won't {have had} time to rest.|לא יהיה לנו זמן לנוח. (עד אז)|travel
 In an hour, the battery will {have died}.|בעוד שעה הסוללה כבר תתרוקן.|tech
 By the end of the trip, we'll {have visited} six countries.|עד סוף הטיול כבר נבקר בשש מדינות.|fun

@@ -129,7 +129,7 @@ window.UNITS.push({
       {e:"That's a great idea.", h:"זה רעיון מעולה.", c:"work", n:"That's הוא הקיצור של That is. ככה מגיבים למשהו שמישהו אמר הרגע."},
       {e:"I'm interested in AI.", h:"אני מתעניין ב־AI.", c:"tech", n:"interested הוא מי שמרגיש עניין (מתעניין). interesting הוא מי או מה שמעורר עניין (מעניין)."},
       /* richer words, the same grammar */
-      {e:"The project is behind schedule.", h:"הפרויקט מאחר בלוח הזמנים.", c:"work", r:1},
+      {e:"The project is behind schedule.", h:"הפרויקט בפיגור בלוח הזמנים.", c:"work", r:1},
       {e:"Our biggest challenge is time.", h:"האתגר הכי גדול שלנו הוא זמן.", c:"work", r:1},
       {e:"I'm responsible for the new system.", h:"אני אחראי על המערכת החדשה.", c:"work", r:1, n:"״אחראי״ הוא תיאור של אדם, ולכן צריך am לפניו."},
       {e:"The children are curious about everything.", h:"הילדים סקרנים לגבי הכול.", c:"learn", r:1},

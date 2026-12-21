@@ -94,7 +94,7 @@ There's a nice picture {on} the wall.|יש תמונה יפה על הקיר.|home
 My parents live {in} a small town.|ההורים שלי גרים בעיירה קטנה.|home
 I read the news {on} my phone.|אני קורא חדשות בטלפון.|tech
 The kids play {in} the garden.|הילדים משחקים בגינה.|home
-Meet me {at} the bus stop.|תפגוש אותי בתחנת האוטובוס.|travel
+Meet me {at} the bus stop.|ניפגש בתחנת האוטובוס.|travel
 I listen to podcasts {on the bus}.|אני מקשיב לפודקאסטים באוטובוס.|travel
 I usually {go home} at five.|אני בדרך כלל הולך הביתה בחמש.|work
 She walks {to} school every day.|היא הולכת ברגל לבית הספר כל יום.|learn
@@ -164,7 +164,7 @@ on time / in time|בזמן / מספיק מוקדם|on time הוא בדיוק ל�
         "מבחן: אפשר להחליף ל״לכל המאוחר״? אז by. אפשר להוסיף ״כל הזמן״? אז until."]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "״ביום שני״, ״בחמש״ ו״במאי״ נשמעים אותו דבר, ולכן in יוצאת לכולם. הטעות הנפוצה ביותר היא in Sunday, כי בעברית זה ״ביום ראשון״.",
-        "בנוסף, ״בעוד שבוע״ ו״בשבוע הבא״ קרובות בעברית. באנגלית הראשונה היא in a week, עם in, והשנייה next week, בלי כלום."]},
+        "בנוסף, ״בעוד שבוע״ ו״בשבוע הבא״ קרובים במשמעות בעברית. באנגלית הראשונה היא in a week, עם in, והשנייה next week, בלי כלום."]},
       {h:"מה דובר אנגלית שומע", p:[
         "I finish it until Friday: השומע יחשוב שאתה ממשיך לסיים כל הזמן, עד יום שישי. מועד אחרון הוא by Friday.",
         "See you in Monday: השומע יבין, אבל הטעות בולטת. אומרים See you on Monday."]}

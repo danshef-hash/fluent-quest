@@ -150,7 +150,7 @@ let CHUNKX=null;
 function chunkIndex(){if(CHUNKX)return CHUNKX;const nz=x=>String(x).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z' …]+/g,' ').replace(/\s+/g,' ').trim();CHUNKX=[];
  T.forEach(t=>(t.chunks||[]).forEach(c=>{const segs=String(c.e).split(/…|\.\.\./).map(nz).filter(Boolean);const n=segs.join(' ').split(' ').length;if(n>=2&&!/\//.test(c.e))CHUNKX.push({segs,e:c.e,h:c.h})}));
  return CHUNKX}
-const FREQ={always:'תמיד',usually:'בדרך כלל',often:'לעיתים קרובות',sometimes:'לפעמים'};
+const FREQ={always:'תמיד',usually:'בדרך כלל',often:'לעתים קרובות',sometimes:'לפעמים'};
 /* comparisons: short adjectives and their -er / -est forms, so the breakdown can name them */
 const CADJ='big small cheap fast slow old young tall short hot cold easy hard busy nice high low loud quiet close far early late healthy calm light heavy happy long warm large new strong safe clean quick smart funny kind thin bright dark rich poor great near deep wide cool fresh sad wet fat good bad'.split(' ');
 const CIRR={good:['better','best'],bad:['worse','worst'],far:['farther','farthest']},CDBL=new Set(['big','hot','thin','sad','wet','fat']);
@@ -169,7 +169,7 @@ const COLN={make:'decision decisions mistake mistakes progress effort money frie
 const COLF={};Object.keys(COLV).forEach(v=>COLV[v].split(' ').forEach(f=>{(COLF[f]=COLF[f]||[]).push(v)}));
 const ADJN={heavy:'traffic rain',strong:'coffee wind',tough:'decision',high:'price prices',close:'friend friends',closest:'friend friends',big:'mistake'};
 const ADVA={highly:'likely recommended qualified',deeply:'sorry concerned grateful',fully:'aware',completely:'different',bitterly:'disappointed',strongly:'recommend believe',greatly:'appreciated'};
-const IDM=[['on the same page','מסונכרנים, מבינים אותו דבר'],['the ball is in your court','הכדור אצלך: תורך להחליט או לפעול'],['back to square one','חזרה לנקודת ההתחלה'],['a piece of cake','קל מאוד'],['call|called|calling it a day','לסיים להיום'],['up in the air','עוד לא הוחלט, באוויר'],['in a nutshell','בקיצור, בשורה אחת'],['a long shot','סיכוי קלוש'],['under the weather','קצת חולה, לא מרגיש טוב'],['get|getting|got the hang of','להתרגל, לתפוס איך עושים'],['break|breaking|broke the ice','לשבור את הקרח'],['in the loop','מעודכן, בתמונה (keep me in the loop = תעדכן אותי)'],['touch base','לדבר בקצרה, ליצור קשר'],['ballpark figure','הערכה גסה'],['beat|beating around the bush','לדבר מסביב, לא להגיע לעניין'],['outside the box','מחוץ לקופסה, בצורה מקורית'],['hit the ground running','להתחיל במלוא המרץ, מהיום הראשון'],['the elephant in the room','הנושא שכולם נמנעים ממנו'],['cut|cutting corners','לעגל פינות, לעבוד ברישול כדי לחסוך'],['on the fence','מתלבט, לא החליט'],['over the moon','בעננים, מאושר מאוד'],['an arm and a leg','הון, המון כסף'],['get the ball rolling','להתחיל, להניע את הדבר'],['sleep on it','לחשוב על זה לילה לפני שמחליטים'],['as good as gold','מתנהגים יפה מאוד (ילדים)'],['better late than never','מוטב מאוחר מאשר אף פעם'],['the bigger picture','התמונה הרחבה, ההקשר הכללי'],['lose sight of','לאבד את (המטרה), לשכוח מה חשוב']].map(([p,h])=>({p:p.split(' ').map(x=>new Set(x.split('|'))),h,t:p.split(' ').map(x=>x.split('|')[0]).join(' ')}));
+const IDM=[['on the same page','מסונכרנים, מבינים אותו דבר'],['the ball is in your court','הכדור אצלך: תורך להחליט או לפעול'],['back to square one','חזרה לנקודת ההתחלה'],['a piece of cake','קל מאוד'],['call|called|calling it a day','לסיים להיום'],['up in the air','עוד לא הוחלט, באוויר'],['in a nutshell','בקיצור, בשורה אחת'],['a long shot','סיכוי קלוש'],['under the weather','קצת חולה, לא מרגיש טוב'],['get|getting|got the hang of','להתרגל, לתפוס איך עושים'],['break|breaking|broke the ice','לשבור את הקרח'],['in the loop','מעודכן, בתמונה (keep me in the loop = תעדכן אותי)'],['touch base','לדבר בקצרה, ליצור קשר'],['ballpark figure','הערכה גסה'],['beat|beating around the bush','לדבר מסביב, לא להגיע לעניין'],['outside the box','מחוץ לקופסה, בצורה מקורית'],['hit the ground running','להתחיל במלוא המרץ, מהיום הראשון'],['the elephant in the room','הנושא שכולם נמנעים ממנו'],['cut|cutting corners','לעגל פינות, לעבוד ברישול כדי לחסוך'],['on the fence','מתלבט, לא החליט'],['over the moon','בעננים, מאושר מאוד'],['an arm and a leg','הון, המון כסף'],['get the ball rolling','להתחיל, להניע את הדבר'],['sleep on it','לחשוב על זה לילה לפני שמחליטים'],['as good as gold','מתנהגים יפה מאוד (ילדים)'],['better late than never','מוטב מאוחר מלעולם לא'],['the bigger picture','התמונה הרחבה, ההקשר הכללי'],['lose sight of','לאבד את (המטרה), לשכוח מה חשוב']].map(([p,h])=>({p:p.split(' ').map(x=>new Set(x.split('|'))),h,t:p.split(' ').map(x=>x.split('|')[0]).join(' ')}));
 const FORMAL={unable:"can't",assist:'help',assistance:'help',obtain:'get',regarding:'about',concerning:'about',require:'need',requires:'need',required:'need',inform:'tell',inquire:'ask',purchase:'buy',purchased:'buy',sufficient:'enough',therefore:'so',furthermore:'also',kindly:'please',ensure:'make sure',receipt:'receiving'};
 const INVO=['not only','never before','never in my life','never','rarely','seldom','only then','only when','only after','only by','only if','little','not once','not until','hardly','no sooner','under no circumstances'];
 /* World 0: common adjectives, for short sentences */
@@ -202,7 +202,7 @@ const PHR=[
 ["and that's when","And that's when…: ״ובדיוק אז…״. מסמן את רגע התפנית בסיפור."],
 ["that's when","That's when…: ״ובדיוק אז…״. רגע התפנית."],
 ['it turned out','It turned out that… / to be…: ״התברר ש…״. בלי to me.'],
-['it hit me','it hit me: ״הבנתי פתאום״, זה היכה בי. רגע של הבנה.'],
+['it hit me','it hit me: ״הבנתי פתאום״, זה הכה בי. רגע של הבנה.'],
 ['to cut a long story short','״כדי לקצר״: מדלגים על הפרטים, לקראת הסוף.'],
 ['long story short','Long story short, …: ״בקיצור״. מדלגים על הפרטים, לקראת סוף הסיפור.'],
 ['looking back','Looking back, …: ״במבט לאחור״. מסכם את הסיפור מנקודת המבט של היום.'],
@@ -228,15 +228,15 @@ const PHR=[
 ['shall we say','shall we say: ״איך לומר״, באמצע המשפט, לפני מילה עדינה מדי.'],
 ["let's say a","let's say: ״בוא נגיד״, באמצע המשפט, לפני מילה עדינה."],
 ['a bit of a','a bit of a + שם: הקטנה בריטית (a bit of a disaster = אסון של ממש, בטון קליל).'],
-['nothing like','Nothing like… to…: ״אין כמו… כדי ל…״, לעיתים באירוניה.'],
-['of all the days|people|places|things','Of all the…: ״מכל ה…״, דווקא. לעיתים באירוניה (Of all the days to forget my laptop!).'],
+['nothing like','Nothing like… to…: ״אין כמו… כדי ל…״, לעתים באירוניה.'],
+['of all the days|people|places|things','Of all the…: ״מכל ה…״, דווקא. לעתים באירוניה (Of all the days to forget my laptop!).'],
 ['who knew','Who knew…?: ״מי ידע…?״. אירוניה: כולם ידעו.'],
 ['thanks a lot','Thanks a lot: ״תודה רבה״, ולפעמים באירוניה: בכלל לא תודה.'],
 ['what could possibly go wrong','אירוניה: ״מה כבר יכול להשתבש?״, כשברור שהרבה יכול.'],
 ['famous last words','״מילים אחרונות מפורסמות״: בדיחה על ביטחון מופרז שעוד יתפוצץ.'],
 ['no pressure','No pressure: ״בלי לחץ״, בדרך כלל באירוניה: יש המון לחץ.'],
 ['take that as a','take that as a…: ״לקבל את זה כ…״. I\'ll take that as a compliment = תשובה בחיוך לעקיצה.'],
-['to be fair','To be fair, …: ״כדי להיות הוגן…״. מודה בנקודה, לפעמים בחיוך.'],
+['to be fair','To be fair, …: ״למען ההגינות…״. מודה בנקודה, לפעמים בחיוך.'],
 ['easier said than done','״קל להגיד, קשה לעשות״: ביטוי קבוע.'],
 ['jokes aside','Jokes aside, …: ״בלי צחוק״. חוזרים לרצינות אחרי בדיחה.'],
 ['but seriously','But seriously, …: ״אבל ברצינות״. חוזרים לנקודה החשובה.'],
@@ -245,8 +245,8 @@ const PHR=[
 ['time flies','Time flies…: ״הזמן טס״.'],
 ['better safe than sorry','״עדיף להיזהר מאשר להצטער״: ביטוי קבוע.'],
 ['had one job','You had one job: ״הייתה לך משימה אחת״. הומור על פספוס של הדבר היחיד שהיה צריך לעשות.'],
-['guilty as charged','״אשם באשמה״: מודה בהומור.'],
-["don't quote me","Don't quote me on that: ״אל תצטט אותי״, אני לא בטוח."],
+['guilty as charged','״אשם, מודה״: מודה בהומור.'],
+["don't quote me","Don't quote me on that: ״אל תתפוס אותי במילה״, אני לא בטוח."],
 ['that escalated quickly','״זה הסלים מהר״: הומור על מצב שיצא משליטה.'],
 ['been there done that','Been there, done that: ״הייתי שם, עשיתי את זה״. כבר מכיר.'],
 ['just kidding','Just kidding: ״סתם, צוחק״.'],
@@ -297,14 +297,14 @@ const PHR=[
 ['take questions','take questions: ״לענות על שאלות מהקהל״.'],
 ['take one more question','take questions: ״לענות על שאלות מהקהל״.'],
 ['to wrap up','To wrap up, …: ״לסיכום״. מסמן שמגיעים לסוף.'],
-['let it be this','let it be this: ״שזה יהיה זה״. אחריו המסר האחד שהקהל צריך לזכור.'],
+['let it be this','let it be this: ״שזה יהיה הדבר הזה״. אחריו המסר האחד שהקהל צריך לזכור.'],
 ['let me leave you with','Let me leave you with…: ״אשאיר אתכם עם…״. תמונה או שאלה אחרונה.'],
 ['my challenge to you','My challenge to you is…: ״האתגר שלי אליכם הוא…״. קריאה לפעולה.'],
 ["i'll be around","I'll be around: ״אהיה בסביבה״, זמין לשיחה."],
 ['out of time','out of time: ״נגמר הזמן״. almost out of time = כמעט נגמר.'],
 ['let me bring this together','״תנו לי לחבר את הכול״: מעבר לסיכום.'],
 ["that's all from me","That's all from me: ״זה הכול ממני״. סיום קליל, ואחריו תודה."],
-["it's been an honor","It's been an honor to…: ״היה לי לכבוד ל…״."],
+["it's been an honor","It's been an honor to…: ״היה לי הכבוד ל…״."],
 ['in the end','In the end, …: ״בסוף״, בסוף הסיפור. לא in the end of (״בסוף של…״ הוא at the end of).'],
 ['connect with me','connect with me: ״להתחבר אליי״, ברשת או בלינקדאין.'],
 ['go home tonight','ציווי בסוף נאום: פועל בבסיס, בלי you. קריאה לפעולה שהקהל לוקח איתו הביתה.'],
@@ -369,7 +369,7 @@ function bdOf(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,
   if(w==='even'&&L[i+1]==='if'&&/^(were|was)$/.test(L[i+3]||'')){add('Even if … '+L[i+3],'Even if + were: ״גם אם…״, דמיון. were גם עם that, it ו־I, והחלק השני עם would.');i+=3;continue}
   if(w==='would'&&!isQ&&!UNREAL&&L.slice(0,i).some(x=>/^(every|always|often|usually|sometimes)$/.test(x))&&BASEV.includes(L[i+1]||'')||w==='would'&&L[i+1]==='always'){add(W,'would להרגל בעבר: ״היה …״ (כל שבוע, תמיד). נשמע כמו זיכרון. אחריו הפועל בבסיס.');continue}
   /* World 5: emphasis, inversion, hedging, register, phrasal verbs, collocations, idioms, Q&A */
-  if(SST.has(i)&&INV<0){const op=INVO.find(o=>{const p=o.split(' ');return p.every((x,k)=>L[i+k]===x)});if(op){const n=op.split(' ').length;let j=i+n;for(;j<L.length;j++){if(/^(have|has|had|do|does|did|is|are|was|were|can|could|will|would|should|must)$/.test(L[j])&&(SUBJ.has(L[j+1]||'')||/^(a|an|so|many)$/.test(L[j+1]||'')||/^[A-Z]/.test(raw[j+1]||'')))break}if(j<L.length){INV=j;if(op==='not only')NOTONLY=true;add(raw.slice(i,i+n).join(' '),raw.slice(i,i+n).join(' ')+' בהתחלה ← היפוך: '+L[j]+' קופץ לפני הנושא, כמו בשאלה. זה לא שאלה, אלא משפט חזק ורשמי.'+(op==='not only'?' אחרי but הסדר חוזר להיות רגיל.':op==='little'?' Little did I know = לא היה לי מושג.':''));i+=n-1;continue}}}
+  if(SST.has(i)&&INV<0){const op=INVO.find(o=>{const p=o.split(' ');return p.every((x,k)=>L[i+k]===x)});if(op){const n=op.split(' ').length;let j=i+n;for(;j<L.length;j++){if(/^(have|has|had|do|does|did|is|are|was|were|can|could|will|would|should|must)$/.test(L[j])&&(SUBJ.has(L[j+1]||'')||/^(a|an|so|many)$/.test(L[j+1]||'')||/^[A-Z]/.test(raw[j+1]||'')))break}if(j<L.length){INV=j;if(op==='not only')NOTONLY=true;add(raw.slice(i,i+n).join(' '),raw.slice(i,i+n).join(' ')+' בהתחלה ← היפוך: '+L[j]+' קופץ לפני הנושא, כמו בשאלה. זו לא שאלה, אלא משפט חזק ורשמי.'+(op==='not only'?' אחרי but הסדר חוזר להיות רגיל.':op==='little'?' Little did I know = לא היה לי מושג.':''));i+=n-1;continue}}}
   if(i===INV){const sn=/^(the|a|an|my|your|our|their|his|her)$/.test(L[i+1])?2:L[i+1]==='so'?3:1;const sp=raw.slice(i+1,i+1+sn).join(' ');add(W+' '+sp,W+' קפץ לפני '+sp+' (היפוך).'+(/^(do|does|did)$/.test(w)?' אין קרון במשפט, ולכן מביאים '+w+', והפועל אחריו בבסיס.':''));if(/^(have|has|had)$/.test(w))perf=true;i+=sn;continue}
   if(w==='could'&&L[i+1]==='be'&&!(isQ&&(i===0||SST.has(i)))&&L[i+2]!=='done'){add('could be',L[i+2]==='better'||/er$/.test(L[i+2]||'')&&L[i+2]!=='over'?'could be + יותר: ״יכול להיות … יותר״. ביקורת עדינה: זה עוד לא שם.':'could be: ״ייתכן ש…״, ״יכול להיות…״. אפשרות, ולא עבר ולא בקשה.');i++;continue}
   if(/^(isn't|wasn't|weren't|aren't)$/.test(w)&&L[i+1]==='very'){add(W+' very','not very + תיאור: הקטנה מנומסת, ״לא ממש…״. דובר אנגלית מבין: זה לא טוב.');i++;continue}
@@ -418,7 +418,7 @@ function bdOf(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,
   if(/^i'd$/.test(w)&&L[i+1]==='say'){add("I'd say","I'd say + משפט: ״הייתי אומר ש…״. דעה זהירה ולא מוחלטת.");i++;continue}
   if(/^[a-z]+'d$/.test(w)&&L[i+1]==='rather'){add(W+' rather',"'d rather + בסיס: ״מעדיף…״ ('d = would). I'd rather not = מעדיף שלא.");i++;continue}
   if(w==='worth'&&/ing$/.test(L[i+1]||'')){add('worth + ing','worth + ing: ״כדאי ל…״ (It might be worth trying).');i++;continue}
-  if(w==='not'&&/^(entirely|exactly|ideal)$/.test(L[i+1]||'')||/^(isn't|wasn't|weren't|aren't)$/.test(w)&&/^(entirely|ideal|exactly)$/.test(L[i+1]||'')){add((w==='not'?'not ':W+' ')+raw[i+1],'הקטנה: ״לא '+(L[i+1]==='ideal'?'אידיאלי':L[i+1]==='exactly'?'בדיוק':'לגמרי')+'״. דובר אנגלית מבין את המסר המלא (״זה בעייתי״), רק בטון רך.');i++;continue}
+  if(w==='not'&&/^(entirely|exactly|ideal)$/.test(L[i+1]||'')||/^(isn't|wasn't|weren't|aren't)$/.test(w)&&/^(entirely|ideal|exactly)$/.test(L[i+1]||'')){add((w==='not'?'not ':W+' ')+raw[i+1],'הקטנה: ״לא '+(L[i+1]==='ideal'?'אידאלי':L[i+1]==='exactly'?'בדיוק':'לגמרי')+'״. דובר אנגלית מבין את המסר המלא (״זה בעייתי״), רק בטון רך.');i++;continue}
   if(w==='less'&&L[i+1]==='than'&&/^(perfect|ideal)$/.test(L[i+2]||'')){add('less than '+raw[i+2],'הקטנה: ״רחוק מלהיות מושלם״, כלומר לא טוב, בעדינות.');i+=2;continue}
   if(w==='room'&&L[i+1]==='for'&&L[i+2]==='improvement'){add('room for improvement','״מקום לשיפור״: ביקורת עדינה. room כאן = מרחב, לא חדר.');i+=L[i+2]==='improvement'?2:1;continue}
   if(w==='in'&&L[i+1]==='mind'&&L[i-1]==='had'){add('had in mind','what we had in mind: ״מה שתכננו, מה שחשבנו עליו״, ביטוי קבוע.');i++;continue}
@@ -596,7 +596,7 @@ function bdOf(s){const raw=words(s),L=raw.map(w=>w.toLowerCase().replace(/’/g,
   if(w==='to'&&(/^\d/.test(L[i+1]||'')||/^(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|fifty|hundred)$/.test(L[i+1]||''))&&L.slice(Math.max(0,i-4),i).some(x=>/^(rose|fell|dropped|grew|increased|decreased|up|down|went|from)$/.test(x))){add('to','to + מספר: לאן הגיע בסוף (fell to 500).');continue}
   if(/^(increase|rise|drop|decrease|fall|growth)$/.test(w)&&L[i+1]==='in'&&i>0&&/^(a|an|the|sharp|slight|steady|big|small|huge)$/.test(L[i-1])){add(W+' in','שם + in: עלייה ב… / ירידה ב… (לא of).');i++;continue}
   if(w==='slightly'&&(/ly$/.test(L[i+1]||'')||isV3(L[i+1]||''))){add(W,'slightly: ״קצת״. מרכך את המילה שאחריו (slightly differently = קצת אחרת).');continue}
-  if(/^(sharply|slightly|steadily|gradually|dramatically|significantly|partly)$/.test(w)){add(W,'תואר פועל: איך או כמה, ובא אחרי הפועל. לפני שם בא תואר (a sharp rise).');continue}
+  if(/^(sharply|slightly|steadily|gradually|dramatically|significantly|partly)$/.test(w)){add(W,'תואר פועל: איך או כמה, ובא אחרי הפועל. לפני שם בא תיאור (a sharp rise).');continue}
   /* World 3: just, still, conditions, asking others, let / make / help, relative clauses, connectors */
   if(w==='just'){const nx=L[i+1]||'';add(W,PERF&&!isQ?'just: הרגע. נכנס בין have לבין הצורה השלישית.':PERF?'just: הרגע.':(PS[nx]&&!BASEV.includes(nx))?'just + עבר פשוט: הרגע (נפוץ בדיבור אמריקאי).':'just: רק, פשוט.');continue}
   if(w==='still'){add(W,/^(haven't|hasn't)$/.test(L[i+1]||'')?'still haven\'t: עדיין לא, ומתחיל להיות מאוחר. still בא לפני haven\'t.':'still: עדיין, משהו שנמשך. בא לפני הפועל הרגיל, ואחרי be.');continue}

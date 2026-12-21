@@ -147,7 +147,7 @@ So does my brother.|גם אח שלי.|אחרי So אפשר לשים כל אדם,
         "ו״גם אני לא״ כולל ״לא״, ולכן יוצא Me too not או Neither I don't. Neither היא כבר ״גם לא״. שלילה אחת מספיקה."]},
       {h:"מה דובר אנגלית שומע", p:[
         "“I don't like this.” “Me too.” השומע יבין, ובכל זאת יעצור לרגע, כי Me too מסכימה עם משפט חיובי. אחרי שלילה אומרים Me neither.",
-        "So I do הוא סדר אחר עם משמעות אחרת: ״אכן כך״, כשמישהו מעיר את תשומת ליבך למשהו. להסכמה אומרים So do I."]}
+        "So I do הוא סדר אחר עם משמעות אחרת: ״אכן כך״, כשמישהו מעיר את תשומת לבך למשהו. להסכמה אומרים So do I."]}
     ],
     bridges: FQ_ROWS("h e n", `
 גם אני (אחרי I like it)|So do I.|like הוא פועל רגיל, ולכן do חוזרת.
@@ -160,7 +160,7 @@ So does my brother.|גם אח שלי.|אחרי So אפשר לשים כל אדם,
 =So do I.|גם אני.|Me too.|גם אני.|שתיהן נכונות אחרי I love it. Me too קלה ויומיומית. So do I נשמעת מלאה ומדויקת יותר.
 I'm tired. – So am I.|אני עייף. – גם אני.|I need sleep. – So do I.|אני צריך לישון. – גם אני.|העברית זהה. באנגלית מקשיבים למשפט: am מחזירה am, ופועל רגיל כמו need מחזיר do.
 I like it. – So do I.|אני אוהב את זה. – גם אני.|I don't like it. – Neither do I.|אני לא אוהב את זה. – גם אני לא.|So מסכימה עם ״כן״ ו־Neither עם ״לא״. בשתיהן המילה הקטנה חיובית.
-=Neither do I.|גם אני לא.|I don't either.|גם אני לא.|אותה הסכמה. עם either המשפט נשאר בסדר רגיל ועם don't. עם Neither ה״לא״ עוברת להתחלה.`),
+=Neither do I.|גם אני לא.|I don't either.|גם אני לא.|אותה הסכמה. עם either המשפט נשאר בסדר רגיל ועם don't. עם Neither ה״לא״ עובר להתחלה.`),
     examples: FQ_EX(`
 She loves pizza, and {so do I}.|היא אוהבת פיצה, וגם אני.|food
 I'm tired, and {so is he}.|אני עייף, וגם הוא.|feel
@@ -176,7 +176,7 @@ You're right, and {so is he}.|אתה צודק, וגם הוא.|friends|שני א�
 I can't swim, and {neither can they}.|אני לא יודע לשחות, וגם הם לא.|fun
 The first test was easy, and {so was the second one}.|המבחן הראשון היה קל, וגם השני.|learn
 He'll help, and {so will I}.|הוא יעזור, וגם אני.|friends
-My phone is old, and {so is mine}.|הטלפון שלי ישן, וגם שלי.|tech
+His phone is old, and {so is mine}.|הטלפון שלו ישן, וגם שלי.|tech
 She hasn't eaten, and {neither have we}.|היא לא אכלה, וגם אנחנו לא.|food
 I need a break, and {so do you}.|אני צריך הפסקה, וגם אתה.|work
 The kids were happy, and {so was I}.|הילדים היו שמחים, וגם אני.|feel

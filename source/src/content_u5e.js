@@ -35,7 +35,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "שאלה קשה בסוף מצגת היא לא התקפה. היא הזדמנות להראות שאתה מכיר את הנושא, ושאתה כן. רוב הקהל זוכר את התשובות לשאלות יותר מאשר את המצגת עצמה.",
+        "שאלה קשה בסוף מצגת היא לא התקפה. היא הזדמנות להראות שאתה מכיר את הנושא, ושאתה ישר. רוב הקהל זוכר את התשובות לשאלות יותר מאשר את המצגת עצמה.",
         "יש ארבעה שלבים: להרוויח רגע, לוודא שהבנת, לענות (או להודות שאתה לא יודע), ולסגור."
       ]},
       {h:"שלב 1: להרוויח רגע", p:[
@@ -77,7 +77,7 @@ window.UNITS.push({
     pairs: [
       {a:["I will return to you.","(נשמע כמו חזרה פיזית)"], b:["I'll get back to you.","אחזור אליך (עם תשובה)."], w:"get back to you הוא הביטוי הקבוע לחזרה עם תשובה. return מדבר על מקום."},
       {a:["You're asking how much does it cost?","(סדר של שאלה, שגוי)"], b:["You're asking how much it costs?","אתה שואל כמה זה עולה?"], w:"אחרי you're asking השאלה נמצאת בתוך משפט, ולכן הסדר רגיל: how much it costs, קודם מי ואחריו הפועל. does נעלם, וה־s חוזרת לפועל. אותו דבר קורה אחרי I don't know ואחרי Can you tell me."},
-      {a:["I think it's about two million.","אני חושב שזה בערך שני מיליון. (ניחוש)"], b:["I don't have the exact figures with me, but I'll get back to you.","אין לי את המספרים המדויקים, אבל אחזור אליך."], w:"הראשון הוא ניחוש, ואם הוא יתגלה כלא נכון, יפקפקו גם בשאר המספרים שלך. השני כן ומקצועי: אין לי כאן את המספר המדויק, ואני אחזור אליך. get back to you היא הבטחה, ולכן חשוב לקיים אותה."},
+      {a:["I think it's about two million.","אני חושב שזה בערך שני מיליון. (ניחוש)"], b:["I don't have the exact figures with me, but I'll get back to you.","אין לי את המספרים המדויקים, אבל אחזור אליך."], w:"הראשון הוא ניחוש, ואם הוא יתגלה כלא נכון, יפקפקו גם בשאר המספרים שלך. השני ישר ומקצועי: אין לי כאן את המספר המדויק, ואני אחזור אליך. get back to you היא הבטחה, ולכן חשוב לקיים אותה."},
       {a:["You didn't understand.","לא הבנת."], b:["Let me put it another way.","תן לי לנסח את זה אחרת."], w:"הראשון מאשים את השואל, והקהל כולו מרגיש את זה. השני לוקח אחריות על ההסבר: ״תן לי לומר את זה אחרת״. גם אם השואל באמת לא הקשיב, אתה נשאר רגוע ומקבל הזדמנות נוספת להעביר את המסר."}
     ],
     examples: [
@@ -102,7 +102,7 @@ window.UNITS.push({
       {e:"I'm not sure I understood. Could you give me an example?", h:"אני לא בטוח שהבנתי. תוכל לתת לי דוגמה?", c:"learn"},
       {e:"Honestly, I don't know, but I'll ask the chef.", h:"האמת שאני לא יודע, אבל אשאל את השף.", c:"food"},
       {e:"That's a fair question, and I'll be honest with you.", h:"זו שאלה הוגנת, ואהיה כן איתך.", c:"work"},
-      {e:"If I've understood you, you'd like a discount.", h:"אם הבנתי אותך, היית רוצה הנחה.", c:"fun"},
+      {e:"If I've understood you, you'd like a discount.", h:"אם הבנתי אותך, אתה רוצה הנחה.", c:"fun"},
       {e:"Let me answer the first part first.", h:"תן לי לענות קודם על החלק הראשון.", c:"work"},
       {e:"Are you asking about this year or next year?", h:"אתה שואל על השנה או על השנה הבאה?", c:"work"},
       {e:"That's something we're still working on.", h:"זה משהו שאנחנו עדיין עובדים עליו.", c:"tech"},
@@ -162,13 +162,13 @@ window.UNITS.push({
         "״מה שאני יכול להגיד לך״ יוצא What I can say you. אחרי say לא בא מיד האדם, ואחרי tell כן: What I can tell you."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
-        "דובר שמגשר טוב נשמע כמו מנכ״ל בראיון: רגוע, כן ושולט במסר.",
+        "דובר שמגשר טוב נשמע כמו מנכ״ל בראיון: רגוע, ישר ושולט במסר.",
         "דובר שמתווכח נשמע מותקף. דובר שמתחמק לגמרי נשמע כאילו יש לו מה להסתיר. הגשר הוא הדרך האמצעית."
       ]}
     ],
     bridges: [
       {h:"זה חשש הוגן", e:"That's a fair concern.", n:"fair כאן הוא ״הוגן, מוצדק״. אתה מכיר בחשש, ועדיין לא אומר שהוא נכון."},
-      {h:"מה שאני יכול לומר זה שזה עובד", e:"What I can tell you is that it works.", n:"tell חייב אדם אחריו: tell you. say היה צריך to: say to you."},
+      {h:"מה שאני יכול לומר זה שזה עובד", e:"What I can tell you is that it works.", n:"כאן tell בא עם האדם מיד אחריו: tell you. say היה צריך to: say to you."},
       {h:"תן לי לשים את זה בהקשר", e:"Let me put that in context.", n:"context הוא ״הקשר״. אחרי המשפט הזה מביאים השוואה או רקע, ולא מתווכחים על המספר."},
       {h:"השאלה האמיתית היא כמה זמן זה חוסך", e:"The real question is how much time it saves.", n:"אחרי how much time הסדר רגיל: it saves, בלי does. כך מחליפים את השאלה בשאלה טובה יותר."},
       {h:"בוא נסתכל על התמונה הרחבה", e:"Let's look at the bigger picture.", n:"the bigger picture הוא ״התמונה הרחבה״. מתאים כשנתקעים על פרט קטן."},
@@ -187,7 +187,7 @@ window.UNITS.push({
       {e:"The real question is how much time it saves.", h:"השאלה האמיתית היא כמה זמן זה חוסך.", c:"work"},
       {e:"Let's look at the bigger picture.", h:"בוא נסתכל על התמונה הרחבה.", c:"work"},
       {e:"I'd put it slightly differently.", h:"הייתי מנסח את זה קצת אחרת.", c:"work"},
-      {e:"I understand why you'd ask that.", h:"אני מבין למה היית שואל את זה.", c:"feel"},
+      {e:"I understand why you'd ask that.", h:"אני מבין למה אתה שואל את זה.", c:"feel"},
       {e:"What matters more is the result.", h:"מה שחשוב יותר זו התוצאה.", c:"work"},
       {e:"That brings me back to my main point.", h:"זה מחזיר אותי לנקודה העיקרית שלי.", c:"learn"},
       {e:"Before I answer that, let me show you one number.", h:"לפני שאענה על זה, תן לי להראות לך מספר אחד.", c:"work"},
@@ -211,7 +211,7 @@ window.UNITS.push({
       {e:"I'd focus less on the price and more on the value.", h:"הייתי מתמקד פחות במחיר ויותר בערך.", c:"fun"},
       {e:"In context, ten percent is a big jump.", h:"בהקשר הזה, עשרה אחוזים זו קפיצה גדולה.", c:"work"},
       {e:"That's a common worry, and it's a fair one.", h:"זה חשש נפוץ, והוא הוגן.", c:"learn"},
-      {e:"Let's not lose sight of the goal.", h:"בוא לא נאבד את המטרה.", c:"work"},
+      {e:"Let's not lose sight of the goal.", h:"בוא לא נשכח מה המטרה.", c:"work"},
       {e:"Mistakes happen. What matters is what you learn.", h:"טעויות קורות. מה שחשוב זה מה שלומדים.", c:"learn"}
     ]
   }
@@ -220,7 +220,7 @@ window.UNITS.push({
     {t:"qa", h:"אחזור אליך לגבי זה.", w:"I will return to you about it.", o:["I'll get back to you on that.","I will return to you about it.","I'll come back you on that."],
      y:"״לחזור אל מישהו עם תשובה״ באנגלית הוא get back to you. return to you נשמע כמו חזרה פיזית למקום שבו אתה נמצא. come back you חסר to, ובכל מקרה come back מדבר על חזרה למקום. on that = לגבי זה."},
     {t:"qa", h:"אם הבנתי נכון, אתה שואל כמה זה עולה.", w:"If I understand correct, you ask how much does it cost.", o:["If I understand correctly, you're asking how much it costs.","If I understand correct, you ask how much does it cost.","If I understood correct, you are ask how much it costs."],
-     y:"correctly עם ly, כי הוא מתאר איך הבנתי. you're asking בהווה מתמשך, כי השאלה קורית עכשיו. ואחרי asking השאלה עקיפה, ולכן סדר רגיל: how much it costs, בלי does. are ask מחבר be עם פועל בבסיס, וזה שגוי."},
+     y:"correctly עם ly, כי הוא מתאר איך הבנתי. you're asking בהווה מתמשך, כי השאלה נשאלת עכשיו. ואחרי asking השאלה עקיפה, ולכן סדר רגיל: how much it costs, בלי does. are ask מחבר be עם פועל בבסיס, וזה שגוי."},
     {t:"qa", h:"אין לי את המספרים המדויקים כאן.", w:"There isn't to me the exact figures.", o:["I don't have the exact figures with me.","There isn't to me the exact figures.","I don't have with me the exact figures now here."],
      y:"״איתי״ הוא with me, והוא בא אחרי הדבר עצמו: the exact figures with me. There isn't to me הוא תרגום של ״אין לי״, ולא קיים: אומרים I don't have. באפשרות השלישית with me נכנס באמצע, וגם now here מיותר. figures מקצועי יותר מ־numbers."},
     {t:"qa", h:"תן לי לנסח את זה אחרת (במקום לומר לשואל ״לא הבנת״).", w:"You didn't understand.", o:["Let me put it another way.","You didn't understand.","You understand wrong."],
@@ -261,7 +261,7 @@ window.UNITS.push({
   meaning: [
     {t:"qa", e:"I'll get back to you on that.", o:["אחזור אליך עם תשובה","אחזור למקום שלך","אני אחזיר לך את זה"], y:"get back to you = לחזור אליך עם תשובה, בטלפון או במייל. זה לא חזרה פיזית ולא החזרה של חפץ (זה give back). ״אחזור למקום שלך״ הוא I'll come back to your place."},
     {t:"qa", e:"Let me make sure I understand.", o:["רגע, אני רוצה לוודא שהבנתי","תן לי לגרום לך להבין","אני בטוח שהבנתי"], y:"Let me make sure I understand = אני רוצה לוודא שהבנתי נכון. זו בקשה להבהרה, לא הבטחה שהבנת. ״תן לי לגרום לך להבין״ היה Let me make you understand, ונשמע מאיים. ״אני בטוח שהבנתי״ הוא I'm sure I understand."},
-    {t:"qa", e:"That's outside my area.", o:["זה לא התחום שלי","זה מחוץ לאזור שלי","זה רחוק ממני"], y:"area כאן = תחום מקצועי, לא אזור גיאוגרפי. זו דרך כנה להודות שאתה לא המומחה, בלי להתבייש, ולהפנות למי שכן יודע. ״זה רחוק ממני״ הוא It's far from me."},
+    {t:"qa", e:"That's outside my area.", o:["זה לא התחום שלי","זה מחוץ לאזור שלי","זה רחוק ממני"], y:"area כאן = תחום מקצועי, לא אזור גאוגרפי. זו דרך כנה להודות שאתה לא המומחה, בלי להתבייש, ולהפנות למי שכן יודע. ״זה רחוק ממני״ הוא It's far from me."},
     {t:"qa", e:"I'd rather not guess.", o:["אני מעדיף לא לנחש","הייתי צריך לא לנחש","אני לא יכול לנחש"], y:"I'd rather not = אני מעדיף שלא. זו בחירה מקצועית: לא להמציא מספרים, ולבדוק במקום. 'd כאן הוא would. ״הייתי צריך לא לנחש״ הוא I shouldn't have guessed, ו״אני לא יכול לנחש״ הוא I can't guess."},
     {t:"brg", e:"Let's look at the bigger picture.", o:["בוא נסתכל על התמונה הרחבה","בוא נסתכל על התמונה הגדולה בקיר","בוא נגדיל את התמונה"], y:"the bigger picture = התמונה הרחבה, ההקשר הכללי. זו לא תמונה אמיתית, אלא נקודת מבט: מעבר מפרט קטן למה שבאמת חשוב. ״בוא נגדיל את התמונה״ הוא Let's make the picture bigger."},
     {t:"brg", e:"I'd put it slightly differently.", o:["הייתי מנסח את זה קצת אחרת (אני לא מסכים)","הייתי שם את זה במקום אחר","אני מסכים לגמרי"], y:"I'd put it differently = הייתי מנסח את זה אחרת: מחלוקת עדינה. put כאן פירושו לנסח, לא לשים. ״אני מסכים לגמרי״ הוא I completely agree."},
@@ -271,7 +271,7 @@ window.UNITS.push({
   scene: {
     who: "Mr. Stone · a tough participant",
     intro: "אתה מעביר סדנה לשלושים מנהלים על הכלי שבנית. מר סטון, מנהל ותיק וספקן, יושב בשורה הראשונה. ענה כמו שאתה יכול עכשיו. אין ציון. בסוף היחידה תעשה את זה שוב.",
-    after: "שים לב לתשובות לדוגמה: If I understand correctly, you're asking… מוודא שהבנת, I'll get back to you כן ומקצועי, ו־That's a fair concern. What I can tell you is… מכיר בשאלה ומחזיר את השיחה למסר שלך.",
+    after: "שים לב לתשובות לדוגמה: If I understand correctly, you're asking… מוודא שהבנת, I'll get back to you ישר ומקצועי, ו־That's a fair concern. What I can tell you is… מכיר בשאלה ומחזיר את השיחה למסר שלך.",
     q: [
       {e:"Is this thing even safe? Where does our data go?", h:"ודא שהבנת: אם הבנתי נכון, אתה שואל אם המידע בטוח.", m:"If I understand correctly, you're asking whether the data is safe."},
       {e:"Exactly. So is it?", h:"ענה בקצרה, ואמור שהמידע נשאר בשרתים שלכם.", m:"Yes. The data stays on your own servers."},

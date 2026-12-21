@@ -24,7 +24,7 @@ window.UNITS.push({
     hint: ["פתיחה: Hi Dana, (רגיל בעבודה) / Dear Ms. Cohen, (רשמי) / Hello team,","משפט מטרה, מוקדם: I'm writing to… / Just a quick note to…","קובץ מצורף: Please find attached… / I've attached…","סגירה: Please let me know if… / I look forward to hearing from you. / Best regards,"],
     dis: ["for","at","by","from"],
     chunks: [
-      {e:"I'm writing to …", h:"אני כותב כדי …"},
+      {e:"I'm writing to …", h:"אני כותב כדי ל…"},
       {e:"I hope you're well.", h:"מקווה שאתה בטוב."},
       {e:"Please find attached …", h:"מצורף …"},
       {e:"Thank you for your email.", h:"תודה על המייל."},
@@ -100,7 +100,7 @@ window.UNITS.push({
       {e:"I'm writing regarding my order from last week.", h:"אני כותב בנוגע להזמנה שלי מהשבוע שעבר.", c:"tech"},
       {e:"Could you please send me the updated version?", h:"תוכל בבקשה לשלוח לי את הגרסה המעודכנת?", c:"work"},
       {e:"Just a quick note to say thank you.", h:"רק כמה מילים כדי להגיד תודה.", c:"friends"},
-      {e:"I'm writing to let you know that I'll be away next week.", h:"אני כותב כדי לעדכן שלא אהיה בשבוע הבא.", c:"work"},
+      {e:"I'm writing to let you know that I'll be away next week.", h:"אני כותב כדי לעדכן שלא אהיה כאן בשבוע הבא.", c:"work"},
       {e:"Thanks in advance for your help.", h:"תודה מראש על העזרה.", c:"work"},
       {e:"I'm writing to ask about the apartment on Herzl Street.", h:"אני כותב כדי לשאול על הדירה ברחוב הרצל.", c:"home"},
       {e:"Please see the details below.", h:"הפרטים מופיעים למטה.", c:"work"},
@@ -130,7 +130,7 @@ window.UNITS.push({
     hint: ["להזכיר בלי לחץ: I'm just following up on… / Just checking in about… / Any update on…?","להתנצל: Sorry for the late reply / Apologies for the delay. אחרי sorry for: שם או ing","להפנות למה שנכתב: As mentioned in my last email… / As we discussed…","לבקש עם תאריך: Could you send it by Friday? / I'd appreciate it if you could…"],
     dis: ["remind","until","to","told"],
     chunks: [
-      {e:"I'm just following up on …", h:"רק מתעדכן לגבי …"},
+      {e:"I'm just following up on …", h:"רק בודק מה לגבי …"},
       {e:"Sorry for the late reply.", h:"סליחה על התשובה המאוחרת."},
       {e:"Apologies for the delay.", h:"מתנצל על העיכוב."},
       {e:"As mentioned in my last email, …", h:"כפי שכתבתי במייל הקודם, …"},
@@ -148,7 +148,7 @@ window.UNITS.push({
         "המילה just (״רק״) היא שמרככת. היא אומרת: אני לא לוחץ, רק מזכיר."
       ]},
       {h:"התנצלות", p:[
-        "שלוש רמות של התנצלות: Sorry for the late reply (רגיל, ״סליחה שאני עונה באיחור״). Apologies for the delay (מקצועי, ״מתנצל על העיכוב״). I apologize for any inconvenience (רשמי, ״מתנצלים על אי הנוחות״).",
+        "שלוש רמות של התנצלות: Sorry for the late reply (רגיל, ״סליחה שאני עונה באיחור״). Apologies for the delay (מקצועי, ״מתנצל על העיכוב״). I apologize for any inconvenience (רשמי, ״מתנצלים על אי־הנוחות״).",
         "אחרי sorry for בא שם של דבר (the delay), או פועל עם ing: Sorry for missing your call (סליחה שפספסתי את השיחה שלך). אפשר גם בלי for, עם משפט רגיל: Sorry I missed your call."
       ]},
       {h:"להפנות למה שכבר נכתב", p:[
@@ -173,7 +173,7 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"רק מתעדכן לגבי המייל הקודם שלי", e:"I'm just following up on my last email.", n:"follow up on הוא ״לחזור לנושא״. just מראה שאתה לא לוחץ."},
+      {h:"רק בודק מה לגבי המייל הקודם שלי", e:"I'm just following up on my last email.", n:"follow up on הוא ״לחזור לנושא״. just מראה שאתה לא לוחץ."},
       {h:"סליחה על התשובה המאוחרת", e:"Sorry for the late reply.", n:"late הוא תיאור, ולכן חייב אחריו דבר: reply. לא Sorry for the late."},
       {h:"כפי שכתבתי במייל הקודם", e:"As mentioned in my last email.", n:"מזכיר בנימוס שכבר כתבת, בלי לומר ״כבר אמרתי לך״."},
       {h:"אודה לך אם תשלח את זה עד שישי", e:"I'd appreciate it if you could send it by Friday.", n:"by הוא ״עד, ולא מאוחר יותר״. ה־it אחרי appreciate נראה מיותר, אבל הוא חובה."},
@@ -187,7 +187,7 @@ window.UNITS.push({
       {a:["Send it ASAP.","שלח בהקדם האפשרי. (לחוץ)"], b:["Could you send it by Friday?","תוכל לשלוח את זה עד שישי? (ברור ומנומס)"], w:"ASAP לוחץ, וגם לא אומר מתי. תאריך עם could ברור יותר, ודווקא הוא מקבל תשובה מהר."}
     ],
     examples: [
-      {e:"I'm just following up on my last email.", h:"רק מתעדכן לגבי המייל הקודם שלי.", c:"work"},
+      {e:"I'm just following up on my last email.", h:"רק בודק מה לגבי המייל הקודם שלי.", c:"work"},
       {e:"Sorry for the late reply.", h:"סליחה על התשובה המאוחרת.", c:"work"},
       {e:"As mentioned in my last email, the price has changed.", h:"כפי שכתבתי במייל הקודם, המחיר השתנה.", c:"work"},
       {e:"I'd appreciate it if you could send it by Friday.", h:"אודה לך אם תשלח את זה עד יום שישי.", c:"work"},
@@ -197,14 +197,14 @@ window.UNITS.push({
       {e:"Just checking in about the contract.", h:"רק בודק מה קורה עם החוזה.", c:"work"},
       {e:"As we discussed on the phone, I've attached the offer.", h:"כפי שדיברנו בטלפון, צירפתי את ההצעה.", c:"work"},
       {e:"Sorry for missing your call.", h:"סליחה שפספסתי את השיחה שלך.", c:"friends"},
-      {e:"I apologize for any inconvenience.", h:"אני מתנצל על אי הנוחות.", c:"tech"},
+      {e:"I apologize for any inconvenience.", h:"אני מתנצל על אי־הנוחות.", c:"tech"},
       {e:"Would it be possible to move our call to Monday?", h:"יהיה אפשר להעביר את השיחה שלנו ליום שני?", c:"work"},
       {e:"Could you please confirm by the end of the day?", h:"תוכל בבקשה לאשר עד סוף היום?", c:"work"},
       {e:"I wanted to check if you received my message.", h:"רציתי לבדוק אם קיבלת את ההודעה שלי.", c:"tech"},
       {e:"Sorry for the confusion.", h:"סליחה על הבלבול.", c:"work"},
       {e:"It would be great to have your feedback by Thursday.", h:"יהיה נהדר לקבל את המשוב שלך עד יום חמישי.", c:"work"},
       {e:"Thanks for your patience while we fix the problem.", h:"תודה על הסבלנות בזמן שאנחנו מתקנים את הבעיה.", c:"tech"},
-      {e:"Just following up on our conversation about the apartment.", h:"רק מתעדכן בהמשך לשיחה שלנו על הדירה.", c:"home"},
+      {e:"Just following up on our conversation about the apartment.", h:"רק חוזר אליך בהמשך לשיחה שלנו על הדירה.", c:"home"},
       {e:"I'm sorry for the short notice.", h:"מצטער על ההתראה הקצרה.", c:"work"},
       {e:"Could you please resend the file? It didn't open.", h:"תוכל בבקשה לשלוח שוב את הקובץ? הוא לא נפתח.", c:"tech"},
       {e:"As you know, the deadline is next week.", h:"כפי שאתה יודע, הדדליין בשבוע הבא.", c:"learn"},
@@ -260,7 +260,7 @@ window.UNITS.push({
     {t:"emf", s:"Sorry for the late ___.", o:["reply","late","answering"], y:"התשובה: reply. אחרי התיאור late צריך דבר: reply (תשובה). late late חוזר על אותה מילה. answering הוא פועל עם ing, ולא בא אחרי the late. אפשר גם Sorry for answering late."},
     {t:"emf", s:"Sorry for ___ your call.", o:["missing","miss","missed"], y:"התשובה: missing. אחרי for הפועל מקבל ing: Sorry for missing your call. miss ו־missed לא באים אחרי for. אפשר גם משפט שלם: Sorry I missed your call."},
     {t:"emf", s:"I'd appreciate ___ if you could send it.", o:["it","that","this"], y:"התשובה: it. זה ביטוי שצריך לקבל כמו שהוא: I'd appreciate it if. ה־it עומד במקום מה שיבוא אחרי if. that ו־this מצביעים על משהו מסוים שכבר הוזכר, ולכן לא מתאימים."},
-    {t:"emf", s:"Could you send it ___ Friday?", o:["by","until","in"], y:"התשובה: by. by Friday: לכל המאוחר ביום שישי. until Friday מתאר משהו שנמשך לאורך כל הזמן (I'm here until Friday), ושליחה קורית ברגע אחד. in לא בא לפני ימים."},
+    {t:"emf", s:"Could you send it ___ Friday?", o:["by","until","in"], y:"התשובה: by. by Friday: לכל המאוחר ביום שישי. until Friday מתאר משהו שנמשך לאורך כל הזמן (I'm here until Friday), ושליחה קורה ברגע אחד. in לא בא לפני ימים."},
     {t:"emf", s:"As ___ in my last email, the price has changed.", o:["mentioned","I mentioned you","mentioning"], y:"התשובה: mentioned. As mentioned = ״כפי שצוין״, נוסח קבוע בלי I. אחרי As צריך כאן את הצורה השלישית, ולכן לא mentioning. I mentioned you פירושו ״הזכרתי אותך״, ולא ״הזכרתי לך״."},
     {t:"emf", s:"Just a ___ that the meeting is tomorrow.", o:["reminder","remind","remember"], y:"התשובה: reminder. אחרי a צריך שם של דבר: a reminder = תזכורת. remind הוא פועל, ״להזכיר למישהו״. remember הוא ״לזכור״ בעצמך. בעברית כולן מאותו שורש, ולכן קל להתבלבל."}
   ],
@@ -269,7 +269,7 @@ window.UNITS.push({
     {t:"eml", e:"I look forward to hearing from you.", o:["מחכה לתשובתך","אני מסתכל קדימה","שמעתי ממך"], y:"look forward to הוא ״לצפות ל…, לחכות בשמחה״, ו־hear from you הוא ״לקבל ממך תשובה״. לכן זה לא ״מסתכל קדימה״ במובן הפשוט. ״שמעתי ממך״ הוא I heard from you."},
     {t:"eml", e:"I'm writing regarding my order.", o:["אני כותב בנוגע להזמנה שלי","אני כותב את ההזמנה שלי","אני מזמין שוב"], y:"regarding הוא ״בנוגע ל…״, מילה רשמית במקום about. ״אני כותב את ההזמנה״ הוא I'm writing my order, בלי regarding. ״אני מזמין שוב״ הוא I'm ordering again."},
     {t:"eml", e:"Please don't hesitate to contact me.", o:["אל תהסס לפנות אליי","אל תפנה אליי","תפנה אליי מהר"], y:"hesitate הוא ״להסס״, ויש כאן שתי מילים שליליות: don't ו־hesitate. ביחד הן חיוביות: פנה בחופשיות. ״אל תפנה אליי״ הוא Please don't contact me. ״מהר״ לא נאמר כאן בכלל."},
-    {t:"emf", e:"I'm just following up on my last email.", o:["אני רק מתעדכן לגבי המייל הקודם שלי","אני שולח את המייל שוב","אני עוקב אחריך"], y:"follow up on הוא לבדוק מה קורה עם משהו ששלחת, ו־just מוריד את הלחץ. ״אני שולח שוב״ הוא I'm resending. ״אני עוקב אחריך״ הוא I'm following you, בלי up ובלי on."},
+    {t:"emf", e:"I'm just following up on my last email.", o:["אני רק בודק מה לגבי המייל הקודם שלי","אני שולח את המייל שוב","אני עוקב אחריך"], y:"follow up on הוא לבדוק מה קורה עם משהו ששלחת, ו־just מוריד את הלחץ. ״אני שולח שוב״ הוא I'm resending. ״אני עוקב אחריך״ הוא I'm following you, בלי up ובלי on."},
     {t:"emf", e:"Apologies for the delay.", o:["מתנצל על העיכוב","העיכוב לא בגללי","תודה על הסבלנות"], y:"Apologies for the delay הוא ״מתנצל על העיכוב״, רשמי יותר מ־Sorry. ״העיכוב לא בגללי״ הוא The delay isn't my fault. ״תודה על הסבלנות״ הוא Thanks for your patience, ובא הרבה פעמים מיד אחרי ההתנצלות."},
     {t:"emf", e:"Any update on the contract?", o:["יש עדכון לגבי החוזה?","תעדכן את החוזה","החוזה עודכן"], y:"Any update on הוא קיצור של Is there any update on: ״יש חדש?״. ״תעדכן את החוזה״ הוא Update the contract, פקודה. ״החוזה עודכן״ הוא The contract was updated."},
     {t:"emf", e:"I'd appreciate it if you could reply soon.", o:["אודה לך אם תענה בקרוב","אני מעריך את התשובה שלך","ענית מהר, תודה"], y:"I'd appreciate it if you could…: בקשה מנומסת מאוד, ״אודה לך אם…״. היא לא תודה על משהו שכבר קרה."}

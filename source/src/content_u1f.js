@@ -30,7 +30,7 @@ window.UNITS.push({
       {e:"once a week / twice a day", h:"פעם בשבוע / פעמיים ביום", n:"a פירושו כאן ״בכל״: פעם בכל שבוע, פעמיים בכל יום. לא מוסיפים in."},
       {e:"a lot of …", h:"הרבה …", n:"תמיד עם of לפני הדבר: a lot of people, a lot of time."},
       {e:"a few … / a little …", h:"כמה … / קצת …", n:"a few לדברים שסופרים (a few friends), a little לדברים שלא סופרים (a little water)."},
-      {e:"30 dollars an hour", h:"30 דולר לשעה", n:"an hour פירושו ״לשעה״, בלי for ובלי per."}
+      {e:"30 dollars an hour", h:"30 דולר לשעה", n:"an hour פירושו כאן ״לשעה״, ולא צריך for. אפשר גם per hour, בעיקר בכתב."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
@@ -119,7 +119,7 @@ window.UNITS.push({
       {e:"He works as an engineer for a small startup.", h:"הוא עובד כמהנדס בסטארטאפ קטן.", c:"work", r:1},
       {e:"It's an unusual solution.", h:"זה פתרון לא שגרתי.", c:"work", r:1},
       {e:"She has a talent for languages.", h:"יש לה כישרון לשפות.", c:"learn", r:1},
-      {e:"I need a certificate from the university.", h:"אני צריך אישור מהאוניברסיטה.", c:"learn", r:1, n:"university מתחילה בצליל ״יו״, ולכן לפניה a ולא an: a university."},
+      {e:"I need a certificate from the university.", h:"אני צריך אישור מהאוניברסיטה.", c:"learn", r:1, n:"certificate הוא אישור אחד מתוך רבים, ולכן a. the university היא האוניברסיטה המסוימת שלך, ולכן the."},
       {e:"This is a temporary arrangement.", h:"זה סידור זמני.", c:"work", r:1},
       {e:"We have an hour before the flight.", h:"יש לנו שעה לפני הטיסה.", c:"travel", r:1},
       {e:"He's an honest politician.", h:"הוא פוליטיקאי ישר.", c:"daily", r:1},
@@ -162,7 +162,7 @@ window.UNITS.push({
       ]},
       {h:"שמות ומקומות", p:[
         "רוב השמות באים בלי the: מדינות וערים (Israel, London, Tel Aviv), אנשים (Daniel), חברות (Google) ושפות (English).",
-        "אבל יש יוצאי דופן. מדינות ששמן הוא תיאור או צורת רבים: the US, the UK, the Netherlands. וגם שמות של נהרות ושל ים: the Jordan River, the Dead Sea, the Mediterranean."
+        "אבל יש יוצאי דופן. מדינות ששמן הוא תיאור או צורת רבים: the US, the UK, the Netherlands. וגם שמות של נהרות ושל ימים: the Jordan River, the Dead Sea, the Mediterranean."
       ]},
       {h:"ביטויים קבועים", p:[
         "צירופים קבועים בלי the: at home (בבית), at work (בעבודה), go to school (ללכת לבית הספר), go to bed (ללכת לישון), by bus (באוטובוס), on Monday (ביום שני), next week (בשבוע הבא), last year (בשנה שעברה), at night (בלילה).",
@@ -175,7 +175,7 @@ window.UNITS.push({
         "th כאן הוא הצליל הקולי של this ו־that. תרגול בנושא th בצלילים והגייה."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "ה׳ הידיעה בעברית עובדת אחרת: ״החיים קצרים״, ״הבריאות הכי חשובה״. ולכן ישראלים מוסיפים the כשמדברים באופן כללי (The life is short, I love the music), או משמיטים אותו כשצריך (Close door)."
+        "ה׳ הידיעה בעברית עובדת אחרת: ״החיים קצרים״, ״הבריאות הכי חשובה״. ולכן ישראלים מוסיפים the כשמדברים באופן כללי (The life is short, I love the music), או משמיטים אותה כשהיא צריכה לבוא (Close door)."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "I go to the home: השומע יחשוב על מוסד, למשל בית אבות. ״אני הולך הביתה״ הוא I go home, בלי to ובלי the.",

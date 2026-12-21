@@ -53,7 +53,7 @@ Nice to meet you.|נעים להכיר.|גם אחרי תיאור הפועל בא 
         "to היא גם ״כדי ל״: I called to ask a question (התקשרתי כדי לשאול שאלה). לא צריך לומר for, ו־for to ask לא קיים."]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "ה״ל״ של ״ללכת״ דבוקה לפועל ונשמעת כמו חלק ממנו. לכן קל לתרגם ״ללכת״ ל־go ולשכוח שחסרה מילה: I want go.",
-        "ויש גם ״אני רוצה שאלך״ בסגנון של ״ש״. באנגלית, כשאותו אדם רוצה ועושה, אין that: I want to go, ולא I want that I go."]},
+        "ויש גם המבנה ״אני רוצה ש…״. באנגלית לא באה that אחרי want. כשאותו אדם רוצה ועושה: I want to go. כשמישהו אחר עושה, הוא נכנס לפני to: I want you to go (אני רוצה שתלך), ולא I want that you go."]},
       {h:"מה דובר אנגלית שומע", p:[
         "I want buy a phone: השומע יבין, אבל זו אחת הטעויות שהכי מסגירות דובר זר.",
         "I forgot to called: שני פעלים בעבר נשמעים כפולים. העבר כבר נמצא ב־forgot, ואחרי to הפועל נקי: I forgot to call."]}
@@ -118,7 +118,7 @@ I'm happy {to help}.|אני שמח לעזור.|work
     altn: () => "הפועל השני עם ing. הוא מתנהג כאן כמו שם של דבר: ״הבישול״, ״השחייה״.",
     chunks: FQ_ROWS("e h n", `
 I enjoy cooking.|אני נהנה לבשל.|enjoy תמיד עם ing. enjoy to cook לא קיים.
-I'm good at explaining.|אני טוב בלהסביר.|at היא מילה קטנה, ולכן אחריה ing.
+I'm good at explaining.|אני טוב בהסברים.|at היא מילה קטנה, ולכן אחריה ing.
 Stop talking.|תפסיקו לדבר.|stop ואחריו ing: להפסיק את הפעולה.
 Keep going.|תמשיך.|keep ואחריו ing הוא להמשיך בלי להפסיק.
 before leaving / after eating|לפני שיוצאים / אחרי שאוכלים|במקום משפט שלם עם מי. נוח כשאותו אדם עושה את שתי הפעולות.
@@ -150,9 +150,9 @@ How about going out?|מה דעתך לצאת?|about היא מילה קטנה, ו�
     bridges: FQ_ROWS("h e n", `
 אני נהנה ללמד|I enjoy teaching.|ה״ל״ של ״ללמד״ נעלמת, והפועל מקבל ing.
 סיימנו לאכול|We finished eating.|finish תמיד עם ing. finished to eat לא קיים.
-היא טובה בלצייר|She's good at drawing.|אומרים good at, ואחרי at בא תמיד ing.
+היא טובה בציור|She's good at drawing.|אומרים good at, ואחרי at בא תמיד ing.
 בלי לחשוב|without thinking|״בלי ל״ הוא without, והפועל עם ing.
-תפסיק לצעוק|Stop shouting.|מפסיקים פעולה שכבר קורית, ולכן ing.
+תפסיק לצעוק|Stop shouting.|מפסיקים פעולה שכבר קורה, ולכן ing.
 אכפת לך לחכות?|Do you mind waiting?|mind בא עם ing. תשובה של No פירושה ״לא אכפת לי״, כלומר כן.`),
     pairs: FQ_PAIRS(`
 He stopped smoking.|הוא הפסיק לעשן.|He stopped to smoke.|הוא עצר כדי לעשן.|ing היא הפעולה שנגמרה. to היא המטרה של העצירה. המשפטים כמעט הפוכים.
@@ -179,12 +179,12 @@ How about {ordering} a pizza?|מה דעתך להזמין פיצה?|food
 I'm thinking about {changing} jobs.|אני חושב להחליף עבודה.|work
 She suggested {taking} the train.|היא הציעה לנסוע ברכבת.|travel
 He stopped {smoking} two years ago.|הוא הפסיק לעשן לפני שנתיים.|feel
-I practice {speaking} English every day.|אני מתאמן בלדבר אנגלית כל יום.|learn
+I practice {speaking} English every day.|אני מתאמן בדיבור באנגלית כל יום.|learn
 Instead of {complaining}, let's find a solution.|במקום להתלונן, בוא נמצא פתרון.|work
 The phone started {ringing}.|הטלפון התחיל לצלצל.|tech
 We talked about {moving} to a bigger place.|דיברנו על מעבר למקום גדול יותר.|home
 I don't feel like {cooking} tonight.|לא בא לי לבשל הערב.|home|feel like הוא ״בא לי״, ואחריו תמיד ing.
-+She's responsible for {training} new employees.|היא אחראית להכשיר עובדים חדשים.|work
++She's responsible for {training} new employees.|היא אחראית על הכשרת עובדים חדשים.|work
 +We avoid {sharing} passwords by email.|אנחנו נמנעים מלשתף סיסמאות במייל.|tech
 +The company considered {closing} two branches.|החברה שקלה לסגור שני סניפים.|work
 +He insists on {checking} every detail.|הוא מתעקש לבדוק כל פרט.|work
@@ -204,7 +204,7 @@ I don't feel like {cooking} tonight.|לא בא לי לבשל הערב.|home|feel
 סיימנו לאכול.|We finished eating.|We finished to eat.|We finished eat.|finish מדבר על פעילות שכבר התחילה, ולכן אחריו ing. to מתאימה למה שעוד לפנינו, כמו plan to eat. finished eat הוא שני פעלים בלי חיבור.
 היא יצאה בלי לשאול.|She left without asking.|She left without to ask.|She left without ask.|without היא מילה קטנה, ואחרי מילה קטנה הפועל מקבל ing. without to ask הוא תרגום של ״בלי ל״, והוא לא קיים. אותו כלל חל על before, after ו־for.
 הוא הפסיק לעשן.|He stopped smoking.|He stopped to smoke.|He stopped smoke.|להפסיק פעולה הוא stop ועוד ing. He stopped to smoke הוא אנגלית נכונה, אבל פירושו הפוך כמעט: הוא עצר, כדי לעשן. He stopped smoke חסר את החיבור.
-אני טוב בלהסביר.|I'm good at explaining.|I'm good in explain.|I'm good to explain.|״טוב ב…״ הוא good at, ולא good in. אחרי at, כמו אחרי כל מילה קטנה, הפועל מקבל ing. good to מתאים למשפט אחר: It's good to explain (טוב להסביר).`}),
+אני טוב בהסברים.|I'm good at explaining.|I'm good in explain.|I'm good to explain.|״טוב ב…״ הוא good at, ולא good in. אחרי at, כמו אחרי כל מילה קטנה, הפועל מקבל ing. good to מתאים למשפט אחר: It's good to explain (טוב להסביר).`}),
   choose: FQ_ASK("choose", {vto: `
 I need ___ to the bank today.|to go|go|going|התשובה: to go. אחרי need, כשבאה פעולה, צריך to והפועל כמו במילון. go לבד חסר את החיבור, ו־going בא אחרי פעלים אחרים.
 She promised ___ late.|not to be|to don't be|not be|התשובה: not to be. השלילה עומדת לפני to. don't לא בא אחרי to, ובצירוף not be חסרה המילה to.
@@ -215,7 +215,7 @@ It's easy ___ this app.|to use|use|using to|התשובה: to use. אחרי תי�
 I went to the store ___ milk.|to buy|for buy|buying to|התשובה: to buy. ״כדי לקנות״ הוא to ופועל. for בא לפני שם של דבר, למשל for milk, ולא לפני פועל.`, ving: `
 My dad enjoys ___ old cars.|fixing|to fix|fix|התשובה: fixing. enjoy תמיד עם ing. to fix היה מתאים אחרי want או plan, ו־fix לבד לא מתחבר לפועל שלפניו.
 Are you interested in ___ our team?|joining|to join|join|התשובה: joining. אחרי in, כמו אחרי כל מילה קטנה, הפועל מקבל ing. to join ו־join לא יכולים לבוא אחרי in.
-Please stop ___ noise. The baby is sleeping.|making|to make|make|התשובה: making. מבקשים להפסיק פעולה שכבר קורית, ולכן ing. stop to make היה אומר ״עצרו כדי לעשות רעש״.
+Please stop ___ noise. The baby is sleeping.|making|to make|make|התשובה: making. מבקשים להפסיק פעולה שכבר קורה, ולכן ing. stop to make היה אומר ״עצרו כדי לעשות רעש״.
 She called me before ___ the house.|leaving|to leave|leave|התשובה: leaving. אחרי before בא ing כשלא אומרים מי. אפשר גם משפט שלם: before she left. to leave לא בא אחרי before.
 We finished ___ the kitchen yesterday.|painting|to paint|painted|התשובה: painting. finish בא עם ing. העבר כבר על finished, ולכן painted הוא עבר כפול, ו־to paint לא בא אחרי finish.
 I don't mind ___ early.|getting up|to get up|get up|התשובה: getting up. mind, ״להיות אכפת״, בא עם ing. to get up מתאים אחרי want, ו־get up לבד לא מתחבר לפועל שלפניו.
@@ -223,7 +223,7 @@ Thanks for ___ so quickly.|answering|to answer|answer|התשובה: answering. f
   meaning: FQ_ASK("meaning", {vto: `
 I'd love to.|אשמח|אני אוהב את זה|אהבתי אותו|תשובה קצרה להזמנה: Do you want to come? I'd love to. ה־to בסוף מחליפה את כל ההמשך. ״אני אוהב את זה״ הוא I love it.
 He seems to know everyone.|נראה שהוא מכיר את כולם|הוא רוצה להכיר את כולם|הוא ראה את כולם|seem to הוא ״נראה ש…״. ״רוצה להכיר״ הוא wants to know, ו״ראה״ הוא saw, שדומה ל־seem רק באות הראשונה.
-We can't afford to wait.|אין לנו פריווילגיה לחכות|אנחנו לא יכולים לחכות מהתרגשות|לא נעים לנו לחכות|can't afford to: אין לנו מספיק כסף, זמן או מקום לטעות. ״לא יכולים לחכות״ מהתרגשות הוא We can't wait.`, ving: `
+We can't afford to wait.|אין לנו פריבילגיה לחכות|אנחנו לא יכולים לחכות מהתרגשות|לא נעים לנו לחכות|can't afford to: אין לנו מספיק כסף, זמן או מקום לטעות. ״לא יכולים לחכות״ מהתרגשות הוא We can't wait.`, ving: `
 I stopped to call you.|עצרתי כדי להתקשר אליך|הפסקתי להתקשר אליך|עצרתי את השיחה איתך|stop ועוד to הוא עצירה עם מטרה. ״הפסקתי להתקשר״ הוא I stopped calling you, עם ing. רק הצורה של הפועל השני מבדילה.
 I'm looking forward to seeing you.|אני מצפה לראות אותך|אני מסתכל קדימה ורואה אותך|אני מחפש אותך|look forward to הוא ״לצפות בשמחה״. to כאן היא מילה קטנה, ולכן seeing. ״מחפש אותך״ הוא I'm looking for you.
 He keeps losing his keys.|הוא כל הזמן מאבד את המפתחות|הוא שומר על המפתחות שלו|הוא הפסיק לאבד מפתחות|keep ועוד ing: משהו שקורה שוב ושוב. ״שומר על המפתחות״ הוא He keeps his keys safe, ושם keep הוא ״לשמור״.`}),
@@ -234,9 +234,9 @@ He keeps losing his keys.|הוא כל הזמן מאבד את המפתחות|הו
     q: [
       {e:"Hey! What do you want to do this weekend?", h:"ענה שאתה רוצה לצאת מהעיר.", m:"I want to get out of the city."},
       {e:"Great. Do you enjoy hiking?", h:"ענה שכן, אתה נהנה ללכת ברגל, אבל לא בחום.", m:"Yes, I enjoy walking, but not in the heat."},
-      {e:"How about camping by the lake?", h:"אמור שזה נשמע כיף, אבל אתה לא טוב בלבנות אוהל.", m:"That sounds fun, but I'm not good at building a tent."},
+      {e:"How about camping by the lake?", h:"אמור שזה נשמע כיף, אבל אתה לא טוב בהקמת אוהלים.", m:"That sounds fun, but I'm not good at building a tent."},
       {e:"No problem. Do you mind cooking?", h:"ענה שלא אכפת לך, אתה אוהב לבשל.", m:"I don't mind cooking. I love it."},
-      {e:"Perfect. When do you want to leave?", h:"ענה שאתה צריך לסיים לעבוד קודם, ותקווה לצאת בארבע.", m:"I need to finish working first. I hope to leave at four."},
+      {e:"Perfect. When do you want to leave?", h:"ענה שאתה צריך לסיים לעבוד קודם, ושאתה מקווה לצאת בארבע.", m:"I need to finish working first. I hope to leave at four."},
       {e:"Is there anything else?", h:"בקש ממנו לא לשכוח להביא קפה.", m:"Yes. Please don't forget to bring coffee."}
     ]
   }

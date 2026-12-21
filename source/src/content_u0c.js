@@ -31,7 +31,7 @@ window.UNITS.push({
       {e:"I live in …", h:"אני גר ב…", n:"in לפני עיר או מדינה: I live in Haifa. I live in Israel."},
       {e:"I work in …", h:"אני עובד ב…", n:"in לפני עיר. לפני שם של מקום עבודה אומרים בדרך כלל at: I work at a school."},
       {e:"We love …", h:"אנחנו אוהבים …", n:"love חזק יותר מ־like: ממש אוהבים, מתים על זה."},
-      {e:"I speak …", h:"אני מדבר …", n:"שמות של שפות באות גדולה: I speak Hebrew. I speak English."}
+      {e:"I speak …", h:"אני מדבר …", n:"שמות של שפות נכתבים באות גדולה: I speak Hebrew. I speak English."}
     ],
     sections: [
       {h:"מה זה אומר", p:[
@@ -98,7 +98,7 @@ window.UNITS.push({
       {e:"I like my job.", h:"אני אוהב את העבודה שלי.", c:"work"},
       {e:"We have two kids.", h:"יש לנו שני ילדים.", c:"home"},
       {e:"I eat breakfast every morning.", h:"אני אוכל ארוחת בוקר כל בוקר.", c:"food"},
-      {e:"You know my brother.", h:"אתה מכיר את אח שלי.", c:"friends"},
+      {e:"You know my brother.", h:"אתה מכיר את האח שלי.", c:"friends"},
       {e:"I want a ticket, please.", h:"אני רוצה כרטיס, בבקשה.", c:"travel"},
       {e:"We need a taxi.", h:"אנחנו צריכים מונית.", c:"travel"},
       {e:"I love my family.", h:"אני אוהב את המשפחה שלי.", c:"home"},
@@ -112,7 +112,7 @@ window.UNITS.push({
       {e:"I feel good.", h:"אני מרגיש טוב.", c:"feel"},
       {e:"I miss you.", h:"אני מתגעגע אליך.", c:"feel"},
       {e:"We watch movies on Friday.", h:"אנחנו רואים סרטים ביום שישי.", c:"fun"},
-      {e:"I call my mom every day.", h:"אני מתקשר לאמא שלי כל יום.", c:"home"},
+      {e:"I call my mom every day.", h:"אני מתקשר לאימא שלי כל יום.", c:"home"},
       {e:"You have a nice phone.", h:"יש לך טלפון יפה.", c:"tech"},
       {e:"I go to work by bus.", h:"אני נוסע לעבודה באוטובוס.", c:"travel"}
     ]

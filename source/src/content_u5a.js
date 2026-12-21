@@ -25,12 +25,12 @@ window.UNITS.push({
     dis: ["which","this","are","it"],
     chunks: [
       {e:"What I need is …", h:"מה שאני צריך זה …"},
-      {e:"What I mean is …", h:"מה שאני מתכוון זה …"},
+      {e:"What I mean is …", h:"הכוונה שלי היא …"},
       {e:"What really matters is …", h:"מה שבאמת חשוב זה …"},
       {e:"All I want is …", h:"כל מה שאני רוצה זה …"},
       {e:"The thing is, …", h:"העניין הוא ש…"},
       {e:"The problem is that …", h:"הבעיה היא ש…"},
-      {e:"It was … who …", h:"דווקא … הוא ש…"},
+      {e:"It was … who …", h:"דווקא … הוא זה ש…"},
       {e:"The reason why … is that …", h:"הסיבה ש… היא ש…"}
     ],
     sections: [
@@ -90,7 +90,7 @@ window.UNITS.push({
       {e:"I do understand your concern.", h:"אני כן מבין את החשש שלך.", c:"work"},
       {e:"All I want is a chance.", h:"כל מה שאני רוצה זה הזדמנות.", c:"feel"},
       {e:"It's not the price that worries me, it's the quality.", h:"לא המחיר מדאיג אותי, אלא האיכות.", c:"fun"},
-      {e:"What I mean is that we should wait.", h:"מה שאני מתכוון זה שכדאי לחכות.", c:"work"},
+      {e:"What I mean is that we should wait.", h:"הכוונה שלי היא שכדאי לחכות.", c:"work"},
       {e:"What really matters is the user experience.", h:"מה שבאמת חשוב זה חוויית המשתמש.", c:"tech"},
       {e:"The problem is that nobody told us.", h:"הבעיה היא שאף אחד לא אמר לנו.", c:"work"},
       {e:"What I love about this city is the food.", h:"מה שאני אוהב בעיר הזאת זה האוכל.", c:"travel"},
@@ -108,7 +108,7 @@ window.UNITS.push({
       {e:"What the kids enjoyed most was the beach.", h:"מה שהילדים הכי נהנו ממנו זה החוף.", c:"home"},
       {e:"I did send the email. Check your spam.", h:"שלחתי את המייל, באמת. תבדוק בספאם.", c:"work"},
       {e:"What I don't understand is why it's so expensive.", h:"מה שאני לא מבין זה למה זה כל כך יקר.", c:"fun"},
-      {e:"It wasn't me who broke it.", h:"זה לא אני ששברתי את זה.", c:"home"},
+      {e:"It wasn't me who broke it.", h:"לא אני שברתי את זה.", c:"home"},
       {e:"What helped me most was speaking every day.", h:"מה שהכי עזר לי זה לדבר כל יום.", c:"learn"},
       {e:"The thing is, I've never done this before.", h:"העניין הוא שמעולם לא עשיתי את זה.", c:"feel"},
       {e:"What makes this app different is the AI coach.", h:"מה שמייחד את האפליקציה הזאת זה מאמן ה־AI.", c:"tech"},
@@ -116,7 +116,7 @@ window.UNITS.push({
       {e:"We do want to work with you.", h:"אנחנו באמת רוצים לעבוד איתכם.", c:"work"},
       {e:"What I'd suggest is a short pilot.", h:"מה שהייתי מציע זה פיילוט קצר.", c:"work"},
       {e:"All I said was that it looked expensive.", h:"כל מה שאמרתי זה שזה נראה יקר.", c:"friends"},
-      {e:"What I miss most is my mom's soup.", h:"מה שאני הכי מתגעגע אליו זה המרק של אמא.", c:"food"}
+      {e:"What I miss most is my mom's soup.", h:"מה שאני הכי מתגעגע אליו זה המרק של אימא.", c:"food"}
     ]
   },
   {
@@ -130,7 +130,7 @@ window.UNITS.push({
     chunks: [
       {e:"Not only did we …, but we also …", h:"לא רק ש…, אלא גם …"},
       {e:"Never have I …", h:"מעולם לא …"},
-      {e:"Rarely do we …", h:"רק לעיתים רחוקות אנחנו …"},
+      {e:"Rarely do we …", h:"רק לעתים רחוקות אנחנו …"},
       {e:"Only then did I …", h:"רק אז …"},
       {e:"Little did I know …", h:"לא היה לי מושג ש…"},
       {e:"Had I known, …", h:"אילו ידעתי, …"},
@@ -139,7 +139,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "יש מילים שליליות או מגבילות, כמו Never (אף פעם לא), Rarely (לעיתים רחוקות), Not only (לא רק) ו־Only then (רק אז). כשמשפט נפתח באחת מהן, הסדר מתהפך כמו בשאלה: הקרון קופץ לפני מי שעושה.",
+        "יש מילים שליליות או מגבילות, כמו Never (אף פעם לא), Rarely (לעתים רחוקות), Not only (לא רק) ו־Only then (רק אז). כשמשפט נפתח באחת מהן, הסדר מתהפך כמו בשאלה: הקרון קופץ לפני מי שעושה.",
         "למרות הסדר, זו לא שאלה, ובסוף באה נקודה. זו דרך להישמע חזק, רשמי ודרמטי: בפיץ׳, בנאום, במייל חשוב או בסיפור."
       ]},
       {h:"איך בונים", p:[
@@ -147,7 +147,7 @@ window.UNITS.push({
         "§הקרון קופץ: have, is, can, will, או do / does / did",
         "§מי שעושה: I, we, the company",
         "§הפועל והשאר: seen such a result",
-        "ביחד: Never have I seen such a result (מעולם לא ראיתי תוצאה כזאת). Rarely do we get a second chance (לעיתים רחוקות אנחנו מקבלים הזדמנות שנייה)."
+        "ביחד: Never have I seen such a result (מעולם לא ראיתי תוצאה כזאת). Rarely do we get a second chance (לעתים רחוקות אנחנו מקבלים הזדמנות שנייה)."
       ]},
       {h:"אין קרון? מביאים do", p:[
         "במשפט כמו We grew fast (צמחנו מהר) אין מה להקפיץ, ולכן מביאים do, does או did, בדיוק כמו בשאלה: Not only did we grow fast…",
@@ -192,7 +192,7 @@ window.UNITS.push({
       {e:"Little did I know that she was the CEO.", h:"לא היה לי מושג שהיא המנכ״לית.", c:"work"},
       {e:"Had I known, I would have called.", h:"אילו ידעתי, הייתי מתקשר.", c:"friends"},
       {e:"Should you need anything, please call me.", h:"אם תצטרך משהו, תתקשר אליי בבקשה.", c:"work"},
-      {e:"Rarely do we get a second chance.", h:"רק לעיתים רחוקות מקבלים הזדמנות שנייה.", c:"feel"},
+      {e:"Rarely do we get a second chance.", h:"רק לעתים רחוקות מקבלים הזדמנות שנייה.", c:"feel"},
       {e:"Not only is it cheaper, but it's also faster.", h:"זה לא רק זול יותר, אלא גם מהיר יותר.", c:"tech"},
       {e:"Never have I eaten such good hummus.", h:"מעולם לא אכלתי חומוס כל כך טוב.", c:"food"},
       {e:"Only when we launched did we see the problem.", h:"רק כשהשקנו ראינו את הבעיה.", c:"tech"},
@@ -200,13 +200,13 @@ window.UNITS.push({
       {e:"Not only does she speak four languages, but she also teaches them.", h:"היא לא רק מדברת ארבע שפות, אלא גם מלמדת אותן.", c:"learn"},
       {e:"Little did we know how hard it would be.", h:"לא היה לנו מושג כמה זה יהיה קשה.", c:"work"},
       {e:"Had we left earlier, we would have caught the flight.", h:"אילו יצאנו מוקדם יותר, היינו מספיקים לטיסה.", c:"travel"},
-      {e:"Seldom have I felt so proud.", h:"רק לעיתים רחוקות הרגשתי כל כך גאה.", c:"feel"},
+      {e:"Seldom have I felt so proud.", h:"רק לעתים רחוקות הרגשתי כל כך גאה.", c:"feel"},
       {e:"Not once did he say thank you.", h:"אף לא פעם אחת הוא אמר תודה.", c:"friends"},
       {e:"Only after the meeting did I realize my mistake.", h:"רק אחרי הפגישה הבנתי את הטעות שלי.", c:"work"},
       {e:"Never before have so many people used our app.", h:"אף פעם לא השתמשו באפליקציה שלנו כל כך הרבה אנשים.", c:"tech"},
       {e:"Should you have any questions, feel free to ask.", h:"אם יהיו לך שאלות, אתה מוזמן לשאול.", c:"work"},
       {e:"Not only did the kids love it, but they also asked to go back.", h:"לא רק שהילדים אהבו את זה, הם גם ביקשו לחזור.", c:"home"},
-      {e:"Rarely does a startup grow this fast.", h:"רק לעיתים רחוקות סטארט־אפ גדל כל כך מהר.", c:"work"},
+      {e:"Rarely does a startup grow this fast.", h:"רק לעתים רחוקות סטארט־אפ גדל כל כך מהר.", c:"work"},
       {e:"Only by practicing every day can you improve.", h:"רק אם מתרגלים כל יום אפשר להשתפר.", c:"learn"},
       {e:"Had it not been for her help, we would have failed.", h:"אלמלא העזרה שלה, היינו נכשלים.", c:"work"},
       {e:"Never in my life have I been so tired.", h:"אף פעם בחיים לא הייתי כל כך עייף.", c:"daily"},

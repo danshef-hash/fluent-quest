@@ -46,13 +46,13 @@ window.UNITS.push({
         "seem ו־appear הם ״נראה ש…״. suggest ו־indicate הם ״מרמז, מצביע על…״. tend to הוא ״נוטה ל…״. arguably הוא ״אפשר לטעון ש…״. to some extent הוא ״במידה מסוימת״. as far as we know הוא ״עד כמה שידוע לנו״. בוחרים אחד או שניים במשפט, לא את כולם."
       ]},
       {h:"seem ו־appear", p:[
-        "It seems that the problem is the price (נראה שהבעיה היא המחיר). It appears that the server was down (ככל הנראה השרת היה למטה). appear רשמי קצת יותר.",
+        "It seems that the problem is the price (נראה שהבעיה היא המחיר). It appears that the server was down (ככל הנראה השרת לא פעל). appear רשמי קצת יותר.",
         "אפשר גם לפתוח בדבר עצמו, ואז בא to: The problem seems to be the price (נראה שהבעיה היא המחיר). The app appears to work (נראה שהאפליקציה עובדת).",
         "אחרי seem יכול לבוא גם תיאור: She seems happy (היא נראית שמחה). אם רוצים לומר ״לי״, מוסיפים to: It seems to me. לא It seems me."
       ]},
       {h:"tend to ו־likely", p:[
         "tend to הוא ״נוטה ל…״: זה קורה בדרך כלל, אבל לא תמיד. Users tend to leave after a week (משתמשים נוטים לעזוב אחרי שבוע). People tend to forget (אנשים נוטים לשכוח).",
-        "be likely to הוא ״סביר ש…״: Sales are likely to grow (סביר שהמכירות יגדלו). ההפך הוא unlikely: It's unlikely to rain (לא סביר שיירד גשם).",
+        "be likely to הוא ״סביר ש…״: Sales are likely to grow (סביר שהמכירות יגדלו). ההפך הוא unlikely: It's unlikely to rain (לא סביר שירד גשם).",
         "אפשר לומר גם It's likely that sales will grow. שים לב להבדל: אחרי that בא משפט עם will, ואחרי likely to בא הפועל כמו במילון, בלי will."
       ]},
       {h:"לא להגזים", p:[
@@ -61,7 +61,7 @@ window.UNITS.push({
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ״כולם אוהבים את זה״ או ״זה תמיד עובד״ נשמעים רגיל וחיובי. באנגלית של עבודה everyone (כולם), always (תמיד) ו־never (אף פעם) מזמינים את השאלה ״באמת כולם?״.",
-        "״נראה לי ש…״ הוא לרוב פשוט דעה, ואז מספיק I think: I think it's the price. כשבאמת מסיקים ממשהו שראיתם, אומרים It seems to me that…."
+        "״נראה לי ש…״ הוא לרוב פשוט דעה, ואז מספיק I think: I think it's the price. כשבאמת מסיקים ממשהו שראית, אומרים It seems to me that…."
       ]},
       {h:"מה דובר אנגלית שומע", p:[
         "Our app will double your sales (האפליקציה תכפיל לך את המכירות) נשמע כמו פרסומת. Our data suggests that schools using the app tend to see better results (הנתונים שלנו מרמזים שבתי ספר שמשתמשים בה נוטים להשיג תוצאות טובות יותר) נשמע כמו מישהו שאפשר לסמוך עליו.",
@@ -91,7 +91,7 @@ window.UNITS.push({
       {e:"I'd say it's too early.", h:"הייתי אומר שזה מוקדם מדי.", c:"work"},
       {e:"The problem seems to be the battery.", h:"נראה שהבעיה היא הסוללה.", c:"tech"},
       {e:"In most cases, the app works fine.", h:"ברוב המקרים, האפליקציה עובדת בסדר.", c:"tech"},
-      {e:"It appears that the server was down.", h:"נראה שהשרת היה למטה.", c:"tech"},
+      {e:"It appears that the server was down.", h:"נראה שהשרת לא פעל.", c:"tech"},
       {e:"Kids tend to learn faster with games.", h:"ילדים נוטים ללמוד מהר יותר עם משחקים.", c:"learn"},
       {e:"It's unlikely to rain tomorrow.", h:"לא סביר שירד גשם מחר.", c:"travel"},
       {e:"As far as we know, nobody else is doing this.", h:"ככל הידוע לנו, אף אחד אחר לא עושה את זה.", c:"work"},
@@ -129,7 +129,7 @@ window.UNITS.push({
       {e:"That's not entirely accurate.", h:"זה לא לגמרי מדויק."},
       {e:"It's not quite what we had in mind.", h:"זה לא בדיוק מה שחשבנו עליו."},
       {e:"There may be some room for improvement.", h:"אולי יש מקום לשיפור."},
-      {e:"It's not ideal.", h:"זה לא אידיאלי."},
+      {e:"It's not ideal.", h:"זה לא אידאלי."},
       {e:"We may need to …", h:"ייתכן שנצטרך …"},
       {e:"Mistakes were made.", h:"נעשו טעויות."},
       {e:"It could be better.", h:"זה יכול להיות טוב יותר."},
@@ -173,25 +173,25 @@ window.UNITS.push({
       {h:"פספסנו את הדדליין", e:"The deadline was missed.", n:"״פספסנו״ אומר מי. The deadline was missed אומר רק מה קרה, ולכן אף אחד לא מואשם."},
       {h:"אולי נצטרך לבדוק את זה שוב", e:"We may need to look at this again.", n:"we במקום you: הבעיה של כולנו, ונפתור אותה יחד."},
       {h:"לא כדאי שנבדוק את זה קודם?", e:"Shouldn't we test it first?", n:"בעברית ״לא כדאי ש…?״ הוא גם הצעה. Shouldn't עובר לפני we, בלי do."},
-      {h:"זה לא בדיוק מה שחשבנו", e:"It's not quite what we had in mind.", n:"not quite הוא ״לא בדיוק״, ו־what we had in mind הוא ״מה שדמיינו״. דרך מנומסת לדחות עבודה של מישהו."}
+      {h:"זה לא בדיוק מה שחשבנו", e:"It's not quite what we had in mind.", n:"not quite הוא ״לא בדיוק״, ו־what we had in mind הוא ״מה שהיה לנו בראש״. דרך מנומסת לדחות עבודה של מישהו."}
     ],
     pairs: [
       {a:["That's wrong.","זה לא נכון."], b:["That's not entirely accurate.","זה לא לגמרי מדויק."], w:"אותו מסר: יש כאן טעות. That's wrong נשמע כמו דלת שנטרקת. not entirely accurate פירושו ״לא לגמרי מדויק״: הוא מוריד את החום, והאדם השני מוכן לשמוע את התיקון במקום להתגונן."},
-      {a:["You missed the deadline.","פספסת את הדדליין."], b:["The deadline was missed.","הדדליין לא נעמד."], w:"המשפט מדבר על הבעיה, לא על האדם. מתאים כשהמטרה היא פתרון, ולא אשמה."},
+      {a:["You missed the deadline.","פספסת את הדדליין."], b:["The deadline was missed.","הדדליין פוספס."], w:"המשפט מדבר על הבעיה, לא על האדם. מתאים כשהמטרה היא פתרון, ולא אשמה."},
       {a:["Your report is bad.","הדוח שלך גרוע."], b:["There may be some room for improvement in the report.","אולי יש מקום לשיפור בדוח."], w:"הראשון שופט את כל הדוח, והכותב שומע ״אתה לא טוב״. השני מדבר על הדוח ולא על האדם, ואומר שיש מה לשפר. room for improvement הוא ״מקום לשיפור״. זו עדיין ביקורת ברורה, והיא מזמינה לעבוד על זה."},
       {a:["We should test it first.","צריך לבדוק את זה קודם."], b:["Shouldn't we test it first?","לא כדאי שנבדוק את זה קודם?"], w:"השאלה השלילית היא הצעה שקשה לסרב לה, אבל היא משאירה את ההחלטה אצל האדם השני."}
     ],
     examples: [
       {e:"That's not entirely accurate.", h:"זה לא לגמרי מדויק.", c:"work"},
       {e:"There may be some room for improvement.", h:"אולי יש מקום לשיפור.", c:"work"},
-      {e:"The deadline was missed.", h:"הדדליין לא נעמד.", c:"work"},
+      {e:"The deadline was missed.", h:"הדדליין פוספס.", c:"work"},
       {e:"We may need to look at this again.", h:"ייתכן שנצטרך לבדוק את זה שוב.", c:"work"},
       {e:"Shouldn't we test it first?", h:"לא כדאי שנבדוק את זה קודם?", c:"tech"},
       {e:"It's not quite what we had in mind.", h:"זה לא בדיוק מה שחשבנו עליו.", c:"work"},
       {e:"The soup is a little salty.", h:"המרק קצת מלוח.", c:"food"},
       {e:"Some mistakes were made in the report.", h:"נעשו כמה טעויות בדוח.", c:"work"},
       {e:"Isn't it a bit too long?", h:"זה לא קצת ארוך מדי?", c:"learn"},
-      {e:"The timing isn't ideal.", h:"התזמון לא אידיאלי.", c:"work"},
+      {e:"The timing isn't ideal.", h:"התזמון לא אידאלי.", c:"work"},
       {e:"The hotel was less than perfect.", h:"המלון היה רחוק מלהיות מושלם.", c:"travel"},
       {e:"I'm not sure the plan will work as it is.", h:"אני לא בטוח שהתוכנית תעבוד כמו שהיא.", c:"work"},
       {e:"The design could be a little clearer.", h:"העיצוב יכול להיות קצת יותר ברור.", c:"tech"},
@@ -212,7 +212,7 @@ window.UNITS.push({
       {e:"Shouldn't the kids be in bed by now?", h:"הילדים לא אמורים להיות כבר במיטה?", c:"home"},
       {e:"I wasn't entirely happy with the result.", h:"לא הייתי מרוצה לגמרי מהתוצאה.", c:"feel"},
       {e:"The instructions weren't very clear.", h:"ההוראות לא היו ממש ברורות.", c:"daily"},
-      {e:"It's not ideal, but we can live with it.", h:"זה לא אידיאלי, אבל אפשר לחיות עם זה.", c:"home"},
+      {e:"It's not ideal, but we can live with it.", h:"זה לא אידאלי, אבל אפשר לחיות עם זה.", c:"home"},
       {e:"That's an interesting idea, but I have a few concerns.", h:"זה רעיון מעניין, אבל יש לי כמה חששות.", c:"work"}
     ]
   }
@@ -228,7 +228,7 @@ window.UNITS.push({
      y:"בפיץ׳ או בדוח, everyone ו־always נשמעים כמו פרסומת, ומשקיע יפריך אותם בשאלה אחת. Most of our users seem to love the product זהיר ומדויק, ולכן אמין יותר. בעברית ״כולם אוהבים״ נשמע חיובי, אבל באנגלית מקצועית זה נשמע תמים."},
     {t:"hedge", h:"נראה שהבעיה היא הסוללה.", w:"The problem seems be the battery.", o:["The problem seems to be the battery.","The problem seems be the battery.","The problem is seem the battery."],
      y:"אחרי seem בא to + פועל: seems to be. בלי to (seems be) המבנה חסר. is seem משלב שני פעלים בלי חיבור. אפשר גם It seems that the problem is the battery, עם that ומשפט מלא."},
-    {t:"hedge", h:"זה אולי בעיה (בלי להגזים).", w:"It might possibly perhaps be a problem.", o:["It might be a problem.","It might possibly perhaps be a problem.","It is maybe might a problem."],
+    {t:"hedge", h:"זו אולי בעיה (בלי להגזים).", w:"It might possibly perhaps be a problem.", o:["It might be a problem.","It might possibly perhaps be a problem.","It is maybe might a problem."],
      y:"מגדרים פעם אחת: It might be a problem. שלוש מילות ספק ברצף (might, possibly, perhaps) נשמעות מפוחדות ומוחקות את המסר. It is maybe might אומר ״אולי״ פעמיים, ובסדר שגוי. גידור טוב הוא מדויק, לא מבוהל."},
     {t:"polite", h:"זה לא נכון (מול לקוח, בעדינות).", w:"That's wrong.", o:["That's not entirely accurate.","That's wrong.","That's not entirely wrong accurate."],
      y:"That's wrong נשמע מול לקוח או בכיר כמו התקפה. That's not entirely accurate אומר אותו דבר, ובצורה מקצועית: דובר אנגלית מבין שזה לא נכון. בעברית ״לא לגמרי מדויק״ נשמע חלש, אבל באנגלית זו ביקורת ברורה."},

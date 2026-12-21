@@ -94,7 +94,7 @@ We won the game, {which} nobody expected.|ניצחנו במשחק, ואף אחד
 My old laptop, {which} weighs a ton, still works.|המחשב הישן שלי, ששוקל טונה, עדיין עובד.|tech
 She teaches in Haifa, {where} everyone knows her name.|היא מלמדת בחיפה, ששם כולם יודעים את השם שלה.|learn
 I got up at five, {which} I never do.|קמתי בחמש, מה שאני אף פעם לא עושה.|daily
-+The proposal, {which} took us three weeks, was rejected.|ההצעה, שלקחה לנו שלושה שבועות, נדחתה.|work
++The proposal, {which} took us three weeks, was rejected.|ההצעה, שעבדנו עליה שלושה שבועות, נדחתה.|work
 +Our main supplier, {whose} prices doubled, lost the contract.|הספק הראשי שלנו, שהמחירים שלו הוכפלו, הפסיד את החוזה.|work
 +Costs fell by a third, {which} surprised the investors.|העלויות ירדו בשליש, וזה הפתיע את המשקיעים.|work
 +Dr. Levi, {who} led the research, will answer your questions.|ד״ר לוי, שהובילה את המחקר, תענה על השאלות שלכם.|learn
@@ -200,7 +200,7 @@ She left the meeting early, {saying} she was sick.|היא יצאה מהישיב�
 דנה, שעובדת איתי, גרה פה.|Dana, who works with me, lives here.|Dana, that works with me, lives here.|Dana, who she works with me, lives here.|אחרי פסיק לא בא that. לאנשים אומרים who. she מיותרת: who היא כבר מי שעובד, ושתיהן ביחד הן כמו לומר ״שהיא היא עובדת איתי״.
 נסענו לחיפה, ששם הוא נולד.|We drove to Haifa, where he was born.|We drove to Haifa, which he was born.|We drove to Haifa, where he was born there.|״ששם״ הוא where. which מתאימה כשהמקום עצמו הוא מי שעושה, כמו Haifa, which is in the north. there מיותרת, כי where כבר אומרת ״שם״.
 תום, שהבן שלו בכיתה שלי, הוא רופא.|Tom, whose son is in my class, is a doctor.|Tom, who his son is in my class, is a doctor.|Tom, who's son is in my class, is a doctor.|״שהבן שלו״ הוא whose son, שתי מילים. who his הוא תרגום של כל חלק בנפרד. who's נשמעת בדיוק אותו דבר, אבל היא קיצור של who is.
-איבדתי את הרכבת, ולכן איחרתי.|I missed the train, which is why I was late.|I missed the train, that is why I was late.|I missed the train, which why I was late.|which is why מחברת סיבה לתוצאה במשפט אחד. that אחרי פסיק לא מחברת: צריך נקודה, That's why. בלי is חסר פועל בחיבור עצמו, והמשפט נקטע.`, ptc: `
+פספסתי את הרכבת, ולכן איחרתי.|I missed the train, which is why I was late.|I missed the train, that is why I was late.|I missed the train, which why I was late.|which is why מחברת סיבה לתוצאה במשפט אחד. that אחרי פסיק לא מחברת: צריך נקודה, That's why. בלי is חסר פועל בחיבור עצמו, והמשפט נקטע.`, ptc: `
 כשהלכתי הביתה, התחיל לרדת גשם.|While I was walking home, it started to rain.|Walking home, it started to rain.|While walking home, the rain started.|הגשם לא הלך הביתה. פתיחה עם ing מתאימה רק כשאותו אדם עושה את שתי הפעולות. כאן אני הלכתי, והגשם התחיל, ולכן צריך משפט מלא עם I.
 לא ידעתי את הדרך, ולכן שאלתי.|Not knowing the way, I asked.|Don't knowing the way, I asked.|Because not knowing the way, I asked.|שוללים את הפתיחה עם Not לפני ה־ing. don't דורשת פועל נקי ומי לפניו. because מחכה למשפט שלם: Because I didn't know the way.
 אחרי שקראה את החוזה, היא סירבה.|Having read the contract, she refused.|Having reading the contract, she refused.|Have read the contract, she refused.|קודם קראה עד הסוף, ורק אז סירבה: Having והצורה השלישית. אחרי having לא באה ing נוספת. Have בלי ing לא יכולה לפתוח חיבור כזה.
@@ -223,7 +223,7 @@ While I was cooking, ___ rang.|the phone|and the phone|was the phone|התשוב�
 ___ back, I think we made the right choice.|Looking|Look|Looked|התשובה: Looking. Looking back הוא הביטוי הקבוע ל״במבט לאחור״. Look back הוא פקודה, ו־Looked back היא סתם עבר בלי מי.`}),
   meaning: FQ_ASK("meaning", {nrl: `
 He forgot again, which didn't surprise me.|הוא שכח שוב, וזה לא הפתיע אותי|הוא שכח שוב דבר שלא הפתיע אותי|הוא שכח שוב להפתיע אותי|which מצביעה על כל המשפט: על זה שהוא שכח. אם היא הייתה מדברת על דבר מסוים, הוא היה מופיע מיד לפניה.
-The students, who were tired, went home.|התלמידים, כולם, היו עייפים והלכו הביתה|רק התלמידים העייפים הלכו הביתה|התלמידים העייפו ונשארו|הפסיקים אומרים שהפרט מתאים לכולם. בלי פסיקים, The students who were tired went home, הלכו רק העייפים, והשאר נשארו.
+The students, who were tired, went home.|התלמידים, כולם, היו עייפים והלכו הביתה|רק התלמידים העייפים הלכו הביתה|התלמידים התעייפו ונשארו|הפסיקים אומרים שהפרט מתאים לכולם. בלי פסיקים, The students who were tired went home, הלכו רק העייפים, והשאר נשארו.
 He's quitting, which reminds me, did you call HR?|הוא מתפטר, וזה מזכיר לי: התקשרת למשאבי אנוש?|הוא מתפטר כי הזכרתי לו להתקשר|הוא יזכיר לי כשהוא יתפטר|which reminds me הוא ביטוי שקופץ לנושא קרוב. אחריו אפשר להמשיך אפילו בשאלה, וזה נשמע טבעי בשיחה.`, ptc: `
 Strictly speaking, it's not my job.|אם לדייק, זה לא התפקיד שלי|הוא מדבר בקשיחות על העבודה שלי|אסור לי לדבר על העבודה|ביטוי קבוע לפתיחה של דיוק או הסתייגות, כמו Generally speaking. לא מדובר באדם שמדבר, ולא בקשיחות.
 Having said that, I still like the idea.|ובכל זאת, אני עדיין אוהב את הרעיון|אמרתי שאני אוהב את הרעיון|אחרי שהוא אמר את זה, אהבתי את הרעיון|ביטוי שמרכך את מה שנאמר לפניו: ״אחרי שאמרתי את זה״, כלומר ״עם זאת״. בא תמיד אחרי ביקורת או הסתייגות.

@@ -89,7 +89,7 @@ window.UNITS.push({
       {e:"How many of us have sat in a pointless meeting?", h:"כמה מאיתנו ישבו בישיבה מיותרת?", c:"work"},
       {e:"Here's the thing: nobody reads long reports.", h:"העניין הוא כזה: אף אחד לא קורא דוחות ארוכים.", c:"work"},
       {e:"Picture this: it's Monday morning, and your inbox is full.", h:"תדמיינו: יום שני בבוקר, ותיבת המייל שלכם מלאה.", c:"daily"},
-      {e:"The question isn't whether we can, it's whether we should.", h:"השאלה היא לא אם אנחנו יכולים, אלא אם אנחנו צריכים.", c:"tech"},
+      {e:"The question isn't whether we can, it's whether we should.", h:"השאלה היא לא אם אנחנו יכולים, אלא אם כדאי לנו.", c:"tech"},
       {e:"Let's build schools that children love.", h:"בואו נבנה בתי ספר שילדים אוהבים.", c:"learn"},
       {e:"We've all been there.", h:"כולנו היינו שם.", c:"feel"},
       {e:"Why does this matter? Because every minute counts.", h:"למה זה חשוב? כי כל דקה חשובה.", c:"work"},
@@ -100,7 +100,7 @@ window.UNITS.push({
       {e:"You don't need to be a chef to cook a great meal.", h:"לא צריך להיות שף כדי לבשל ארוחה מעולה.", c:"food"},
       {e:"Think about the last time you felt truly heard.", h:"תחשבו על הפעם האחרונה שהרגשתם שבאמת שומעים אתכם.", c:"feel"},
       {e:"I invite you to try it for one week.", h:"אני מזמין אתכם לנסות את זה שבוע אחד.", c:"fun"},
-      {e:"Who here has ever forgotten a password?", h:"למי פה קרה פעם ששכח סיסמה?", c:"tech"},
+      {e:"Who here has ever forgotten a password?", h:"מי כאן שכח פעם סיסמה?", c:"tech"},
       {e:"It's not a problem of money, it's a problem of time.", h:"זו לא בעיה של כסף, אלא של זמן.", c:"work"},
       {e:"Imagine coming home to a dinner that's already made.", h:"דמיינו שאתם חוזרים הביתה לארוחת ערב שכבר מוכנה.", c:"home"},
       {e:"Every parent wants the same thing: a happy child.", h:"כל הורה רוצה אותו דבר: ילד מאושר.", c:"home"},
@@ -171,7 +171,7 @@ window.UNITS.push({
       {h:"שלושה מתוך ארבעה מורים השתמשו בזה", e:"Three out of four teachers used it.", n:"״שלושה מתוך ארבעה״ הוא three out of four. אפשר גם three in four."},
       {h:"זה שווה ערך ליום לימודים שלם בשבוע", e:"That's the equivalent of a full school day every week.", n:"״שווה ערך ל…״ הוא the equivalent of. כך מספר יבש הופך למשהו שאפשר לדמיין."},
       {h:"למשל, דנה חסכה שעתיים בשבוע", e:"For example, Dana saved two hours a week.", n:"מספר משכנע את הראש, ודוגמה עם שם משכנעת את הלב. For example בהתחלה, עם פסיק."},
-      {h:"למעשה, חלק משתמשים בזה כל יום", e:"In fact, some use it every day.", n:"In fact לא מתקן את מה שאמרת, אלא מוסיף משהו חזק יותר."}
+      {h:"למעשה, חלקם משתמשים בזה כל יום", e:"In fact, some use it every day.", n:"In fact לא מתקן את מה שאמרת, אלא מוסיף משהו חזק יותר."}
     ],
     pairs: [
       {a:["One from five students feels lonely.","(שגוי)"], b:["One in five students feels lonely.","אחד מכל חמישה תלמידים מרגיש בודד."], w:"״אחד מחמישה״ הוא one in five, או one out of five. from היא ״מ…״ של מקום (from Israel), ולא של חלק מתוך קבוצה. שים לב גם לפועל: one הוא אחד, ולכן feels עם s, גם אם students ברבים."},
@@ -185,7 +185,7 @@ window.UNITS.push({
       {e:"Three out of four teachers used it.", h:"שלושה מתוך ארבעה מורים השתמשו בזה.", c:"learn"},
       {e:"That's the equivalent of a full school day every week.", h:"זה שווה ערך ליום לימודים שלם בכל שבוע.", c:"learn"},
       {e:"For example, Dana saved two hours a week.", h:"למשל, דנה חסכה שעתיים בשבוע.", c:"work"},
-      {e:"In fact, some use it every day.", h:"למעשה, חלק משתמשים בזה כל יום.", c:"tech"},
+      {e:"In fact, some use it every day.", h:"למעשה, חלקם משתמשים בזה כל יום.", c:"tech"},
       {e:"A recent study found that we check our phones 90 times a day.", h:"מחקר שנעשה לאחרונה מצא שאנחנו בודקים את הטלפון 90 פעמים ביום.", c:"tech"},
       {e:"To put this in perspective, that's more than the population of Haifa.", h:"כדי לשים את זה בפרופורציה, זה יותר מכל האוכלוסייה של חיפה.", c:"travel"},
       {e:"Take my neighbor, for example.", h:"קחו את השכן שלי, למשל.", c:"home"},
@@ -238,7 +238,7 @@ window.UNITS.push({
      y:"According to + המקור, ישר: According to a recent study. the research of a new study כופל את המילה ומבולגן. to חובה אחרי According: According a study שגוי. recent מתאים יותר מ־new למחקר שהתפרסם לאחרונה."},
     {t:"evd", h:"למשל, דנה חסכה שעתיים בשבוע.", w:"Dana saved two hours a week, for example like.", o:["For example, Dana saved two hours a week.","Dana saved two hours a week, for example like.","For example like Dana saved two hours a week."],
      y:"For example (או For instance) בא בדרך כלל בתחילת המשפט, עם פסיק: For example, Dana… like מיותר: for example כבר אומר ״למשל״. אפשר גם Take Dana, for example, ואז משפט חדש עליה."},
-    {t:"evd", h:"למעשה, חלק משתמשים בזה כל יום.", w:"In the fact, some using it every day.", o:["In fact, some use it every day.","In the fact, some using it every day.","In fact, some are use it every day."],
+    {t:"evd", h:"למעשה, חלקם משתמשים בזה כל יום.", w:"In the fact, some using it every day.", o:["In fact, some use it every day.","In the fact, some using it every day.","In fact, some are use it every day."],
      y:"In fact, בלי the: ביטוי קבוע שמחזק את מה שנאמר. some use, עם פועל בהווה פשוט, כי זה הרגל. some using חסר פועל, ו־are use מחבר be עם פועל בבסיס, וזה שגוי."}
   ],
   choose: [
@@ -265,7 +265,7 @@ window.UNITS.push({
     {t:"evd", e:"One in five students feels lonely.", o:["אחד מכל חמישה תלמידים מרגיש בודד","חמישה תלמידים מרגישים בודדים","תלמיד אחד מרגיש בודד חמש פעמים"], y:"one in five = אחד מכל חמישה, כלומר 20 אחוז. זו דרך להציג אחוזים כך שהקהל ירגיש אותם, ולא רק ישמע אותם. ״חמש פעמים״ היה five times. כאן in פירושה ״מתוך״."},
     {t:"evd", e:"That's the equivalent of a full school day every week.", o:["זה שווה ערך ליום לימודים שלם בכל שבוע","זה יום לימודים שווה","כל שבוע יש יום לימודים"], y:"That's the equivalent of… הופך מספר מופשט (שעות) למשהו שאפשר לדמיין (יום לימודים שלם), וכך הקהל מרגיש אותו."},
     {t:"evd", e:"The numbers speak for themselves.", o:["המספרים ברורים, לא צריך להסביר","המספרים מדברים בקול","המספרים מדברים על עצמם"], y:"The numbers speak for themselves = המספרים מדברים בעד עצמם: הם כל כך ברורים, שאין צורך בהסבר נוסף."},
-    {t:"evd", e:"In fact, some use it every day.", o:["למעשה, חלק משתמשים בזה כל יום (ואפילו יותר מזה)","בעובדה, חלק משתמשים","חלק משתמשים בזה, אבל לא באמת"], y:"In fact מוסיף משהו חזק יותר: לא רק שמשתמשים, אלא כל יום. ״בעובדה״ הוא תרגום מילולי שלא קיים בעברית. ״אבל לא באמת״ היה but not really, ההפך: In fact מחזק ולא מבטל."}
+    {t:"evd", e:"In fact, some use it every day.", o:["למעשה, חלקם משתמשים בזה כל יום (ואפילו יותר מזה)","בעובדה, חלק משתמשים","חלק משתמשים בזה, אבל לא באמת"], y:"In fact מוסיף משהו חזק יותר: לא רק שמשתמשים, אלא כל יום. ״בעובדה״ הוא תרגום מילולי, ובעברית הוא אומר משהו אחר (״הנה ההוכחה״). ״אבל לא באמת״ היה but not really, ההפך: In fact מחזק ולא מבטל."}
   ],
   scene: {
     who: "Dr. Maya Ross · speech coach",
@@ -275,7 +275,7 @@ window.UNITS.push({
       {e:"Don't start with 'Hello, my name is'. Give me a picture.", h:"פתח בתמונה: דמיינו כיתה שבה כל ילד מרגיש שרואים אותו.", m:"Imagine a classroom where every child feels seen."},
       {e:"Good. Now a question they'll answer in their heads.", h:"שאל: מה אם לכל מורה היה עוזר?", m:"What if every teacher had an assistant?"},
       {e:"They'll think it's about technology. Correct them.", h:"אמור בניגוד: זה לא עניין של טכנולוגיה, אלא של אנשים.", m:"It's not about technology, it's about people."},
-      {e:"Now a number. Something real.", h:"הבא נתון: לפי מחקר חדש, אחד מכל חמישה תלמידים מרגיש בודד.", m:"According to a recent study, one in five students feels lonely."},
+      {e:"Now a number. Something real.", h:"הבא נתון: לפי מחקר שנעשה לאחרונה, אחד מכל חמישה תלמידים מרגיש בודד.", m:"According to a recent study, one in five students feels lonely."},
       {e:"Make the hours you save feel real.", h:"אמור שזה שווה ערך ליום לימודים שלם בכל שבוע.", m:"That's the equivalent of a full school day every week."},
       {e:"And the last line of the opening?", h:"קרא לפעולה: הגיע הזמן לפעול.", m:"It's time to act."}
     ]

@@ -46,7 +46,7 @@ function party(n=110){const W=innerWidth,H=innerHeight;fxAdd(Array.from({length:
 /* ---------- inside a round ---------- */
 /* the train on the progress line moves as soon as the answer is in */
 function railGo(){const r=document.querySelector('.srail');if(!r||!S)return;const p=Math.round(100*(S.i+1)/S.items.length),i=r.querySelector('i'),s=r.querySelector('span');if(i)i.style.width=p+'%';if(s)s.style.insetInlineStart=Math.max(9,Math.min(88,p))+'%';r.classList.remove('go');void r.offsetWidth;r.classList.add('go')}
-const CBT={3:'שלוש ברצף!',5:'חמש ברצף!',8:'שמונה ברצף!',10:'עשר ברצף!',15:'חמש עשרה!',20:'עשרים ברצף!'};
+const CBT={3:'שלוש ברצף!',5:'חמש ברצף!',8:'שמונה ברצף!',10:'עשר ברצף!',15:'חמש־עשרה!',20:'עשרים ברצף!'};
 function comboShow(n){const t=CBT[n];if(!t||!fxOn())return;sfx('combo');document.querySelectorAll('.cbo').forEach(x=>x.remove());const d=document.createElement('div');d.className='cbo'+(n>=8?' hot':'');d.setAttribute('aria-hidden','true');d.innerHTML=`<span>${trolley(n>=8?'star':'joy',{cls:'hop'})}<b>${t}</b></span>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1250);setTimeout(()=>{const r=d.getBoundingClientRect();spark(innerWidth/2,r.top+r.height/2,n>=8?30:18,380)},90)}
 /* every graded answer comes here */
 function fxAnswer(ok){railGo();if(ok){const el=document.querySelector('.opts .ok')||document.querySelector('#ansrow')||document.querySelector('.wagc');if(el)sparkEl(el,S.combo>=5?20:12,S.combo>=5?320:240);comboShow(S.combo)}}

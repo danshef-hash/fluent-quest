@@ -92,7 +92,7 @@ window.UNITS.push({
       {e:"She's just left.", h:"היא יצאה הרגע.", c:"work"},
       {e:"I've already paid.", h:"כבר שילמתי.", c:"food"},
       {e:"I've lost my keys!", h:"איבדתי את המפתחות!", c:"home"},
-      {e:"We've just moved to a new apartment.", h:"הרגע עברנו לדירה חדשה.", c:"home"},
+      {e:"We've just moved to a new apartment.", h:"בדיוק עברנו לדירה חדשה.", c:"home"},
       {e:"Have you heard? Dana has found a new job.", h:"שמעת? דנה מצאה עבודה חדשה.", c:"friends"},
       {e:"I've already seen this movie.", h:"כבר ראיתי את הסרט הזה.", c:"fun"},
       {e:"The app has just crashed.", h:"האפליקציה קרסה הרגע.", c:"tech"},

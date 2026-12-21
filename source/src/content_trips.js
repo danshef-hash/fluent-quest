@@ -59,10 +59,10 @@ u2b:{t:'לבשל',s:`
 אתמול|pst|בישלתי אתמול.|*I cooked* yesterday.|נגמר אתמול: הפועל בעבר.
 צריך|pcs|אני צריך מלח עכשיו.|*I need* salt now.|need הוא מצב, ולא פעולה. לכן בלי ing.|I'm needing / I needing`},
 u2c:{t:'להתקשר',s:`
-כל יום|ps|אני מתקשר לאמא כל יום.|*I call* my mom every day.|הרגל: הפועל לבד.
-עכשיו|pc|אני מתקשר לאמא עכשיו.|*I'm calling* my mom now.|קורה עכשיו: am ועוד ing.|I call / I called
-אתמול|pst|התקשרתי לאמא אתמול.|*I called* my mom yesterday.|קרה ונגמר.
-תוכנית|gt|אני מתכנן להתקשר לאמא הערב.|*I'm going to call* my mom tonight.|יש תוכנית מראש: going to.|I call / I called
+כל יום|ps|אני מתקשר לאימא כל יום.|*I call* my mom every day.|הרגל: הפועל לבד.
+עכשיו|pc|אני מתקשר לאימא עכשיו.|*I'm calling* my mom now.|קורה עכשיו: am ועוד ing.|I call / I called
+אתמול|pst|התקשרתי לאימא אתמול.|*I called* my mom yesterday.|קרה ונגמר.
+תוכנית|gt|אני מתכנן להתקשר לאימא הערב.|*I'm going to call* my mom tonight.|יש תוכנית מראש: going to.|I call / I called
 החלטה|wil|רעיון טוב. אתקשר אליה.|Good idea. *I'll call* her.|החלטת ברגע זה: will.|I call / I called`},
 u2d:{t:'דירה',s:`
 איך היא|adjn|הדירה הזאת גדולה.|This apartment is *big*.|רק תיאור, בלי השוואה.|bigger / the biggest
@@ -97,12 +97,12 @@ u3b:{t:'הדוח',s:`
 u3c:{t:'קפה, פעם והיום',s:`
 פעם|usd|פעם שתיתי הרבה קפה.|*I used to drink* a lot of coffee.|הרגל של פעם, שכבר לא קיים.
 פעם לא|usd|פעם לא שתיתי קפה.|*I didn't use to drink* coffee.|did לוקח את העבר, ולכן use בלי d.|I didn't used to drink / I don't used to drink
-רגיל|beus|אני רגיל לשתות קפה בלי סוכר.|*I'm used to drinking* coffee without sugar.|״רגיל ל...״: am used to ועוד ing.|I used to drink / I'm used to drink
+רגיל|beus|אני רגיל לשתות קפה בלי סוכר.|*I'm used to drinking* coffee without sugar.|״רגיל ל…״: am used to ועוד ing.|I used to drink / I'm used to drink
 מתרגל|beus|אני מתרגל לשתות פחות קפה.|*I'm getting used to drinking* less coffee.|עוד בדרך להתרגל: getting used to.|I used to drink / I'm getting used to drink
 פעם אחת|past|אתמול שתיתי חמש כוסות קפה.|*I drank* five cups of coffee yesterday.|קרה פעם אחת, ולא הרגל.`},
 u3d:{t:'אם',s:`
 אמיתי|if1|אם יהיה לי זמן, אבוא.|*If I have* time, I'll come.|זה יכול לקרות: אחרי if הווה, בלי will.|If I will have / If I had
-כש...|if1|אבוא כשאסיים.|I'll come *when I finish*.|גם אחרי when אין will.|when I will finish / when I finished
+כש…|if1|אבוא כשאסיים.|I'll come *when I finish*.|גם אחרי when אין will.|when I will finish / when I finished
 דמיון|if2|אם היה לי זמן, הייתי בא.|*If I had* time, I'd come.|אין לך זמן. הדמיון מסומן בעבר.|If I have / If I would have
 במקומך|if2|במקומך הייתי בא.|*If I were you*, I'd come.|״במקומך״ הוא If I were you.|If I am you / If I would be you
 הלוואי|if2|הלוואי שהיה לי זמן.|*I wish I had* time.|אחרי I wish בא עבר.|I wish I have / I wish I would have`},
@@ -119,8 +119,8 @@ u3f:{t:'החבילה',s:`
 כבר|pasm|החבילה כבר נשלחה.|The package *has already been sent*.|כבר קרה: has been, ו־already באמצע.|has already sent / already was send
 אפשר|pasm|אפשר לשלוח את החבילה היום.|The package *can be sent* today.|אחרי can שמים be.|can sent / can to be sent`},
 u3g:{t:'הספר',s:`
-הדבר ש...|rel|זה הספר שקניתי.|This is *the book that I bought*.|that מחבר. בלי it בסוף.|the book that I bought it / the book what I bought
-האדם ש...|rel|זאת האישה שכתבה אותו.|This is *the woman who wrote it*.|על אדם אומרים who.|the woman which wrote it / the woman wrote it
+הדבר ש…|rel|זה הספר שקניתי.|This is *the book that I bought*.|that מחבר. בלי it בסוף.|the book that I bought it / the book what I bought
+האדם ש…|rel|זאת האישה שכתבה אותו.|This is *the woman who wrote it*.|על אדם אומרים who.|the woman which wrote it / the woman wrote it
 כי|conn|קניתי אותו כי הוא היה זול.|I bought it *because it was cheap*.|because אומר למה.|so it was cheap / because of it was cheap
 אז|conn|הוא היה זול, אז קניתי אותו.|It was cheap, *so I bought it*.|so אומר מה יצא מזה.|because I bought it / although I bought it
 למרות|conn|למרות שהוא ארוך, סיימתי אותו.|*Although it's long*, I finished it.|״למרות ש״ הוא although.|But it's long / Because it's long`},
@@ -236,7 +236,7 @@ u2g:{t:'לבשל',s:`
 רוצה|vto|אני רוצה לבשל.|I want *to cook*.|אחרי want בא to, והפועל נקי.|cook / to cooking
 היא|vto|היא רוצה לבשל.|*She wants to cook*.|ה־s רק על הפועל הראשון.|She want to cook / She wants to cooks
 נהנה|ving|אני נהנה לבשל.|I enjoy *cooking*.|אחרי enjoy בא ing.|to cook / cook
-טוב ב|ving|אני טוב בלבשל.|I'm good at *cooking*.|אחרי at, מילה קטנה, בא ing.|to cook / cook
+טוב ב|ving|אני טוב בבישול.|I'm good at *cooking*.|אחרי at, מילה קטנה, בא ing.|to cook / cook
 לא|vto|החלטתי לא לבשל.|I decided *not to cook*.|השלילה באה לפני to.|to don't cook / no cook`},
 u2h:{t:'הטלפון צלצל',s:`
 הרקע|psc|בישלתי. (הייתי באמצע)|*I was cooking*.|הפעולה נמשכה, ולכן was ועוד ing.|I was cook / I cooking
@@ -273,7 +273,7 @@ u3k:{t:'הרכב',s:`
 דרך מישהו|hsd|תיקנו לי את הרכב.|I *had the car fixed*.|המוסך עשה, והדבר באמצע.|had the car fix / made the car fixed
 שאלה|hsd|איפה תיקנו לך את הרכב?|Where *did you have* the car fixed?|have היא פועל רגיל: did.|have you have / were you have
 ביחד|slf|עזרנו אחד לשני עם הרכב.|We helped *each other* with the car.|אחד לשני: each other.|us / one the other
-על הרכב|pas|הרכב תוקן אתמול.|The car *was fixed* yesterday.|הרכב פותח, ומי שתיקן לא חשוב.|had fixed / was fix`},
+על הרכב|pas|הרכב תוקן אתמול.|The car *was fixed* yesterday.|הרכב פותח את המשפט, ומי שתיקן לא חשוב.|had fixed / was fix`},
 u4g:{t:'ארוחת הערב',s:`
 באמצע|fcn|בשבע נהיה באמצע ארוחת הערב.|At seven we'*ll be having* dinner.|בתוך הפעולה, ולכן be ואז ing.|ll having / ll be have
 כבר אחרי|fpf|עד תשע כבר נאכל.|By nine we'*ll have eaten*.|הפעולה מאחור: have והצורה השלישית.|ll have ate / ll be eaten

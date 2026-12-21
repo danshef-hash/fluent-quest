@@ -22,7 +22,7 @@ window.UNITS.push({
     goal: "להגיד מה היה נכון לעשות בעבר ולא עשית, להתחרט, ולבקר בעדינות.",
     time: "regret",
     train: [["I","subj","מי"],["should have","have","הייתי צריך"],["called","v3","צורה שלישית"],["you","rest","השאר"]],
-    hint: ["חרטה: משהו שלא עשית, ועכשיו חבל? should have + צורה שלישית","עשית, וזה לא היה כדאי? shouldn't have + צורה שלישית","הייתה אפשרות, ולא ניצלת אותה? could have + צורה שלישית","בדיבור: should've, could've (נשמע ״שוּדְב״). בכתיבה לא should of"],
+    hint: ["חרטה: משהו שלא עשית, ועכשיו חבל? should have + צורה שלישית","עשית, וזה לא היה כדאי? shouldn't have + צורה שלישית","הייתה אפשרות, ולא ניצלת אותה? could have + צורה שלישית","בדיבור: should've, could've (נשמע ״שוּדֶב״). בכתיבה לא should of"],
     dis: ["had","did","of","to"],
     chunks: [
       {e:"I should have …", h:"הייתי צריך …"},
@@ -155,7 +155,7 @@ window.UNITS.push({
         "בעברית ״הייתי״ מופיע פעמיים: ״אם הייתי יודע, הייתי בא״. באנגלית לכל ״הייתי״ יש תרגום אחר. הראשון, אחרי ״אם״, הוא had. השני, בתוצאה, הוא would have."
       ]},
       {h:"could have ו־might have", p:[
-        "במקום would have אפשר לומר could have, ״היינו יכולים״: If we had left earlier, we could have caught the train (אם היינו יוצאים מוקדם יותר, היינו יכולים להספיק את הרכבת).",
+        "במקום would have אפשר לומר could have, ״היינו יכולים״: If we had left earlier, we could have caught the train (אם היינו יוצאים מוקדם יותר, היינו יכולים לתפוס את הרכבת).",
         "אפשר גם might have, ״אולי היה״: If you had asked, she might have said yes (אם היית שואל, אולי היא הייתה מסכימה)."
       ]},
       {h:"I wish ו־If only", p:[
@@ -163,7 +163,7 @@ window.UNITS.push({
         "If only I had listened! הוא ״אילו רק הקשבתי!״. המשמעות דומה ל־I wish, אבל הרגש חזק יותר."
       ]},
       {h:"שלושה סוגי תנאי", p:[
-        "אותו גשם, בשלושה מצבים. הראשון אמיתי: If it rains, I'll stay home (אם יירד גשם, אשאר בבית). זה עוד יכול לקרות.",
+        "אותו גשם, בשלושה מצבים. הראשון אמיתי: If it rains, I'll stay home (אם ירד גשם, אשאר בבית). זה עוד יכול לקרות.",
         "השני הוא דמיון על עכשיו: If it rained, I'd stay home (אם היה יורד גשם, הייתי נשאר בבית). אין גשם, ואני רק מדמיין.",
         "השלישי הוא דמיון על העבר: If it had rained, I'd have stayed home (אם היה יורד אז גשם, הייתי נשאר בבית). אתמול לא ירד גשם, וזה כבר לא ישתנה."
       ]},
@@ -194,7 +194,7 @@ window.UNITS.push({
       {e:"If I had known, I would have come.", h:"אילו ידעתי, הייתי בא.", c:"friends"},
       {e:"If you had told me, I would have helped.", h:"אילו היית מספר לי, הייתי עוזר.", c:"friends"},
       {e:"I wish I had studied more.", h:"חבל שלא למדתי יותר.", c:"learn"},
-      {e:"If we had left earlier, we would have caught the train.", h:"אילו היינו יוצאים מוקדם יותר, היינו מספיקים את הרכבת.", c:"travel"},
+      {e:"If we had left earlier, we would have caught the train.", h:"אילו היינו יוצאים מוקדם יותר, היינו תופסים את הרכבת.", c:"travel"},
       {e:"I wouldn't have done that.", h:"אני לא הייתי עושה את זה.", c:"feel"},
       {e:"If only I had listened!", h:"אילו רק הקשבתי!", c:"feel"},
       {e:"What would you have done?", h:"מה אתה היית עושה?", c:"work"},
@@ -247,7 +247,7 @@ window.UNITS.push({
      y:"הלוואי על העבר: wish + had + צורה שלישית: I wish I had studied more. I wish I studied more מדבר על עכשיו (הלוואי שהייתי לומד יותר בימים אלה). I wish I would study נשמע לא טבעי."},
     {t:"if3", h:"אני לא הייתי עושה את זה (כשזה קרה).", w:"I wouldn't do that.", o:["I wouldn't have done that.","I wouldn't do that.","I didn't have done that."],
      y:"על משהו שכבר קרה: wouldn't have + צורה שלישית: I wouldn't have done that. I wouldn't do that מדבר על עכשיו או באופן כללי. didn't have done לא קיים."},
-    {t:"if3", h:"אילו היינו יוצאים מוקדם, היינו מספיקים את הרכבת.", w:"If we had left earlier, we would caught the train.", o:["If we had left earlier, we would have caught the train.","If we had left earlier, we would caught the train.","If we left earlier, we would have catch the train."],
+    {t:"if3", h:"אילו היינו יוצאים מוקדם, היינו תופסים את הרכבת.", w:"If we had left earlier, we would caught the train.", o:["If we had left earlier, we would have caught the train.","If we had left earlier, we would caught the train.","If we left earlier, we would have catch the train."],
      y:"בחלק השני would have + צורה שלישית: would have caught. would caught מדלג על have. catch בבסיס אחרי have שגוי: צריך את הצורה השלישית, caught."},
     {t:"if3", h:"אילו ידעתי שאתה בא, הייתי מכין ארוחת ערב.", w:"If I'd know you were coming, I'd made dinner.", o:["If I'd known you were coming, I'd have made dinner.","If I'd know you were coming, I'd made dinner.","If I'd knew you were coming, I'd make dinner."],
      y:"יש כאן שני 'd שונים. הראשון הוא had, ואחריו באה הצורה השלישית: If I'd known. השני הוא would, ואחריו have ועוד צורה שלישית: I'd have made dinner. know היא צורת המילון ו־knew היא העבר הפשוט, ולכן שתיהן לא מתאימות אחרי had. ו־I'd make dinner מדבר על עכשיו, ולא על ערב שכבר עבר."}
@@ -275,7 +275,7 @@ window.UNITS.push({
     {t:"shh", e:"You could have asked me.", o:["יכולת לשאול אותי (ביקורת עדינה)","שאלת אותי","תוכל לשאול אותי"], y:"could have אומר שהייתה אפשרות ולא השתמשת בה, כלומר לא שאלת. ״שאלת אותי״ הוא You asked me. ״תוכל לשאול אותי״, על העתיד, הוא You can ask me."},
     {t:"if3", e:"If I had known, I would have come.", o:["לא ידעתי, ולכן לא באתי","ידעתי, ולכן באתי","אם אדע, אבוא"], y:"If I had…, I would have…: דמיון על העבר. במציאות לא ידעתי, ולא באתי. ״אם אדע, אבוא״ הוא If I know, I'll come."},
     {t:"if3", e:"I wish I had studied more.", o:["חבל שלא למדתי יותר","הלוואי שאלמד יותר","למדתי הרבה"], y:"I wish ואחריו had ועוד צורה שלישית הוא חרטה על העבר: לא למדתי מספיק, וחבל. ״למדתי הרבה״ הוא I studied a lot, בדיוק ההפך. ״הלוואי שאלמד יותר״, על העתיד, הוא I hope I'll study more."},
-    {t:"if3", e:"If I'd left earlier, I'd have caught the train.", o:["יצאתי מאוחר, ופספסתי את הרכבת","יצאתי מוקדם, והספקתי את הרכבת","אם אצא מוקדם, אספיק"], y:"המשפט מדמיין עבר אחר, ולכן המציאות הפוכה: לא יצאתי מוקדם, ולא הספקתי. ה־'d הראשון הוא had, והשני הוא would. ״אם אצא מוקדם, אספיק״, על משהו שעוד יכול לקרות, הוא If I leave early, I'll catch the train."},
+    {t:"if3", e:"If I'd left earlier, I'd have caught the train.", o:["יצאתי מאוחר, ופספסתי את הרכבת","יצאתי מוקדם, ותפסתי את הרכבת","אם אצא מוקדם, אספיק"], y:"המשפט מדמיין עבר אחר, ולכן המציאות הפוכה: לא יצאתי מוקדם, ולא הספקתי. ה־'d הראשון הוא had, והשני הוא would. ״אם אצא מוקדם, אספיק״, על משהו שעוד יכול לקרות, הוא If I leave early, I'll catch the train."},
     {t:"if3", e:"She might have stayed if we had asked her.", o:["אולי היא הייתה נשארת אילו ביקשנו","היא נשארה כי ביקשנו","היא תישאר אם נבקש"], y:"might have: אולי, בדמיון על העבר. במציאות לא ביקשנו, והיא לא נשארה. ״תישאר אם נבקש״ הוא She'll stay if we ask."}
   ],
   scene: {

@@ -79,7 +79,7 @@ const ACH=[
  {id:'place',t:'יודע איפה אני',d:'סיימת את מבחן האבחון',ok:()=>!!P.place,ic:'map'},
  {id:'scene',t:'ניסיון ראשון',d:'ניהלת שיחה אמיתית ראשונה',ok:()=>!!P.scene.first||Object.keys(P.scenes).some(k=>P.scenes[k].first),ic:'chat'},
  {id:'les1',t:'התחנה הראשונה',d:'סיימת שיעור ראשון',ok:()=>Object.keys(P.les).some(k=>P.les[k].d),ic:'step'},
- {id:'chk1',t:'עבר את המבחן',d:'עברת מבחן תחנה של כלי אחד',ok:()=>Object.keys(P.mem).length>=1,ic:'check'},
+ {id:'chk1',t:'מבחן ראשון',d:'עברת מבחן תחנה של כלי אחד',ok:()=>Object.keys(P.mem).length>=1,ic:'check'},
  {id:'chk10',t:'עשר תחנות',d:'עברת מבחן תחנה של 10 כלים',ok:()=>Object.keys(P.mem).length>=10,ic:'map'},
  {id:'mem2',t:'זה נשאר',d:'זכרת כלי גם אחרי שבוע',ok:()=>Object.keys(P.mem).some(k=>P.mem[k].b>=3),ic:'flame'},
  {id:'mem4',t:'שליטה אמיתית',d:'זכרת כלי גם אחרי יותר משבועיים',ok:()=>Object.keys(P.mem).some(k=>P.mem[k].b>=4),ic:'trophy'},

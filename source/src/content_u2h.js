@@ -3,7 +3,7 @@ window.UNITS.push({
   id: "u2h", world: 2, order: 3, bridge: 1,
   chapter: "עולם 2 · התמקמות",
   title: "באמצע משהו",
-  story: "השכנה שואלת למה לא פתחת את הדלת אתמול. התקלחת? ישנת? היית באמצע שיחה? אתה כבר יודע לספר מה עשית, ומה קורה עכשיו. החיבור של השניים הוא מה שהיה קורה ברגע מסוים בעבר, וזה לב של כל סיפור.",
+  story: "השכנה שואלת למה לא פתחת את הדלת אתמול. התקלחת? ישנת? היית באמצע שיחה? אתה כבר יודע לספר מה עשית, ומה קורה עכשיו. החיבור של השניים הוא מה שהיה קורה ברגע מסוים בעבר, וזה הלב של כל סיפור.",
   goals: [
     "לומר מה היה באמצע: I was sleeping. They were waiting.",
     "לשאול ולשלול: What were you doing? I wasn't listening.",
@@ -35,13 +35,13 @@ all day / all night|כל היום / כל הלילה|כשמדגישים שמשה�
         "דמיין שעצרת סרט מאתמול בשעה שמונה. מה רואים על המסך? אנשים באמצע פעולה. זה בדיוק המבנה הזה: At eight I was cooking (בשמונה הייתי באמצע הבישול).",
         "המבנה לא אומר מתי הפעולה התחילה, וגם לא אם היא נגמרה. הוא אומר רק שברגע שבו מסתכלים, היא עוד נמשכה."]},
       {h:"איך בונים את זה", p:[
-        "§מי + was / were + verb-ing + השאר → She was driving home.",
+        "§מי + was / were + פועל עם ing + השאר → She was driving home.",
         "אלה שני חלקים שאתה כבר מכיר. was ו־were מהעבר של be, ו־ing מהמבנה של ״עכשיו״. אם תחליף am ב־was, תקבל אותו משפט, רק אתמול: I'm working ← I was working."]},
       {h:"was או were?", p:[
         "was באה עם I, he, she ו־it, ו־were עם you, we ו־they. גם כשמדברים אל אדם אחד אומרים you were: You were sleeping (ישנת).",
         "הצורה שאחרי was לא משתנה אף פעם. She was working (היא עבדה) ו־They were working (הם עבדו): אותו working."]},
       {h:"שאלה ושלילה", p:[
-        "כמו תמיד עם be, אין צורך ב־did. בשאלה was קופצת קדימה: Were you sleeping? (ישנת?) What were you doing? (מה עשית באותו רגע?)",
+        "כמו תמיד עם be, אין צורך ב־did. בשאלה was או were קופצים קדימה: Were you sleeping? (ישנת?) What were you doing? (מה עשית באותו רגע?)",
         "בשלילה מוסיפים not: I wasn't listening (לא הקשבתי). They weren't waiting for us (הם לא חיכו לנו)."]},
       {h:"הייתי באמצע, או עשיתי וסיימתי?", p:[
         "עבר פשוט מציג פעולה שלמה, מההתחלה ועד הסוף. I read a book last night אומר שסיימתי את הספר. I was reading a book last night אומר רק שזה מה שעשיתי באותו ערב, ואולי אני עוד באמצע.",
@@ -77,7 +77,7 @@ We were watching a movie last night.|ראינו סרט אתמול בלילה. (�
 Were you sleeping?|ישנת?|home
 He wasn't feeling well yesterday.|הוא לא הרגיש טוב אתמול.|feel
 The kids were playing in the yard.|הילדים שיחקו בחצר.|home
-I was cooking dinner at seven.|בשבע הייתי באמצע להכין ארוחת ערב.|food
+I was cooking dinner at seven.|בשבע הייתי באמצע הכנת ארוחת ערב.|food
 Who were you talking to?|עם מי דיברת?|friends|אומרים talk to someone, ולכן to נשארת בסוף השאלה.
 It was snowing in New York.|ירד שלג בניו יורק.|travel
 My computer was making a strange noise.|המחשב שלי השמיע רעש מוזר.|tech
@@ -97,7 +97,7 @@ At midnight we were still working.|בחצות עוד עבדנו.|work
 +We weren't expecting twenty visitors.|לא ציפינו לעשרים מבקרים.|travel
 +She was preparing for the interview all week.|היא התכוננה לריאיון כל השבוע.|work
 +The server wasn't responding the whole morning.|השרת לא הגיב כל הבוקר.|tech
-+He was recovering from an injury last summer.|הוא החלים מפציעה בקיץ האחרון.|feel
++He was recovering from an injury last summer.|הוא החלים מפציעה בקיץ שעבר.|feel
 +Customers were complaining about the delay.|לקוחות התלוננו על העיכוב.|work`)
   },
   {
@@ -223,8 +223,8 @@ It happened ___ the night.|during|while|when|התשובה: during. the night ה�
 ___ he was talking, I was writing everything down.|While|During|While that|התשובה: While. שתי הפעולות נמשכו במקביל, ואחרי המקום הריק בא משפט עם פועל. During באה לפני שם של דבר, ו־that לא באה אחרי while.`}),
   meaning: FQ_ASK("meaning", {psc: `
 I was just leaving.|בדיוק יצאתי (הייתי בדרך החוצה)|כבר יצאתי מזמן|אני יוצא עכשיו|was ועוד ing: היציאה הייתה באמצע באותו רגע, ו־just מוסיפה ״בדיוק״. ״כבר יצאתי״ הוא I already left, ו״אני יוצא עכשיו״ הוא I'm leaving.
-What were you thinking?|מה חשבת לעצמך?|מה אתה חושב?|מה תחשוב?|זו שאלה על רגע בעבר, ולעיתים קרובות תלונה: איך עשית דבר כזה? ״מה אתה חושב?״ הוא What do you think?
-I was hoping you could help.|קיוויתי שתוכל לעזור|אני מקווה שעזרת|קיוויתי שעזרת לי כבר|זו דרך מנומסת לבקש: was hoping מרכך, כאילו הבקשה כבר מאחורינו. could you help עוד לא קרה, ולכן זה לא ״שעזרת״.`, whn: `
+What were you thinking?|מה חשבת לעצמך?|מה אתה חושב?|מה תחשוב?|זו שאלה על רגע בעבר, ולעתים קרובות תלונה: איך עשית דבר כזה? ״מה אתה חושב?״ הוא What do you think?
+I was hoping you could help.|קיוויתי שתוכל לעזור|אני מקווה שעזרת|קיוויתי שעזרת לי כבר|זו דרך מנומסת לבקש: was hoping מרכך, כאילו הבקשה כבר מאחורינו. you could help עוד לא קרה, ולכן זה לא ״שעזרת״.`, whn: `
 When I got home, they were eating.|כשהגעתי הביתה, הם היו באמצע הארוחה|הגעתי הביתה ואז הם התחילו לאכול|הם אכלו ואז הגעתי הביתה|were eating מראה שהארוחה כבר נמשכה כשנכנסתי. ״ואז התחילו לאכול״ הוא When I got home, they ate. ״הם אכלו ואז״ הוא They ate, and then I got home.
 He called while I was out.|הוא התקשר כשלא הייתי בבית|הוא התקשר ואז יצאתי|הוא התקשר אליי החוצה|be out פירושו לא להיות בבית. while פותחת את הזמן שבו לא הייתי שם. ״ואז יצאתי״ הוא He called, and then I went out.
 during my childhood|בתקופת הילדות שלי|מאז הילדות שלי|למשך הילדות שלי בלבד|during ואחריה שם של תקופה: משהו קרה בתוכה. ״מאז״ הוא since my childhood, והוא מגיע עד היום.`}),

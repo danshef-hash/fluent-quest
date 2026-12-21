@@ -104,7 +104,7 @@ window.UNITS.push({
       {e:"The house I grew up in was small.", h:"הבית שגדלתי בו היה קטן.", c:"home"},
       {e:"That's the reason why I left.", h:"זו הסיבה שעזבתי.", c:"feel"},
       {e:"Students who study every day improve faster.", h:"תלמידים שלומדים כל יום משתפרים מהר יותר.", c:"learn"},
-      {e:"This is the hotel where we stayed.", h:"זה המלון שבו התארחנו.", c:"travel"},
+      {e:"This is the hotel where we stayed.", h:"זה המלון שבו התאכסנו.", c:"travel"},
       {e:"The code that you wrote works perfectly.", h:"הקוד שכתבת עובד מצוין.", c:"tech"},
       {e:"The dish I ordered was cold.", h:"המנה שהזמנתי הייתה קרה.", c:"food"},
       {e:"Anyone who wants to come is welcome.", h:"כל מי שרוצה לבוא מוזמן.", c:"friends"},
@@ -133,7 +133,7 @@ window.UNITS.push({
       {e:"because of …", h:"בגלל …"},
       {e:"…, so …", h:"…, אז / ולכן …"},
       {e:"Although …, …", h:"למרות ש…, …"},
-      {e:"even though …", h:"אפילו ש…, למרות ש…"},
+      {e:"even though …", h:"אף על פי ש…, למרות ש…"},
       {e:"However, …", h:"עם זאת, …"},
       {e:"… so that …", h:"… כדי ש…"},
       {e:"That's why …", h:"בגלל זה …"}

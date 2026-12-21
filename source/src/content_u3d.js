@@ -27,7 +27,7 @@ window.UNITS.push({
     chunks: [
       {e:"If you want, I'll …", h:"אם תרצה, אני …"},
       {e:"If I have time, I'll …", h:"אם יהיה לי זמן, …"},
-      {e:"If it rains, …", h:"אם יירד גשם, …"},
+      {e:"If it rains, …", h:"אם ירד גשם, …"},
       {e:"When I get home, I'll …", h:"כשאגיע הביתה, …"},
       {e:"as soon as …", h:"ברגע ש…"},
       {e:"unless …", h:"אלא אם כן …"},
@@ -35,7 +35,7 @@ window.UNITS.push({
     ],
     sections: [
       {h:"מה זה אומר", p:[
-        "תנאי אמיתי: משהו שבהחלט יכול לקרות, ומה יקרה אם הוא יקרה. If it rains, we'll stay home (אם יירד גשם, נישאר בבית). If you need help, call me (אם תצטרך עזרה, תתקשר אליי)."
+        "תנאי אמיתי: משהו שבהחלט יכול לקרות, ומה יקרה אם הוא יקרה. If it rains, we'll stay home (אם ירד גשם, נישאר בבית). If you need help, call me (אם תצטרך עזרה, תתקשר אליי)."
       ]},
       {h:"איך בונים את זה", p:[
         "§If + הווה פשוט, will + פועל בבסיס",
@@ -67,7 +67,7 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אם יירד גשם, נישאר בבית", e:"If it rains, we'll stay home.", n:"״אם יירד״ בעברית הוא עתיד. באנגלית אחרי if בא הווה (rains), וה־will מופיע רק בחלק השני."},
+      {h:"אם ירד גשם, נישאר בבית", e:"If it rains, we'll stay home.", n:"״אם ירד״ בעברית הוא עתיד. באנגלית אחרי if בא הווה (rains), וה־will מופיע רק בחלק השני."},
       {h:"אם תצטרך עזרה, תתקשר אליי", e:"If you need help, call me.", n:"החלק השני לא חייב להיות עתיד. אפשר גם לבקש: call me."},
       {h:"כשאגיע הביתה, אתקשר אליך", e:"When I get home, I'll call you.", n:"אחרי when של עתיד בא הווה, בדיוק כמו אחרי if: When I get home, ולא When I will get."},
       {h:"ברגע שאדע, אגיד לך", e:"As soon as I know, I'll tell you.", n:"as soon as הוא ״ברגע ש…״. גם אחריו הווה: As soon as I know."},
@@ -75,20 +75,20 @@ window.UNITS.push({
       {h:"מה תעשה אם לא תקבל את העבודה?", e:"What will you do if you don't get the job?", n:"בשאלה will עובר לפני you. החלק של if נשאר בהווה, גם כשהוא בסוף: if you don't get."}
     ],
     pairs: [
-      {a:["If it rains, we'll stay home.","אם יירד גשם, נישאר בבית."], b:["When it rains, we stay home.","כשיורד גשם, אנחנו נשארים בבית (תמיד)."], w:"If … we'll stay: פעם אחת, ואולי לא יקרה. When … we stay: כל פעם שיורד גשם, תמיד."},
+      {a:["If it rains, we'll stay home.","אם ירד גשם, נישאר בבית."], b:["When it rains, we stay home.","כשיורד גשם, אנחנו נשארים בבית (תמיד)."], w:"If … we'll stay: פעם אחת, ואולי לא יקרה. When … we stay: כל פעם שיורד גשם, תמיד."},
       {a:["If I see him, I'll tell him.","אם אראה אותו, אגיד לו (אולי אראה)."], b:["When I see him, I'll tell him.","כשאראה אותו, אגיד לו (בטוח שאראה)."], w:"if: לא בטוח שאפגוש אותו. when: ברור שאפגוש, רק לא יודע מתי. בעברית ההבדל הוא ״אם״ מול ״כש…״."},
       {a:["I'll come if I'm not sick.","אבוא אם לא אהיה חולה."], b:["I'll come unless I'm sick.","אבוא, אלא אם כן אהיה חולה."], w:"אותה משמעות, שתי דרכים. ב־unless ה״לא״ כבר בפנים, ולכן לא אומרים unless I'm not."},
       {a:["If you're tired, go to sleep.","אם אתה עייף, לך לישון."], b:["If you're tired, you should rest.","אם אתה עייף, כדאי לך לנוח."], w:"אחרי If you're tired יכולה לבוא פקודה חברית (go to sleep) או עצה עדינה יותר (you should rest)."}
     ],
     examples: [
-      {e:"If it rains, we'll stay home.", h:"אם יירד גשם, נישאר בבית.", c:"daily"},
+      {e:"If it rains, we'll stay home.", h:"אם ירד גשם, נישאר בבית.", c:"daily"},
       {e:"If you need help, call me.", h:"אם תצטרך עזרה, תתקשר אליי.", c:"friends"},
       {e:"When I get home, I'll call you.", h:"כשאגיע הביתה, אתקשר אליך.", c:"home"},
       {e:"I'll tell him if I see him.", h:"אגיד לו אם אראה אותו.", c:"work"},
       {e:"If you're tired, go to sleep.", h:"אם אתה עייף, לך לישון.", c:"feel"},
       {e:"As soon as I know, I'll tell you.", h:"ברגע שאדע, אגיד לך.", c:"work"},
       {e:"What will you do if you don't get the job?", h:"מה תעשה אם לא תקבל את העבודה?", c:"work"},
-      {e:"If we leave now, we'll catch the train.", h:"אם נצא עכשיו, נספיק את הרכבת.", c:"travel"},
+      {e:"If we leave now, we'll catch the train.", h:"אם נצא עכשיו, נספיק לתפוס את הרכבת.", c:"travel"},
       {e:"I'll be there unless I'm sick.", h:"אהיה שם, אלא אם כן אהיה חולה.", c:"friends"},
       {e:"If you heat ice, it melts.", h:"אם מחממים קרח, הוא נמס.", c:"learn", n:"זו אמת כללית שנכונה תמיד, ולכן הווה בשני החלקים, בלי will."},
       {e:"If the app crashes, restart your phone.", h:"אם האפליקציה קורסת, תפעיל מחדש את הטלפון.", c:"tech"},
@@ -112,7 +112,7 @@ window.UNITS.push({
       {e:"If you mix blue and yellow, you get green.", h:"אם מערבבים כחול וצהוב, מקבלים ירוק.", c:"learn"},
       {e:"I'll feel better after I sleep.", h:"ארגיש טוב יותר אחרי שאשן.", c:"feel"},
       {e:"If it's cold, take a jacket.", h:"אם קר, קח מעיל.", c:"daily"},
-      {e:"If the price goes down, I'll buy it.", h:"אם המחיר יירד, אקנה את זה.", c:"tech"}
+      {e:"If the price goes down, I'll buy it.", h:"אם המחיר ירד, אקנה את זה.", c:"tech"}
     ]
   },
   {
@@ -203,7 +203,7 @@ window.UNITS.push({
       {e:"If I didn't have to work, I'd sleep late.", h:"אם לא הייתי צריך לעבוד, הייתי ישן עד מאוחר.", c:"daily"},
       {e:"What would you change if you were the boss?", h:"מה היית משנה אם היית הבוס?", c:"work"},
       {e:"If I spoke English better, I'd feel more confident.", h:"אם הייתי מדבר אנגלית טוב יותר, הייתי מרגיש בטוח יותר.", c:"learn"},
-      {e:"I wish I could cook like my mother.", h:"הלוואי שהייתי יודע לבשל כמו אמא שלי.", c:"food"},
+      {e:"I wish I could cook like my mother.", h:"הלוואי שהייתי יודע לבשל כמו אימא שלי.", c:"food"},
       {e:"If the app were faster, more people would use it.", h:"אם האפליקציה הייתה מהירה יותר, יותר אנשים היו משתמשים בה.", c:"tech"},
       {e:"If I had a dog, I'd walk it every morning.", h:"אם היה לי כלב, הייתי מוציא אותו כל בוקר.", c:"home"},
       {e:"Would you move abroad if you had the chance?", h:"היית עובר לחו״ל אם הייתה לך הזדמנות?", c:"travel"},
@@ -214,17 +214,17 @@ window.UNITS.push({
       {e:"If we ate out every night, we'd spend too much.", h:"אם היינו אוכלים בחוץ כל ערב, היינו מוציאים יותר מדי.", c:"food"},
       {e:"He'd help you if you asked him.", h:"הוא היה עוזר לך אם היית מבקש ממנו.", c:"work"},
       {e:"If I were rich, I'd open a school.", h:"אם הייתי עשיר, הייתי פותח בית ספר.", c:"learn"},
-      {e:"If you could have any job, what would it be?", h:"אם היית יכול לעבוד בכל עבודה, מה היא הייתה?", c:"work"},
+      {e:"If you could have any job, what would it be?", h:"אם היית יכול לבחור כל עבודה שתרצה, מה היית בוחר?", c:"work"},
       {e:"I wouldn't worry about it.", h:"לא הייתי דואג בגלל זה.", c:"feel"},
       {e:"If I had a robot, it would do the dishes.", h:"אם היה לי רובוט, הוא היה שוטף את הכלים.", c:"tech"},
       {e:"If it snowed in Tel Aviv, everyone would go crazy.", h:"אם היה יורד שלג בתל אביב, כולם היו משתגעים.", c:"daily"},
-      {e:"It would be nice to have a garden.", h:"היה נחמד שתהיה לנו גינה.", c:"home"}
+      {e:"It would be nice to have a garden.", h:"היה נחמד אם הייתה לנו גינה.", c:"home"}
     ]
   }
   ],
   traps: [
-    {t:"if1", h:"אם יירד גשם, נישאר בבית.", w:"If it will rain, we'll stay home.", o:["If it rains, we'll stay home.","If it will rain, we'll stay home.","If it rains, we stay home tomorrow."],
-     y:"אחרי if בא הווה פשוט, גם כשמדברים על העתיד: If it rains. will בא רק בחלק השני (we'll stay). בעברית ״אם יירד״ בעתיד, ולכן זו הטעות הנפוצה ביותר. בלי will בחלק השני (we stay) עם tomorrow לא טבעי."},
+    {t:"if1", h:"אם ירד גשם, נישאר בבית.", w:"If it will rain, we'll stay home.", o:["If it rains, we'll stay home.","If it will rain, we'll stay home.","If it rains, we stay home tomorrow."],
+     y:"אחרי if בא הווה פשוט, גם כשמדברים על העתיד: If it rains. will בא רק בחלק השני (we'll stay). בעברית ״אם ירד״ בעתיד, ולכן זו הטעות הנפוצה ביותר. בלי will בחלק השני (we stay) עם tomorrow לא טבעי."},
     {t:"if1", h:"כשאגיע הביתה, אתקשר אליך.", w:"When I will get home, I'll call you.", o:["When I get home, I'll call you.","When I will get home, I'll call you.","When I get home, I call you."],
      y:"אחרי when (וגם as soon as, before, after, until) בא הווה, גם בעתיד: When I get home. will רק בחלק השני. בלי will בחלק השני (I call you) זה נשמע כמו הרגל, ולא כמו הבטחה."},
     {t:"if1", h:"אם תצטרך עזרה, תתקשר אליי.", w:"If you will need help, call me.", o:["If you need help, call me.","If you will need help, call me.","If you needed help, call me."],

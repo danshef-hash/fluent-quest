@@ -95,7 +95,7 @@ window.UNITS.push({
       {e:"That's a good point. However, we don't have the budget.", h:"זו נקודה טובה. עם זאת, אין לנו תקציב.", c:"work"},
       {e:"I don't quite agree with that.", h:"אני לא ממש מסכים עם זה.", c:"learn"},
       {e:"You're right about the price, but the quality matters too.", h:"אתה צודק לגבי המחיר, אבל גם האיכות חשובה.", c:"fun"},
-      {e:"I understand, but I'm worried about the deadline.", h:"אני מבין, אבל אני חושש בגלל הדדליין.", c:"work"},
+      {e:"I understand, but I'm worried about the deadline.", h:"אני מבין, אבל אני חושש לגבי הדדליין.", c:"work"},
       {e:"Have we thought about asking the client?", h:"חשבנו לשאול את הלקוח?", c:"work"},
       {e:"I'm not convinced that's the best option.", h:"אני לא משוכנע שזו האפשרות הכי טובה.", c:"work"},
       {e:"That makes sense, but what about the cost?", h:"זה הגיוני, אבל מה לגבי העלות?", c:"work"},
@@ -115,7 +115,7 @@ window.UNITS.push({
       {e:"Fair enough, but let's think about it again.", h:"הוגן, אבל בוא נחשוב על זה שוב.", c:"friends"},
       {e:"I don't think that's quite right.", h:"אני לא חושב שזה ממש נכון.", c:"learn"},
       {e:"That might be a bit too ambitious.", h:"זה אולי קצת שאפתני מדי.", c:"work"},
-      {e:"Sorry, but I have to disagree.", h:"סליחה, אבל אני חייב לחלוק.", c:"work"},
+      {e:"Sorry, but I have to disagree.", h:"סליחה, אבל אני חייב לחלוק עליך.", c:"work"},
       {e:"I'm with you on the design, but not on the price.", h:"אני איתך לגבי העיצוב, אבל לא לגבי המחיר.", c:"fun"},
       {e:"Let's agree to disagree.", h:"בואו נסכים שאנחנו לא מסכימים.", c:"friends"}
     ]
@@ -205,7 +205,7 @@ window.UNITS.push({
       {e:"Unfortunately, the room isn't available.", h:"לצערנו, החדר לא פנוי.", c:"travel"},
       {e:"Could you speak a little more slowly, please?", h:"תוכל לדבר קצת יותר לאט, בבקשה?", c:"learn"},
       {e:"Have you thought about adding a summary?", h:"חשבת להוסיף סיכום?", c:"work"},
-      {e:"I'm afraid there's been a misunderstanding.", h:"נראה לי שהייתה אי הבנה.", c:"work"},
+      {e:"I'm afraid there's been a misunderstanding.", h:"נראה לי שהייתה אי־הבנה.", c:"work"},
       {e:"Would it be possible to get a discount?", h:"יהיה אפשר לקבל הנחה?", c:"fun"},
       {e:"Thanks for asking, but I'll pass this time.", h:"תודה ששאלת, אבל הפעם אוותר.", c:"food"},
       {e:"Could you just confirm the time?", h:"תוכל רק לאשר את השעה?", c:"work"},

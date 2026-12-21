@@ -70,7 +70,7 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אני הולך לבקר את ההורים בסוף השבוע", e:"I'm going to visit my parents this weekend.", n:"ההחלטה כבר התקבלה, ולכן going to. ״ההורים״ שלי: צריך לומר my parents."},
+      {h:"אני הולך לבקר את ההורים בסוף השבוע", e:"I'm going to visit my parents this weekend.", n:"ההחלטה כבר התקבלה, ולכן going to. בעברית ״את ההורים״, ובאנגלית אומרים של מי: my parents."},
       {h:"מה אתה מתכנן לעשות?", e:"What are you going to do?", n:"are עובר לפני you. כל השאר נשאר במקום."},
       {h:"עומד לרדת גשם", e:"It's going to rain.", n:"רואים עננים עכשיו, ויודעים מה עומד לקרות. למזג אוויר צריך It."},
       {h:"קבעתי עם דנה בשש", e:"I'm meeting Dana at six.", n:"״קבעתי עם״ הוא פגישה עם שעה ידועה. באנגלית מתארים אותה עם ing, כאילו היא כבר בדרך."},
@@ -94,7 +94,7 @@ window.UNITS.push({
       {e:"They're going to get married in June.", h:"הם מתחתנים ביוני.", c:"friends"},
       {e:"I'm going to learn Python this year.", h:"השנה אני הולך ללמוד פייתון.", c:"tech"},
       {e:"He's going to call you back in ten minutes.", h:"הוא יחזור אליך בעוד עשר דקות.", c:"work"},
-      {e:"We're going to have a baby!", h:"אנחנו הולכים להיות הורים!", c:"home"},
+      {e:"We're going to have a baby!", h:"אנחנו עומדים להיות הורים!", c:"home"},
       {e:"I'm going to take a short break.", h:"אני הולך לקחת הפסקה קצרה.", c:"work"},
       {e:"Is it going to be expensive?", h:"זה הולך להיות יקר?", c:"food"},
       {e:"Look at the traffic! We're going to be late.", h:"תראה את הפקקים! אנחנו הולכים לאחר.", c:"travel", n:"רואים את הפקק ומבינים מה יקרה. כשיש סימן ברור עכשיו, אומרים going to ולא will."},
@@ -111,10 +111,10 @@ window.UNITS.push({
       {e:"We're going to move in two months.", h:"אנחנו עוברים דירה בעוד חודשיים.", c:"home", n:"in two months הוא ״בעוד חודשיים״. in לפני משך זמן פירושו ״בעוד״."},
       {e:"He's not going to like this.", h:"הוא לא הולך לאהוב את זה.", c:"feel"},
       {e:"I'm gonna call you later.", h:"אני אתקשר אליך אחר כך.", c:"friends", n:"gonna הוא איך ש־going to נשמע בדיבור מהיר. שומעים את זה הרבה, אבל לא כותבים את זה במייל רשמי."},
-      {e:"Where are you going to stay?", h:"איפה אתם מתכוונים להתארח?", c:"travel"},
+      {e:"Where are you going to stay?", h:"איפה אתם מתכוונים להתאכסן?", c:"travel"},
       {e:"I'm going to start studying for the exam.", h:"אני הולך להתחיל ללמוד למבחן.", c:"learn"},
       {e:"Who's going to drive?", h:"מי הולך לנהוג?", c:"travel"},
-      {e:"The kids are going to sleep at their grandparents' house.", h:"הילדים הולכים לישון אצל סבא וסבתא.", c:"home"},
+      {e:"The kids are going to sleep at their grandparents' house.", h:"הילדים יישנו אצל סבא וסבתא.", c:"home"},
       /* richer words, the same grammar */
       {e:"We're going to launch the product in March.", h:"אנחנו הולכים להשיק את המוצר במרץ.", c:"work", r:1},
       {e:"I'm going to apply for the position.", h:"אני מתכוון להגיש מועמדות לתפקיד.", c:"work", r:1},
@@ -140,10 +140,10 @@ window.UNITS.push({
     hint: ["החלטה ברגע הזה, הבטחה או הצעה? will (בקיצור 'll) + פועל בבסיס","will לא משתנה ובלי to: I'll call, she'll call","שלילה: won't. שאלה: Will you…? הצעה: Shall I…?","דעה על העתיד: I think … will / I don't think … will"],
     dis: ["going","to","do","am"],
     chunks: [
-      {e:"I'll …", h:"אני …ה (החלטה עכשיו)", n:"אחריו הפועל כמו במילון: I'll call. I'll help."},
+      {e:"I'll …", h:"אני א… (החלטה עכשיו)", n:"אחריו הפועל כמו במילון: I'll call. I'll help."},
       {e:"I'll have the …", h:"אני אקח את ה… (הזמנה)", n:"כך מזמינים במסעדה, עם please בסוף."},
       {e:"I'll call you.", h:"אתקשר אליך.", n:"הבטחה. אפשר להוסיף זמן: I'll call you tomorrow."},
-      {e:"I won't …", h:"לא …ה (מבטיח)", n:"הבטחה שלא לעשות: I won't forget. I won't be late."},
+      {e:"I won't …", h:"לא א… (מבטיח)", n:"הבטחה שלא לעשות: I won't forget. I won't be late."},
       {e:"Will you …?", h:"תוכל …? / האם …?", n:"בדרך כלל בקשה: Will you help me?"},
       {e:"Don't worry, it'll be fine.", h:"אל תדאג, יהיה בסדר.", n:"it'll הוא הקיצור של it will, והוא נשמע ״אִיטְל״. ביטוי קבוע להרגעה."},
       {e:"Shall I …?", h:"ש…? (הצעה)", n:"ככה מציעים לעשות משהו בשביל מישהו: Shall I open the window? הוא מעט רשמי, ונפוץ יותר בבריטניה."},
@@ -165,7 +165,7 @@ window.UNITS.push({
         "הצעה: Shall I…? או Should I…?: Shall I open the window? (שאפתח את החלון?)."
       ]},
       {h:"דעה על העתיד", p:[
-        "כשמנחשים מה יקרה: I think it'll rain (אני חושב שיירד גשם). She'll probably be late (היא כנראה תאחר). Maybe I'll join you (אולי אצטרף אליכם).",
+        "כשמנחשים מה יקרה: I think it'll rain (אני חושב שירד גשם). She'll probably be late (היא כנראה תאחר). Maybe I'll join you (אולי אצטרף אליכם).",
         "בשלילה מזיזים את ה״לא״ ל־think: I don't think he'll come. I think he won't come אפשרי, אבל פחות טבעי.",
         "probably בא אחרי will (She'll probably…), ו־maybe בתחילת המשפט."
       ]},
@@ -180,7 +180,7 @@ window.UNITS.push({
         "I want the pasta נכון דקדוקית, אבל נשמע חד מול מלצר.","במלון ובחנות זה אותו דבר: I'll pay by card (אשלם בכרטיס). We'll take two tickets (ניקח שני כרטיסים). בעברית אומרים ״אני אקח״, גם כן בעתיד, ולכן כאן התרגום הישיר דווקא עובד."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית ״אתקשר אליך״ זו מילה אחת. באנגלית יש שני חלקים: 'll ו־call, ולכן יוצא I will to call (כמו ״הולך ל…״) או I'll calling.",
+        "בעברית ״אתקשר״ היא מילה אחת. באנגלית יש שני חלקים: 'll ו־call, ולכן יוצא I will to call (כמו ״הולך ל…״) או I'll calling.",
         "ועוד: בעברית משתמשים בעתיד גם כדי לבקש: ״תתקשר אליי״. באנגלית זה לא will אלא הוראה, בלי מי שעושה: Call me. ובנימוס: Can you call me?"
       ]},
       {h:"מה דובר אנגלית שומע", p:[
@@ -190,7 +190,7 @@ window.UNITS.push({
       ]}
     ],
     bridges: [
-      {h:"אני אקח את הפסטה", e:"I'll have the pasta.", n:"כשמזמינים במסעדה מחליטים ברגע זה, ולכן I'll. ״לקחת״ מנה הוא have, לא take."},
+      {h:"אני אקח את הפסטה", e:"I'll have the pasta.", n:"כשמזמינים במסעדה מחליטים ברגע זה, ולכן I'll. ״לקחת״ מנה הוא בדרך כלל have. take נפוץ יותר בחנות: I'll take this one."},
       {h:"אתקשר אליך מחר", e:"I'll call you tomorrow.", n:"הבטחה: I'll. אחריו call כמו במילון, בלי to."},
       {h:"יהיה בסדר", e:"It'll be fine.", n:"״יהיה בסדר״ בלי מי. באנגלית מוסיפים It, ו־be נשאר כמו במילון."},
       {h:"לא אספר לאף אחד", e:"I won't tell anyone.", n:"won't הוא הקיצור של will not. אחריו anyone ולא nobody, כדי לא לשלול פעמיים."},
@@ -267,7 +267,7 @@ window.UNITS.push({
     {t:"wil", h:"אני אקח את הפסטה (במסעדה).", w:"I want the pasta.", o:["I'll have the pasta, please.","I want the pasta.","I will to have the pasta."],
      y:"במסעדה מזמינים עם will: I'll have the pasta, please. זו החלטה ברגע ההזמנה. I want the pasta נכון דקדוקית, אבל נשמע חד מול מלצר. I will to have שגוי כי אחרי will אין to."},
     {t:"wil", h:"אתקשר אליך מחר.", w:"I will to call you tomorrow.", o:["I'll call you tomorrow.","I will to call you tomorrow.","I'll calling you tomorrow."],
-     y:"אחרי will בא הפועל בבסיס, בלי to ובלי ing: I'll call you. בעברית ״אני אתקשר״ היא מילה אחת, ולכן מתפתים להוסיף to, כמו ב־going to. I'll calling מערבב שני מבנים."},
+     y:"אחרי will בא הפועל בבסיס, בלי to ובלי ing: I'll call you. בעברית ״אתקשר״ היא מילה אחת, ולכן מתפתים להוסיף to, כמו ב־going to. I'll calling מערבב שני מבנים."},
     {t:"wil", h:"לא אספר לאף אחד.", w:"I will not to tell anyone.", o:["I won't tell anyone.","I will not to tell anyone.","I don't will tell anyone."],
      y:"השלילה של will: won't (will not), ואחריו הפועל בבסיס: I won't tell anyone. to לא בא אחרי will. don't לא בא עם will, כי will הוא קרון שמקבל not בעצמו."},
     {t:"wil", h:"אני לא חושב שהוא יבוא.", w:"I not think he will come.", o:["I don't think he'll come.","I not think he will come.","I don't think he will to come."],

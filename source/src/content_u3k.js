@@ -83,7 +83,7 @@ He taught {himself} to play the guitar.|הוא לימד את עצמו לנגן �
 The kids dressed {themselves} this morning.|הילדים התלבשו בעצמם הבוקר.|home|״התלבשו״ הוא got dressed. כאן מדגישים שהם עשו את זה לבדם, ולכן dressed themselves.
 I don't like traveling {by myself}.|אני לא אוהב לטייל לבד.|travel
 Can you do it {on your own}?|אתה יכול לעשות את זה לבד?|work
-We don't see {each other} very often.|אנחנו לא מתראים לעיתים קרובות.|friends|״מתראים״ היא מילה אחת בעברית. באנגלית see each other.
+We don't see {each other} very often.|אנחנו לא מתראים לעתים קרובות.|friends|״מתראים״ היא מילה אחת בעברית. באנגלית see each other.
 The computer turned {itself} off.|המחשב כיבה את עצמו.|tech
 I looked at {myself} in the mirror.|הסתכלתי על עצמי במראה.|daily
 She blames {herself} for the accident.|היא מאשימה את עצמה בתאונה.|feel

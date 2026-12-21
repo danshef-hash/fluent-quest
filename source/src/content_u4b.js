@@ -109,7 +109,7 @@ window.UNITS.push({
       {e:"The app must have updated overnight.", h:"האפליקציה בטח התעדכנה בלילה.", c:"tech"},
       {e:"You can't be serious!", h:"אתה לא רציני!", c:"feel"},
       {e:"They must have got lost.", h:"הם בטח הלכו לאיבוד.", c:"travel"},
-      {e:"The cake must have taken hours to make.", h:"העוגה הזאת בטח לקחה שעות להכין.", c:"food"},
+      {e:"The cake must have taken hours to make.", h:"להכין את העוגה הזאת בטח לקח שעות.", c:"food"},
       {e:"He must have studied a lot.", h:"הוא בטח למד הרבה.", c:"learn"}
     ]
   },
@@ -158,7 +158,7 @@ window.UNITS.push({
       ]},
       {h:"על עכשיו ועל העתיד", p:[
         "על מה שקורה עכשיו אומרים might be, בלי have: She might be in a meeting (אולי היא בישיבה).",
-        "על העתיד אומרים might והפועל כמו במילון: It might rain later (אולי יירד גשם אחר כך)."
+        "על העתיד אומרים might והפועל כמו במילון: It might rain later (אולי ירד גשם אחר כך)."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
         "״אולי הוא שכח״ יוצא Maybe he forgot. זה נכון לגמרי ואפשר להמשיך לומר את זה. הכלי הזה נותן לך דרך נוספת, שנשמעת שקולה יותר: He might have forgotten.",
@@ -190,7 +190,7 @@ window.UNITS.push({
       {e:"The email may have gone to spam.", h:"ייתכן שהמייל הלך לספאם.", c:"tech"},
       {e:"He could have taken the wrong train.", h:"אולי הוא עלה על הרכבת הלא נכונה.", c:"travel"},
       {e:"They might not have received the invitation.", h:"אולי הם לא קיבלו את ההזמנה.", c:"friends"},
-      {e:"It might rain later.", h:"אולי יירד גשם אחר כך.", c:"daily"},
+      {e:"It might rain later.", h:"אולי ירד גשם אחר כך.", c:"daily"},
       {e:"You may have heard about our new product.", h:"ייתכן ששמעתם על המוצר החדש שלנו.", c:"work"},
       {e:"She could be right.", h:"ייתכן שהיא צודקת.", c:"learn"},
       {e:"The shop might be closed today.", h:"אולי החנות סגורה היום.", c:"fun"},

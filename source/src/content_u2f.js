@@ -65,7 +65,7 @@ window.UNITS.push({
         "מבינים לפי ההקשר: אף אחד לא מחייב אותך להיות עייף."
       ]},
       {h:"למה זה קשה לדוברי עברית", p:[
-        "בעברית ״חייב ללכת״ עם ל׳, ולכן יוצא must to go. אחרי must אין to: I must go. אחרי have הוא דווקא חובה: I have to go.",
+        "בעברית ״חייב ללכת״ עם ל׳, ולכן יוצא must to go. אחרי must אין to: I must go. אחרי have ה־to דווקא חובה: I have to go.",
         "״לא חייב״ מתורגם ל־don't must או ל־mustn't, ו־mustn't פירושו בעצם ״אסור״. זו טעות שמשנה את המשמעות לגמרי.",
         "בשאלה יוצא Do I must go?, או Must I go? שנשמע ישן ורשמי. הדרך הרגילה היא Do I have to go?",
         "ובעברית ״צריך״ מתאים גם לדבר וגם לפעולה: ״אני צריך עזרה״, ״אני צריך ללכת״. באנגלית לפני דבר בא רק need: I need help. לפני פעולה אפשר I have to go, או I need to go."
@@ -81,7 +81,7 @@ window.UNITS.push({
     ],
     pairs: [
       {a:["You don't have to come.","אתה לא חייב לבוא (אבל מותר)."], b:["You mustn't come.","אסור לך לבוא."], w:"חשוב מאוד: don't have to משאיר לך בחירה. mustn't לא משאיר. אם תחליף ביניהם, תאסור על מישהו במקום לפטור אותו."},
-      {a:["I have to work.","אני חייב לעבוד (הבוס, לוח הזמנים)."], b:["I must call my mom.","אני חייב להתקשר לאמא (אני מרגיש שצריך)."], w:"have to: מישהו או משהו מחייב אותי, כמו הבוס או השעון. must: אני עצמי מרגיש שצריך. אם אתה לא בטוח, have to תמיד מתאים."},
+      {a:["I have to work.","אני חייב לעבוד (הבוס, לוח הזמנים)."], b:["I must call my mom.","אני חייב להתקשר לאימא (אני מרגיש שצריך)."], w:"have to: מישהו או משהו מחייב אותי, כמו הבוס או השעון. must: אני עצמי מרגיש שצריך. אם אתה לא בטוח, have to תמיד מתאים."},
       {a:["I have to go.","אני חייב ללכת."], b:["I had to go.","הייתי חייב ללכת."], w:"had to הוא העבר של שניהם, גם של have to וגם של must. אחריו הפועל כמו במילון."},
       {a:["You must wear a helmet.","חובה לחבוש קסדה."], b:["You must be tired.","אתה בטח עייף."], w:"אחרי must פעולה (wear) היא בדרך כלל חובה. אחרי must המילה be עם תיאור (be tired) היא בדרך כלל ניחוש: ״אתה בטח…״."}
     ],
@@ -93,7 +93,7 @@ window.UNITS.push({
       {e:"We had to wait two hours.", h:"היינו חייבים לחכות שעתיים.", c:"travel"},
       {e:"You must wear a seatbelt.", h:"חובה לחגור חגורת בטיחות.", c:"travel"},
       {e:"You can't smoke here.", h:"אסור לעשן פה.", c:"daily"},
-      {e:"I must call my mom tonight.", h:"אני חייב להתקשר לאמא שלי הערב.", c:"home"},
+      {e:"I must call my mom tonight.", h:"אני חייב להתקשר לאימא שלי הערב.", c:"home"},
       {e:"Does he have to work late?", h:"הוא חייב לעבוד עד מאוחר?", c:"work"},
       {e:"You mustn't touch that.", h:"אסור לך לגעת בזה.", c:"home"},
       {e:"I don't have to go to work today.", h:"אני לא חייב ללכת לעבודה היום.", c:"work"},
@@ -194,7 +194,7 @@ window.UNITS.push({
       {h:"לא כדאי לך לאכול את זה", e:"You shouldn't eat that.", n:"״לא כדאי״ הוא shouldn't. אחריו הפועל כמו במילון."},
       {h:"כדאי שאתקשר אליו?", e:"Should I call him?", n:"should עובר לפני I, בלי do. כך מבקשים עצה."},
       {h:"מה כדאי לי לעשות?", e:"What should I do?", n:"What בהתחלה, אחריו should, ואז I. בעברית הסדר לא משתנה, ולכן קל לטעות."},
-      {h:"כדאי לך למהר", e:"You'd better hurry.", n:"You'd better הוא ״כדאי לך, ומהר״: יש כאן אזהרה. ה־'d הוא had, ואחריו הפועל בלי to."},
+      {h:"כדאי לך למהר", e:"You'd better hurry.", n:"You'd better הוא ״כדאי לך, אחרת…״: יש כאן אזהרה. ה־'d הוא had, ואחריו הפועל בלי to."},
       {h:"אני לא חושב שכדאי לך ללכת", e:"I don't think you should go.", n:"ה״לא״ עובר ל־think, ו־should נשאר חיובי. כך זה נשמע עדין יותר."}
     ],
     pairs: [

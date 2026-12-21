@@ -195,7 +195,7 @@ The movie {must be} good because everyone loves it.|הסרט בטח טוב, כי
   traps: FQ_ASK("trap", {mby: `
 אולי ירד גשם.|It might rain.|It might to rain.|It maybe rain.|אחרי might הפועל בא מיד ונקי, כמו אחרי can ו־will. maybe היא מילה אחרת: היא באה לפני משפט שלם, Maybe it'll rain, ולא נצמדת לפועל.
 אולי הוא חולה.|Maybe he's sick.|He maybe sick.|Maybe he sick.|״חולה״ הוא תיאור, ולכן צריך is. maybe לא מחליפה אותו. אפשר גם בדרך השנייה: He might be sick, ושם be מחליפה את is. בשתי הדרכים יש פועל אחד, לא אפס.
-אולי לא אבוא.|I might not come.|I don't might come.|I might don't come.|might היא מילה קטנה, והיא עושה את השלילה לבד: might not. don't לא עומדת לידה, לא לפניה ולא אחריה. כך גם עם can ו־will: can not, will not.
+אולי לא אבוא.|I might not come.|I don't might come.|I might don't come.|might היא מילה קטנה, והיא עושה את השלילה לבד: might not. don't לא עומדת לידה, לא לפניה ולא אחריה. כך גם עם can ו־will: cannot, will not.
 יכול להיות שהיא יודעת.|She might know.|It can be that she knows.|She can be know.|״יכול להיות ש…״ לא מתורגם מילה במילה. באנגלית זו מילה אחת ליד הפועל: might או may. can be know הוא שני פעלים בלי חיבור ביניהם.
 אולי היא תאחר.|She may be late.|She maybe late.|She may late.|may be בשתי מילים: may ועוד הפועל be, כי late הוא תיאור. maybe במילה אחת באה לפני משפט: Maybe she'll be late. בלי be אין פועל במשפט.`, bet: `
 אתה בטח עייף.|You must be tired.|You must tired.|You must to be tired.|״עייף״ הוא תיאור, ולכן צריך be אחרי must. בלי be אין פועל במשפט. to מיותרת, כי אחרי must הפועל בא מיד, כמו אחרי can ואחרי will.

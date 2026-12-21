@@ -64,7 +64,7 @@ window.UNITS.push({
         "some, any, no מתחברים ל־thing (דבר), one או body (אדם), ו־where (מקום).",
         "בחיוב: something, someone, somewhere. בשאלה ובשלילה: anything, anyone, anywhere. עם פועל חיובי, במשמעות שלילית: nothing, nobody (no one), nowhere.",
         "I didn't see anyone = I saw nobody (לא ראיתי אף אחד). Nobody knows (אף אחד לא יודע): nobody מתנהג כמו he, ולכן knows עם s.",
-        "אותו כלל עובד עם something: Do you want something to drink? (ולא anything, כי מצפים ל״כן״)."
+        "אותו כלל עובד עם something: Do you want something to drink? (גם anything נכון, אבל something נשמע כמו הצעה שמצפה ל״כן״)."
       ]},
       {h:"any במשפט חיובי: ״כל … שהוא״", p:[
         "You can call me any time (בכל שעה שתרצה). Take any seat (שב איפה שתרצה). Anyone can learn this (כל אחד יכול).","בעברית זה ״כל״: בכל זמן, כל אחד, כל דבר. אבל every שונה מ־any: every day הוא כל הימים, אחד אחרי השני, ו־any day הוא יום אחד, לא משנה איזה. You can come any day: תבחר יום אחד שנוח לך."
@@ -117,7 +117,7 @@ window.UNITS.push({
       {e:"Is there any problem with the app?", h:"יש בעיה כלשהי עם האפליקציה?", c:"tech"},
       {e:"I don't need any help, thanks.", h:"אני לא צריך עזרה, תודה.", c:"daily"},
       {e:"There's no internet in the room.", h:"אין אינטרנט בחדר.", c:"tech"},
-      {e:"Do you want something to drink?", h:"אתה רוצה משהו לשתות?", c:"friends", n:"כשמציעים משהו אומרים something ולא anything, כי מצפים לתשובה ״כן״."},
+      {e:"Do you want something to drink?", h:"אתה רוצה משהו לשתות?", c:"friends", n:"כשמציעים משהו אומרים לרוב something, כי מצפים לתשובה ״כן״. גם anything נכון כאן, רק פחות חם."},
       {e:"I have some free time this afternoon.", h:"יש לי קצת זמן פנוי היום אחר הצהריים.", c:"work"},
       {e:"We didn't have any problems.", h:"לא היו לנו בעיות.", c:"travel"},
       {e:"Someone left a bag here.", h:"מישהו השאיר פה תיק.", c:"travel"},
@@ -197,7 +197,7 @@ window.UNITS.push({
       {h:"למה זה קשה לדוברי עברית", p:[
         "בעברית ״הרבה״ אחד לכל דבר, ולכן יוצא much people, ו־a lot people בלי of.",
         "בעברית יש ״כמה״ אחד לכל דבר, ולכן יוצא How much people. אנשים סופרים, ולכן How many people.",
-        "״כמה״ בעברית משמשת גם להתפעלות: ״כמה יפה!״. באנגלית זה לא How much אלא So: It's so beautiful!"
+        "״כמה״ בעברית משמשת גם להתפעלות: ״כמה יפה!״. באנגלית זה לא How much אלא How או so: How beautiful! It's so beautiful!"
       ]}
     ],
     bridges: [

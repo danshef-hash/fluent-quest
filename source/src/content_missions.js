@@ -76,7 +76,7 @@ window.MISSIONS = {
       {e:"Thanks for coming. Whenever you're ready.", h:"פתח את המצגת: אמור על מה תדבר.", m:"Thank you. Today I'm going to talk about the progress of our learning app."},
       {e:"Good. How are the numbers this quarter?", h:"תאר: המשתמשים עלו ב־30 אחוז, והעלויות נשארו יציבות.", m:"The number of users rose by 30%, and our costs remained stable."},
       {e:"Impressive. But the launch was late, wasn't it?", h:"הודה: הייתם צריכים לבדוק את המערכת מוקדם יותר.", m:"Yes. We should have tested the system earlier."},
-      {e:"What would have happened if you had tested it earlier?", h:"אמור שהייתם משיקים בזמן.", m:"If we had tested it earlier, we would have launched on time."},
+      {e:"What would have happened if you had tested it earlier?", h:"אמור שאילו בדקתם מוקדם יותר, הייתם משיקים בזמן.", m:"If we had tested it earlier, we would have launched on time."},
       {e:"One of our clients complained. What did they say?", h:"מסור: הם אמרו שהאפליקציה איטית מדי.", m:"They said the app was too slow."},
       {e:"Why do you think it was slow?", h:"נחש: אולי השרת היה עמוס מדי.", m:"The server might have been overloaded."},
       {e:"I think we should launch in Spain next month.", h:"חלוק בנימוס, והצע לחכות שלושה חודשים.", m:"I see your point, but I'm worried it's too early. What if we waited three months?"},
@@ -85,8 +85,8 @@ window.MISSIONS = {
   }
   ,
   w5: {
-    id: "w5", world: 5, title: "פיץ' למשקיעים", who: "Rachel Stein · Partner, Northlight Ventures", them: "Rachel", me: "Founder", turns: 8, scene: null,
-    tools: ["cleft", "inv", "hedge", "polite", "frm", "phr", "col", "idm", "qa", "brg"], label: "משימת בוס: פיץ' למשקיעים",
+    id: "w5", world: 5, title: "פיץ׳ למשקיעים", who: "Rachel Stein · Partner, Northlight Ventures", them: "Rachel", me: "Founder", turns: 8, scene: null,
+    tools: ["cleft", "inv", "hedge", "polite", "frm", "phr", "col", "idm", "qa", "brg"], label: "משימת בוס: פיץ׳ למשקיעים",
     intro: "אתה מציג את הסטארט־אפ שלך לרייצ׳ל שטיין, שותפה בקרן הון סיכון. יש לך עשר דקות. היא מקשיבה, שואלת שאלות קשות, ובודקת אם אתה מבטיח יותר ממה שהנתונים אומרים. 8 תורות, בלי תיקונים באמצע, ובסוף משוב מפורט עם עד 3 תיקונים חשובים.",
     offline: "המאמן AI לא פעיל עכשיו, ולכן הפיץ׳ ירוץ במסלול קבוע של 8 תורות, ובסוף תשווה לתשובות לדוגמה. עם מפתח API וחיבור לאינטרנט רייצ׳ל מגיבה לתשובות שלך ונותנת משוב אישי.",
     start: "התחל את הפיץ׳", busy: "רייצ׳ל חושבת…", again: "פיץ׳ חדש", last: "המשוב מהפיץ׳ הקודם",
@@ -98,7 +98,7 @@ window.MISSIONS = {
     task: "Here is an investor meeting where a founder (the learner, a C1 speaker) pitches to Rachel, a venture capital partner.",
     q: [
       {e:"Welcome. So, in one sentence, what are you building?", h:"הדגש: מה שאתם בונים זה כלי שמראה למורים מה התלמידים באמת למדו.", m:"What we're building is a tool that shows teachers what their students really learned."},
-      {e:"And how much are you raising, and what for?", h:"אמור שאתם מגייסים שני מיליון דולר, בעיקר כדי לגייס מפתחים.", m:"We're raising two million dollars, mainly to hire developers."},
+      {e:"And how much are you raising, and what for?", h:"אמור שאתם מגייסים שני מיליון דולר, בעיקר כדי להעסיק מפתחים.", m:"We're raising two million dollars, mainly to hire developers."},
       {e:"Your deck says teachers love it. All of them?", h:"גדר: נראה שרוב המורים אוהבים אותו, ונוטים להשתמש בו כל יום.", m:"Most teachers seem to love it, and they tend to use it every day."},
       {e:"What's your traction so far?", h:"אמור בהיפוך: לא רק שההכנסות גדלו פי שלושה, אלא גם 40 בתי ספר משתמשים בכלי.", m:"Not only did our revenue grow three times, but 40 schools are also using the tool."},
       {e:"I heard your first version had problems.", h:"הכר בחשש, וגשר: הגרסה הראשונה הייתה איטית, ומה שאתה יכול לומר הוא שהחדשה מהירה הרבה יותר.", m:"That's a fair concern. The first version was slow. What I can tell you is that the new one is much faster."},

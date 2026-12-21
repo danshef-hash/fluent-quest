@@ -76,7 +76,7 @@ window.UNITS.push({
     ],
     pairs: [
       {same:1, a:["First of all…, second of all…","(נשמע ילדותי)"], b:["First of all…, secondly…","קודם כול…, שנית…"], w:"First of all פותח, אבל second of all ממשיך בצורה יומיומית. בדיבייט ובמצגת אומרים Secondly, או The second reason is. הקהל שומע שיש לך סדר, ויודע באיזה שלב של הטיעון אתה נמצא."},
-      {a:["This is meaning that…","(שגוי)"], b:["This means that…","פירוש הדבר ש…"], w:"mean מתאר משמעות, לא פעולה שקורית עכשיו, ולכן הוא לא מקבל am/is/are + ing. אומרים This means, עם s, כי This הוא ״זה״, כמו it."},
+      {a:["This is meaning that…","(שגוי)"], b:["This means that…","פירוש הדבר ש…"], w:"mean מתאר משמעות, לא פעולה שקורה עכשיו, ולכן הוא לא מקבל am/is/are + ing. אומרים This means, עם s, כי This הוא ״זה״, כמו it."},
       {a:["It's expensive. It saves time.","זה יקר. זה חוסך זמן."], b:["Admittedly, it's expensive, but it saves time.","אני מודה שזה יקר, אבל זה חוסך זמן."], w:"הראשון שם שתי עובדות זו ליד זו, והקהל לא יודע מה חשוב יותר. השני מודה בנקודה של הצד השני (Admittedly: ״יש להודות״), ומיד מראה ב־but למה היא פחות חשובה. מה שבא אחרי but הוא מה שזוכרים."},
       {a:["So, the AI is good.","אז, הבינה המלאכותית טובה."], b:["On balance, the benefits are greater than the risks.","בשקלול הכול, היתרונות גדולים מהסיכונים."], w:"הראשון קופץ למסקנה בלי לומר על מה היא נשענת. On balance פירושו ״אחרי ששקלנו את הכול״: אתה מכיר בכך שיש גם סיכונים, ומסביר לאיזה צד המאזניים נוטים. כך מסכמים טיעון שקול."}
     ],
@@ -149,7 +149,7 @@ window.UNITS.push({
       ]},
       {h:"לחשוף הנחה", p:[
         "לכל טיעון יש הנחה שלא תמיד אומרים בקול. You're assuming that teachers don't want help (אתה מניח שמורים לא רוצים עזרה). ברגע שאומרים אותה, אפשר לבדוק אם היא נכונה.",
-        "Correct me if I'm wrong, but didn't your own study show the opposite? (תקן אותי אם אני טועה, אבל המחקר שלכם עצמכם לא הראה את ההפך?) זו שאלה מנומסת שמצביעה על סתירה.",
+        "Correct me if I'm wrong, but didn't your own study show the opposite? (תקן אותי אם אני טועה, אבל המחקר שלכם עצמו לא הראה את ההפך?) זו שאלה מנומסת שמצביעה על סתירה.",
         "That's a false choice: we can have both (זו בחירה כוזבת: אפשר גם וגם). אומרים את זה כשהצד השני מציג רק שתי אפשרויות, ויש עוד."
       ]},
       {h:"Even if that were true", p:[
@@ -189,7 +189,7 @@ window.UNITS.push({
       {e:"I take the point, but the cost is too high.", h:"אני מקבל את הנקודה, אבל העלות גבוהה מדי.", c:"work"},
       {e:"Let me push back on that.", h:"תן לי לחלוק על זה.", c:"work"},
       {e:"That argument doesn't hold up.", h:"הטיעון הזה לא עומד.", c:"work"},
-      {e:"That's a false choice. We can have both.", h:"זו בחירה כוזבת. אפשר את שניהם.", c:"work"},
+      {e:"That's a false choice. We can have both.", h:"זו בחירה כוזבת. אפשר גם וגם.", c:"work"},
       {e:"That's a fair point, but our data shows the opposite.", h:"זו נקודה הוגנת, אבל הנתונים שלנו מראים את ההפך.", c:"tech"},
       {e:"With all due respect, I see it differently.", h:"בכל הכבוד, אני רואה את זה אחרת.", c:"work"},
       {e:"That's not quite what the study says.", h:"זה לא בדיוק מה שהמחקר אומר.", c:"learn"},
@@ -243,7 +243,7 @@ window.UNITS.push({
   ],
   choose: [
     {t:"arg", s:"There ___ three reasons why this matters.", o:["are","is","have"], y:"התשובה: are. There are לפני רבים (three reasons). There is לפני אחד, ו־There have לא מתאים כאן."},
-    {t:"arg", s:"This ___ that they can focus on students.", o:["means","is meaning","mean"], y:"התשובה: means. This means that… = פירוש הדבר ש…. mean לא בא עם ing, ו־this צריך s, כי זה אחד. is meaning לא מתאים, כי mean הוא מצב, כמו know או need."},
+    {t:"arg", s:"This ___ that they can focus on students.", o:["means","is meaning","mean"], y:"התשובה: means. This means that… = פירוש הדבר ש…. mean לא בא עם ing, ועם this הפועל מקבל s, כי זה אחד. is meaning לא מתאים, כי mean הוא מצב, כמו know או need."},
     {t:"arg", s:"___, it's expensive, but it saves time.", o:["Admittedly","Admitted","Admit"], y:"התשובה: Admittedly. Admittedly, …, but… = אני מודה ש…, אבל. Admitted ו־Admit לא פותחים כך משפט."},
     {t:"arg", s:"On ___, the benefits are greater than the risks.", o:["balance","the balance","balanced"], y:"התשובה: balance. On balance = בשקלול הכול, בלי the. balanced הוא תיאור, ולא מתאים לביטוי. זה סיכום שקול."},
     {t:"arg", s:"___ that schools have no budget, it must be free.", o:["Given","Giving","Give"], y:"התשובה: Given. Given that… = בהתחשב בכך ש…. Giving פירושו ״נותן״, ו־Give הוא פקודה (״תן!״). אחרי Given that בא משפט שלם."},
@@ -252,7 +252,7 @@ window.UNITS.push({
     {t:"reb", s:"That ___ be true, but it's not the whole picture.", o:["may","maybe","is maybe"], y:"התשובה: may. That may be true = ייתכן שזה נכון. maybe היא מילה אחת (אולי), ולא מתאימה לפני be."},
     {t:"reb", s:"Even if that ___ true, it wouldn't change the result.", o:["were","is","will be"], y:"התשובה: were. Even if that were true = גם אם זה היה נכון, דמיון. is ו־will be לא מתאימים לדמיון עם wouldn't."},
     {t:"reb", s:"Correct me if I'___ wrong.", o:["m","ve","d"], y:"התשובה: m. wrong הוא תיאור, ולכן צריך am: if I'm wrong. I've wrong היה ״יש לי שגוי״, ו־I'd wrong היה ״הייתי שגוי״ בלי be. אחרי שני אלה צריך פועל, ו־wrong הוא לא פועל."},
-    {t:"reb", s:"Let me push back ___ that.", o:["on","to","of"], y:"התשובה: on. push back on = לחלוק על. to ו־of לא יוצרים את הביטוי הזה. push back (בלי on) יכול לפירושו גם לדחות בזמן."},
+    {t:"reb", s:"Let me push back ___ that.", o:["on","to","of"], y:"התשובה: on. push back on = לחלוק על. to ו־of לא יוצרים את הביטוי הזה. push back בלי on יכול לומר גם ״לדחות בזמן״."},
     {t:"reb", s:"The evidence suggests ___.", o:["otherwise","other","others"], y:"התשובה: otherwise. suggests otherwise = מצביע על משהו אחר. other ו־others לא מתאימים בסוף המשפט במשמעות הזאת."},
     {t:"reb", s:"You're ___ that teachers don't want help.", o:["assuming","assume","assumed that"], y:"התשובה: assuming. You're assuming that… = אתה מניח ש…. אחרי you're בא ing. assume בבסיס לא בא אחרי be."},
     {t:"reb", s:"That argument doesn't hold ___.", o:["up","on","out"], y:"התשובה: up. doesn't hold up = לא עומד במבחן. hold on פירושו לחכות, ו־hold out פירושו להחזיק מעמד."}
@@ -276,7 +276,7 @@ window.UNITS.push({
       {e:"Go on, what's the first?", h:"אמור: קודם כול, למורים אין מספיק זמן.", m:"First of all, teachers don't have enough time."},
       {e:"But AI is expensive. Schools can't pay for it.", h:"הודה וחזור לטיעון: אני מודה שזה יקר, אבל זה חוסך שעות.", m:"Admittedly, it's expensive, but it saves hours."},
       {e:"Studies show children learn less with screens.", h:"הפרך בנימוס: ייתכן שזה נכון, אבל זו לא כל התמונה.", m:"That may be true, but it's not the whole picture."},
-      {e:"And if AI replaces teachers completely?", h:"גם אם זה היה נכון, תלמידים עדיין היו צריכים מבוגרים.", m:"Even if that were true, students would still need adults."},
+      {e:"And if AI replaces teachers completely?", h:"ענה: גם אם זה היה נכון, תלמידים עדיין היו צריכים מבוגרים.", m:"Even if that were true, students would still need adults."},
       {e:"Your conclusion, please.", h:"סכם: בשקלול הכול, היתרונות גדולים מהסיכונים.", m:"On balance, the benefits are greater than the risks."}
     ]
   }

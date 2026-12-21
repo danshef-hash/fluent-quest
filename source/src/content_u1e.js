@@ -29,7 +29,7 @@ window.UNITS.push({
       {e:"Can you …?", h:"אתה יכול / יודע ל…?", n:"בין חברים זו גם בקשה: Can you help me?"},
       {e:"Yes, I can. / No, I can't.", h:"כן. / לא.", n:"לא חוזרים על הפועל: לא Yes, I can swim."},
       {e:"You can … / You can't …", h:"אפשר … / אסור …", n:"you כאן הוא כל אחד, כמו ״אפשר״ ו״אסור״ בעברית."},
-      {e:"I can't wait!", h:"אני לא יכול לחכות! (מחכה בקוצר רוח)", n:"אומרים רק על משהו טוב שמחכים לו."},
+      {e:"I can't wait!", h:"אני לא יכול לחכות! (מחכה בקוצר רוח)", n:"בדרך כלל אומרים את זה על משהו טוב שמחכים לו."},
       {e:"I couldn't …", h:"לא הצלחתי … / לא יכולתי …", n:"couldn't הוא העבר של can't: ״לא יכולתי״ או ״לא הצלחתי״. אחריו הפועל בבסיס: I couldn't sleep."}
     ],
     sections: [
@@ -118,7 +118,7 @@ window.UNITS.push({
       /* richer words, the same grammar */
       {e:"I can handle the pressure.", h:"אני יכול להתמודד עם הלחץ.", c:"feel", r:1},
       {e:"She can negotiate in three languages.", h:"היא יודעת לנהל משא ומתן בשלוש שפות.", c:"work", r:1},
-      {e:"We can't ignore the problem anymore.", h:"אנחנו לא יכולים להתעלם מהבעיה יותר.", c:"work", r:1},
+      {e:"We can't ignore the problem anymore.", h:"אנחנו כבר לא יכולים להתעלם מהבעיה.", c:"work", r:1},
       {e:"He can explain anything to anyone.", h:"הוא יכול להסביר כל דבר לכל אחד.", c:"learn", r:1},
       {e:"The battery can last for two days.", h:"הסוללה יכולה להחזיק יומיים.", c:"tech", r:1},
       {e:"I can't concentrate in an open office.", h:"אני לא מצליח להתרכז במשרד פתוח.", c:"work", r:1, n:"״לא מצליח״, כיכולת קבועה, הוא פשוט can't."},
@@ -184,7 +184,7 @@ window.UNITS.push({
       {h:"אפשר לשבת פה?", e:"Can I sit here?", n:"״אפשר…?״ כשאתה זה שיעשה הוא Can I…? חייבים להגיד I."},
       {h:"אפשר לקבל קפה?", e:"Can I have a coffee, please?", n:"״לקבל״ כאן הוא have. please בסוף הוא חלק מהבקשה, ובלעדיו היא נשמעת קצרה מדי."},
       {h:"תוכל לעזור לי?", e:"Could you help me?", n:"״תוכל״ מנומס הוא Could you. זה לא עבר, אלא צורה רכה של can."},
-      {h:"תוכל לחזור על זה?", e:"Could you say that again?", n:"say צריך לדעת מה לומר: that (את זה). again (שוב) בא בסוף."},
+      {h:"תוכל לחזור על זה?", e:"Could you say that again?", n:"אחרי say בא מה שאומרים: that (את זה). again (שוב) בא בסוף."},
       {h:"אפשר לדבר לאט יותר?", e:"Could you speak more slowly, please?", n:"slowly (לאט) מתאר איך מדברים. ״לאט יותר״ הוא more slowly."},
       {h:"אפשר לשאול משהו?", e:"Can I ask you something?", n:"הסדר: ask, אחר כך את מי (you), ואחר כך מה (something). בלי to לפני you."}
     ],
@@ -209,10 +209,10 @@ window.UNITS.push({
       {e:"Can you show me how it works?", h:"אתה יכול להראות לי איך זה עובד?", c:"tech"},
       {e:"Could you spell that, please?", h:"תוכל לאיית את זה, בבקשה?", c:"learn"},
       {e:"Can I come in?", h:"אפשר להיכנס?", c:"work"},
-      {e:"Could I leave a bit early today?", h:"אפשר שאצא קצת מוקדם היום?", c:"work"},
+      {e:"Could I leave a bit early today?", h:"אפשר לצאת קצת מוקדם היום?", c:"work"},
       {e:"Can you take a photo of us?", h:"אתה יכול לצלם אותנו?", c:"travel"},
       {e:"Could you tell me the way to the station?", h:"תוכל להגיד לי איך מגיעים לתחנה?", c:"travel"},
-      {e:"Can I try this on?", h:"אפשר למדוד את זה?", c:"fun", n:"try on הוא למדוד בגד. it בא באמצע, בין try ל־on."},
+      {e:"Can I try this on?", h:"אפשר למדוד את זה?", c:"fun", n:"try on הוא למדוד בגד. this בא באמצע, בין try ל־on."},
       {e:"Can you call me back later?", h:"אתה יכול לחזור אליי אחר כך?", c:"friends"},
       {e:"Sure, no problem.", h:"בטח, אין בעיה.", c:"daily"},
       {e:"Sorry, you can't park here.", h:"סליחה, אסור לחנות פה.", c:"travel"},
@@ -244,7 +244,7 @@ window.UNITS.push({
   ],
   traps: [
     {t:"can", h:"אני יודע לשחות.", w:"I know to swim.", o:["I can swim.","I know to swim.","I can to swim."],
-     y:"״יודע ל…״ במובן יכולת באנגלית: can: I can swim. I know to swim הוא תרגום מילה במילה, ולא קיים כך. אפשר לומר I know how to swim, אבל can קצר וטבעי יותר. I can to swim שגוי כי אחרי can בא הפועל בבסיס, בלי to."},
+     y:"״יודע ל…״ במובן יכולת הוא באנגלית can: I can swim. I know to swim הוא תרגום מילה במילה, ולא קיים כך. אפשר לומר I know how to swim, אבל can קצר וטבעי יותר. I can to swim שגוי כי אחרי can בא הפועל בבסיס, בלי to."},
     {t:"can", h:"היא יודעת לנהוג.", w:"She cans drive.", o:["She can drive.","She cans drive.","She can drives."],
      y:"can הוא קרון שלא משתנה: I can, she can, they can, בלי s. והפועל אחריו בבסיס: drive, לא drives. בעברית ״יכולה״ משתנה לפי מי שעושה, ולכן מתפתים להוסיף s."},
     {t:"can", h:"אתה יודע לבשל? (שאלה רגילה)", w:"Do you can cook?", o:["Can you cook?","Do you can cook?","You can cook?"],
@@ -304,7 +304,7 @@ window.UNITS.push({
       {e:"No problem. Do you need anything?", h:"בקש בנימוס את הסיסמה ל־Wi-Fi.", m:"Yes. Could I have the Wi-Fi password, please?"},
       {e:"Here you go. Anything else?", h:"שאל איפה אפשר להשאיר את התיק.", m:"Where can I leave my bag?"},
       {e:"In the closet over there. We talk fast here, sorry!", h:"בקש שידברו קצת יותר לאט.", m:"Could you speak a little more slowly, please?"},
-      {e:"Of course! Can you come to the meeting at two?", h:"ענה שאתה לא יכול, ואמור למה.", m:"Sorry, I can't. I have a training at two."}
+      {e:"Of course! Can you come to the meeting at two?", h:"ענה שאתה לא יכול, ואמור למה.", m:"Sorry, I can't. I have a training session at two."}
     ]
   }
 });

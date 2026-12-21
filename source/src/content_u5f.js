@@ -35,9 +35,9 @@ If I had known, I wouldn't be here.|אילו ידעתי, לא הייתי פה.|�
 I'd be rich by now.|כבר הייתי עשיר.|by now מסמנת שהתוצאה היא היום, ולכן would be ולא would have been.
 If it weren't for you...|אלמלא אתה…|מצב שנכון עד עכשיו. אפשר להמשיך גם להיום וגם לעבר.
 If I hadn't met her...|אילו לא פגשתי אותה…|פתיחה טבעית לסיפור חיים: I wouldn't be living here.
-knowing what I know now|במה שאני יודע היום|מחליף את כל החצי של if, ונשמע מאוד טבעי: Knowing what I know now, I would have waited.
+knowing what I know now|עם מה שאני יודע היום|מחליף את כל החצי של if, ונשמע מאוד טבעי: Knowing what I know now, I would have waited.
 If I were you, I would have left.|במקומך הייתי עוזב. (אז)|״במקומך״ הוא תנאי קבוע, והעזיבה הייתה צריכה לקרות בעבר.
-we wouldn't be having this conversation|לא היינו מנהלים את השיחה הזאת|תוצאה שקורית ממש עכשיו, ולכן be ואז ing.`),
+we wouldn't be having this conversation|לא היינו מנהלים את השיחה הזאת|תוצאה שקורה ממש עכשיו, ולכן be ואז ing.`),
     sections: [
       {h:"מה זה אומר", p:[
         "עד עכשיו שני החצאים היו באותו זמן. דמיון על עכשיו: If I had time, I would help (אילו היה לי זמן, הייתי עוזר). דמיון על העבר: If I had known, I would have helped (אילו ידעתי, הייתי עוזר אז).",
@@ -66,7 +66,7 @@ we wouldn't be having this conversation|לא היינו מנהלים את השי
 אילו לא אכלתי כל כך הרבה, לא הייתי מרגיש רע|If I hadn't eaten so much, I wouldn't feel sick.|האכילה נגמרה, וההרגשה נמשכת עכשיו.`),
     pairs: FQ_PAIRS(`
 If I had slept, I wouldn't be tired.|אילו ישנתי, לא הייתי עייף. (עכשיו)|If I had slept, I wouldn't have been tired.|אילו ישנתי, לא הייתי עייף. (אתמול)|התנאי זהה. רק החצי השני אומר אם העייפות היא עכשיו או חלק מהסיפור על אתמול.
-If I were rich, I would travel.|אילו הייתי עשיר, הייתי מטייל. (בכלל)|If I were rich, I would have bought it.|אילו הייתי עשיר, הייתי קונה את זה. (אז)|העושר הוא תנאי קבוע בשני המשפטים. הקנייה, לעומת הטיולים, הייתה ברגע אחד בעבר.
+If I were rich, I would travel.|אילו הייתי עשיר, הייתי מטייל. (בכלל)|If I were rich, I would have bought it.|אילו הייתי עשיר, הייתי קונה את זה. (אז)|העושר הוא תנאי קבוע בשני המשפטים. הקנייה, לעומת הטיולים, הייתה אמורה לקרות ברגע אחד בעבר.
 =If I hadn't moved, I'd still live there.|אילו לא עברתי, עדיין הייתי גר שם.|I'd still live there if I hadn't moved.|עדיין הייתי גר שם, אילו לא עברתי.|אותו משפט בסדר הפוך, ואותה משמעות. כש־if באמצע, אין פסיק.
 If I know her, she'll help.|כמו שאני מכיר אותה, היא תעזור.|If I knew her, I would have asked.|אילו הכרתי אותה, הייתי מבקש.|הראשון הוא ביטוי, ואני באמת מכיר אותה. השני הוא דמיון: אני לא מכיר אותה, ולכן לא ביקשתי.`),
     examples: FQ_EX(`
@@ -98,7 +98,7 @@ If I had grown up in London, my accent {would be} perfect.|אילו גדלתי �
 +If the system {were} secure, the attack would have failed.|אילו המערכת הייתה מאובטחת, ההתקפה הייתה נכשלת.|tech
 +If they had hired a lawyer, they {wouldn't be} in court now.|אילו שכרו עורכת דין, הם לא היו עכשיו בבית משפט.|work
 +If schools {had adapted} sooner, fewer students would struggle today.|אילו בתי הספר הסתגלו מוקדם יותר, פחות תלמידים היו מתקשים היום.|learn
-+If our margins {were} higher, we would have expanded last year.|אילו הרווחים שלנו היו גבוהים יותר, היינו מתרחבים בשנה שעברה.|work
++If our margins {were} higher, we would have expanded last year.|אילו שולי הרווח שלנו היו גבוהים יותר, היינו מתרחבים בשנה שעברה.|work
 +If I had accepted the offer, I {would be living} in Berlin.|אילו קיבלתי את ההצעה, הייתי גר היום בברלין.|travel
 +If he {understood} the risks, he wouldn't have signed.|אילו הבין את הסיכונים, הוא לא היה חותם.|work
 +If the data {had been} accurate, we would have a different strategy.|אילו הנתונים היו מדויקים, הייתה לנו אסטרטגיה אחרת.|tech`)
@@ -159,7 +159,7 @@ It's about time!|סוף סוף! הגיע הזמן!|קריאה כשמשהו קו�
 I'd rather drive.|אני מעדיף לנהוג. (בעצמי)|I'd rather you drove.|אני מעדיף שאתה תנהג.|בלי אדם נוסף, הפועל נקי ואני הנהג. עם you באה צורת עבר, ואתה הנהג.
 I'd rather stay.|אני מעדיף להישאר. (הפעם)|I prefer staying home.|אני מעדיף להישאר בבית. (בדרך כלל)|rather היא בחירה של עכשיו. prefer מדברת גם על הטעם הקבוע, והיא באה עם ing או עם to.
 It's time to go.|הגיע הזמן ללכת.|It's time we went.|הגיע הזמן שנלך.|הראשון הוא לוח זמנים. השני מוסיף תחושה שכבר התעכבנו.
-I'd better go.|כדאי שאלך.|I'd rather go.|אני מעדיף ללכת.|שתי מילים דומות, ו־'d שונה: had better היא עצה או אזהרה, ו־would rather היא העדפה.`),
+I'd better go.|כדאי שאלך.|I'd rather go.|אני מעדיף ללכת.|המשפטים נראים דומים, אבל ה־'d שונה: ב־I'd better הוא had, וזו עצה או אזהרה. ב־I'd rather הוא would, וזו העדפה.`),
     examples: FQ_EX(`
 I'd rather {stay} home tonight.|אני מעדיף להישאר בבית הערב.|home
 I'd rather {not talk} about it.|אני מעדיף לא לדבר על זה.|feel
@@ -237,7 +237,7 @@ It's about time you showed up!|סוף סוף הגעת!|זה עניין של זמ
       {e:"Any regrets?", h:"אמור שאילו התחלת מוקדם יותר, היה לך צוות גדול יותר עכשיו.", m:"If I had started earlier, I would have a bigger team now."},
       {e:"Would you rather grow fast or grow slowly?", h:"אמור שאתה מעדיף לגדול לאט מאשר לאבד את האיכות.", m:"I'd rather grow slowly than lose quality."},
       {e:"Fair enough. How much money do you have left?", h:"סרב בנימוס: מעדיף לא לומר עדיין.", m:"I'd rather not say yet, if that's all right."},
-      {e:"Shall I ask your partner, then?", h:"אמור שהיית מעדיף שתשאל אותך ישירות.", m:"I'd rather you asked me directly."},
+      {e:"Shall I ask your partner, then?", h:"אמור שהיית מעדיף שהיא תשאל אותך ישירות.", m:"I'd rather you asked me directly."},
       {e:"I like that. So, what now?", h:"אמור שהגיע הזמן שתדברו על מספרים.", m:"It's time we talked about numbers."}
     ]
   }

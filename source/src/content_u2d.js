@@ -241,7 +241,7 @@ window.UNITS.push({
       {e:"She's the least predictable person I know.", h:"היא האדם הכי פחות צפוי שאני מכיר.", c:"friends", r:1},
       {e:"This is the latest version of the contract.", h:"זו הגרסה העדכנית ביותר של החוזה.", c:"work", r:1},
       {e:"The most important lesson is patience.", h:"השיעור הכי חשוב הוא סבלנות.", c:"learn", r:1},
-      {e:"It's one of the oldest cities in the world.", h:"זו אחת הערים העתיקות בעולם.", c:"travel", r:1},
+      {e:"It's one of the oldest cities in the world.", h:"זו אחת הערים הכי עתיקות בעולם.", c:"travel", r:1},
       {e:"Trust is the most valuable thing we have.", h:"אמון הוא הדבר הכי יקר שיש לנו.", c:"friends", r:1},
       {e:"That was the hardest conversation of my life.", h:"זו הייתה השיחה הכי קשה בחיים שלי.", c:"feel", r:1},
       {e:"Which platform has the highest ratings?", h:"לאיזו פלטפורמה יש הדירוגים הכי גבוהים?", c:"tech", r:1}

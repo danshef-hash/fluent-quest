@@ -80,7 +80,7 @@ Ruby: Only Leo. They talk at night.|רק עם ליאו. הם מדברים בלי
 Leo: Why do you want to know?|למה אתה רוצה לדעת?
 * ps|אני רוצה לעזור לה.|I want to help her.
 * whq|מה המפתח הזה פותח?|What does this key open?
-Leo: Seventeen? Maybe the old lockers, behind the station.|שבע עשרה? אולי את הלוקרים הישנים, מאחורי התחנה.
+Leo: Seventeen? Maybe the old lockers, behind the station.|שבע־עשרה? אולי את הלוקרים הישנים, מאחורי התחנה.
 ! ליאו מסתכל על המפתח רגע אחד יותר מדי.`},
 u1d:{t:'לוקר 17',c:'ליאו מכיר את האישה, ולא רוצה לדבר על זה. המפתח שייך אולי ללוקרים הישנים שמאחורי התחנה.',b:`
 > מסדרון חשוך מאחורי התחנה. אתה שם לבד, ורובי בטלפון.
@@ -96,7 +96,7 @@ Ruby: Can you see the numbers?|אתה רואה את המספרים?
 + hv|אין לי אור.|I don't have a light.|I don't have any light. / I have no light.
 ~ Ruby: You have a phone. Use it!|יש לך טלפון. תשתמש בו!
 * thr|יש מספר על הקיר.|There's a number on the wall.
-Ruby: Is it seventeen? Are you alone there?|זה שבע עשרה? אתה לבד שם?
+Ruby: Is it seventeen? Are you alone there?|זה שבע־עשרה? אתה לבד שם?
 * thr|יש פה מישהו.|There's someone here.|There's somebody here.
 ! צעדים. הם נעצרים ממש מאחוריך.`},
 u1e:{t:'מה יש בפנים',c:'מצאת את לוקר 17 במסדרון חשוך. ואז שמעת צעדים מאחוריך.',b:`
@@ -420,7 +420,7 @@ Ruby: So he knows where she is!|אז הוא יודע איפה היא!
 ~ Nina: And? Where is she?|נו? איפה היא?
 * rep|הוא אמר שהיא מחכה לנו.|He said she was waiting for us.|He said that she was waiting for us.
 Ruby: Do you believe him?|אתה מאמין לו?
-* repq|אני לא יודע למה הוא חיכה כל כך הרבה.|I don't know why he waited so long.
+* repq|אני לא יודע למה הוא חיכה כל כך הרבה זמן.|I don't know why he waited so long.
 * rep|הוא אמר שהוא יעזור לנו.|He said he would help us.|He said that he would help us. / He said he'd help us.
 ! ליאו נתן לך דף מקופל. זה העמוד החסר. למעלה כתוב: ״לתחנה״.
 R: Leo told me that Grace had given him the key. I asked him if she was okay. He said she was waiting for us, and that he would help.|ליאו סיפר לי שגרייס נתנה לו את המפתח. שאלתי אותו אם היא בסדר. הוא אמר שהיא מחכה לנו, ושהוא יעזור.`},
@@ -438,7 +438,7 @@ Victor: A concert? Nobody would come.|קונצרט? אף אחד לא יבוא.
 ~ Victor: Help you? That's a new one.|לעזור לכם? את זה עוד לא שמעתי.
 * sft|לצערי, אנחנו לא יכולים למכור אותה.|I'm afraid we can't sell it.
 Victor: You're very polite for a thief.|אתה מנומס מאוד בשביל גנב.
-* pol|אולי זאת קצת אי הבנה.|Maybe it's a bit of a misunderstanding.|Maybe this is a bit of a misunderstanding.
+* pol|אולי זאת קצת אי־הבנה.|Maybe it's a bit of a misunderstanding.|Maybe this is a bit of a misunderstanding.
 ! ביציאה אתה רואה תמונה קטנה על הקיר. ילד בן עשר ליד פסנתר, ולידו גרייס.
 R: Victor wanted to buy the notebook. I said I wasn't sure I agreed. I asked him if he would mind waiting a month.|ויקטור רצה לקנות את המחברת. אמרתי שאני לא בטוח שאני מסכים. שאלתי אותו אם אכפת לו לחכות חודש.`},
 u4e:{t:'המייל לעירייה',c:'ויקטור היה פעם הילד שישב ליד גרייס בפסנתר. ובשביל הקונצרט צריך אישור מהעירייה.',b:`
@@ -528,7 +528,7 @@ Ruby: Then ask the city for help. Nicely.|אז תבקש עזרה מהעיריי�
 * frm|נהיה אסירי תודה על עזרתכם.|We would be grateful for your assistance.|We would be grateful for your help.
 Ruby: Beautiful. And in normal English?|יפהפה. ובאנגלית רגילה?
 * phr|תעזרו לנו להתמודד עם זה.|Help us deal with this.|Help us deal with it.
-! המכתב שחוזר קצר מאוד: מר הייל מתנגד לקונצרט.
+! המכתב שחוזר קצר מאוד: ויקטור מתנגד לקונצרט.
 R: In the letter I wrote: we require additional time. To Ruby I said: we're running out of time, but we'll figure it out. Then Victor said no to the concert.|במכתב כתבתי: אנחנו זקוקים לזמן נוסף. לרובי אמרתי: הזמן הולך ונגמר לנו, אבל נסתדר. ואז ויקטור אמר לא לקונצרט.`},
 u5d:{t:'גרייס',c:'ויקטור מתנגד לקונצרט. וליאו לוקח אותך, סוף סוף, אל גרייס.',b:`
 > בית קטן ליד הים. האישה מהתמונה פותחת את הדלת.
@@ -652,5 +652,5 @@ Grace: You know that I left the suitcase on purpose, right?|אתה יודע שה
 Grace: I was waiting for someone who asks questions.|חיכיתי למישהו ששואל שאלות.
 * clos|תודה רבה שהקשבתם.|Thank you so much for listening.|Thank you very much for listening.
 ! התחנה נשארת. ובבית הקפה של רובי, ליד החלון, יש תמיד כיסא אחד פנוי.
-R: I came to this city with the wrong suitcase. I asked questions, I made friends, and I found Grace. We saved the station. And I told the whole story in English.|הגעתי לעיר הזאת עם המזוודה הלא נכונה. שאלתי שאלות, מצאתי חברים, ומצאתי את גרייס. הצלנו את התחנה. וסיפרתי את כל הסיפור באנגלית.`}
+R: I came to this city with the wrong suitcase. I asked questions, I made friends, and I found Grace. We saved the station. And I told the whole story in English.|הגעתי לעיר הזאת עם המזוודה הלא נכונה. שאלתי שאלות, הכרתי חברים, ומצאתי את גרייס. הצלנו את התחנה. וסיפרתי את כל הסיפור באנגלית.`}
 };

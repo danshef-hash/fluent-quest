@@ -106,7 +106,7 @@ I don't know {them} very well.|אני לא מכיר אותם כל כך טוב.|t
 The app sends {me} a message every morning.|האפליקציה שולחת לי הודעה כל בוקר.|tech
 +My manager supports {me}, even when I make mistakes.|המנהלת שלי תומכת בי, גם כשאני טועה.|work
 +We invite {them} to every team meeting.|אנחנו מזמינים אותם לכל ישיבת צוות.|work
-+The client doesn't trust {us} with sensitive data.|הלקוח לא סומך עלינו עם מידע רגיש.|tech
++The client doesn't trust {us} with sensitive data.|הלקוח לא סומך עלינו בכל מה שקשור למידע רגיש.|tech
 +I explain the process to {him}, step by step.|אני מסביר לו את התהליך, שלב אחרי שלב.|learn|explain צריך to לפני האדם: explain it to him, ולא explain him.
 +She reads every contract before she signs {it}.|היא קוראת כל חוזה לפני שהיא חותמת עליו.|work
 +Most people like her, but some don't understand {her}.|רוב האנשים אוהבים אותה, אבל חלק לא מבינים אותה.|feel
@@ -193,7 +193,7 @@ my friend|החבר שלי (אחד מסוים)|a friend of mine|חבר שלי (א
     examples: FQ_EX(`
 This is {my} bag.|זה התיק שלי.|travel
 It's {mine}.|זה שלי.|daily
-{Her} name is Noa.|השם שלה נועה.|friends|בעברית ״קוראים לה נועה״. באנגלית אומרים את השם עצמו: Her name is.
+{Her} name is Noa.|השם שלה נועה.|friends|בעברית אומרים בדרך כלל ״קוראים לה נועה״. באנגלית אומרים ״השם שלה הוא״: Her name is Noa.
 {His} office is on the third floor.|המשרד שלו בקומה השלישית.|work
 I love {my} job.|אני אוהב את העבודה שלי.|work
 That car is {his}.|המכונית ההיא שלו.|daily
@@ -341,7 +341,7 @@ A lot of {people} work from home.|הרבה אנשים עובדים מהבית.|w
 דן ואני עובדים ביחד.|Dan and I work together.|Dan and me works together.|Dan with me work together.|השניים עושים את הפעולה, ולכן I. מבחן: בלי דן היית אומר I work ולא me work. שני אנשים הם they, ולכן work בלי s. ״דן ואני״ הוא Dan and I, ולא Dan with me.`, own: `
 הטלפון הזה שלי.|This phone is mine.|This phone is my.|This phone is me.|״שלי״ עומדת כאן לבד, בלי דבר אחריה, ולכן mine. my חייבת דבר אחריה: my phone. me היא ״אותי״, והמשפט היה אומר ״הטלפון הזה הוא אני״.
 זה הטלפון של דנה.|This is Dana's phone.|This is the phone of Dana.|This is the Dana phone.|כשהבעלים הוא אדם, הוא בא קודם עם ’s: Dana's phone. the phone of Dana הוא תרגום מילה במילה, ודובר אנגלית לא אומר כך. בלי ’s חסר ה״של״.
-אימא שלו אחות. (אימא של דן)|His mother is a nurse.|Her mother is a nurse.|He mother is a nurse.|בוחרים לפי בעל הדבר. הבעלים הוא דן, גבר, ולכן his, גם אם אימא היא אישה. her mother היא אימא של אישה. he הוא מי שעושה, והוא לא בא לפני דבר.
+אימא שלו אחות. (אימא של דן)|His mother is a nurse.|Her mother is a nurse.|He mother is a nurse.|בוחרים לפי בעל הדבר. הבעלים הוא דן, גבר, ולכן his, אף על פי שאימא היא אישה. her mother היא אימא של אישה. he הוא מי שעושה, והוא לא בא לפני דבר.
 אני אוהב את העבודה שלי.|I love my job.|I love the my job.|I love the job of me.|my כבר אומרת איזו עבודה, ולכן the מיותרת. בעברית יש ״ה״ ב״העבודה״, ולכן קל להוסיף אותה. of me הוא תרגום של ״שלי״, ולא אומרים אותו על דבר ששייך לי.
 הבית שלהם גדול.|Their house is big.|Them house is big.|They house is big.|״שלהם״ לפני דבר היא their. them היא ״אותם״, והיא באה אחרי הפועל: I know them. they הם מי שעושים את הפעולה: They live here.`, ths: `
 האנשים האלה נחמדים.|These people are nice.|This people is nice.|This people are nice.|people הם הרבה, אף על פי שאין s בסוף, ולכן these ו־are. this מתאימה רק לאחד: this person is nice. שני הסימנים צריכים להסכים ביניהם.
@@ -357,7 +357,7 @@ My boss and ___ travel together.|I|me|my|התשובה: I. שניהם עושים 
 I like this phone. I use ___ for everything.|it|him|its|התשובה: it. טלפון הוא דבר, ולכן it. him הוא רק אדם, ו־its היא ״שלו״, למשל its screen. גם כאן בעברית אומרים ״בו״.
 He doesn't listen to ___.|me|I|my|התשובה: me. אחרי to באה הצורה של ״לי״. I הוא מי שעושה, ו־my צריכה דבר אחריה: He doesn't listen to my advice.`, own: `
 This isn't your seat. It's ___.|mine|my|me|התשובה: mine. אין דבר אחרי המילה, ולכן הצורה שעומדת לבד. my הייתה צריכה דבר אחריה: It's my seat. me היא ״אותי״.
-Dan has a sister. ___ sister is a doctor.|His|Her|He|התשובה: His. הבעלים הוא דן, ולכן his, גם אם האחות היא אישה. her מתאימה כשהבעלים היא אישה, ו־he הוא מי שעושה את הפעולה.
+Dan has a sister. ___ sister is a doctor.|His|Her|He|התשובה: His. הבעלים הוא דן, ולכן his, אף על פי שהאחות היא אישה. her מתאימה כשהבעלים היא אישה, ו־he הוא מי שעושה את הפעולה.
 We love ___ new apartment.|our|us|ours|התשובה: our. אחרי המילה בא דבר, ולכן our. ours עומדת לבד, למשל It's ours, ו־us היא ״אותנו״.
 This is my ___ room.|parents'|parents|parent|התשובה: parents' עם גרש. החדר שייך להורים, וצריך סימן של ״של״. אחרי מילה ברבים שנגמרת ב־s מוסיפים רק גרש.
 The company changes ___ logo every year.|its|it's|it|התשובה: its. ״הלוגו שלה״, של דבר או של חברה. it's עם גרש הוא קיצור של it is, ו־it הוא הדבר עצמו, בלי שייכות.
