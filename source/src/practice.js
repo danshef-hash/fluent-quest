@@ -11,7 +11,7 @@ function mk(key){const p=String(key).split(':'),ty=p[0];
  const z=mkS(p,key);return z!==undefined?z:mkX(key)}
 /* tool: null (every unit), one tool id, or a Set of tool ids. */
 function pool(type,tool){const k=[];const ok=id=>!tool||(typeof tool==='string'?id===tool:tool.has(id));
- if(['time','chunk','dict','trans','real','word'].includes(type))return poolX(type,ok);
+ if(['time','chunk','dict','trans','real'].includes(type))return poolX(type,ok);
  if(['pick','wag','chain'].includes(type)||QT.has(type))return poolL(type,ok);
  if(MCQ[type])UNITS.forEach(u=>u[MCQ[type]].forEach((m,i)=>{if(ok(m.t))k.push(mcqKey(type,u.id,i))}));
  if(type==='tiles'||type==='speak'||type==='shadow')T.forEach(t=>{if(!ok(t.id))return;t.examples.forEach((e,i)=>{if(e.x)return;const n=words(e.e).length;if(type==='tiles'&&(n<3||n>11||/[.?!]\s+\S/.test(e.e)))return;k.push(type+':'+t.id+':'+i)})});
@@ -27,8 +27,7 @@ function build(mode,tool){let keys=[];let act=activeTools();
  const AS=new Set(Object.keys(act));
  /* the forms drill (v3) joins only when the unit that teaches it is in play */
  const v3on=tool?tool==='ever':[...AS].some(id=>{const u=unitOf(id);return u&&u.forms});
- if(mode==='review'){keys=[...shuffle(dueKeys()).slice(0,12),...vocDue().slice(0,8).map(wordQ)]}
- else if(mode==='voc'){const L=pick(Object.keys(P.voc).filter(w=>VOC[w]),12);keys=[...new Set([...vocDue().slice(0,12),...L])].slice(0,12).map(wordQ)}
+ if(mode==='review'){keys=shuffle(dueKeys()).slice(0,12)}
  else if(mode==='v3'){keys=pick(pool('v3'),15)}
  else if(mode==='indep'){keys=pick(pool('speak',tool||AS),5)}
  else if(mode==='shadow'){keys=pick(pool('shadow',tool||AS),8)}
@@ -47,35 +46,35 @@ function build(mode,tool){let keys=[];let act=activeTools();
  let items=keys.map(mk).filter(Boolean);
  if(mode==='shadow')items.forEach(it=>it.type='shadow');
  if(tool)items.forEach(it=>{if(it.type==='trans')it.t=tool});
- return ['review','mixed','tool','weak','voc'].includes(mode)?spread(items):items}
+ return ['review','mixed','tool','weak'].includes(mode)?spread(items):items}
 /* adds n-keys.length new keys: an item type by the weights W, a tool by the weights tw, avoiding the last sessions' items when it can */
 function fill(keys,n,W,tw){const used=new Set(keys);let g=0;
  while(keys.length<n&&g++<600){const ty=wpick(W);const tl=wpick(tw);const pl=pool(ty,ty==='v3'?null:tl).filter(k=>!used.has(k)&&(g>300||!RECENT.includes(k)));if(!pl.length)continue;const k=pl[Math.floor(Math.random()*pl.length)];used.add(k);keys.push(k)}
  return keys}
 /* the lab's game modes: mode → [item type, items in a round] */
-const XMODE={timeline:['time',12],chunks:['chunk',12],dict:['dict',8],trans:['trans',10],real:['real',10],words:['word',15],pick:['pick',10],wag:['wag',8],chain:['chain',3],tiles:['tiles',8],hear:['hear',10]};
+const XMODE={timeline:['time',12],chunks:['chunk',12],dict:['dict',8],trans:['trans',10],real:['real',10],pick:['pick',10],wag:['wag',8],chain:['chain',3],tiles:['tiles',8],hear:['hear',10]};
 let S=null;
 function startSession(mode,tool,title){const items=build(mode,tool);if(!items.length){toast(mode==='review'?'אין כרגע פריטים לחזרה. מה שתטעה בו יחזור לכאן מחר.':'אין פריטים זמינים כרגע.');return}
- S={mode,tool,title:title||'אימון',items,i:0,ok:0,done:0,log:[],re:new Set(),wrong:[],mem:{},voc:{},combo:0,best:0,t0:Date.now(),x0:P.xp};items.forEach(it=>RECENT.push(it.key));while(RECENT.length>45)RECENT.shift();
+ S={mode,tool,title:title||'אימון',items,i:0,ok:0,done:0,log:[],re:new Set(),wrong:[],mem:{},combo:0,best:0,t0:Date.now(),x0:P.xp};items.forEach(it=>RECENT.push(it.key));while(RECENT.length>45)RECENT.shift();
  if(location.hash==='#session')renderSession();else location.hash='#session'}
 function clearTimer(){if(S&&S._auto){clearTimeout(S._auto);S._auto=null}}
 /* what to do on this screen, in a few words */
-const ASK={fixit:'תקן את הטעות',meaning:'מה זה אומר?',choose:'מה חסר?',gap:'מה חסר?',trap:'איך אומרים את זה נכון?',best:'איך אומרים את זה?',v3:'איזו צורה באה אחרי have?',tiles:'בנה את המשפט',htiles:'בנה את מה שאתה שומע',speak:'אמור את זה באנגלית',shadow:'הקשב וחזור בקול',rep:'הקשב וחזור בקול',time:'מתי זה קורה?',chunk:'איך אומרים את זה?',dict:'כתוב את מה שאתה שומע',trans:'שנה את המשפט',real:'למה הוא באמת התכוון?',word:'מה זה אומר?',idea:'הרעיון',see:'הקשב וחזור בקול',card:'הסבר קצר',pair:'מה ההבדל?',bridge:'מעברית לאנגלית',me:'משפט עליך',wag:'בנה את המשפט, חלק אחרי חלק',say:'אמור את זה באנגלית',chain:'שנה את המשפט, בקול',pick:'מה המשפט הזה אומר?',tip:'',hear:'מה שמעת?',match:'חבר זוגות',pq:'איזה משפט מתאים?',vf:'מילה חדשה',vh:'מה זה אומר?',ve:'איך אומרים את זה?',vs:'איזו מילה חסרה?',vm:'חבר זוגות'};
-const MCQT=new Set(['meaning','choose','trap','v3','time','chunk','real','word','pick','gap','best','hear','pq','vh','ve','vs']);
+const ASK={fixit:'תקן את הטעות',meaning:'מה זה אומר?',choose:'מה חסר?',gap:'מה חסר?',trap:'איך אומרים את זה נכון?',best:'איך אומרים את זה?',v3:'איזו צורה באה אחרי have?',tiles:'בנה את המשפט',htiles:'בנה את מה שאתה שומע',speak:'אמור את זה באנגלית',shadow:'הקשב וחזור בקול',rep:'הקשב וחזור בקול',time:'מתי זה קורה?',chunk:'איך אומרים את זה?',dict:'כתוב את מה שאתה שומע',trans:'שנה את המשפט',real:'למה הוא באמת התכוון?',idea:'הרעיון',see:'הקשב וחזור בקול',card:'הסבר קצר',pair:'מה ההבדל?',bridge:'מעברית לאנגלית',me:'משפט עליך',wag:'בנה את המשפט, חלק אחרי חלק',say:'אמור את זה באנגלית',chain:'שנה את המשפט, בקול',pick:'מה המשפט הזה אומר?',tip:'',hear:'מה שמעת?',match:'חבר זוגות',pq:'איזה משפט מתאים?'};
+const MCQT=new Set(['meaning','choose','trap','v3','time','chunk','real','pick','gap','best','hear','pq']);
 function renderSession(){clearTimer();earStop();document.querySelectorAll('.wpop,.cbo').forEach(x=>x.remove());if(!S){location.hash='#practice';return}
  if(S.i>=S.items.length){summary();return}
  const it=S.items[S.i];MICUSED=false;keepSession();view.style.paddingBottom='';
  const pct=Math.round(100*S.i/S.items.length);
  const body=MCQT.has(it.type)?mcqHTML(it):STEPH[it.type]?STEPH[it.type](it):it.type==='dict'?dictHTML(it):it.type==='trans'?transHTML(it):it.type==='tiles'||it.type==='htiles'?tilesHTML(it):it.type==='speak'?speakHTML(it):it.type==='shadow'?shadowHTML(it):'';
- const own=S.mode==='story'&&it.st,tag=own?'':it._re?'עוד ניסיון':it._m?'בדיקת זיכרון':it._old?'ממה שכבר למדת':'';
+ const tag=it._re?'עוד ניסיון':it._m?'בדיקת זיכרון':it._old?'ממה שכבר למדת':'';
  view.innerHTML=`<section class="play1"><div class="shead"><button class="x" data-act="quit" aria-label="יציאה">${uIcon('close')}</button><div class="srail" role="img" aria-label="${S.i+1} מתוך ${S.items.length}"><i style="width:${pct}%"></i><span style="position:absolute;bottom:0;inset-inline-start:${Math.max(9,Math.min(88,pct))}%;width:0;height:22px">${LOCO}</span></div><span id="combo" class="combo" aria-label="תשובות נכונות ברצף"></span></div>
- ${!own&&!it.trip&&(tag||ASK[it.type])?`<div class="askh">${tag?`<span class="tagq">${tag}</span>`:''}<h1 class="ask">${ASK[it.type]||''}</h1></div>`:''}
- <div class="sess">${own&&it.x?storyCtx(it)+`<h2 class="sask">${SASK[it.type]}</h2>`:it.trip?tripRail(it):''}${body}</div></section>`;
+ ${!it.trip&&(tag||ASK[it.type])?`<div class="askh">${tag?`<span class="tagq">${tag}</span>`:''}<h1 class="ask">${ASK[it.type]||''}</h1></div>`:''}
+ <div class="sess">${it.trip?tripRail(it):''}${body}</div></section>`;
  topBar();comboChip();if(it.type==='tiles'||it.type==='htiles')drawTiles(it);if(it.type==='wag')drawWag(it);if(it.type==='chain')drawChain(it,false);
  /* the phone cannot read right now: these questions change, but the round is not muted, so the voice can come back */
  if((it.aud||it.type==='hear')&&TTSBAD&&!S.mute&&!it._deaf){it._deaf=true;hearOff();return}
  if(it.aud||it.type==='hear')ttsSoon(it,350,()=>say(it.src.e));
- window.scrollTo(0,0);if(own&&it.type!=='sopen')storyScroll();}
+ window.scrollTo(0,0)}
 const noHear='<div class="nohear"><button class="link" data-act="voice">לא שומע? בדיקת קול</button><button class="link" data-act="mute">לא יכול לשמוע עכשיו</button></div>';
 function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=it.type==='leg'?legQ(it):mcqQ(it)||mcqX(it);if(X){q=X.q;opts=X.opts;ans=X.ans}
  if(it.type==='meaning'){q=`<div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${enW(s.e)}</div></div>`;opts=s.o;ans=s.o[0]}
@@ -90,13 +89,13 @@ function finish(it,ok,o={}){S.combo=ok?(S.combo||0)+1:0;S.best=Math.max(S.best||
 const RETRY=new Set(['gap','best','choose','trap','pick']);
 function tryHint(it,v){if(it._why&&it._why[v])return it._why[v];if(it.type==='pick')return 'יש כאן פעולה, או תיאור ומקום? זה קורה תמיד, עכשיו, או שכבר קרה?';return ''}
 function answerMCQ(btn){const it=S.items[S.i];if(it._done)return;clearTimer();const v=btn.dataset.v,ok=v===it._ans;
- if(['lesson','story','trip','boost'].includes(S.mode)&&!ok&&!it._try&&RETRY.has(it.type)){it._try=1;btn.disabled=true;btn.classList.add('no');sfx('no');buzz(40);S.combo=0;comboChip();$('#fb').innerHTML=`<div class="whyno" role="status"><b>לא זה. נסה שוב.</b>${tryHint(it,v)?`<p>${fmt(tryHint(it,v))}</p>`:''}</div>`;return}
+ if(['lesson','trip','boost'].includes(S.mode)&&!ok&&!it._try&&RETRY.has(it.type)){it._try=1;btn.disabled=true;btn.classList.add('no');sfx('no');buzz(40);S.combo=0;comboChip();$('#fb').innerHTML=`<div class="whyno" role="status"><b>לא זה. נסה שוב.</b>${tryHint(it,v)?`<p>${fmt(tryHint(it,v))}</p>`:''}</div>`;return}
  it._done=true;it._pick=v;document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok');else if(b===btn)b.classList.add('no')});
  finish(it,ok&&!it._try);putSheet(fbHTML(it,ok),fbEn(it))}
 const nextBtn='<div class="nextbar"><button class="btn wide" data-act="next">המשך</button></div>';
-const STEPH={fixit:it=>fxHTML(it),idea:it=>ideaHTML(it),see:it=>seeHTML(it),card:it=>cardHTML(it),pair:it=>pairHTML2(it),bridge:it=>bridgeHTML(it),me:it=>meHTML(it),wag:it=>wagHTML(it),say:it=>sayHTML(it),chain:it=>chainHTML(it),tip:it=>tipHTML(it),vf:it=>vfHTML(it),match:it=>matchHTML(it),vm:it=>matchHTML(it),rep:it=>repHTML(it)};
+const STEPH={fixit:it=>fxHTML(it),idea:it=>ideaHTML(it),see:it=>seeHTML(it),card:it=>cardHTML(it),pair:it=>pairHTML2(it),bridge:it=>bridgeHTML(it),me:it=>meHTML(it),wag:it=>wagHTML(it),say:it=>sayHTML(it),chain:it=>chainHTML(it),tip:it=>tipHTML(it),match:it=>matchHTML(it),rep:it=>repHTML(it)};
 /* the English sentence that the answer is about */
-function fbEn(it){const s=it.src;if(it.type==='choose')return s.o[0]==='(בלי מילה)'?s.s.replace(/___ ?/,''):s.s.replace('___',s.o[0]);if(it.type==='trap')return s.o[0];if(it.type==='vh'||it.type==='ve')return s.w;if(it.type==='vs')return it.ex.e;if(it.type==='v3')return s.b+', '+s.p.replace(' / ',', ')+', '+s.pp;if(it.type==='real'||it.type==='time'||it.type==='word'||it.type==='chunk')return String(s.e).replace(/…/g,'');return s.e||''}
+function fbEn(it){const s=it.src;if(it.type==='choose')return s.o[0]==='(בלי מילה)'?s.s.replace(/___ ?/,''):s.s.replace('___',s.o[0]);if(it.type==='trap')return s.o[0];if(it.type==='v3')return s.b+', '+s.p.replace(' / ',', ')+', '+s.pp;if(it.type==='real'||it.type==='time'||it.type==='chunk')return String(s.e).replace(/…/g,'');return s.e||''}
 /* why the right answer is right: what the breakdown of the sentence says about the word that was asked */
 function whyRight(it){const s=it.src,W=it.w||[],x=it.type==='gap'?W[it.k]:W.find(gramK),B=bd(s.e),L=x?words(x.w).map(lc).filter(y=>y!=='not'):[];const f=B.find(([k])=>{const K=words(k).map(lc);return L.some(y=>K.includes(y))})||B[0];return !f?'':f[1].toLowerCase().startsWith(f[0].toLowerCase())?f[1]:f[0]+': '+f[1]}
 /* two sentences side by side, with their Hebrew, and the difference. The explanations say "the first" and "the second" */
@@ -111,8 +110,6 @@ function fbHTML(it,ok,t){const s=it.src,en=fbEn(it),o={t,en};const why=it._why&&
  else if(it.type==='hear'){o.he=s.h;o.full=(ok||!it._pick?'':hearDiff(it._pick,s.e))+bdHTML(s.e)}
  else if(it.type==='pq')o.post=pqHTML(it.key);
  else if(it.type==='leg'){o.short=s.y;o.full=bdHTML(s.e);o.open=true}
- else if(it.type==='vh'||it.type==='ve'){o.he=s.h;o.sum='בתוך משפט';if(it.ex)o.full=`<div class="row" style="flex-wrap:nowrap">${playBtn(it.ex.e)}<div class="ltr" style="flex:1">${enW(it.ex.e)}</div></div><p class="heb0">${esc(it.ex.h)}</p>`}
- else if(it.type==='vs'){o.he=it.ex.h;o.short=s.w+' = '+s.h}
  else if(it.type==='v3'){const f=V3.families.find(x=>x.id===s.f)||{};o.full=`<p><b>${esc(f.t||'')}</b>: ${fmt(f.d||'')}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}<p class="mut small">הצורה השלישית באה אחרי have: I've ${esc(s.pp)}…</p>`}
  else{o.en='';o.post=fbX(it)}
  return sheet(ok,o)}
@@ -146,7 +143,7 @@ function next(){clearTimer();if(!S)return;ttsStop();S.i++;renderSession()}
 function summary(){clearTimer();view.style.paddingBottom='';if(S&&S.coach)coachMark('climb');if(GUIDED.has(S.mode)){guidedSummary();return}const pct=S.done?Math.round(100*S.ok/S.done):0,first=!S._fin,M=S.mode;
  if(first){const good=pct>=80&&S.done>=5,all=S.done>=8&&S.ok===S.done&&M!=='shadow',ind=M==='indep'&&S.ok>=5&&S.done>=5,tl=P.tools[S.tool];let n=(good?5:2)+(all?3:0);
   if(ind){S._ind=1;if(tl&&!tl.indep){tl.indep=1;addXP(XP.indep);n+=15}}
-  if(M==='v3'&&S.done>=10)P.nd.v3=1;if(M==='words'&&good)P.nd.wd=1;
+  if(M==='v3'&&S.done>=10)P.nd.v3=1;
   gameSession(S);S._good=good||M==='shadow';S._all=all;S._tix=addTix(n);S._won=CEL.splice(0);POST=posts(S._won);S._xp=P.xp-(S.x0??P.xp);S._fin=1;save();sfx('end');buzz([30,60,30])}
  const wr=new Set(S.wrong).size,b=M==='indep'?(S._ind?'<p>חמישה משפטים חדשים, בלי אף רמז. הכלי הזה כבר שלך.</p>':'<p>האתגר הוא 5 מתוך 5, בלי רמזים. המשפטים שלא יצאו יחזרו אליך מחר בחימום, ואז שווה לנסות שוב.</p>'):wr?`<p class="mut">${wr===1?'טעות אחת תחזור':wr+' טעויות יחזרו'} אליך מחר, בחימום.</p>`:'';
  view.innerHTML=`<section class="band fin">${trolley(S._all||S._ind?'star':S._good?'joy':'happy',{cls:'big '+(S._good?'dance':'peek')})}${S._all?'<div><span class="perf">בלי אף טעות!</span></div>':''}<h1>${M==='indep'?(S._ind?'עברת בלי רמזים!':'כמעט, וזה בסדר'):'הסבב הושלם!'}</h1><p class="mut">${fmt(S.title)}</p>
@@ -161,13 +158,13 @@ function guidedSummary(){const first=!S._fin;if(first){S._r=finishGuided();gameS
   S._won=CEL.splice(0);POST=posts(S._won);if(q.k==='gate'&&q.pass&&!P.stp[S.uid]){P.stp[S.uid]=dayNum(today());addTix(30);POST.push(stStamp(UM[S.uid]))}
   S._xp=P.xp-(S.x0??P.xp);S._ms=Date.now()-(S.t0||Date.now());S._fin=1;save();sfx(bad0?'pop':'end');if(!bad0)buzz([30,60,30])}const r=S._r,t=S.tool&&TM[S.tool],u=S.uid&&UM[S.uid]||curUnit();const pct=S.done?Math.round(100*S.ok/S.done):100;
  const bad=(r.k==='check'||r.k==='gate')&&!r.pass,wr=new Set(S.wrong).size;
- const head={lesson:['השיעור הושלם!',t&&LES[S.n]?LES[S.n][0]+': '+t.name:''],check:bad?['עוד לא, וזה בסדר',t?t.name:'']:['עברת את המבחן!',t?t.name:''],warm:['החימום הושלם!','מה שחזר היום נשמר חזק יותר'],talk:['סיימת לדבר!',P.daily.spoken+' משפטים בקול היום'],story:['סוף הפרק!',S.mode==='story'?storyOf(S.uid).t:''],trip:['המסע הושלם!',S.mode==='trip'?tripOf(S.uid).t:''],flow:['הגעת לתחנה!','רכבת מהירה'],boost:['זה חזק יותר!',t?t.name:''],vocab:['8 מילים חדשות!',vocKnown()+' מילים כבר אצלך'],gate:bad?['עוד לא, וזה בסדר',u.title]:['היחידה הושלמה!',u.title]}[r.k]||['סיימת!',''];
+ const head={lesson:['השיעור הושלם!',t&&LES[S.n]?LES[S.n][0]+': '+t.name:''],check:bad?['עוד לא, וזה בסדר',t?t.name:'']:['עברת את המבחן!',t?t.name:''],warm:['החימום הושלם!','מה שחזר היום נשמר חזק יותר'],talk:['סיימת לדבר!',P.daily.spoken+' משפטים בקול היום'],trip:['המסע הושלם!',S.mode==='trip'?tripOf(S.uid).t:''],flow:['הגעת לתחנה!','רכבת מהירה'],boost:['זה חזק יותר!',t?t.name:''],gate:bad?['עוד לא, וזה בסדר',u.title]:['היחידה הושלמה!',u.title]}[r.k]||['סיימת!',''];
  let b='';
  if(bad)b=`<p>צריך ${r.need} מתוך ${S.done}. השאלות מתחלפות בכל פעם, והטעויות יחזרו אליך בחימום.</p>`;
  else if(r.k==='check')b=`<p>${r.again?'עברת גם הפעם.':'מחר נבדוק שזה נשאר, בשלוש שאלות קצרות.'}</p>`;
  else if(r.k==='gate')b=`<p>${r.jump?'הכלים של היחידה נרשמו כנלמדים, והם יחזרו אליך לבדיקות קצרות.':'כל הכלים של היחידה אצלך.'}</p>${r.nu?`<p class="unlk">${uIcon('map')}<span>היחידה הבאה נפתחה: <b>${esc(r.nu.title)}</b>. המסלול כבר מחכה לך שם.</span></p>`:r.boss?`<p class="unlk">${uIcon('map')}<span>נשארה משימת הבוס של העולם: <b>${esc(r.boss.title)}</b>. אחריה העולם הבא נפתח.</span></p>`:''}`;
  else if(r.k==='warm'&&r.mem.length)b=`<div class="card">${r.mem.map(m=>`<div class="memr"><span class="mk ${m.p?m.info.k:'miss'}">${m.p?m.info.t:'עוד קצת'}</span><span style="flex:1"><b>${fmt(TM[m.id].name)}</b><br><span class="mut small">${m.p?m.info.d:'יחזור מחר'}</span></span></div>`).join('')}</div>`;
- else if(['story','trip','flow'].includes(r.k))b=storyNote(r);
+ else if(['trip','flow'].includes(r.k))b=roundNote(r);
  else if(wr)b=`<p class="mut">${wr===1?'טעות אחת תחזור':wr+' טעויות יחזרו'} אליך מחר, בחימום.</p>`;
  const won=arr(S._won),nx=nextUp();
  const btn=bad?(r.k==='check'?`<button class="btn wide" data-act="lesson" data-tool="${S.tool}" data-n="2">לתרגל שוב את ״להבחין״</button><button class="btn2 wide" data-act="lesson" data-tool="${S.tool}" data-n="4">לנסות את המבחן שוב</button>`:`<button class="btn wide" data-act="gate" data-u="${u.id}">לנסות שוב</button>`)

@@ -89,7 +89,7 @@ function rec(it,ok,o={}){const sb=starSnap(),l0=TM[it.t]?flLv(it.t):0;P.answers+
  it._prev=P.deck[it.key]?JSON.parse(JSON.stringify(P.deck[it.key])):null;
  deckUpdate(it.key,ok);if(TM[it.t])flWatch(it.t,l0);gameAnswer(it,ok,sb);save()}
 function stars(id){const t=P.tools[id];if(!t)return 0;if(id==='v3')return (t.rec>=20?1:0)+(t.fast>=15?1:0);return (t.rec>=6?1:0)+(t.build>=6?1:0)+(t.say>=6?1:0)+(t.fast>=8?1:0)+(t.indep?1:0)}
-/* The unit on the home screen: the one the learner opened last, or the first built unit of the world the placement chose. */
+/* The unit on the home screen: the one the learner opened last, or the first built unit of the world that a placement test of an earlier version chose. */
 /* the unit on the home screen: the one opened last, if it is open; otherwise the first one that is not passed yet */
 function curUnit(){if(P.cu&&UM[P.cu]&&unitOpen(UM[P.cu]))return UM[P.cu];return frontier()}
 const nextUnit=u=>UNITS[UNITS.indexOf(u)+1]||null;
@@ -101,17 +101,11 @@ function activeTools(){const c=curUnit(),w={};
  return w}
 /* Weak spots, for the weak-spot practice. First: the tools with the most mistakes relative to the correct answers
    (a tool with 3 mistakes out of 5 answers is weaker than one with 10 mistakes out of 120). Then, when there are
-   not enough mistakes yet: the parts of the sentence the placement test found weak, mapped to the tools that teach
-   them, only in worlds the learner has reached. Last: the tools with the fewest stars in the units in play. */
-const PLACE_TOOLS={be:['be1','beq'],train:['ps','pst','pc','pcs','gt','wil','ever','past','dur','just','yet'],q:['beq','psn','doq','whq','pstq','repq'],frame:['svo','adjn'],starter:['thr'],noun:['art','the','qty','mm'],modal:['can','canr','must','shd','mh','mgh'],pattern:['wantto','letmake'],connect:['rel','conn'],prag:['canr','pol','sft','polite']};
+   not enough mistakes yet: the tools with the fewest stars in the units in play. */
 function weakTools(n=3){const c=curUnit(),act=activeTools(),out=[],why={};
  const okAns=id=>{const t=P.tools[id]||{};return (t.rec||0)+(t.build||0)+(t.say||0)+(t.fast||0)};
  const reach=id=>{const u=unitOf(id);return !!u&&(act[id]||u.world<=c.world)};
  Object.keys(TM).filter(id=>reach(id)&&(P.err[id]||0)>0).map(id=>{const e=P.err[id];return [id,e*(e+1)/(e+okAns(id)+4)]}).sort((a,b)=>b[1]-a[1]).slice(0,n).forEach(([id])=>{out.push(id);why[id]='err'});
- const pa=P.place&&P.place.parts;
- if(out.length<n&&pa){const parts=Object.keys(pa).filter(p=>pa[p][0]<pa[p][1]&&PLACE_TOOLS[p]).sort((a,b)=>pa[a][0]/pa[a][1]-pa[b][0]/pa[b][1]);
-  const lists=parts.map(p=>PLACE_TOOLS[p].filter(id=>TM[id]&&reach(id)&&!out.includes(id)).sort((a,b)=>stars(a)-stars(b)||unitOf(a).world-unitOf(b).world));
-  for(let r=0;out.length<n&&r<12;r++)lists.forEach(l=>{const id=l.find(x=>!out.includes(x));if(id&&out.length<n){out.push(id);why[id]='place'}})}
  if(out.length<n)Object.keys(act).filter(id=>TM[id]&&!out.includes(id)).sort((a,b)=>stars(a)-stars(b)||act[b]-act[a]).slice(0,n-out.length).forEach(id=>{out.push(id);why[id]='stars'});
  return {ids:out,why,src:out.length?why[out[0]]:'stars'}}
 

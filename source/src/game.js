@@ -3,7 +3,7 @@
    Time on screen earns nothing. */
 const XP={lesson:40,check:100,answer:10,spoken:5,star:50,quest:30,allQuests:50,week:200,mission:100,indep:150};
 /* tickets for milestones outside the rounds */
-const TIXO={level:10,quest:5,allQuests:10,week:40,ach:10,rung:20,mine:3,place:20};
+const TIXO={level:10,quest:5,allQuests:10,week:40,ach:10,rung:20,mine:3};
 const lvlNeed=L=>50*L*(L+1);
 function levelOf(xp){let L=1;while(xp>=lvlNeed(L))L++;return L}
 function levelInfo(){const L=levelOf(P.xp),lo=L>1?lvlNeed(L-1):0,hi=lvlNeed(L);return {L,cur:P.xp-lo,need:hi-lo,pct:Math.max(0,Math.min(100,Math.round(100*(P.xp-lo)/(hi-lo))))}}
@@ -36,7 +36,6 @@ const QUESTS={
  mine:{t:'בנה משפט אחד ב״המשפט שלי״',n:1,v:d=>d.mine,go:()=>'data-act="go" data-h="mine"'},
  trans:{t:'סיים סבב במכונת ההמרה',n:1,v:se('trans'),go:()=>modeAttr('trans','מכונת ההמרה')},
  sixty:{t:'דבר 60 שניות על נושא',n:1,v:se('sixty'),go:()=>'data-act="sixty"'},
- story:{t:'סיים פרק ב״מזוודה הכחולה״',n:1,v:se('story'),go:()=>'data-act="go" data-h="story"'},
  flow:{t:'סיים נסיעה ברכבת המהירה',n:1,v:se('flow'),go:()=>'data-act="flow"'},
  race:{t:'שחק ב״מרוץ הזוגות״',n:1,v:se('race'),go:()=>'data-act="race"'},
  bridge:{t:'שחק ב״גשר״',n:1,v:se('bridge'),go:()=>'data-act="bridge"'},
@@ -76,7 +75,6 @@ const WEEK={spoken:30,days:4};
 /* ---------- achievements: real milestones only ---------- */
 const ACH=[
  {id:'first',t:'צעד ראשון',d:'סיימת סבב אימון ראשון',ok:()=>P.stat.sessions>=1,ic:'step'},
- {id:'place',t:'יודע איפה אני',d:'סיימת את מבחן האבחון',ok:()=>!!P.place,ic:'map'},
  {id:'scene',t:'ניסיון ראשון',d:'ניהלת שיחה אמיתית ראשונה',ok:()=>!!P.scene.first||Object.keys(P.scenes).some(k=>P.scenes[k].first),ic:'chat'},
  {id:'les1',t:'התחנה הראשונה',d:'סיימת שיעור ראשון',ok:()=>Object.keys(P.les).some(k=>P.les[k].d),ic:'step'},
  {id:'chk1',t:'מבחן ראשון',d:'עברת מבחן תחנה של כלי אחד',ok:()=>Object.keys(P.mem).length>=1,ic:'check'},
@@ -101,9 +99,6 @@ const ACH=[
  {id:'mine5',t:'המשפטים שלי',d:'5 משפטים שבנית ב״המשפט שלי״',ok:()=>MINE.filter(m=>m.en).length>=5,ic:'chat'},
  {id:'clear',t:'שולחן נקי',d:'סיימת את כל החזרה של יום אחד',ok:()=>(P.stat.reviewClear||0)>=1,ic:'check'},
  {id:'q3',t:'יום מלא',d:'כל שלוש המשימות של יום אחד',ok:()=>(P.stat.allQuests||0)>=1,ic:'target'},
- {id:'ep1',t:'המזוודה הלא נכונה',d:'סיימת את הפרק הראשון בסיפור',ok:()=>Object.keys(P.nd).some(k=>k[0]==='y'&&k[1]===':'),ic:'map'},
- {id:'ep12',t:'עמוק בתוך הסיפור',d:'12 פרקים של ״המזוודה הכחולה״',ok:()=>Object.keys(P.nd).filter(k=>k.startsWith('y:')).length>=12,ic:'map'},
- {id:'epall',t:'הסיפור השלם',d:'כל הפרקים של ״המזוודה הכחולה״',ok:()=>EPIS().every(u=>P.nd['y:'+u.id]),ic:'trophy'},
  {id:'kmh200',t:'רכבת מהירה',d:'200 קמ״ש ברכבת המהירה',ok:()=>(P.stat.flowBest||0)>=200,ic:'bolt'},
  {id:'fast5',t:'יוצא מעצמו',d:'5 כלים שיוצאים לך מהר, בקול',ok:()=>T.filter(t=>((P.tools[t.id]||{}).fast||0)>=8).length>=5,ic:'bolt'},
  {id:'race20',t:'מהיר עם מילים',d:'20 זוגות במרוץ הזוגות',ok:()=>(P.stat.raceBest||0)>=20,ic:'bolt'},
@@ -111,8 +106,6 @@ const ACH=[
  {id:'stamp5',t:'דרכון מלא',d:'חותמות של 5 יחידות',ok:()=>UNITS.filter(stamped).length>=5,ic:'map'},
  {id:'sixty',t:'דקה שלמה',d:'דיברת 60 שניות על נושא',ok:()=>(P.flu||[]).length>=1,ic:'mic'},
  {id:'sixty10',t:'עשר דקות',d:'עשר פעמים 60 שניות',ok:()=>(P.flu||[]).length>=10,ic:'mic'},
- {id:'rec1',t:'ההקלטה הראשונה',d:'ההקלטה החודשית הראשונה שלך',ok:()=>(P.recs||[]).length>=1,ic:'mic'},
- {id:'debate1',t:'מתווכח',d:'סיימת דיבייט',ok:()=>(P.deb||0)>=1,ic:'chat'},
  {id:'ladder3',t:'שלוש מדרגות',d:'3 שלבים בסולם הביטחון',ok:()=>Object.keys(P.ladder||{}).length>=3,ic:'step'},
  {id:'ladder12',t:'בראש הסולם',d:'כל 12 השלבים בסולם הביטחון',ok:()=>Object.keys(P.ladder||{}).length>=12,ic:'trophy'},
  {id:'shop1',t:'מלתחה חדשה',d:'קנית לטרולי פריט ראשון',ok:()=>bought()>=1,ic:'star'},

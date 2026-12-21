@@ -1,6 +1,6 @@
 /* ---------- extra game types inside practice sessions ----------
    time: where is this sentence on the timeline? · chunk: which ready-made chunk says this? · dict: write what you heard ·
-   trans: the transformation machine (negative, question, another time) · real: what he really meant · word: the 100 words */
+   trans: the transformation machine (negative, question, another time) · real: what he really meant */
 const toolTime=t=>t&&(t.time||TIME_DEFAULT[t.id])||null;
 const isIngAfterBe=s=>{const L=words(s).map(w=>w.toLowerCase().replace(/[’]/g,"'"));return L.some((w,i)=>/ing$/.test(w)&&w.length>4&&!NOTING.has(w)&&L.slice(Math.max(0,i-3),i).some(x=>BEW.test(x)))};
 const PERFRX=/(\bhave\b|\bhas\b|'ve\b|haven't|hasn't|'s (been|never|ever|just|already))/i;
@@ -23,14 +23,12 @@ function poolX(type,ok){const k=[];const single=e=>!e.x&&!/[.?!]\s+\S/.test(e.e)
  if(type==='dict'&&HAS_TTS)T.forEach(t=>{if(ok(t.id))t.examples.forEach((e,i)=>{const n=words(e.e).length;if(single(e)&&n>=3&&n<=14)k.push('dict:'+t.id+':'+i)})});
  if(type==='trans')T.forEach(t=>{if(ok(t.id))transKeys(t.id).forEach(x=>{if(!k.includes(x))k.push(x)})});
  if(type==='real'){const w=Math.max(1,curUnit().world);window.REAL.forEach((r,i)=>{if(r.lv<=w+1)k.push('real:'+i)})}
- if(type==='word')window.WORDS.forEach((x,i)=>k.push('word:'+i));
  return k}
 const ENG_TOOL=st=>Object.keys(TOOL_ENG).find(id=>TM[id]&&TOOL_ENG[id]===st)||null;
 function mkX(key){const p=String(key).split(':'),ty=p[0];
  if(ty==='time'||ty==='chunk'||ty==='dict'){const t=TM[p[1]];if(!t)return null;const src=ty==='chunk'?t.chunks[+p[2]]:t.examples[+p[2]];if(!src||(ty==='time'&&!toolTime(t)))return null;return {type:ty,key,t:p[1],src}}
  if(ty==='trans'){const x=transTask(key);if(!x)return null;return {type:'trans',key,t:ENG_TOOL(x.target)||ENG_TOOL(x.st)||'trans',src:x}}
  if(ty==='real'&&window.REAL[+p[1]])return {type:'real',key,t:'real',src:window.REAL[+p[1]]};
- if(ty==='word'&&window.WORDS[+p[1]])return {type:'word',key,t:'word',src:window.WORDS[+p[1]]};
  return mkL(p,key)}
 const hashS=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)};
 /* question, options ([value, label] or text) and right value of the new multiple-choice types */
@@ -40,8 +38,6 @@ function mcqX(it){const s=it.src;
  if(it.type==='chunk'){const u=unitOf(it.t);const all=(u?u.tools:T).reduce((a,t)=>a.concat(t.chunks),[]).filter(c=>c.e!==s.e&&!heSame(c.h,s.h));const r=seeded(it.key);const o=[s.e];let g=0;while(o.length<3&&g++<50){const x=all[Math.floor(r()*all.length)];if(x&&!o.includes(x.e))o.push(x.e)}
   return {q:`<div class="q">${esc(s.h)}</div>`,opts:o,ans:s.e,ltr:true}}
  if(it.type==='real')return {q:`<p class="mut">${esc(s.c)}</p><div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div>`,opts:s.o,ans:s.o[0],ltr:false};
- if(it.type==='word'){const W=window.WORDS,en=hashS(it.key+(S?S.i:''))%2===0;const same=W.filter(x=>x!==s&&x.g===s.g),other=W.filter(x=>x!==s);const r=seeded(it.key+'x');const o=[s];let g=0;while(o.length<3&&g++<50){const src=o.length===1&&same.length?same:other;const x=src[Math.floor(r()*src.length)];if(!o.some(y=>y===x||vSame(y,x)))o.push(x)}
-  return en?{q:`<div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div>`,opts:o.map(x=>x.h),ans:s.h,ltr:false}:{q:`<div class="q">${esc(s.h)}</div>`,opts:o.map(x=>x.e),ans:s.e,ltr:true}}
  if(it.type==='pick'){const o=s.o.map(k=>[k,window.PICKL[k].n]);return {q:`<div class="q">${esc(s.h)}</div>`,opts:o,ans:s.o[0],ltr:false}}
  return null}
 function fbX(it){const s=it.src;
@@ -49,7 +45,6 @@ function fbX(it){const s=it.src;
  if(it.type==='chunk'){const t=TM[it.t];const ex=t.examples.find(e=>bd(e.e).some(([k])=>k===s.e));return `<div class="row">${playBtn(s.e.replace(/…/g,''))}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(s.e)}</div></div><p>${esc(s.h)}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}${ex?`<p class="mut small">בתוך משפט:</p><div class="row">${playBtn(ex.e)}<div class="ltr" style="flex:1">${esc(ex.e)}</div></div><p class="mut small">${esc(ex.h)}</p>`:''}`}
  if(it.type==='real')return `<p>${fmt(s.y)}</p>`;
  if(it.type==='pick')return pickFb(s);
- if(it.type==='word')return `<div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:18px">${esc(s.e)}</div></div><p>${esc(s.h)}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}`;
  return ''}
 function dictHTML(it){const s=it.src;it._done=false;ttsSoon(it,350,()=>say(s.e));
  return `<div class="row"><button class="btn" data-say="${esc(s.e)}">השמע שוב</button><button class="btn2" data-act="slow" data-s="${esc(s.e)}">לאט</button></div>
@@ -122,13 +117,7 @@ function vListenItem(i){const x=window.LISTEN[i];if(!x)return vListen();if(!LST|
  <div class="q">${esc(x.q)}</div><div class="opts" id="opts">${LST.opts.map(o=>`<button data-act="lans" data-v="${esc(o)}" ${done?'disabled':''} class="${HEB.test(o)?'':'ltr '}${done&&o===x.o[0]?'ok':done&&o===LST.ans?'no':''}">${esc(o)}</button>`).join('')}</div>
  ${done?`<div id="lsn" class="fb ${ok?'ok':'no'}"><h3>${ok?'נכון!':'לא בדיוק. הנה מה שנאמר:'}</h3><p>${fmt(x.y)}</p></div><h2>מה נאמר</h2>${x.lines.map(l=>`<div class="bubble ${l.w==='A'?'them':'me'}"><div class="ltr">${esc(l.e)}</div><div class="small mut">${esc(l.h)}</div><div style="margin-top:4px">${playBtn(l.e)}</div></div>`).join('')}${finBtn()}`:'<p class="mut">אפשר להשמיע כמה פעמים שצריך. הטקסט מופיע אחרי התשובה.</p><button class="link" data-act="voice">לא שומע? בדיקת קול</button>'}</section>`}
 
-/* ---------- 100 words ---------- */
-function vWords(){const G=[...new Set(window.WORDS.map(w=>w.g))];
- return `<section class="band"><div class="kicker"><a href="#practice">תרגול</a></div><h1>100 המילים</h1>${hostHTML('אלה המילים שחוזרות הכי הרבה בשיחה. איתן כבר אפשר להגיד המון.')}
- <button class="btn wide" data-act="start" data-mode="words" data-title="100 המילים">תרגל 15 מילים</button>
- ${G.map(g=>`<h2 style="margin-top:18px">${esc(g)}</h2>${window.WORDS.filter(w=>w.g===g).map(w=>`<div class="ex">${playBtn(w.e)}<div class="t"><div class="e">${esc(w.e)}</div><div class="h">${esc(w.h)}</div>${w.n?`<div class="n">${fmt(w.n)}</div>`:''}</div></div>`).join('')}`).join('')}</section>`}
-
-/* ---------- continuous speech recognition, for 60 seconds and the monthly recording ---------- */
+/* ---------- continuous speech recognition, for 60 seconds ---------- */
 let CSR=null;
 function srStart(onText){if(!HAS_SR||navigator.onLine===false)return false;try{const r=new SR();r.lang='en-US';r.continuous=true;r.interimResults=true;let fin='';
  r.onresult=e=>{let inter='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript.trim()+' ';else inter+=x[0].transcript}onText((fin+inter).trim())};
@@ -159,66 +148,7 @@ function sxStart(){SX.stage='run';SX.txt='';SX.t0=Date.now();SX.fb=null;render()
 function sxStop(){if(!SX||SX.stage!=='run')return;clearInterval(SXT);SXT=null;srStop();const f=$('#sxt');if(f)SX.txt=f.value.trim();SX.secs=Math.min(60,(Date.now()-SX.t0)/1000);SX.stage='done';if(SXU&&words(SX.txt).length>=5)P.nd['s:'+SXU]=1;
  const m=fluency(SX.txt,SX.secs);if(m.w>0){P.flu=(P.flu||[]).concat([{t:Date.now(),k:'60',w:m.w,wpm:m.wpm,u:m.u,f:m.f}]).slice(-100);markDay();const x0=P.xp;addXP(30);gameAct('sixty');wrapUp({h:'דיברת דקה שלמה!',sub:window.SIXTY[SX.i].h,n:[[m.w,'מילים']],tix:m.w>=20?8:4,x0,mood:m.w>=40?'star':'joy',again:['עוד דקה','data-act="sixty"']})}render();window.scrollTo(0,0)}
 async function sxFeedback(){const x=window.SIXTY[SX.i];SX.busy=true;render();try{SX.fb=await aiJSON(fluPrompt(x.e,SX.txt,curUnit().world))}catch(e){toast(aiErr(e))}SX.busy=false;render()}
-function labStop(){if(SX&&SX.stage==='run')SX.stage='pick';if(RC&&RC.stage==='run')RC.stage='idle';if(SXT){clearInterval(SXT);SXT=null}srStop();if(RC&&RC.mr&&RC.mr.state==='recording'){try{RC.mr.stop()}catch(e){}}if(RC&&RC.tm){clearInterval(RC.tm);RC.tm=null}}
-
-/* ---------- the monthly recording ---------- */
-const RECP={e:"Talk for one minute about yourself: who you are, what you do, what you did this week, and what you're planning next.",h:"דבר דקה על עצמך: מי אתה, במה אתה עוסק, מה עשית השבוע, ומה אתה מתכנן להמשך."};
-const AUD_DB='fluent-quest-audio';
-function audDB(){return new Promise(res=>{try{const r=indexedDB.open(AUD_DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('rec');r.onsuccess=()=>res(r.result);r.onerror=r.onblocked=()=>res(null)}catch(e){res(null)}})}
-async function audPut(k,v){const d=await audDB();if(!d)return false;return new Promise(res=>{try{const tx=d.transaction('rec','readwrite');tx.objectStore('rec').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=tx.onabort=()=>res(false)}catch(e){res(false)}})}
-async function audGet(k){const d=await audDB();if(!d)return null;return new Promise(res=>{try{const q=d.transaction('rec').objectStore('rec').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})}
-const monthKey=()=>today().slice(0,7);
-const MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
-const monthName=m=>MONTHS[(+m.slice(5,7))-1]+' '+m.slice(0,4);
-let RC=null;
-const CAN_REC=!!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
-function vRecord(){if(!RC)RC={stage:'idle',txt:'',secs:0,url:null,blob:null,type:'',t0:0};const m=monthKey(),has=(P.recs||[]).find(r=>r.m===m);
- let h=`<section class="band"><div class="kicker"><a href="#practice">תרגול</a></div><h1>ההקלטה החודשית</h1>${hostHTML('פעם בחודש, דקה אחת, אותו נושא. ככה שומעים איך הדיבור שלך משתנה.')}
- <div class="card"><div class="ltr" style="font-size:18px">${esc(RECP.e)}</div><p class="mut" style="margin:6px 0 0">${esc(RECP.h)}</p></div>`;
- if(RC.stage==='idle')h+=`<p>${has?'כבר הקלטת החודש. אפשר להקליט שוב, וההקלטה החדשה תחליף את הקודמת.':'ההקלטה של '+monthName(m)+' עוד לא נעשתה.'}</p><button class="btn wide" data-act="rcstart">${has?'הקלט שוב':'התחל להקליט'}</button>${CAN_REC?'':'<p class="mut small" style="margin-top:8px">הדפדפן הזה לא מקליט קול. אפשר לדבר ולהקליד את מה שאמרת, והמדדים יישמרו.</p>'}`;
- if(RC.stage==='run')h+=`<div class="sxclock" id="rcc">60</div><div class="bar"><i id="rcb" style="width:100%"></i></div><p class="mut small">${CAN_REC?'מקליט…':''} ${HAS_SR?'המכשיר כותב את מה שאתה אומר.':''}</p><textarea id="rct" rows="5" dir="ltr" placeholder="Transcript (you can type)">${esc(RC.txt)}</textarea><button class="btn wide" style="margin-top:8px" data-act="rcstop">סיימתי</button>`;
- if(RC.stage==='review'){const mm=fluency(RC.txt,RC.secs);h+=`${RC.url?`<audio controls src="${RC.url}" style="width:100%;margin:8px 0"></audio>`:''}<label for="rct" class="mut small">מה אמרת (אפשר לתקן את מה שהמכשיר כתב, כדי שהמדדים יהיו מדויקים)</label><textarea id="rct" rows="5" dir="ltr">${esc(RC.txt)}</textarea>${ckMini(RC.txt,{speech:1})}${fluHTML(mm)}<div class="grid2"><button class="btn" data-act="rcsave">שמור את ההקלטה</button><button class="btn2" data-act="rcdrop">בטל</button></div>`}
- const list=(P.recs||[]).slice().sort((a,b)=>a.m<b.m?-1:1);
- if(list.length){const mx=Math.max(1,...list.map(r=>r.wpm));h+=`<h2 style="margin-top:20px">לאורך החודשים</h2>${list.map(r=>`<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(monthName(r.m))}</b><button class="ghost small" data-act="rcplay" data-m="${r.m}">השמע</button></div><div class="mut small">${r.w} מילים · ${r.wpm} בדקה · ${r.u}% מילים שונות · ${r.f} ״אממ״</div><div class="bar" style="margin-top:6px"><i style="width:${Math.round(100*r.wpm/mx)}%"></i></div><div id="rca-${r.m}"></div></div>`).join('')}
-  ${list.length>1?`<p>מהחודש הראשון לאחרון: ${list[list.length-1].wpm-list[0].wpm>=0?'+':''}${list[list.length-1].wpm-list[0].wpm} מילים בדקה.</p>`:''}<p class="mut small">ההקלטות נשמרות רק בטלפון הזה, ולא נכנסות לקובץ הגיבוי. המדדים כן נשמרים בהתקדמות.</p>`}
- return h+'</section>'}
-async function rcStart(){RC={stage:'run',txt:'',secs:0,url:null,blob:null,type:'',t0:Date.now(),chunks:[]};
- if(CAN_REC){try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(st);RC.mr=mr;RC.st=st;mr.ondataavailable=e=>{if(e.data&&e.data.size)RC.chunks.push(e.data)};mr.onstop=()=>{try{st.getTracks().forEach(t=>t.stop())}catch(e){}if(RC.chunks.length){RC.blob=new Blob(RC.chunks,{type:mr.mimeType||'audio/webm'});RC.type=RC.blob.type;RC.url=URL.createObjectURL(RC.blob)}if(RC.stage==='review')render()};mr.start()}catch(e){toast('לא הצלחתי להקליט. אפשר לאשר את המיקרופון בהגדרות האתר, או להקליד.')}}
- render();srStart(t=>{RC.txt=t;const g=$('#rct');if(g)g.value=t});const f=$('#rct');if(f)f.addEventListener('input',()=>{RC.txt=f.value});
- RC.tm=setInterval(()=>{const left=Math.max(0,60-(Date.now()-RC.t0)/1000);const c=$('#rcc'),b=$('#rcb');if(c)c.textContent=Math.ceil(left);if(b)b.style.width=(100*left/60)+'%';if(left<=0)rcStop()},250)}
-function rcStop(){if(!RC||RC.stage!=='run')return;clearInterval(RC.tm);RC.tm=null;srStop();const f=$('#rct');if(f)RC.txt=f.value.trim();RC.secs=Math.min(60,(Date.now()-RC.t0)/1000);RC.stage='review';if(RC.mr&&RC.mr.state==='recording'){try{RC.mr.stop()}catch(e){}}render()}
-async function rcSave(){const f=$('#rct');if(f)RC.txt=f.value.trim();const m=monthKey(),mm=fluency(RC.txt,RC.secs);if(!mm.w&&!RC.blob){$('#rct').focus();toast('אין מה לשמור: לא נקלט דיבור ולא נכתב טקסט.');return}
- const first=!(P.recs||[]).some(r=>r.m===m);if(RC.blob)await audPut(m,{blob:RC.blob,type:RC.type,t:Date.now()});
- P.recs=(P.recs||[]).filter(r=>r.m!==m).concat([{m,t:Date.now(),w:mm.w,wpm:mm.wpm,u:mm.u,f:mm.f,txt:RC.txt.slice(0,2000)}]);markDay();const x0=P.xp;if(first)addXP(100);gameAct('record');RC={stage:'idle',txt:''};const L=P.recs.slice().sort((a,b)=>a.m<b.m?-1:1),d=mm.wpm-L[0].wpm;wrapUp({h:'ההקלטה נשמרה!',sub:monthName(m),n:[[mm.wpm,'מילים בדקה']],tix:first?10:2,x0,body:L.length>1?`<p>מאז ההקלטה הראשונה: ${d>=0?'+':''}${d} מילים בדקה.</p>`:'<p>בחודש הבא נשמע מה השתנה.</p>',again:['לכל ההקלטות','data-act="go" data-h="record"']});location.hash='#end'}
-async function rcPlay(m,el){const box=document.getElementById('rca-'+m);const a=await audGet(m);if(!box)return;if(!a||!a.blob){box.innerHTML='<p class="mut small">אין הקלטת קול לחודש הזה בטלפון הזה (נשמרו רק המדדים).</p>';return}box.innerHTML=`<audio controls autoplay src="${URL.createObjectURL(a.blob)}" style="width:100%;margin-top:6px"></audio>`}
-
-/* ---------- debate ---------- */
-let DB=null;
-function vDebate(){const w=curUnit().world;const D=window.DEBATE;
- if(!DB||DB.stage==='pick')return `<section class="band"><div class="kicker"><a href="#practice">תרגול</a></div><h1>דיבייט</h1>${hostHTML(hasAI()?'בחר נושא וצד. המאמן יטען את הצד השני, שלושה סבבים.':'בחר נושא וצד, בנה טיעון, ואז תראה טיעונים לדוגמה.')}
-  ${D.map((d,i)=>[d,i]).filter(([d])=>d.w<=w+2).map(([d,i])=>`<button class="card" data-act="dbpick" data-i="${i}"><div class="ltr">${esc(d.e)}</div><div class="mut small">${esc(d.h)}</div></button>`).join('')}
-  <h2 style="margin-top:18px">ביטויים לדיבייט</h2>${window.DEBATE_PHRASES.map(p=>`<div class="ex">${playBtn(p.e.replace(/…/g,''))}<div class="t"><div class="e">${esc(p.e)}</div><div class="h">${esc(p.h)}</div></div></div>`).join('')}</section>`;
- const d=D[DB.i],pct=DB.fb||DB.shown?100:DB.stage==='side'?0:DB.offline?50:25+25*Math.min(DB.n,3);let h=`<section class="play1">${shead(pct,'dbback')}<h1 class="ltr" style="font-size:22px">${esc(d.e)}</h1><p class="mut">${esc(d.h)}</p>`;
- if(DB.stage==='side')return h+`${hostHTML('באיזה צד אתה?',{mood:'think'})}<div class="grid2"><button class="btn" data-act="dbside" data-v="pro">בעד</button><button class="btn2" data-act="dbside" data-v="con">נגד</button></div></section>`;
- const mine=DB.side==='pro'?d.pro:d.con,theirs=DB.side==='pro'?d.con:d.pro;
- if(DB.offline){h+=`<p>אתה <b>${DB.side==='pro'?'בעד':'נגד'}</b>. בנה טיעון בשלושה חלקים, בקול או בכתב:</p>
-  ${[['טענה וסיבה','In my opinion, … The main reason is that …'],['דוגמה','For example, …'],['תשובה לצד השני','I see your point, but …']].map(([l,ph],k)=>`<label class="mut small" for="db${k}">${esc(l)}</label><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><textarea id="db${k}" rows="2" dir="ltr" placeholder="${esc(ph)}">${esc(DB.mine[k]||'')}</textarea>${micBtn('db'+k)}</div>${DB.shown?ckMini(DB.mine[k]):''}`).join('')}
-  ${DB.shown?`<div class="card"><h3>טיעונים לדוגמה בעד הצד שלך</h3>${mine.map(a=>`<div class="row">${playBtn(a)}<div class="ltr" style="flex:1">${esc(a)}</div></div>`).join('')}<h3 style="margin-top:10px">מה הצד השני יגיד</h3>${theirs.map(a=>`<div class="row">${playBtn(a)}<div class="ltr" style="flex:1">${esc(a)}</div></div>`).join('')}<p class="mut small">נסה לענות בקול על כל טיעון של הצד השני עם I see your point, but…</p></div>${finBtn()}`:acts('<button class="btn wide" data-act="dbsave">סיימתי, הראה טיעונים לדוגמה</button>')}</section>`;return h}
- h+=`<div id="chat">${DB.log.map(m=>`<div class="bubble ${m.r==='them'?'them':'me'}">${esc(m.t)}${m.r==='them'?`<div style="margin-top:4px">${playBtn(m.t)}</div>`:''}</div>`).join('')}${DB.busy?'<p class="mut small">המאמן מנסח תשובה…</p>':''}</div>`;
- if(DB.n<3&&!DB.busy&&DB.log.length)h+=`<div class="row" style="align-items:flex-start;flex-wrap:nowrap"><textarea id="dbA" rows="3" dir="ltr" placeholder="Your argument"></textarea>${micBtn('dbA')}</div><div id="err" class="small" style="color:var(--red)"></div><button class="btn wide" style="margin-top:8px" data-act="dbsend">שלח</button><p class="mut small">סבב ${DB.n+1} מתוך 3. ${esc(window.DEBATE_PHRASES[DB.n%8].e)}</p>`;
- if(DB.n>=3&&!DB.fb&&!DB.busy)h+=`<button class="btn wide" data-act="dbfb">קבל משוב מפורט</button>`;
- if(DB.fb)h+=missionFbHTML(DB.fb,null)+finBtn();
- return h+'</section>'}
-function dbInstr(){const d=window.DEBATE[DB.i];const lv=worldOf(Math.max(1,curUnit().world)).lv||'B1';return `Debate practice. Motion: "${d.e}". The learner argues ${DB.side==='pro'?'FOR':'AGAINST'} the motion, and you argue ${DB.side==='pro'?'AGAINST':'FOR'} it. The learner is an Israeli English learner at about ${lv} level. Keep each turn to two or three short sentences in clear, natural English at that level. Respond to the learner's last point, make one counter-point, and ask one challenging question. Be friendly. Do not correct their English. Plain text only.`}
-async function dbStartAI(){DB.busy=true;render();try{DB.msgs=[{role:'user',content:'(Start the debate: state your position in two sentences, then ask for mine.)'}];const t=String(await aiChat(DB.msgs,dbInstr())||'').trim();DB.msgs.push({role:'assistant',content:t});DB.log.push({r:'them',t})}catch(e){toast(aiErr(e)+' עוברים לתרגול בלי המאמן.');DB.offline=true}DB.busy=false;render()}
-async function dbSend(){const f=$('#dbA');const v=(f&&f.value||'').trim();if(!v){$('#err').textContent='כתוב או הכתב טיעון קודם.';return}if(MICUSED)addSpoken();MICUSED=false;DB.log.push({r:'me',t:v});DB.n++;
- DB.msgs.push({role:'user',content:DB.n>=3?v+"\n\n(This was the learner's last turn. Respond briefly and end the debate politely. Do not ask a question.)":v});DB.busy=true;render();
- try{const t=String(await aiChat(DB.msgs,dbInstr())||'').trim();DB.msgs.push({role:'assistant',content:t});DB.log.push({r:'them',t})}catch(e){toast(aiErr(e))}DB.busy=false;render();chatEnd()}
-async function dbFeedback(){const d=window.DEBATE[DB.i];DB.busy=true;render();const tr=DB.log.map(m=>(m.r==='them'?'Coach: ':'Learner: ')+m.t).join('\n');
- const prompt=coachFor({world:curUnit().world,coach:'Debate practice: arguing a position, giving reasons and examples, and answering the other side politely'})+`\n\nTask: Here is a debate. Motion: ${JSON.stringify(d.e)}. The learner argued ${DB.side==='pro'?'for':'against'} it.\n${tr}\n\nGive feedback on the learner's English and on how they argued (claim, reason, example, answer to the other side). Return JSON: {"summary": "Hebrew, 2-3 warm and honest sentences, including one sentence about the argument structure", "good": ["Hebrew: specific things done well, quoting the learner"], "fixes": [{"said": "...", "better": "...", "why": "Hebrew, detailed", "more": [{"en": "...", "he": "..."}]}], "next": "Hebrew: one concrete tip for the next debate"}. At most 3 fixes.`;
- try{DB.fb=await aiJSON(prompt);const x0=P.xp;P.deb=(P.deb||0)+1;addXP(100);markDay();gameAct('debate');dbWrap(x0)}catch(e){toast(aiErr(e))}DB.busy=false;render()}
-
-const dbWrap=x0=>wrapUp({h:'עמדת על דעתך!',sub:window.DEBATE[DB.i].h,n:[[P.deb,'דיבייטים']],tix:10,x0,again:['נושא אחר','data-act="dbback"']});
+function labStop(){if(SX&&SX.stage==='run')SX.stage='pick';if(SXT){clearInterval(SXT);SXT=null}srStop()}
 
 /* ---------- the confidence ladder ---------- */
 let LD=null;

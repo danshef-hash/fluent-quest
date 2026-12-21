@@ -15,10 +15,10 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "dist"))
 FIX = os.path.join(HERE, "fixtures")
-VIEWS = ["home", "map", "unit", "place", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "chat", "xray", "check", "fluency", "progress", "glossary", "scene", "mission",
+VIEWS = ["home", "map", "unit", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "chat", "xray", "check", "fluency", "progress", "glossary", "scene", "mission",
          "unit-u1a", "unit-u1b", "unit-u1c", "unit-u3", "tool-be1", "tool-beq", "tool-ps", "tool-psn", "tool-doq", "tool-whq",
          "scene-u1a", "scene-u1b", "scene-u1c", "scene-u3", "mission-w1", "mission-u3",
-         "lab", "compass", "sounds", "sound-th", "sound-ed", "listen", "listen-0", "words", "sixty", "record", "debate", "ladder", "story"]
+         "lab", "compass", "sounds", "sound-th", "sound-ed", "listen", "listen-0", "sixty", "ladder"]
 FAILS = []
 
 
@@ -55,7 +55,7 @@ def fake_api(route):
         p = body["messages"][-1]["content"]
         if "single word OK" in p:
             text = "OK"
-        elif "job-interview transcript" in p or "border-control conversation" in p or "Here is a debate" in p or "spoke for about a minute" in p:
+        elif "job-interview transcript" in p or "border-control conversation" in p or "spoke for about a minute" in p:
             text = json.dumps({"summary": "עבודה טובה.", "good": ["פתחת עם I've"], "fixes": [{"said": "I work in education three years", "better": "I've been working in education for three years", "why": "זה התחיל בעבר ועדיין נמשך.", "more": [{"en": "I've been teaching for two years.", "he": "אני מלמד כבר שנתיים."}]}], "tools_used": ["dur"], "next": "פתח עם have."})
         elif "wants to say this in English" in p:
             text = json.dumps({"tool": "dur", "hints": ["זה עדיין נמשך?", "יש משך?"], "skeleton": "I've ___ ___ on this project for a month.", "english": "I've been working on this project for a month.", "spoken": "I've been working on this project for a month.", "alternatives": [], "parts": [{"part": "I've", "why": "קרון have"}], "explanation": "הסבר.", "more": [{"en": "She's been studying for an hour.", "he": "היא לומדת כבר שעה."}]})
@@ -132,8 +132,7 @@ def special(pg, step=0):
     return False
 
 
-# the Hebrew and the English of every turn in the story and of every station in the journeys
-TURNS = """Object.values(window.STORY).flatMap(s => s.b.split('\\n').map(x => x.trim()).filter(x => /^[*+]/.test(x)).map(x => x.split('|').map(y => y.trim()))).map(x => [x[1], x[2]])"""
+# the Hebrew and the English of every station in the journeys
 LEGS = """Object.values(window.TRIPS).flatMap(s => s.s.split('\\n').map(x => x.split('|').map(y => y.trim())).filter(x => x.length > 4)).map(x => [x[2], x[3]])"""
 RIGHT = """() => { const q = [...document.querySelectorAll('#opts button')].map(b => b.dataset.v), same = o => o.length === q.length && o.every(x => q.includes(x));
     const tx = s => [...document.querySelectorAll('#view ' + s)].map(e => e.innerText.trim()), h = tx('.sess .q').concat(tx('.sess .heb0')), T = window.UNITS.flatMap(u => u.tools);
@@ -144,13 +143,12 @@ RIGHT = """() => { const q = [...document.querySelectorAll('#opts button')].map(
     const qs = ((document.querySelector('.sess .q.ltr') || {}).textContent || '').replace(/\\u00a0+/g, '_').replace(/\\s+/g, ' ').trim(), one = s => String(s || '').replace(/_+/g, '_').replace(/\\s+/g, ' ').trim();
     for (const exact of [true, false]) for (const u of window.UNITS) for (const ty of ['choose', 'traps', 'meaning']) for (const s of u[ty] || []) if (same(s.o) && (!exact || one(s.s) === qs || h.includes(String(s.h || '').trim()))) return s.o[0];
     if (document.querySelector('.tripq')) for (const [he, en] of LEGS) { const m = en.split('*')[1]; if (h.includes(he) && q.includes(m)) return m; }
-    for (const [he, en] of TURNS) if (h.includes(he) && q.includes(en)) return en;
     for (const s of window.PICKS) if (h.includes(s.h)) return q.find(v => v === s.o[0] || v === window.PICKL[s.o[0]].n) || null;
     for (const t of T) { for (const c of t.chunks) if (h.includes(c.h.trim()) && q.includes(c.e)) return c.e; for (const p of t.pairs) for (const s of [p.a, p.b]) if (h.includes(s[1].trim()) && q.includes(s[0]) && q.includes(s === p.a ? p.b[0] : p.a[0])) return s[0]; }
     const V = Object.values(window.VOCAB).join('|').split('|').map(x => x.split('=')); for (const [w, he] of V) { if (h.includes(w) && q.includes(he)) return he; if (h.includes(he) && q.includes(w)) return w; }
-    const sen = (document.querySelector('.sess .q.ltr') || {}).textContent || ''; for (const v of q) { const s = sen.replace(/\\u00a0+/, v); if (T.some(t => t.examples.some(e => e.e === s)) || Object.values(window.VOCAB_EX).some(e => e[0] === s)) return v; }
-    return null; }""".replace("LEGS", LEGS).replace("TURNS", TURNS)
-HEB2EN = "() => { const b = document.querySelector('.bigplay'); if (b) return b.dataset.say; const h = document.querySelector('#view .sess .q').innerText.trim(); for (const u of window.UNITS) for (const t of u.tools) for (const e of t.examples) if (e.h.trim() === h) return e.e; for (const [he, en] of (TURNS).concat(LEGS)) if (he === h) return en.replace(/\\*/g, ''); return ''; }".replace("TURNS", TURNS).replace("LEGS", LEGS)
+    const sen = (document.querySelector('.sess .q.ltr') || {}).textContent || ''; for (const v of q) { const s = sen.replace(/\\u00a0+/, v); if (T.some(t => t.examples.some(e => e.e === s))) return v; }
+    return null; }""".replace("LEGS", LEGS)
+HEB2EN = "() => { const b = document.querySelector('.bigplay'); if (b) return b.dataset.say; const h = document.querySelector('#view .sess .q').innerText.trim(); for (const u of window.UNITS) for (const t of u.tools) for (const e of t.examples) if (e.h.trim() === h) return e.e; for (const [he, en] of LEGS) if (he === h) return en.replace(/\\*/g, ''); return ''; }".replace("LEGS", LEGS)
 
 
 def guided(pg, right=False, steps=60, stop_at=None):
@@ -629,7 +627,7 @@ def main():
         for m in ("pick", "wag", "chain", "tiles", "shadow", "weak"):
             check(run_session(pg, m, shelf="talk" if m == "shadow" else "build"), f"practice mode {m} did not reach the summary")
 
-        # phase 3: placement test to the end, the map, XP and achievements
+        # phase 3: the map, XP and achievements
         pg.evaluate("location.hash='#home'")
         pg.wait_for_timeout(150)
         xp0 = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).xp")
@@ -640,31 +638,12 @@ def main():
         pg.evaluate("location.hash='#practice'")
         pg.wait_for_timeout(150)
         check(pg.locator("button.quest").count() == 3 and pg.locator(".host .trol").count() == 1, "practice: no 3 quests or no Trolley")
-        pg.evaluate("location.hash='#place'")
-        pg.wait_for_timeout(150)
-        pg.click("[data-act=plstart]")
-        for _ in range(30):
-            if not pg.locator("[data-act=plans]").count():
-                break
-            pg.locator("[data-act=plans]").first.click()
-            pg.wait_for_timeout(60)
-        check(pg.locator("[data-act=plcando]").count() == 15, "placement: no speaking questions")
-        pg.click("[data-act=plfinish]")
-        check(pg.locator("#err").inner_text() != "", "placement: finished without answering the speaking questions")
-        for i in range(5):
-            pg.locator(f"[data-act=plcando][data-i='{i}'][data-v='{2 if i < 2 else 0}']").click()
-        pg.click("[data-act=plfinish]")
-        pg.wait_for_timeout(200)
-        place = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).place")
-        check(place and place["s"] == 1 and 0 <= place["world"] <= 6, "placement result not saved: " + str(place))
-        check(pg.locator("text=הטעויות, עם ההסבר המלא").count() + pg.locator("text=לא טעית באף שאלה").count() == 1, "placement: no review of mistakes")
         pg.evaluate("location.hash='#map'")
         pg.wait_for_timeout(150)
         check(pg.locator(".world").count() == 7 and pg.locator(".herechip", has_text="אתה כאן").count() == 1, "map: worlds or 'you are here'")
         check(pg.locator("a.unit.ready[href^='#unit-']").count() == pg.evaluate("window.UNITS.length") and pg.locator(".unit.on").count() == 1, "map: built units or the current one")
-        check(pg.locator("a.unit.ready[href='#sounds']").count() == 1 and pg.locator("a.unit.ready[href='#words']").count() == 1, "map: World 0 links to the sounds and words pages")
-        hp = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress'))")
-        check(bool(hp.get("cu")), "placement did not choose a home unit")
+        check(pg.locator("a.unit.ready[href='#sounds']").count() == 1 and pg.locator("a.unit.ready[href='#words']").count() == 0, "map: World 0 links to the sounds page, and no more to the words page")
+        check(pg.locator("a[href='#place']").count() == 0, "map: the placement test is still offered")
         pg.evaluate("location.hash='#progress'")
         pg.wait_for_timeout(150)
         check(pg.locator(".ach.got").count() >= 3, "progress: achievements not shown")
@@ -685,12 +664,9 @@ def main():
         check(pg.locator(".ckself").count() == 0 and pg.locator("#fb .fb.no").count() == 1, "'show me the answer' did not show it")
         pg.click("[data-act=quit]")
         pg.wait_for_timeout(150)
-        # phase 5 lab: game modes, compass, sounds, listening, 60 seconds, recording, debate, ladder
+        # phase 5 lab: game modes, compass, sounds, listening, 60 seconds, ladder
         for m in ["trans", "timeline", "chunks", "real", "dict"]:
             check(run_session(pg, m, shelf="ear" if m in ("real", "dict") else "build"), f"lab mode {m} did not reach the summary")
-        pg.evaluate("location.hash='#practice'")
-        pg.wait_for_timeout(150)
-        check(run_session(pg, "words", page="words"), "words did not reach the summary")
         pg.evaluate("location.hash='#compass'")
         pg.wait_for_timeout(150)
         pg.click("[data-act=cmp][data-k=st][data-v=past]")
@@ -724,32 +700,6 @@ def main():
         pg.click(".acts .btn")
         pg.wait_for_timeout(200)
         check(pg.locator(".fin .trol").count() == 1, "60 seconds does not end like a station")
-        pg.evaluate("location.hash='#record'")
-        pg.wait_for_timeout(150)
-        pg.click("[data-act=rcstart]")
-        pg.wait_for_timeout(1200)
-        pg.fill("#rct", "I'm a teacher and this week I worked a lot")
-        pg.click("[data-act=rcstop]")
-        pg.wait_for_timeout(700)
-        pg.fill("#rct", "I'm a teacher and this week I worked a lot")
-        pg.click("[data-act=rcsave]")
-        pg.wait_for_timeout(500)
-        pg.evaluate("location.hash='#debate'")
-        pg.wait_for_timeout(150)
-        pg.locator("[data-act=dbpick]").first.click()
-        pg.click("[data-act=dbside][data-v=pro]")
-        pg.wait_for_timeout(500)
-        if pg.locator("#db0").count():
-            pg.fill("#db0", "In my opinion, it saves time.")
-            pg.click("[data-act=dbsave]")
-        else:
-            for _ in range(3):
-                pg.fill("#dbA", "In my opinion, it saves time on the road.")
-                pg.click("[data-act=dbsend]")
-                pg.wait_for_timeout(400)
-            pg.click("[data-act=dbfb]")
-            pg.wait_for_timeout(600)
-            check(pg.locator("text=המשוב של המאמן").count() == 1, "debate: no coach feedback")
         pg.evaluate("location.hash='#ladder'")
         pg.wait_for_timeout(150)
         pg.locator("[data-act=ldopen]").first.click()
@@ -758,13 +708,8 @@ def main():
         pg.wait_for_timeout(200)
         lab = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress'))")
         check(len(lab.get("flu", [])) >= 1, "60 seconds not saved")
-        check(len(lab.get("recs", [])) == 1 and lab["recs"][0]["w"] >= 5, "monthly recording not saved: " + str(lab.get("recs")))
         check(len(lab.get("ladder", {})) == 1, "ladder step not saved")
         check(lab.get("snd", {}).get("th") is not None and len(lab.get("lst", {})) + 1 >= 1, "sound drill score not saved")
-        check(lab.get("deb", 0) >= 1, "debate not counted")
-        has_audio = pg.evaluate("""() => new Promise(res => { const r = indexedDB.open('fluent-quest-audio', 1); r.onupgradeneeded = () => r.result.createObjectStore('rec');
-            r.onsuccess = () => { try { const q = r.result.transaction('rec').objectStore('rec').count(); q.onsuccess = () => res(q.result); q.onerror = () => res(-1); } catch (e) { res(-2); } }; r.onerror = () => res(-3); })""")
-        check(has_audio == 1, "the monthly recording's audio was not kept on the device: " + str(has_audio))
 
         real = [e for e in errors if "401" not in e and "Failed to load resource" not in e]
         check(not real, "script errors: " + " | ".join(real[:5]))
@@ -900,7 +845,7 @@ def main():
         check(has("השיעור הושלם") and get()["les"]["ps"]["d"] == 1, "lesson 1 did not end well: " + str(get().get("les")))
         check(pg.locator(".cel").count() == 0, "a message covers the end of the lesson")
         check(pg.locator(".fin .cta").is_visible(), "no button to the next station at the end of a lesson")
-        # with the focus on grammar (the default) the next station is lesson 2, not the words. The first station of the day shows the streak on the way
+        # the next station is lesson 2. The first station of the day shows the streak on the way
         check(pg.locator(".fin .trol").count() == 1 and pg.locator(".fin .cta small").inner_text().startswith("לבנות"), "the end of the lesson: " + pg.inner_text(".fin"))
         pg.click(".fin .cta")
         pg.wait_for_timeout(200)
@@ -911,15 +856,9 @@ def main():
         check(pg.locator(".shead").count() == 1, "the next station did not open after the streak")
         guided(pg)
         check(has("השיעור הושלם"), "lesson 2 did not end")
-        # the words are still on the path, for whoever wants them
+        # no word lessons on the path
         go("home")
-        w = pg.locator(".line .nd.opt.k-words").first
-        w.scroll_into_view_if_needed()
-        w.click()
-        pg.click(".modal [data-act=words]")
-        pg.wait_for_timeout(200)
-        guided(pg, right=True)
-        check(has("8 מילים חדשות") and len(get()["voc"]) == 8 and get()["nd"].get("w:u1b:0") == 1, "the word lesson did not add 8 words: " + str(get().get("voc")))
+        check(pg.locator(".line .nd.k-words").count() == 0, "a word lesson is still on the path")
         for n in (2, 3):
             go("home")
             check(pg.locator(".line .now").get_attribute("aria-label").startswith(["", "לבנות", "להבחין", "לדבר"][n]), f"the next station is not lesson {n + 1}: " + str(pg.locator(".line .now").get_attribute("aria-label")))
@@ -939,14 +878,10 @@ def main():
         check(has("עברת את המבחן") and m and m["b"] == 0 and m["d"] == today + 1, "a full test did not open the memory: " + str(m) + " today " + str(today))
         go("tool-ps")
         check(pg.locator(".memt .now").count() == 1 and pg.locator(".lesr").count() == 5, "the tool page does not show the lessons and the memory steps")
-        # the focus on grammar can be turned off, and then the words come back in the warm up
+        # the grammar focus is no longer a setting
         go("progress")
-        gram = pg.locator("[data-act=setb][data-k=gram]")
-        check(gram.get_attribute("aria-pressed") == "true", "the focus on grammar is not on by default")
-        gram.click()
-        pg.wait_for_timeout(150)
-        check(gram.get_attribute("aria-pressed") == "false", "the focus on grammar does not turn off")
-        # tomorrow: the memory check and the words come first
+        check(pg.locator("[data-act=setb][data-k=gram]").count() == 0, "the setting for the focus on grammar is still there")
+        # tomorrow: the memory check comes first
         pg.evaluate("d => { const P = JSON.parse(localStorage.getItem('fq:progress')); P.mem.ps.d = d; for (const w in P.voc) P.voc[w].d = d; P.daily.plan = {}; P.u = Date.now() + 1; localStorage.setItem('fq:progress', JSON.stringify(P)) }", today)
         pg.reload()
         pg.wait_for_timeout(700)
@@ -956,11 +891,6 @@ def main():
         guided(pg, right=True)
         P = get()
         check(has("החימום הושלם") and P["mem"]["ps"]["b"] == 1 and P["mem"]["ps"]["d"] == today + 3, "the memory check did not move on: " + str(P["mem"]["ps"]))
-        check(sum(1 for x in P["voc"].values() if x["b"] == 1) == 5, "the words did not move on: " + str(P["voc"]))
-        go("progress")
-        gram.click()
-        pg.wait_for_timeout(150)
-        check(gram.get_attribute("aria-pressed") == "true", "the focus on grammar does not turn on again")
         go("practice")
         check(pg.locator(".cta").count() == 1, "practice: not exactly one main button")
         pg.click("[data-act=talk]")
@@ -970,28 +900,6 @@ def main():
         check(pg.locator("[data-act=repdone]").count() == 0 and pg.locator("[data-act=sayrev]").count() == 0, "speaking was not replaced by building")
         guided(pg)
         check(has("סיימת לדבר"), "the speaking round did not end")
-        # an episode of the story: it opens with what happened before, the learner chooses what to say, and it can be stopped
-        go("practice")
-        pg.click("a[href='#story']")
-        pg.wait_for_timeout(150)
-        pg.click("[data-act=story][data-u=u1b]")
-        pg.wait_for_timeout(200)
-        check(pg.locator(".sopen h1").count() == 1 and "בפרק הקודם" in pg.inner_text(".srec"), "the episode does not open with what happened before")
-        pg.click("[data-act=next]")
-        pg.wait_for_timeout(100)
-        check(pg.locator(".sline .bubble").count() == 1 and pg.locator(".snar").count() == 1 and pg.locator(".sask").count() == 1, "the first scene is not complete")
-        guided(pg, right=True, stop_at=2)
-        check(pg.locator(".bubble.me").count() == 1, "what the learner said is not in the conversation")
-        at = get()["res"]["i"]
-        pg.click("[data-act=quit]")
-        pg.wait_for_timeout(150)
-        pg.click(".gobar [data-act=resume]")
-        pg.wait_for_timeout(150)
-        check(get()["res"]["i"] == at and pg.locator(".bubble").count() >= 1, "the episode did not continue from the same place")
-        guided(pg, right=True)
-        check(has("סוף הפרק") and get()["nd"].get("y:u1b") == 1 and has("הרבה שאלות"), "the episode did not end: " + pg.inner_text("#view")[:200])
-        go("story")
-        check(pg.locator(".epn.on").count() == 1 and pg.locator("[data-act=story]").count() == 3, "the list of episodes is wrong")
         # a journey: choose at five stations, then say all five
         go("practice")
         pg.click("[data-act=trip]")
@@ -1268,7 +1176,7 @@ def main():
         pg.goto(url2)
         pg.wait_for_timeout(500)
         PLAIN = """() => { const o = new Set(), w = document.createTreeWalker(document.querySelector('#view'), NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode; if (n.parentElement.closest('button,a,summary,.wd,.nowd,svg,input,textarea,select,style,script')) continue; (n.data.match(/[A-Za-z][A-Za-z'’-]*(?![0-9])/g) || []).forEach(x => o.add(x)) } return [...o] }"""
-        for h in ("tool-be1", "tool-thr", "tool-phr", "tool-reb", "words", "forms", "glossary", "compass", "listen-2", "sound-th", "story", "unit-u3"):
+        for h in ("tool-be1", "tool-thr", "tool-phr", "tool-reb", "forms", "glossary", "compass", "listen-2", "sound-th", "unit-u3"):
             pg.evaluate("h => { location.hash = h }", "#" + h)
             pg.wait_for_timeout(250)
             left = pg.evaluate(PLAIN)

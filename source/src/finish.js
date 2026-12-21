@@ -1,14 +1,14 @@
 /* ---------- one ending for everything, and Trolley as the host ----------
    Every activity ends in the same way: Trolley, three numbers, the daily goal and the yellow button to the next station.
    A guided round and a free round draw it themselves (practice.js). The other activities (a conversation, a boss mission,
-   listening, a minute of speaking, a debate, the monthly recording, a sound drill) call wrapUp() once, when they are done,
+   listening, a minute of speaking, a sound drill) call wrapUp() once, when they are done,
    show their feedback, and their last button (finBtn) opens #end. */
 let FIN=null;
 /* the last screen that is not an activity: where the X and the last button go back to */
 let BACK='home';
-const BACKRX=/^(home|unit|learn|map|practice|progress|story|listen|sounds|sound-.*|words|tool-.*|forms|mine|ladder|record|compass|glossary|debate)$|^unit-/;
+const BACKRX=/^(home|unit|learn|map|practice|progress|listen|sounds|sound-.*|tool-.*|forms|mine|ladder|compass|glossary)$|^unit-/;
 /* nothing that was earned covers one of these screens: it waits for the end */
-const BUSYRX=/^#(end$|scene|mission|sixty|debate|listen-|sound-|chat$|xray$|check$)/;
+const BUSYRX=/^#(end$|scene|mission|sixty|listen-|sound-|chat$|xray$|check$)/;
 const inPath=()=>/^(home|unit|learn|map)/.test(BACK);
 
 /* Trolley says one thing at the top of a screen */

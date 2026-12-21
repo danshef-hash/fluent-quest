@@ -140,6 +140,8 @@ function chatAfter(){if(!CH||cur!=='chat'||CH.stage==='pick')return;const box=$(
  const hf=()=>{if(CH&&CH.stage==='talk'&&chatP().hf)chatListen()};
  if(PC.read&&HAS_TTS)ttsPlay([{e:m.say,r:slowR()}],{quiet:true,end:()=>{if(!CH)return;CH.t0=Date.now();hf()},on:ok=>{if(!ok)hf()}});else hf()}
 const SAMH=200;
+/* the Hebrew of what Sam said: hidden until it is asked for */
+const strans=b=>{const p=b.closest('.bubble').querySelector('.strh');p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden);b.textContent=p.hidden?'תרגום':'להסתיר'};
 const chatSamHTML=m=>`<div class="sline chs" style="--h:${SAMH}"><span class="sav nowd" aria-hidden="true">S</span><div class="bubble them"><div class="swho"><b>Sam</b>${m.h?'<button data-act="strans" class="strb" aria-expanded="false">תרגום</button>':''}${playBtn(m.say)}</div>${m.re.h?`<span class="chre">${m.re.h}</span>${m.e?' ':''}`:''}${m.e?`<span class="chq">${enW(m.e)}</span>`:''}${m.h?`<p class="strh" hidden>${esc(m.h)}</p>`:''}</div></div>`;
 const chatModel=q=>`<div class="row chmd">${playBtn(q.m)}<div class="ltr" style="flex:1">${enW(q.m)}</div></div>`;
 function chatTip(m){const q=m.q,j=m.j;let h='';

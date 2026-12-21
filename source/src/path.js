@@ -1,20 +1,15 @@
 /* ---------- the path: the home screen ----------
    One line of stations for the unit that is open, from its first lesson to its last conversation, and one big button
    that always leads to the next thing. What is ahead is locked: a station opens when you get to it (see "what is open").
-   A unit: for every tool four lessons and a test; between them two word lessons, a short dialogue to listen to and the
-   fast train; then the part where everything is used: the journey of a sentence, an episode of the story, a minute of
+   A unit: for every tool four lessons and a test; between them a short dialogue to listen to, the pairs race and the
+   fast train; then the part where everything is used: the journey of a sentence, a minute of
    free speaking, the conversation of the unit (the scene), and the unit test. The boss mission closes a world. */
 const WICO=['bulb','blocks','scales','mic','star'];
 const listenOf=u=>{const L=window.LISTEN.map((x,i)=>[x.lv,i]).filter(x=>x[0]===u.world).map(x=>x[1]),k=UNITS.filter(x=>x.world===u.world).indexOf(u);return k>=0&&k<L.length?L[k]:null};
-/* the focus on grammar (a setting, on by default): no word lessons on the way, and richer sentences in the same structures */
-const gramOn=()=>SET.gram!==false;
 function nodesOf(u){const N=[],all=!!P.nd['g:'+u.id],li=listenOf(u),M=MIS[u.mission];
- const gf=gramOn();/* with the focus on grammar, words are there for whoever wants them, and the button goes past them */
- const words=r=>({k:'words',n:r,t:'מילים חדשות',d:'8 מילים של היחידה, בשמיעה ובמשפטים.',ic:'words',m:3,opt:gf,done:!!P.nd['w:'+u.id+':'+r],attr:`data-act="words" data-u="${u.id}" data-n="${r}"`});
  u.tools.forEach((t,j)=>{/* someone who already practised this tool a lot goes to its test */const skip=!passed(t.id)&&!lesOf(t.id).d&&stars(t.id)>=3;
   LES.forEach(([a,b],n)=>{N.push({k:n===4?'check':'lesson',tool:t.id,n,t:a,d:b+'.',ic:WICO[n],m:n===4?4:3,sign:n===0?t:null,opt:skip&&n<4,done:n===4?passed(t.id):lesDone(t.id,n)||passed(t.id),attr:`data-act="lesson" data-tool="${t.id}" data-n="${n}"`});
-   if(j<2&&n===j&&vocOf(u.id).length)N.push(words(j));
-   if(j===1&&n===2)N.push({k:'race',t:'מרוץ הזוגות',d:'משחק של דקה: מילה והתרגום שלה, כמה שיותר מהר.',ic:'pairs',m:1,opt:gf,done:!!P.nd['r:'+u.id],attr:`data-act="race" data-u="${u.id}"`});
+   if(j===1&&n===2)N.push({k:'race',t:'מרוץ הזוגות',d:'משחק של דקה: מילה והתרגום שלה, כמה שיותר מהר.',ic:'pairs',m:1,opt:true,done:!!P.nd['r:'+u.id],attr:`data-act="race" data-u="${u.id}"`});
    if(li!=null&&n===1&&j===Math.min(1,u.tools.length-1))N.push({k:'listen',t:'להקשיב',d:'שיחה קצרה: '+window.LISTEN[li].t+'. שאלה אחת.',ic:'ear',m:2,done:!!P.lst[li],attr:`data-act="go" data-h="listen-${li}"`})});
   /* after the test of the first tool: the fast train, with what was learned so far */
   if(j===0)N.push({k:'flow',t:'רכבת מהירה',d:'6 משפטים שכבר למדת, בקול, פעמיים. כמה מהר הם יוצאים?',ic:'bolt',m:2,opt:skip,done:!!P.nd['f:'+t.id],attr:`data-act="flow" data-tool="${t.id}"`});
@@ -23,7 +18,6 @@ function nodesOf(u){const N=[],all=!!P.nd['g:'+u.id],li=listenOf(u),M=MIS[u.miss
   if(j===1)N.push({k:'bridge',t:'הגשר',d:'משחק: לבנות משפט לפני שהרכבת מגיעה.',ic:'bridge',m:3,done:!!P.nd['i:'+u.id],attr:`data-act="bridge" data-u="${u.id}"`})});
  if(u.forms)N.push({k:'forms',t:'הצורה השלישית',d:'been, seen, done: משפחות של פעלים.',ic:'forms',m:4,sign:{name:'להשתמש בזה'},done:!!P.nd.v3||stars('v3')>=1,attr:'data-act="start" data-mode="v3" data-title="הצורה השלישית"'});
  if(tripOf(u.id))N.push({k:'trip',t:'מסע של משפט',d:'רעיון אחד, חמש צורות: '+tripOf(u.id).t+'. בוחרים, ואז אומרים.',ic:'line',m:3,sign:u.forms?null:{name:'להשתמש בזה'},done:!!P.nd['j:'+u.id],attr:`data-act="trip" data-u="${u.id}"`});
- if(storyOf(u.id))N.push({k:'story',t:'פרק '+epNo(u.id)+' בסיפור',d:'המזוודה הכחולה: '+storyOf(u.id).t+'. הסיפור מתקדם כשאתה מדבר.',ic:'case',m:4,done:!!P.nd['y:'+u.id],attr:`data-act="story" data-u="${u.id}"`});
  /* from World 2 on: a minute of free speaking */
  if(u.world>=2)N.push({k:'sixty',t:'דקה לדבר',d:'נושא אחד, 60 שניות, בלי לעצור.',ic:'clock',m:2,done:!!P.nd['s:'+u.id],attr:`data-act="sixty" data-u="${u.id}"`});
  if(u.scene)N.push({k:'scene',t:'שיחה אמיתית',d:(u.scene.who||'')+'. 6 שאלות, ואתה עונה.',ic:'chat',m:4,done:!!(sceneOf(u.id).last||(sceneOf(u.id).first&&u.tools.every(t=>passed(t.id)))),attr:`data-act="go" data-h="scene-${u.id}"`});
@@ -36,7 +30,7 @@ const bossOf=u=>{const M=MIS[u.mission];return M&&(M.id===u.id||!UNITS.some(x=>x
 
 /* ---------- what is open ----------
    A unit opens when the one before it is passed (its unit test, and the boss mission where it closes a world), when the
-   placement test put you there or further, or when something in it was already done. In an open unit a station opens when
+   placement test of an earlier version put you there or further, or when something in it was already done. In an open unit a station opens when
    you get to it: what is done, and everything up to the next station. Two tests stay open, to go on by passing them: the
    unit test, and the test of a tool you got to. Nothing that was done is ever locked again. Explanations, the libraries
    (listening, words, sounds), Sam, the checker, the X-ray and the GPS are not stations, and stay open. */
@@ -49,7 +43,7 @@ function unitOpen(u){const k=UNITS.indexOf(u);return k<=0||k<=placeAt()||unitPas
 /* A unit that is passed now (its unit test, and the boss mission where it closes a world) moves the home screen on, to the
    next unit that is not passed yet. Returns that unit. */
 function unitOn(u){if(!u||!unitPassed(u))return null;let k=UNITS.indexOf(u)+1;while(k<UNITS.length&&unitPassed(UNITS[k]))k++;const n=UNITS[k];if(!n)return null;P.cu=n.id;return n}
-/* the first unit, from where the placement test put you, that is not passed yet */
+/* the first unit, from where a placement test of an earlier version put you, that is not passed yet */
 function frontier(){for(let k=placeAt();k<UNITS.length;k++)if(!unitPassed(UNITS[k]))return UNITS[k];return UNITS[UNITS.length-1]}
 /* which stations of a unit are open */
 function openOf(u,N,c=curIdx(N)){const uo=unitOpen(u);return N.map((x,i)=>x.done||uo&&(c<0||i<=c||x.k==='gate'||x.k==='check'&&N.findIndex(y=>y.tool===x.tool)<=c))}
@@ -65,9 +59,8 @@ const unitLock=u=>lockSheet('״'+esc(u.title)+'״ עוד נעולה',unitWhy(u))
 /* The station that a button opens. Lessons and the stations of the path open by the station; an episode, a conversation and
    a boss mission open by their unit, because they are also in their own lists; the practice of a tool opens when you got to
    the tool. Returns true when it showed why it is locked. */
-const LOCKA=new Set(['lesson','gate','trip','sixty','words','race','bridge','flow']);
+const LOCKA=new Set(['lesson','gate','trip','sixty','race','bridge','flow']);
 function lockGuard(a,ds){
- if(a==='story'){const u=UM[ds.u];if(u&&!unitOpen(u)){unitLock(u);return true}return false}
  if(a==='start'){if(ds.tool&&/^(tool|shadow|indep)$/.test(ds.mode||'')&&!toolOpen(ds.tool)){lockSheet('התרגול של הכלי הזה עוד נעול',`הוא נפתח כשתגיע לכלי במסלול. בינתיים אפשר לקרוא את ההסבר.`);return true}return false}
  if(!LOCKA.has(a))return false;
  /* only the unit that the button belongs to: a lesson by its tool, the rest by data-u (the fast train of a tool by its tool) */
@@ -82,7 +75,7 @@ function routeLock(h){const b=h.split('-')[0],arg=h.slice(h.indexOf('-')+1);if(!
 const unitGo=u=>{const N=nodesOf(u).filter(x=>!x.opt||x.done),n=N.filter(x=>x.done||P.nd['g:'+u.id]).length;return {n,of:N.length}};
 const curIdx=N=>N.findIndex(x=>!x.done&&!x.opt);
 /* a review comes before the next station when memory checks, mistakes or words are waiting, once a day */
-function warmWait(){const m=memDue().length,k=nearDue().length,v=vocDue().length;return m||k>=3||v>=5?{m,k,v}:null}
+function warmWait(){const m=memDue().length,k=nearDue().length;return m||k>=3?{m,k}:null}
 /* the one next thing, for the big button and for the end of every lesson */
 function nextUp(){const r=resumable();if(r)return {k:'resume',t:'להמשיך מאיפה שעצרת',s:r.title+', שלב '+(r.i+1)+' מתוך '+r.it.length,attr:'data-act="resume"'};
  const w=warmWait();if(w&&!planOf().warm)return {k:'warm',t:'חימום קצר',s:(w.m?'לבדוק מה נשאר בזיכרון':w.k?'הטעויות שלך חוזרות':'מילים חוזרות')+' · 2 דקות',attr:'data-act="warm"'};
@@ -112,7 +105,7 @@ function bkHTML(){const n=bkDue();if(!n)return'';return `<section class="bkr" ro
 function vHome(){rollDay();const u=curUnit(),N=nodesOf(u),cur=curIdx(N),O=openOf(u,N,cur),nu=nextUp(),R=pathRail(N,cur),nx=nextUnit(u),nxo=nx&&unitOpen(nx),fresh=!P.place&&!learnedTools().length&&!Object.keys(P.nd).length;
  const must=N.filter(x=>!x.opt||x.done),dn=must.filter(x=>x.done).length;
  return `<section class="uhead scene" data-w="${u.world}">${horizonHTML(u.world)}<div class="uh"><div style="flex:1"><div class="kicker">${esc(unitKicker(u))}</div><h1>${esc(u.title)}</h1></div><a class="uhb" href="#map" aria-label="כל היחידות">${IC.map}<span>יחידות</span></a></div><div class="ubar" role="img" aria-label="${dn} מתוך ${must.length} תחנות"><i style="width:${Math.round(100*dn/must.length)}%"></i></div></section>
- ${fresh?`<section class="welcome">${trolley('joy',{cls:'hop'})}<h2>ברוך הבא! אני טרולי</h2><p>לוחצים על הכפתור הצהוב, ומתחילים. כבר יודע קצת אנגלית? מבחן קצר ימצא לך את נקודת ההתחלה.</p><a href="#place" class="btn2">לבדוק את הרמה שלי</a></section>`:bkHTML()}
+ ${fresh?`<section class="welcome">${trolley('joy',{cls:'hop'})}<h2>ברוך הבא! אני טרולי</h2><p>לוחצים על הכפתור הצהוב, ומתחילים.</p></section>`:bkHTML()}
  <section class="line" data-w="${u.world}" style="height:${R.H}px">${R.svg}${N.filter(x=>x.sign).map(signHTML).join('')}
  ${N.map((x,i)=>`<button class="nd ${x.done?'done':i===cur?'now':!O[i]?'lk':x.opt?'opt':''} k-${x.k}" style="top:${x.y}px;--x:${x.x}px" data-act="node" data-i="${i}" aria-label="${esc(x.t)}${x.tool?', '+esc(TM[x.tool].name):''}${x.done?', הושלם':!O[i]?', נעול':''}">${i===cur?`<span class="ndb">${['resume','warm','boost'].includes(nu.k)?'כאן':'התחל'}</span>`:''}<span class="nc">${uIcon(x.done&&!['check','gate','boss','chest'].includes(x.k)?'check':!O[i]?'lock':x.ic)}</span><span class="nl">${esc(x.t)}</span></button>`).join('')}${cur>=0?trolSpot(N,cur,u):''}</section>
  <section class="band unext${fresh?"":" cos"}">${chatHome()}${P.stat.xr?`<a class="card gpsin1" href="#mine"><span class="gico">${uIcon('compass')}</span><span><b>יש לך משפט משלך?</b><span class="small mut">כתוב אותו בעברית, ואגיד לך באיזה מבנה להשתמש ולמה</span></span><span class="lgo">${uIcon('go')}</span></a>`:xrHome()}${nx?`<div class="card" data-w="${nx.world}"><span class="small mut">${cur<0?'מוכן ליחידה הבאה':'בהמשך הדרך'}</span><h2>${esc(nx.title)}</h2><div class="grid2">${nxo?`<a class="btn2" href="#unit-${nx.id}">לעבור אליה</a>`:`<button class="btn2 lkb" data-act="ulock" data-u="${nx.id}">${uIcon('lock')}נעולה</button>`}<button class="btn2" data-act="gate" data-u="${u.id}">${P.nd['g:'+u.id]?'מבחן היחידה שוב':'לדלג עם מבחן'}</button></div></div>`:''}</section>

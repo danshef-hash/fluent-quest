@@ -76,56 +76,6 @@ window.SIXTY = [
   {w:6, e:"Say something serious with a touch of humor.", h:"אמור משהו רציני עם קצת הומור.", tip:"I'm no expert, but… Not my finest moment…"}
 ];
 
-/* Debate: a motion, arguments for and against, and phrases to use. */
-window.DEBATE_PHRASES = [
-  {e:"In my opinion, …", h:"לדעתי, …"},
-  {e:"The main reason is that …", h:"הסיבה העיקרית היא ש…"},
-  {e:"For example, …", h:"לדוגמה, …"},
-  {e:"I see your point, but …", h:"אני מבין את הטענה שלך, אבל …"},
-  {e:"That's true, but on the other hand, …", h:"זה נכון, אבל מצד שני, …"},
-  {e:"I'm not sure I agree. …", h:"אני לא בטוח שאני מסכים. …"},
-  {e:"What about …?", h:"ומה לגבי …?"},
-  {e:"At the end of the day, …", h:"בסופו של דבר, …"}
-];
-window.DEBATE = [
-  {w:2, e:"Working from home is better than working in an office.", h:"עבודה מהבית עדיפה על עבודה במשרד.",
-   pro:["You don't waste time on the road, so you have more time for work and family.","It's quieter, so many people focus better.","Companies save money on offices."],
-   con:["It's harder to learn from colleagues when you don't see them.","Some people feel lonely at home.","It's harder to separate work and home life."]},
-  {w:2, e:"Kids should have smartphones.", h:"לילדים צריך להיות סמארטפון.",
-   pro:["Parents can call them and know where they are.","They can learn a lot from good apps.","All their friends talk on the phone, so they won't feel left out."],
-   con:["They spend too much time on screens.","They can see things that aren't good for kids.","They sleep less and play outside less."]},
-  {w:2, e:"It's better to live in a big city than in a small town.", h:"עדיף לגור בעיר גדולה מאשר בעיירה קטנה.",
-   pro:["There are more jobs and more things to do.","Public transport is better, so you don't need a car.","You meet more different people."],
-   con:["It's more expensive and more crowded.","It's noisier and more stressful.","In a small town, people know each other and help each other."]},
-  {w:3, e:"AI will create more jobs than it destroys.", h:"AI ייצור יותר משרות ממה שהוא יבטל.",
-   pro:["Every big technology created new kinds of jobs that nobody imagined before.","Someone has to build, check and manage AI systems.","When work gets cheaper, companies grow and hire more people."],
-   con:["AI can do many office jobs faster and cheaper than people.","New jobs need new skills, and not everyone can learn them quickly.","The change may be faster this time than ever before."]},
-  {w:3, e:"Schools should stop giving homework.", h:"בתי הספר צריכים להפסיק לתת שיעורי בית.",
-   pro:["Kids need time to play, rest and be with their families.","Homework often creates stress at home.","Good practice can happen in class, with a teacher who can help."],
-   con:["Homework teaches kids to work on their own.","Some skills need practice every day.","It shows parents what their kids are learning."]},
-  {w:3, e:"Learning English with an app is better than learning with a teacher.", h:"ללמוד אנגלית עם אפליקציה עדיף על ללמוד עם מורה.",
-   pro:["You can practice anytime, for five minutes or for an hour.","An app never gets tired of your mistakes.","It's much cheaper."],
-   con:["A teacher can understand exactly what you need.","Real conversation is different from exercises.","It's easy to stop using an app, but harder to cancel a lesson."]},
-  {w:4, e:"Social media does more harm than good.", h:"הרשתות החברתיות מזיקות יותר משהן מועילות.",
-   pro:["It's designed to keep us scrolling, and it steals our attention.","Fake news spreads faster than true news.","Many people feel worse after comparing themselves to others."],
-   con:["It helps people stay in touch with family and friends far away.","Small businesses can reach customers for free.","It gives a voice to people who never had one."]},
-  {w:4, e:"A four-day work week is a good idea.", h:"שבוע עבודה של ארבעה ימים הוא רעיון טוב.",
-   pro:["Several trials have suggested that people get the same work done in less time.","Rested workers make fewer mistakes.","It could help companies keep good employees."],
-   con:["Some jobs, like hospitals and shops, need people every day.","People might have to work longer days.","It might not work for small companies with few workers."]},
-  {w:4, e:"Everyone should learn to code.", h:"כל אחד צריך ללמוד לתכנת.",
-   pro:["Coding teaches you to break big problems into small steps.","Almost every job uses software today.","Even basic automation can save hours every week."],
-   con:["AI is already writing a lot of code.","Not everyone enjoys it, and time is limited.","Other skills, like communication, may be more useful for most people."]},
-  {w:5, e:"Companies should be allowed to use AI to choose employees.", h:"צריך לאפשר לחברות להשתמש ב־AI כדי לבחור עובדים.",
-   pro:["AI can read thousands of applications quickly and consistently.","It can reduce some human biases, like first impressions.","It saves recruiters time for the human part of the job."],
-   con:["AI can learn the biases that are hidden in old data.","Candidates deserve to know why they were rejected.","Some of the best people don't look good on paper."]},
-  {w:5, e:"Tourism does more harm than good to popular cities.", h:"התיירות מזיקה לערים פופולריות יותר משהיא מועילה.",
-   pro:["Rents go up, and local people are pushed out.","Old neighborhoods turn into hotels and souvenir shops.","Crowds damage historic places."],
-   con:["Tourism creates jobs and brings money to the city.","It helps keep museums and historic places open.","Meeting visitors makes a city more open to the world."]},
-  {w:6, e:"Failure is the best teacher.", h:"כישלון הוא המורה הטוב ביותר.",
-   pro:["We remember our mistakes much longer than our successes.","Failing shows you exactly what doesn't work.","Most successful people failed many times first."],
-   con:["Some failures are too expensive to learn from.","Repeated failure can destroy confidence.","Good teachers and examples can save us from many mistakes."]}
-];
-
 /* The confidence ladder: real-world challenges, from alone at home to the stage. */
 window.LADDER = [
   {id:"aloud", s:1, t:"לדבר בקול, לבד", d:"במשך דקה, תאר בקול, באנגלית, מה אתה עושה. למשל בזמן שאתה מכין קפה, נוהג או מסדר.", why:"הפה והאוזן צריכים להתרגל לקול שלך באנגלית, בלי קהל ובלי ציון.", prep:[{e:"I'm making coffee.",h:"אני מכין קפה."},{e:"Now I'm …",h:"עכשיו אני …"},{e:"Next, I'm going to …",h:"עכשיו אני הולך ל…"}], tip:"מותר לטעות ומותר לחזור. העיקר לא לעצור."},

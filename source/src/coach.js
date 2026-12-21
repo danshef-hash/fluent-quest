@@ -65,7 +65,7 @@ function coachClimb(ids,title){const c=coachDay(),own=!ids;ids=(ids||arr(c.tg)).
  /* the first target already said aloud: the fast train makes it flow */
  if(own&&flLv(ids[0])===3){startGuided('flow',ids[0]);if(S){S.coach=1;S.title='לזרום: '+flName(ids[0])}return}
  const items=coachItems(ids);if(items.length<3){toast('אין כרגע מספיק תרגילים לכלים האלה.');return}
- S={mode:'coach',tool:null,title:title||'לקדם שלב',items,i:0,ok:0,done:0,log:[],re:new Set(),wrong:[],mem:{},voc:{},combo:0,best:0,t0:Date.now(),x0:P.xp,coach:own?1:0,ids};
+ S={mode:'coach',tool:null,title:title||'לקדם שלב',items,i:0,ok:0,done:0,log:[],re:new Set(),wrong:[],mem:{},combo:0,best:0,t0:Date.now(),x0:P.xp,coach:own?1:0,ids};
  items.forEach(it=>RECENT.push(it.key));while(RECENT.length>45)RECENT.shift();if(location.hash==='#session')renderSession();else location.hash='#session'}
 
 /* ---------- on the home screen ---------- */

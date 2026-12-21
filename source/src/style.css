@@ -178,7 +178,6 @@ details[open]>.fold::after{transform:rotate(225deg) translate(-3px,-3px)}
 .world .fold::after{border-color:#fff;width:11px;height:11px}
 .wbody{padding:14px 16px 6px}
 .herechip{display:inline-block;margin-top:4px;font-size:14px;font-weight:700;color:var(--onamber);background:var(--amber);border-radius:6px;padding:0 9px}
-.herechip.rec{background:#fff}
 .units{position:relative;margin-top:8px}
 .unit{position:relative;display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;padding:10px 0;padding-inline-start:36px;min-height:60px;color:var(--ink);text-decoration:none}
 .unit::before{content:"";position:absolute;inset-inline-start:9px;top:0;bottom:0;width:5px;background:var(--wt)}
@@ -389,7 +388,6 @@ w-s{min-width:auto}.wd{text-decoration:underline dotted;text-decoration-color:va
 .tip{padding-top:10px}.tipi{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--amber);color:var(--onamber)}.tipi svg{width:30px;height:30px}
 .tipt{font-size:25px;line-height:1.4;font-weight:700;margin:16px 0 20px;text-wrap:pretty}
 .tipx{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px 10px;margin-top:10px}.tipe{flex:1;font-size:24px;line-height:1.35;font-weight:500}.tipx .heb0{margin:8px 0 6px}
-.vw{flex:1;font-size:40px;font-weight:700;line-height:1.15}.vhe{font-size:24px;margin:10px 0 18px}
 .tip .secs p{font-size:16px}.tip .moreb{margin-top:14px}
 /* why this way and not another: the two sentences, and the reason under them */
 .cvs{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px 4px;margin:12px 0}.cvs>p{margin:8px 0}.cvs .exl{margin:8px 0}
@@ -415,19 +413,11 @@ w-s{min-width:auto}.wd{text-decoration:underline dotted;text-decoration-color:va
 .goalr{display:inline-flex;align-items:center;gap:10px;margin:6px 0 10px;font-size:17px}.goalr .ring{width:34px;height:34px}.goalr .ring .v,.goalr .ring path{stroke:var(--star)}
 .fin .won,.fin .card{text-align:start}.fin .won{margin-top:6px}.finb{position:fixed;left:0;right:0;bottom:0;max-width:760px;margin:0 auto;display:grid;gap:8px;padding:22px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 22px);z-index:6}.focus #view:has(.fin){padding-bottom:230px}
 
-/* ---------- the story ---------- */
-.stx{margin:8px 0 0}.snar{font-size:17px;line-height:1.55;margin:10px 0;padding-inline-start:12px;border-inline-start:4px solid var(--amber)}
+/* ---------- a person speaking: Sam's bubbles ---------- */
 .sline{display:flex;direction:ltr;align-items:flex-end;gap:8px;margin:10px 0}.sline .bubble{margin:0;min-width:130px}
 .sav{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:hsl(var(--h) 55% 38%);color:#fff;font-weight:700;font-size:18px}
 .swho{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut);margin:-4px 0 2px}.swho .play{width:34px;height:34px;min-height:34px;background:transparent;border:0}.swho .play svg{width:20px;height:20px}
 .strh{direction:rtl;text-align:right;font-size:16px;color:var(--mut);margin:6px 0 0;line-height:1.4}.strb{margin-inline-start:auto;min-height:34px;padding:2px 6px;border:0;background:transparent;font-size:14px;font-weight:400;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
-.sme{margin:6px 0 10px;padding:9px 14px;font-size:17px}
-.sask{font-family:inherit;font-size:17px;font-weight:500;color:var(--mut);margin:16px 0 0}.sask+.q{margin-top:2px}.sask+.opts{margin-top:10px}
-.sopen h1{font-size:50px;line-height:1;margin:2px 0 10px}.srec{font-size:19px;line-height:1.55}
-.sposter{position:relative;height:200px;border-radius:22px;padding:0;margin-top:10px}.sposter .hz{bottom:0;height:170px}.case{position:absolute;bottom:14px;left:50%;width:132px;margin-left:-66px;animation:drop .6s cubic-bezier(.3,1.4,.5,1) both}@keyframes drop{from{transform:translateY(-60px);opacity:0}}
-.scliff{background:var(--wh);color:#fff;border-radius:20px;padding:24px 20px;margin-top:18px;animation:up .5s ease-out}.scliff p{margin:0;font-size:23px;line-height:1.45;font-weight:700;text-wrap:pretty}
-.tellx .ltr{font-size:18px;line-height:1.4}.tellx .play{background:var(--bg2)}
-.eprow{width:100%;border-width:0 0 1px;text-align:start;border-radius:0}.epn{font-family:var(--disp);font-size:24px;font-weight:700;background:var(--card2);color:var(--ink)}.epn.on{background:var(--wc);color:#fff}.eprow.off{opacity:.6}
 /* ---------- the journey of a sentence ---------- */
 .trail{display:flex;align-items:center;margin:16px 10px 0}.trail i{flex:none;width:20px;height:20px;border-radius:50%;border:4px solid var(--rail);background:var(--bg)}.trail i+i{margin-inline-start:calc((100% - 100px)/4);position:relative}.trail i+i::before{content:"";position:absolute;inset-inline-end:16px;top:4px;height:4px;width:calc((100vw - 152px)/4);max-width:161px;background:var(--rail)}
 .trail .on{background:var(--teal);border-color:var(--teal)}.trail .on+i::before{background:var(--teal)}.trail .now{background:var(--amber);border-color:var(--amber2);transform:scale(1.35)}
@@ -495,14 +485,13 @@ w-s{min-width:auto}.wd{text-decoration:underline dotted;text-decoration-color:va
 /* ---------- Trolley as the host, and the one ending ---------- */
 .host{display:flex;align-items:flex-end;gap:14px;margin:8px 0 20px}.host .trbtn{flex:none}.host .trol{width:84px}.hbub{position:relative;flex:1;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 15px;margin-bottom:18px;font-size:17px;line-height:1.45}.hbub::before{content:"";position:absolute;inset-inline-start:-9px;bottom:16px;width:14px;height:14px;background:var(--card);border:solid var(--line);border-width:0 2px 2px 0;transform:rotate(-45deg)}.host .tsay{right:0;margin:0}
 .tixs{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:15px;white-space:nowrap;direction:ltr}.tixs .tixi{width:22px;height:16px}
-.ph{margin:26px 0 10px}.shtabs.four{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px}
+.ph{margin:26px 0 10px}.shtabs.pt{margin-top:4px}
 .qcard{padding-bottom:6px}button.quest{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:inherit;text-align:start;font-size:16px;font-weight:500;min-height:60px;opacity:1}button.quest:active{background:var(--bg2)}.qcard>.row+.quest{margin-top:10px}.quest .bar{display:block}.qcard .moreb{border-top:1px solid var(--line);margin:0}.qcard .week{border:0}
 .gcard.f{grid-column:1/3;flex-direction:row;align-items:center;gap:16px;min-height:0;background:#c9480f;box-shadow:0 5px 0 #8a2f08}.gcard.f b{display:block;margin:0}.gck{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:#ffc42e;color:#8f2f06}.gck svg{width:30px;height:30px}
 .chal{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;text-align:start;font-weight:400;border-width:2px;border-color:var(--amber2)}.chal .celic{background:var(--amber);color:var(--onamber)}.chal.got{border-color:var(--line)}.chal.got .celic{background:var(--teal);color:var(--card)}
 .lsnh{display:flex;align-items:center;justify-content:center;gap:22px;margin:4px 0 8px}.lsnh .trol{width:96px}.lsnh .bigp{margin:0}.lsnh .bigplay{width:84px;height:84px}
 .sxr{display:flex;align-items:center;justify-content:center;gap:18px}.sxr .trol{width:104px}
 .bossh{position:relative;display:grid;place-items:end center;height:210px;margin:6px 0 16px;border-radius:22px;background:var(--wc);overflow:hidden}.bossh .hz{bottom:0;height:130px}.bossh .trol{position:relative;z-index:1}.bossh .trol.big{width:130px}
-.plrul{padding:4px 16px}.plrul p{margin:0;padding:12px 0;border-top:1px solid var(--line)}.plrul p:first-child{border:0}
 .unit.on .us{display:flex;align-items:center;gap:6px}.unit .us .trol{width:40px;margin:-8px 0}.ustp{display:inline-flex;align-items:center;gap:4px;color:var(--teal);font-weight:700}.ustp svg{width:16px;height:16px}
 .tts-try{animation:ttst .5s ease-in-out infinite alternate}@keyframes ttst{to{opacity:.45}}.tts-on{animation:ttso .55s ease-in-out infinite alternate}@keyframes ttso{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--sky) 60%,transparent)}to{box-shadow:0 0 0 10px color-mix(in srgb,var(--sky) 22%,transparent)}}.nohear{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:6px}ol.vtip{margin:6px 0 18px;padding-inline-start:26px}ol.vtip li{padding:6px 0;line-height:1.5}.gsh #vbt{width:100%}a.shtix{color:#fff;text-decoration:none}a.shtix b{font-size:17px}a.shtix svg{width:22px;height:22px}.play1>h1{margin-top:16px}.st-level .trol{width:110px;margin-top:10px}.shlink .lic{flex:none}
 

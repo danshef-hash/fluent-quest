@@ -1,7 +1,7 @@
 /* ---------- router & events ---------- */
 let cur='home';
 const NAV=[['home','המסלול',IC.map],['practice','תרגול',IC.target],['progress','אני',IC.chart]];
-function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'home',unit:'home',learn:'home',forms:'home',glossary:'practice',scene:'home',place:'home',tool:'home',practice:'practice',session:'practice',mission:'practice',lab:'practice',compass:'practice',sounds:'practice',sound:'practice',listen:'practice',words:'practice',sixty:'practice',story:'practice',race:'practice',bridge:'practice',shop:'progress',end:'home',record:'practice',debate:'practice',ladder:'practice',mine:'practice',chat:'practice',xray:'practice',check:'practice',fluency:'progress',progress:'progress'}[base]||'home';
+function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'home',unit:'home',learn:'home',forms:'home',glossary:'practice',scene:'home',tool:'home',practice:'practice',session:'practice',mission:'practice',lab:'practice',compass:'practice',sounds:'practice',sound:'practice',listen:'practice',sixty:'practice',race:'practice',bridge:'practice',shop:'progress',end:'home',ladder:'practice',mine:'practice',chat:'practice',xray:'practice',check:'practice',fluency:'progress',progress:'progress'}[base]||'home';
  $('#nav').innerHTML=NAV.map(([h,l,i])=>`<a href="#${h}" class="${sec===h?'cur':''}" ${sec===h?'aria-current="page"':''}>${i}<span>${l}</span></a>`).join('')}
 /* Routes: unit-<id>, tool-<id>, scene-<unit id>, mission-<mission id>. unit, learn, scene and mission alone mean the current unit. */
 function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')+1)],has=h.includes('-');
@@ -9,7 +9,7 @@ function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')
  /* the old lab is part of the practice screen now; #end without an activity has nothing to show */
  if(h==='lab'){location.replace('#practice');return}if(h==='end'&&!FIN){location.replace('#home');return}
  let html;
- if(base==='learn'||base==='unit')html=vHome();else if(h==='map')html=vMap();else if(h==='place')html=vPlace();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='chat')html=vChat();else if(h==='xray')html=vXray();else if(h==='fluency')html=vFluency();else if(h==='check')html=vCheck();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='end')html=vEnd();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='words')html=vWords();else if(h==='sixty')html=vSixty();else if(h==='story')html=vStory();else if(h==='shop')html=vShop();else if(h==='race')html=vRace();else if(h==='bridge')html=vBridge();else if(h==='record')html=vRecord();else if(h==='debate')html=vDebate();else if(h==='ladder')html=vLadder();else html=vHome();
+ if(base==='learn'||base==='unit')html=vHome();else if(h==='map')html=vMap();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='chat')html=vChat();else if(h==='xray')html=vXray();else if(h==='fluency')html=vFluency();else if(h==='check')html=vCheck();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='end')html=vEnd();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='sixty')html=vSixty();else if(h==='shop')html=vShop();else if(h==='race')html=vRace();else if(h==='bridge')html=vBridge();else if(h==='ladder')html=vLadder();else html=vHome();
  view.style.paddingBottom='';view.innerHTML=html;nav();topBar();aiChip();tabSpy();if(html&&view.querySelector('.line'))homeRide()}
 /* the train rolls in once, when a screen opens, and not when the same screen is drawn again */
 let ENTER=0,ROUTED=false;
@@ -20,7 +20,7 @@ function route(){let h=(location.hash||'#home').slice(1)||'home';
  if(base==='scene'&&changed)SCN={uid:h.includes('-')?arg:curUnit().id,i:0,ans:[]};
  /* opening a unit makes it the one on the home screen */
  if(base==='unit'&&h.includes('-')&&UM[arg]&&P.cu!==arg){P.cu=arg;save()}
- if(h==='place'&&changed&&(!PL||PL.stage==='res')){placeNew();if(P.place)PL.stage='res'}clearTimer();if(h!=='session'&&S&&changed&&S.i>=S.items.length)S=null;modalOff();document.querySelectorAll('.wpop').forEach(x=>x.remove());if(changed||!ROUTED){view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter');clearTimeout(ENTER);ENTER=setTimeout(()=>view.classList.remove('enter'),1000)}ROUTED=true;const first=!ROUTED0;ROUTED0=true;render();if(changed)window.scrollTo(0,0);if((changed||first)&&(base==='home'||base==='unit'||base==='learn'))pathScroll();if(lk)unitLock(lk)}
+ clearTimer();if(h!=='session'&&S&&changed&&S.i>=S.items.length)S=null;modalOff();document.querySelectorAll('.wpop').forEach(x=>x.remove());if(changed||!ROUTED){view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter');clearTimeout(ENTER);ENTER=setTimeout(()=>view.classList.remove('enter'),1000)}ROUTED=true;const first=!ROUTED0;ROUTED0=true;render();if(changed)window.scrollTo(0,0);if((changed||first)&&(base==='home'||base==='unit'||base==='learn'))pathScroll();if(lk)unitLock(lk)}
 let ROUTED0=false;
 window.addEventListener('hashchange',route);
 let undo=null;
@@ -54,14 +54,10 @@ function act0(a,el){const it=S&&S.items[S.i];
  case 'lesson':startGuided('lesson',el.dataset.tool,+el.dataset.n);break;
  case 'warm':startGuided('warm');break;
  case 'talk':if(nearTools().length)startGuided('talk',null,0,el.dataset.u||'');else toast('קודם שיעור אחד, ואז מדברים.');break;
- case 'story':startGuided('story',null,0,el.dataset.u);break;
  case 'trip':if(el.dataset.u||tripFree())startGuided('trip',null,0,el.dataset.u||'');else toast('קודם שיעור אחד, ואז יוצאים למסע.');break;
+ case 'strans':strans(el);break;
  case 'flow':if(nearTools().length||el.dataset.tool)startGuided('flow',el.dataset.tool||null);else toast('קודם שיעור אחד, ואז הרכבת יוצאת.');break;
  case 'boost':startGuided('boost',el.dataset.tool);break;
- case 'sfork':forkPick(+el.dataset.i);break;
- case 'strans':strans(el);break;
- case 'tellrev':tellRev();break;
- case 'words':startGuided('vocab',null,+el.dataset.n,el.dataset.u);break;
  case 'sixty':SXU=el.dataset.u||'';SX=null;location.hash='#sixty';break;
  case 'gate':startGuided('gate',null,0,el.dataset.u);break;
  case 'node':nodeSheet(+el.dataset.i);break;
@@ -143,13 +139,6 @@ function act0(a,el){const it=S&&S.items[S.i];
  case 'mdet':{const m=MINE.find(x=>x.id===el.dataset.id);const slot=el.closest('.t').querySelector('.detslot');if(m&&slot)slot.innerHTML=slot.innerHTML?'':mAnswerHTML({english:m.en,spoken:m.en,alternatives:m.alts,parts:m.parts,explanation:m.explanation,more:m.more})}break;
  case 'mdel':{const i=MINE.findIndex(x=>x.id===el.dataset.id);if(i<0)break;const [x]=MINE.splice(i,1);const dk=P.deck['mine:'+x.id];delete P.deck['mine:'+x.id];saveMine();save();render();toast('המשפט נמחק.',()=>{MINE.splice(i,0,x);if(dk)P.deck['mine:'+x.id]=dk;saveMine();save();render()})}break;
  case 'rate':rate=+el.dataset.v;P.rate=rate;save();render();break;
- case 'plstart':PL.stage='q';placeBlock();render();window.scrollTo(0,0);break;
- case 'plans':{if(!PL||PL.stage!=='q')break;const i=PL.block[PL.bi],v=el.dataset.v;PL.ans.push({i,a:v,ok:v===PLB[i].o[0]});PL.bi++;if(PL.bi>=PL.block.length)placeNext();render();window.scrollTo(0,0)}break;
- case 'plcando':PL.cando[+el.dataset.i]=+el.dataset.v;el.parentNode.querySelectorAll('button').forEach(b=>{const on=b===el;b.classList.toggle('btn',on);b.setAttribute('aria-pressed',on)});{const er=$('#err');if(er)er.textContent=''}break;
- case 'plfinish':if(CANDO.some((c,i)=>PL.cando[i]==null)){$('#err').textContent='ענה על כל חמש השאלות קודם.';return}placeFinish();render();window.scrollTo(0,0);break;
- case 'plres':PL.stage='res';render();break;
- case 'plnew':placeNew();location.hash='#place';break;
- case 'plagain':placeNew();render();window.scrollTo(0,0);break;
  case 'tcopy':{const data=transferCode();const box=$('#rst');try{navigator.clipboard.writeText(data).then(()=>toast('קוד ההעברה הועתק. הדבק אותו בגרסה השנייה.'),()=>{if(box)box.value=data;toast('לא הצלחתי להעתיק. הקוד מופיע בתיבה, העתק אותו ידנית.')})}catch(e){if(box)box.value=data}}break;
  case 'tload':{const t=($('#rst').value||'').trim();if(!t){$('#err2').textContent='הדבק קוד העברה קודם.';return}if(!loadTransfer(t)){$('#err2').textContent='זה לא נראה כמו קוד העברה של Fluent Quest.';return}rate=P.rate||1;render();toast('ההתקדמות נטענה ומוזגה.')}break;
  case 'aisave':{const v=($('#akey').value||'').trim().replace(/\s+/g,'');const msg=$('#aimsg');if(!/^sk-ant-[A-Za-z0-9_\-]{20,}$/.test(v)){msg.style.color='var(--red)';msg.textContent='זה לא נראה כמו מפתח API של Anthropic. הוא מתחיל ב־sk-ant-.';return}
@@ -174,17 +163,6 @@ function act0(a,el){const it=S&&S.items[S.i];
  case 'sxnew':SX=null;render();break;
  case 'sxagain':SX.stage='pick';SX.fb=null;if(cur==='sixty')render();else location.hash='#sixty';break;
  case 'sxfb':sxFeedback();break;
- case 'rcstart':rcStart();break;
- case 'rcstop':rcStop();break;
- case 'rcsave':rcSave();break;
- case 'rcdrop':RC={stage:'idle',txt:''};render();break;
- case 'rcplay':rcPlay(el.dataset.m,el);break;
- case 'dbpick':DB={i:+el.dataset.i,stage:'side',log:[],msgs:[],n:0,mine:[],shown:false,offline:false,busy:false,fb:null};render();window.scrollTo(0,0);break;
- case 'dbside':DB.side=el.dataset.v;DB.stage='run';if(hasAI())dbStartAI();else{DB.offline=true;render()}break;
- case 'dbback':DB=null;if(cur==='debate')render();else location.hash='#debate';break;
- case 'dbsend':dbSend();break;
- case 'dbfb':dbFeedback();break;
- case 'dbsave':DB.mine=[0,1,2].map(k=>(($('#db'+k)||{}).value||'').trim());if(!DB.mine.some(Boolean)){toast('כתוב או אמור לפחות חלק אחד של הטיעון.');break}DB.shown=true;{const x0=P.xp;P.deb=(P.deb||0)+1;addXP(60);markDay();gameAct('debate');dbWrap(x0)}render();break;
  case 'ldopen':LD=el.dataset.id;LDF=0;render();break;
  case 'ldfeel':LDF=+el.dataset.v;document.querySelectorAll('[data-act=ldfeel]').forEach(b=>b.classList.toggle('on',b===el));break;
  case 'ldsave':if(!LDF){toast('בחר איך זה הרגיש.');break}ldSave(el.dataset.id);break;

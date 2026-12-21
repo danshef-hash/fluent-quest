@@ -10,7 +10,7 @@
    Memory: a tool that passed comes back after 1, 3, 7, 16 and 35 days, three questions each time. Only a tool that was
    still there after 16 days counts as mastered. A failed check brings it back tomorrow, one step lower.
    P.les = {tool: {d: lessons done (a bit for each), t}}, P.mem = {tool: {b: step, d: due day, n: checks passed, u}},
-   P.voc = the same for words, P.me = {tool: the learner's own sentence}, P.nd = the other stations of the path,
+   P.voc = how the pairs race last saw a word, P.me = {tool: the learner's own sentence}, P.nd = the other stations of the path,
    P.res = the session to continue, P.daily.plan = what was already done today. */
 const LES=[['להכיר','מה זה אומר, ואיך זה נשמע'],['לבנות','משפטים, חלק אחרי חלק'],['להבחין','מה נכון, ומה רק נשמע נכון'],['לדבר','בקול, עם פחות ופחות עזרה'],['מבחן התחנה','8 משפטים חדשים, בלי רמזים']];
 const MEMI=[1,3,7,16,35,60];
@@ -30,9 +30,9 @@ const sameS=s=>words(s).join(' ').toLowerCase().replace(/[’']m\b/g,' am').repl
 const single1=e=>!e.x&&!/[.?!…]\s+\S/.test(e.e);
 const exScore=e=>{const w=words(e.e);return w.length+w.filter(x=>x.length>7).length*.6+(/,/.test(e.e)?2:0)+(e.n?2.5:0)};/* a sentence with a special note (a trick between the languages) waits for later */
 const EASY={};
-/* from the easiest up. With the focus on grammar: five short sentences to see the structure, then the rich ones (r), then the rest */
-function easyEx(id){const g=gramOn(),k=id+(g?':g':'');if(EASY[k])return EASY[k];const L=TM[id].examples.map((e,i)=>({e,i,s:exScore(e)})).filter(x=>single1(x.e)&&words(x.e.e).length>=2).sort((a,b)=>a.s-b.s||a.i-b.i);
- const b=L.filter(x=>!x.e.r);return EASY[k]=g?[...b.slice(0,5),...L.filter(x=>x.e.r),...b.slice(5)]:L}
+/* from the easiest up: five short sentences to see the structure, then the rich ones (r), then the rest */
+function easyEx(id){const k=id;if(EASY[k])return EASY[k];const L=TM[id].examples.map((e,i)=>({e,i,s:exScore(e)})).filter(x=>single1(x.e)&&words(x.e.e).length>=2).sort((a,b)=>a.s-b.s||a.i-b.i);
+ const b=L.filter(x=>!x.e.r);return EASY[k]=[...b.slice(0,5),...L.filter(x=>x.e.r),...b.slice(5)]}
 /* the wagons of an example, with at least two decisions: when the grammar gives fewer, the last part or the one who does it is chosen too */
 const WPR=['I','You','He','She','We','They','It'],WPRH={i:'אני',you:'אתה, או אתם',he:'הוא',she:'היא',we:'אנחנו',they:'הם',it:'זה, או הדבר'};
 const WAGC={};
@@ -45,7 +45,7 @@ function wagOf(id,i){const k=id+':'+i;if(WAGC[k]!==undefined)return WAGC[k];cons
 const wagEx=id=>easyEx(id).filter(x=>wagOf(id,x.i));
 
 /* ---------- item types that live in lessons ---------- */
-const STEPT=new Set(['idea','see','card','pair','bridge','me','tip','vf','rep']);
+const STEPT=new Set(['idea','see','card','pair','bridge','me','tip','rep']);
 function mkL(p,key){const ty=p[0],t=TM[p[1]],i=+p[2];const q=mkQ(p,key);if(q!==undefined)return q;
  if(ty==='pick'){const s=window.PICKS[+p[1]];return s&&TM[s.t]?{type:ty,key,t:s.t,src:s}:null}
  if(ty==='chain'){const c=chainOf(key);return c?{type:ty,key,t:p[1],src:c}:null}
@@ -132,7 +132,6 @@ function warmItems(){const out=[],used=new Set(),tail=[];const add=(k,m)=>{if(!k
  const sayOf=id=>{const k=pick(pool('speak',id).filter(k=>{const e=mk(k),n=words(e.src.e).length;return (far(id)?n>=6&&n<=15:n<=11)&&!RECENT.includes('say:'+k.slice(6)+':3')}),1)[0];return k?'say:'+k.slice(6)+':3':one(['tiles'],id)};
  memDue().slice(0,2).forEach(id=>{add(one(far(id)?['trap','choose']:['gap','choose','meaning'],id),id);add(one(far(id)?['tiles']:['best','tiles'],id),id);add(sayOf(id),id)});
  pick(nearDue().filter(k=>!/^v[hesm]:/.test(k)),4).forEach(k=>add(k));
- vocDue().slice(0,5).forEach(w=>add(wordQ(w)));
  /* the learner's own mistakes that keep coming back: fix them */
  fxWarm(2).forEach(k=>add(k));
  const L=nearTools();let g=0;while(out.length<8&&L.length&&g++<40){const id=L[Math.floor(Math.random()*L.length)];add(one([['gap','meaning'],['best','choose'],['tiles','wag'],['pick','chunk']][g%4],id))}
@@ -154,48 +153,43 @@ const planOf=()=>{rollDay();return P.daily.plan=P.daily.plan&&typeof P.daily.pla
 const planMark=k=>{planOf()[k]=1;save()};
 
 /* ---------- sessions: start, save, continue, finish ---------- */
-const GUIDED=new Set(['lesson','check','warm','talk','vocab','gate']);
-/* tool and n: a lesson (n 0 to 3) or its test (4). uid: the unit of a word lesson, a speaking station or a unit test. */
+const GUIDED=new Set(['lesson','check','warm','talk','gate']);
+/* tool and n: a lesson (n 0 to 3) or its test (4). uid: the unit of a speaking station or a unit test. */
 function startGuided(mode,tool,n,uid){let items,title;
  if(mode==='warm'){items=warmItems();title='חימום'}
  else if(mode==='talk'){items=talkItems(uid);title='לדבר'}
- else if(mode==='vocab'){items=wordItems(uid,n);title='מילים חדשות'}
  else if(mode==='gate'){items=gateItems(UM[uid]);title=UM[uid].title}
- else if(mode==='story'){items=storyItems(uid);title='המזוודה הכחולה'}
  else if(mode==='trip'){uid=uid||tripFree();items=tripItems(uid);title='מסע של משפט'}
  else if(mode==='flow'){items=flowItems(tool);title='רכבת מהירה'}
  else if(mode==='boost'){items=boostItems(tool);title='לחזק: '+TM[tool].name}
  else{items=lessonItems(tool,n);title=TM[tool].name;mode=n===4?'check':'lesson';uid=TU[tool];if(!P.read[tool])P.read[tool]=1}
  document.querySelectorAll('.cel').forEach(d=>{clearTimeout(d._t);d.remove()});CELON=false;
  if(!items.length){toast('אין עדיין מה לתרגל כאן. התחל בשיעור הראשון.');return}
- if(uid&&UM[uid]&&P.cu!==uid&&!['story','trip'].includes(mode)){P.cu=uid}/* an old episode does not move the path back */
- S={mode,tool:tool||null,n,uid:uid||null,title,items,i:0,ok:0,done:0,log:[],re:new Set(),wrong:[],mem:{},voc:{},combo:0,best:0,t0:Date.now(),x0:P.xp};items.forEach(it=>RECENT.push(it.key));while(RECENT.length>60)RECENT.shift();
+ if(uid&&UM[uid]&&P.cu!==uid&&mode!=='trip'){P.cu=uid}/* an old journey does not move the path back */
+ S={mode,tool:tool||null,n,uid:uid||null,title,items,i:0,ok:0,done:0,log:[],re:new Set(),wrong:[],mem:{},combo:0,best:0,t0:Date.now(),x0:P.xp};items.forEach(it=>RECENT.push(it.key));while(RECENT.length>60)RECENT.shift();
  if(location.hash==='#session')renderSession();else location.hash='#session'}
-function keepSession(){if(!S||!GUIDED.has(S.mode)||S.mode==='flow')return;P.res={m:S.mode,tool:S.tool,n:S.n,uid:S.uid,title:S.title,i:S.i,ok:S.ok,done:S.done,log:S.log,wrong:S.wrong,mem:S.mem,voc:S.voc,re:[...S.re],it:S.items.map(x=>[x.key,x.type,x._m||'',x._re?1:0,x._old?1:0]),d:today()};save()}
+function keepSession(){if(!S||!GUIDED.has(S.mode)||S.mode==='flow')return;P.res={m:S.mode,tool:S.tool,n:S.n,uid:S.uid,title:S.title,i:S.i,ok:S.ok,done:S.done,log:S.log,wrong:S.wrong,mem:S.mem,re:[...S.re],it:S.items.map(x=>[x.key,x.type,x._m||'',x._re?1:0,x._old?1:0]),d:today()};save()}
 /* a session that was stopped can be continued for three days */
 function resumable(){const r=P.res;if(!r||typeof r!=='object'||!Array.isArray(r.it)||!(r.i>0)||r.i>=r.it.length||dayNum(today())-dayNum(r.d)>3)return null;return r}
 function resumeSession(){const r=resumable();if(!r)return false;const items=r.it.map(([k,ty,m,re,old])=>{const x=mk(k);if(!x)return null;if(ty==='shadow')x.type='shadow';if(m)x._m=m;if(re)x._re=true;if(old)x._old=true;return x});
  if(items.some(x=>!x)){P.res=null;save();return false}
- S={mode:r.m,tool:r.tool,n:r.n,uid:r.uid||null,title:r.title,items,i:r.i,ok:r.ok,done:r.done,log:arr(r.log),re:new Set(arr(r.re)),wrong:arr(r.wrong),mem:r.mem||{},voc:r.voc||{},combo:0,best:0,t0:Date.now(),x0:P.xp};
+ S={mode:r.m,tool:r.tool,n:r.n,uid:r.uid||null,title:r.title,items,i:r.i,ok:r.ok,done:r.done,log:arr(r.log),re:new Set(arr(r.re)),wrong:arr(r.wrong),mem:r.mem||{},combo:0,best:0,t0:Date.now(),x0:P.xp};
  if(location.hash==='#session')renderSession();else location.hash='#session';return true}
 /* called for every graded answer of a guided session */
-function guidedAnswer(it,ok){if(!S.mem)S.mem={};if(!S.voc)S.voc={};if(it._m&&!it._re){const m=S.mem[it._m]=S.mem[it._m]||[0,0];m[1]++;if(ok)m[0]++}
- if(it.t==='voc'&&it.type!=='vm'&&!it._re){const w=it.src.w;S.voc[w]=S.voc[w]===0?0:ok?1:0}}
+function guidedAnswer(it,ok){if(!S.mem)S.mem={};if(it._m&&!it._re){const m=S.mem[it._m]=S.mem[it._m]||[0,0];m[1]++;if(ok)m[0]++}}
 function memPass(id,ok){const n=dayNum(today()),m=P.mem[id];
  if(!m){if(ok)P.mem[id]={b:0,d:n+MEMI[0],n:0,u:Date.now()};return}
  if(ok){m.b=Math.min(m.b+1,MEMI.length-1);m.n=(m.n||0)+1}else m.b=Math.max(0,m.b-1);m.d=n+(ok?MEMI[m.b]:1);m.u=Date.now()}
 /* the end of a guided session: what it changes, and what to show */
-function finishGuided(){const r={k:S.mode};P.res=null;const n=dayNum(today()),V=S.voc||{};
+function finishGuided(){const r={k:S.mode};P.res=null;const n=dayNum(today());
  if(S.mode==='lesson'){const was=lesDone(S.tool,S.n);const l=P.les[S.tool]=Object.assign({d:0,t:0},P.les[S.tool]);l.d|=1<<S.n;l.t=Date.now();if(!was)addXP(XP.lesson)}
  if(S.mode==='check'){const need=Math.ceil(S.done*.75);r.need=need;r.pass=S.done>0&&S.ok>=need;r.again=passed(S.tool);const m=P.mem[S.tool];
   /* the test again before its day proves nothing about memory: a pass changes nothing, a failure brings the check forward */
   if(r.pass){if(!r.again)addXP(XP.check);if(!m||m.d<=n)memPass(S.tool,true)}else if(m&&m.d>n+1)m.d=n+1}
  if(S.mode==='warm'){r.mem=Object.keys(S.mem).map(id=>{const [ok,c]=S.mem[id],p=c>0&&ok>=Math.max(1,c-1),b0=P.mem[id]?P.mem[id].b:0;memPass(id,p);const b=P.mem[id]?P.mem[id].b:0;if(p&&b===4&&b0<4)celebrate({k:'level',t:'שליטה: '+TM[id].name,d:'זכרת את זה גם אחרי יותר משבועיים. זה כבר שלך.'});return {id,p,info:memInfo(id)}});planMark('warm')}
  if(S.mode==='talk'&&S.uid)P.nd['t:'+S.uid]=1;
- {const k=S.mode==='story'?'y:'+S.uid:S.mode==='trip'?'j:'+S.uid:S.mode==='flow'&&S.tool?'f:'+S.tool:'';if(k){if(!P.nd[k])addXP(XP.lesson);P.nd[k]=(P.nd[k]||0)+1}}
+ {const k=S.mode==='trip'?'j:'+S.uid:S.mode==='flow'&&S.tool?'f:'+S.tool:'';if(k){if(!P.nd[k])addXP(XP.lesson);P.nd[k]=(P.nd[k]||0)+1}}
  if(S.mode==='flow')flowEnd();if(S.mode==='boost'){P.rt[S.tool]='';P.nd['b:'+S.tool]=dayNum(today());planMark('boost')}
- if(S.mode==='vocab'){const L=vocPart(S.uid,S.n),k='w:'+S.uid+':'+S.n;r.fresh=L.filter(w=>!P.voc[w]).length;L.forEach(w=>{if(!P.voc[w])vocPass(w,true);if(V[w]===0)P.voc[w].d=n+1});if(!P.nd[k])addXP(XP.lesson);P.nd[k]=1}
- else Object.keys(V).forEach(w=>{if(VOC[w]&&(P.voc[w]||S.mode!=='warm'))vocPass(w,!!V[w])});
  if(S.mode==='gate'){const u=UM[S.uid],need=Math.ceil(S.done*.8);r.need=need;r.pass=S.done>0&&S.ok>=need;r.jump=u.tools.some(t=>!passed(t.id));
   if(r.pass){const was=!!P.nd['g:'+u.id];if(!was)addXP(XP.check);P.nd['g:'+u.id]=1;u.tools.forEach(t=>{if(!passed(t.id)){memPass(t.id,true);P.les[t.id]=Object.assign({d:0,t:0},P.les[t.id],{t:Date.now()})}});
    /* the first time: on to the next unit, or the boss mission that is left in this world */
