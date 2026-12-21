@@ -260,7 +260,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
   if(/^(agree|agrees|agreed)$/.test(w)&&x==='to'&&OB.test(L[i+2]||'')||/^(agree|agrees|agreed)$/.test(w)&&x==='to'&&L[i+2]==='you'){fix(i+1,1,'with',`מסכימים עם מישהו: agree with you. agree to בא לפני הצעה או תנאי (agree to the terms).`);continue}
   if(/^(discuss|discussed|discussing)$/.test(w)&&x==='about'){fix(i+1,1,'',`discuss בא ישר עם הנושא, בלי about: discuss the plan. (talk about כן הולך עם about.)`);continue}
   if(/^(enter|entered|entering)$/.test(w)&&x==='to'){fix(i+1,1,'',`enter בא ישר עם המקום, בלי to: enter the room.`);continue}
-  if(/^(angry|mad)$/.test(w)&&x==='on'){fix(i+1,1,'at',`כועסים על מישהו: angry at him (או angry with him). on לא בא כאן.`);continue}
+  if(/^(angry|mad)$/.test(w)&&x==='on'&&!CKDAY.has(L[i+2]||'')&&!/^(the|weekends|holidays)$/.test(L[i+2]||'')){fix(i+1,1,'at',`כועסים על מישהו: angry at him (או angry with him). on לא בא כאן.`);continue}
   if(/^(seem|seems|seemed)$/.test(w)&&OB.test(x)){fix(i+1,1,'to '+x,`״נראה לי״ באנגלית: It seems to me. אחרי seem באה to לפני מי.`);continue}
   if(/^(look|looking|looks)$/.test(w)&&x==='forward'&&L[i+2]==='to'&&isV(L[i+3]||'')&&!/ing$/.test(L[i+3])){fix(i+3,1,ing(L[i+3]),`ב־look forward to ה־to היא מילת יחס, ולכן אחריה פועל עם ing: I look forward to hearing from you.`);continue}
   if(/^(sorry|thanks|thank)$/.test(w)&&(x==='for'||x==='you'&&L[i+2]==='for')){const j=x==='for'?i+2:i+3;if(isV(L[j]||'')&&!/ing$/.test(L[j])&&!CKNOTV.has(L[j])){fix(j,1,ing(L[j]),`אחרי for בא פועל עם ing: Sorry for missing your call. Thank you for coming.`);continue}}
@@ -315,7 +315,7 @@ function ckRun(text,tool,o={}){const T=ckToks(text),L=T.map(x=>x.l),n=T.length,o
  /* make / do */
  R.c('makedo');
  R.push(()=>{const MK=new Set('decision decisions mistake mistakes progress effort money friends plan plans suggestion suggestions noise difference choice choices'.split(' ')),DO=new Set('homework research business favor favour exercise dishes laundry shopping job work test'.split(' '));
-  for(let i=0;i<n-1;i++){const w=L[i];const isDo=COLF[w]&&COLF[w].includes('do'),isMk=COLF[w]&&COLF[w].includes('make');if(!isDo&&!isMk)continue;let j=i+1;if(/^(a|an|the|my|your|his|her|our|their|some|no|any|many|big|lot|lots|of|this|that|good|bad|great|huge|important)$/.test(L[j]))j++;if(/^(a|an|the|my|of|lot|lots|big|good|important)$/.test(L[j]))j++;if(j>i+3||j>=n||!span(i,j)||isV(L[j+1]||'')&&!brk(j))continue;const x=L[j];
+  for(let i=0;i<n-1;i++){const w=L[i];const isDo=COLF[w]&&COLF[w].includes('do'),isMk=COLF[w]&&COLF[w].includes('make');if(!isDo&&!isMk)continue;let j=i+1;if(/^(a|an|the|my|your|his|her|our|their|some|no|any|many|big|lot|lots|of|this|that|good|bad|great|huge|important)$/.test(L[j]))j++;if(/^(a|an|the|my|of|lot|lots|big|good|important)$/.test(L[j]))j++;if(j>i+3||j>=n||!span(i,j)||isV(L[j+1]||'')&&!brk(j)||CKADV.has(L[j+1])&&isV(L[j+2]||'')&&!brk(j))continue;const x=L[j];
    if(isDo&&MK.has(x)&&!(x==='money'&&false)&&!/^(work)$/.test(x)){const f=COLV.make.split(' ')[COLV.do.split(' ').indexOf(w)]||'make';fix(i,1,f,`עם ${x} אומרים make, לא do: make a decision, make a mistake, make progress. אלו צירופים קבועים: אין כלל, לומדים אותם כיחידה.`)}
    else if(isMk&&DO.has(x)&&!/^(work|job|test)$/.test(x)){const f=COLV.do.split(' ')[COLV.make.split(' ').indexOf(w)]||'do';fix(i,1,f,`עם ${x} אומרים do, לא make: do homework, do research, do a favor. אלו צירופים קבועים שלומדים כיחידה.`)}}});
 

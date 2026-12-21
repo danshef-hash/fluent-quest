@@ -7,6 +7,7 @@ function mk(key){const p=String(key).split(':'),ty=p[0];
  if((ty==='tiles'||ty==='speak'||ty==='shadow')&&TM[a]&&TM[a].examples[+b])return {type:ty,key,t:a,src:TM[a].examples[+b]};
  if(ty==='v3'&&V3.verbs[+a])return {type:ty,key,t:'v3',src:V3.verbs[+a]};
  if(ty==='fixit')return fxMk(p,key);
+ if(ty==='gen')return genMk(key);
  if(ty==='mine'){const m=MINE.find(x=>x.id===a);if(m&&m.en)return {type:'speak',key,t:TM[m.tool]?m.tool:'other',src:{e:m.en,h:m.he,a:arr(m.alts),c:''}}}
  const z=mkS(p,key);return z!==undefined?z:mkX(key)}
 /* tool: null (every unit), one tool id, or a Set of tool ids. */
@@ -31,6 +32,8 @@ function build(mode,tool){let keys=[];let act=activeTools();
  else if(mode==='v3'){keys=pick(pool('v3'),15)}
  else if(mode==='indep'){keys=pick(pool('speak',tool||AS),5)}
  else if(mode==='shadow'){keys=pick(pool('shadow',tool||AS),8)}
+ /* the sentence generator: ten sentences that are built now, from the structures that were chosen (gen.js) */
+ else if(mode==='gen'){keys=genKeys(null,10)}
  else if(XMODE[mode]){const [ty,n]=XMODE[mode];keys=pick(pool(ty,tool||AS),n);
   /* not enough in the current unit (a unit without that game): take from the units up to the next world */
   if(keys.length<n&&!tool){const lim=curUnit().world+1;const more=pool(ty,null).filter(k=>{const it=mk(k);if(!it)return false;const u=unitOf(it.t);return !keys.includes(k)&&(!u||u.world<=lim)});keys=keys.concat(pick(more,n-keys.length))}}

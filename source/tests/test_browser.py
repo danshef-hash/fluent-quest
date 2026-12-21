@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "dist"))
 FIX = os.path.join(HERE, "fixtures")
-VIEWS = ["home", "map", "unit", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "chat", "xray", "check", "fluency", "progress", "glossary", "scene", "mission",
+VIEWS = ["home", "map", "unit", "learn", "tool-ever", "tool-past", "tool-dur", "forms", "practice", "mine", "chat", "xray", "gen", "check", "fluency", "progress", "glossary", "scene", "mission",
          "unit-u1a", "unit-u1b", "unit-u1c", "unit-u3", "tool-be1", "tool-beq", "tool-ps", "tool-psn", "tool-doq", "tool-whq",
          "scene-u1a", "scene-u1b", "scene-u1c", "scene-u3", "mission-w1", "mission-u3",
          "lab", "compass", "sounds", "sound-th", "sound-ed", "listen", "listen-0", "sixty", "ladder"]
@@ -582,6 +582,46 @@ def main():
             if pg.locator("[data-act=xrnext]").count() == 0 and pg.locator("[data-act=xrans],[data-act=xrtap],[data-act=xrput]").count() == 0:
                 break
         check(kinds == {"kind", "fix", "ord"} and "תרגלת את הטקסט" in pg.inner_text("main"), "the practice of a text: " + str(kinds))
+        # the sentence generator: the structures, the number of sentences, and a round to its end. A sentence that went
+        # wrong shows the right one, comes back in the round, and is then said right.
+        pg.evaluate("location.hash='#gen'")
+        pg.wait_for_timeout(300)
+        check(pg.locator("[data-act=gentog]").count() == 24 and pg.locator("[data-act=gengo]").count() == 1, "the generator's screen: " + str(pg.locator("[data-act=gentog]").count()) + " structures")
+        pg.wait_for_selector(".gnnum", timeout=20000)
+        check(int(pg.inner_text(".gnnum").replace(",", "")) > 500, "the generator counted " + pg.inner_text(".gnnum"))
+        check(pg.evaluate("document.documentElement.scrollWidth") <= 360, "the generator's screen scrolls sideways")
+        pg.click("[data-act=genall]")
+        pg.wait_for_timeout(100)
+        check(pg.locator("[data-act=gentog][aria-pressed=true]").count() == 24 and int(pg.inner_text(".gnnum").replace(",", "")) > 500000, "all the structures: " + pg.inner_text(".gnnum"))
+        pg.click("[data-act=gentog][data-k=want]")
+        pg.wait_for_timeout(100)
+        check(pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).gen.sel.length") == 23, "a structure that was taken out is still chosen")
+        said0 = pg.evaluate("Object.values(JSON.parse(localStorage.getItem('fq:progress')).tools).reduce((a, x) => a + (x.say || 0), 0)")
+        pg.click("[data-act=gengo]")
+        pg.wait_for_timeout(300)
+        check(pg.evaluate("location.hash") == "#session" and pg.locator("#sp").count() == 1, "a round of the generator did not open")
+        known, right, seen = {}, 0, set()
+        for _ in range(60):
+            if pg.locator(".fin h1").count():
+                break
+            q = pg.inner_text(".q")
+            seen.add(q)
+            pg.fill("#sp", known.get(q, "I goes home"))
+            pg.click("[data-act=scheck]")
+            pg.wait_for_timeout(200)
+            if pg.locator("[data-act=ckgive]").count():
+                pg.click("[data-act=ckgive]")
+                pg.wait_for_timeout(200)
+            check(pg.locator("#fb .fben [data-say]").count() == 1 and pg.locator("#fb .note").count() == 1, "a generated sentence has no answer or no reason: " + q)
+            known[q] = pg.get_attribute("#fb .fben [data-say]", "data-say")
+            right += pg.locator("#fb .fb.ok").count()
+            pg.click("[data-act=next]")
+            pg.wait_for_timeout(150)
+        g = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).gen")
+        said1 = pg.evaluate("Object.values(JSON.parse(localStorage.getItem('fq:progress')).tools).reduce((a, x) => a + (x.say || 0), 0)")
+        check(pg.locator(".fin h1").count() == 1 and len(seen) == 10 and right >= 1, f"the round of the generator: {len(seen)} sentences, {right} right")
+        check(g["n"] >= 10 and sum(v[1] for v in g["k"].values()) == g["n"] and said1 > said0, "the generator's answers were not counted: " + json.dumps(g))
+        check(pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('fq:progress')).deck).filter(k => k.startsWith('gen:')).length") >= 1, "a generated sentence that went wrong is not in the review")
         # the checker: marks in place, a card for one mark, one fix, fix all, professional wording, the learner's mistakes and a workout
         pg.evaluate("location.hash='#check'")
         pg.wait_for_timeout(200)

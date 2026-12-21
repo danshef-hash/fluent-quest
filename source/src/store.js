@@ -23,7 +23,9 @@ const blank=()=>({v:SCHEMA,u:0,days:[],spoken:0,answers:0,correct:0,recent:[],to
  /* the conversation with Sam (chat.js) */
  chat:{name:'',plan:null,n:0,hf:0,read:1,done:{}},
  /* the learner's mistakes, by kind (ckpro.js) */
- ckd:{k:{},h:{}}});
+ ckd:{k:{},h:{}},
+ /* the sentence generator (gen.js): the structures that were chosen, and how each one goes */
+ gen:{sel:null,k:{},n:0}});
 function lsGet(k){try{const v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function fix(o){const b=blank();if(!o||typeof o!=='object'||Array.isArray(o))return b;for(const k in b){if(o[k]===undefined||o[k]===null&&b[k]!==null)o[k]=b[k]}

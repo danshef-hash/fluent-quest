@@ -25,7 +25,7 @@ function sandbox(stored, tts) {
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
     "SET,KEYD,bkDue,curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,UNITS,MIS,LEGACY,tripOf,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,weekNow,rtOf,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,bridgeItems,stampHTML,posts,getPOST:()=>POST,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
-    "conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,fxKeys,fxWarm,ckHTML,ckMarkS,ckEnd,TCK,ckKind,ckLog,ckTop,ckTone,ckRead,ckApply,ckDrillItems,ckOk,ckHint,unitOpen,unitOn,openOf,lessonOpen,toolOpen,routeLock,frontier,CKK,CKX,CKSAMPLES,TU,flLv,flWatch,flBump,flScore,flAll,coachSteps,coachTargets,coachItems,coachDay,FLN,XRSAMPLES,GPSNAME,xrSplit,xrKinds,xrBreak,xrSpot,xrDrill,xrRead,xrPieces,XRRULES,xrWords,chatJudge,chatEcho,chatPast,chatName,chatReact,chatAcc,chatQs,chatFirst,chatLead,CHWHY,getCH:()=>CH,chatBegin,v3opts,sayRight,rightWays,same,arr,words,wOrders,heSame,sameSound,pqSide,pqKey,TNO,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
+    "genMk,genSpec,genEach,genCount,genKeys,genDraw,genTool,genVerbs,genNote,genSel,GEN,GENKIND,GENIDS,GENF,vGen:()=>vGen(),conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,fxKeys,fxWarm,ckHTML,ckMarkS,ckEnd,TCK,ckKind,ckLog,ckTop,ckTone,ckRead,ckApply,ckDrillItems,ckOk,ckHint,unitOpen,unitOn,openOf,lessonOpen,toolOpen,routeLock,frontier,CKK,CKX,CKSAMPLES,TU,flLv,flWatch,flBump,flScore,flAll,coachSteps,coachTargets,coachItems,coachDay,FLN,XRSAMPLES,GPSNAME,xrSplit,xrKinds,xrBreak,xrSpot,xrDrill,xrRead,xrPieces,XRRULES,xrWords,chatJudge,chatEcho,chatPast,chatName,chatReact,chatAcc,chatQs,chatFirst,chatLead,CHWHY,getCH:()=>CH,chatBegin,v3opts,sayRight,rightWays,same,arr,words,wOrders,heSame,sameSound,pqSide,pqKey,TNO,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
 }
@@ -1286,6 +1286,97 @@ test("a fix of the mistake is a fix: not the wrong word taken out, and the rule 
   const pst = hint("Yesterday I go to the beach."); assert.ok(/בעבר/.test(pst) && !/went/.test(pst), pst);
   const b = hint("It's the most big city."); assert.ok(!/biggest/.test(b), b);
   for (const [s] of require("./fixtures/checker.json").bad) { const r = t.ckRun(s); r.issues.filter(i => !i.soft && t.canon(i.from)[0] !== t.canon(i.to)[0]).forEach(i => { const h = t.ckHint(i, s); assert.ok(h && h.length > 10 && !h.includes(t.ckEnd(r).replace(/[.!?]$/, "")), s + " → " + h) }) }
+});
+
+/* ---------- the sentence generator (gen.js, content_gen.js) ---------- */
+test("the generator's material: every Hebrew form of every verb is in its place, and every pair of an 'if' sentence is found", () => {
+  const G = t.GEN; assert.ok(G.VL.length >= 60 && G.SL.length >= 15, "verbs " + G.VL.length + ", people " + G.SL.length);
+  assert.strictEqual(new Set(G.VL.map(v => v.id)).size, G.VL.length, "verb ids"); assert.strictEqual(new Set(G.SL.map(v => v.id)).size, G.SL.length, "people ids");
+  G.VL.forEach(V => {
+    assert.strictEqual(V.pr.length, 3, V.id + ": present"); assert.ok(/^ל/.test(V.inf), V.id + ": infinitive");
+    if (V.pa) { const a = V.pa; assert.ok(a.length === 7 && /תי$/.test(a[0]) && /ת$/.test(a[1]) && /ה$/.test(a[3]) && /נו$/.test(a[4]) && /תם$/.test(a[5]) && /ו$/.test(a[6]), V.id + ": past " + a.join(" ")); }
+    if (V.fu) { const a = V.fu; assert.ok(a.length === 7 && a[0][0] === "א" && a[1][0] === "ת" && a[2][0] === "ת" && /י$/.test(a[2]) && a[3][0] === "י" && a[4][0] === "נ" && a[5][0] === "ת" && /ו$/.test(a[5]) && a[6][0] === "י" && /ו$/.test(a[6]), V.id + ": future " + a.join(" ")); }
+    assert.ok(V.o.length >= 3, V.id + ": objects");
+    V.o.forEach(o => assert.ok(/^[A-Za-z]/.test(o.e) && /[\u0590-\u05FF]/.test(o.h) && !/[=|;"]/.test(o.e + o.h), V.id + ": " + JSON.stringify(o)));
+  });
+  G.PAIRS.forEach((p, i) => p.forEach(x => assert.ok(x[0] && x[1] >= 0, "pair " + i + ": the verb or its object is not in GEN_VERBS")));
+  t.GENIDS.forEach(k => { assert.ok(t.GENF[k] && t.GENF[k].length, k + ": forms"); t.GENF[k].forEach(f => assert.ok(t.TM[t.genTool(k, f)], k + " " + f + ": tool " + t.genTool(k, f))); });
+});
+test("the generator: more than half a million sentences, every structure has hundreds, and a key always builds the same sentence", () => {
+  let all = 0; t.GENIDS.forEach(k => { const n = t.genCount(k); assert.ok(n >= 200, k + ": " + n); all += n; });
+  assert.ok(all > 500000, "sentences: " + all);
+  /* the fixture keeps the Hebrew and the English of sentences of every structure and form: a key in the review must not change */
+  const F = JSON.parse(fs.readFileSync(path.join(FIX, "gen.json"), "utf8")); assert.ok(F.length >= 120);
+  const seen = new Set();
+  F.forEach(([key, he, en]) => { const it = t.mk(key); assert.ok(it, "no sentence for " + key); assert.strictEqual(it.src.h, he, key); assert.strictEqual(it.src.e, en, key); assert.strictEqual(it.type, "speak"); seen.add(key.split(":")[1] + key.split(":")[2]); });
+  t.GENIDS.forEach(k => t.GENF[k].forEach(f => assert.ok(seen.has(k + f), "the fixture has no " + k + " " + f)));
+  for (const bad of ["gen:ps:+:nobody:work:0:0:0", "gen:ps:+:she:nothing:0:0:0", "gen:zz:+:she:work:0:0:0", "gen:ps:+:she:work:99:0:0", "gen:pc:+:she:know:0:0:0", "gen:ever:+:she:work:0:0:0", "gen:ps:+:boss:sleep:3:0:0", "gen:ps"]) assert.strictEqual(t.mk(bad), null, bad);
+});
+test("the generator: no remark of the checker on a generated sentence, a reason for each, natural marks, and every word can be tapped", () => {
+  const bad = [], words = new Set(); let n = 0;
+  t.GENIDS.forEach(k => { let i = 0; t.genEach(k, key => { if (i++ % 41) return; n++; const it = t.genMk(key), s = it.src;
+    assert.ok(/[.?)]$/.test(s.h) && /^[\u0590-\u05FF]/.test(s.h) && !/undefined|null|["'—]|\s\s|\s[.,?]/.test(s.h), key + ": " + s.h);
+    assert.ok(/^[A-Z].*[.?]$/.test(s.e) && !/undefined|null|\s\s|\s[.,?]/.test(s.e), key + ": " + s.e);
+    assert.ok(/\?$/.test(s.e) === /\?$/.test(s.h.replace(/ \(.*\)$/, "")), key + ": a question in one language only");
+    assert.ok(s.n && s.n.length >= 35 && !/V2|V3|מושא|מודאל/.test(s.n), key + ": the reason");
+    assert.ok(!s.a.includes(s.e) && new Set(s.a).size === s.a.length, key + ": the other right ways");
+    [s.e].concat(s.a).forEach(x => { const r = t.ckRun(x); if (r.issues.some(y => !y.soft) || r.spell.length) bad.push(x + "  →  " + r.issues.map(y => y.from + " → " + y.to).join("; ")); x.replace(/[A-Za-z']+/g, w => { words.add(w); return w; }); }); }); });
+  assert.ok(n > 15000, "checked " + n);
+  assert.deepStrictEqual(bad.slice(0, 8), [], bad.length + " generated sentences got a remark");
+  t.GEN.VL.forEach(V => V.o.forEach(o => o.e.split(" ").forEach(w => words.add(w)))); t.GEN.HAVE.concat(t.GEN.BE).forEach(o => o.e.split(" ").forEach(w => words.add(w)));
+  assert.deepStrictEqual([...words].filter(w => !t.dxFind(w)), [], "words without Hebrew in the tap dictionary (content_dict.js)");
+});
+test("the generator: who and the verb agree in both languages, and people stay in their own world", () => {
+  const he = k => t.genMk(k).src.h, en = k => t.genMk(k).src.e;
+  assert.strictEqual(en("gen:ps:+:she:drink:0:1:0"), "She drinks coffee every morning."); assert.strictEqual(he("gen:ps:+:she:drink:0:1:0"), "היא שותה קפה כל בוקר.");
+  assert.strictEqual(en("gen:ps:-:par:work:0:3:0"), "My parents don't work from home on Sundays.");
+  assert.strictEqual(en("gen:ps:+:she:leave:0:0:0"), "She usually leaves the office at five."); assert.strictEqual(he("gen:ps:+:she:leave:0:0:0"), "היא בדרך כלל יוצאת מהמשרד בחמש.");
+  assert.strictEqual(en("gen:ps:qw:dana:work:0:0:0"), "Where does Dana work?");
+  assert.strictEqual(en("gen:past:+:i:send:0:0:0"), "I sent the email yesterday."); assert.strictEqual(he("gen:past:+:i:send:0:0:0"), "אתמול שלחתי את המייל.");
+  assert.strictEqual(he("gen:past:?:youf:send:0:0:0"), "שלחת את המייל אתמול?"); assert.strictEqual(en("gen:past:?:youp:send:0:0:0"), "Did you send the email yesterday?");
+  assert.strictEqual(en("gen:pc:+:boss:write:0:0:0"), "My boss is writing emails right now.");
+  assert.strictEqual(en("gen:ever:-:we:eat:4:0:0"), "We've never eaten sushi."); assert.strictEqual(he("gen:ever:-:we:eat:4:0:0"), "אף פעם לא אכלנו סושי.");
+  assert.strictEqual(en("gen:yet:-:dana:send:1:0:0"), "Dana hasn't sent the report yet.");
+  assert.strictEqual(en("gen:dur:+:i:wait:0:3:0"), "I've been waiting for the bus for twenty minutes."); assert.strictEqual(he("gen:dur:+:i:wait:0:3:0"), "אני מחכה לאוטובוס כבר עשרים דקות.");
+  assert.strictEqual(en("gen:dur:qh:you:live:1:0:0"), "How long have you been living in Haifa?");
+  assert.strictEqual(en("gen:if1:+:dana:p0:0:0:0"), "If Dana misses the bus, she'll arrive late."); assert.strictEqual(he("gen:if1:+:dana:p0:0:0:0"), "אם דנה תפספס את האוטובוס, היא תגיע באיחור.");
+  assert.strictEqual(en("gen:if3:+:i:p3:0:0:0"), "If I had saved money, I would have bought a new car.");
+  assert.strictEqual(en("gen:want:?:you:check:0:0:0"), "Do you want me to check the numbers?"); assert.strictEqual(he("gen:want:?:you:check:0:0:0"), "אתה רוצה שאני אבדוק את המספרים?");
+  assert.strictEqual(he("gen:should:+:par:sell:0:0:0"), "כדאי להורים שלי למכור את הרכב."); assert.strictEqual(he("gen:hv:-:dana:have:2:0:0"), "לדנה אין כלב.");
+  /* my boss does not sleep on the sofa, the manager does not talk to the manager, and nobody has breakfast in the evening */
+  assert.strictEqual(t.genMk("gen:ps:+:boss:sleep:3:0:0"), null); assert.strictEqual(t.genMk("gen:ps:+:mgr:talk:0:0:0"), null); assert.strictEqual(t.genMk("gen:ps:+:she:eat:0:5:0"), null);
+  assert.strictEqual(t.genMk("gen:want:+:i:check:0:0:0"), null, "I want me"); assert.strictEqual(t.genMk("gen:hv:-:tom:have:1:0:0"), null, "does not have two brothers");
+});
+test("the generator's answers: the sentence and its other right ways are accepted, and the typical mistakes are not", () => {
+  const ok = (key, v) => t.sayRight(t.genMk(key), v);
+  const P1 = "gen:ps:+:she:drink:0:1:0"; assert.ok(ok(P1, "she drinks coffee every morning") && ok(P1, "Every morning she drinks coffee."));
+  for (const w of ["She drink coffee every morning.", "She is drinking coffee every morning.", "She drinks a coffee every mornings.", "She drank coffee every morning."]) assert.ok(!ok(P1, w), w);
+  const N = "gen:ps:-:par:work:0:3:0"; assert.ok(ok(N, "My parents do not work from home on Sundays")); assert.ok(!ok(N, "My parents doesn't work from home on Sundays") && !ok(N, "My parents not work from home on Sundays"));
+  const Q = "gen:past:?:youp:send:0:0:0"; assert.ok(ok(Q, "did you send the email yesterday")); assert.ok(!ok(Q, "Did you sent the email yesterday?") && !ok(Q, "You sent the email yesterday?"));
+  const E = "gen:ever:-:we:eat:4:0:0"; assert.ok(ok(E, "We have never eaten sushi") && ok(E, "We haven't eaten sushi before.")); assert.ok(!ok(E, "We never ate sushi yesterday") && !ok(E, "We have never ate sushi"));
+  const D = "gen:dur:+:i:wait:0:3:0"; assert.ok(ok(D, "I have been waiting for the bus for 20 minutes") || ok(D, "I have been waiting for the bus for twenty minutes")); assert.ok(!ok(D, "I am waiting for the bus for twenty minutes") && !ok(D, "I wait for the bus since twenty minutes"));
+  const L = "gen:dur:+:we:live:0:4:0"; assert.ok(ok(L, "We've lived in Tel Aviv for three years.") && ok(L, "We have been living in Tel Aviv for three years"));
+  const I = "gen:if1:+:dana:p0:0:0:0"; assert.ok(ok(I, "She'll arrive late if Dana misses the bus.") || ok(I, "If Dana misses the bus she will arrive late")); assert.ok(!ok(I, "If Dana will miss the bus, she will arrive late."));
+  const W = "gen:want:?:you:check:0:0:0"; assert.ok(!ok(W, "Do you want that I will check the numbers?") && !ok(W, "Do you want I check the numbers?"));
+  const G = "gen:going:+:we:sell:0:0:0"; assert.ok(ok(G, "We are going to sell the car tomorrow") && ok(G, "We're selling the car tomorrow.")); assert.ok(!ok(G, "We going to sell the car tomorrow"));
+  const M = "gen:might:+:she:call:1:1:0"; assert.ok(ok(M, "She may call the client tomorrow") && ok(M, "Maybe she will call the client tomorrow")); assert.ok(!ok(M, "She might to call the client tomorrow"));
+});
+test("a round of the generator: ten new sentences of the chosen structures, counted for their tools, and a miss comes back by its key", () => {
+  const P = t.blank(); t.setP(P); assert.strictEqual(JSON.stringify(P.gen), '{"sel":null,"k":{},"n":0}');
+  assert.ok(t.genSel().length >= 3, "a new learner gets the first structures");
+  P.gen.sel = ["ps", "past", "ever"]; const keys = t.genKeys(null, 10); assert.strictEqual(keys.length, 10); assert.strictEqual(new Set(keys).size, 10);
+  keys.forEach(k => { assert.ok(["ps", "past", "ever"].includes(k.split(":")[1]), k); assert.ok(t.genMk(k), k); });
+  const items = t.build("gen"); assert.strictEqual(items.length, 10); items.forEach(it => { assert.strictEqual(it.type, "speak"); assert.ok(it.gen && t.TM[it.t] && it.src.e && it.src.h && it.src.n); });
+  /* one structure alone still gives a full round, without a sentence twice */
+  P.gen.sel = ["if3"]; assert.strictEqual(new Set(t.genKeys(null, 10)).size, 10);
+  const it = t.mk("gen:ps:+:she:drink:0:1:0"), say0 = P.tools.ps.say; t.rec(it, true); assert.strictEqual(P.tools.ps.say, say0 + 1); assert.strictEqual(P.gen.k.ps.join(), "1,1");
+  const miss = t.mk("gen:past:-:dana:send:1:0:0"); t.rec(miss, false); assert.strictEqual(P.gen.k.past.join(), "0,1"); assert.ok(P.deck[miss.key], "a miss is in the review"); assert.strictEqual(t.mk(Object.keys(P.deck)[0]).src.e, "Dana didn't send the report yesterday.");
+  /* a structure that goes badly comes more often than one that goes well */
+  P.gen.sel = ["ps", "past"]; P.gen.k = { ps: [10, 10], past: [0, 10] }; let np = 0; for (let i = 0; i < 40; i++) t.genKeys(null, 10).forEach(k => { if (k.split(":")[1] === "past") np++; }); assert.ok(np > 220, "past came " + np + " of 400");
+  /* progress from before the generator loads with an empty generator, and the screen opens */
+  const old = t.fix(JSON.parse(JSON.stringify(Object.assign({}, t.blank(), { gen: undefined })))); assert.strictEqual(JSON.stringify(old.gen), '{"sel":null,"k":{},"n":0}');
+  t.setP(t.blank()); const h = t.vGen(); assert.ok(/מחולל המשפטים/.test(h) && /data-act="gengo"/.test(h) && (h.match(/data-act="gentog"/g) || []).length === t.GENIDS.length);
+  assert.ok(Object.keys(t.PSHELF).map(k => t.PSHELF[k][1]().join("")).join("").includes('href="#gen"'), "the practice screen has no tile for the generator");
 });
 
 console.log(`${passed} passed, ${failed} failed`);
