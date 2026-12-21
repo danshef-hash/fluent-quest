@@ -16,17 +16,11 @@ const muted=()=>cur==='session'&&!!S&&!!S.mute;
 function tapSay(s){if(!HAS_TTS||!s||muted())return;ttsPlay([{e:String(s).replace(/…/g,''),r:slowR()}],{quiet:true})}
 function autoSay(s){if(SET.auto!==false)tapSay(s)}
 
-/* ---------- words: the list of every unit, and the Hebrew of a word that is tapped ---------- */
-const VOC={},VOCU={};
-(function(){for(const u in window.VOCAB||{}){VOCU[u]=[];window.VOCAB[u].split('|').forEach(x=>{const [w,h]=x.split('=');VOCU[u].push(w);if(!VOC[w])VOC[w]={w,h,u}})}})();
-const vocOf=u=>VOCU[u]||[];
 /* ---------- two words that say the same in Hebrew ----------
-   sure and certain are both "בטוח". Such words are never offered one against the other, and joining them is not a mistake.
+   sure and certain are both "בטוח". Such words are never offered one against the other.
    A remark in brackets tells two words apart only when both of them have one: "ב… (יום)", "ב… (שעה)". */
-const VSYN='now|currently manage|lead publish|announce agreement|contract increase|growth look into|inquire avoid|prevent scared|nervous argument|viewpoint talk|speak'.replace('look into|inquire','look_into|inquire').split(' ').map(x=>x.replace(/_/g,' ').split('|'));
 const heTk=h=>String(h).replace(/\([^)]*\)/g,m=>m.replace(/[,;\/]/g,'·')).split(/[,;\/]/).map(x=>x.trim()).filter(Boolean),heBase=x=>x.replace(/\([^)]*\)/g,'').replace(/…| את זה|[.!״"]/g,'').trim();
 function heSame(a,b){const B=heTk(b);return heTk(a).some(x=>B.some(y=>x===y||heBase(x)!==''&&heBase(x)===heBase(y)&&(!/\(/.test(x)||!/\(/.test(y))))}
-const vSame=(x,y)=>heSame(x.h,y.h)||VSYN.some(p=>p.includes(x.w||x.e)&&p.includes(y.w||y.e));
 /* the same form for another word: books, bought, waiting */
 const PASTX={let:'let',cut:'cut',put:'put',get:'got',lead:'led',understand:'understood',admit:'admitted',refer:'referred',regret:'regretted',cancel:'cancelled',wake:'woke woken'};
 const pastOf=(a,pp)=>{const L=PASTX[a]?PASTX[a].split(' '):IRR[a];return L?L[pp?L.length-1:0]:/e$/.test(a)?a+'d':/[^aeiou]y$/.test(a)?a.slice(0,-1)+'ied':DOUBLE.has(a)?a+a.slice(-1)+'ed':a+'ed'};
@@ -34,13 +28,12 @@ function toForm(w,k){const p=w.split(' '),a=p[0];p[0]=k==='ing'?ing(a):k==='s'||
 const IRR={};V3.verbs.forEach(v=>{IRR[v.b]=[...v.p.split(' / '),...String(v.pp).split(' / ')]});
 Object.entries({get:'got gotten',bring:'brought',meet:'met',run:'ran',grow:'grew grown',hide:'hid hidden',steal:'stole stolen',lend:'lent',quit:'quit',win:'won',mean:'meant',deal:'dealt',rise:'rose risen'}).forEach(([b,f])=>{if(!IRR[b])IRR[b]=f.split(' ')});
 /* ---------- every English word on the screen can be tapped, and says what it means ----------
-   DX: a word and its Hebrew, from content_dict.js, the list of common words, the words of the units and the verbs. dxFind also knows the
+   DX: a word and its Hebrew, from content_dict.js and the verbs. dxFind also knows the
    forms: went, works, calling, bigger, Dana's. A test fails when a word of the content has no Hebrew. */
 let DXM=null,DXN=null,DXP=null;
 const dxList=(s,f)=>String(s||'').trim().split(/[|\n]/).forEach(x=>{const i=x.indexOf('=');if(i>0)f(x.slice(0,i).trim(),x.slice(i+1).trim())});
 function DX(){if(DXM)return DXM;DXM=Object.create(null);DXN=Object.create(null);DXP=Object.create(null);const put=(f,b,h)=>{f=f.toLowerCase();if(!DXM[f])DXM[f]=[b,h]};
  dxList(window.DICT,(w,h)=>put(w,w,h));dxList(window.DICT_NAMES,(w,h)=>{DXN[w]=h});dxList(window.DICT_BAD,(w,r)=>put(w,w,'צורה שגויה. אומרים '+r));dxList(window.DICT_PHR,(w,h)=>{DXP[w]=h});
- window.WORDS.forEach(w=>put(w.e,w.e,w.h));Object.keys(VOC).forEach(w=>{if(w.includes(' ')){if(!DXP[w.toLowerCase()])DXP[w.toLowerCase()]=VOC[w].h}else put(w,w,VOC[w].h)});
  V3.verbs.forEach(v=>put(v.b,v.b,v.h));Object.keys(IRR).forEach(b=>{const x=DXM[b];if(x)IRR[b].forEach(f=>put(f,b,x[1]))});return DXM}
 const wKey=t=>{if(/^V[23]$/.test(t))return t.toLowerCase();const k=String(t).toLowerCase().replace(/’/g,"'").replace(/^[^a-zà-ÿ']+|[^a-zà-ÿ']+$/g,'');return /^'(s|m|re|ve|ll|d|t)$/.test(k)?k:k.replace(/^'+|'+$/g,(m,i)=>i&&/s'$/.test(k)?m:'')};
 /* the words that get er and est: "bigger" is found through "big" */

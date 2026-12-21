@@ -1,7 +1,7 @@
 /* ---------- the path: the home screen ----------
    One line of stations for the unit that is open, from its first lesson to its last conversation, and one big button
    that always leads to the next thing. What is ahead is locked: a station opens when you get to it (see "what is open").
-   A unit: for every tool four lessons and a test; between them a short dialogue to listen to, the pairs race and the
+   A unit: for every tool four lessons and a test; between them a short dialogue to listen to and the
    fast train; then the part where everything is used: the journey of a sentence, a minute of
    free speaking, the conversation of the unit (the scene), and the unit test. The boss mission closes a world. */
 const WICO=['bulb','blocks','scales','mic','star'];
@@ -9,7 +9,6 @@ const listenOf=u=>{const L=window.LISTEN.map((x,i)=>[x.lv,i]).filter(x=>x[0]===u
 function nodesOf(u){const N=[],all=!!P.nd['g:'+u.id],li=listenOf(u),M=MIS[u.mission];
  u.tools.forEach((t,j)=>{/* someone who already practised this tool a lot goes to its test */const skip=!passed(t.id)&&!lesOf(t.id).d&&stars(t.id)>=3;
   LES.forEach(([a,b],n)=>{N.push({k:n===4?'check':'lesson',tool:t.id,n,t:a,d:b+'.',ic:WICO[n],m:n===4?4:3,sign:n===0?t:null,opt:skip&&n<4,done:n===4?passed(t.id):lesDone(t.id,n)||passed(t.id),attr:`data-act="lesson" data-tool="${t.id}" data-n="${n}"`});
-   if(j===1&&n===2)N.push({k:'race',t:'מרוץ הזוגות',d:'משחק של דקה: מילה והתרגום שלה, כמה שיותר מהר.',ic:'pairs',m:1,opt:true,done:!!P.nd['r:'+u.id],attr:`data-act="race" data-u="${u.id}"`});
    if(li!=null&&n===1&&j===Math.min(1,u.tools.length-1))N.push({k:'listen',t:'להקשיב',d:'שיחה קצרה: '+window.LISTEN[li].t+'. שאלה אחת.',ic:'ear',m:2,done:!!P.lst[li],attr:`data-act="go" data-h="listen-${li}"`})});
   /* after the test of the first tool: the fast train, with what was learned so far */
   if(j===0)N.push({k:'flow',t:'רכבת מהירה',d:'6 משפטים שכבר למדת, בקול, פעמיים. כמה מהר הם יוצאים?',ic:'bolt',m:2,opt:skip,done:!!P.nd['f:'+t.id],attr:`data-act="flow" data-tool="${t.id}"`});
@@ -59,7 +58,7 @@ const unitLock=u=>lockSheet('״'+esc(u.title)+'״ עוד נעולה',unitWhy(u))
 /* The station that a button opens. Lessons and the stations of the path open by the station; an episode, a conversation and
    a boss mission open by their unit, because they are also in their own lists; the practice of a tool opens when you got to
    the tool. Returns true when it showed why it is locked. */
-const LOCKA=new Set(['lesson','gate','trip','sixty','race','bridge','flow']);
+const LOCKA=new Set(['lesson','gate','trip','sixty','bridge','flow']);
 function lockGuard(a,ds){
  if(a==='start'){if(ds.tool&&/^(tool|shadow|indep)$/.test(ds.mode||'')&&!toolOpen(ds.tool)){lockSheet('התרגול של הכלי הזה עוד נעול',`הוא נפתח כשתגיע לכלי במסלול. בינתיים אפשר לקרוא את ההסבר.`);return true}return false}
  if(!LOCKA.has(a))return false;
@@ -81,7 +80,7 @@ function nextUp(){const r=resumable();if(r)return {k:'resume',t:'להמשיך מ
  const w=warmWait();if(w&&!planOf().warm)return {k:'warm',t:'חימום קצר',s:(w.m?'לבדוק מה נשאר בזיכרון':w.k?'הטעויות שלך חוזרות':'מילים חוזרות')+' · 2 דקות',attr:'data-act="warm"'};
  /* a tool that went badly lately is strengthened before going on, once a day */
  const bt=boostTool();if(bt&&!planOf().boost)return {k:'boost',t:'לחזק: '+TM[bt].name,s:'כאן היו לך טעויות · 3 דקות',attr:`data-act="boost" data-tool="${bt}"`};
- const u=curUnit(),N=nodesOf(u),i=curIdx(N);if(i>=0){const x=N[i];return Object.assign({},x,{s:(x.k==='chest'?'עברת את המבחן':x.tool?x.t:x.k==='race'||x.k==='bridge'?'זמן למשחק':'התחנה הבאה')+(x.m?' · '+(x.m===1?'דקה':x.m+' דקות'):''),t:x.k==='chest'?'לפתוח את המתנה':x.tool?TM[x.tool].name:x.t})}
+ const u=curUnit(),N=nodesOf(u),i=curIdx(N);if(i>=0){const x=N[i];return Object.assign({},x,{s:(x.k==='chest'?'עברת את המבחן':x.tool?x.t:x.k==='bridge'?'זמן למשחק':'התחנה הבאה')+(x.m?' · '+(x.m===1?'דקה':x.m+' דקות'):''),t:x.k==='chest'?'לפתוח את המתנה':x.tool?TM[x.tool].name:x.t})}
  const nx=nextUnit(u);if(nx)return {k:'unit',t:nx.title,s:'היחידה הבאה',attr:`data-act="go" data-h="unit-${nx.id}"`};
  return {k:'flow',t:'רכבת מהירה',s:'להמשיך לחזק',attr:'data-act="flow"'}}
 /* the daily goal: a number of stations, chosen in the settings */

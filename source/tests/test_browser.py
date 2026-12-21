@@ -145,7 +145,6 @@ RIGHT = """() => { const q = [...document.querySelectorAll('#opts button')].map(
     if (document.querySelector('.tripq')) for (const [he, en] of LEGS) { const m = en.split('*')[1]; if (h.includes(he) && q.includes(m)) return m; }
     for (const s of window.PICKS) if (h.includes(s.h)) return q.find(v => v === s.o[0] || v === window.PICKL[s.o[0]].n) || null;
     for (const t of T) { for (const c of t.chunks) if (h.includes(c.h.trim()) && q.includes(c.e)) return c.e; for (const p of t.pairs) for (const s of [p.a, p.b]) if (h.includes(s[1].trim()) && q.includes(s[0]) && q.includes(s === p.a ? p.b[0] : p.a[0])) return s[0]; }
-    const V = Object.values(window.VOCAB).join('|').split('|').map(x => x.split('=')); for (const [w, he] of V) { if (h.includes(w) && q.includes(he)) return he; if (h.includes(he) && q.includes(w)) return w; }
     const sen = (document.querySelector('.sess .q.ltr') || {}).textContent || ''; for (const v of q) { const s = sen.replace(/\\u00a0+/, v); if (T.some(t => t.examples.some(e => e.e === s))) return v; }
     return null; }""".replace("LEGS", LEGS)
 HEB2EN = "() => { const b = document.querySelector('.bigplay'); if (b) return b.dataset.say; const h = document.querySelector('#view .sess .q').innerText.trim(); for (const u of window.UNITS) for (const t of u.tools) for (const e of t.examples) if (e.h.trim() === h) return e.e; for (const [he, en] of LEGS) if (he === h) return en.replace(/\\*/g, ''); return ''; }".replace("LEGS", LEGS)
@@ -949,7 +948,7 @@ def main():
         check(not err3, "lessons: script errors " + " | ".join(err3[:3]))
         b.close()
 
-        # the fun part: a gift, the shop, the two games, the stamp of a unit, and effects that can be turned off
+        # the fun part: a gift, the shop, the bridge, the stamp of a unit, and effects that can be turned off
         b = p.chromium.launch(**kw)
         ctx5 = b.new_context(viewport={"width": 360, "height": 640})
         pg = ctx5.new_page()
@@ -1011,32 +1010,7 @@ def main():
             pg.click(f"[data-act=shtab][data-k={shelf}]")
             tick(50)
             check(pg.locator(".good .trol svg").count() >= 6 and pg.evaluate("document.documentElement.scrollWidth") <= 361, "the shelf is empty or wider than the screen: " + shelf)
-        # the pairs race: a right pair counts, a wrong one does not, and the minute ends by itself
-        pg.evaluate("location.hash = '#practice'")
-        tick(200)
-        until(lambda: pg.locator(".gcard[data-act=race]").count(), "the practice screen")
-        pg.click(".gcard[data-act=race]")
-        tick(600)
-        until(lambda: pg.locator("[data-act=arcgo]").count(), "the opening of the game")
-        pg.click("[data-act=arcgo]")
-        tick(400)
-        check(pg.locator(".rboard button").count() == 10, "the board of the race is not full")
-        PAIR = """bad => { const V = Object.fromEntries(Object.values(window.VOCAB).join('|').split('|').map(x => x.split('='))), q = k => [...document.querySelectorAll(`.rboard [data-k="${k}"]:not(.ok):not(.ent)`)];
-            for (const a of q(0)) { const h = V[a.textContent], y = h && q(1).find(x => bad ? x.textContent !== h : x.textContent === h); if (y) { a.click(); y.click(); return true } } return false }"""
-        n = 0
-        for _ in range(14):
-            n += 1 if pg.evaluate(PAIR, False) else 0
-            tick(600)
-        check(n >= 8 and int(pg.inner_text("#rsc")) == n, f"right pairs are not counted: {n}, {pg.inner_text('#rsc')}")
-        pg.evaluate(PAIR, True)
-        tick(300)
-        check(int(pg.inner_text("#rsc")) == n, "a wrong pair was counted")
-        tick(62000)
-        P = get()
-        check(pg.locator(".arce").count() == 1 and P["stat"]["raceBest"] == n and P["nd"].get("r:u1b") == 2 and P["daily"]["sess"].get("race") == 1, "the race did not end well: " + str(P["stat"]))
         # the bridge: a whole sentence lets the train pass, and without an answer it stops three times
-        pg.click(".finb .ghost")
-        tick(300)
         while pg.locator(".bigm").count():
             pg.click("[data-act=stnext]")
             tick(300)

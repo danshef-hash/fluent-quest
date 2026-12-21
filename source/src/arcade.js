@@ -1,8 +1,7 @@
-/* ---------- two arcade games that teach ----------
-   race    the pairs race: one minute, English on one side and Hebrew on the other. A pair that was found makes room for a new one.
+/* ---------- an arcade game that teaches ----------
    bridge  the bridge: a train is coming, and every right word puts down one more board. The sentence has to be ready before
            the train gets to the gap. Three misses end the ride.
-   Both use only what was already met: the words of the unit and the sentences of the tools that were learned. */
+   It uses only what was already met: the sentences of the tools that were learned. */
 let ARC=null;
 function arcStop(){if(ARC){ARC.over=true;if(ARC.raf)cancelAnimationFrame(ARC.raf);clearInterval(ARC.beat);ARC=null}}
 const starRow=n=>`<div class="arst" role="img" aria-label="${n} מתוך 3 כוכבים">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}" style="--d:${i*.18}s">${achIcon('star')}</i>`).join('')}</div>`;
@@ -10,33 +9,6 @@ const arcHead=r=>`<div class="shead"><button class="x" data-act="arcq" aria-labe
 /* clock of a game: dt is capped, so time stands still while the phone is locked */
 function arcLoop(f){const A=ARC;let t=performance.now();const g=n=>{if(ARC!==A||A.over)return;const dt=Math.min(.1,(n-t)/1000);t=n;f(dt);if(ARC===A&&!A.over&&A.st==='run')A.raf=requestAnimationFrame(g)};A.raf=requestAnimationFrame(g)}
 const arcIntro=(k,h,p,best)=>`<section class="play1 arc">${arcHead('')}<div class="arin">${trolley('happy',{cls:'big peek'})}<h1>${h}</h1><p>${p}</p>${best?`<p><b>השיא שלך: ${best}</b></p>`:''}</div>${acts(`<button class="btn wide" data-act="arcgo" data-k="${k}">יאללה</button>`)}</section>`;
-
-/* ---------- the pairs race ---------- */
-const RACET=60,RSTAR=[10,18,26];
-function racePool(u){const lim=reach(),W=[],seen=new Set();const add=(e,h,v)=>{const a=e.toLowerCase();if(seen.has(a)||seen.has(h))return;seen.add(a);seen.add(h);W.push({e,h,v})};
- shuffle(vocOf(u).slice()).forEach(w=>add(w,VOC[w].h,w));shuffle(Object.keys(P.voc).filter(w=>VOC[w])).slice(0,30).forEach(w=>add(w,VOC[w].h,w));
- /* phrases join as the worlds go up */
- const L=nearTools();if(UM[u].world>=1)shuffle(L.slice()).slice(0,8).forEach(id=>matchPool(id).filter(x=>x[0].length<=22&&x[1].length<=20).slice(0,3).forEach(x=>add(x[0],x[1])));
- if(W.length<24)UNITS.filter(x=>uIdx(x.id)<=lim).forEach(x=>vocOf(x.id).forEach(w=>add(w,VOC[w].h,w)));return W}
-function vRace(){const u=ARC&&ARC.k==='race'?ARC.u:curUnit().id;if(!ARC||ARC.k!=='race')ARC={k:'race',u,st:'in'};
- if(ARC.st==='in')return arcIntro('race','מרוץ הזוגות','דקה אחת. לחץ על מילה ועל התרגום שלה. כל זוג שמצאת מפנה מקום לזוג חדש.',P.stat.raceBest?P.stat.raceBest+' זוגות':'');
- if(ARC.st==='end')return arcEnd();
- return `<section class="play1 arc">${arcHead(`<div class="rtm"><i id="rtm"></i></div><b class="rsc" id="rsc">0</b>`)}<div class="rboard">${[1,0].map(k=>`<div class="mcol">${ARC[k?'R':'L'].map((p,i)=>`<button class="${k?'':'ltr'}" data-act="rct" data-k="${k}" data-i="${i}">${esc(k?p.h:p.e)}</button>`).join('')}</div>`).join('')}</div><p class="rcomb" id="rcomb" aria-live="polite"></p></section>`}
-function raceGo(){const A=ARC,pool=racePool(A.u);A.st='run';A.hold=true;A.pool=pool.slice(5);A.used=pool.slice(0,5);A.L=shuffle(pool.slice(0,5));A.R=shuffle(pool.slice(0,5));A.n=0;A.cb=0;A.mx=0;A.t=RACET;A.sel=null;A.bad={};A.all=pool;render();sfx('whistle');
- A.beat=setInterval(()=>{if(ARC===A&&!document.hidden)sfx('chug',A.bt=(A.bt||0)+1&1)},300);
- arcLoop(dt=>{A.t-=dt;const b=$('#rtm');if(b){b.style.width=Math.max(0,100*A.t/RACET)+'%';b.classList.toggle('hot',A.t<10)}if(A.t<=0)raceEnd()})}
-function raceTap(b){const A=ARC;if(!A||A.st!=='run'||b.classList.contains('ok')||b.classList.contains('ent'))return;const k=b.dataset.k,i=+b.dataset.i,x=(k==='1'?A.R:A.L)[i],s=A.sel;
- if(!s||s.k===k){if(s)s.b.classList.remove('on');if(s&&s.b===b){A.sel=null;return}b.classList.add('on');A.sel={k,i,b,x};sfx('tap');return}
- A.sel=null;s.b.classList.remove('on');
- if(s.x===x||s.x.v&&x.v&&vSame(VOC[s.x.v],VOC[x.v])){A.n++;A.cb++;A.mx=Math.max(A.mx,A.cb);[s.b,b].forEach(y=>y.classList.add('ok'));sparkEl(b,8,190);sparkEl(s.b,8,190);sfx('ok',A.cb-1);buzz(12);const c=$('#rsc');if(c){c.textContent=A.n;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}const q=$('#rcomb');if(q)q.textContent=A.cb>=3?A.cb+' ברצף':'';if(A.cb===10){A.t=Math.min(RACET,A.t+5);if(q)q.textContent='עשר ברצף! עוד 5 שניות'}
-  const z=raceNew(A);const L=s.k==='0'?s:{i,b},R=s.k==='1'?s:{i,b};setTimeout(()=>{if(ARC!==A||A.st!=='run')return;raceSwap(A,L,R,z)},260)}
- else{A.cb=0;A.t-=2;A.bad[s.x.e]=s.x;A.bad[x.e]=x;const q=$('#rcomb');if(q)q.textContent='פחות 2 שניות';[s.b,b].forEach(y=>{y.classList.remove('no');void y.offsetWidth;y.classList.add('no');setTimeout(()=>y.classList.remove('no'),420)});sfx('no');buzz(50)}}
-function raceNew(A){if(!A.pool.length){const on=new Set(A.L);A.pool=shuffle(A.all.filter(x=>!on.has(x)))}return A.pool.shift()}
-/* a new pair comes in, and not on the same line, so it has to be read */
-function raceSwap(A,L,R,z){A.L[L.i]=z;A.R[R.i]=z;const set=(b,x,k)=>{b.className=(k?'':'ltr')+' ent';b.textContent=k?x.h:x.e;setTimeout(()=>b.classList.remove('ent'),200)};set(L.b,z,0);set(R.b,z,1);
- if(L.i===R.i){const j=(R.i+1+Math.floor(Math.random()*4))%5,o=document.querySelector(`.rboard [data-k="1"][data-i="${j}"]`);if(o&&!o.classList.contains('ok')&&!(A.sel&&A.sel.b===o)){const q=A.R[j];A.R[j]=z;A.R[R.i]=q;set(R.b,q,1);set(o,z,1)}}}
-function raceEnd(){const A=ARC;clearInterval(A.beat);cancelAnimationFrame(A.raf);A.st='end';const n=dayNum(today());Object.values(A.bad).forEach(x=>{if(x.v&&P.voc[x.v])P.voc[x.v].d=Math.min(P.voc[x.v].d,n+1)});
- A.stars=RSTAR.filter(x=>A.n>=x).length;A.rec=A.n>(P.stat.raceBest||0)&&A.n>0;P.stat.raceBest=Math.max(P.stat.raceBest||0,A.n);arcDone('race','r:'+A.u,A.stars,A.n>=4);render();arcParty()}
 
 /* ---------- the bridge ---------- */
 const BMAX=12;
@@ -66,8 +38,8 @@ function bridgeEnd(){const A=ARC;clearInterval(A.beat);cancelAnimationFrame(A.ra
 /* ---------- the end of a game ---------- */
 function arcDone(k,nd,stars,ok){const A=ARC;A.ok=ok;A.tix=addTix(ok?3+stars*3:1);if(ok){if(!P.nd[nd])addXP(XP.lesson);P.nd[nd]=(P.nd[nd]||0)+1}markDay();gameAct(k);A.hold=false;POST=posts(CEL.splice(0))}
 function arcParty(){const A=ARC;sfx(A.stars?'end':'pop');if(A.stars>=2)party(A.stars===3?130:70);countUp()}
-function arcEnd(){const A=ARC,nx=nextUp(),r=A.k==='race',bad=r?Object.values(A.bad).slice(0,4).map(x=>[x.e,x.h]):A.w.slice(0,3).map(x=>[x.src.e,x.src.h]);
- return `<section class="band fin arce">${trolley(A.stars===3?'star':A.stars?'joy':'happy',{cls:'dance big'})}${starRow(A.stars)}<h1><span data-cu="${A.n}">${A.n}</span> ${r?'זוגות':'משפטים'}</h1><p class="mut">${A.rec?'שיא חדש!':'השיא שלך: '+(r?P.stat.raceBest:P.stat.bridgeBest)}</p><p class="tixw">${tixIcon()}<b data-cu="${A.tix}" data-p="+">+${A.tix}</b></p>
+function arcEnd(){const A=ARC,nx=nextUp(),bad=A.w.slice(0,3).map(x=>[x.src.e,x.src.h]);
+ return `<section class="band fin arce">${trolley(A.stars===3?'star':A.stars?'joy':'happy',{cls:'dance big'})}${starRow(A.stars)}<h1><span data-cu="${A.n}">${A.n}</span> משפטים</h1><p class="mut">${A.rec?'שיא חדש!':'השיא שלך: '+P.stat.bridgeBest}</p><p class="tixw">${tixIcon()}<b data-cu="${A.tix}" data-p="+">+${A.tix}</b></p>
  ${bad.length?`<div class="card" style="text-align:start"><h3>שווה עוד מבט</h3>${bad.map(([e,h])=>`<div class="row" style="flex-wrap:nowrap;padding:5px 0">${playBtn(e)}<div style="flex:1"><div class="ltr" style="font-weight:700">${esc(e)}</div><div class="mut small">${esc(h)}</div></div></div>`).join('')}</div>`:''}
  <div class="finb">${A.ok?`<button class="btn cta" ${nx.attr}><span><small>${esc(nx.s)}</small><b>${fmt(nx.t)}</b></span>${uIcon('go')}</button><button class="btn2 wide" data-act="arcre">עוד משחק</button>`:`<button class="btn wide" data-act="arcre">לנסות שוב</button>`}<button class="ghost wide" data-act="go" data-h="home">למסלול</button></div></section>`}
 function arcQuit(){const p=ARC&&ARC.from;arcStop();location.hash=p==='practice'?'#practice':'#home'}

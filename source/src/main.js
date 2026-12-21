@@ -1,7 +1,7 @@
 /* ---------- router & events ---------- */
 let cur='home';
 const NAV=[['home','המסלול',IC.map],['practice','תרגול',IC.target],['progress','אני',IC.chart]];
-function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'home',unit:'home',learn:'home',forms:'home',glossary:'practice',scene:'home',tool:'home',practice:'practice',session:'practice',mission:'practice',lab:'practice',compass:'practice',sounds:'practice',sound:'practice',listen:'practice',sixty:'practice',race:'practice',bridge:'practice',shop:'progress',end:'home',ladder:'practice',mine:'practice',chat:'practice',xray:'practice',check:'practice',fluency:'progress',progress:'progress'}[base]||'home';
+function nav(){const base=cur.split('-')[0];const sec={home:'home',map:'home',unit:'home',learn:'home',forms:'home',glossary:'practice',scene:'home',tool:'home',practice:'practice',session:'practice',mission:'practice',lab:'practice',compass:'practice',sounds:'practice',sound:'practice',listen:'practice',sixty:'practice',bridge:'practice',shop:'progress',end:'home',ladder:'practice',mine:'practice',chat:'practice',xray:'practice',check:'practice',fluency:'progress',progress:'progress'}[base]||'home';
  $('#nav').innerHTML=NAV.map(([h,l,i])=>`<a href="#${h}" class="${sec===h?'cur':''}" ${sec===h?'aria-current="page"':''}>${i}<span>${l}</span></a>`).join('')}
 /* Routes: unit-<id>, tool-<id>, scene-<unit id>, mission-<mission id>. unit, learn, scene and mission alone mean the current unit. */
 function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')+1)],has=h.includes('-');
@@ -9,7 +9,7 @@ function render(){const h=cur,[base,arg]=[h.split('-')[0],h.slice(h.indexOf('-')
  /* the old lab is part of the practice screen now; #end without an activity has nothing to show */
  if(h==='lab'){location.replace('#practice');return}if(h==='end'&&!FIN){location.replace('#home');return}
  let html;
- if(base==='learn'||base==='unit')html=vHome();else if(h==='map')html=vMap();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='chat')html=vChat();else if(h==='xray')html=vXray();else if(h==='fluency')html=vFluency();else if(h==='check')html=vCheck();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='end')html=vEnd();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='sixty')html=vSixty();else if(h==='shop')html=vShop();else if(h==='race')html=vRace();else if(h==='bridge')html=vBridge();else if(h==='ladder')html=vLadder();else html=vHome();
+ if(base==='learn'||base==='unit')html=vHome();else if(h==='map')html=vMap();else if(base==='tool'&&TM[arg])html=vTool(arg);else if(h==='forms')html=vForms();else if(h==='practice')html=vPractice();else if(h==='mine')html=vMine();else if(h==='chat')html=vChat();else if(h==='xray')html=vXray();else if(h==='fluency')html=vFluency();else if(h==='check')html=vCheck();else if(h==='progress')html=vProgress();else if(h==='glossary')html=vGloss();else if(base==='scene')html=vScene(has?arg:curUnit().id);else if(base==='mission')html=vMission(has?arg:curUnit().mission);else if(h==='end')html=vEnd();else if(h==='compass')html=vCompass();else if(h==='sounds')html=vSounds();else if(base==='sound')html=vSound(arg);else if(h==='listen')html=vListen();else if(base==='listen')html=vListenItem(+arg);else if(h==='sixty')html=vSixty();else if(h==='shop')html=vShop();else if(h==='bridge')html=vBridge();else if(h==='ladder')html=vLadder();else html=vHome();
  view.style.paddingBottom='';view.innerHTML=html;nav();topBar();aiChip();tabSpy();if(html&&view.querySelector('.line'))homeRide()}
 /* the train rolls in once, when a screen opens, and not when the same screen is drawn again */
 let ENTER=0,ROUTED=false;
@@ -94,11 +94,10 @@ function act0(a,el){const it=S&&S.items[S.i];
  case 'ptab':PTAB=el.dataset.k;sfx('tap');render();break;
  case 'buy':shopTap(el.dataset.k);break;
  case 'pay':shopPay(el.dataset.k);break;
- case 'race':case 'bridge':arcOpen(a,el.dataset.u||'');break;
- case 'arcgo':if(el.dataset.k==='race')raceGo();else bridgeGo();break;
- case 'arcre':if(ARC){const k=ARC.k,u=ARC.u,f=ARC.from;arcStop();ARC={k,u,st:'in',from:f};if(k==='race')raceGo();else bridgeGo()}break;
+ case 'bridge':arcOpen(a,el.dataset.u||'');break;
+ case 'arcgo':bridgeGo();break;
+ case 'arcre':if(ARC){const k=ARC.k,u=ARC.u,f=ARC.from;arcStop();ARC={k,u,st:'in',from:f};bridgeGo()}break;
  case 'arcq':arcQuit();break;
- case 'rct':raceTap(el);break;
  case 'brt':bridgeTap(el);break;
  case 'tcheck':tcheck();break;
  case 'scheck':scheck();break;

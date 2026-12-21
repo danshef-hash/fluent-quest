@@ -37,14 +37,13 @@ const QUESTS={
  trans:{t:'סיים סבב במכונת ההמרה',n:1,v:se('trans'),go:()=>modeAttr('trans','מכונת ההמרה')},
  sixty:{t:'דבר 60 שניות על נושא',n:1,v:se('sixty'),go:()=>'data-act="sixty"'},
  flow:{t:'סיים נסיעה ברכבת המהירה',n:1,v:se('flow'),go:()=>'data-act="flow"'},
- race:{t:'שחק ב״מרוץ הזוגות״',n:1,v:se('race'),go:()=>'data-act="race"'},
  bridge:{t:'שחק ב״גשר״',n:1,v:se('bridge'),go:()=>'data-act="bridge"'},
  trip:{t:'סיים מסע של משפט',n:1,v:se('trip'),go:()=>'data-act="trip"'},
  chat:{t:'נהל שיחה אחת עם Sam',n:1,v:se('chat'),go:()=>'data-act="go" data-h="chat"'},
  listen:{t:'הקשב לשיחה וענה',n:1,v:se('listen'),go:()=>'data-act="go" data-h="listen-'+nextTalk()+'"'}
 };
 function pickQuests(day){const r=seeded('fq'+day);const pick=a=>a[Math.floor(r()*a.length)];
- const c=['lesson','lesson','lesson','talk','talk','pick','mixed','shadow','trap5','tiles4','trans','listen','listen','flow','flow','trip','race','race','bridge','bridge','chat','chat'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
+ const c=['lesson','lesson','lesson','talk','talk','pick','mixed','shadow','trap5','tiles4','trans','listen','listen','flow','flow','trip','bridge','bridge','chat','chat'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
  return [pick(['correct15','correct15','correct25']),pick(['spoken5','spoken10','speak3']),pick(c)]}
 function blankDaily(d){return {d,correct:0,spoken:0,mine:0,sess:{},types:{},q:pickQuests(d),done:{},all:0,clear:0}}
 function rollDay(){const t=today();if(!P.daily||P.daily.d!==t)P.daily=blankDaily(t);else if(P.daily.q.some(q=>!QUESTS[q]))P.daily.q=P.daily.q.filter(q=>QUESTS[q]);
@@ -101,7 +100,6 @@ const ACH=[
  {id:'q3',t:'יום מלא',d:'כל שלוש המשימות של יום אחד',ok:()=>(P.stat.allQuests||0)>=1,ic:'target'},
  {id:'kmh200',t:'רכבת מהירה',d:'200 קמ״ש ברכבת המהירה',ok:()=>(P.stat.flowBest||0)>=200,ic:'bolt'},
  {id:'fast5',t:'יוצא מעצמו',d:'5 כלים שיוצאים לך מהר, בקול',ok:()=>T.filter(t=>((P.tools[t.id]||{}).fast||0)>=8).length>=5,ic:'bolt'},
- {id:'race20',t:'מהיר עם מילים',d:'20 זוגות במרוץ הזוגות',ok:()=>(P.stat.raceBest||0)>=20,ic:'bolt'},
  {id:'bridge12',t:'בונה גשרים',d:'כל 12 המשפטים בגשר',ok:()=>(P.stat.bridgeBest||0)>=12,ic:'trophy'},
  {id:'stamp5',t:'דרכון מלא',d:'חותמות של 5 יחידות',ok:()=>UNITS.filter(stamped).length>=5,ic:'map'},
  {id:'sixty',t:'דקה שלמה',d:'דיברת 60 שניות על נושא',ok:()=>(P.flu||[]).length>=1,ic:'mic'},

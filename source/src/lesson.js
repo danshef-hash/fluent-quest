@@ -10,7 +10,7 @@
    Memory: a tool that passed comes back after 1, 3, 7, 16 and 35 days, three questions each time. Only a tool that was
    still there after 16 days counts as mastered. A failed check brings it back tomorrow, one step lower.
    P.les = {tool: {d: lessons done (a bit for each), t}}, P.mem = {tool: {b: step, d: due day, n: checks passed, u}},
-   P.voc = how the pairs race last saw a word, P.me = {tool: the learner's own sentence}, P.nd = the other stations of the path,
+   P.me = {tool: the learner's own sentence}, P.nd = the other stations of the path,
    P.res = the session to continue, P.daily.plan = what was already done today. */
 const LES=[['להכיר','מה זה אומר, ואיך זה נשמע'],['לבנות','משפטים, חלק אחרי חלק'],['להבחין','מה נכון, ומה רק נשמע נכון'],['לדבר','בקול, עם פחות ופחות עזרה'],['מבחן התחנה','8 משפטים חדשים, בלי רמזים']];
 const MEMI=[1,3,7,16,35,60];

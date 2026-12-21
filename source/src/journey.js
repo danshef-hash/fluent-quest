@@ -1,4 +1,4 @@
-/* ---------- practice that is a journey and a race ----------
+/* ---------- practice that is a journey and the fast train ----------
    trip   the journey of a sentence (content_trips.js): one idea at five stations; choose, then say all five
    flow   the fast train: six sentences that were learned, twice. A quick answer speeds the train up, and the second
           time is compared with the first one. Saying the same thing again, faster, is how speech becomes automatic.
