@@ -25,7 +25,7 @@ function sandbox(stored, tts) {
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
     "SET,KEYD,bkDue,curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,UNITS,MIS,LEGACY,tripOf,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,weekNow,rtOf,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,bridgeItems,stampHTML,posts,getPOST:()=>POST,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
-    "genMk,genSpec,genEach,genCount,genKeys,genDraw,genTool,genVerbs,genNote,genSel,genPrune,GEN,GENKIND,GENIDS,GENF,vGen:()=>vGen(),conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,fxKeys,fxWarm,ckHTML,ckMarkS,ckEnd,TCK,ckKind,ckLog,ckTop,ckTone,ckRead,ckApply,ckDrillItems,ckOk,ckHint,unitOpen,unitOn,openOf,lessonOpen,toolOpen,routeLock,frontier,CKK,CKX,CKSAMPLES,TU,flLv,flWatch,flBump,flScore,flAll,coachSteps,coachTargets,coachItems,coachDay,FLN,XRSAMPLES,GPSNAME,xrSplit,xrKinds,xrBreak,xrSpot,xrDrill,xrRead,xrPieces,XRRULES,xrWords,chatJudge,chatEcho,chatPast,chatName,chatReact,chatAcc,chatQs,chatFirst,chatLead,CHWHY,getCH:()=>CH,chatBegin,v3opts,sayRight,rightWays,same,arr,words,wOrders,heSame,sameSound,pqSide,pqKey,TNO,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
+    "genMk,genSpec,genEach,genCount,genKeys,genDraw,genTool,genVerbs,genNote,genSel,genPrune,genLinks,genChain,genTask,genChainRound,genFirst,getGENCH:()=>GENCH,getS:()=>S,setS:x=>{S=x},genLatHTML:()=>genLatHTML(),GEN,GENKIND,GENIDS,GENF,vGen:()=>vGen(),conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,fxKeys,fxWarm,ckHTML,ckMarkS,ckEnd,TCK,ckKind,ckLog,ckTop,ckTone,ckRead,ckApply,ckDrillItems,ckOk,ckHint,unitOpen,unitOn,openOf,lessonOpen,toolOpen,routeLock,frontier,CKK,CKX,CKSAMPLES,TU,flLv,flWatch,flBump,flScore,flAll,coachSteps,coachTargets,coachItems,coachDay,FLN,XRSAMPLES,GPSNAME,xrSplit,xrKinds,xrBreak,xrSpot,xrDrill,xrRead,xrPieces,XRRULES,xrWords,chatJudge,chatEcho,chatPast,chatName,chatReact,chatAcc,chatQs,chatFirst,chatLead,CHWHY,getCH:()=>CH,chatBegin,v3opts,sayRight,rightWays,same,arr,words,wOrders,heSame,sameSound,pqSide,pqKey,TNO,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
 }
@@ -1413,6 +1413,62 @@ test("a round of the generator: ten new sentences of the chosen structures, coun
   const old = t.fix(JSON.parse(JSON.stringify(Object.assign({}, t.blank(), { gen: undefined })))); assert.strictEqual(JSON.stringify(old.gen), '{"sel":null,"k":{},"n":0}');
   t.setP(t.blank()); const h = t.vGen(); assert.ok(/מחולל המשפטים/.test(h) && /data-act="gengo"/.test(h) && (h.match(/data-act="gentog"/g) || []).length === t.GENIDS.length);
   assert.ok(Object.keys(t.PSHELF).map(k => t.PSHELF[k][1]().join("")).join("").includes('href="#gen"'), "the practice screen has no tile for the generator");
+});
+test("the generator's chain: every link is a sentence of the generator, one change away from the sentence before it", () => {
+  const P = t.blank(); t.setP(P); P.gen.sel = t.GENIDS.slice();
+  let links = 0, forms = 0, structs = 0;
+  for (let r = 0; r < 40; r++) { const keys = t.genChainRound(3, 3), C = t.getGENCH();
+    assert.ok(keys.length >= 6 && keys.length <= 12, "a round of " + keys.length); assert.strictEqual(new Set(keys).size, keys.length);
+    assert.ok(!C[keys[0]], "the first sentence is a new one, with its Hebrew");
+    let had = new Set();
+    keys.forEach((k, i) => { const it = t.genMk(k); assert.ok(it, k); const c = C[k], b = k.split(":"), kf = b.slice(1, 3).join(); if (!c) had = new Set();
+      assert.ok(!had.has(kf), "a structure and form twice in one chain: " + k); had.add(kf); if (!c) return; links++;
+      const a = keys[i - 1].split(":");
+      assert.strictEqual(c.prev, t.genMk(keys[i - 1]).src.e, k); assert.ok(/^הפעם/.test(c.task) && c.i >= 1 && c.i <= c.n && c.n <= 3, JSON.stringify(c));
+      assert.strictEqual(a.slice(3, 6).join(), b.slice(3, 6).join(), "who, the verb and what comes after it stay: " + k);
+      assert.ok((a[1] === b[1]) !== (a[2] === b[2]), "one change: " + keys[i - 1] + " → " + k); assert.ok(/^[-+?]$/.test(b[2]), k);
+      if (a[1] === b[1]) forms++; else structs++; }); }
+  assert.ok(links > 200 && forms > 40 && structs > 40, links + " links: " + forms + " forms, " + structs + " structures");
+  /* the links stay inside the structures that were chosen; structures without a chain open all of them */
+  P.gen.sel = ["be", "ps", "hv"]; for (let r = 0; r < 10; r++) t.genChainRound(3, 3).forEach(k => assert.ok(["be", "ps", "hv"].includes(k.split(":")[1]), k));
+  P.gen.sel = ["dur"]; assert.ok(t.genChainRound(3, 3).length >= 4, "no chain when only have been + ing is chosen");
+  assert.deepStrictEqual(Array.from(t.genLinks("gen:if1:+:dana:p0:0:0:0", new Set(["if1", "if2", "if3"]))), ["gen:if2:+:dana:p0:0:0:0", "gen:if3:+:dana:p0:0:0:0"]);
+  { const L = t.genLinks("gen:ps:+:she:drink:0:1:0", new Set(["ps"])); assert.ok(L.length === 2 && /^gen:ps:-:she:drink:0:\d:0$/.test(L[0]) && t.genMk(L[0]) && L[1] === "gen:ps:?:she:drink:0:1:0", L.join()); }
+  assert.strictEqual(t.genLinks("gen:ps:qa:she:eat:0:1:0", null).length, 0); assert.strictEqual(t.genLinks("gen:will:+:i:send:0:0:2", null).length, 0);
+  /* what to change: in the words of the meaning, with the new time word, and saying when the time word goes */
+  const sp = k => t.genSpec.apply(null, k.split(":").slice(1)), task = (a, b) => t.genTask(sp(a), sp(b));
+  assert.strictEqual(task("gen:ps:+:she:drink:0:1:0", "gen:ps:?:she:drink:0:1:0"), "הפעם כשאלה");
+  assert.strictEqual(task("gen:ps:+:she:drink:0:1:0", "gen:ps:-:she:drink:0:7:0"), "הפעם בשלילה, בלי מילת הזמן");
+  assert.strictEqual(task("gen:ps:+:she:drink:0:1:0", "gen:past:+:she:drink:0:0:0"), "הפעם זה קרה ונגמר: ״אתמול״");
+  assert.strictEqual(task("gen:past:-:i:send:0:0:0", "gen:yet:-:i:send:0:0:0"), "הפעם: עוד לא, בלי מילת הזמן");
+  assert.strictEqual(task("gen:past:-:i:send:0:0:0", "gen:going:-:i:send:0:0:0"), "הפעם זו תוכנית: ״מחר״ (עדיין בשלילה)");
+  assert.strictEqual(task("gen:if1:+:dana:p0:0:0:0", "gen:if2:+:dana:p0:0:0:0"), "הפעם כדמיון על עכשיו");
+  assert.strictEqual(task("gen:be:?:she:be:9:0:0", "gen:was:?:she:be:9:0:0"), "הפעם בעבר: ״אתמול״ (עדיין שאלה)");
+  /* the round: a link is a "say it in English" item of the generator, with the sentence before it and the task */
+  P.gen.sel = t.GENIDS.slice(); const items = t.build("genx"); assert.ok(items.length >= 6 && !items[0].ch && items.filter(x => x.ch).length >= 3);
+  items.forEach((it, i) => { assert.strictEqual(it.type, "speak"); assert.ok(it.gen && it.src.h && it.src.e); if (it.ch) assert.strictEqual(it.ch.prev, items[i - 1].src.e); });
+  assert.ok(/data-act="genxgo"/.test(t.vGen()), "the generator's screen has no chain round");
+  /* doesn't always is לא תמיד: תמיד לא would be never */
+  const na = []; t.genEach("ps", k => { const it = t.genMk(k); if (/n't always/.test(it.src.e)) na.push(it.src.h); }); assert.ok(na.length > 50 && na.every(h => / לא תמיד /.test(h) && !/תמיד לא/.test(h)), na[0]);
+});
+test("the generator measures how fast an answer starts, quietly: right answers at the first try, by structure", () => {
+  const P = t.blank(); t.setP(P); const S = { items: [], i: 0 }; t.setS(S);
+  const it = t.mk("gen:ps:+:she:drink:0:1:0"); S.items = [it]; it._t0 = Date.now() - 2500; it._lat = 0; t.genFirst();
+  assert.ok(it._lat >= 2500 && it._lat < 5000, "the time to the first letter: " + it._lat); const l = it._lat; it._t0 -= 9000; t.genFirst(); assert.strictEqual(it._lat, l, "only the first letter counts");
+  t.rec(it, true); assert.strictEqual(JSON.stringify(P.gen.t), JSON.stringify({ ps: [l, 1] })); assert.strictEqual(JSON.stringify(S.lat), JSON.stringify([["ps", l]]));
+  /* not a wrong answer, not a second try, not an answer that waited a minute, and not an answer with no typing at all */
+  const w = t.mk("gen:past:+:i:send:0:0:0"); w._lat = 3000; t.rec(w, false); w._re = true; t.rec(w, true);
+  const z = t.mk("gen:past:+:i:send:0:0:0"); z._lat = 90000; t.rec(z, true); const n = t.mk("gen:past:+:i:send:0:0:0"); t.rec(n, true);
+  assert.ok(!P.gen.t.past && S.lat.length === 1, JSON.stringify(P.gen.t));
+  /* a sentence of another kind in the same box is not measured */
+  const o = t.mk(t.pool("speak")[0]); S.items = [o]; o._t0 = Date.now() - 1000; t.genFirst(); assert.ok(!o._lat);
+  /* the end of the round: the average, and the structures from the slowest */
+  S.lat = [["ps", 2000], ["ps", 4000], ["past", 6000]]; const h = t.genLatHTML();
+  assert.ok(/<b class="gnsec">4\.0<\/b>/.test(h) && h.indexOf("past simple") > 0 && h.indexOf("past simple") < h.indexOf("present simple") && /<b>6\.0<\/b>/.test(h) && /<b>3\.0<\/b>/.test(h), h);
+  S.lat = [["ps", 2000], ["ps", 4000]]; assert.strictEqual(t.genLatHTML(), "", "two answers are not an average");
+  t.setS(null);
+  /* progress from before the measuring loads as it is */
+  assert.strictEqual(JSON.stringify(t.fix(JSON.parse(JSON.stringify(t.blank()))).gen), '{"sel":null,"k":{},"n":0}');
 });
 
 console.log(`${passed} passed, ${failed} failed`);

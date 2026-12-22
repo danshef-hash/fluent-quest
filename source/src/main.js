@@ -38,7 +38,8 @@ function act0(a,el){const it=S&&S.items[S.i];
  switch(a){
  case 'go':location.hash='#'+el.dataset.h;break;
  case 'chgo':case 'chsend':case 'chskip':case 'chhint':case 'chmic':case 'chsave':case 'chnew':case 'chleave':case 'chread':case 'chhf':chatAct(a,el);break;
- case 'gentog':case 'genall':case 'genmine':case 'gengo':genAct(a,el);break;
+ case 'gentog':case 'genall':case 'genmine':case 'gengo':case 'genxgo':genAct(a,el);break;
+ case 'genhe':{const hb=$('#hint'),it=S&&S.items[S.i];if(hb&&it)hb.innerHTML=`<p style="margin:0;font-size:17px">${esc(it.src.h)}</p>`}break;
  case 'xrgo':case 'xrpaste':case 'xrsample':case 'xrold':case 'xrnew':case 'xrf':case 'xropen':case 'xrdrill':case 'xrsee':case 'xrans':case 'xrtap':case 'xrput':case 'xrun':case 'xrnext':xrAct(a,el);break;
  case 'start':startSession(el.dataset.mode,el.dataset.tool||null,el.dataset.title);break;
  case 'quit':clearTimer();if(S&&GUIDED.has(S.mode)){if(S.i>0&&S.i<S.items.length&&S.mode!=='flow')toast('נשמר. הכפתור הצהוב יחזיר אותך לאותו מקום.');else if(S.mode!=='flow')P.res=null;save();S=null;location.hash='#home';break}if(S&&S.done)summary();else{S=null;location.hash='#'+(inPath()?'home':BACK)}break;
@@ -181,8 +182,8 @@ function regSW(){if(!('serviceWorker' in navigator)||location.protocol==='file:'
 async function moreEx(el){const id=el.dataset.id,t=TM[id],u=unitOf(id),box=$('#morebox');const c=FIL[id]&&FIL[id]!=='all'?CTX[FIL[id]]:'';el.disabled=true;box.innerHTML='<p class="mut small">המאמן כותב דוגמאות…</p>';
  try{const r=await aiJSON(coachFor(u)+`\n\nTask: Write 5 new, varied, natural example sentences for this structure: ${t.tag} (${t.goal}). Context: ${c?'Hebrew topic '+JSON.stringify(c):'mixed everyday situations'}. Vary the subject (I, you, he, she, we, they) and the length${/[?]|n't|not/.test(t.tag)?'':', and the form (statement, question, negative)'}. ${worldOf(u.world).lv||'B1'} level, American English. Return JSON: {"examples": [{"en": "...", "he": "natural Hebrew translation", "note": "Hebrew, one short sentence on what to notice"}]}`);
   box.innerHTML='<h3 style="margin-top:12px">דוגמאות חדשות מהמאמן</h3>'+exRows(r.examples)}catch(e){box.innerHTML=`<p class="mut small">${esc(aiErr(e))}</p>`}el.disabled=false}
-document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){TTSB=s;say(s.dataset.say);return}const m=e.target.closest('[data-mic]');if(m){toggleDict(m.dataset.mic,m);return}const a=e.target.closest('[data-act]');if(a&&!a.disabled){TTSB=a.classList.contains('bigplay')?a:null;act(a.dataset.act,a)}});
-document.addEventListener('input',e=>{if(e.target&&e.target.id){const er=$('#err');if(er)er.textContent='';const er2=$('#err2');if(er2)er2.textContent=''}});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){TTSB=s;say(s.dataset.say);return}const m=e.target.closest('[data-mic]');if(m){toggleDict(m.dataset.mic,m,m.dataset.mic==='sp'?{first:genFirst}:{});return}const a=e.target.closest('[data-act]');if(a&&!a.disabled){TTSB=a.classList.contains('bigplay')?a:null;act(a.dataset.act,a)}});
+document.addEventListener('input',e=>{if(e.target&&e.target.id){if(e.target.id==='sp')genFirst();const er=$('#err');if(er)er.textContent='';const er2=$('#err2');if(er2)er2.textContent=''}});
 document.addEventListener('change',e=>{if(GP&&e.target&&/^gpsV2?$/.test(e.target.id)){gpsSync();renderGps()}});
 document.addEventListener('visibilitychange',ttsWake);
 try{history.scrollRestoration='manual'}catch(e){}

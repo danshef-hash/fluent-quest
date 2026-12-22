@@ -709,6 +709,10 @@ button.unit{width:100%;border:0;border-radius:0;background:transparent;text-alig
 .gnsum{display:flex;align-items:center;gap:14px;margin:12px 0}.gnnum{font-family:var(--disp);font-size:40px;line-height:1;color:var(--teal);flex:none}.gnsum span{font-size:14.5px;color:var(--mut)}
 .gnc{border-radius:14px;text-align:start;padding:8px 13px}.gnc>span{display:flex;flex-direction:column;gap:1px}.gnh{font-weight:600}.gne{font-size:12.5px;color:var(--mut)}
 .gen .cta{margin:4px 0 6px}.gen .grid2{margin-top:14px}
+.gen .gnx{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:start;margin:0 0 6px}.gen .gnx>span{display:flex;flex-direction:column;gap:2px}.gen .gnx small{font-size:13px;font-weight:400;color:var(--mut)}.gen .gnx b{font-size:17px}
+.gnt{margin:0 0 8px;font-weight:700;font-size:18px;color:var(--teal)}
+.gnlat{text-align:start;margin:14px 0}.gnlat h2{margin:0 0 6px;font-size:17px}.gnlat p{margin:0 0 6px}.gnsec{font-family:var(--disp);font-size:26px;color:var(--teal)}
+.gnlat ul{list-style:none;margin:8px 0;padding:0}.gnlat li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 0;border-top:1px solid var(--line,rgba(0,0,0,.08))}.gnlat li small{color:var(--mut);margin-inline-start:8px;font-size:12.5px}
 </style>
 <script>/* Fluent Quest storage guard. Runs before every other script on the page.
    1. All of the app's keys start with "fq:". The address danshef-hash.github.io is shared by several apps, so the prefix
@@ -1134,7 +1138,7 @@ if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-schem
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-22b";
+const APP_VERSION="fq-2026-12-22c";
 /* ---- content_common.js ---- */
 /* Shared by every unit file. Loaded first. */
 window.FQ_CTX = {work:"עבודה",tech:"טכנולוגיה",travel:"טיולים",food:"אוכל",home:"בית ומשפחה",friends:"חברים",fun:"פנאי",feel:"רגשות",learn:"לימודים",daily:"יומיום"};
@@ -19515,6 +19519,8 @@ function build(mode,tool){let keys=[];let act=activeTools();
  else if(mode==='shadow'){keys=pick(pool('shadow',tool||AS),8)}
  /* the sentence generator: ten sentences that are built now, from the structures that were chosen (gen.js) */
  else if(mode==='gen'){keys=genKeys(null,10)}
+ /* chains of the generator: three new sentences, and after each one up to three changes of it */
+ else if(mode==='genx'){keys=genChainRound(3,3)}
  else if(XMODE[mode]){const [ty,n]=XMODE[mode];keys=pick(pool(ty,tool||AS),n);
   /* not enough in the current unit (a unit without that game): take from the units up to the next world */
   if(keys.length<n&&!tool){const lim=curUnit().world+1;const more=pool(ty,null).filter(k=>{const it=mk(k);if(!it)return false;const u=unitOf(it.t);return !keys.includes(k)&&(!u||u.world<=lim)});keys=keys.concat(pick(more,n-keys.length))}}
@@ -19529,6 +19535,7 @@ function build(mode,tool){let keys=[];let act=activeTools();
   fill(keys,n,W,tool?{[tool]:1}:act)}
  let items=keys.map(mk).filter(Boolean);
  if(mode==='shadow')items.forEach(it=>it.type='shadow');
+ if(mode==='genx')items.forEach(it=>{if(GENCH[it.key])it.ch=GENCH[it.key]});
  if(tool)items.forEach(it=>{if(it.type==='trans')it.t=tool});
  return ['review','mixed','tool','weak'].includes(mode)?spread(items):items}
 /* adds n-keys.length new keys: an item type by the weights W, a tool by the weights tw, avoiding the last sessions' items when it can */
@@ -19550,9 +19557,9 @@ function renderSession(){clearTimer();earStop();document.querySelectorAll('.wpop
  const it=S.items[S.i];MICUSED=false;keepSession();view.style.paddingBottom='';
  const pct=Math.round(100*S.i/S.items.length);
  const body=MCQT.has(it.type)?mcqHTML(it):STEPH[it.type]?STEPH[it.type](it):it.type==='dict'?dictHTML(it):it.type==='trans'?transHTML(it):it.type==='tiles'||it.type==='htiles'?tilesHTML(it):it.type==='speak'?speakHTML(it):it.type==='shadow'?shadowHTML(it):'';
- const tag=it._re?'עוד ניסיון':it._m?'בדיקת זיכרון':it._old?'ממה שכבר למדת':'';
+ const tag=it._re?'עוד ניסיון':it._m?'בדיקת זיכרון':it._old?'ממה שכבר למדת':it.ch?'שינוי '+it.ch.i+' מתוך '+it.ch.n:'';
  view.innerHTML=`<section class="play1"><div class="shead"><button class="x" data-act="quit" aria-label="יציאה">${uIcon('close')}</button><div class="srail" role="img" aria-label="${S.i+1} מתוך ${S.items.length}"><i style="width:${pct}%"></i><span style="position:absolute;bottom:0;inset-inline-start:${Math.max(9,Math.min(88,pct))}%;width:0;height:22px">${LOCO}</span></div><span id="combo" class="combo" aria-label="תשובות נכונות ברצף"></span></div>
- ${!it.trip&&(tag||ASK[it.type])?`<div class="askh">${tag?`<span class="tagq">${tag}</span>`:''}<h1 class="ask">${ASK[it.type]||''}</h1></div>`:''}
+ ${!it.trip&&(tag||ASK[it.type])?`<div class="askh">${tag?`<span class="tagq">${tag}</span>`:''}<h1 class="ask">${it.ch?'שנה את המשפט':ASK[it.type]||''}</h1></div>`:''}
  <div class="sess">${it.trip?tripRail(it):''}${body}</div></section>`;
  topBar();comboChip();if(it.type==='tiles'||it.type==='htiles')drawTiles(it);if(it.type==='wag')drawWag(it);if(it.type==='chain')drawChain(it,false);
  /* the phone cannot read right now: these questions change, but the round is not muted, so the voice can come back */
@@ -19610,10 +19617,12 @@ function tcheck(){const it=S.items[S.i];if(it._done)return;if(!it._sel.length){$
 const alsoLine=s=>`<p class="mut small" style="margin:0 0 4px">גם <bdi dir="ltr">${esc(s)}</bdi> נכון. זה המשפט של התרגיל:</p>`;
 const sayRight=(it,v)=>[it.src.e].concat(arr(it.src.a)).some(e=>{const L=[e,...rightWays(e,it.src.h)];return L.some(a=>same(a,v))||L.slice(0,60).some(a=>wOrders(a).some(x=>same(x,v)))});
 const mineLine=s=>`<p class="mut small" style="margin:0 0 4px">כתבת: <bdi dir="ltr">${esc(s)}</bdi></p>`;
-function speakHTML(it){const s=it.src,ind=S.mode==='indep'||S.mode==='check'||S.mode==='gate'||!!it._m;it._acc=[s.e].concat(arr(s.a));it._done=false;it._said=false;
- return `<div class="q">${esc(s.h)}</div>
+function speakHTML(it){const s=it.src,ind=S.mode==='indep'||S.mode==='check'||S.mode==='gate'||!!it._m;it._acc=[s.e].concat(arr(s.a));it._done=false;it._said=false;if(it.gen){it._t0=Date.now();it._lat=0}
+ /* a link of a chain: the sentence that was just said and what to change in it, and the Hebrew only on request */
+ const top=it.ch?`<p class="gnt">${esc(it.ch.task)}</p><div class="row">${playBtn(it.ch.prev)}<div class="q ltr" style="flex:1;margin:0">${esc(it.ch.prev)}</div></div>`:`<div class="q">${esc(s.h)}</div>`;
+ return `${top}
  <div class="row" style="align-items:flex-start;margin-top:10px;flex-wrap:nowrap"><textarea id="sp" rows="2" dir="ltr" placeholder="Type or dictate" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>${micBtn('sp')}</div>
- <div id="err" class="small" style="color:var(--red)"></div>${ind?'':'<div class="row"><button class="ghost small" data-act="hint2">רמז</button></div><div id="hint" class="small" style="margin:6px 0"></div>'}<div id="fb"></div>${acts('<button class="btn wide" data-act="scheck">בדוק</button>'+(ind?'':'<button class="ghost wide" data-act="sprev">אמרתי בקול. הראה לי</button>'))}`}
+ <div id="err" class="small" style="color:var(--red)"></div>${ind?'':`<div class="row"><button class="ghost small" data-act="hint2">רמז</button>${it.ch?'<button class="ghost small" data-act="genhe">בעברית</button>':''}</div><div id="hint" class="small" style="margin:6px 0"></div>`}<div id="fb"></div>${acts('<button class="btn wide" data-act="scheck">בדוק</button>'+(ind?'':'<button class="ghost wide" data-act="sprev">אמרתי בקול. הראה לי</button>'))}`}
 function markSpoken(it){if(it&&!it._said){it._said=true;addSpoken()}}
 async function scheck(){const it=S.items[S.i];if(it._done)return;const f=$('#sp');const val=(f.value||'').trim();if(!val){$('#err').textContent='כתוב או הכתב משפט קודם.';return}$('#err').textContent='';
  if(MICUSED)markSpoken(it);const std=it._acc.some(a=>same(a,val)),ok=std||sayRight(it,val);if(!ok&&!it._give&&ckSelf(it,val,'scheck'))return;const self=ok&&!!it._ck2;if(self)ckSelfOk(it);it._done=true;f.disabled=true;finish(it,ok&&!self,{fixed:self});
@@ -19631,7 +19640,7 @@ function summary(){clearTimer();view.style.paddingBottom='';if(S&&S.coach)coachM
   gameSession(S);S._good=good||M==='shadow';S._all=all;S._tix=addTix(n);S._won=CEL.splice(0);POST=posts(S._won);S._xp=P.xp-(S.x0??P.xp);S._fin=1;save();sfx('end');buzz([30,60,30])}
  const wr=new Set(S.wrong).size,b=M==='indep'?(S._ind?'<p>חמישה משפטים חדשים, בלי אף רמז. הכלי הזה כבר שלך.</p>':'<p>האתגר הוא 5 מתוך 5, בלי רמזים. המשפטים שלא יצאו יחזרו אליך מחר בחימום, ואז שווה לנסות שוב.</p>'):wr?`<p class="mut">${wr===1?'טעות אחת תחזור':wr+' טעויות יחזרו'} אליך מחר, בחימום.</p>`:'';
  view.innerHTML=`<section class="band fin">${trolley(S._all||S._ind?'star':S._good?'joy':'happy',{cls:'big '+(S._good?'dance':'peek')})}${S._all?'<div><span class="perf">בלי אף טעות!</span></div>':''}<h1>${M==='indep'?(S._ind?'עברת בלי רמזים!':'כמעט, וזה בסדר'):'הסבב הושלם!'}</h1><p class="mut">${fmt(S.title)}</p>
- ${num3([[S._xp,'נקודות','+'],M==='shadow'?[S.ok,'משפטים בקול']:[pct,'דיוק','%'],[S._tix,'כרטיסים','+',1]])}${b}${goalLine()}${wonHTML(arr(S._won))}
+ ${num3([[S._xp,'נקודות','+'],M==='shadow'?[S.ok,'משפטים בקול']:[pct,'דיוק','%'],[S._tix,'כרטיסים','+',1]])}${b}${M==='gen'||M==='genx'?genLatHTML():''}${goalLine()}${wonHTML(arr(S._won))}
  <div class="finb">${ctaHTML(nextUp())}<button class="btn2 wide" data-act="again">עוד סבב</button>${backBtn()}</div></section>`;topBar();window.scrollTo(0,0);if(first){countUp();if(S._good)party(S._all?150:90)}}
 /* the end of a guided session: one line about what happened, three numbers, and one button to the next station */
 const mmss=ms=>{const s=Math.max(1,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -21383,7 +21392,7 @@ function chatHome(){const due=chatPlanDue();return `<a class="card gpsin1 chhome
    points, the tool's counters and the review. Its key holds the parts, so mk() can build it again:
      gen:<structure>:<form>:<who>:<verb>:<object>:<time>:<extra>
    genSpec checks that the parts go together, genMk builds the item, genKeys draws a round, vGen is the screen.
-   P.gen = {sel: the structures that were chosen, k: {structure: [right, answered]}}. */
+   P.gen = {sel: the structures that were chosen, k: {structure: [right, answered]}, t: {structure: [ms to the first letter, answers]}}. */
 const GEN={S:{},SL:[],V:{},VL:[],HAVE:[],BE:[],T:{},EV:[],PAIRS:[]};
 /* the frames of an object: "H:ame.F.A+" → {H:'ame',F:true,A:'+'}. A and S without a sign are both signs, D1 and D2 without letters are all four. */
 function genFrames(s){const f={};String(s||'').split('.').forEach(t=>{if(!t)return;const i=t.indexOf(':');let k=i>0?t.slice(0,i):t,v=i>0?t.slice(i+1):true;
@@ -21577,7 +21586,8 @@ function genBuild(sp){const {k,f,S,V,O,T}=sp,q=f==='?'||f[0]==='q',neg=f==='-',e
    if(f==='qa'){h=gJ('מה',S.he,uh,gPr(V,S),Th)+'?';o.time=Te}
    else if(f==='qw'){h=gJ('איפה',S.he,gPr(V,S))+'?';o.usu=''}
    else if(f==='qn'){h=gJ('מתי',S.he,gPr(V,S),O.h)+'?';o.obj=O.e}
-   else{h=gJ(wh&&wh[0],S.he,uh,lo,gPr(V,S),O.h,Th)+end;o.obj=O.e;o.time=Te}
+   /* doesn't always = לא תמיד (תמיד לא would be never) */
+   else{h=(neg&&u&&u[0]==='always'?gJ(S.he,'לא תמיד',gPr(V,S),O.h):gJ(wh&&wh[0],S.he,uh,lo,gPr(V,S),O.h,Th))+end;o.obj=O.e;o.time=Te}
    e=genEn('ps',f,S,V,o);if(V.id==='like')a.push(e.replace(/\blike(s?)\b/,'love$1'));break}
   case 'pc':if(f==='qa'){h=gJ('מה',S.he,gPr(V,S),Th)+'?';e=genEn('pc',f,S,V,{wh:'What',time:Te})}else{h=gJ(S.he,lo,gPr(V,S),O.h,Th)+end;e=genEn('pc',f,S,V,{obj:O.e,time:Te})}break;
   case 'past':{const o={wh:wh&&wh[1]};
@@ -21656,8 +21666,60 @@ function genKeys(sel,n){const G=genP(),W={};(sel&&sel.length?sel:genSel()).forEa
 /* A sentence that waits in the review and can no longer be built (its parts were filtered out in a later version) would
    wait there forever and be counted as due. Called once when the app starts. */
 function genPrune(){let n=0;for(const k in P.deck)if(k.slice(0,4)==='gen:'&&!genMk(k)){delete P.deck[k];n++}return n}
+/* ---------- the chain: one sentence, and then one change at a time ----------
+   In a conversation the hard part is to move between structures on the same thought: she drinks → she doesn't drink →
+   does she drink? → she drank yesterday. A chain is a new sentence (with its Hebrew, like every sentence of the generator)
+   and after it up to three links. A link has no new Hebrew: it shows the sentence that was just said and what to change.
+   Every link is a sentence of the generator with its own key (approved like all the others), it keeps who, the verb and
+   what comes after it, and it differs from the sentence before it in one thing: the form (statement, negative,
+   question) or the structure (a habit, now, the past, a plan…). */
+const GENFAM=[['ps','pc','past','going','can','must','should','might','used','ever','yet','just'],['be','was'],['if1','if2','if3']];
+/* the sentences that are one change away from this one, inside the structures that are allowed */
+function genLinks(key,allowed){const [,k,f,sid,vid,oi,ti,x]=String(key).split(':'),out=[];if(!/^[-+?]$/.test(f)||k==='will')return out;
+ const to=(k2,f2)=>{const L=[],nt=GENT[k2]||1;for(const x2 of k2===k?[+x]:k2==='just'?[0,1]:[0])for(let t=0;t<nt;t++)if(genSpec(k2,f2,sid,vid,oi,t,x2))L.push(genKey(k2,f2,sid,vid,oi,t,x2));
+  if(!L.length)return;const same=k2===k&&L.find(q=>q.split(':')[6]===String(+ti));out.push(same||L[Math.floor(Math.random()*L.length)])};
+ ['+','-','?'].forEach(f2=>{if(f2!==f&&GENF[k].includes(f2))to(k,f2)});
+ const fam=GENFAM.find(F=>F.includes(k));if(fam)fam.forEach(k2=>{if(k2!==k&&(!allowed||allowed.has(k2))&&GENF[k2].includes(f))to(k2,f)});
+ return out}
+/* a chain from a sentence: up to n links, never back to a structure and form that the chain already had */
+function genChain(base,n,allowed){const kf=q=>q.split(':').slice(1,3).join(),keys=[base],had=new Set([kf(base)]);
+ while(keys.length<=n){const L=genLinks(keys[keys.length-1],allowed).filter(q=>!had.has(kf(q)));if(!L.length)break;const q=L[Math.floor(Math.random()*L.length)];keys.push(q);had.add(kf(q))}
+ return keys}
+/* what to change, in the words of the meaning (so the learner still chooses the structure): from the spec a to the spec b.
+   It names the new time word, and says when the time word goes (She drinks coffee every morning → She doesn't drink coffee). */
+function genTask(a,b){const tl=s=>s.usu?s.usu[1]:s.T&&s.T.h||'',tb=tl(b),q=b.f==='?',neg=b.f==='-',w=tb?' ״'+tb+'״':'',drop=tl(a)&&!tb?', בלי מילת הזמן':'';
+ if(a.k===b.k)return (neg?(b.k==='ever'?'הפעם: אף פעם לא':b.k==='yet'?'הפעם: עוד לא':b.k==='might'?'הפעם: אולי לא':'הפעם בשלילה'):q?'הפעם כשאלה':'הפעם בחיוב')+(tb&&tb!==tl(a)?', עם'+w:drop);
+ const L={ps:tb?'הפעם כהרגל:'+w:'הפעם כעובדה',pc:'הפעם זה קורה:'+w,past:'הפעם זה קרה ונגמר:'+w,going:'הפעם זו תוכנית:'+w,can:b.know?'הפעם: יודע איך':'הפעם: יכול'+w,must:'הפעם: חייב'+w,should:'הפעם: כדאי',
+  might:'הפעם: אולי'+w,used:'הפעם: בעבר כן, והיום כבר לא',ever:'הפעם כניסיון בחיים: מתישהו, עד היום',yet:neg?'הפעם: עוד לא':'הפעם: כבר…? עד עכשיו',just:b.x?'הפעם: כבר':'הפעם: בדיוק',was:'הפעם בעבר:'+w,be:'הפעם בהווה',
+  if1:'הפעם כאפשרות אמיתית: אם זה יקרה',if2:'הפעם כדמיון על עכשיו',if3:'הפעם על העבר: זה לא קרה'}[b.k]||'הפעם אחרת';
+ return L+drop+(b.k==='yet'?'':neg?' (עדיין בשלילה)':q?' (עדיין שאלה)':'')}
+/* a round of chains: c new sentences, each with up to n links. GENCH keeps what a link shows: {prev, task, i, n}.
+   The links stay inside the structures that were chosen. When those have no chain (only "have been + ing"), every structure is allowed. */
+let GENCH={};
+function genChainRound(c,n){const G=genP(),sel=genSel(),used=new Set(RECENT),out=[];GENCH={};
+ const draw=allowed=>{const W={};(allowed?sel:GENIDS).forEach(k=>{const r=G.k[k]||[0,0];W[k]=r[1]<3?3:1+3*(1-r[0]/r[1])});let best=null;
+  for(let g=0;g<80;g++){const base=genDraw(wpick(W),used);if(!base||!/^[-+?]$/.test(base.split(':')[2]))continue;const ch=genChain(base,n,allowed);
+   if(ch.some(q=>used.has(q)&&q!==base))continue;if(!best||ch.length>best.length)best=ch;if(ch.length>n)break}
+  return best&&best.length>1?best:null};
+ for(let i=0;i<c;i++){const ch=draw(new Set(sel))||draw(null);if(!ch)continue;
+  ch.forEach((q,j)=>{used.add(q);out.push(q);if(j){const a=genSpec.apply(null,ch[j-1].split(':').slice(1)),b=genSpec.apply(null,q.split(':').slice(1));GENCH[q]={prev:genBuild(a).e,task:genTask(a,b),i:j,n:ch.length-1}}})}
+ return out}
+
+/* ---------- how fast the answer starts ----------
+   The gap between understanding and speaking is also time: in a conversation there are two or three seconds to start a
+   sentence. The generator measures, quietly, from the moment a sentence is on the screen to the first letter that is
+   typed or the first word that the microphone hears. It never changes the points; the end of the round shows it. */
+function genFirst(){const it=typeof S!=='undefined'&&S&&S.items[S.i];if(it&&it.gen&&it._t0&&!it._lat&&!it._done)it._lat=Math.max(1,Date.now()-it._t0)}
+function genLatHTML(){const L=S&&S.lat||[];if(L.length<3)return '';const G=genP(),avg=a=>a.reduce((x,y)=>x+y,0)/a.length,sec=ms=>(ms/1000).toFixed(1),by={};
+ L.forEach(([k,ms])=>(by[k]=by[k]||[]).push(ms));const rows=Object.keys(by).map(k=>[k,avg(by[k])]).sort((a,b)=>b[1]-a[1]);
+ return `<div class="card gnlat"><h2>כמה מהר התחלת לענות</h2><p><b class="gnsec">${sec(avg(L.map(x=>x[1])))}</b> שניות בממוצע, בתשובות הנכונות.</p>
+ ${rows.length>1?`<ul>${rows.map(([k,ms])=>{const h=G.t&&G.t[k],nm=GENKIND.find(x=>x[0]===k);return `<li><bdi dir="ltr" class="nowd">${esc(nm[2])}</bdi><span><b>${sec(ms)}</b>${h&&h[1]>=6?`<small>בדרך כלל ${sec(h[0]/h[1])}</small>`:''}</span></li>`}).join('')}</ul>`:''}
+ <p class="mut small">מהרגע שהמשפט מופיע ועד האות הראשונה שהקלדת או המילה הראשונה שאמרת. הזמן לא משפיע על הנקודות.</p></div>`}
 /* called by rec(): how each structure goes */
-function genNote(it,ok){const G=genP(),r=G.k[it.gen]=G.k[it.gen]||[0,0];r[1]++;if(ok)r[0]++;if(r[1]>40){r[0]=Math.round(r[0]/2);r[1]=Math.round(r[1]/2)}G.n=(G.n||0)+1}
+function genNote(it,ok){const G=genP(),r=G.k[it.gen]=G.k[it.gen]||[0,0];r[1]++;if(ok)r[0]++;if(r[1]>40){r[0]=Math.round(r[0]/2);r[1]=Math.round(r[1]/2)}G.n=(G.n||0)+1;
+ /* the time to the first letter or word, of right answers at the first try: G.t = {structure: [sum of ms, answers]} */
+ if(ok&&!it._re&&it._lat>0&&it._lat<60000){G.t=G.t||{};const t=G.t[it.gen]=G.t[it.gen]||[0,0];t[0]+=it._lat;t[1]++;if(t[1]>30){t[0]=Math.round(t[0]/2);t[1]=Math.round(t[1]/2)}
+  if(typeof S!=='undefined'&&S)(S.lat=S.lat||[]).push([it.gen,it._lat])}}
 
 /* ---------- the screen ---------- */
 function vGen(){const G=genP(),sel=new Set(genSel()),ready=genCounts(),tot=ready?[...sel].reduce((a,k)=>a+GENN[k],0):0,all=ready?GENIDS.reduce((a,k)=>a+GENN[k],0):0;if(!ready&&!GENBUSY){GENBUSY=true;setTimeout(genCountSoon,80)}
@@ -21667,16 +21729,18 @@ function vGen(){const G=genP(),sel=new Set(genSel()),ready=genCounts(),tot=ready
  ${hostHTML('בכל סבב עשרה משפטים חדשים, שנבנים עכשיו ולא חוזרים. אני נותן משפט בעברית, והרמז למבנה בתוך המשפט: ״כל בוקר״, ״עכשיו״, ״כבר שעתיים״. אתה בוחר את המבנה, ואומר או כותב את המשפט באנגלית.',{mood:'happy'})}
  <div class="card gnsum" aria-live="polite">${ready?`<b class="gnnum">${tot.toLocaleString('en-US')}</b><span>משפטים שונים במבנים שבחרת, מתוך ${all.toLocaleString('en-US')} שהמחולל יודע לבנות.</span>`:'<span>סופר כמה משפטים שונים אפשר לבנות…</span>'}</div>
  <button class="btn cta" data-act="gengo"${sel.size?'':' disabled'}><span><small>10 משפטים, ${sel.size===1?'מבנה אחד':sel.size+' מבנים'} מעורבבים</small><b>התחל סבב</b></span>${uIcon('go')}</button>
+ <button class="btn2 cta gnx" data-act="genxgo"${sel.size?'':' disabled'}><span><small>משפט חדש, ואז משנים אותו: שלילה, שאלה, זמן</small><b>סבב שרשרת</b></span>${uIcon('go')}</button>
  ${mine.length?`<h2 class="ph">מבנים שכבר הגעת אליהם במסלול</h2><div class="xrchips">${mine.map(chip).join('')}</div>`:''}
  ${ahead.length?`<h2 class="ph">${mine.length?'מבנים שעוד לפניך במסלול':'כל המבנים'}</h2>${mine.length?'<p class="mut small">אפשר לתרגל אותם כבר עכשיו. ההסבר המלא של כל מבנה מחכה בשיעור שלו.</p>':''}<div class="xrchips">${ahead.map(chip).join('')}</div>`:''}
  <div class="grid2">${mine.length?'<button class="btn2" data-act="genmine">רק מה שלמדתי</button>':''}<button class="btn2" data-act="genall">כל המבנים</button></div>
- <p class="mut small">המספר ליד מבנה: כמה משפטים שלו יצאו נכון מתוך האחרונים. מבנה שהולך פחות טוב חוזר יותר. משפט שלא יצא חוזר מחר בחזרה.</p></section>`}
+ <p class="mut small">המספר ליד מבנה: כמה משפטים שלו יצאו נכון מתוך האחרונים. מבנה שהולך פחות טוב חוזר יותר. משפט שלא יצא חוזר מחר בחזרה. בסוף כל סבב מופיע כמה מהר התחלת לענות.</p></section>`}
 function genAct(a,el){const G=genP();
  switch(a){
  case 'gentog':{const s=new Set(genSel()),k=el.dataset.k;if(s.has(k))s.delete(k);else s.add(k);if(!s.size){toast('צריך לבחור מבנה אחד לפחות.');return}G.sel=GENIDS.filter(x=>s.has(x));break}
  case 'genall':G.sel=GENIDS.slice();break;
  case 'genmine':{const r=GENIDS.filter(genReached);G.sel=r.length?r:GENIDS.slice(0,3);break}
- case 'gengo':G.sel=genSel();save();startSession('gen',null,'מחולל המשפטים');return}
+ case 'gengo':G.sel=genSel();save();startSession('gen',null,'מחולל המשפטים');return;
+ case 'genxgo':G.sel=genSel();save();startSession('genx',null,'שרשרת משפטים');return}
  save();render()}
 
 /* ---- xray.js ---- */
@@ -23066,7 +23130,8 @@ function act0(a,el){const it=S&&S.items[S.i];
  switch(a){
  case 'go':location.hash='#'+el.dataset.h;break;
  case 'chgo':case 'chsend':case 'chskip':case 'chhint':case 'chmic':case 'chsave':case 'chnew':case 'chleave':case 'chread':case 'chhf':chatAct(a,el);break;
- case 'gentog':case 'genall':case 'genmine':case 'gengo':genAct(a,el);break;
+ case 'gentog':case 'genall':case 'genmine':case 'gengo':case 'genxgo':genAct(a,el);break;
+ case 'genhe':{const hb=$('#hint'),it=S&&S.items[S.i];if(hb&&it)hb.innerHTML=`<p style="margin:0;font-size:17px">${esc(it.src.h)}</p>`}break;
  case 'xrgo':case 'xrpaste':case 'xrsample':case 'xrold':case 'xrnew':case 'xrf':case 'xropen':case 'xrdrill':case 'xrsee':case 'xrans':case 'xrtap':case 'xrput':case 'xrun':case 'xrnext':xrAct(a,el);break;
  case 'start':startSession(el.dataset.mode,el.dataset.tool||null,el.dataset.title);break;
  case 'quit':clearTimer();if(S&&GUIDED.has(S.mode)){if(S.i>0&&S.i<S.items.length&&S.mode!=='flow')toast('נשמר. הכפתור הצהוב יחזיר אותך לאותו מקום.');else if(S.mode!=='flow')P.res=null;save();S=null;location.hash='#home';break}if(S&&S.done)summary();else{S=null;location.hash='#'+(inPath()?'home':BACK)}break;
@@ -23209,8 +23274,8 @@ function regSW(){if(!('serviceWorker' in navigator)||location.protocol==='file:'
 async function moreEx(el){const id=el.dataset.id,t=TM[id],u=unitOf(id),box=$('#morebox');const c=FIL[id]&&FIL[id]!=='all'?CTX[FIL[id]]:'';el.disabled=true;box.innerHTML='<p class="mut small">המאמן כותב דוגמאות…</p>';
  try{const r=await aiJSON(coachFor(u)+`\n\nTask: Write 5 new, varied, natural example sentences for this structure: ${t.tag} (${t.goal}). Context: ${c?'Hebrew topic '+JSON.stringify(c):'mixed everyday situations'}. Vary the subject (I, you, he, she, we, they) and the length${/[?]|n't|not/.test(t.tag)?'':', and the form (statement, question, negative)'}. ${worldOf(u.world).lv||'B1'} level, American English. Return JSON: {"examples": [{"en": "...", "he": "natural Hebrew translation", "note": "Hebrew, one short sentence on what to notice"}]}`);
   box.innerHTML='<h3 style="margin-top:12px">דוגמאות חדשות מהמאמן</h3>'+exRows(r.examples)}catch(e){box.innerHTML=`<p class="mut small">${esc(aiErr(e))}</p>`}el.disabled=false}
-document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){TTSB=s;say(s.dataset.say);return}const m=e.target.closest('[data-mic]');if(m){toggleDict(m.dataset.mic,m);return}const a=e.target.closest('[data-act]');if(a&&!a.disabled){TTSB=a.classList.contains('bigplay')?a:null;act(a.dataset.act,a)}});
-document.addEventListener('input',e=>{if(e.target&&e.target.id){const er=$('#err');if(er)er.textContent='';const er2=$('#err2');if(er2)er2.textContent=''}});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){TTSB=s;say(s.dataset.say);return}const m=e.target.closest('[data-mic]');if(m){toggleDict(m.dataset.mic,m,m.dataset.mic==='sp'?{first:genFirst}:{});return}const a=e.target.closest('[data-act]');if(a&&!a.disabled){TTSB=a.classList.contains('bigplay')?a:null;act(a.dataset.act,a)}});
+document.addEventListener('input',e=>{if(e.target&&e.target.id){if(e.target.id==='sp')genFirst();const er=$('#err');if(er)er.textContent='';const er2=$('#err2');if(er2)er2.textContent=''}});
 document.addEventListener('change',e=>{if(GP&&e.target&&/^gpsV2?$/.test(e.target.id)){gpsSync();renderGps()}});
 document.addEventListener('visibilitychange',ttsWake);
 try{history.scrollRestoration='manual'}catch(e){}

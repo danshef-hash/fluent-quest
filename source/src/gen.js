@@ -10,7 +10,7 @@
    points, the tool's counters and the review. Its key holds the parts, so mk() can build it again:
      gen:<structure>:<form>:<who>:<verb>:<object>:<time>:<extra>
    genSpec checks that the parts go together, genMk builds the item, genKeys draws a round, vGen is the screen.
-   P.gen = {sel: the structures that were chosen, k: {structure: [right, answered]}}. */
+   P.gen = {sel: the structures that were chosen, k: {structure: [right, answered]}, t: {structure: [ms to the first letter, answers]}}. */
 const GEN={S:{},SL:[],V:{},VL:[],HAVE:[],BE:[],T:{},EV:[],PAIRS:[]};
 /* the frames of an object: "H:ame.F.A+" → {H:'ame',F:true,A:'+'}. A and S without a sign are both signs, D1 and D2 without letters are all four. */
 function genFrames(s){const f={};String(s||'').split('.').forEach(t=>{if(!t)return;const i=t.indexOf(':');let k=i>0?t.slice(0,i):t,v=i>0?t.slice(i+1):true;
@@ -204,7 +204,8 @@ function genBuild(sp){const {k,f,S,V,O,T}=sp,q=f==='?'||f[0]==='q',neg=f==='-',e
    if(f==='qa'){h=gJ('מה',S.he,uh,gPr(V,S),Th)+'?';o.time=Te}
    else if(f==='qw'){h=gJ('איפה',S.he,gPr(V,S))+'?';o.usu=''}
    else if(f==='qn'){h=gJ('מתי',S.he,gPr(V,S),O.h)+'?';o.obj=O.e}
-   else{h=gJ(wh&&wh[0],S.he,uh,lo,gPr(V,S),O.h,Th)+end;o.obj=O.e;o.time=Te}
+   /* doesn't always = לא תמיד (תמיד לא would be never) */
+   else{h=(neg&&u&&u[0]==='always'?gJ(S.he,'לא תמיד',gPr(V,S),O.h):gJ(wh&&wh[0],S.he,uh,lo,gPr(V,S),O.h,Th))+end;o.obj=O.e;o.time=Te}
    e=genEn('ps',f,S,V,o);if(V.id==='like')a.push(e.replace(/\blike(s?)\b/,'love$1'));break}
   case 'pc':if(f==='qa'){h=gJ('מה',S.he,gPr(V,S),Th)+'?';e=genEn('pc',f,S,V,{wh:'What',time:Te})}else{h=gJ(S.he,lo,gPr(V,S),O.h,Th)+end;e=genEn('pc',f,S,V,{obj:O.e,time:Te})}break;
   case 'past':{const o={wh:wh&&wh[1]};
@@ -283,8 +284,60 @@ function genKeys(sel,n){const G=genP(),W={};(sel&&sel.length?sel:genSel()).forEa
 /* A sentence that waits in the review and can no longer be built (its parts were filtered out in a later version) would
    wait there forever and be counted as due. Called once when the app starts. */
 function genPrune(){let n=0;for(const k in P.deck)if(k.slice(0,4)==='gen:'&&!genMk(k)){delete P.deck[k];n++}return n}
+/* ---------- the chain: one sentence, and then one change at a time ----------
+   In a conversation the hard part is to move between structures on the same thought: she drinks → she doesn't drink →
+   does she drink? → she drank yesterday. A chain is a new sentence (with its Hebrew, like every sentence of the generator)
+   and after it up to three links. A link has no new Hebrew: it shows the sentence that was just said and what to change.
+   Every link is a sentence of the generator with its own key (approved like all the others), it keeps who, the verb and
+   what comes after it, and it differs from the sentence before it in one thing: the form (statement, negative,
+   question) or the structure (a habit, now, the past, a plan…). */
+const GENFAM=[['ps','pc','past','going','can','must','should','might','used','ever','yet','just'],['be','was'],['if1','if2','if3']];
+/* the sentences that are one change away from this one, inside the structures that are allowed */
+function genLinks(key,allowed){const [,k,f,sid,vid,oi,ti,x]=String(key).split(':'),out=[];if(!/^[-+?]$/.test(f)||k==='will')return out;
+ const to=(k2,f2)=>{const L=[],nt=GENT[k2]||1;for(const x2 of k2===k?[+x]:k2==='just'?[0,1]:[0])for(let t=0;t<nt;t++)if(genSpec(k2,f2,sid,vid,oi,t,x2))L.push(genKey(k2,f2,sid,vid,oi,t,x2));
+  if(!L.length)return;const same=k2===k&&L.find(q=>q.split(':')[6]===String(+ti));out.push(same||L[Math.floor(Math.random()*L.length)])};
+ ['+','-','?'].forEach(f2=>{if(f2!==f&&GENF[k].includes(f2))to(k,f2)});
+ const fam=GENFAM.find(F=>F.includes(k));if(fam)fam.forEach(k2=>{if(k2!==k&&(!allowed||allowed.has(k2))&&GENF[k2].includes(f))to(k2,f)});
+ return out}
+/* a chain from a sentence: up to n links, never back to a structure and form that the chain already had */
+function genChain(base,n,allowed){const kf=q=>q.split(':').slice(1,3).join(),keys=[base],had=new Set([kf(base)]);
+ while(keys.length<=n){const L=genLinks(keys[keys.length-1],allowed).filter(q=>!had.has(kf(q)));if(!L.length)break;const q=L[Math.floor(Math.random()*L.length)];keys.push(q);had.add(kf(q))}
+ return keys}
+/* what to change, in the words of the meaning (so the learner still chooses the structure): from the spec a to the spec b.
+   It names the new time word, and says when the time word goes (She drinks coffee every morning → She doesn't drink coffee). */
+function genTask(a,b){const tl=s=>s.usu?s.usu[1]:s.T&&s.T.h||'',tb=tl(b),q=b.f==='?',neg=b.f==='-',w=tb?' ״'+tb+'״':'',drop=tl(a)&&!tb?', בלי מילת הזמן':'';
+ if(a.k===b.k)return (neg?(b.k==='ever'?'הפעם: אף פעם לא':b.k==='yet'?'הפעם: עוד לא':b.k==='might'?'הפעם: אולי לא':'הפעם בשלילה'):q?'הפעם כשאלה':'הפעם בחיוב')+(tb&&tb!==tl(a)?', עם'+w:drop);
+ const L={ps:tb?'הפעם כהרגל:'+w:'הפעם כעובדה',pc:'הפעם זה קורה:'+w,past:'הפעם זה קרה ונגמר:'+w,going:'הפעם זו תוכנית:'+w,can:b.know?'הפעם: יודע איך':'הפעם: יכול'+w,must:'הפעם: חייב'+w,should:'הפעם: כדאי',
+  might:'הפעם: אולי'+w,used:'הפעם: בעבר כן, והיום כבר לא',ever:'הפעם כניסיון בחיים: מתישהו, עד היום',yet:neg?'הפעם: עוד לא':'הפעם: כבר…? עד עכשיו',just:b.x?'הפעם: כבר':'הפעם: בדיוק',was:'הפעם בעבר:'+w,be:'הפעם בהווה',
+  if1:'הפעם כאפשרות אמיתית: אם זה יקרה',if2:'הפעם כדמיון על עכשיו',if3:'הפעם על העבר: זה לא קרה'}[b.k]||'הפעם אחרת';
+ return L+drop+(b.k==='yet'?'':neg?' (עדיין בשלילה)':q?' (עדיין שאלה)':'')}
+/* a round of chains: c new sentences, each with up to n links. GENCH keeps what a link shows: {prev, task, i, n}.
+   The links stay inside the structures that were chosen. When those have no chain (only "have been + ing"), every structure is allowed. */
+let GENCH={};
+function genChainRound(c,n){const G=genP(),sel=genSel(),used=new Set(RECENT),out=[];GENCH={};
+ const draw=allowed=>{const W={};(allowed?sel:GENIDS).forEach(k=>{const r=G.k[k]||[0,0];W[k]=r[1]<3?3:1+3*(1-r[0]/r[1])});let best=null;
+  for(let g=0;g<80;g++){const base=genDraw(wpick(W),used);if(!base||!/^[-+?]$/.test(base.split(':')[2]))continue;const ch=genChain(base,n,allowed);
+   if(ch.some(q=>used.has(q)&&q!==base))continue;if(!best||ch.length>best.length)best=ch;if(ch.length>n)break}
+  return best&&best.length>1?best:null};
+ for(let i=0;i<c;i++){const ch=draw(new Set(sel))||draw(null);if(!ch)continue;
+  ch.forEach((q,j)=>{used.add(q);out.push(q);if(j){const a=genSpec.apply(null,ch[j-1].split(':').slice(1)),b=genSpec.apply(null,q.split(':').slice(1));GENCH[q]={prev:genBuild(a).e,task:genTask(a,b),i:j,n:ch.length-1}}})}
+ return out}
+
+/* ---------- how fast the answer starts ----------
+   The gap between understanding and speaking is also time: in a conversation there are two or three seconds to start a
+   sentence. The generator measures, quietly, from the moment a sentence is on the screen to the first letter that is
+   typed or the first word that the microphone hears. It never changes the points; the end of the round shows it. */
+function genFirst(){const it=typeof S!=='undefined'&&S&&S.items[S.i];if(it&&it.gen&&it._t0&&!it._lat&&!it._done)it._lat=Math.max(1,Date.now()-it._t0)}
+function genLatHTML(){const L=S&&S.lat||[];if(L.length<3)return '';const G=genP(),avg=a=>a.reduce((x,y)=>x+y,0)/a.length,sec=ms=>(ms/1000).toFixed(1),by={};
+ L.forEach(([k,ms])=>(by[k]=by[k]||[]).push(ms));const rows=Object.keys(by).map(k=>[k,avg(by[k])]).sort((a,b)=>b[1]-a[1]);
+ return `<div class="card gnlat"><h2>כמה מהר התחלת לענות</h2><p><b class="gnsec">${sec(avg(L.map(x=>x[1])))}</b> שניות בממוצע, בתשובות הנכונות.</p>
+ ${rows.length>1?`<ul>${rows.map(([k,ms])=>{const h=G.t&&G.t[k],nm=GENKIND.find(x=>x[0]===k);return `<li><bdi dir="ltr" class="nowd">${esc(nm[2])}</bdi><span><b>${sec(ms)}</b>${h&&h[1]>=6?`<small>בדרך כלל ${sec(h[0]/h[1])}</small>`:''}</span></li>`}).join('')}</ul>`:''}
+ <p class="mut small">מהרגע שהמשפט מופיע ועד האות הראשונה שהקלדת או המילה הראשונה שאמרת. הזמן לא משפיע על הנקודות.</p></div>`}
 /* called by rec(): how each structure goes */
-function genNote(it,ok){const G=genP(),r=G.k[it.gen]=G.k[it.gen]||[0,0];r[1]++;if(ok)r[0]++;if(r[1]>40){r[0]=Math.round(r[0]/2);r[1]=Math.round(r[1]/2)}G.n=(G.n||0)+1}
+function genNote(it,ok){const G=genP(),r=G.k[it.gen]=G.k[it.gen]||[0,0];r[1]++;if(ok)r[0]++;if(r[1]>40){r[0]=Math.round(r[0]/2);r[1]=Math.round(r[1]/2)}G.n=(G.n||0)+1;
+ /* the time to the first letter or word, of right answers at the first try: G.t = {structure: [sum of ms, answers]} */
+ if(ok&&!it._re&&it._lat>0&&it._lat<60000){G.t=G.t||{};const t=G.t[it.gen]=G.t[it.gen]||[0,0];t[0]+=it._lat;t[1]++;if(t[1]>30){t[0]=Math.round(t[0]/2);t[1]=Math.round(t[1]/2)}
+  if(typeof S!=='undefined'&&S)(S.lat=S.lat||[]).push([it.gen,it._lat])}}
 
 /* ---------- the screen ---------- */
 function vGen(){const G=genP(),sel=new Set(genSel()),ready=genCounts(),tot=ready?[...sel].reduce((a,k)=>a+GENN[k],0):0,all=ready?GENIDS.reduce((a,k)=>a+GENN[k],0):0;if(!ready&&!GENBUSY){GENBUSY=true;setTimeout(genCountSoon,80)}
@@ -294,14 +347,16 @@ function vGen(){const G=genP(),sel=new Set(genSel()),ready=genCounts(),tot=ready
  ${hostHTML('בכל סבב עשרה משפטים חדשים, שנבנים עכשיו ולא חוזרים. אני נותן משפט בעברית, והרמז למבנה בתוך המשפט: ״כל בוקר״, ״עכשיו״, ״כבר שעתיים״. אתה בוחר את המבנה, ואומר או כותב את המשפט באנגלית.',{mood:'happy'})}
  <div class="card gnsum" aria-live="polite">${ready?`<b class="gnnum">${tot.toLocaleString('en-US')}</b><span>משפטים שונים במבנים שבחרת, מתוך ${all.toLocaleString('en-US')} שהמחולל יודע לבנות.</span>`:'<span>סופר כמה משפטים שונים אפשר לבנות…</span>'}</div>
  <button class="btn cta" data-act="gengo"${sel.size?'':' disabled'}><span><small>10 משפטים, ${sel.size===1?'מבנה אחד':sel.size+' מבנים'} מעורבבים</small><b>התחל סבב</b></span>${uIcon('go')}</button>
+ <button class="btn2 cta gnx" data-act="genxgo"${sel.size?'':' disabled'}><span><small>משפט חדש, ואז משנים אותו: שלילה, שאלה, זמן</small><b>סבב שרשרת</b></span>${uIcon('go')}</button>
  ${mine.length?`<h2 class="ph">מבנים שכבר הגעת אליהם במסלול</h2><div class="xrchips">${mine.map(chip).join('')}</div>`:''}
  ${ahead.length?`<h2 class="ph">${mine.length?'מבנים שעוד לפניך במסלול':'כל המבנים'}</h2>${mine.length?'<p class="mut small">אפשר לתרגל אותם כבר עכשיו. ההסבר המלא של כל מבנה מחכה בשיעור שלו.</p>':''}<div class="xrchips">${ahead.map(chip).join('')}</div>`:''}
  <div class="grid2">${mine.length?'<button class="btn2" data-act="genmine">רק מה שלמדתי</button>':''}<button class="btn2" data-act="genall">כל המבנים</button></div>
- <p class="mut small">המספר ליד מבנה: כמה משפטים שלו יצאו נכון מתוך האחרונים. מבנה שהולך פחות טוב חוזר יותר. משפט שלא יצא חוזר מחר בחזרה.</p></section>`}
+ <p class="mut small">המספר ליד מבנה: כמה משפטים שלו יצאו נכון מתוך האחרונים. מבנה שהולך פחות טוב חוזר יותר. משפט שלא יצא חוזר מחר בחזרה. בסוף כל סבב מופיע כמה מהר התחלת לענות.</p></section>`}
 function genAct(a,el){const G=genP();
  switch(a){
  case 'gentog':{const s=new Set(genSel()),k=el.dataset.k;if(s.has(k))s.delete(k);else s.add(k);if(!s.size){toast('צריך לבחור מבנה אחד לפחות.');return}G.sel=GENIDS.filter(x=>s.has(x));break}
  case 'genall':G.sel=GENIDS.slice();break;
  case 'genmine':{const r=GENIDS.filter(genReached);G.sel=r.length?r:GENIDS.slice(0,3);break}
- case 'gengo':G.sel=genSel();save();startSession('gen',null,'מחולל המשפטים');return}
+ case 'gengo':G.sel=genSel();save();startSession('gen',null,'מחולל המשפטים');return;
+ case 'genxgo':G.sel=genSel();save();startSession('genx',null,'שרשרת משפטים');return}
  save();render()}

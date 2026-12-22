@@ -622,6 +622,66 @@ def main():
         check(pg.locator(".fin h1").count() == 1 and len(seen) == 10 and right >= 1, f"the round of the generator: {len(seen)} sentences, {right} right")
         check(g["n"] >= 10 and sum(v[1] for v in g["k"].values()) == g["n"] and said1 > said0, "the generator's answers were not counted: " + json.dumps(g))
         check(pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('fq:progress')).deck).filter(k => k.startsWith('gen:')).length") >= 1, "a generated sentence that went wrong is not in the review")
+        # a chain round of the generator: a new sentence, and then changes of it with no new Hebrew. Only am / is / are is
+        # chosen, so the test can build the answers itself from the generator's material, and answer right at the first try:
+        # that is what the quiet timing (how fast an answer starts) counts, and the end of the round shows it.
+        pg.evaluate("location.hash='#gen'")
+        pg.wait_for_timeout(300)
+        check(pg.locator("[data-act=genxgo]").count() == 1, "the generator's screen has no chain round")
+        for _ in range(30):
+            others = pg.locator("[data-act=gentog][aria-pressed=true]:not([data-k=be])")
+            if not others.count():
+                break
+            others.first.click()
+            pg.wait_for_timeout(40)
+        check(pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).gen.sel.join()") == "be", "only am / is / are should be chosen")
+        gsub = pg.evaluate("window.GEN_SUBJ.split('\\n').map(l => l.split('|'))")
+        gbe = [l.split("|")[0].split("=") for l in pg.evaluate("window.GEN_BE").split("\n")]
+
+        def be_en(he):
+            q, body = he.endswith("?"), he.rstrip(".?")
+            sb = max((x for x in gsub if body.startswith(x[3] + " ")), key=lambda x: len(x[3]))
+            rest = body[len(sb[3]) + 1:]
+            neg = rest.startswith("לא ")
+            rest = rest[3:] if neg else rest
+            pred = next(e for e, h in gbe if rest == h or rest in h.split(" "))
+            aux = "am" if sb[2] == "i" else "is" if sb[2] == "he3" else "are"
+            return f"{aux.capitalize()} {sb[1]} {pred}?" if q else f"{sb[1][0].upper()}{sb[1][1:]} {aux}{' not' if neg else ''} {pred}."
+
+        pg.click("[data-act=genxgo]")
+        pg.wait_for_timeout(300)
+        check(pg.evaluate("location.hash") == "#session" and pg.locator(".gnt").count() == 0 and pg.locator(".q").count() == 1, "a chain round does not open with a new sentence in Hebrew")
+        links, answered, firstok = 0, 0, 0
+        for _ in range(40):
+            if pg.locator(".fin h1").count():
+                break
+            link, again = pg.locator(".gnt").count() == 1, "עוד ניסיון" in pg.inner_text(".askh")
+            if link:
+                links += 1
+                check("שנה את המשפט" in pg.inner_text(".askh") and "שינוי" in pg.inner_text(".askh") and pg.inner_text(".gnt").startswith("הפעם") and pg.locator(".q.ltr").count() == 1 and pg.locator(".row [data-say]").count() >= 1, "a link of a chain: " + pg.inner_text(".askh"))
+                check(pg.inner_text("#hint").strip() == "", "a link shows its Hebrew before it was asked for")
+                pg.click("[data-act=genhe]")
+                pg.wait_for_timeout(50)
+                he = pg.inner_text("#hint").strip()
+            else:
+                he = pg.inner_text(".q").strip()
+            ans, bad = be_en(he), answered == 1
+            pg.fill("#sp", "I goes home" if bad else ans)
+            pg.click("[data-act=scheck]")
+            pg.wait_for_timeout(200)
+            if pg.locator("[data-act=ckgive]").count():
+                pg.click("[data-act=ckgive]")
+                pg.wait_for_timeout(200)
+            if not bad:
+                check(pg.locator("#fb .fb.ok").count() == 1, "a right link was not accepted: " + he + " → " + ans)
+                firstok += 0 if again else 1
+            answered += 1
+            pg.click("[data-act=next]")
+            pg.wait_for_timeout(150)
+        gt = pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).gen.t || {}")
+        check(pg.locator(".fin h1").count() == 1 and links >= 3 and firstok >= 5, f"the chain round: {links} links, {firstok} right at the first try")
+        check(pg.locator(".gnlat .gnsec").count() == 1 and float(pg.inner_text(".gnlat .gnsec")) >= 0 and "be" in gt and gt["be"][1] >= firstok and gt["be"][0] > 0, "how fast an answer starts was not measured: " + json.dumps(gt))
+        check(pg.evaluate("document.documentElement.scrollWidth") <= 360, "the end of a chain round scrolls sideways")
         # the checker: marks in place, a card for one mark, one fix, fix all, professional wording, the learner's mistakes and a workout
         pg.evaluate("location.hash='#check'")
         pg.wait_for_timeout(200)

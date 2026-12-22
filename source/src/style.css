@@ -692,3 +692,7 @@ button.unit{width:100%;border:0;border-radius:0;background:transparent;text-alig
 .gnsum{display:flex;align-items:center;gap:14px;margin:12px 0}.gnnum{font-family:var(--disp);font-size:40px;line-height:1;color:var(--teal);flex:none}.gnsum span{font-size:14.5px;color:var(--mut)}
 .gnc{border-radius:14px;text-align:start;padding:8px 13px}.gnc>span{display:flex;flex-direction:column;gap:1px}.gnh{font-weight:600}.gne{font-size:12.5px;color:var(--mut)}
 .gen .cta{margin:4px 0 6px}.gen .grid2{margin-top:14px}
+.gen .gnx{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:start;margin:0 0 6px}.gen .gnx>span{display:flex;flex-direction:column;gap:2px}.gen .gnx small{font-size:13px;font-weight:400;color:var(--mut)}.gen .gnx b{font-size:17px}
+.gnt{margin:0 0 8px;font-weight:700;font-size:18px;color:var(--teal)}
+.gnlat{text-align:start;margin:14px 0}.gnlat h2{margin:0 0 6px;font-size:17px}.gnlat p{margin:0 0 6px}.gnsec{font-family:var(--disp);font-size:26px;color:var(--teal)}
+.gnlat ul{list-style:none;margin:8px 0;padding:0}.gnlat li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 0;border-top:1px solid var(--line,rgba(0,0,0,.08))}.gnlat li small{color:var(--mut);margin-inline-start:8px;font-size:12.5px}
