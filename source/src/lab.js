@@ -38,13 +38,11 @@ function mcqX(it){const s=it.src;
  if(it.type==='chunk'){const u=unitOf(it.t);const all=(u?u.tools:T).reduce((a,t)=>a.concat(t.chunks),[]).filter(c=>c.e!==s.e&&!heSame(c.h,s.h));const r=seeded(it.key);const o=[s.e];let g=0;while(o.length<3&&g++<50){const x=all[Math.floor(r()*all.length)];if(x&&!o.includes(x.e))o.push(x.e)}
   return {q:`<div class="q">${esc(s.h)}</div>`,opts:o,ans:s.e,ltr:true}}
  if(it.type==='real')return {q:`<p class="mut">${esc(s.c)}</p><div class="row">${playBtn(s.e)}<div class="q ltr" style="flex:1;margin:0">${esc(s.e)}</div></div>`,opts:s.o,ans:s.o[0],ltr:false};
- if(it.type==='pick'){const o=s.o.map(k=>[k,window.PICKL[k].n]);return {q:`<div class="q">${esc(s.h)}</div>`,opts:o,ans:s.o[0],ltr:false}}
  return null}
 function fbX(it){const s=it.src;
  if(it.type==='time'){const c=toolTime(TM[it.t]);return `<p><b>${esc(TL[c])}</b></p><div class="row">${playBtn(s.e)}<div class="ltr" style="flex:1">${esc(s.e)}</div></div><p class="mut small">${esc(s.h)}</p><p>${fmt(TM[it.t].name+': '+TM[it.t].goal)}</p>${bdHTML(s.e)}`}
  if(it.type==='chunk'){const t=TM[it.t];const ex=t.examples.find(e=>bd(e.e).some(([k])=>k===s.e));return `<div class="row">${playBtn(s.e.replace(/…/g,''))}<div class="ltr" style="flex:1;font-size:18px;color:var(--teal)">${esc(s.e)}</div></div><p>${esc(s.h)}</p>${s.n?`<p class="mut">${fmt(s.n)}</p>`:''}${ex?`<p class="mut small">בתוך משפט:</p><div class="row">${playBtn(ex.e)}<div class="ltr" style="flex:1">${esc(ex.e)}</div></div><p class="mut small">${esc(ex.h)}</p>`:''}`}
  if(it.type==='real')return `<p>${fmt(s.y)}</p>`;
- if(it.type==='pick')return pickFb(s);
  return ''}
 function dictHTML(it){const s=it.src;it._done=false;ttsSoon(it,350,()=>say(s.e));
  return `<div class="row"><button class="btn" data-say="${esc(s.e)}">השמע שוב</button><button class="btn2" data-act="slow" data-s="${esc(s.e)}">לאט</button></div>

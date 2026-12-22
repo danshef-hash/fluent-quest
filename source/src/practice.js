@@ -13,7 +13,7 @@ function mk(key){const p=String(key).split(':'),ty=p[0];
 /* tool: null (every unit), one tool id, or a Set of tool ids. */
 function pool(type,tool){const k=[];const ok=id=>!tool||(typeof tool==='string'?id===tool:tool.has(id));
  if(['time','chunk','dict','trans','real'].includes(type))return poolX(type,ok);
- if(['pick','wag','chain'].includes(type)||QT.has(type))return poolL(type,ok);
+ if(['wag','chain'].includes(type)||QT.has(type))return poolL(type,ok);
  if(MCQ[type])UNITS.forEach(u=>u[MCQ[type]].forEach((m,i)=>{if(ok(m.t))k.push(mcqKey(type,u.id,i))}));
  if(type==='tiles'||type==='speak'||type==='shadow')T.forEach(t=>{if(!ok(t.id))return;t.examples.forEach((e,i)=>{if(e.x)return;const n=words(e.e).length;if(type==='tiles'&&(n<3||n>11||/[.?!]\s+\S/.test(e.e)))return;k.push(type+':'+t.id+':'+i)})});
  if(type==='v3')V3.verbs.forEach((v,i)=>k.push('v3:'+i));
@@ -42,10 +42,10 @@ function build(mode,tool){let keys=[];let act=activeTools();
  else if(mode==='weak'){/* the weak spots: their mistakes from the review first, then new items, weighted toward the weakest tool and toward producing (fix, build, say) */
   const wk=weakTools().ids,WS=new Set(wk);keys=pick(dueKeys().filter(k=>{const it=mk(k);return it&&WS.has(it.t)}),4);
   const tw={};wk.forEach((id,i)=>tw[id]=wk.length-i+1);
-  fill(keys,12,{gap:2,best:2,choose:1,trap:3,tiles:2,speak:2,pick:2,wag:1,chain:1},tw)}
+  fill(keys,12,{gap:2,best:2,choose:1,trap:3,tiles:2,speak:4,wag:1,chain:1},tw)}
  else{const n=15;if(!tool)keys=pick(dueKeys(),4);
   const acc=accuracy();const W=acc>=.85?{meaning:1,choose:1,tiles:2,trap:3,speak:4,v3:1,best:2,htiles:2}:(acc<=.6&&P.answers>=10)?{meaning:2,choose:2,tiles:2,trap:1,speak:1,v3:2,gap:4,best:2,match:2}:{meaning:1,choose:2,tiles:3,trap:3,speak:2,v3:1,gap:2,best:2,hear:1,match:1};
-  Object.assign(W,{time:1,chunk:1,dict:HAS_TTS?1:0,trans:2,real:tool?0:1,pick:2,wag:acc<=.6?3:1,chain:1});
+  Object.assign(W,{time:1,chunk:1,dict:HAS_TTS?1:0,trans:2,real:tool?0:1,wag:acc<=.6?3:1,chain:1});
   if(!v3on)W.v3=0;
   fill(keys,n,W,tool?{[tool]:1}:act)}
  let items=keys.map(mk).filter(Boolean);
@@ -58,15 +58,15 @@ function fill(keys,n,W,tw){const used=new Set(keys);let g=0;
  while(keys.length<n&&g++<600){const ty=wpick(W);const tl=wpick(tw);const pl=pool(ty,ty==='v3'?null:tl).filter(k=>!used.has(k)&&(g>300||!RECENT.includes(k)));if(!pl.length)continue;const k=pl[Math.floor(Math.random()*pl.length)];used.add(k);keys.push(k)}
  return keys}
 /* the lab's game modes: mode → [item type, items in a round] */
-const XMODE={timeline:['time',12],chunks:['chunk',12],dict:['dict',8],trans:['trans',10],real:['real',10],pick:['pick',10],wag:['wag',8],chain:['chain',3],tiles:['tiles',8],hear:['hear',10]};
+const XMODE={timeline:['time',12],chunks:['chunk',12],dict:['dict',8],trans:['trans',10],real:['real',10],wag:['wag',8],chain:['chain',3],tiles:['tiles',8],hear:['hear',10]};
 let S=null;
 function startSession(mode,tool,title){const items=build(mode,tool);if(!items.length){toast(mode==='review'?'אין כרגע פריטים לחזרה. מה שתטעה בו יחזור לכאן מחר.':'אין פריטים זמינים כרגע.');return}
  S={mode,tool,title:title||'אימון',items,i:0,ok:0,done:0,log:[],re:new Set(),wrong:[],mem:{},combo:0,best:0,t0:Date.now(),x0:P.xp};items.forEach(it=>RECENT.push(it.key));while(RECENT.length>45)RECENT.shift();
  if(location.hash==='#session')renderSession();else location.hash='#session'}
 function clearTimer(){if(S&&S._auto){clearTimeout(S._auto);S._auto=null}}
 /* what to do on this screen, in a few words */
-const ASK={fixit:'תקן את הטעות',meaning:'מה זה אומר?',choose:'מה חסר?',gap:'מה חסר?',trap:'איך אומרים את זה נכון?',best:'איך אומרים את זה?',v3:'איזו צורה באה אחרי have?',tiles:'בנה את המשפט',htiles:'בנה את מה שאתה שומע',speak:'אמור את זה באנגלית',shadow:'הקשב וחזור בקול',rep:'הקשב וחזור בקול',time:'מתי זה קורה?',chunk:'איך אומרים את זה?',dict:'כתוב את מה שאתה שומע',trans:'שנה את המשפט',real:'למה הוא באמת התכוון?',idea:'הרעיון',see:'הקשב וחזור בקול',card:'הסבר קצר',pair:'מה ההבדל?',bridge:'מעברית לאנגלית',me:'משפט עליך',wag:'בנה את המשפט, חלק אחרי חלק',say:'אמור את זה באנגלית',chain:'שנה את המשפט, בקול',pick:'מה המשפט הזה אומר?',tip:'',hear:'מה שמעת?',match:'חבר זוגות',pq:'איזה משפט מתאים?'};
-const MCQT=new Set(['meaning','choose','trap','v3','time','chunk','real','pick','gap','best','hear','pq']);
+const ASK={fixit:'תקן את הטעות',meaning:'מה זה אומר?',choose:'מה חסר?',gap:'מה חסר?',trap:'איך אומרים את זה נכון?',best:'איך אומרים את זה?',v3:'איזו צורה באה אחרי have?',tiles:'בנה את המשפט',htiles:'בנה את מה שאתה שומע',speak:'אמור את זה באנגלית',shadow:'הקשב וחזור בקול',rep:'הקשב וחזור בקול',time:'מתי זה קורה?',chunk:'איך אומרים את זה?',dict:'כתוב את מה שאתה שומע',trans:'שנה את המשפט',real:'למה הוא באמת התכוון?',idea:'הרעיון',see:'הקשב וחזור בקול',card:'הסבר קצר',pair:'מה ההבדל?',bridge:'מעברית לאנגלית',me:'משפט עליך',wag:'בנה את המשפט, חלק אחרי חלק',say:'אמור את זה באנגלית',chain:'שנה את המשפט, בקול',tip:'',hear:'מה שמעת?',match:'חבר זוגות',pq:'איזה משפט מתאים?'};
+const MCQT=new Set(['meaning','choose','trap','v3','time','chunk','real','gap','best','hear','pq']);
 function renderSession(){clearTimer();earStop();document.querySelectorAll('.wpop,.cbo').forEach(x=>x.remove());if(!S){location.hash='#practice';return}
  if(S.i>=S.items.length){summary();return}
  const it=S.items[S.i];MICUSED=false;keepSession();view.style.paddingBottom='';
@@ -92,8 +92,8 @@ function mcqHTML(it){const s=it.src;let q='',opts=[],ans='';const X=it.type==='l
  return q+`<div class="opts${row?' orow'+(L.some(o=>String(o[1]).length>7)?' osm':''):''}" id="opts">${it._ord.map(v=>{const l=(L.find(o=>o[0]===v)||[v,v])[1];return `<button data-act="opt" data-v="${esc(v)}" class="${ltr&&!(it.type==='choose'&&HEB.test(l))?'ltr':''}">${esc(l)}</button>`}).join('')}</div>${it.type==='hear'?noHear:''}<div id="fb"></div>`}
 function finish(it,ok,o={}){S.combo=ok?(S.combo||0)+1:0;S.best=Math.max(S.best||0,S.combo);P.stat.comboBest=Math.max(P.stat.comboBest||0,S.combo);sfx(ok||o.fixed?'ok':'no',S.combo-1);buzz(ok||o.fixed?15:[40,40,40]);comboChip();fxAnswer(ok);{const quick=it.type==='flow'&&flowMark(it,ok);rec(it,ok,{quick})}guidedAnswer(it,ok);S.done++;S.log.push(ok?1:0);if(ok)S.ok++;else{S.wrong.push(it.key);if(!['indep','check','gate','story','trip','flow'].includes(S.mode)&&!S.re.has(it.key)){S.re.add(it.key);const c=mk(it.key);if(c){c._re=true;if(it.type==='shadow')c.type='shadow';S.items.splice(Math.min(S.items.length,S.i+4),0,c)}}}}
 /* a wrong choice with a known reason: say why, and let the learner choose again */
-const RETRY=new Set(['gap','best','choose','trap','pick']);
-function tryHint(it,v){if(it._why&&it._why[v])return it._why[v];if(it.type==='pick')return 'יש כאן פעולה, או תיאור ומקום? זה קורה תמיד, עכשיו, או שכבר קרה?';return ''}
+const RETRY=new Set(['gap','best','choose','trap']);
+function tryHint(it,v){if(it._why&&it._why[v])return it._why[v];return ''}
 function answerMCQ(btn){const it=S.items[S.i];if(it._done)return;clearTimer();const v=btn.dataset.v,ok=v===it._ans;
  if(['lesson','trip','boost'].includes(S.mode)&&!ok&&!it._try&&RETRY.has(it.type)){it._try=1;btn.disabled=true;btn.classList.add('no');sfx('no');buzz(40);S.combo=0;comboChip();$('#fb').innerHTML=`<div class="whyno" role="status"><b>לא זה. נסה שוב.</b>${tryHint(it,v)?`<p>${fmt(tryHint(it,v))}</p>`:''}</div>`;return}
  it._done=true;it._pick=v;document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;if(b.dataset.v===it._ans)b.classList.add('ok');else if(b===btn)b.classList.add('no')});
@@ -111,7 +111,6 @@ function pqHTML(key){const k=key.split(':'),p=TM[k[1]].pairs[+k[2]];return `<ul 
 function hearDiff(a,b){const A=words(a).map(lc),B=words(b).map(lc),near=lcs(A,B).len>=Math.max(A.length,B.length)/2;return near?diffHTML(a,[b],true).replace('מה כתבת','מה בחרת').replace('שהיה חסר אצלך','ששמעת ולא היה בבחירה שלך'):`<p class="mut small">בחרת: <bdi dir="ltr">${esc(a)}</bdi></p>`}
 function fbHTML(it,ok,t){const s=it.src,en=fbEn(it),o={t,en};const why=it._why&&it._pick&&it._why[it._pick];
  if(['meaning','choose','trap'].includes(it.type)){o.short=short1(s.y);o.full=rest1(s.y)+bdHTML(en,s.y)}
- else if(it.type==='pick'){o.short=short1(s.y);o.full=pickFb(s)}
  else if(it.type==='gap'||it.type==='best'){o.short=!ok&&why||whyRight(it);o.full=`${s.n?`<p class="note">${fmt(s.n)}</p>`:''}${bdHTML(s.e,o.short)}${ok?'':`<h3>איך בוחרים את המבנה</h3>${hintHTML(it.t)}`}`}
  else if(it.type==='hear'){o.he=s.h;o.full=(ok||!it._pick?'':hearDiff(it._pick,s.e))+bdHTML(s.e)}
  else if(it.type==='pq')o.post=pqHTML(it.key);

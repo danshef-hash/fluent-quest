@@ -79,6 +79,9 @@ const INT=[0,1,3,7,16,35];
 function deckUpdate(key,ok){if(!key)return;const d=P.deck[key],now=dayNum(today());
  if(!ok)P.deck[key]={b:0,d:now+1,u:Date.now(),w:((d&&d.w)||0)+1};
  else if(d){const b=Math.min((d.b||0)+1,5);P.deck[key]={b,d:now+INT[b],u:Date.now(),w:d.w||0}}}
+/* ״מה המשפט הזה אומר?״ (pick) was taken out of the app: sorting a sentence into a category is not saying it. Its cards
+   leave the review when the app starts, so that they do not wait there forever. */
+function dropGone(){let n=0;for(const k in P.deck)if(k.slice(0,5)==='pick:'){delete P.deck[k];n++}if(P.err&&P.err.type_pick!==undefined){delete P.err.type_pick;n++}return n}
 const dueKeys=()=>{const now=dayNum(today());return Object.keys(P.deck).filter(k=>P.deck[k].d<=now)};
 const accuracy=()=>{const r=P.recent.slice(-20);return r.length<5?0.75:r.reduce((a,b)=>a+b,0)/r.length};
 const accPct=()=>P.answers?Math.round(100*P.correct/P.answers)+'%':'—';

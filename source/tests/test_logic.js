@@ -25,7 +25,7 @@ function sandbox(stored, tts) {
     "getP:()=>P,setP:x=>{P=x},getMine:()=>MINE,dueKeys,stars,dayNum,today,INT,words,lcs,parseJ,rec," +
     "pickQuests,QUESTS,applyFreeze,streak,levelOf,addXP,achCheck,rollDay,gameAnswer,dayStr,ACH," +
     "SET,KEYD,bkDue,curUnit,activeTools,weakTools,sceneOf,missionOf,mcqKey,unitOf,UNITS,MIS,LEGACY,tripOf,tripItems,tripFree,flowItems,boostItems,boostTool,shaky,weekNow,rtOf,trolley,TCOL,THAT,TGLA,TNEK,PRICE,GOODS,shelf,owned,shopTap,chestGift,addTix,bridgeItems,stampHTML,posts,getPOST:()=>POST,wrapUp,getFIN:()=>FIN,vEnd:()=>vEnd(),hostHTML,questsHTML,PSHELF,nextTalk,vPractice:()=>vPractice(),celebrate,takeCel:()=>CEL.splice(0),TIXO," +
-    "genMk,genSpec,genEach,genCount,genKeys,genDraw,genTool,genVerbs,genNote,genSel,genPrune,genLinks,genChain,genTask,genChainRound,genFirst,getGENCH:()=>GENCH,getS:()=>S,setS:x=>{S=x},genLatHTML:()=>genLatHTML(),GEN,GENKIND,GENIDS,GENF,vGen:()=>vGen(),conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,fxKeys,fxWarm,ckHTML,ckMarkS,ckEnd,TCK,ckKind,ckLog,ckTop,ckTone,ckRead,ckApply,ckDrillItems,ckOk,ckHint,unitOpen,unitOn,openOf,lessonOpen,toolOpen,routeLock,frontier,CKK,CKX,CKSAMPLES,TU,flLv,flWatch,flBump,flScore,flAll,coachSteps,coachTargets,coachItems,coachDay,FLN,XRSAMPLES,GPSNAME,xrSplit,xrKinds,xrBreak,xrSpot,xrDrill,xrRead,xrPieces,XRRULES,xrWords,chatJudge,chatEcho,chatPast,chatName,chatReact,chatAcc,chatQs,chatFirst,chatLead,CHWHY,getCH:()=>CH,chatBegin,v3opts,sayRight,rightWays,same,arr,words,wOrders,heSame,sameSound,pqSide,pqKey,TNO,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,pickKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
+    "genMk,genSpec,genEach,genCount,genKeys,genDraw,genTool,genVerbs,genNote,genSel,genPrune,dropGone,genLinks,genChain,genTask,genChainRound,genFirst,getGENCH:()=>GENCH,getS:()=>S,setS:x=>{S=x},genLatHTML:()=>genLatHTML(),GEN,GENKIND,GENIDS,GENF,vGen:()=>vGen(),conj,transTask,transKeys,ESTR,ESTR_ORDER,ESUBJ,EVERB,TOOL_ENG,poolX,mkX,mcqX,fluency,toolTime,TLRX,TL,XMODE,wagonsOf,wagOf,wagEx,lessonKeys,lessonItems,legQ,ckRun,ckHTML,ckUses,CKUSE,ckInfl,ckKnown,ckNear,ckDist,ckLexOf:()=>{ckLex();return CKLEX},gpsRead,gpsEn,gpsCars,heVerbOf,heSks,heInfSk,heIdx,GPSOK,GPSX,gpsK,fxKeys,fxWarm,ckHTML,ckMarkS,ckEnd,TCK,ckKind,ckLog,ckTop,ckTone,ckRead,ckApply,ckDrillItems,ckOk,ckHint,unitOpen,unitOn,openOf,lessonOpen,toolOpen,routeLock,frontier,CKK,CKX,CKSAMPLES,TU,flLv,flWatch,flBump,flScore,flAll,coachSteps,coachTargets,coachItems,coachDay,FLN,XRSAMPLES,GPSNAME,xrSplit,xrKinds,xrBreak,xrSpot,xrDrill,xrRead,xrPieces,XRRULES,xrWords,chatJudge,chatEcho,chatPast,chatName,chatReact,chatAcc,chatQs,chatFirst,chatLead,CHWHY,getCH:()=>CH,chatBegin,v3opts,sayRight,rightWays,same,arr,words,wOrders,heSame,sameSound,pqSide,pqKey,TNO,fbHTML,dxFind,dxPhrase,tipParts,vsHTML,whyNot,rest1,LES,STEPT,READ,chainOf,chainKeys,poolL,uIdx,memPass,memInfo,memDue,MEMI,warmItems,talkItems,nodesOf,curIdx,nextUp,warmWait,goalNow,QT,gateItems,enW,DX,mcqQ,variants,gapKeys,bestKeys,matchPool,short1,oldKeys,cover,sentOf,finishGuided,guidedAnswer,resumable,keepSession,planOf,learnedTools,passed,lesDone,getS:()=>S,setS:x=>{S=x},easyEx,drawOf:it=>STEPH[it.type]?STEPH[it.type](it):'',fbHTML,TM};";
   vm.runInContext(code, ctx, { filename: "bundle.js" });
   return { t: ctx.__t, ls, win };
 }
@@ -231,13 +231,24 @@ test("spaced review: a mistake comes back tomorrow, then the gap grows", () => {
   t.deckUpdate("trap:0", true); assert.strictEqual(P.deck["trap:0"].d, now + t.INT[2]);
   t.deckUpdate("choose:3", true); assert.ok(!P.deck["choose:3"], "a right answer alone does not add a card");
 });
+test("the exercise that sorted a sentence into a category is gone: no round, lesson, quest or review card brings it", () => {
+  const P = t.blank(); t.setP(P);
+  assert.strictEqual(t.mk("pick:0"), null); assert.strictEqual(t.pool("pick", null).length, 0); assert.ok(!t.XMODE.pick && !t.QUESTS.pick);
+  for (const mode of ["mixed", "weak", "tiles"]) for (let i = 0; i < 6; i++) assert.ok(t.build(mode, null).every(it => it.type !== "pick"), mode);
+  for (const u of t.UNITS) for (const tool of u.tools) for (let n = 0; n < 5; n++) assert.ok(t.lessonKeys(tool.id, n).every(k => !/^pick:/.test(k)), tool.id + " " + n);
+  for (let d = 0; d < 60; d++) assert.ok(!t.pickQuests("2026-12-" + d).includes("pick"));
+  assert.ok(!/איזה מבנה\?/.test(Object.keys(t.PSHELF).map(k => t.PSHELF[k][1]().join("")).join("")), "the practice screen still has the tile");
+  /* its cards leave the review, and the others stay */
+  P.deck["pick:3"] = { b: 0, d: 1, u: 1, w: 1 }; P.deck["pick:40"] = { b: 1, d: 1, u: 1, w: 2 }; P.deck["trap:3"] = { b: 0, d: 1, u: 1, w: 1 }; P.err.type_pick = 2; P.err.type_trap = 1;
+  assert.strictEqual(t.dropGone(), 3); assert.strictEqual(Object.keys(P.deck).join(), "trap:3"); assert.strictEqual(JSON.stringify(P.err), '{"type_trap":1}'); assert.strictEqual(t.dropGone(), 0);
+});
 test("every practice mode builds a full session of valid items", () => {
   const P = t.blank(); t.setP(P);
-  const want = { mixed: 15, v3: 15, shadow: 8, tiles: 8, pick: 10, wag: 8 };
+  const want = { mixed: 15, v3: 15, shadow: 8, tiles: 8, wag: 8 };
   for (const mode of Object.keys(want)) {
     const items = t.build(mode, null);
     assert.strictEqual(items.length, want[mode], mode + " built " + items.length);
-    for (const it of items) assert.ok(it && it.src && ["meaning", "choose", "trap", "tiles", "speak", "v3", "shadow", "time", "chunk", "dict", "trans", "real", "pick", "wag", "chain", "gap", "best", "hear", "htiles", "match"].includes(it.type), mode + ": " + (it && it.type));
+    for (const it of items) assert.ok(it && it.src && ["meaning", "choose", "trap", "tiles", "speak", "v3", "shadow", "time", "chunk", "dict", "trans", "real", "wag", "chain", "gap", "best", "hear", "htiles", "match"].includes(it.type), mode + ": " + (it && it.type));
   }
   for (const id of toolIds) {
     assert.strictEqual(t.build("indep", id).length, 5);
@@ -537,21 +548,6 @@ test("merge keeps the lab's progress from both sides", () => {
 });
 
 /* ---------- lessons, choices, memory ---------- */
-const PK = win.PICKS, PL = win.PICKL;
-test("choices: a clue that is really in the Hebrew, three different options, a right one that fits the tool, and a reason", () => {
-  assert.ok(PK.length >= 130, "choices: " + PK.length);
-  const seen = new Set();
-  for (const k of Object.keys(PL)) assert.ok(PL[k].n.length >= 8 && /[A-Za-z]/.test(PL[k].x) && UNITS.some(u => u.id === PL[k].u), "label " + k);
-  for (const s of PK) {
-    assert.ok(t.TM[s.t], s.h + ": no tool " + s.t); assert.ok(!seen.has(s.h), "twice: " + s.h); seen.add(s.h);
-    assert.ok(s.o.length === 3 && new Set(s.o).size === 3 && s.o.every(k => PL[k]), s.h + ": options");
-    assert.ok(new Set(s.o.map(k => PL[k].n)).size === 3, s.h + ": two options say the same");
-    assert.ok(s.h.includes(s.c.split("…")[0].trim()), s.h + ": the clue is not in the sentence: " + s.c);
-    assert.ok(s.y.length >= 50 && !/"/.test(s.y + s.h) && /[A-Za-z]/.test(s.y), s.h + ": explanation");
-    assert.ok(/^[A-Z].*[.?!]$/.test(s.e), s.e);
-  }
-  for (const w of [1, 2]) for (const u of UNITS.filter(x => x.world === w)) for (const tool of u.tools) assert.ok(PK.some(s => s.t === tool.id) || ["the", "art", "sup"].includes(tool.id), "no choice for " + tool.id);
-});
 test("guided building: the wagons give the sentence back, and every wrong wagon has a different text and a reason", () => {
   let n = 0;
   for (const tool of TOOLS) tool.examples.forEach((e, i) => {
@@ -844,7 +840,7 @@ test("review: memory checks and mistakes come back once a day, before the next s
   assert.ok(w.some(x => x._m && x.type === "say"), "a memory check asks for a whole sentence aloud"); assert.ok(w.length <= 16, "a short review: " + w.length);
   t.setS(round({ mode: "warm", mem: { ps: [3, 3], psn: [1, 3] } })); const r = t.finishGuided();
   assert.ok(P.mem.ps.b === 1 && P.mem.psn.b === 0 && r.mem.length === 2); assert.notStrictEqual(t.nextUp().k, "warm");
-  for (let k = 0; k < 6; k++) { const q = t.talkItems("u1b"); assert.ok(q.length >= 7 && q[0].type === "rep", "speaking: " + q.map(x => x.key)); for (const it of q) if (it.type === "pick") assert.ok(it.src.o.every(o => t.uIdx(PL[o].u) <= t.uIdx("u1b")), "a choice from a unit ahead: " + it.src.h); }
+  for (let k = 0; k < 6; k++) { const q = t.talkItems("u1b"); assert.ok(q.length >= 7 && q[0].type === "rep", "speaking: " + q.map(x => x.key)); assert.ok(q.every(it => it.type !== "pick"), "the choice of a category is back in the speaking round"); }
   /* what was tried once in a far unit does not come back while the learner is still here */
   P.deck["v3:3"] = { b: 0, d: n, u: 1, w: 1 }; P.deck["trap:3"] = { b: 0, d: n, u: 1, w: 1 }; P.tools.ever = { rec: 9, build: 9, say: 9, fast: 0, indep: 0 };
   for (let k = 0; k < 5; k++) assert.ok(![...t.warmItems(), ...t.talkItems(), ...t.lessonItems("psn", 2)].some(x => x.type === "v3" || ["ever", "past", "dur"].includes(x.t)), "a review from World 3 in World 1");
@@ -964,7 +960,7 @@ test("merge keeps the lessons of both sides and the newer memory", () => {
 /* ---------- the answers ----------
    Every answer that is right is marked right, and every answer that is marked wrong is really wrong. */
 const ALLQ = () => { const P = TV.blank(); TV.setP(P); const K = [];
-  for (const ty of ["gap", "best", "hear", "pq", "time", "chunk", "real", "pick", "choose", "trap", "meaning", "v3"]) TV.pool(ty, null).forEach(k => K.push(k));
+  for (const ty of ["gap", "best", "hear", "pq", "time", "chunk", "real", "choose", "trap", "meaning", "v3"]) TV.pool(ty, null).forEach(k => K.push(k));
   win.REAL.forEach((_, i) => K.push("real:" + i)); Object.keys(win.TRIPS).forEach(u => { for (let i = 0; i < 5; i++) K.push(`ty:${u}:${i}`); });
   return [...new Set(K)].map(k => TV.mk(k)).filter(Boolean); };
 const askOf = it => { const s = it.src; if (it.type === "leg") return TV.legQ(it); const q = TV.mcqQ(it) || TV.mcqX(it); if (q) return q; return it.type === "v3" ? { opts: TV.v3opts(s), ans: s.pp } : { opts: s.o, ans: s.o[0] }; };

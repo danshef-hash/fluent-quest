@@ -47,7 +47,6 @@ const wagEx=id=>easyEx(id).filter(x=>wagOf(id,x.i));
 /* ---------- item types that live in lessons ---------- */
 const STEPT=new Set(['idea','see','card','pair','bridge','me','tip','rep']);
 function mkL(p,key){const ty=p[0],t=TM[p[1]],i=+p[2];const q=mkQ(p,key);if(q!==undefined)return q;
- if(ty==='pick'){const s=window.PICKS[+p[1]];return s&&TM[s.t]?{type:ty,key,t:s.t,src:s}:null}
  if(ty==='chain'){const c=chainOf(key);return c?{type:ty,key,t:p[1],src:c}:null}
  if(!t)return null;
  if(ty==='idea'||ty==='me')return {type:ty,key,t:t.id,src:t};
@@ -75,16 +74,14 @@ function whoRule(st,si){const S=ESUBJ[si],he=S.k==='he3',w=S.w;
 const chainKeys=id=>{const st=TOOL_ENG[id];if(!st||!ESTR[st])return [];const vs=st==='ppc'?DURV:EVERB.map((_,i)=>i);return vs.map((v,j)=>'chain:'+id+':'+[0,3,5,1][j%4]+':'+v)};
 /* a choice is fair only when the unit of every option is not ahead of the learner */
 const uIdx=id=>UNITS.findIndex(u=>u.id===id);
-function pickKeys(ok,lim){return window.PICKS.map((s,i)=>[s,i]).filter(([s])=>TM[s.t]&&ok(s.t)&&s.o.every(k=>uIdx(window.PICKL[k].u)<=lim)).map(([,i])=>'pick:'+i)}
 function poolL(type,ok){const k=[];if(QT.has(type))return poolQ(type,ok);
- if(type==='pick')return pickKeys(ok,Math.max(uIdx(curUnit().id),...T.filter(t=>ok(t.id)).map(t=>uIdx(TU[t.id]))));
  if(type==='wag')T.forEach(t=>{if(ok(t.id))wagEx(t.id).forEach(x=>k.push('wag:'+t.id+':'+x.i))});
  if(type==='chain')T.forEach(t=>{if(ok(t.id))chainKeys(t.id).forEach(x=>{if(!k.includes(x))k.push(x)})});
  return k}
 
 /* ---------- the plan of a lesson ---------- */
 function lessonKeys(id,n){const t=TM[id],u=UM[TU[id]],E=easyEx(id),WG=wagEx(id).map(x=>x.i);const q=ty=>u[MCQ[ty]].map((m,i)=>m.t===id?mcqKey(ty,u.id,i):null).filter(Boolean);
- const ch=q('choose'),tr=q('trap'),me=q('meaning'),pk=pickKeys(x=>x===id,uIdx(u.id)),cn=chainKeys(id);
+ const ch=q('choose'),tr=q('trap'),me=q('meaning'),cn=chainKeys(id);
  /* a new sentence is taken once along the four lessons, and may come back later in a harder form; whatever is left is new in the test */
  const used=new Set();const take=(list,k)=>{const o=[];for(const i of list){if(o.length>=k)break;if(!used.has(i)){used.add(i);o.push(i)}}return o};
  const idx=E.map(x=>x.i),len0=i=>words(t.examples[i].e).length,tileOk=idx.filter(i=>len0(i)>=3&&len0(i)<=10),gr=WG.filter(i=>wagOf(id,i).some(gramK));
@@ -94,16 +91,16 @@ function lessonKeys(id,n){const t=TM[id],u=UM[TU[id]],E=easyEx(id),WG=wagEx(id).
  const or=(...k)=>k.find(x=>x&&mk(x))||null;
  const out=n===0?['tip:'+id+':0',or(gp(A0[0]),ch[0]),ex('hear',A2[0],':1'),'tip:'+id+':1',or(gp(A0[1]),ch[1]),'match:'+id+':0',me[0],or(ex('best',A0[2]),tr[0]),ex('tiles',A1[0]),ch[0],or(ex('rep',A0[0]),ex('rep',A2[0]))]
   :n===1?['tip:'+id+':2',or(gp(B0[0]),ch[1]),ex('tiles',B1[0]),ex('say',B1[0],':1'),tr[0],ex('wag',B2[0]),or(ex('hear',A0[1],':2'),ex('hear',A1[0],':1')),ch[1],ex('tiles',B1[1]),or(ex('best',B0[1]),me[1]),ex('htiles',A1[0]),ex('say',B1[1],':1'),ex('tiles',B1[2])]
-  :n===2?(()=>{/* two of the traps become "fix the mistake": the typical mistake of this structure, in its own sentences */const fx=fxKeys(id,2);return ['tip:'+id+':3',pqKey(id,0),pk[0]||me[2],tr[1],or(gp(C0[0]),ch[3]),pqKey(id,1),pk[1]||ch[3],ex('say',B1[2],':2'),fx[0]||tr[2],ex('wag',C1[0]),ex('say',C1[0],':2'),ch[3],fx[1]||tr[3]||me[2]]})()
-  :n===3?[ex('rep',B1[1]),ex('say',A1[0],':2'),ex('say',B1[0],':2'),cn[0],ex('say',D0[0],':2'),ex('say',D0[1],':2'),or(ex('htiles',B1[2]),ex('tiles',B1[2])),pk[2]||or(ex('best',B0[0]),me[1]),ex('say',D1[0],':3'),ex('say',D1[1],':3'),'me:'+id]
+  :n===2?(()=>{/* two of the traps become "fix the mistake": the typical mistake of this structure, in its own sentences */const fx=fxKeys(id,2);return ['tip:'+id+':3',pqKey(id,0),me[2],tr[1],or(gp(C0[0]),ch[3]),pqKey(id,1),ex('say',B1[2],':2'),fx[0]||tr[2],ex('wag',C1[0]),ex('say',C1[0],':2'),ch[3],fx[1]||tr[3]||me[2]]})()
+  :n===3?[ex('rep',B1[1]),ex('say',A1[0],':2'),ex('say',B1[0],':2'),cn[0],ex('say',D0[0],':2'),ex('say',D0[1],':2'),or(ex('htiles',B1[2]),ex('tiles',B1[2])),or(ex('best',B0[0]),me[1]),ex('say',D1[0],':3'),ex('say',D1[1],':3'),'me:'+id]
   :(()=>{/* the test: sentences the lessons did not use come first, in a new order every time */
-   const met=new Set([0,1,2,3].flatMap(k=>lessonKeys(id,k)).filter(k=>/^(choose|trap|meaning|pick):/.test(k)));const no=l=>pick(l.filter(k=>k&&!met.has(k)),99);
+   const met=new Set([0,1,2,3].flatMap(k=>lessonKeys(id,k)).filter(k=>/^(choose|trap|meaning):/.test(k)));const no=l=>pick(l.filter(k=>k&&!met.has(k)),99);
    const fresh=pick(idx.filter(i=>!used.has(i)),99).concat(pick(t.examples.map((e,i)=>i).filter(i=>!idx.includes(i)&&!t.examples[i].x),99),pick([...used],99)),len=i=>words(t.examples[i].e).length;
    /* the same sentence never shows up twice in one test: one question would give the answer to another */
    const said=new Set(),o=[],txt=k=>{const x=mk(k);if(!x)return '';const s=x.src;return sameS(x.type==='choose'?String(s.s).replace(/_+/,s.o[0]):x.type==='trap'?s.o[0]:x.type==='meaning'?s.s:s.e)};
    const add=(list,n)=>{for(const k of list){if(!n)break;const s=txt(k);if(!s||said.has(s))continue;said.add(s);o.push(k);n--}return n};
    const tl=fresh.filter(i=>tileOk.includes(i)).map(i=>'tiles:'+id+':'+i),sp=fresh.filter(i=>len(i)>=3&&len(i)<=(idx.includes(i)?12:15)).map(i=>'speak:'+id+':'+i);
-   add(no(ch),2);add(no(tr),1);add(no(pk),1);add(tl,2);add([...no(me),...no(ch),...no(tr)],4-o.filter(k=>!/^tiles/.test(k)).length);const A=o.slice();o.length=0;add(sp,2);const B=o.slice();o.length=0;add(tl,6-A.length);
+   add(no(ch),2);add(no(tr),1);add(tl,2);add([...no(me),...no(ch),...no(tr)],4-o.filter(k=>!/^tiles/.test(k)).length);const A=o.slice();o.length=0;add(sp,2);const B=o.slice();o.length=0;add(tl,6-A.length);
    const q=A.filter(k=>!/^tiles/.test(k)),b=[...A.filter(k=>/^tiles/.test(k)),...o];return [q[0],b[0],q[1],B[0],q[2],b[1],q[3],...b.slice(2),B[1]]})();
  const seen=new Set();return out.filter(k=>k&&!seen.has(k)&&seen.add(k)&&mk(k))}
 /* reading never comes twice in a row: a question moves up between */
@@ -134,7 +131,7 @@ function warmItems(){const out=[],used=new Set(),tail=[];const add=(k,m)=>{if(!k
  pick(nearDue().filter(k=>!/^v[hesm]:/.test(k)),4).forEach(k=>add(k));
  /* the learner's own mistakes that keep coming back: fix them */
  fxWarm(2).forEach(k=>add(k));
- const L=nearTools();let g=0;while(out.length<8&&L.length&&g++<40){const id=L[Math.floor(Math.random()*L.length)];add(one([['gap','meaning'],['best','choose'],['tiles','wag'],['pick','chunk']][g%4],id))}
+ const L=nearTools();let g=0;while(out.length<8&&L.length&&g++<40){const id=L[Math.floor(Math.random()*L.length)];add(one([['gap','meaning'],['best','choose'],['tiles','wag'],['chunk','gap']][g%4],id))}
  /* and at the end, whole sentences aloud: from what was said least */
  const sd=id=>(P.tools[id]||{}).say||0;nearTools().filter(id=>!memDue().slice(0,2).includes(id)).sort((a,b)=>sd(a)-sd(b)+Math.random()*6-3).slice(0,3).forEach(id=>tail.push(sayOf(id)));
  return spread(out).concat(tail.filter(k=>k&&!used.has(k)).map(mk).filter(Boolean))}
@@ -142,12 +139,12 @@ function warmItems(){const out=[],used=new Set(),tail=[];const add=(k,m)=>{if(!k
 function talkItems(uid){const L=nearTools();if(!L.length)return [];const LS=new Set(L),lim=Math.max(...L.map(id=>uIdx(TU[id])));const own=uid&&UM[uid]?UM[uid].tools.map(t=>t.id).filter(x=>LS.has(x)):[];const rcnt=own.length?own:L.slice().sort((a,b)=>(lesOf(b).t||0)-(lesOf(a).t||0)).slice(0,3);
  const from=(ty,n)=>{const a=pick(pool(ty,new Set(rcnt)).filter(k=>!RECENT.includes(k)),n),b=pick(pool(ty,LS).filter(k=>!a.includes(k)),n);const o=[];for(let i=0;i<n;i++){const x=(i%2?b:a).shift()||a.shift()||b.shift();if(x)o.push(x)}return o};
  const S0=from('speak',16).filter(k=>words(mk(k).src.e).length<=12);const sayK=(l,n)=>S0.splice(0,n).map(k=>k.replace('speak:','say:')+':'+l);
- const pk=pick(pickKeys(id=>LS.has(id),lim),2),cn=from('chain',1),rp=S0.splice(0,1).map(k=>k.replace('speak:','rep:'));
- return [...rp,pk[0],...sayK(2,2),cn[0],pk[1],...sayK(3,3)].filter(Boolean).map(mk).filter(Boolean)}
+ const cn=from('chain',1),rp=S0.splice(0,1).map(k=>k.replace('speak:','rep:'));
+ return [...rp,...sayK(2,3),cn[0],...sayK(3,3)].filter(Boolean).map(mk).filter(Boolean)}
 /* the test of a whole unit. It also opens the unit for someone who already knows it. */
 function gateItems(u){const out=[],used=new Set();const one=(tys,id)=>{for(const ty of tys){const k=pick(pool(ty,id).filter(k=>!RECENT.includes(k)&&!used.has(k)),1)[0]||pick(pool(ty,id).filter(k=>!used.has(k)),1)[0];if(k){used.add(k);return mk(k)}}return null};
  const R=[['choose','gap'],['tiles'],['trap','best'],['speak']];R.forEach((r,j)=>{if(j===2&&u.tools.length>2)return;u.tools.forEach(t=>out.push(one(r,t.id)))});
- const ids=new Set(u.tools.map(t=>t.id));pick(pickKeys(x=>ids.has(x),uIdx(u.id)),1).forEach(k=>out.push(mk(k)));oldKeys(u.tools[0].id,3).map(mk).filter(x=>x&&!ids.has(x.t)).slice(0,2).forEach(x=>{x._old=true;out.push(x)});
+ const ids=new Set(u.tools.map(t=>t.id));oldKeys(u.tools[0].id,3).map(mk).filter(x=>x&&!ids.has(x.t)).slice(0,2).forEach(x=>{x._old=true;out.push(x)});
  return spread(out.filter(Boolean))}
 const planOf=()=>{rollDay();return P.daily.plan=P.daily.plan&&typeof P.daily.plan==='object'?P.daily.plan:{}};
 const planMark=k=>{planOf()[k]=1;save()};
@@ -262,6 +259,3 @@ function drawChain(it,open){const C=it.src.L,p=it._p,base=C[p],nx=C[p+1],el=$('#
 function chainSelf(v){const it=S.items[S.i];if(!it||it._done)return;if(!v)it._bad++;it._p++;const C=it.src.L;
  if(it._p<C.length-1){drawChain(it,false);window.scrollTo(0,0);return}
  it._done=true;const ok=it._bad<=1;finish(it,ok);$('#chn').innerHTML=`<div class="seen">${C.map(x=>`<div class="row" style="flex-wrap:nowrap;padding:4px 0">${playBtn(x.c.text)}<div class="ltr" style="flex:1;font-size:18px;font-weight:500">${esc(x.c.text)}</div></div>`).join('')}</div>`;putSheet(sheet(ok,{t:ok?'השרשרת הושלמה!':'עברת את כולה. היא תחזור.',short:'אמור את כולם ברצף, מהר יותר.'}));window.scrollTo(0,0)}
-/* after a choice: the sentence, with the words that decided */
-function pickFb(s){const c=s.c.split('…')[0].trim(),i=s.h.indexOf(c);const h=i<0?esc(s.h):esc(s.h.slice(0,i))+'<mark>'+esc(s.h.slice(i,i+c.length))+'</mark>'+esc(s.h.slice(i+c.length)),L=window.PICKL[s.o[0]];
- return `<p style="font-size:19px;margin-bottom:4px">${h}</p><p class="mut">${esc(L.n)} <bdi dir="ltr" class="en nb">(${esc(L.x)})</bdi></p><div class="row" style="flex-wrap:nowrap">${playBtn(s.e)}<div class="ltr" style="flex:1;font-size:20px;font-weight:700;color:var(--teal)">${esc(s.e)}</div></div>${rest1(s.y)}${foldBd(s.e,true,s.y)}`}

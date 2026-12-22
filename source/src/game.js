@@ -21,7 +21,6 @@ const ty=(...k)=>d=>k.reduce((a,x)=>a+(d.types[x]||0),0),se=(...k)=>d=>k.reduce(
 const QUESTS={
  lesson:{t:'סיים שיעור אחד',n:1,v:se('lesson','check'),go:()=>nextUp().attr},
  talk:{t:'סיים סבב ״לדבר״',n:1,v:se('talk'),go:()=>'data-act="talk"'},
- pick:{t:'בחר נכון מבנה ל־4 משפטים',n:4,v:ty('pick'),go:()=>modeAttr('pick','איזה מבנה?')},
  correct15:{t:'ענה נכון על 15 שאלות',n:15,v:d=>d.correct,go:()=>nextUp().attr},
  correct25:{t:'ענה נכון על 25 שאלות',n:25,v:d=>d.correct,go:()=>nextUp().attr},
  spoken5:{t:'אמור 5 משפטים בקול',n:5,v:d=>d.spoken,go:()=>'data-act="talk"'},
@@ -43,7 +42,7 @@ const QUESTS={
  listen:{t:'הקשב לשיחה וענה',n:1,v:se('listen'),go:()=>'data-act="go" data-h="listen-'+nextTalk()+'"'}
 };
 function pickQuests(day){const r=seeded('fq'+day);const pick=a=>a[Math.floor(r()*a.length)];
- const c=['lesson','lesson','lesson','talk','talk','pick','mixed','shadow','trap5','tiles4','trans','listen','listen','flow','flow','trip','bridge','bridge','chat','chat'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
+ const c=['lesson','lesson','lesson','talk','talk','mixed','shadow','trap5','tiles4','trans','listen','listen','flow','flow','trip','bridge','bridge','chat','chat'];if(dueKeys().length)c.push('review','review');if(Object.keys(P.err).some(k=>!k.startsWith('type_')&&P.err[k]>0))c.push('weak');if(AIKEY)c.push('mine');
  return [pick(['correct15','correct15','correct25']),pick(['spoken5','spoken10','speak3']),pick(c)]}
 function blankDaily(d){return {d,correct:0,spoken:0,mine:0,sess:{},types:{},q:pickQuests(d),done:{},all:0,clear:0}}
 function rollDay(){const t=today();if(!P.daily||P.daily.d!==t)P.daily=blankDaily(t);else if(P.daily.q.some(q=>!QUESTS[q]))P.daily.q=P.daily.q.filter(q=>QUESTS[q]);

@@ -143,7 +143,6 @@ RIGHT = """() => { const q = [...document.querySelectorAll('#opts button')].map(
     const qs = ((document.querySelector('.sess .q.ltr') || {}).textContent || '').replace(/\\u00a0+/g, '_').replace(/\\s+/g, ' ').trim(), one = s => String(s || '').replace(/_+/g, '_').replace(/\\s+/g, ' ').trim();
     for (const exact of [true, false]) for (const u of window.UNITS) for (const ty of ['choose', 'traps', 'meaning']) for (const s of u[ty] || []) if (same(s.o) && (!exact || one(s.s) === qs || h.includes(String(s.h || '').trim()))) return s.o[0];
     if (document.querySelector('.tripq')) for (const [he, en] of LEGS) { const m = en.split('*')[1]; if (h.includes(he) && q.includes(m)) return m; }
-    for (const s of window.PICKS) if (h.includes(s.h)) return q.find(v => v === s.o[0] || v === window.PICKL[s.o[0]].n) || null;
     for (const t of T) { for (const c of t.chunks) if (h.includes(c.h.trim()) && q.includes(c.e)) return c.e; for (const p of t.pairs) for (const s of [p.a, p.b]) if (h.includes(s[1].trim()) && q.includes(s[0]) && q.includes(s === p.a ? p.b[0] : p.a[0])) return s[0]; }
     const sen = (document.querySelector('.sess .q.ltr') || {}).textContent || ''; for (const v of q) { const s = sen.replace(/\\u00a0+/, v); if (T.some(t => t.examples.some(e => e.e === s))) return v; }
     return null; }""".replace("LEGS", LEGS)
@@ -723,7 +722,7 @@ def main():
         sp.close()
 
         # the coach's part ends here; practice modes of the new steps
-        for m in ("pick", "wag", "chain", "tiles", "shadow", "weak"):
+        for m in ("wag", "chain", "tiles", "shadow", "weak"):
             check(run_session(pg, m, shelf="talk" if m == "shadow" else "build"), f"practice mode {m} did not reach the summary")
 
         # phase 3: the map, XP and achievements

@@ -54,7 +54,7 @@ function coachSteps(){const c=coachDay();
  return st}
 const coachMark=k=>{const c=coachDay();if(!c[k]){c[k]=1;save()}};
 /* the round that pushes the targets one step: to build, to say, or (for a structure that is said already) the fast train */
-const CLW=[null,{tiles:3,htiles:2,wag:2,gap:2,trap:2,pick:1,choose:1},{speak:4,trans:3,chain:1,tiles:1,pick:1},{speak:3,trans:3,pick:2,chain:1}];
+const CLW=[null,{tiles:3,htiles:2,wag:2,gap:2,trap:2,choose:2},{speak:4,trans:3,chain:1,tiles:2},{speak:4,trans:3,chain:1,tiles:1}];
 function coachItems(ids){const keys=[],items=[];
  const add=(id,n,W)=>{const k0=keys.length;fill(keys,k0+n,W,{[id]:1});keys.slice(k0).forEach(k=>{const it=mk(k);if(!it)return;if(it.type==='trans')it.t=id;items.push(it)})};
  ids.forEach(id=>add(id,ids.length>2?4:5,CLW[Math.max(1,Math.min(3,flLv(id)))]));
