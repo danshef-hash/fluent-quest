@@ -3,22 +3,31 @@
    sentence from parts (content_gen.js): who, a verb with its Hebrew forms, what comes after it, a time word, and one of
    24 structures in its forms (statement, negative, question, question word). The Hebrew carries the clue (כל בוקר, עכשיו,
    אתמול, כבר שעתיים, אף פעם לא, אם…), and the learner chooses the structure and says the sentence in English.
+   Nothing is built unless it was approved: every object lists the frames it was read in (a habit with these time words,
+   a plan, a task that can be "not done yet"…), and genSpec lets a sentence through only inside those frames. A sentence
+   that is correct but that nobody would say (My boss is sleeping on the sofa right now) is not a sentence of the generator.
    A generated sentence is a "speak" item of the practice (practice.js): the same screen, the checker, the reason, the
    points, the tool's counters and the review. Its key holds the parts, so mk() can build it again:
      gen:<structure>:<form>:<who>:<verb>:<object>:<time>:<extra>
    genSpec checks that the parts go together, genMk builds the item, genKeys draws a round, vGen is the screen.
    P.gen = {sel: the structures that were chosen, k: {structure: [right, answered]}}. */
 const GEN={S:{},SL:[],V:{},VL:[],HAVE:[],BE:[],T:{},EV:[],PAIRS:[]};
-const genList=s=>String(s).split(';').map(x=>{const i=x.indexOf('='),e=x.slice(0,i),m=(e.match(/^[!\-*^~&%+#]+/)||[''])[0];return {e:e.slice(m.length),h:x.slice(i+1),m}});
+/* the frames of an object: "H:ame.F.A+" → {H:'ame',F:true,A:'+'}. A and S without a sign are both signs, D1 and D2 without letters are all four. */
+function genFrames(s){const f={};String(s||'').split('.').forEach(t=>{if(!t)return;const i=t.indexOf(':');let k=i>0?t.slice(0,i):t,v=i>0?t.slice(i+1):true;
+  if(i<0&&/[+-]$/.test(t)){k=t.slice(0,-1);v=t.slice(-1)}if(v===true&&(k==='A'||k==='S'))v='+-';if(v===true&&k==='D1')v='21mt';if(v===true&&k==='D2')v='36s2';f[k]=v});return f}
+/* a list of objects: [who]English=Hebrew@frames */
+const genList=s=>String(s).split(';').map(x=>{const i=x.indexOf('='),e=x.slice(0,i),m=(e.match(/^[&%$<+1^]+/)||[''])[0],r=x.slice(i+1),j=r.indexOf('@');return {e:e.slice(m.length),h:j<0?r:r.slice(0,j),m,f:genFrames(j<0?'':r.slice(j+1))}});
 (function(){
  window.GEN_SUBJ.split('\n').forEach(l=>{const [id,w,k,he,p,o,cx]=l.split('|');const s={id,w,k,he,p:+p,o,cx:cx||'',np:!/^(I|you|he|she|we|they)$/.test(w)};GEN.S[id]=s;GEN.SL.push(s)});
- window.GEN_VERBS.split('\n').forEach(l=>{const [id,b,p,pp,inf,pr,pa,fu,fl,K,ob]=l.split('|');const v={id,b,p,pp,inf,pr:pr.split(' '),pa:pa?pa.split(' '):null,fu:fu?fu.split(' '):null,fl:fl||'',K:K?K.split(','):null,o:genList(ob)};GEN.V[id]=v;GEN.VL.push(v)});
+ window.GEN_VERBS.split('\n').forEach(l=>{const [id,b,p,pp,inf,pr,pa,fu,fl,wh,ob]=l.split('|');const v={id,b,p,pp,inf,pr:pr.split(' '),pa:pa?pa.split(' '):null,fu:fu?fu.split(' '):null,fl:fl||'',w:genFrames(wh),o:genList(ob)};GEN.V[id]=v;GEN.VL.push(v)});
  GEN.HAVE=genList(window.GEN_HAVE);
- GEN.BE=window.GEN_BE.split('\n').map(l=>{const [a,d]=l.split('|'),i=a.indexOf('='),h=a.slice(i+1),w=h.split(' ');return {e:a.slice(0,i),h:w.length===3?w:[h,h,h],d:d||''}});
+ GEN.BE=window.GEN_BE.split('\n').map(l=>{const [a,d,pt,cl]=l.split('|'),i=a.indexOf('='),h=a.slice(i+1),w=h.split(' ');return {e:a.slice(0,i),h:w.length===3?w:[h,h,h],d:d||'',p:pt||'',m:cl||''}});
  Object.keys(window.GEN_TIME).forEach(k=>GEN.T[k]=genList(window.GEN_TIME[k]));
  GEN.EV=window.GEN_EVENTS.split('\n').map(l=>{const [h,e,s]=l.split('|');return {h,e,s:s||''}});
  GEN.PAIRS=window.GEN_PAIRS.split('\n').map(l=>l.split('>').map(x=>{const i=x.indexOf(':'),v=GEN.V[x.slice(0,i)];return [v,v?v.o.findIndex(o=>o.e===x.slice(i+1)):-1]}));
 })();
+/* the letters of the time words in the frames, by the order of the lists in GEN_TIME, and of the events in GEN_EVENTS */
+const GLT={freq:'amkstew',past:'ynwdmsoalt',fut:'twnmsy',day:'0dtn',hours:'21mt',years:'36s2',ev:'camrgpd'};
 /* the structures, in the order of the course: [id, what you want to say, the English name] */
 const GENKIND=[['be','תיאור או מקום','am / is / are'],['ps','הרגל או עובדה','present simple'],['hv','יש לי, אין לי','have / has'],['can','יכול','can'],
  ['was','תיאור או מקום, בעבר','was / were'],['past','קרה ונגמר','past simple'],['pc','קורה עכשיו','present continuous'],['pastc','הייתי באמצע','past continuous'],
@@ -29,8 +38,9 @@ const GENKIND=[['be','תיאור או מקום','am / is / are'],['ps','הרגל
 const GENIDS=GENKIND.map(x=>x[0]);
 const GENF={be:['+','-','?'],ps:['+','-','?','qa','qw','qn','qy'],hv:['+','-','?'],can:['+','-','?'],was:['+','-','?'],past:['+','-','?','qa','qn','qy'],pc:['+','-','?','qa'],pastc:['+'],going:['+','-','?','qa','qn'],will:['+','-','?'],must:['+','-','?'],should:['+','-','?'],
  ever:['+','-','?'],just:['+'],yet:['-','?'],dur:['+','qh'],durb:['+','qh'],used:['+','-','?'],if1:['+'],if2:['+'],if3:['+'],might:['+','-'],want:['+','-','?'],shh:['+','-']};
-/* how many time words and extras a structure has (the sizes of the loops) */
-const GENT={ps:7,was:8,past:8,pc:3,going:5,will:6,can:4,must:4,might:6,dur:8,durb:4},GENX={will:3,pastc:GEN.EV.length,just:2,want:GEN.SL.length};
+/* how many time words and extras a structure has (the sizes of the loops).
+   present simple: 0-6 the frequency words, 7 none (a fact), 8 usually, 9 always. will and might: 0 none, then the future words. */
+const GENT={ps:10,was:10,past:10,pc:3,going:6,will:7,can:4,must:4,might:7,dur:8,durb:4},GENX={will:3,pastc:GEN.EV.length,just:2,want:GEN.SL.length};
 /* the tool that teaches a structure in a form */
 function genTool(k,f){const q=f==='?'||f[0]==='q';
  return {be:f==='+'?'be1':'beq',ps:f==='+'?'ps':f==='-'?'psn':f==='?'?'doq':'whq',hv:'hv',can:q?'canr':'can',was:'pst',past:f==='+'?'pst':'pstq',pc:'pc',pastc:'psc',going:'gt',will:'wil',must:'must',should:'shd',ever:'ever',just:'just',yet:'yet',dur:'dur',durb:'dur',used:'usd',if1:'if1',if2:'if2',if3:'if3',might:'mby',want:'wantto',shh:'shh'}[k]}
@@ -38,7 +48,7 @@ function genTool(k,f){const q=f==='?'||f[0]==='q';
 /* ---------- Hebrew ---------- */
 const GPR=[0,0,1,0,1,2,2,2],GPA=[0,1,1,2,3,4,5,6],GFU=[0,1,2,3,1,4,5,6];
 const GHAYA=['הייתי','היית','היית','היה','הייתה','היינו','הייתם','היו'],GDAT=['לי','לך','לך','לו','לה','לנו','לכם','להם'];
-const GHW={can:['יכול','יכולה','יכולים'],must:['חייב','חייבת','חייבים'],need:['צריך','צריכה','צריכים'],go:['הולך','הולכת','הולכים'],want:['רוצה','רוצה','רוצים']};
+const GHW={can:['יכול','יכולה','יכולים'],know:['יודע','יודעת','יודעים'],must:['חייב','חייבת','חייבים'],need:['צריך','צריכה','צריכים'],go:['הולך','הולכת','הולכים'],want:['רוצה','רוצה','רוצים']};
 const gJ=(...a)=>a.filter(Boolean).join(' ');
 const gPr=(V,S)=>V.pr[GPR[S.p]],gPa=(V,S)=>V.pa[GPA[S.p]],gFu=(V,S)=>V.fu[GFU[S.p]],gW=(k,S)=>GHW[k][GPR[S.p]];
 const gDat=S=>S.np?'ל'+(S.he[0]==='ה'?S.he.slice(1):S.he):GDAT[S.p];
@@ -79,78 +89,79 @@ function genEn(st,form,S,V,o={}){const sub=S.w,he=S.k==='he3',q=form==='?'||form
  const tail=gJ(o.obj,o.end,o.time);return s+(tail?' '+tail:'')+(o.raw?'':q?'?':'.')}
 
 /* ---------- which parts go together ---------- */
-const GCLASH=[[/breakfast/,/evening|night|every week/],[/lunch/,/morning|evening|night|every week/],[/dinner/,/morning|every week/],[/\b(early|at (five|six|eight|nine))\b/,/night|morning|evening/],[/\btoday\b/,/./]];
-const gClash=(o,t)=>!!o&&!!t&&GCLASH.some(([a,b])=>a.test(o)&&b.test(t));
-/* my boss … the boss, the kids … the kids to school: who does it is not also what comes after the verb */
+/* my boss … the boss, the manager … to the manager: who does it is not also what comes after the verb */
 const gSelf=(S,o)=>S.np&&new RegExp('\\b'+S.w.split(' ').pop()+'\\b','i').test(o||'');
-/* my boss does not sleep on the sofa in these sentences, and my parents do not fix the bug */
-const gFits=(S,V,O)=>!(S.cx==='w'&&(V.fl.includes('P')||O.m.includes('&'))||S.cx==='h'&&O.m.includes('%'));
-/* a verb fits a structure by its flags, or by the list of structures in its line */
-function genVerbOk(k,V){const F=V.fl,has=c=>F.includes(c),st=has('s');if(V.K&&!V.K.includes(k))return false;
- switch(k){
-  case 'ps':return !has('n');
-  case 'pc':return has('c')||!st&&!has('n')&&!has('t');
-  case 'past':return !!V.pa&&(!st||!!V.K);
-  case 'pastc':return has('c');
-  case 'going':return !st&&V.id!=='go';
-  case 'will':case 'might':case 'want':return !st&&!has('F')&&!!V.fu;
-  case 'can':case 'should':case 'must':return !st||!!V.K;
-  case 'used':return has('u');
-  case 'ever':case 'just':case 'yet':return !!V.pa&&!has('X');
-  case 'shh':return !!V.pa;
-  case 'dur':return has('h')||has('l')}
- return false}
-/* an object fits a structure by its marks: ! a task, - once, * only "ever", ^ also "ever", ~ has its own time */
-function genObjOk(k,O){const m=O.m,has=c=>m.includes(c);
- switch(k){
-  case 'ever':return has('*')||has('^');
-  case 'just':case 'yet':case 'shh':return has('!');
-  case 'ps':case 'used':return !has('*')&&!has('-');
-  case 'pc':case 'pastc':return !has('*')&&!has('~');
-  case 'dur':return !has('*')&&!has('~')&&!has('#')}
- return !has('*')}
-const GDAYT={past:[0,3,5,7],fut:[0,4]};
+/* Everyone stays in their own world: my boss and the manager do not cook dinner or sleep on the sofa (P, &), family, friends
+   and neighbors do not fix the bug (%), my parents do not study for the exam (<), and the client does only what is marked $.
+   1 is what one person does (finds a new job, works at a bank): not for we, they, my parents, my friends.
+   A group (my parents, my friends, our neighbors) is not at the office with me: it does only what is marked ^. */
+const gGroup=S=>S.np&&S.p===7;
+const gDom=(S,m)=>!(/[wc]/.test(S.cx)&&m.includes('&')||/[ho]/.test(S.cx)&&m.includes('%')||(S.cx==='o'||S.id==='nb')&&m.includes('<')||S.p>=5&&m.includes('1')||gGroup(S)&&!m.includes('^'));
+/* "want someone to": who wants and who does it are from one world. My neighbors and my friends do not want things from
+   others here, my sister and my parents do not want office tasks (% or $) and the client wants only them. "my boss" and
+   "my sister" do it only for I (I want my sister to…), or my sister for my parents, and the boss, the manager and the
+   client are asked only for what the client can do ($: I want the manager to read the contract). */
+const gWant=(S,S2,O)=>{const of=/[%$]/.test(O.m);return !/^(nb|fr)$/.test(S.id)&&S2.id!=='nb'&&!(/[ho]/.test(S.cx)&&of)&&!(S.cx==='c'&&!of)&&(!S2.cx||(S.id==='i'||S.id==='par'&&S2.id==='sis')&&(!/[wc]/.test(S2.cx)||O.m.includes('$')))};
+/* and about our neighbors I know only what can be seen from next door: where they live and travel, what they buy, sell and build */
+const GENNB=/^(live|sell|buy|rent|build|fly|visit|drive|speak|listen|fix|come|work)$/;
+const gFits=(S,V,O)=>gDom(S,O.m)&&!(S.id==='nb'&&V&&!GENNB.test(V.id))&&!(/[wc]/.test(S.cx)&&V&&V.fl.includes('P'))&&(S.cx!=='c'||O.m.includes('$'));
 const genSame=(a,b)=>a.id===b.id||a.k==='you'&&b.k==='you'||/^(i|we)$/.test(a.id)&&/^(i|we)$/.test(b.id);
-/* the parts of a key, checked. null when they do not go together */
+/* N alone: right now and at the moment. N:m only at the moment (is learning English), N:r only right now */
+const gNow=(N,ti)=>!!N&&(N===true||N.includes('rm'[ti]));
+/* the frame that a structure needs on the object (genSpec checks the rest) */
+const GENNEED={ps:['H','F','Y'],past:['P'],pc:['N','W'],pastc:['K'],going:['G'],will:['V','O'],might:['G','V'],can:['C'],must:['M'],should:['A'],used:['U'],ever:['E'],just:['J'],yet:['J'],shh:['S'],dur:['D1','D2'],want:['T']};
+/* the parts of a key, checked. null when they do not go together.
+   Telling someone about themselves is odd (You drink coffee every morning), so in the structures that tell what is,
+   "you" comes in questions (and in "You haven't sent it yet"). A question about myself is odd too (Do I work from home?). */
 function genSpec(k,f,sid,vid,oi,ti,x){const S=GEN.S[sid];if(!S||!GENF[k]||!GENF[k].includes(f))return null;oi=+oi||0;ti=+ti||0;x=+x||0;
- const q=f==='?'||f[0]==='q',sp={k,f,S,oi,ti,x};
- if(k==='be'||k==='was'||k==='durb'){const O=GEN.BE[oi];if(!O||vid!=='be'||x)return null;sp.O=O;const pl=O.d.includes('d')?'days':O.d.includes('s')?'hours':'';
-  if(k==='be'){if(ti||q&&S.id==='i')return null}
-  else if(k==='was'){const T=GEN.T.past[ti];if(!T||O.d.includes('n'))return null;sp.T=T}
-  else{const T=pl&&GEN.T[pl][ti];if(!T||q&&(S.id==='i'||ti))return null;sp.T=T}
-  return sp}
- if(k==='hv'){const O=GEN.HAVE[oi];if(!O||vid!=='have'||ti||x||q&&S.id==='i'||gSelf(S,O.e)||f==='-'&&O.m.includes('+'))return null;sp.O=O;return sp}
+ const q=f==='?'||f[0]==='q',neg=f==='-',you=S.k==='you',us=S.id==='we',me=S.id==='i',mine=me||us,sp={k,f,S,oi,ti,x};
+ /* what do I know about our neighbors? What they have, where they are and what they did, not what they have to do today */
+ if(S.id==='nb'&&/^(pc|pastc|can|must|should|shh|want|dur)$/.test(k)||S.id==='nb'&&(f==='qa'||f==='qw'))return null;
+ if(k==='be'||k==='was'||k==='durb'){const O=GEN.BE[oi];if(!O||vid!=='be'||x||S.cx==='c'&&!O.m.includes('$')||gGroup(S)&&!O.m.includes('^')||q&&mine||you&&!q||neg&&O.m.includes('+'))return null;sp.O=O;
+  if(k==='be')return ti?null:sp;
+  if(k==='was'){const T=GEN.T.past[ti];if(!T||!O.p.includes(GLT.past[ti]))return null;sp.T=T;return sp}
+  const T=O.d&&GEN.T[O.d==='d'?'days':'hours'][ti];if(!T||q&&ti)return null;sp.T=T;return sp}
+ if(k==='hv'){const O=GEN.HAVE[oi];if(!O||vid!=='have'||ti||x||q&&me||q&&us&&O.m.replace('^','')!=='$'||!q&&you||gSelf(S,O.e)||!gDom(S,O.m)||neg&&O.m.includes('+')||S.cx==='c'&&!O.m.includes('$'))return null;sp.O=O;return sp}
  if(/^if[123]$/.test(k)){const P=GEN.PAIRS[+String(vid).slice(1)];if(!P||vid[0]!=='p'||oi||ti||x||P.some(p=>!p[0]||p[1]<0))return null;
   if(k==='if3'&&P.some(p=>p[0].id==='getup')||P.some(p=>gSelf(S,p[0].o[p[1]].e)||!gFits(S,p[0],p[0].o[p[1]])))return null;sp.P=P;return sp}
- const V=GEN.V[vid];if(!V||!genVerbOk(k,V))return null;const O=V.o[oi];if(!O||!genObjOk(k,O)||gSelf(S,O.e))return null;sp.V=V;sp.O=O;
- if(!gFits(k==='want'?GEN.SL[x]||S:S,V,O))return null;
- const own=O.m.includes('~'),fact=V.fl.includes('s')||V.fl.includes('t');
- const day=(key,i,none)=>{if(none&&!i)return true;if(none&&/^(lose|forget)$/.test(V.id))return false;const j=none?i-1:i,T=GEN.T[key][j];if(!T||gClash(O.e,T.e)||own&&!GDAYT[key].includes(j)||key==='fut'&&(j===1||j===3)&&!O.m.includes('-')&&!V.fl.includes('n'))return false;sp.T=T;return true};
+ const V=GEN.V[vid];if(!V)return null;sp.V=V;const told=you&&!q;
+ /* "What…?" and "Where…?" have no object: they are kept under the first one, and their frames are the verb's */
+ if(f==='qa'||f==='qw'){const W=V.w;if(oi||x||me||us&&k!=='going'||S.cx==='c'||/[wc]/.test(S.cx)&&V.fl.includes('P'))return null;sp.O=V.o[0];
+  if(f==='qw')return k==='ps'&&V.fl.includes('p')&&!ti?sp:null;
+  if(k==='ps'){if(ti===7)return W.F?sp:null;const T=GEN.T.freq[ti];if(!T||!W.H||!W.H.includes(GLT.freq[ti]))return null;sp.T=T;return sp}
+  if(k==='pc'){const T=GEN.T.now[ti];if(!T||ti>1||!gNow(W.N,ti))return null;sp.T=T;return sp}
+  if(k!=='past'&&k!=='going')return null;const key=k==='past'?'past':'fut',T=GEN.T[key][ti],L=W[k==='past'?'P':'G'];if(!T||!L||!L.includes(GLT[key][ti])||k==='going'&&V.id==='go')return null;sp.T=T;return sp}
+ const O=V.o[oi];if(!O||gSelf(S,O.e))return null;sp.O=O;const F=O.f;
+ if(!(GENNEED[k]||[]).some(n=>F[n])||!gFits(k==='want'?GEN.SL[x]||S:S,V,O))return null;
+ /* a time word of a list, when the frame has its letter */
+ const tm=(list,i,letters)=>{const T=GEN.T[list][i];if(!T||!letters||letters===true||!letters.includes(GLT[list][i]))return false;sp.T=T;return true};
  switch(k){
-  case 'ps':if(q&&S.id==='i'||x)return null;
-   if(f==='qa'&&(!V.fl.includes('w')||own)||f==='qw'&&(!V.fl.includes('p')||oi||ti)||f==='qn'&&(fact||own||ti))return null;
-   if(fact){if(ti)return null}else if(own){if(ti>1)return null;sp.usu=ti?['always','תמיד']:['usually','בדרך כלל']}
-   else if(f!=='qw'&&f!=='qn'){const T=GEN.T.freq[ti];if(!T||gClash(O.e,T.e)||f==='-'&&ti!==3&&ti!==6)return null;sp.T=T}
-   /* without its object the question is the same for every object: only the first one counts */
-   if((f==='qa'||f==='qw')&&oi!==V.o.findIndex(o=>genObjOk(k,o)&&(f!=='qa'||!o.m.includes('~'))))return null;
-   return sp;
-  case 'pc':{const T=GEN.T.now[ti];if(!T||x||ti===2&&!V.fl.includes('l')||q&&S.id==='i'||f==='qa'&&(!V.fl.includes('w')||oi!==V.o.findIndex(o=>genObjOk(k,o))))return null;sp.T=T;return sp}
-  case 'past':if(x||q&&S.id==='i'||f==='qa'&&(!V.fl.includes('w')||oi!==V.o.findIndex(o=>genObjOk(k,o))))return null;
-   if(f==='qn'){if(ti)return null;return sp}return day('past',ti)?sp:null;
-  case 'pastc':{const E=GEN.EV[x];if(!E||ti||E.s&&genSame(S,GEN.S[E.s]))return null;sp.E=E;return sp}
-  case 'going':if(x||q&&S.id==='i'||f==='qa'&&(!V.fl.includes('w')||oi!==V.o.findIndex(o=>genObjOk(k,o))))return null;
-   if(f==='qn'){if(ti)return null;return sp}return day('fut',ti)?sp:null;
-  case 'will':if(f==='+'?x>2||x===2&&!/^(i|we)$/.test(S.id):x)return null;if(V.fl.includes('I')&&S.id==='i')return null;return day('fut',ti,1)?sp:null;
-  case 'might':if(x||V.fl.includes('I')&&S.id==='i')return null;return day('fut',ti,1)?sp:null;
-  case 'can':case 'must':{if(x)return null;const T=GEN.T.day[ti];if(!T||T.e&&(gClash(O.e,T.e)||own&&ti===3))return null;if(T.e)sp.T=T;return sp}
-  case 'should':return ti||x||q&&S.k==='you'?null:sp;
-  case 'shh':return ti||x?null:sp;
-  case 'used':return ti||x||q&&S.id==='i'?null:sp;
-  case 'ever':return ti||x?null:sp;
-  case 'just':return ti||x>1?null:sp;
-  case 'yet':return ti||x||q&&S.id==='i'?null:sp;
-  case 'dur':{const L=V.fl.includes('l'),H=V.fl.includes('h'),yr=ti>=4;if(x||ti>7)return null;if(q){if(S.id==='i'||ti)return null;sp.long=L;return sp}if(yr?!L:!H)return null;sp.T=GEN.T[yr?'years':'hours'][ti%4];sp.long=yr;return sp}
-  case 'want':{const S2=GEN.SL[x];if(!S2||ti||genSame(S,S2)||gSelf(S2,O.e)||q&&S.id==='i'||V.fl.includes('I')&&S2.id==='i')return null;sp.S2=S2;return sp}}
+  case 'ps':if(x||q&&mine||told)return null;
+   if(f==='qn')return F.Qp&&F.H&&!ti?sp:null;if(f==='qy'&&!F.B)return null;
+   if(ti===7)return F.F&&!(neg&&F.F==='+')?sp:null;if(ti>7){if(!F.Y||ti>9)return null;sp.usu=ti===9?['always','תמיד']:['usually','בדרך כלל'];return sp}
+   return (!neg||ti===3||ti===6)&&tm('freq',ti,F.H)?sp:null;
+  case 'pc':{const T=GEN.T.now[ti];if(!T||x||q&&mine||told||!(ti===2?F.W:gNow(F.N,ti)))return null;sp.T=T;return sp}
+  case 'past':if(x||q&&me||q&&us&&!F.J||you&&!q&&!(neg&&F.J))return null;
+   if(f==='qn')return F.Q&&!ti?sp:null;if(f==='qy'&&!F.B)return null;
+   /* a negative only where it was expected to happen (didn't send the report), not "didn't meet an old friend" */
+   if(neg&&!F.x)return null;return tm('past',ti,F.P)?sp:null;
+  case 'pastc':{const E=GEN.EV[x];if(!E||ti||you||!F.K.includes(GLT.ev[x])||E.s&&genSame(S,GEN.S[E.s]))return null;sp.E=E;return sp}
+  case 'going':if(x||q&&me||told||V.id==='go'||neg&&!(F.x||F.Q))return null;if(f==='qn')return F.Q&&!ti?sp:null;return tm('fut',ti,F.G)?sp:null;
+  case 'will':if(V.fl.includes('I')&&me||V.fl.includes('F'))return null;
+   if(f==='+'&&x===2){if(!F.O||!/^(i|we)$/.test(S.id))return null}else if(x>(f==='+'?1:0)||!F.V)return null;
+   return !ti||tm('fut',ti-1,F.G)?sp:null;
+  case 'might':if(x||you||V.fl.includes('I')&&me||V.fl.includes('F')||neg&&!(F.V||F.J))return null;return !ti||tm('fut',ti-1,F.G)?sp:null;
+  case 'can':case 'must':{const L=F[k==='can'?'C':'M'];if(x||!L||L===true||neg&&L.includes('+')||!neg&&!q&&L.includes('-'))return null;if(k==='can'&&L.includes('k')){if(ti)return null;sp.know=1;return sp}
+   if(!L.includes(GLT.day[ti]))return null;if(ti)sp.T=GEN.T.day[ti];return sp}
+  case 'should':return ti||x||q&&you||!F.A.includes(neg?'-':'+')?null:sp;
+  case 'shh':return ti||x||!F.S.includes(neg?'-':'+')?null:sp;
+  case 'used':return ti||x||q&&mine||told||neg&&F.U==='+'?null:sp;
+  case 'ever':return ti||x||q&&mine||told||V.fl.includes('X')?null:sp;
+  case 'just':return ti||x>1||you||V.fl.includes('X')?null:sp;
+  case 'yet':return ti||x||q&&me||V.fl.includes('X')?null:sp;
+  case 'dur':{if(x||ti>7||q&&mine||told)return null;if(q){if(ti)return null;sp.long=!!F.D2;return sp}const yr=ti>=4,L=F[yr?'D2':'D1'];
+   if(!L||!L.includes(GLT[yr?'years':'hours'][ti%4]))return null;sp.T=GEN.T[yr?'years':'hours'][ti%4];sp.long=yr;return sp}
+  case 'want':{const S2=GEN.SL[x];if(!S2||ti||genSame(S,S2)||gSelf(S2,O.e)||!gDom(S,O.m.replace('1','')+'^')||!gWant(S,S2,O)||q&&mine||told||V.fl.includes('I')&&S2.id==='i'||V.fl.includes('F'))return null;sp.S2=S2;return sp}}
  return null}
 
 /* ---------- the reason: why this structure ---------- */
@@ -162,10 +173,10 @@ function genWhy(sp){const {k,f}=sp,q=f==='?'||f[0]==='q',neg=f==='-',T=sp.T&&sp.
   case 'hv':return '״יש לי״ באנגלית הוא have (עם he, she או it: has), ולא there is.'+(q||neg?' בשלילה ובשאלה עוזר do: don\'t have, Do you have.':'');
   case 'pc':return T+' אומר שזה קורה בזמן הזה ולא תמיד, ולכן am, is או are ואחריו הפועל עם ing. בעברית ההווה אחד, ובאנגלית יש הבדל בין עכשיו להרגל.';
   case 'past':return (T?T+' הוא זמן שכבר נגמר, ולכן past simple.':'שואלים מתי זה קרה, על משהו שכבר נגמר, ולכן past simple.')+(q||neg?' בשלילה ובשאלה did לוקח את העבר, והפועל חוזר לבסיס.':' הפועל בא בצורת העבר שלו.');
-  case 'pastc':return '״באמצע״ מתאר משהו שהיה בתהליך כשקרה דבר אחר, ולכן was או were ואחריו הפועל עם ing. החלק עם when בא בעבר פשוט.';
+  case 'pastc':return 'זה היה באמצע, בתהליך, כשקרה הדבר האחר, ולכן was או were ואחריו הפועל עם ing. מה שקרה בבת אחת, אחרי when, בא בעבר פשוט.';
   case 'going':return '״הולך ל…״ היא תוכנית שכבר הוחלט עליה, ולכן be + going to ואחריו הפועל בבסיס.';
   case 'will':return f==='+'&&sp.x===2?'״אל תדאג״ ואחריו הבטחה, או החלטה של הרגע: will, ובדיבור I\'ll. אחרי will הפועל בבסיס.':'מה שאתה חושב שיקרה הוא תחזית, ולכן will. אחרי will הפועל בבסיס, בלי to ובלי s.';
-  case 'can':return '״יכול ל…״ באנגלית can, ואחריו הפועל בבסיס, בלי to ובלי s.'+(q?' בשאלה can קופץ לפני מי שעושה.':'');
+  case 'can':return (sp.know?'״יודע ל…״ הוא יכולת, ובאנגלית can (לא know to), ואחריו הפועל בבסיס, בלי to ובלי s.':'״יכול ל…״ באנגלית can, ואחריו הפועל בבסיס, בלי to ובלי s.')+(q?' בשאלה can קופץ לפני מי שעושה.':'');
   case 'must':return neg?'״לא חייב״ אומר שאין חובה, ולכן don\'t have to. זה לא איסור: mustn\'t אומר ״אסור״.':'״חייב ל…״ היא חובה: have to, ועם he, she או it: has to.'+(q?' בשאלה עוזר Do או Does.':'');
   case 'should':return '״כדאי״ היא עצה, ולכן should, ואחריו הפועל בבסיס, בלי to.';
   case 'ever':return f==='+'?'״כבר … פעם״ הוא ניסיון בחיים, בלי זמן מסוים, ולכן have ואחריו הצורה השלישית.':neg?'״אף פעם לא״, עד היום: have never ואחריו הצורה השלישית. never כבר שולל, ולכן בלי not.':'״… פעם?״ שואל על ניסיון בחיים: Have או Has קופץ קדימה, ו־ever בא לפני הצורה השלישית.';
@@ -202,7 +213,7 @@ function genBuild(sp){const {k,f,S,V,O,T}=sp,q=f==='?'||f[0]==='q',neg=f==='-',e
    else if(f==='qy'){h=gJ('למה',who,gPa(V,S),O.h,Th)+'?';o.obj=O.e;o.time=Te}
    else{h=(dr?(q?gJ(gPa(V,S),O.h,Th):gJ(Th,lo,gPa(V,S),O.h)):gJ(S.he,lo,gPa(V,S),O.h,Th))+end;o.obj=O.e;o.time=Te}
    e=genEn('past',f,S,V,o);break}
-  case 'pastc':h=sp.E.h+', '+gJ(who,GHAYA[S.p],'באמצע',V.inf,O.h)+'.';e=gCap(sp.E.e)+', '+genEn('pastc','+',S,V,{obj:O.e,low:1});break;
+  case 'pastc':h=gJ(who,gPa(V,S),O.h,sp.E.h)+'. ('+GHAYA[S.p]+' באמצע)';e=genEn('pastc','+',S,V,{obj:O.e,raw:1})+' '+sp.E.e+'.';a.push(gCap(sp.E.e)+', '+genEn('pastc','+',S,V,{obj:O.e,low:1}));break;
   case 'going':{const o={wh:wh&&wh[1]};
    if(f==='qa'){h=gJ('מה',S.he,gW('go',S),V.inf,Th)+'?';o.time=Te}
    else if(f==='qn'){h=gJ('מתי',S.he,gW('go',S),V.inf,O.h)+'?';o.obj=O.e}
@@ -210,11 +221,12 @@ function genBuild(sp){const {k,f,S,V,O,T}=sp,q=f==='?'||f[0]==='q',neg=f==='-',e
    e=genEn('going',f,S,V,o);break}
   case 'will':{const inH='ש'+gJ(S.he,gFu(V,S),O.h,Th),o={obj:O.e,time:Te,low:1,raw:1},inE=genEn('will','+',S,V,o),inG=genEn('going','+',S,V,o);
    if(f==='+'&&sp.x===2){h='אל תדאג, '+gJ(S.he,gFu(V,S),O.h,Th)+'.';e="Don't worry, "+inE+'.'}
-   else{const L=f==='-'?['אני לא חושב ','I don\'t think ']:f==='?'?['אתה חושב ','Do you think ']:sp.x===1?['אני בטוח ','I\'m sure ']:['אני חושב ','I think '];h=L[0]+inH+end;e=L[1]+inE+end;a.push(L[1]+inG+end)}break}
+   else{const L=f==='-'?['אני לא חושב ','I don\'t think ']:f==='?'?[['אתה חושב ','את חושבת ','אתם חושבים '][S.k==='you'?GPR[S.p]:0],'Do you think ']:sp.x===1?['אני בטוח ','I\'m sure ']:['אני חושב ','I think '];h=L[0]+inH+end;e=L[1]+inE+end;a.push(L[1]+inG+end)}break}
   case 'might':{const o={obj:O.e,time:Te};h=gJ('אולי',S.he,lo,gFu(V,S),O.h,Th)+'.';e=genEn('might',f,S,V,o);a.push(e.replace(' might ',' may '),'Maybe '+genEn('will',f,S,V,Object.assign({low:1},o)));break}
-  case 'can':case 'must':h=gJ(S.he,lo,gW(k,S),V.inf,O.h,Th)+end;e=genEn(k,f,S,V,{obj:O.e,time:Te});break;
+  case 'can':case 'must':h=gJ(S.he,lo,gW(sp.know?'know':k,S),V.inf,O.h,Th)+end;e=genEn(k,f,S,V,{obj:O.e,time:Te});break;
   case 'should':h=gJ(lo,'כדאי',gDat(S),V.inf,O.h)+end;e=genEn('should',f,S,V,{obj:O.e});break;
-  case 'used':h=(V.fl.includes('t')?gJ('פעם',who,lo,gPa(V,S),O.h):gJ('פעם',who,lo,GHAYA[S.p],gPr(V,S),O.h))+end;e=genEn('used',f,S,V,{obj:O.e});break;
+  /* a state that is over is plain past in Hebrew (פעם גרתי בחיפה); a habit that is over is הייתי + the present (פעם הייתי שותה קפה), so that פעם is not read as "one time" */
+  case 'used':h=(!O.f.H&&!O.f.Y?gJ('פעם',who,lo,gPa(V,S),O.h):gJ('פעם',who,lo,GHAYA[S.p],gPr(V,S),O.h))+end;e=genEn('used',f,S,V,{obj:O.e});break;
   case 'ever':if(f==='+'){h=gJ(who,'כבר',gPa(V,S),'פעם',O.h)+'.';e=genEn('pp','+',S,V,{obj:O.e,end:'before'});a.push(genEn('pp','+',S,V,{obj:O.e}))}
    else if(neg){h=gJ(who,'אף פעם לא',gPa(V,S),O.h)+'.';e=genEn('pp','+',S,V,{adv:'never',obj:O.e});a.push(genEn('pp','-',S,V,{obj:O.e,end:'before'}),genEn('pp','-',S,V,{obj:O.e}),genEn('pp','-',S,V,{adv:'ever',obj:O.e}),genEn('pp','+',S,V,{adv:'never',obj:O.e,end:'before'}))}
    else{h=gJ(who,gPa(V,S),'פעם',O.h)+'?';e=genEn('pp','?',S,V,{adv:'ever',obj:O.e});a.push(genEn('pp','?',S,V,{obj:O.e,end:'before'}),genEn('pp','?',S,V,{obj:O.e}),genEn('pp','?',S,V,{adv:'ever',obj:O.e,end:'before'}))}break;
@@ -241,7 +253,7 @@ function genMk(key){const p=String(key).split(':');if(p[0]!=='gen'||p.length!==8
  const t=genTool(sp.k,sp.f);return {type:'speak',key,t:TM[t]?t:'other',src:genBuild(sp),gen:sp.k}}
 /* the verbs (or what stands in their place) that a structure can use */
 function genVerbs(k){if(k==='be'||k==='was'||k==='durb')return [['be',GEN.BE.length]];if(k==='hv')return [['have',GEN.HAVE.length]];if(/^if[123]$/.test(k))return GEN.PAIRS.map((p,i)=>['p'+i,1]);
- return GEN.VL.filter(V=>genVerbOk(k,V)).map(V=>[V.id,V.o.length])}
+ const W={ps:['H','F'],pc:['N'],past:['P'],going:['G']}[k]||[];return GEN.VL.filter(V=>V.o.some(o=>GENNEED[k].some(n=>o.f[n]))||W.some(n=>V.w[n])).map(V=>[V.id,V.o.length])}
 /* every sentence of a structure, by its key: for counting, and for the tests */
 function genEach(k,cb){const F=GENF[k],nt=GENT[k]||1,nx=GENX[k]||1;let n=0;
  genVerbs(k).forEach(([vid,no])=>{for(let oi=0;oi<no;oi++)for(const f of F)for(const S of GEN.SL)for(let ti=0;ti<nt;ti++)for(let x=0;x<nx;x++)if(genSpec(k,f,S.id,vid,oi,ti,x)){n++;if(cb)cb(genKey(k,f,S.id,vid,oi,ti,x))}});return n}
@@ -268,6 +280,9 @@ function genKeys(sel,n){const G=genP(),W={};(sel&&sel.length?sel:genSel()).forEa
  const keys=[],used=new Set(RECENT);let last='',run=0;
  for(let g=0;keys.length<n&&g<n*30;g++){const k=wpick(W);if(k===last&&run>=2&&Object.keys(W).length>2)continue;const key=genDraw(k,used);if(!key)continue;used.add(key);keys.push(key);run=k===last?run+1:1;last=k}
  return keys}
+/* A sentence that waits in the review and can no longer be built (its parts were filtered out in a later version) would
+   wait there forever and be counted as due. Called once when the app starts. */
+function genPrune(){let n=0;for(const k in P.deck)if(k.slice(0,4)==='gen:'&&!genMk(k)){delete P.deck[k];n++}return n}
 /* called by rec(): how each structure goes */
 function genNote(it,ok){const G=genP(),r=G.k[it.gen]=G.k[it.gen]||[0,0];r[1]++;if(ok)r[0]++;if(r[1]>40){r[0]=Math.round(r[0]/2);r[1]=Math.round(r[1]/2)}G.n=(G.n||0)+1}
 

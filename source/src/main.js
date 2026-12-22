@@ -167,7 +167,7 @@ function act0(a,el){const it=S&&S.items[S.i];
  case 'ldfeel':LDF=+el.dataset.v;document.querySelectorAll('[data-act=ldfeel]').forEach(b=>b.classList.toggle('on',b===el));break;
  case 'ldsave':if(!LDF){toast('בחר איך זה הרגיש.');break}ldSave(el.dataset.id);break;
  }}
-function boot(){const mig=!!P._mig;rollDay();const had=Object.keys(P.ach).length;achCheck(true);streakTick();
+function boot(){const mig=!!P._mig;rollDay();if(genPrune())save();const had=Object.keys(P.ach).length;achCheck(true);streakTick();
  /* the home unit is passed already (from before the home screen moved on by itself): on to the next one */
  {const u=curUnit();if(unitPassed(u))unitOn(u)}
  if(mig){const n=Object.keys(P.ach).length-had;celebrate({k:'level',t:'ברוכים הבאים לגרסה החדשה',d:'ההתקדמות שלך נספרה: '+P.xp+' נקודות'+(n?' ו־'+n+' הישגים':'')+'.'});delete P._mig}

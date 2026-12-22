@@ -592,7 +592,7 @@ def main():
         check(pg.evaluate("document.documentElement.scrollWidth") <= 360, "the generator's screen scrolls sideways")
         pg.click("[data-act=genall]")
         pg.wait_for_timeout(100)
-        check(pg.locator("[data-act=gentog][aria-pressed=true]").count() == 24 and int(pg.inner_text(".gnnum").replace(",", "")) > 500000, "all the structures: " + pg.inner_text(".gnnum"))
+        check(pg.locator("[data-act=gentog][aria-pressed=true]").count() == 24 and int(pg.inner_text(".gnnum").replace(",", "")) > 60000, "all the structures: " + pg.inner_text(".gnnum"))
         pg.click("[data-act=gentog][data-k=want]")
         pg.wait_for_timeout(100)
         check(pg.evaluate("JSON.parse(localStorage.getItem('fq:progress')).gen.sel.length") == 23, "a structure that was taken out is still chosen")

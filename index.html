@@ -1134,7 +1134,7 @@ if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-schem
 </script>
 <script>/*! Fluent Quest. Copyright (c) 2026 Daniel Shefer. All rights reserved. See LICENSE. */
 (function(){"use strict";
-const APP_VERSION="fq-2026-12-22a";
+const APP_VERSION="fq-2026-12-22b";
 /* ---- content_common.js ---- */
 /* Shared by every unit file. Loaded first. */
 window.FQ_CTX = {work:"עבודה",tech:"טכנולוגיה",travel:"טיולים",food:"אוכל",home:"בית ומשפחה",friends:"חברים",fun:"פנאי",feel:"רגשות",learn:"לימודים",daily:"יומיום"};
@@ -10257,24 +10257,52 @@ window.DICT_PHR = "a lot=הרבה|a lot of=הרבה|lots of=הרבה|a few=כמ�
 
 /* ---- content_gen.js ---- */
 /* The sentence generator's material (gen.js builds the sentences): who, the verbs with their Hebrew forms, what comes
-   after each verb, and the time words. A sentence is kept by its key (gen:<structure>:<form>:<who>:<verb>:<object>:<time>),
-   and a sentence that went wrong comes back in the review by that key. So:
-   - never rename an id (of who, of a verb), and never delete a line;
+   after each verb, and the time words.
+
+   NOTHING IS ALLOWED BY DEFAULT. A verb with what comes after it ("send the report") goes into a structure, with a
+   time word, only where its line says so. Every such pair was read and approved, so that a sentence is natural and
+   makes sense: nobody "eats breakfast every evening", "is arriving on time right now" or "learned Spanish yesterday".
+   To add a sentence, add the frame to the object. To take one out, take the frame (or its letter) out.
+
+   A sentence is kept by its key (gen:<structure>:<form>:<who>:<verb>:<object>:<time>:<extra>), and a sentence that went
+   wrong comes back in the review by that key. So:
+   - never rename an id (of who, of a verb), and never delete a line or an object (an object without frames is never used);
    - add objects and time words only at the END of their list, and verbs and people only as new lines.
 
-   GEN_SUBJ: id|English|i, you, he3 or pl|Hebrew|person|English after a verb (me, him)|w from work, h from home
+   GEN_SUBJ: id|English|i, you, he3 or pl|Hebrew|person|English after a verb (me, him)|w from work, h from home, o parents, c the client
      person: 0 אני, 1 אתה, 2 את, 3 הוא, 4 היא, 5 אנחנו, 6 אתם, 7 הם
    GEN_VERBS: id|base|past|third form|Hebrew infinitive|present: m f pl|past: אני אתה הוא היא אנחנו אתם הם|
-     future: אני אתה(=היא) את הוא אנחנו אתם הם|flags|only these structures|objects
-     flags: s a state (know, want: no -ing)   n not a habit (send, fix)   t a fact (live, speak: no "every day")
-            w "what" can ask about its object   p "where" can ask about it   c can be in the middle of (was cooking)
-            h goes on for hours   l goes on for years   u a habit that can be over (used to)
-            F its Hebrew future looks like another verb's   I its Hebrew "I will" looks like the present   X no have + V3
-     objects: English=Hebrew, with marks before the English:
-            ! a task to finish (just, already, yet, should have)   - happens once, not a habit
-            * only for "have you ever"   ^ also for "have you ever"   ~ has its own time (at five, early)
-            & private life (not for my boss or the client)   % inside the office (not for my parents)   # not with "for two hours"
-     and a flag P on a verb: private life (sleep, swim) */
+     future: אני אתה(=היא) את הוא אנחנו אתם הם|flags|the frames of "What…?" (the question without the object)|objects
+     flags: p "Where…?" can ask about it   P private life (sleep, swim: not for my boss)   X no have + V3
+            F its Hebrew future looks like another verb's   I its Hebrew "I will" looks like the present
+     an object: [who]English=Hebrew@frames, the frames with a dot between them.
+       who:  & home and private life (not my boss, the manager or the client)   % inside the office (not family, friends or neighbors)
+             $ fits the client too (without it the client never does it)   < not for my parents or our neighbors
+             1 what one person does (finds a new job, works at a bank): not for we, they, my parents, my friends
+             ^ fits a group too: my parents, my friends, our neighbors (without it they never do it). They are not at the office
+               with me, so they cook, travel, buy and play, and do not answer emails or update the file
+       frames, and the letters of their time words:
+         H:…  a habit, with: a every day, m every morning, k every week, s on Sundays, t twice a week, e every evening, w on weekends
+         F    a fact, without a time word (works at a bank). F+ not in a negative (speaks three languages)
+         Y    with usually or always (usually arrives late)
+         U    used to. U+ not in a negative (used to work at a bank)
+         N    in the middle of it now (right now, at the moment). N:m only "at the moment" (is learning English)
+         W    this week (for now, not always)
+         K:…  was in the middle of it when: c you called, a I arrived, m the meeting started, r the phone rang, g it started to rain,
+              p the power went out, d Dana came in
+         P:…  it happened: y yesterday, n last night, w last week, d two days ago, m this morning, s on Sunday, o last month, a a week ago,
+              l last year, t two years ago
+         x    it was expected to happen, so a negative is natural: didn't send the report, isn't going to come to the meeting
+         G:…  a plan: t tomorrow, w next week, n tonight, m next month, s on Sunday, y next year
+         V    something to predict (I think she'll pass the exam)   O    something to promise or offer (Don't worry, I'll…)
+         A+ should   A- shouldn't   A both                           S+ should have   S- shouldn't have   S both
+         M:…  have to: 0 no time word, d today, t tomorrow, n tonight. With +: not in a negative (has to arrive on time)
+         C:…  can: 0 d t n as in M, and k knowing how (can play chess: יודע לשחק). With -: only can't and Can…? (can't find the keys)
+         T    something you want another person to do              J    a task to finish (just, already, yet)
+         E    have you ever                                         D1:… for hours: 2 two hours, 1 an hour, m since this morning, t twenty minutes
+         D2:… for years: 3 three years, 6 six months, s since 2020, 2 two years (D1 or D2 alone: all four)
+         Q    "When did…?" and "When are you going to…?" make sense (and a negative plan: isn't going to sell the car)
+         Qp   "When does…?"      B    "Why does…?" and "Why did…?" */
 window.GEN_SUBJ = `i|I|i|אני|0|me
 you|you|you|אתה|1|you
 youf|you|you|את|2|you
@@ -10287,123 +10315,126 @@ dana|Dana|he3|דנה|4|Dana
 tom|Tom|he3|תום|3|Tom
 boss|my boss|he3|הבוס שלי|3|my boss|w
 sis|my sister|he3|אחותי|4|my sister|h
-par|my parents|pl|ההורים שלי|7|my parents|h
+par|my parents|pl|ההורים שלי|7|my parents|o
 nb|our neighbors|pl|השכנים שלנו|7|our neighbors|h
 mgr|the manager|he3|המנהלת|4|the manager|w
 fr|my friends|pl|החברים שלי|7|my friends|h
-cl|the client|he3|הלקוח|3|the client|w`;
+cl|the client|he3|הלקוח|3|the client|c`;
 
-window.GEN_VERBS = `work|work|worked|worked|לעבוד|עובד עובדת עובדים|עבדתי עבדת עבד עבדה עבדנו עבדתם עבדו|אעבוד תעבוד תעבדי יעבוד נעבוד תעבדו יעבדו|plhcu||from home=מהבית;at a bank=בבנק;in a hospital=בבית חולים;#late=עד מאוחר;^-abroad=בחו״ל;*in a restaurant=במסעדה;with customers=עם לקוחות;on a new project=על פרויקט חדש
-drink|drink|drank|drunk|לשתות|שותה שותה שותים|שתיתי שתית שתה שתתה שתינו שתיתם שתו|אשתה תשתה תשתי ישתה נשתה תשתו ישתו|wu||coffee=קפה;tea=תה;a lot of water=הרבה מים;green tea=תה ירוק;orange juice=מיץ תפוזים
-eat|eat|ate|eaten|לאכול|אוכל אוכלת אוכלים|אכלתי אכלת אכל אכלה אכלנו אכלתם אכלו|אוכל תאכל תאכלי יאכל נאכל תאכלו יאכלו|wcuI||breakfast=ארוחת בוקר;lunch at the office=ארוחת צהריים במשרד;meat=בשר;a salad=סלט;*sushi=סושי;*Indian food=אוכל הודי;&dinner with the family=ארוחת ערב עם המשפחה
-cook|cook|cooked|cooked|לבשל|מבשל מבשלת מבשלים|בישלתי בישלת בישל בישלה בישלנו בישלתם בישלו|אבשל תבשל תבשלי יבשל נבשל תבשלו יבשלו|wchuP||dinner=ארוחת ערב;lunch=ארוחת צהריים;for the whole family=לכל המשפחה;pasta=פסטה;*for twenty people=לעשרים איש
-study|study|studied|studied|ללמוד|לומד לומדת לומדים|למדתי למדת למד למדה למדנו למדתם למדו|אלמד תלמד תלמדי ילמד נלמד תלמדו ילמדו|plhc||for the exam=למבחן;at the library=בספרייה;at the university=באוניברסיטה;with a friend=עם חבר
-learn|learn|learned|learned|ללמוד|לומד לומדת לומדים|למדתי למדת למד למדה למדנו למדתם למדו|אלמד תלמד תלמדי ילמד נלמד תלמדו ילמדו|wl||English=אנגלית;Spanish=ספרדית;Python=פייתון;new things=דברים חדשים
-read|read|read|read|לקרוא|קורא קוראת קוראים|קראתי קראת קרא קראה קראנו קראתם קראו|אקרא תקרא תקראי יקרא נקרא תקראו יקראו|wchu||a book=ספר;the news=חדשות;!-the contract=את החוזה;!-the report=את הדוח;emails=מיילים;*a book in English=ספר באנגלית;!-the instructions=את ההוראות
-write|write|wrote|written|לכתוב|כותב כותבת כותבים|כתבתי כתבת כתב כתבה כתבנו כתבתם כתבו|אכתוב תכתוב תכתבי יכתוב נכתוב תכתבו יכתבו|wch||emails=מיילים;!-the report=את הדוח;code=קוד;!-the summary=את הסיכום;a blog=בלוג;!-the email=את המייל
-watch|watch|watched|watched|לצפות|צופה צופה צופים|צפיתי צפית צפה צפתה צפינו צפיתם צפו|אצפה תצפה תצפי יצפה נצפה תצפו יצפו|chuP||the news=בחדשות;a movie=בסרט;TV=בטלוויזיה;the game=במשחק;a new series=בסדרה חדשה
-buy|buy|bought|bought|לקנות|קונה קונה קונים|קניתי קנית קנה קנתה קנינו קניתם קנו|אקנה תקנה תקני יקנה נקנה תקנו יקנו|w||&groceries=מצרכים;-a new car=רכב חדש;!-the tickets=את הכרטיסים;-a gift=מתנה;-a new phone=טלפון חדש;&bread=לחם
-drive|drive|drove|driven|לנהוג|נוהג נוהגת נוהגים|נהגתי נהגת נהג נהגה נהגנו נהגתם נהגו|אנהג תנהג תנהגי ינהג ננהג תנהגו ינהגו|chu||to work=לעבודה;#carefully=בזהירות;an electric car=ברכב חשמלי;*a truck=במשאית
-go|go|went|gone|ללכת|הולך הולכת הולכים|הלכתי הלכת הלך הלכה הלכנו הלכתם הלכו|אלך תלך תלכי ילך נלך תלכו ילכו|uX||&to the gym=לחדר הכושר;&to the beach=לים;~&to bed early=לישון מוקדם;to the office=למשרד;&to the supermarket=לסופר
-visit|visit|visited|visited|לבקר|מבקר מבקרת מבקרים|ביקרתי ביקרת ביקר ביקרה ביקרנו ביקרתם ביקרו|אבקר תבקר תבקרי יבקר נבקר תבקרו יבקרו|n||^London=בלונדון;^Japan=ביפן;the new office=במשרד החדש;*Paris=בפריז
-play|play|played|played|לשחק|משחק משחקת משחקים|שיחקתי שיחקת שיחק שיחקה שיחקנו שיחקתם שיחקו|אשחק תשחק תשחקי ישחק נשחק תשחקו ישחקו|chluP||basketball=כדורסל;tennis=טניס;^chess=שחמט;football=כדורגל;cards=קלפים;*golf=גולף
-call|call|called|called|להתקשר|מתקשר מתקשרת מתקשרים|התקשרתי התקשרת התקשר התקשרה התקשרנו התקשרתם התקשרו|אתקשר תתקשר תתקשרי יתקשר נתקשר תתקשרו יתקשרו|||the office=למשרד;!the client=ללקוח;!the bank=לבנק;the doctor=לרופא;customer service=לשירות הלקוחות
-take|take|took|taken|לקחת|לוקח לוקחת לוקחים|לקחתי לקחת לקח לקחה לקחנו לקחתם לקחו|אקח תיקח תיקחי ייקח ניקח תיקחו ייקחו|||a taxi=מונית;the train=את הרכבת;a break=הפסקה;&the kids to school=את הילדים לבית הספר;-a day off=יום חופש
-make|make|made|made|להכין|מכין מכינה מכינים|הכנתי הכנת הכין הכינה הכנו הכנתם הכינו|אכין תכין תכיני יכין נכין תכינו יכינו|wc||lunch=ארוחת צהריים;coffee=קפה;dinner=ארוחת ערב;a salad=סלט;breakfast=ארוחת בוקר;!-the presentation=את המצגת
-meet|meet|met|met|לפגוש|פוגש פוגשת פוגשים|פגשתי פגשת פגש פגשה פגשנו פגשתם פגשו|אפגוש תפגוש תפגשי יפגוש נפגוש תפגשו יפגשו|||friends=חברים;-the new manager=את המנהל החדש;clients=לקוחות;*someone famous=מישהו מפורסם;-an old friend=חבר ותיק
-send|send|sent|sent|לשלוח|שולח שולחת שולחים|שלחתי שלחת שלח שלחה שלחנו שלחתם שלחו|אשלח תשלח תשלחי ישלח נשלח תשלחו ישלחו|n||!-the email=את המייל;!-the report=את הדוח;!-%the invoice=את החשבונית;!-the files=את הקבצים;-a message=הודעה
-finish|finish|finished|finished|לסיים|מסיים מסיימת מסיימים|סיימתי סיימת סיים סיימה סיימנו סיימתם סיימו|אסיים תסיים תסיימי יסיים נסיים תסיימו יסיימו|||!-the project=את הפרויקט;!-the report=את הדוח;!-the book=את הספר;!-the course=את הקורס;work early=לעבוד מוקדם
-start|start|started|started|להתחיל|מתחיל מתחילה מתחילים|התחלתי התחלת התחיל התחילה התחלנו התחלתם התחילו|אתחיל תתחיל תתחילי יתחיל נתחיל תתחילו יתחילו|||-a new job=עבודה חדשה;~work at eight=לעבוד בשמונה;!-the meeting=את הפגישה;-a new course=קורס חדש
-pay|pay|paid|paid|לשלם|משלם משלמת משלמים|שילמתי שילמת שילם שילמה שילמנו שילמתם שילמו|אשלם תשלם תשלמי ישלם נשלם תשלמו ישלמו|||!-the bill=את החשבון;!-the rent=את שכר הדירה;in cash=במזומן;-for the tickets=על הכרטיסים
-clean|clean|cleaned|cleaned|לנקות|מנקה מנקה מנקים|ניקיתי ניקית ניקה ניקתה ניקינו ניקיתם ניקו|אנקה תנקה תנקי ינקה ננקה תנקו ינקו|chP||!the kitchen=את המטבח;the house=את הבית;!the car=את הרכב;!the room=את החדר
-fix|fix|fixed|fixed|לתקן|מתקן מתקנת מתקנים|תיקנתי תיקנת תיקן תיקנה תיקנו תיקנתם תיקנו|אתקן תתקן תתקני יתקן נתקן תתקנו יתקנו|n||!-%the bug=את הבאג;!-the car=את הרכב;!-the printer=את המדפסת;!-the problem=את הבעיה
-check|check|checked|checked|לבדוק|בודק בודקת בודקים|בדקתי בדקת בדק בדקה בדקנו בדקתם בדקו|אבדוק תבדוק תבדקי יבדוק נבדוק תבדקו יבדקו|||!the numbers=את המספרים;!the email=את המייל;the schedule=את לוח הזמנים;!the data=את הנתונים;!-the contract=את החוזה
-order|order|ordered|ordered|להזמין|מזמין מזמינה מזמינים|הזמנתי הזמנת הזמין הזמינה הזמנו הזמנתם הזמינו|אזמין תזמין תזמיני יזמין נזמין תזמינו יזמינו|w||pizza=פיצה;^food online=אוכל באינטרנט;!-the tickets=את הכרטיסים;-a taxi=מונית;coffee=קפה
-use|use|used|used|להשתמש|משתמש משתמשת משתמשים|השתמשתי השתמשת השתמש השתמשה השתמשנו השתמשתם השתמשו|אשתמש תשתמש תשתמשי ישתמש נשתמש תשתמשו ישתמשו|l||this app=באפליקציה הזאת;^AI tools=בכלי AI;the new system=במערכת החדשה;a laptop=במחשב נייד;public transportation=בתחבורה ציבורית
-teach|teach|taught|taught|ללמד|מלמד מלמדת מלמדים|לימדתי לימדת לימד לימדה לימדנו לימדתם לימדו|אלמד תלמד תלמדי ילמד נלמד תלמדו ילמדו|wluF||math=מתמטיקה;English=אנגלית;at a high school=בתיכון;*adults=מבוגרים;young children=ילדים קטנים
-wait|wait|waited|waited|לחכות|מחכה מחכה מחכים|חיכיתי חיכית חיכה חיכתה חיכינו חיכיתם חיכו|אחכה תחכה תחכי יחכה נחכה תחכו יחכו|nch||for the bus=לאוטובוס;for an answer=לתשובה;for the doctor=לרופא;outside=בחוץ;for the delivery=למשלוח
-live|live|lived|lived|לגור|גר גרה גרים|גרתי גרת גר גרה גרנו גרתם גרו|אגור תגור תגורי יגור נגור תגורו יגורו|tplu|ps,used,dur,ever|in Tel Aviv=בתל אביב;in Haifa=בחיפה;near the beach=ליד הים;in a small apartment=בדירה קטנה;^abroad=בחו״ל;with roommates=עם שותפים
-talk|talk|talked|talked|לדבר|מדבר מדברת מדברים|דיברתי דיברת דיבר דיברה דיברנו דיברתם דיברו|אדבר תדבר תדברי ידבר נדבר תדברו ידברו|ch||to the manager=עם המנהל;to customers=עם לקוחות;on the phone=בטלפון;about work=על העבודה;to the neighbors=עם השכנים
-speak|speak|spoke|spoken|לדבר|מדבר מדברת מדברים|דיברתי דיברת דיבר דיברה דיברנו דיברתם דיברו|אדבר תדבר תדברי ידבר נדבר תדברו ידברו|t|ps,can,ever|English=אנגלית;Hebrew at home=עברית בבית;three languages=שלוש שפות;Spanish=ספרדית;French=צרפתית;*in front of a big audience=מול קהל גדול
-sleep|sleep|slept|slept|לישון|ישן ישנה ישנים|ישנתי ישנת ישן ישנה ישנו ישנתם ישנו|אישן תישן תישני יישן נישן תישנו יישנו|chuP||#well=טוב;#eight hours=שמונה שעות;#late=עד מאוחר;on the sofa=על הספה;*in a tent=באוהל
-run|run|ran|run|לרוץ|רץ רצה רצים|רצתי רצת רץ רצה רצנו רצתם רצו|ארוץ תרוץ תרוצי ירוץ נרוץ תרוצו ירוצו|chuP||in the park=בפארק;#five kilometers=חמישה קילומטרים;on the beach=על החוף;*a marathon=מרתון
-swim|swim|swam|swum|לשחות|שוחה שוחה שוחים|שחיתי שחית שחה שחתה שחינו שחיתם שחו|אשחה תשחה תשחי ישחה נשחה תשחו ישחו|cuP||in the sea=בים;in the pool=בבריכה;*in the Dead Sea=בים המלח
-fly|fly|flew|flown|לטוס|טס טסה טסים|טסתי טסת טס טסה טסנו טסתם טסו|אטוס תטוס תטוסי יטוס נטוס תטוסו יטוסו|n||to London=ללונדון;to New York=לניו יורק;abroad=לחו״ל;to Greece=ליוון;to Eilat=לאילת;*in a helicopter=במסוק
-see|see|saw|seen|לראות|רואה רואה רואים|ראיתי ראית ראה ראתה ראינו ראיתם ראו|אראה תראה תראי יראה נראה תראו יראו|s|past,ever,just,yet|-that movie=את הסרט הזה;!-the message=את ההודעה;-the new office=את המשרד החדש;*snow=שלג;!-the email=את המייל
-know|know|knew|known|לדעת|יודע יודעת יודעים|ידעתי ידעת ידע ידעה ידענו ידעתם ידעו||s|ps|the answer=את התשובה;the way=את הדרך;the address=את הכתובת;the rules=את הכללים
-like|like|liked|liked|לאהוב|אוהב אוהבת אוהבים|אהבתי אהבת אהב אהבה אהבנו אהבתם אהבו||stu|ps,used|spicy food=אוכל חריף;jazz=ג׳אז;this city=את העיר הזאת;the new office=את המשרד החדש;science fiction=מדע בדיוני
-want|want|wanted|wanted|לרצות|רוצה רוצה רוצים|רציתי רצית רצה רצתה רצינו רציתם רצו||sw|ps,past|a new car=רכב חדש;more time=יותר זמן;a coffee=קפה;a quiet weekend=סוף שבוע שקט
-need|need|needed|needed|להצטרך|צריך צריכה צריכים|||sw|ps|help=עזרה;a break=הפסקה;more time=עוד זמן;a new laptop=מחשב נייד חדש
-understand|understand|understood|understood|להבין|מבין מבינה מבינים|הבנתי הבנת הבין הבינה הבנו הבנתם הבינו||s|ps,past|the question=את השאלה;the instructions=את ההוראות;the problem=את הבעיה
-remember|remember|remembered|remembered|לזכור|זוכר זוכרת זוכרים|זכרתי זכרת זכר זכרה זכרנו זכרתם זכרו||s|ps,past|the password=את הסיסמה;his name=את השם שלו;the address=את הכתובת;the code=את הקוד
-forget|forget|forgot|forgotten|לשכוח|שוכח שוכחת שוכחים|שכחתי שכחת שכח שכחה שכחנו שכחתם שכחו|אשכח תשכח תשכחי ישכח נשכח תשכחו ישכחו|n|past,will,might,if|the keys=את המפתחות;the password=את הסיסמה;the meeting=את הפגישה;the laptop at home=את המחשב הנייד בבית
-lose|lose|lost|lost|לאבד|מאבד מאבדת מאבדים|איבדתי איבדת איבד איבדה איבדנו איבדתם איבדו|אאבד תאבד תאבדי יאבד נאבד תאבדו יאבדו|n|past,ever,might|-the keys=את המפתחות;-the phone=את הטלפון;-the wallet=את הארנק;*a passport=דרכון
-find|find|found|found|למצוא|מוצא מוצאת מוצאים|מצאתי מצאת מצא מצאה מצאנו מצאתם מצאו|אמצא תמצא תמצאי ימצא נמצא תמצאו ימצאו|n|past,just,yet,will,can,might,going,if|-a parking spot=חניה;!-the keys=את המפתחות;!-a solution=פתרון;-a new job=עבודה חדשה;-an apartment=דירה;!-the mistake=את הטעות
-open|open|opened|opened|לפתוח|פותח פותחת פותחים|פתחתי פתחת פתח פתחה פתחנו פתחתם פתחו|אפתח תפתח תפתחי יפתח נפתח תפתחו יפתחו|||the window=את החלון;the door=את הדלת;~the store at nine=את החנות בתשע;!-the file=את הקובץ
-close|close|closed|closed|לסגור|סוגר סוגרת סוגרים|סגרתי סגרת סגר סגרה סגרנו סגרתם סגרו|אסגור תסגור תסגרי יסגור נסגור תסגרו יסגרו|||the window=את החלון;the door=את הדלת;~the office early=את המשרד מוקדם;!-the deal=את העסקה
-help|help|helped|helped|לעזור|עוזר עוזרת עוזרים|עזרתי עזרת עזר עזרה עזרנו עזרתם עזרו|אעזור תעזור תעזרי יעזור נעזור תעזרו יעזרו|||%the new employee=לעובד החדש;customers=ללקוחות;at home=בבית;the neighbors=לשכנים
-ask|ask|asked|asked|לשאול|שואל שואלת שואלים|שאלתי שאלת שאל שאלה שאלנו שאלתם שאלו|אשאל תשאל תשאלי ישאל נשאל תשאלו ישאלו|||a lot of questions=הרבה שאלות;-the manager=את המנהל;good questions=שאלות טובות
-sell|sell|sold|sold|למכור|מוכר מוכרת מוכרים|מכרתי מכרת מכר מכרה מכרנו מכרתם מכרו|אמכור תמכור תמכרי ימכור נמכור תמכרו ימכרו|||!-the car=את הרכב;!-the apartment=את הדירה;computers=מחשבים;-the old sofa=את הספה הישנה;used books=ספרים משומשים
-rent|rent|rented|rented|לשכור|שוכר שוכרת שוכרים|שכרתי שכרת שכר שכרה שכרנו שכרתם שכרו|אשכור תשכור תשכרי ישכור נשכור תשכרו ישכרו|n||-an apartment=דירה;-a car=רכב;-an office=משרד;-a house near the beach=בית ליד הים
-bring|bring|brought|brought|להביא|מביא מביאה מביאים|הבאתי הבאת הביא הביאה הבאנו הבאתם הביאו|אביא תביא תביאי יביא נביא תביאו יביאו|w||food from home=אוכל מהבית;!-the laptop=את המחשב הנייד;-a cake=עוגה;!-the documents=את המסמכים
-leave|leave|left|left|לצאת|יוצא יוצאת יוצאים|יצאתי יצאת יצא יצאה יצאנו יצאתם יצאו|אצא תצא תצאי ייצא נצא תצאו ייצאו|||~the office at five=מהמשרד בחמש;~home early=מהבית מוקדם;~work late=מהעבודה מאוחר
-arrive|arrive|arrived|arrived|להגיע|מגיע מגיעה מגיעים|הגעתי הגעת הגיע הגיעה הגענו הגעתם הגיעו|אגיע תגיע תגיעי יגיע נגיע תגיעו יגיעו|||on time=בזמן;late=באיחור;~at the office early=למשרד מוקדם;-at the airport=לשדה התעופה
-stay|stay|stayed|stayed|להישאר|נשאר נשארת נשארים|נשארתי נשארת נשאר נשארה נשארנו נשארתם נשארו|אשאר תישאר תישארי יישאר נישאר תישארו יישארו|c||&at home=בבית;-at a hotel=במלון;late at work=עד מאוחר בעבודה;-&with friends=אצל חברים
-try|try|tried|tried|לנסות|מנסה מנסה מנסים|ניסיתי ניסית ניסה ניסתה ניסינו ניסיתם ניסו|אנסה תנסה תנסי ינסה ננסה תנסו ינסו|n||*Thai food=אוכל תאילנדי;-a new restaurant=מסעדה חדשה;^yoga=יוגה;!-the new app=את האפליקציה החדשה
-change|change|changed|changed|לשנות|משנה משנה משנים|שיניתי שינית שינה שינתה שינינו שיניתם שינו|אשנה תשנה תשני ישנה נשנה תשנו ישנו|n||!-the password=את הסיסמה;!-the plan=את התוכנית;!-the settings=את ההגדרות
-build|build|built|built|לבנות|בונה בונה בונים|בניתי בנית בנה בנתה בנינו בניתם בנו|אבנה תבנה תבני יבנה נבנה תבנו יבנו|wncl||^a website=אתר;-an automation=אוטומציה;-a new app=אפליקציה חדשה;-a house=בית
-update|update|updated|updated|לעדכן|מעדכן מעדכנת מעדכנים|עדכנתי עדכנת עדכן עדכנה עדכנו עדכנתם עדכנו|אעדכן תעדכן תעדכני יעדכן נעדכן תעדכנו יעדכנו|n||!-the file=את הקובץ;!-%the system=את המערכת;!-the website=את האתר
-listen|listen|listened|listened|להקשיב|מקשיב מקשיבה מקשיבים|הקשבתי הקשבת הקשיב הקשיבה הקשבנו הקשבתם הקשיבו|אקשיב תקשיב תקשיבי יקשיב נקשיב תקשיבו יקשיבו|chuP||to music=למוזיקה;to podcasts=לפודקאסטים;to the news=לחדשות;to the radio=לרדיו
-getup|get up|got up|got up|לקום|קם קמה קמים|קמתי קמת קם קמה קמנו קמתם קמו|אקום תקום תקומי יקום נקום תקומו יקומו|uXP||early=מוקדם;~at six=בשש;late=מאוחר
-come|come|came|come|לבוא|בא באה באים|באתי באת בא באה באנו באתם באו|אבוא תבוא תבואי יבוא נבוא תבואו יבואו|X||to the office=למשרד;&home late=הביתה מאוחר;-to the meeting=לפגישה;by train=ברכבת
-miss|miss|missed|missed|לפספס|מפספס מפספסת מפספסים|פספסתי פספסת פספס פספסה פספסנו פספסתם פספסו|אפספס תפספס תפספסי יפספס נפספס תפספסו יפספסו|n|past,ever,will,might,if|-the bus=את האוטובוס;-the train=את הרכבת;-the meeting=את הפגישה;*a flight=טיסה
-cancel|cancel|canceled|canceled|לבטל|מבטל מבטלת מבטלים|ביטלתי ביטלת ביטל ביטלה ביטלנו ביטלתם ביטלו|אבטל תבטל תבטלי יבטל נבטל תבטלו יבטלו|n||!-the meeting=את הפגישה;!-the order=את ההזמנה;!-the trip=את הטיול;!-the subscription=את המנוי
-answer|answer|answered|answered|לענות|עונה עונה עונים|עניתי ענית ענה ענתה ענינו עניתם ענו|אענה תענה תעני יענה נענה תענו יענו|||emails=למיילים;the phone=לטלפון;!-the question=על השאלה;customers=ללקוחות
-save|save|saved|saved|לחסוך|חוסך חוסכת חוסכים|חסכתי חסכת חסך חסכה חסכנו חסכתם חסכו|אחסוך תחסוך תחסכי יחסוך נחסוך תחסכו יחסכו|l||money=כסף;time=זמן;-for a trip=לטיול;-for a new car=לרכב חדש
-join|join|joined|joined|להצטרף|מצטרף מצטרפת מצטרפים|הצטרפתי הצטרפת הצטרף הצטרפה הצטרפנו הצטרפתם הצטרפו|אצטרף תצטרף תצטרפי יצטרף נצטרף תצטרפו יצטרפו|n||!-the meeting=לפגישה;-the team=לצוות;-a gym=לחדר כושר;!-the call=לשיחה
-pass|pass|passed|passed|לעבור|עובר עוברת עוברים|עברתי עברת עבר עברה עברנו עברתם עברו|אעבור תעבור תעברי יעבור נעבור תעברו יעברו|n|past,just,yet,will,might,going,if|!-the exam=את המבחן;!-the driving test=את הטסט;!-the interview=את הריאיון`;
+window.GEN_VERBS = `work|work|worked|worked|לעבוד|עובד עובדת עובדים|עבדתי עבדת עבד עבדה עבדנו עבדתם עבדו|אעבוד תעבוד תעבדי יעבוד נעבוד תעבדו יעבדו|p||^from home=מהבית@H:astw.U.N.W.K:cr.P:ywds.G:tws.C:0dt.M:dt.D1:2m.D2.Qp.B.x;1at a bank=בבנק@F.U+.D2.P:lt;1in a hospital=בבית חולים@F.U+.D2.P:lt;^late=עד מאוחר@H:aste.U.W.P:ynwds.G:tns.M:0dtn.A-.B.x;^abroad=בחו״ל@F.E.U+.D2.G:y;1in a restaurant=במסעדה@E.U+;with customers=עם לקוחות@F.U+;on a new project=על פרויקט חדש@N.W.G:wm
+drink|drink|drank|drunk|לשתות|שותה שותה שותים|שתיתי שתית שתה שתתה שתינו שתיתם שתו|אשתה תשתה תשתי ישתה נשתה תשתו ישתו||H:ame.N.P:ymn|^coffee=קפה@H:amew.F.U.N.K:cra.P:ym.x;^tea=תה@H:amew.F.U.N.P:ymn;^a lot of water=הרבה מים@H:a.F.A+.P:y;^green tea=תה ירוק@H:ame.F.U;^orange juice=מיץ תפוזים@H:amw.P:m
+eat|eat|ate|eaten|לאכול|אוכל אוכלת אוכלים|אכלתי אכלת אכל אכלה אכלנו אכלתם אכלו|אוכל תאכל תאכלי יאכל נאכל תאכלו יאכלו|I|H:ame.N.P:ymn.G:tn|^breakfast=ארוחת בוקר@H:amw.F.U.N.K:cra.P:ym.A+.x;lunch at the office=ארוחת צהריים במשרד@H:as.U+.N.P:yds;^meat=בשר@F.H:atw.U;^a salad=סלט@H:ae.N.P:yn;^sushi=סושי@E;^Indian food=אוכל הודי@E;&^dinner with the family=ארוחת ערב עם המשפחה@H:aesw.N.K:c.P:yns.G:tns
+cook|cook|cooked|cooked|לבשל|מבשל מבשלת מבשלים|בישלתי בישלת בישל בישלה בישלנו בישלתם בישלו|אבשל תבשל תבשלי יבשל נבשל תבשלו יבשלו|P|H:ew.N.P:yns.G:tns|^dinner=ארוחת ערב@H:aesw.U.N.K:crapd.P:ynds.G:tns.C:tn.M:tn.D1:21t.O.T.x;^lunch=ארוחת צהריים@H:asw.N.K:cra.P:yds.G:ts.D1:1t;^for the whole family=לכל המשפחה@H:asw.U+.P:ys.G:ts;^pasta=פסטה@H:kt.N.P:yn.G:tn;^for twenty people=לעשרים איש@E
+study|study|studied|studied|ללמוד|לומד לומדת לומדים|למדתי למדת למד למדה למדנו למדתם למדו|אלמד תלמד תלמדי ילמד נלמד תלמדו ילמדו|p||&<^for the exam=למבחן@N.W.K:cra.P:ynwd.G:tns.M:0dtn.A+.D1:21m.x;&<^at the library=בספרייה@H:ast.N.K:c.P:yd.G:t.D1:21m;&<^at the university=באוניברסיטה@F.U+.D2;&<with a friend=עם חבר@H:kt.N.P:y.G:t;&<^every day=כל יום
+learn|learn|learned|learned|ללמוד|לומד לומדת לומדים|למדתי למדת למד למדה למדנו למדתם למדו|אלמד תלמד תלמדי ילמד נלמד תלמדו ילמדו||N:m|^English=אנגלית@N:m.W.D2.G:y.A+;^Spanish=ספרדית@N:m.W.D2:62.G:y;Python=פייתון@N:m.W.D2:62.G:y.A+;^new things=דברים חדשים@H:a
+read|read|read|read|לקרוא|קורא קוראת קוראים|קראתי קראת קרא קראה קראנו קראתם קראו|אקרא תקרא תקראי יקרא נקרא תקראו יקראו||H:e.N.P:ynw.G:n|^a book=ספר@H:ke.N.K:crapd.P:nw.G:n.D1:21;^the news=חדשות@H:ame.U.N.K:cr.P:ym;$the contract=את החוזה@J.N.K:cm.P:yd.G:tn.M:dt.A+.T.S+.Q.x;%the report=את הדוח@J.N.K:cmrd.P:ydm.G:tn.M:dt.T.S+.Q.D1:21.x;emails=מיילים@H:am.N.K:crm.D1:1;^a book in English=ספר באנגלית@E;^the instructions=את ההוראות@J.P:y.M:0.A+.S+.x
+write|write|wrote|written|לכתוב|כותב כותבת כותבים|כתבתי כתבת כתב כתבה כתבנו כתבתם כתבו|אכתוב תכתוב תכתבי יכתוב נכתוב תכתבו יכתבו||N.P:y|emails=מיילים@H:am.N.K:crmd.D1:21m;%the report=את הדוח@J.N.K:crd.P:ydw.G:tn.M:dtn.T.S+.Q.D1:21m.x;code=קוד@H:a.F.U.N.K:c.D1:21m.D2;%the summary=את הסיכום@J.P:yd.G:t.M:dt.T.Q.x;1a blog=בלוג@F.U+.D2;the email=את המייל@J.N.P:ym.G:t.T.Q.O.x
+watch|watch|watched|watched|לצפות|צופה צופה צופים|צפיתי צפית צפה צפתה צפינו צפיתם צפו|אצפה תצפה תצפי יצפה נצפה תצפו יצפו|P||^the news=בחדשות@H:ame.U.N.K:cra.P:yn;^a movie=בסרט@H:kw.N.K:crapd.P:yns.G:tn;^TV=בטלוויזיה@H:aew.U.N.K:crapd.P:yn.D1:21;^the game=במשחק@N.K:cra.P:yns.G:tns.x;^a new series=בסדרה חדשה@N:m.W
+buy|buy|bought|bought|לקנות|קונה קונה קונים|קניתי קנית קנה קנתה קנינו קניתם קנו|אקנה תקנה תקני יקנה נקנה תקנו יקנו||P:yw.G:t|&^groceries=מצרכים@H:kstw.P:ymds.G:ts.M:dt.O.T.x;^a new car=רכב חדש@P:woal.G:wmy.A.V.Q.S-.B;^the tickets=את הכרטיסים@J.P:ywd.G:tn.M:dt.O.T.Q.S+.x;^a gift=מתנה@P:ywd.G:ts.M:dt;^a new phone=טלפון חדש@P:woa.G:wm.Q;&^bread=לחם@H:am.P:ym.O.M:d
+drive|drive|drove|driven|לנהוג|נוהג נוהגת נוהגים|נהגתי נהגת נהג נהגה נהגנו נהגתם נהגו|אנהג תנהג תנהגי ינהג ננהג תנהגו ינהגו|||^to work=לעבודה@H:am.U.N.K:crg.P:ym.x;^carefully=בזהירות@F.Y.A+;^an electric car=ברכב חשמלי@F;^a truck=במשאית@E.C:k
+go|go|went|gone|ללכת|הולך הולכת הולכים|הלכתי הלכת הלך הלכה הלכנו הלכתם הלכו|אלך תלך תלכי ילך נלך תלכו ילכו|X||^to the gym=לחדר הכושר@H:amktsew.U.P:ymns.A+.Qp.x;^to the beach=לים@H:kw.U.P:yws.Qp;&^to bed early=לישון מוקדם@Y.U.P:yn.M:n.A+.B.x;to the office=למשרד@H:asm.P:yds.M:dt.Qp.x;&^to the supermarket=לסופר@H:kst.P:ym.M:d
+visit|visit|visited|visited|לבקר|מבקר מבקרת מבקרים|ביקרתי ביקרת ביקר ביקרה ביקרנו ביקרתם ביקרו|אבקר תבקר תבקרי יבקר נבקר תבקרו יבקרו|||^London=בלונדון@E.P:oal.G:wmy.Q;^Japan=ביפן@E.P:lt.G:y;%$the new office=במשרד החדש@P:ywd.G:tw;^Paris=בפריז@E
+play|play|played|played|לשחק|משחק משחקת משחקים|שיחקתי שיחקת שיחק שיחקה שיחקנו שיחקתם שיחקו|אשחק תשחק תשחקי ישחק נשחק תשחקו ישחקו|P||^basketball=כדורסל@H:ktsw.U.N.K:cag.P:yns.G:tns.D1:21.D2.Qp;^tennis=טניס@H:kts.U.N.K:cag.P:ys.G:ts.D2;^chess=שחמט@H:ke.E.C:k.U.N.D2;^football=כדורגל@H:ksw.U.N.K:cag.P:ys.G:ts.D1:21;^cards=קלפים@H:ew.N.K:cad.P:yn;^golf=גולף@E
+call|call|called|called|להתקשר|מתקשר מתקשרת מתקשרים|התקשרתי התקשרת התקשר התקשרה התקשרנו התקשרתם התקשרו|אתקשר תתקשר תתקשרי יתקשר נתקשר תתקשרו יתקשרו|||$the office=למשרד@H:am.P:ym.G:t.M:dt.O.T;%the client=ללקוח@J.P:ymd.G:t.M:dt.O.T.A+.S+.Q.x.B;^the bank=לבנק@J.P:ymd.G:t.M:dt.O.T.A+.S+.Q.x;^the doctor=לרופא@J.P:ym.G:t.M:dt.A+.S+.x.B;^customer service=לשירות הלקוחות@J.P:yd.G:t.M:d.A+.x
+take|take|took|taken|לקחת|לוקח לוקחת לוקחים|לקחתי לקחת לקח לקחה לקחנו לקחתם לקחו|אקח תיקח תיקחי ייקח ניקח תיקחו ייקחו|||$^a taxi=מונית@P:ynm.G:tn.A+.C:0n.B;^the train=את הרכבת@H:am.U.P:ym.G:t.A+.C:0.B;^a break=הפסקה@N.A+.M:0.C:0;&^the kids to school=את הילדים לבית הספר@H:am.P:ym.G:t.M:t.O.T.x;^a day off=יום חופש@P:yw.G:tws.A+.C:t.S+.B
+make|make|made|made|להכין|מכין מכינה מכינים|הכנתי הכנת הכין הכינה הכנו הכנתם הכינו|אכין תכין תכיני יכין נכין תכינו יכינו|||&^lunch=ארוחת צהריים@H:a.N.K:cra.P:y.G:t.O;^coffee=קפה@H:am.N.K:cra.P:m.O.T;&^dinner=ארוחת ערב@H:ae.N.K:crapd.P:yn.G:tn.M:n.O.T;&^a salad=סלט@N.P:yn.G:n.O;&^breakfast=ארוחת בוקר@H:amw.N.K:cra.P:ym.O;%the presentation=את המצגת
+meet|meet|met|met|לפגוש|פוגש פוגשת פוגשים|פגשתי פגשת פגש פגשה פגשנו פגשתם פגשו|אפגוש תפגוש תפגשי יפגוש נפגוש תפגשו יפגשו|||&^friends=חברים@H:kw.P:yns.G:tns;%$the new manager=את המנהל החדש@J.P:yd.G:t.Q;%clients=לקוחות@H:ak.P:yd.G:t.M:dt;^a famous person=מישהו מפורסם@E;&^an old friend=חבר ותיק@P:ywn.G:t
+send|send|sent|sent|לשלוח|שולח שולחת שולחים|שלחתי שלחת שלח שלחה שלחנו שלחתם שלחו|אשלח תשלח תשלחי ישלח נשלח תשלחו ישלחו|||$the email=את המייל@J.P:ymd.G:t.M:dt.O.T.S.Q.C:dt.x;%the report=את הדוח@J.P:ymd.G:t.M:dt.O.T.S+.Q.C:dt.x;%the invoice=את החשבונית@J.P:ymd.G:t.M:dt.O.T.S+.Q.C:dt.x;$the files=את הקבצים@J.P:ymd.G:t.M:dt.O.T.S+.Q.C:dt.x;$^a message=הודעה@P:ymn.O
+finish|finish|finished|finished|לסיים|מסיים מסיימת מסיימים|סיימתי סיימת סיים סיימה סיימנו סיימתם סיימו|אסיים תסיים תסיימי יסיים נסיים תסיימו יסיימו|||%the project=את הפרויקט@J.P:ywa.G:twm.M:dt.V.T.Q.x;%the report=את הדוח@J.P:ymd.G:tn.M:dtn.V.T.Q.O.x;the book=את הספר@J.P:ywn.G:tw.Q.x;^the course=את הקורס@J.P:woal.G:wmy.V.Q;^work early=לעבוד מוקדם@H:as.P:yd.G:t.C:dt
+start|start|started|started|להתחיל|מתחיל מתחילה מתחילים|התחלתי התחלת התחיל התחילה התחלנו התחלתם התחילו|אתחיל תתחיל תתחילי יתחיל נתחיל תתחילו יתחילו|||&<1a new job=עבודה חדשה@J.P:woal.G:wmy.Q;^work at eight=לעבוד בשמונה@Y.F.P:yd.M:t;%the meeting=את הפגישה@J.C:0;^a new course=קורס חדש@P:woa.G:wmy
+pay|pay|paid|paid|לשלם|משלם משלמת משלמים|שילמתי שילמת שילם שילמה שילמנו שילמתם שילמו|אשלם תשלם תשלמי ישלם נשלם תשלמו ישלמו|||$^the bill=את החשבון@J.P:ynd.G:t.M:dt.O.T.S+.Q.x;^the rent=את שכר הדירה@J.P:ywd.M:dt.Q.x;$^in cash=במזומן@Y.F.P:y.C:0.B;^for the tickets=על הכרטיסים@J.P:yw.O.x
+clean|clean|cleaned|cleaned|לנקות|מנקה מנקה מנקים|ניקיתי ניקית ניקה ניקתה ניקינו ניקיתם ניקו|אנקה תנקה תנקי ינקה ננקה תנקו ינקו|P||^the kitchen=את המטבח@J.H:ae.N.K:crad.P:ynd.G:tn.M:dtn.O.T.D1:21.S+.x;^the house=את הבית@H:ksw.N.K:cra.P:yws.G:ts.M:dt.D1:2m;^the car=את הרכב@J.P:yws.G:ts.T;^the room=את החדר@J.P:y.M:dt.T.A+.x
+fix|fix|fixed|fixed|לתקן|מתקן מתקנת מתקנים|תיקנתי תיקנת תיקן תיקנה תיקנו תיקנתם תיקנו|אתקן תתקן תתקני יתקן נתקן תתקנו יתקנו|||%the bug=את הבאג@J.N.P:ymd.G:t.M:dt.O.T.V.C:dt.Q.S+.x;^the car=את הרכב@J.P:ywd.G:tw.C:0.Q.T.x;%the printer=את המדפסת@J.N.P:ym.G:t.C:0d.O.T.Q.x;^the problem=את הבעיה@J.P:yd.G:t.C:0.O.V.T.Q.x
+check|check|checked|checked|לבדוק|בודק בודקת בודקים|בדקתי בדקת בדק בדקה בדקנו בדקתם בדקו|אבדוק תבדוק תבדקי יבדוק נבדוק תבדקו יבדקו|||%the numbers=את המספרים@J.N.P:ymd.G:t.M:dt.O.T.A+.S+.C:dt.x;the email=את המייל@J.P:ym.O.x;the schedule=את לוח הזמנים@H:am.P:ym.O.C:0.A+;%the data=את הנתונים@J.N.P:yd.G:t.M:dt.T.S+.x;$the contract=את החוזה@J.P:yd.G:t.M:dt.A+.S+.T.x
+order|order|ordered|ordered|להזמין|מזמין מזמינה מזמינים|הזמנתי הזמנת הזמין הזמינה הזמנו הזמנתם הזמינו|אזמין תזמין תזמיני יזמין נזמין תזמינו יזמינו||P:yn.G:n|^pizza=פיצה@H:kw.P:yn.G:n.O;^food online=אוכל באינטרנט@H:kt.E;^the tickets=את הכרטיסים@J.P:ywd.G:t.O.T.S+.Q.x;^a taxi=מונית@P:ynm.O.C:0.A+;^coffee=קפה@P:ym
+use|use|used|used|להשתמש|משתמש משתמשת משתמשים|השתמשתי השתמשת השתמש השתמשה השתמשנו השתמשתם השתמשו|אשתמש תשתמש תשתמשי ישתמש נשתמש תשתמשו ישתמשו|||^this app=באפליקציה הזאת@H:a.D2:62;^AI tools=בכלי AI@F.H:a.E.D2;%$the new system=במערכת החדשה@H:a.W.D2:6;a laptop=במחשב נייד@F;^public transportation=בתחבורה ציבורית@F.H:a.W.U
+teach|teach|taught|taught|ללמד|מלמד מלמדת מלמדים|לימדתי לימדת לימד לימדה לימדנו לימדתם לימדו|אלמד תלמד תלמדי ילמד נלמד תלמדו ילמדו|F|F|1math=מתמטיקה@F.U+.D2;1English=אנגלית@F.U+.D2;1at a high school=בתיכון@F.U+.D2;1adults=מבוגרים@E.F;1young children=ילדים קטנים@F.U+.D2
+wait|wait|waited|waited|לחכות|מחכה מחכה מחכים|חיכיתי חיכית חיכה חיכתה חיכינו חיכיתם חיכו|אחכה תחכה תחכי יחכה נחכה תחכו יחכו|||^for the bus=לאוטובוס@N.K:crg.D1:1t;$^for an answer=לתשובה@N.D1:2m1;^for the doctor=לרופא@N.K:cr.D1:21t;$^outside=בחוץ@N.K:cag.D1:1t.C:0;^for the delivery=למשלוח@N.D1:21m
+live|live|lived|lived|לגור|גר גרה גרים|גרתי גרת גר גרה גרנו גרתם גרו|אגור תגור תגורי יגור נגור תגורו יגורו|p||$^in Tel Aviv=בתל אביב@F.U+.D2;$^in Haifa=בחיפה@F.U+.D2;^near the beach=ליד הים@F.U+.D2;^in a small apartment=בדירה קטנה@F.U+.D2;^abroad=בחו״ל@F.E.U+.D2.G:y;<^with roommates=עם שותפים@F.U+
+talk|talk|talked|talked|לדבר|מדבר מדברת מדברים|דיברתי דיברת דיבר דיברה דיברנו דיברתם דיברו|אדבר תדבר תדברי ידבר נדבר תדברו ידברו|||%to the manager=עם המנהל@J.N.P:ymd.G:t.M:dt.A+.S+.x;%to customers=עם לקוחות@H:a.N.K:cr;^on the phone=בטלפון@N.K:capdm.D1:21t;^about work=על העבודה@H:ae;&^to the neighbors=עם השכנים@P:yd.G:t.A+.S+
+speak|speak|spoke|spoken|לדבר|מדבר מדברת מדברים|דיברתי דיברת דיבר דיברה דיברנו דיברתם דיברו|אדבר תדבר תדברי ידבר נדבר תדברו ידברו|||^English=אנגלית@F.C:k;^Hebrew at home=עברית בבית@F;^three languages=שלוש שפות@F+.C:k+;^Spanish=ספרדית@F.C:k;^French=צרפתית@F.C:k;^in front of a big audience=מול קהל גדול@E
+sleep|sleep|slept|slept|לישון|ישן ישנה ישנים|ישנתי ישנת ישן ישנה ישנו ישנתם ישנו|אישן תישן תישני יישן נישן תישנו יישנו|P||^well=טוב@Y.P:n.x;^eight hours=שמונה שעות@Y.P:n.A+.x;^late=עד מאוחר@H:sw.U.P:ym;^on the sofa=על הספה@N.K:crapd.P:n;^in a tent=באוהל@E
+run|run|ran|run|לרוץ|רץ רצה רצים|רצתי רצת רץ רצה רצנו רצתם רצו|ארוץ תרוץ תרוצי ירוץ נרוץ תרוצו ירוצו|P||^in the park=בפארק@H:amtw.U.N.K:cg.P:ym.D1:1;^five kilometers=חמישה קילומטרים@H:amt.P:ym.C:0;^on the beach=על החוף@H:mw.N.K:cg.P:ym;^a marathon=מרתון@E.G:my
+swim|swim|swam|swum|לשחות|שוחה שוחה שוחים|שחיתי שחית שחה שחתה שחינו שחיתם שחו|אשחה תשחה תשחי ישחה נשחה תשחו ישחו|P||^in the sea=בים@H:mkw.U.N.K:g.P:ys;^in the pool=בבריכה@H:mkt.U.N.P:ym;^in the Dead Sea=בים המלח@E
+fly|fly|flew|flown|לטוס|טס טסה טסים|טסתי טסת טס טסה טסנו טסתם טסו|אטוס תטוס תטוסי יטוס נטוס תטוסו יטוסו|||$^to London=ללונדון@P:woa.G:twm.M:t.Q;^to New York=לניו יורק@P:woal.G:wmy.Q;^abroad=לחו״ל@P:wo.G:wm;^to Greece=ליוון@P:ol.G:my.Q;^to Eilat=לאילת@P:ws.G:tws;^in a helicopter=במסוק@E
+see|see|saw|seen|לראות|רואה רואה רואים|ראיתי ראית ראה ראתה ראינו ראיתם ראו|אראה תראה תראי יראה נראה תראו יראו|||^that movie=את הסרט הזה@J.P:ynw;$the message=את ההודעה@J.P:ym.x;$the new office=את המשרד החדש@J.P:yd;^snow=שלג@E;$the email=את המייל@J.P:ym.x
+know|know|knew|known|לדעת|יודע יודעת יודעים|ידעתי ידעת ידע ידעה ידענו ידעתם ידעו||||$^the answer=את התשובה@F;^the way=את הדרך@F;$^the address=את הכתובת@F;^the rules=את הכללים@F
+like|like|liked|liked|לאהוב|אוהב אוהבת אוהבים|אהבתי אהבת אהב אהבה אהבנו אהבתם אהבו||||^spicy food=אוכל חריף@F.U;^jazz=ג׳אז@F.U;^this city=את העיר הזאת@F;$the new office=את המשרד החדש@F;^science fiction=מדע בדיוני@F.U
+want|want|wanted|wanted|לרצות|רוצה רוצה רוצים|רציתי רצית רצה רצתה רצינו רציתם רצו|||F|^a new car=רכב חדש@F;$^more time=יותר זמן@F+;a coffee=קפה@F;^a quiet weekend=סוף שבוע שקט@F+
+need|need|needed|needed|להצטרך|צריך צריכה צריכים||||F|$^help=עזרה@F;^a break=הפסקה@F;$^more time=עוד זמן@F;a new laptop=מחשב נייד חדש@F
+understand|understand|understood|understood|להבין|מבין מבינה מבינים|הבנתי הבנת הבין הבינה הבנו הבנתם הבינו||||$^the question=את השאלה@F;$^the instructions=את ההוראות@F;$^the problem=את הבעיה@F
+remember|remember|remembered|remembered|לזכור|זוכר זוכרת זוכרים|זכרתי זכרת זכר זכרה זכרנו זכרתם זכרו||||^the password=את הסיסמה@F;^his name=את השם שלו@F;$^the address=את הכתובת@F;^the code=את הקוד@F
+forget|forget|forgot|forgotten|לשכוח|שוכח שוכחת שוכחים|שכחתי שכחת שכח שכחה שכחנו שכחתם שכחו|אשכח תשכח תשכחי ישכח נשכח תשכחו ישכחו|||^the keys=את המפתחות@P:ym.V;^the password=את הסיסמה@P:y.V;%$the meeting=את הפגישה@P:y.V;the laptop at home=את המחשב הנייד בבית@P:ym
+lose|lose|lost|lost|לאבד|מאבד מאבדת מאבדים|איבדתי איבדת איבד איבדה איבדנו איבדתם איבדו|אאבד תאבד תאבדי יאבד נאבד תאבדו יאבדו|||^the keys=את המפתחות@P:ywn;the phone=את הטלפון@P:ywn;the wallet=את הארנק@P:ywn;^a passport=דרכון@E
+find|find|found|found|למצוא|מוצא מוצאת מוצאים|מצאתי מצאת מצא מצאה מצאנו מצאתם מצאו|אמצא תמצא תמצאי ימצא נמצא תמצאו ימצאו|||^a parking spot=חניה@P:ymn.C:0-.V;^the keys=את המפתחות@J.P:ym.C:0-.x;^a solution=פתרון@J.P:yw.V.C:0.M:0d+.x;&<1a new job=עבודה חדשה@J.P:woal.V.M:0;^an apartment=דירה@J.P:woa.V.M:0;the mistake=את הטעות@J.P:yd.C:0-.V.x
+open|open|opened|opened|לפתוח|פותח פותחת פותחים|פתחתי פתחת פתח פתחה פתחנו פתחתם פתחו|אפתח תפתח תפתחי יפתח נפתח תפתחו יפתחו|||^the window=את החלון@C:0.O;^the door=את הדלת@C:0.O;^the store at nine=את החנות בתשע@Y.F;$the file=את הקובץ@P:y.C:0-
+close|close|closed|closed|לסגור|סוגר סוגרת סוגרים|סגרתי סגרת סגר סגרה סגרנו סגרתם סגרו|אסגור תסגור תסגרי יסגור נסגור תסגרו יסגרו|||^the window=את החלון@C:0.O;^the door=את הדלת@C:0.O.S+;%the office early=את המשרד מוקדם@P:yd.G:t.B;%$the deal=את העסקה@J.P:ywd.V.G:tw.Q.x
+help|help|helped|helped|לעזור|עוזר עוזרת עוזרים|עזרתי עזרת עזר עזרה עזרנו עזרתם עזרו|אעזור תעזור תעזרי יעזור נעזור תעזרו יעזרו|||%the new employee=לעובד החדש@N.P:yd.G:t.M:dt.O.T.A+;%customers=ללקוחות@H:a.N;&^at home=בבית@H:aw.A+;&^the neighbors=לשכנים@P:yw.O
+ask|ask|asked|asked|לשאול|שואל שואלת שואלים|שאלתי שאלת שאל שאלה שאלנו שאלתם שאלו|אשאל תשאל תשאלי ישאל נשאל תשאלו ישאלו|||$^a lot of questions=הרבה שאלות@F.Y.P:y.B;%the manager=את המנהל@P:yd.G:t.A+.S+.O.C:0;$^good questions=שאלות טובות@F+.Y
+sell|sell|sold|sold|למכור|מוכר מוכרת מוכרים|מכרתי מכרת מכר מכרה מכרנו מכרתם מכרו|אמכור תמכור תמכרי ימכור נמכור תמכרו ימכרו|||^the car=את הרכב@J.P:woal.G:wm.A.S.Q.B;^the apartment=את הדירה@J.P:oal.G:my.A.S.Q.V.B;computers=מחשבים@F.U+;&^the old sofa=את הספה הישנה@P:wo.G:w.Q;used books=ספרים משומשים@F.U+
+rent|rent|rented|rented|לשכור|שוכר שוכרת שוכרים|שכרתי שכרת שכר שכרה שכרנו שכרתם שכרו|אשכור תשכור תשכרי ישכור נשכור תשכרו ישכרו|||^an apartment=דירה@P:woal.G:wmy.Q;^a car=רכב@P:yw.G:tw.A+;%an office=משרד@P:oal.G:my.Q;&^a house near the beach=בית ליד הים@P:ol.G:my
+bring|bring|brought|brought|להביא|מביא מביאה מביאים|הבאתי הבאת הביא הביאה הבאנו הבאתם הביאו|אביא תביא תביאי יביא נביא תביאו יביאו|||^food from home=אוכל מהבית@H:a.U.B;the laptop=את המחשב הנייד@P:y.G:t.M:t.O.T.S+.C:t.x;^a cake=עוגה@P:ys.G:ts.O;$the documents=את המסמכים@J.P:yd.G:t.M:dt.O.T.S+.C:t.x
+leave|leave|left|left|לצאת|יוצא יוצאת יוצאים|יצאתי יצאת יצא יצאה יצאנו יצאתם יצאו|אצא תצא תצאי ייצא נצא תצאו ייצאו|||the office at five=מהמשרד בחמש@Y.F.P:yd.M:dt.C:dt.G:t;^home early=מהבית מוקדם@Y.P:ymd.M:t.G:t.A+.B;^work late=מהעבודה מאוחר@Y.P:yd.B
+arrive|arrive|arrived|arrived|להגיע|מגיע מגיעה מגיעים|הגעתי הגעת הגיע הגיעה הגענו הגעתם הגיעו|אגיע תגיע תגיעי יגיע נגיע תגיעו יגיעו|||$^on time=בזמן@Y.P:ym.V.M:0t+.A+.x;$^late=באיחור@Y.H:a.P:ymd.V.B;at the office early=למשרד מוקדם@Y.P:ym.G:t.M:t;$^at the airport=לשדה התעופה@J.P:ynm
+stay|stay|stayed|stayed|להישאר|נשאר נשארת נשארים|נשארתי נשארת נשאר נשארה נשארנו נשארתם נשארו|אשאר תישאר תישארי יישאר נישאר תישארו יישארו|||&^at home=בבית@H:esw.P:yns.G:tns.M:dt.A+.W.B;$^at a hotel=במלון@P:wo.G:wm.W;late at work=עד מאוחר בעבודה@H:at.P:ynd.G:tn.M:dtn.A-.B;&^with friends=אצל חברים@P:ws.G:wsm.W
+try|try|tried|tried|לנסות|מנסה מנסה מנסים|ניסיתי ניסית ניסה ניסתה ניסינו ניסיתם ניסו|אנסה תנסה תנסי ינסה ננסה תנסו ינסו|||^Thai food=אוכל תאילנדי@E.A+;^a new restaurant=מסעדה חדשה@P:ynw.G:tn.A+;^yoga=יוגה@E.A+;^the new app=את האפליקציה החדשה@J.P:yd.A+
+change|change|changed|changed|לשנות|משנה משנה משנים|שיניתי שינית שינה שינתה שינינו שיניתם שינו|אשנה תשנה תשני ישנה נשנה תשנו ישנו|||$^the password=את הסיסמה@J.P:yd.M:0d.A+.S+.T.C:0.x;$^the plan=את התוכנית@J.P:yw.V.S.B;the settings=את ההגדרות@J.P:y.C:0.T
+build|build|built|built|לבנות|בונה בונה בונים|בניתי בנית בנה בנתה בנינו בניתם בנו|אבנה תבנה תבני יבנה נבנה תבנו יבנו||N|a website=אתר@E.N.W.D2:6.P:ol.G:wmy.C:k;an automation=אוטומציה@N.W.P:wo.G:wm.C:k;a new app=אפליקציה חדשה@N.W.D2:6.P:ol.G:my;&^a house=בית@N:m.D2:26.P:lt.G:y
+update|update|updated|updated|לעדכן|מעדכן מעדכנת מעדכנים|עדכנתי עדכנת עדכן עדכנה עדכנו עדכנתם עדכנו|אעדכן תעדכן תעדכני יעדכן נעדכן תעדכנו יעדכנו|||$the file=את הקובץ@J.P:ymd.G:t.M:dt.O.T.C:dt.x;%the system=את המערכת@J.N.P:yd.G:tn.M:dt.T.Q.x;%the website=את האתר@J.N.P:ywd.G:tw.M:dt.T.Q.O.x
+listen|listen|listened|listened|להקשיב|מקשיב מקשיבה מקשיבים|הקשבתי הקשבת הקשיב הקשיבה הקשבנו הקשבתם הקשיבו|אקשיב תקשיב תקשיבי יקשיב נקשיב תקשיבו יקשיבו|P||^to music=למוזיקה@H:ame.U.N.K:crad.D1:21;^to podcasts=לפודקאסטים@H:am.N;^to the news=לחדשות@H:ame.N;^to the radio=לרדיו@H:am.U.N
+getup|get up|got up|got up|לקום|קם קמה קמים|קמתי קמת קם קמה קמנו קמתם קמו|אקום תקום תקומי יקום נקום תקומו יקומו|XP||^early=מוקדם@H:ams.Y.U.P:ym.M:t.G:t.A+.B.x;^at six=בשש@Y.H:am.U+.P:ym.M:t.G:t;^late=מאוחר@H:sw.U.P:ym
+come|come|came|come|לבוא|בא באה באים|באתי באת בא באה באנו באתם באו|אבוא תבוא תבואי יבוא נבוא תבואו יבואו|X||$to the office=למשרד@H:ams.P:ydm.G:ts.M:dt.C:dt.x;&^home late=הביתה מאוחר@H:ae.Y.P:yn.B;%$to the meeting=לפגישה@P:ym.x.G:t.C:0dt.M:0t.V.T;$^by train=ברכבת@H:am.Y.P:ym
+miss|miss|missed|missed|לפספס|מפספס מפספסת מפספסים|פספסתי פספסת פספס פספסה פספסנו פספסתם פספסו|אפספס תפספס תפספסי יפספס נפספס תפספסו יפספסו|||^the bus=את האוטובוס@P:ym.V;^the train=את הרכבת@P:ymn.V;%$the meeting=את הפגישה@P:yd.V.S-.B;^a flight=טיסה@E
+cancel|cancel|canceled|canceled|לבטל|מבטל מבטלת מבטלים|ביטלתי ביטלת ביטל ביטלה ביטלנו ביטלתם ביטלו|אבטל תבטל תבטלי יבטל נבטל תבטלו יבטלו|||%$the meeting=את הפגישה@J.P:ymd.G:t.V.S.Q.T.x.B;$^the order=את ההזמנה@J.P:yd.G:t.C:0.S.Q.x.B;^the trip=את הטיול@J.P:yw.V.S.Q.B;^the subscription=את המנוי@J.P:ywo.G:tw.A+.S+.C:0.Q.B
+answer|answer|answered|answered|לענות|עונה עונה עונים|עניתי ענית ענה ענתה ענינו עניתם ענו|אענה תענה תעני יענה נענה תענו יענו|||emails=למיילים@H:am.N.K:cr;^the phone=לטלפון@P:yn.x;$^the question=על השאלה@J.P:y.C:0.x;%customers=ללקוחות@H:a.N
+save|save|saved|saved|לחסוך|חוסך חוסכת חוסכים|חסכתי חסכת חסך חסכה חסכנו חסכתם חסכו|אחסוך תחסוך תחסכי יחסוך נחסוך תחסכו יחסכו|||^money=כסף@F.N:m.A+.M:0+.D2:62;time=זמן;^for a trip=לטיול@N:m.D2:6;^for a new car=לרכב חדש@N:m.D2:62
+join|join|joined|joined|להצטרף|מצטרף מצטרפת מצטרפים|הצטרפתי הצטרפת הצטרף הצטרפה הצטרפנו הצטרפתם הצטרפו|אצטרף תצטרף תצטרפי יצטרף נצטרף תצטרפו יצטרפו|||%$the meeting=לפגישה@J.P:ym.G:t.C:0dt.O.T.x;%the team=לצוות@J.P:woal.G:wm;&^a gym=לחדר כושר@P:woa.G:wm.A+;%$the call=לשיחה@J.P:ym.C:0d.O.T.x
+pass|pass|passed|passed|לעבור|עובר עוברת עוברים|עברתי עברת עבר עברה עברנו עברתם עברו|אעבור תעבור תעברי יעבור נעבור תעברו יעברו|||&<^the exam=את המבחן@J.P:ywo.V.x;&<^the driving test=את הטסט@J.P:woa.V.x;&<1the interview=את הריאיון@P:yw.V`;
 
-/* "I have": Hebrew says it with יש ל…, so it has its own builder. + before the English: not in a negative */
-window.GEN_HAVE = `a car=רכב;+two brothers=שני אחים;a dog=כלב;a meeting today=פגישה היום;a lot of work=הרבה עבודה;a question=שאלה;time=זמן;a new laptop=מחשב נייד חדש;an idea=רעיון;+a big family=משפחה גדולה`;
+/* "I have": Hebrew says it with יש ל…, so it has its own builder. the marks before the English: + not in a negative, $ fits the client,
+   1 of one person, ^ fits a group */
+window.GEN_HAVE = `^a car=רכב;+1two brothers=שני אחים;^a dog=כלב;$a meeting today=פגישה היום;$+^a lot of work=הרבה עבודה;$+^a question=שאלה;$^time=זמן;+a new laptop=מחשב נייד חדש;$+^an idea=רעיון;+^a big family=משפחה גדולה`;
 
-/* after be: English=Hebrew m f pl (one Hebrew form: a place, the same for everyone)|s goes on for hours, d for days, n not in the past */
-window.GEN_BE = `tired=עייף עייפה עייפים|
-busy=עסוק עסוקה עסוקים|
-ready=מוכן מוכנה מוכנים|
-hungry=רעב רעבה רעבים|
-late=מאחר מאחרת מאחרים|n
-happy=שמח שמחה שמחים|
-sick=חולה חולה חולים|d
-angry=כועס כועסת כועסים|
-stressed=לחוץ לחוצה לחוצים|
-at home=בבית|s
-at work=בעבודה|s
-in a meeting=בפגישה|s
-at the airport=בשדה התעופה|s
-in Tel Aviv=בתל אביב|d
-on the way=בדרך|s
-outside=בחוץ|s
-on vacation=בחופשה|d
-abroad=בחו״ל|d`;
+/* after be: English=Hebrew m f pl (one Hebrew form: a place, the same for everyone)|how long it goes on: s hours, d days|
+   when it was (the letters of P above)|$ fits the client, + not in a negative, ^ fits a group (my parents, my friends, our neighbors) */
+window.GEN_BE = `tired=עייף עייפה עייפים||ynm|^
+busy=עסוק עסוקה עסוקים||ywms|$^
+ready=מוכן מוכנה מוכנים|||$^
+hungry=רעב רעבה רעבים||nm|^
+late=מאחר מאחרת מאחרים|||$^
+happy=שמח שמחה שמחים||y|$^
+sick=חולה חולה חולים|d|ywsd|^
+angry=כועס כועסת כועסים||yn|$^
+stressed=לחוץ לחוצה לחוצים||yw|^
+at home=בבית|s|ynms|^
+at work=בעבודה|s|yns|^
+in a meeting=בפגישה|s|ym|$
+at the airport=בשדה התעופה|s|ynm|$^
+in Tel Aviv=בתל אביב|d|ywsd|$^
+on the way=בדרך|s||$+^
+outside=בחוץ|s||^
+on vacation=בחופשה|d|wo|^
+abroad=בחו״ל|d|wo|$^`;
 
 /* the time words: English=Hebrew. Add only at the end of a list. */
 window.GEN_TIME = {
  freq: `every day=כל יום;every morning=כל בוקר;every week=כל שבוע;on Sundays=בימי ראשון;twice a week=פעמיים בשבוע;every evening=כל ערב;on weekends=בסופי שבוע`,
  now: `right now=עכשיו;at the moment=כרגע;this week=השבוע`,
- past: `yesterday=אתמול;last night=אתמול בערב;last week=בשבוע שעבר;two days ago=לפני יומיים;this morning=הבוקר;on Sunday=ביום ראשון;last month=בחודש שעבר;a week ago=לפני שבוע`,
- fut: `tomorrow=מחר;next week=בשבוע הבא;tonight=הערב;next month=בחודש הבא;on Sunday=ביום ראשון`,
+ past: `yesterday=אתמול;last night=אתמול בערב;last week=בשבוע שעבר;two days ago=לפני יומיים;this morning=הבוקר;on Sunday=ביום ראשון;last month=בחודש שעבר;a week ago=לפני שבוע;last year=בשנה שעברה;two years ago=לפני שנתיים`,
+ fut: `tomorrow=מחר;next week=בשבוע הבא;tonight=הערב;next month=בחודש הבא;on Sunday=ביום ראשון;next year=בשנה הבאה`,
  day: `=;today=היום;tomorrow=מחר;tonight=הערב`,
  hours: `for two hours=כבר שעתיים;for an hour=כבר שעה;since this morning=מאז הבוקר;for twenty minutes=כבר עשרים דקות`,
  years: `for three years=כבר שלוש שנים;for six months=כבר חצי שנה;since 2020=מאז 2020;for two years=כבר שנתיים`,
  days: `for three days=כבר שלושה ימים;for a week=כבר שבוע;since Sunday=מאז יום ראשון;for two weeks=כבר שבועיים`};
 
-/* what happened in the middle (was cooking when…): Hebrew|English|who does it (so it is not the same person) */
+/* what happened in the middle (was cooking when…): Hebrew|English|who does it (so it is not the same person).
+   Their letters in K, by this order: c a m r g p d */
 window.GEN_EVENTS = `כשהתקשרת|when you called|you
 כשהגעתי|when I arrived|i
 כשהפגישה התחילה|when the meeting started|
 כשהטלפון צלצל|when the phone rang|
 כשהתחיל לרדת גשם|when it started to rain|
-כשהחשמל נפל|when the power went out|
+כשהייתה הפסקת חשמל|when the power went out|
 כשדנה נכנסה|when Dana came in|dana`;
 
 /* if this, then that: verb:object, verb:object (the English of the object, as it is written in GEN_VERBS) */
@@ -10412,15 +10443,24 @@ finish:the project>take:a day off
 find:a new job>rent:an apartment
 save:money>buy:a new car
 getup:early>arrive:on time
-study:for the exam>pass:the exam
+study:every day>pass:the exam
 leave:the office at five>make:dinner
-call:the client>fix:the problem
+talk:to the manager>find:a solution
 check:the numbers>find:the mistake
 take:a taxi>arrive:on time
 stay:at home>clean:the house
 learn:English>find:a new job
 forget:the password>call:customer service
-go:to bed early>getup:early`;
+go:to bed early>getup:early
+work:late>miss:the train
+leave:home early>arrive:on time
+pass:the interview>start:a new job
+sell:the car>buy:a new car
+finish:work early>go:to the beach
+miss:the train>take:a taxi
+cancel:the meeting>finish:the report
+stay:late at work>finish:the project
+go:to the gym>sleep:well`;
 
 /* ---- content_lex.js ---- */
 /* Common English words that the tap dictionary (content_dict.js) does not have, most common first. The sentence checker
@@ -21336,22 +21376,31 @@ function chatHome(){const due=chatPlanDue();return `<a class="card gpsin1 chhome
    sentence from parts (content_gen.js): who, a verb with its Hebrew forms, what comes after it, a time word, and one of
    24 structures in its forms (statement, negative, question, question word). The Hebrew carries the clue (כל בוקר, עכשיו,
    אתמול, כבר שעתיים, אף פעם לא, אם…), and the learner chooses the structure and says the sentence in English.
+   Nothing is built unless it was approved: every object lists the frames it was read in (a habit with these time words,
+   a plan, a task that can be "not done yet"…), and genSpec lets a sentence through only inside those frames. A sentence
+   that is correct but that nobody would say (My boss is sleeping on the sofa right now) is not a sentence of the generator.
    A generated sentence is a "speak" item of the practice (practice.js): the same screen, the checker, the reason, the
    points, the tool's counters and the review. Its key holds the parts, so mk() can build it again:
      gen:<structure>:<form>:<who>:<verb>:<object>:<time>:<extra>
    genSpec checks that the parts go together, genMk builds the item, genKeys draws a round, vGen is the screen.
    P.gen = {sel: the structures that were chosen, k: {structure: [right, answered]}}. */
 const GEN={S:{},SL:[],V:{},VL:[],HAVE:[],BE:[],T:{},EV:[],PAIRS:[]};
-const genList=s=>String(s).split(';').map(x=>{const i=x.indexOf('='),e=x.slice(0,i),m=(e.match(/^[!\-*^~&%+#]+/)||[''])[0];return {e:e.slice(m.length),h:x.slice(i+1),m}});
+/* the frames of an object: "H:ame.F.A+" → {H:'ame',F:true,A:'+'}. A and S without a sign are both signs, D1 and D2 without letters are all four. */
+function genFrames(s){const f={};String(s||'').split('.').forEach(t=>{if(!t)return;const i=t.indexOf(':');let k=i>0?t.slice(0,i):t,v=i>0?t.slice(i+1):true;
+  if(i<0&&/[+-]$/.test(t)){k=t.slice(0,-1);v=t.slice(-1)}if(v===true&&(k==='A'||k==='S'))v='+-';if(v===true&&k==='D1')v='21mt';if(v===true&&k==='D2')v='36s2';f[k]=v});return f}
+/* a list of objects: [who]English=Hebrew@frames */
+const genList=s=>String(s).split(';').map(x=>{const i=x.indexOf('='),e=x.slice(0,i),m=(e.match(/^[&%$<+1^]+/)||[''])[0],r=x.slice(i+1),j=r.indexOf('@');return {e:e.slice(m.length),h:j<0?r:r.slice(0,j),m,f:genFrames(j<0?'':r.slice(j+1))}});
 (function(){
  window.GEN_SUBJ.split('\n').forEach(l=>{const [id,w,k,he,p,o,cx]=l.split('|');const s={id,w,k,he,p:+p,o,cx:cx||'',np:!/^(I|you|he|she|we|they)$/.test(w)};GEN.S[id]=s;GEN.SL.push(s)});
- window.GEN_VERBS.split('\n').forEach(l=>{const [id,b,p,pp,inf,pr,pa,fu,fl,K,ob]=l.split('|');const v={id,b,p,pp,inf,pr:pr.split(' '),pa:pa?pa.split(' '):null,fu:fu?fu.split(' '):null,fl:fl||'',K:K?K.split(','):null,o:genList(ob)};GEN.V[id]=v;GEN.VL.push(v)});
+ window.GEN_VERBS.split('\n').forEach(l=>{const [id,b,p,pp,inf,pr,pa,fu,fl,wh,ob]=l.split('|');const v={id,b,p,pp,inf,pr:pr.split(' '),pa:pa?pa.split(' '):null,fu:fu?fu.split(' '):null,fl:fl||'',w:genFrames(wh),o:genList(ob)};GEN.V[id]=v;GEN.VL.push(v)});
  GEN.HAVE=genList(window.GEN_HAVE);
- GEN.BE=window.GEN_BE.split('\n').map(l=>{const [a,d]=l.split('|'),i=a.indexOf('='),h=a.slice(i+1),w=h.split(' ');return {e:a.slice(0,i),h:w.length===3?w:[h,h,h],d:d||''}});
+ GEN.BE=window.GEN_BE.split('\n').map(l=>{const [a,d,pt,cl]=l.split('|'),i=a.indexOf('='),h=a.slice(i+1),w=h.split(' ');return {e:a.slice(0,i),h:w.length===3?w:[h,h,h],d:d||'',p:pt||'',m:cl||''}});
  Object.keys(window.GEN_TIME).forEach(k=>GEN.T[k]=genList(window.GEN_TIME[k]));
  GEN.EV=window.GEN_EVENTS.split('\n').map(l=>{const [h,e,s]=l.split('|');return {h,e,s:s||''}});
  GEN.PAIRS=window.GEN_PAIRS.split('\n').map(l=>l.split('>').map(x=>{const i=x.indexOf(':'),v=GEN.V[x.slice(0,i)];return [v,v?v.o.findIndex(o=>o.e===x.slice(i+1)):-1]}));
 })();
+/* the letters of the time words in the frames, by the order of the lists in GEN_TIME, and of the events in GEN_EVENTS */
+const GLT={freq:'amkstew',past:'ynwdmsoalt',fut:'twnmsy',day:'0dtn',hours:'21mt',years:'36s2',ev:'camrgpd'};
 /* the structures, in the order of the course: [id, what you want to say, the English name] */
 const GENKIND=[['be','תיאור או מקום','am / is / are'],['ps','הרגל או עובדה','present simple'],['hv','יש לי, אין לי','have / has'],['can','יכול','can'],
  ['was','תיאור או מקום, בעבר','was / were'],['past','קרה ונגמר','past simple'],['pc','קורה עכשיו','present continuous'],['pastc','הייתי באמצע','past continuous'],
@@ -21362,8 +21411,9 @@ const GENKIND=[['be','תיאור או מקום','am / is / are'],['ps','הרגל
 const GENIDS=GENKIND.map(x=>x[0]);
 const GENF={be:['+','-','?'],ps:['+','-','?','qa','qw','qn','qy'],hv:['+','-','?'],can:['+','-','?'],was:['+','-','?'],past:['+','-','?','qa','qn','qy'],pc:['+','-','?','qa'],pastc:['+'],going:['+','-','?','qa','qn'],will:['+','-','?'],must:['+','-','?'],should:['+','-','?'],
  ever:['+','-','?'],just:['+'],yet:['-','?'],dur:['+','qh'],durb:['+','qh'],used:['+','-','?'],if1:['+'],if2:['+'],if3:['+'],might:['+','-'],want:['+','-','?'],shh:['+','-']};
-/* how many time words and extras a structure has (the sizes of the loops) */
-const GENT={ps:7,was:8,past:8,pc:3,going:5,will:6,can:4,must:4,might:6,dur:8,durb:4},GENX={will:3,pastc:GEN.EV.length,just:2,want:GEN.SL.length};
+/* how many time words and extras a structure has (the sizes of the loops).
+   present simple: 0-6 the frequency words, 7 none (a fact), 8 usually, 9 always. will and might: 0 none, then the future words. */
+const GENT={ps:10,was:10,past:10,pc:3,going:6,will:7,can:4,must:4,might:7,dur:8,durb:4},GENX={will:3,pastc:GEN.EV.length,just:2,want:GEN.SL.length};
 /* the tool that teaches a structure in a form */
 function genTool(k,f){const q=f==='?'||f[0]==='q';
  return {be:f==='+'?'be1':'beq',ps:f==='+'?'ps':f==='-'?'psn':f==='?'?'doq':'whq',hv:'hv',can:q?'canr':'can',was:'pst',past:f==='+'?'pst':'pstq',pc:'pc',pastc:'psc',going:'gt',will:'wil',must:'must',should:'shd',ever:'ever',just:'just',yet:'yet',dur:'dur',durb:'dur',used:'usd',if1:'if1',if2:'if2',if3:'if3',might:'mby',want:'wantto',shh:'shh'}[k]}
@@ -21371,7 +21421,7 @@ function genTool(k,f){const q=f==='?'||f[0]==='q';
 /* ---------- Hebrew ---------- */
 const GPR=[0,0,1,0,1,2,2,2],GPA=[0,1,1,2,3,4,5,6],GFU=[0,1,2,3,1,4,5,6];
 const GHAYA=['הייתי','היית','היית','היה','הייתה','היינו','הייתם','היו'],GDAT=['לי','לך','לך','לו','לה','לנו','לכם','להם'];
-const GHW={can:['יכול','יכולה','יכולים'],must:['חייב','חייבת','חייבים'],need:['צריך','צריכה','צריכים'],go:['הולך','הולכת','הולכים'],want:['רוצה','רוצה','רוצים']};
+const GHW={can:['יכול','יכולה','יכולים'],know:['יודע','יודעת','יודעים'],must:['חייב','חייבת','חייבים'],need:['צריך','צריכה','צריכים'],go:['הולך','הולכת','הולכים'],want:['רוצה','רוצה','רוצים']};
 const gJ=(...a)=>a.filter(Boolean).join(' ');
 const gPr=(V,S)=>V.pr[GPR[S.p]],gPa=(V,S)=>V.pa[GPA[S.p]],gFu=(V,S)=>V.fu[GFU[S.p]],gW=(k,S)=>GHW[k][GPR[S.p]];
 const gDat=S=>S.np?'ל'+(S.he[0]==='ה'?S.he.slice(1):S.he):GDAT[S.p];
@@ -21412,78 +21462,79 @@ function genEn(st,form,S,V,o={}){const sub=S.w,he=S.k==='he3',q=form==='?'||form
  const tail=gJ(o.obj,o.end,o.time);return s+(tail?' '+tail:'')+(o.raw?'':q?'?':'.')}
 
 /* ---------- which parts go together ---------- */
-const GCLASH=[[/breakfast/,/evening|night|every week/],[/lunch/,/morning|evening|night|every week/],[/dinner/,/morning|every week/],[/\b(early|at (five|six|eight|nine))\b/,/night|morning|evening/],[/\btoday\b/,/./]];
-const gClash=(o,t)=>!!o&&!!t&&GCLASH.some(([a,b])=>a.test(o)&&b.test(t));
-/* my boss … the boss, the kids … the kids to school: who does it is not also what comes after the verb */
+/* my boss … the boss, the manager … to the manager: who does it is not also what comes after the verb */
 const gSelf=(S,o)=>S.np&&new RegExp('\\b'+S.w.split(' ').pop()+'\\b','i').test(o||'');
-/* my boss does not sleep on the sofa in these sentences, and my parents do not fix the bug */
-const gFits=(S,V,O)=>!(S.cx==='w'&&(V.fl.includes('P')||O.m.includes('&'))||S.cx==='h'&&O.m.includes('%'));
-/* a verb fits a structure by its flags, or by the list of structures in its line */
-function genVerbOk(k,V){const F=V.fl,has=c=>F.includes(c),st=has('s');if(V.K&&!V.K.includes(k))return false;
- switch(k){
-  case 'ps':return !has('n');
-  case 'pc':return has('c')||!st&&!has('n')&&!has('t');
-  case 'past':return !!V.pa&&(!st||!!V.K);
-  case 'pastc':return has('c');
-  case 'going':return !st&&V.id!=='go';
-  case 'will':case 'might':case 'want':return !st&&!has('F')&&!!V.fu;
-  case 'can':case 'should':case 'must':return !st||!!V.K;
-  case 'used':return has('u');
-  case 'ever':case 'just':case 'yet':return !!V.pa&&!has('X');
-  case 'shh':return !!V.pa;
-  case 'dur':return has('h')||has('l')}
- return false}
-/* an object fits a structure by its marks: ! a task, - once, * only "ever", ^ also "ever", ~ has its own time */
-function genObjOk(k,O){const m=O.m,has=c=>m.includes(c);
- switch(k){
-  case 'ever':return has('*')||has('^');
-  case 'just':case 'yet':case 'shh':return has('!');
-  case 'ps':case 'used':return !has('*')&&!has('-');
-  case 'pc':case 'pastc':return !has('*')&&!has('~');
-  case 'dur':return !has('*')&&!has('~')&&!has('#')}
- return !has('*')}
-const GDAYT={past:[0,3,5,7],fut:[0,4]};
+/* Everyone stays in their own world: my boss and the manager do not cook dinner or sleep on the sofa (P, &), family, friends
+   and neighbors do not fix the bug (%), my parents do not study for the exam (<), and the client does only what is marked $.
+   1 is what one person does (finds a new job, works at a bank): not for we, they, my parents, my friends.
+   A group (my parents, my friends, our neighbors) is not at the office with me: it does only what is marked ^. */
+const gGroup=S=>S.np&&S.p===7;
+const gDom=(S,m)=>!(/[wc]/.test(S.cx)&&m.includes('&')||/[ho]/.test(S.cx)&&m.includes('%')||(S.cx==='o'||S.id==='nb')&&m.includes('<')||S.p>=5&&m.includes('1')||gGroup(S)&&!m.includes('^'));
+/* "want someone to": who wants and who does it are from one world. My neighbors and my friends do not want things from
+   others here, my sister and my parents do not want office tasks (% or $) and the client wants only them. "my boss" and
+   "my sister" do it only for I (I want my sister to…), or my sister for my parents, and the boss, the manager and the
+   client are asked only for what the client can do ($: I want the manager to read the contract). */
+const gWant=(S,S2,O)=>{const of=/[%$]/.test(O.m);return !/^(nb|fr)$/.test(S.id)&&S2.id!=='nb'&&!(/[ho]/.test(S.cx)&&of)&&!(S.cx==='c'&&!of)&&(!S2.cx||(S.id==='i'||S.id==='par'&&S2.id==='sis')&&(!/[wc]/.test(S2.cx)||O.m.includes('$')))};
+/* and about our neighbors I know only what can be seen from next door: where they live and travel, what they buy, sell and build */
+const GENNB=/^(live|sell|buy|rent|build|fly|visit|drive|speak|listen|fix|come|work)$/;
+const gFits=(S,V,O)=>gDom(S,O.m)&&!(S.id==='nb'&&V&&!GENNB.test(V.id))&&!(/[wc]/.test(S.cx)&&V&&V.fl.includes('P'))&&(S.cx!=='c'||O.m.includes('$'));
 const genSame=(a,b)=>a.id===b.id||a.k==='you'&&b.k==='you'||/^(i|we)$/.test(a.id)&&/^(i|we)$/.test(b.id);
-/* the parts of a key, checked. null when they do not go together */
+/* N alone: right now and at the moment. N:m only at the moment (is learning English), N:r only right now */
+const gNow=(N,ti)=>!!N&&(N===true||N.includes('rm'[ti]));
+/* the frame that a structure needs on the object (genSpec checks the rest) */
+const GENNEED={ps:['H','F','Y'],past:['P'],pc:['N','W'],pastc:['K'],going:['G'],will:['V','O'],might:['G','V'],can:['C'],must:['M'],should:['A'],used:['U'],ever:['E'],just:['J'],yet:['J'],shh:['S'],dur:['D1','D2'],want:['T']};
+/* the parts of a key, checked. null when they do not go together.
+   Telling someone about themselves is odd (You drink coffee every morning), so in the structures that tell what is,
+   "you" comes in questions (and in "You haven't sent it yet"). A question about myself is odd too (Do I work from home?). */
 function genSpec(k,f,sid,vid,oi,ti,x){const S=GEN.S[sid];if(!S||!GENF[k]||!GENF[k].includes(f))return null;oi=+oi||0;ti=+ti||0;x=+x||0;
- const q=f==='?'||f[0]==='q',sp={k,f,S,oi,ti,x};
- if(k==='be'||k==='was'||k==='durb'){const O=GEN.BE[oi];if(!O||vid!=='be'||x)return null;sp.O=O;const pl=O.d.includes('d')?'days':O.d.includes('s')?'hours':'';
-  if(k==='be'){if(ti||q&&S.id==='i')return null}
-  else if(k==='was'){const T=GEN.T.past[ti];if(!T||O.d.includes('n'))return null;sp.T=T}
-  else{const T=pl&&GEN.T[pl][ti];if(!T||q&&(S.id==='i'||ti))return null;sp.T=T}
-  return sp}
- if(k==='hv'){const O=GEN.HAVE[oi];if(!O||vid!=='have'||ti||x||q&&S.id==='i'||gSelf(S,O.e)||f==='-'&&O.m.includes('+'))return null;sp.O=O;return sp}
+ const q=f==='?'||f[0]==='q',neg=f==='-',you=S.k==='you',us=S.id==='we',me=S.id==='i',mine=me||us,sp={k,f,S,oi,ti,x};
+ /* what do I know about our neighbors? What they have, where they are and what they did, not what they have to do today */
+ if(S.id==='nb'&&/^(pc|pastc|can|must|should|shh|want|dur)$/.test(k)||S.id==='nb'&&(f==='qa'||f==='qw'))return null;
+ if(k==='be'||k==='was'||k==='durb'){const O=GEN.BE[oi];if(!O||vid!=='be'||x||S.cx==='c'&&!O.m.includes('$')||gGroup(S)&&!O.m.includes('^')||q&&mine||you&&!q||neg&&O.m.includes('+'))return null;sp.O=O;
+  if(k==='be')return ti?null:sp;
+  if(k==='was'){const T=GEN.T.past[ti];if(!T||!O.p.includes(GLT.past[ti]))return null;sp.T=T;return sp}
+  const T=O.d&&GEN.T[O.d==='d'?'days':'hours'][ti];if(!T||q&&ti)return null;sp.T=T;return sp}
+ if(k==='hv'){const O=GEN.HAVE[oi];if(!O||vid!=='have'||ti||x||q&&me||q&&us&&O.m.replace('^','')!=='$'||!q&&you||gSelf(S,O.e)||!gDom(S,O.m)||neg&&O.m.includes('+')||S.cx==='c'&&!O.m.includes('$'))return null;sp.O=O;return sp}
  if(/^if[123]$/.test(k)){const P=GEN.PAIRS[+String(vid).slice(1)];if(!P||vid[0]!=='p'||oi||ti||x||P.some(p=>!p[0]||p[1]<0))return null;
   if(k==='if3'&&P.some(p=>p[0].id==='getup')||P.some(p=>gSelf(S,p[0].o[p[1]].e)||!gFits(S,p[0],p[0].o[p[1]])))return null;sp.P=P;return sp}
- const V=GEN.V[vid];if(!V||!genVerbOk(k,V))return null;const O=V.o[oi];if(!O||!genObjOk(k,O)||gSelf(S,O.e))return null;sp.V=V;sp.O=O;
- if(!gFits(k==='want'?GEN.SL[x]||S:S,V,O))return null;
- const own=O.m.includes('~'),fact=V.fl.includes('s')||V.fl.includes('t');
- const day=(key,i,none)=>{if(none&&!i)return true;if(none&&/^(lose|forget)$/.test(V.id))return false;const j=none?i-1:i,T=GEN.T[key][j];if(!T||gClash(O.e,T.e)||own&&!GDAYT[key].includes(j)||key==='fut'&&(j===1||j===3)&&!O.m.includes('-')&&!V.fl.includes('n'))return false;sp.T=T;return true};
+ const V=GEN.V[vid];if(!V)return null;sp.V=V;const told=you&&!q;
+ /* "What…?" and "Where…?" have no object: they are kept under the first one, and their frames are the verb's */
+ if(f==='qa'||f==='qw'){const W=V.w;if(oi||x||me||us&&k!=='going'||S.cx==='c'||/[wc]/.test(S.cx)&&V.fl.includes('P'))return null;sp.O=V.o[0];
+  if(f==='qw')return k==='ps'&&V.fl.includes('p')&&!ti?sp:null;
+  if(k==='ps'){if(ti===7)return W.F?sp:null;const T=GEN.T.freq[ti];if(!T||!W.H||!W.H.includes(GLT.freq[ti]))return null;sp.T=T;return sp}
+  if(k==='pc'){const T=GEN.T.now[ti];if(!T||ti>1||!gNow(W.N,ti))return null;sp.T=T;return sp}
+  if(k!=='past'&&k!=='going')return null;const key=k==='past'?'past':'fut',T=GEN.T[key][ti],L=W[k==='past'?'P':'G'];if(!T||!L||!L.includes(GLT[key][ti])||k==='going'&&V.id==='go')return null;sp.T=T;return sp}
+ const O=V.o[oi];if(!O||gSelf(S,O.e))return null;sp.O=O;const F=O.f;
+ if(!(GENNEED[k]||[]).some(n=>F[n])||!gFits(k==='want'?GEN.SL[x]||S:S,V,O))return null;
+ /* a time word of a list, when the frame has its letter */
+ const tm=(list,i,letters)=>{const T=GEN.T[list][i];if(!T||!letters||letters===true||!letters.includes(GLT[list][i]))return false;sp.T=T;return true};
  switch(k){
-  case 'ps':if(q&&S.id==='i'||x)return null;
-   if(f==='qa'&&(!V.fl.includes('w')||own)||f==='qw'&&(!V.fl.includes('p')||oi||ti)||f==='qn'&&(fact||own||ti))return null;
-   if(fact){if(ti)return null}else if(own){if(ti>1)return null;sp.usu=ti?['always','תמיד']:['usually','בדרך כלל']}
-   else if(f!=='qw'&&f!=='qn'){const T=GEN.T.freq[ti];if(!T||gClash(O.e,T.e)||f==='-'&&ti!==3&&ti!==6)return null;sp.T=T}
-   /* without its object the question is the same for every object: only the first one counts */
-   if((f==='qa'||f==='qw')&&oi!==V.o.findIndex(o=>genObjOk(k,o)&&(f!=='qa'||!o.m.includes('~'))))return null;
-   return sp;
-  case 'pc':{const T=GEN.T.now[ti];if(!T||x||ti===2&&!V.fl.includes('l')||q&&S.id==='i'||f==='qa'&&(!V.fl.includes('w')||oi!==V.o.findIndex(o=>genObjOk(k,o))))return null;sp.T=T;return sp}
-  case 'past':if(x||q&&S.id==='i'||f==='qa'&&(!V.fl.includes('w')||oi!==V.o.findIndex(o=>genObjOk(k,o))))return null;
-   if(f==='qn'){if(ti)return null;return sp}return day('past',ti)?sp:null;
-  case 'pastc':{const E=GEN.EV[x];if(!E||ti||E.s&&genSame(S,GEN.S[E.s]))return null;sp.E=E;return sp}
-  case 'going':if(x||q&&S.id==='i'||f==='qa'&&(!V.fl.includes('w')||oi!==V.o.findIndex(o=>genObjOk(k,o))))return null;
-   if(f==='qn'){if(ti)return null;return sp}return day('fut',ti)?sp:null;
-  case 'will':if(f==='+'?x>2||x===2&&!/^(i|we)$/.test(S.id):x)return null;if(V.fl.includes('I')&&S.id==='i')return null;return day('fut',ti,1)?sp:null;
-  case 'might':if(x||V.fl.includes('I')&&S.id==='i')return null;return day('fut',ti,1)?sp:null;
-  case 'can':case 'must':{if(x)return null;const T=GEN.T.day[ti];if(!T||T.e&&(gClash(O.e,T.e)||own&&ti===3))return null;if(T.e)sp.T=T;return sp}
-  case 'should':return ti||x||q&&S.k==='you'?null:sp;
-  case 'shh':return ti||x?null:sp;
-  case 'used':return ti||x||q&&S.id==='i'?null:sp;
-  case 'ever':return ti||x?null:sp;
-  case 'just':return ti||x>1?null:sp;
-  case 'yet':return ti||x||q&&S.id==='i'?null:sp;
-  case 'dur':{const L=V.fl.includes('l'),H=V.fl.includes('h'),yr=ti>=4;if(x||ti>7)return null;if(q){if(S.id==='i'||ti)return null;sp.long=L;return sp}if(yr?!L:!H)return null;sp.T=GEN.T[yr?'years':'hours'][ti%4];sp.long=yr;return sp}
-  case 'want':{const S2=GEN.SL[x];if(!S2||ti||genSame(S,S2)||gSelf(S2,O.e)||q&&S.id==='i'||V.fl.includes('I')&&S2.id==='i')return null;sp.S2=S2;return sp}}
+  case 'ps':if(x||q&&mine||told)return null;
+   if(f==='qn')return F.Qp&&F.H&&!ti?sp:null;if(f==='qy'&&!F.B)return null;
+   if(ti===7)return F.F&&!(neg&&F.F==='+')?sp:null;if(ti>7){if(!F.Y||ti>9)return null;sp.usu=ti===9?['always','תמיד']:['usually','בדרך כלל'];return sp}
+   return (!neg||ti===3||ti===6)&&tm('freq',ti,F.H)?sp:null;
+  case 'pc':{const T=GEN.T.now[ti];if(!T||x||q&&mine||told||!(ti===2?F.W:gNow(F.N,ti)))return null;sp.T=T;return sp}
+  case 'past':if(x||q&&me||q&&us&&!F.J||you&&!q&&!(neg&&F.J))return null;
+   if(f==='qn')return F.Q&&!ti?sp:null;if(f==='qy'&&!F.B)return null;
+   /* a negative only where it was expected to happen (didn't send the report), not "didn't meet an old friend" */
+   if(neg&&!F.x)return null;return tm('past',ti,F.P)?sp:null;
+  case 'pastc':{const E=GEN.EV[x];if(!E||ti||you||!F.K.includes(GLT.ev[x])||E.s&&genSame(S,GEN.S[E.s]))return null;sp.E=E;return sp}
+  case 'going':if(x||q&&me||told||V.id==='go'||neg&&!(F.x||F.Q))return null;if(f==='qn')return F.Q&&!ti?sp:null;return tm('fut',ti,F.G)?sp:null;
+  case 'will':if(V.fl.includes('I')&&me||V.fl.includes('F'))return null;
+   if(f==='+'&&x===2){if(!F.O||!/^(i|we)$/.test(S.id))return null}else if(x>(f==='+'?1:0)||!F.V)return null;
+   return !ti||tm('fut',ti-1,F.G)?sp:null;
+  case 'might':if(x||you||V.fl.includes('I')&&me||V.fl.includes('F')||neg&&!(F.V||F.J))return null;return !ti||tm('fut',ti-1,F.G)?sp:null;
+  case 'can':case 'must':{const L=F[k==='can'?'C':'M'];if(x||!L||L===true||neg&&L.includes('+')||!neg&&!q&&L.includes('-'))return null;if(k==='can'&&L.includes('k')){if(ti)return null;sp.know=1;return sp}
+   if(!L.includes(GLT.day[ti]))return null;if(ti)sp.T=GEN.T.day[ti];return sp}
+  case 'should':return ti||x||q&&you||!F.A.includes(neg?'-':'+')?null:sp;
+  case 'shh':return ti||x||!F.S.includes(neg?'-':'+')?null:sp;
+  case 'used':return ti||x||q&&mine||told||neg&&F.U==='+'?null:sp;
+  case 'ever':return ti||x||q&&mine||told||V.fl.includes('X')?null:sp;
+  case 'just':return ti||x>1||you||V.fl.includes('X')?null:sp;
+  case 'yet':return ti||x||q&&me||V.fl.includes('X')?null:sp;
+  case 'dur':{if(x||ti>7||q&&mine||told)return null;if(q){if(ti)return null;sp.long=!!F.D2;return sp}const yr=ti>=4,L=F[yr?'D2':'D1'];
+   if(!L||!L.includes(GLT[yr?'years':'hours'][ti%4]))return null;sp.T=GEN.T[yr?'years':'hours'][ti%4];sp.long=yr;return sp}
+  case 'want':{const S2=GEN.SL[x];if(!S2||ti||genSame(S,S2)||gSelf(S2,O.e)||!gDom(S,O.m.replace('1','')+'^')||!gWant(S,S2,O)||q&&mine||told||V.fl.includes('I')&&S2.id==='i'||V.fl.includes('F'))return null;sp.S2=S2;return sp}}
  return null}
 
 /* ---------- the reason: why this structure ---------- */
@@ -21495,10 +21546,10 @@ function genWhy(sp){const {k,f}=sp,q=f==='?'||f[0]==='q',neg=f==='-',T=sp.T&&sp.
   case 'hv':return '״יש לי״ באנגלית הוא have (עם he, she או it: has), ולא there is.'+(q||neg?' בשלילה ובשאלה עוזר do: don\'t have, Do you have.':'');
   case 'pc':return T+' אומר שזה קורה בזמן הזה ולא תמיד, ולכן am, is או are ואחריו הפועל עם ing. בעברית ההווה אחד, ובאנגלית יש הבדל בין עכשיו להרגל.';
   case 'past':return (T?T+' הוא זמן שכבר נגמר, ולכן past simple.':'שואלים מתי זה קרה, על משהו שכבר נגמר, ולכן past simple.')+(q||neg?' בשלילה ובשאלה did לוקח את העבר, והפועל חוזר לבסיס.':' הפועל בא בצורת העבר שלו.');
-  case 'pastc':return '״באמצע״ מתאר משהו שהיה בתהליך כשקרה דבר אחר, ולכן was או were ואחריו הפועל עם ing. החלק עם when בא בעבר פשוט.';
+  case 'pastc':return 'זה היה באמצע, בתהליך, כשקרה הדבר האחר, ולכן was או were ואחריו הפועל עם ing. מה שקרה בבת אחת, אחרי when, בא בעבר פשוט.';
   case 'going':return '״הולך ל…״ היא תוכנית שכבר הוחלט עליה, ולכן be + going to ואחריו הפועל בבסיס.';
   case 'will':return f==='+'&&sp.x===2?'״אל תדאג״ ואחריו הבטחה, או החלטה של הרגע: will, ובדיבור I\'ll. אחרי will הפועל בבסיס.':'מה שאתה חושב שיקרה הוא תחזית, ולכן will. אחרי will הפועל בבסיס, בלי to ובלי s.';
-  case 'can':return '״יכול ל…״ באנגלית can, ואחריו הפועל בבסיס, בלי to ובלי s.'+(q?' בשאלה can קופץ לפני מי שעושה.':'');
+  case 'can':return (sp.know?'״יודע ל…״ הוא יכולת, ובאנגלית can (לא know to), ואחריו הפועל בבסיס, בלי to ובלי s.':'״יכול ל…״ באנגלית can, ואחריו הפועל בבסיס, בלי to ובלי s.')+(q?' בשאלה can קופץ לפני מי שעושה.':'');
   case 'must':return neg?'״לא חייב״ אומר שאין חובה, ולכן don\'t have to. זה לא איסור: mustn\'t אומר ״אסור״.':'״חייב ל…״ היא חובה: have to, ועם he, she או it: has to.'+(q?' בשאלה עוזר Do או Does.':'');
   case 'should':return '״כדאי״ היא עצה, ולכן should, ואחריו הפועל בבסיס, בלי to.';
   case 'ever':return f==='+'?'״כבר … פעם״ הוא ניסיון בחיים, בלי זמן מסוים, ולכן have ואחריו הצורה השלישית.':neg?'״אף פעם לא״, עד היום: have never ואחריו הצורה השלישית. never כבר שולל, ולכן בלי not.':'״… פעם?״ שואל על ניסיון בחיים: Have או Has קופץ קדימה, ו־ever בא לפני הצורה השלישית.';
@@ -21535,7 +21586,7 @@ function genBuild(sp){const {k,f,S,V,O,T}=sp,q=f==='?'||f[0]==='q',neg=f==='-',e
    else if(f==='qy'){h=gJ('למה',who,gPa(V,S),O.h,Th)+'?';o.obj=O.e;o.time=Te}
    else{h=(dr?(q?gJ(gPa(V,S),O.h,Th):gJ(Th,lo,gPa(V,S),O.h)):gJ(S.he,lo,gPa(V,S),O.h,Th))+end;o.obj=O.e;o.time=Te}
    e=genEn('past',f,S,V,o);break}
-  case 'pastc':h=sp.E.h+', '+gJ(who,GHAYA[S.p],'באמצע',V.inf,O.h)+'.';e=gCap(sp.E.e)+', '+genEn('pastc','+',S,V,{obj:O.e,low:1});break;
+  case 'pastc':h=gJ(who,gPa(V,S),O.h,sp.E.h)+'. ('+GHAYA[S.p]+' באמצע)';e=genEn('pastc','+',S,V,{obj:O.e,raw:1})+' '+sp.E.e+'.';a.push(gCap(sp.E.e)+', '+genEn('pastc','+',S,V,{obj:O.e,low:1}));break;
   case 'going':{const o={wh:wh&&wh[1]};
    if(f==='qa'){h=gJ('מה',S.he,gW('go',S),V.inf,Th)+'?';o.time=Te}
    else if(f==='qn'){h=gJ('מתי',S.he,gW('go',S),V.inf,O.h)+'?';o.obj=O.e}
@@ -21543,11 +21594,12 @@ function genBuild(sp){const {k,f,S,V,O,T}=sp,q=f==='?'||f[0]==='q',neg=f==='-',e
    e=genEn('going',f,S,V,o);break}
   case 'will':{const inH='ש'+gJ(S.he,gFu(V,S),O.h,Th),o={obj:O.e,time:Te,low:1,raw:1},inE=genEn('will','+',S,V,o),inG=genEn('going','+',S,V,o);
    if(f==='+'&&sp.x===2){h='אל תדאג, '+gJ(S.he,gFu(V,S),O.h,Th)+'.';e="Don't worry, "+inE+'.'}
-   else{const L=f==='-'?['אני לא חושב ','I don\'t think ']:f==='?'?['אתה חושב ','Do you think ']:sp.x===1?['אני בטוח ','I\'m sure ']:['אני חושב ','I think '];h=L[0]+inH+end;e=L[1]+inE+end;a.push(L[1]+inG+end)}break}
+   else{const L=f==='-'?['אני לא חושב ','I don\'t think ']:f==='?'?[['אתה חושב ','את חושבת ','אתם חושבים '][S.k==='you'?GPR[S.p]:0],'Do you think ']:sp.x===1?['אני בטוח ','I\'m sure ']:['אני חושב ','I think '];h=L[0]+inH+end;e=L[1]+inE+end;a.push(L[1]+inG+end)}break}
   case 'might':{const o={obj:O.e,time:Te};h=gJ('אולי',S.he,lo,gFu(V,S),O.h,Th)+'.';e=genEn('might',f,S,V,o);a.push(e.replace(' might ',' may '),'Maybe '+genEn('will',f,S,V,Object.assign({low:1},o)));break}
-  case 'can':case 'must':h=gJ(S.he,lo,gW(k,S),V.inf,O.h,Th)+end;e=genEn(k,f,S,V,{obj:O.e,time:Te});break;
+  case 'can':case 'must':h=gJ(S.he,lo,gW(sp.know?'know':k,S),V.inf,O.h,Th)+end;e=genEn(k,f,S,V,{obj:O.e,time:Te});break;
   case 'should':h=gJ(lo,'כדאי',gDat(S),V.inf,O.h)+end;e=genEn('should',f,S,V,{obj:O.e});break;
-  case 'used':h=(V.fl.includes('t')?gJ('פעם',who,lo,gPa(V,S),O.h):gJ('פעם',who,lo,GHAYA[S.p],gPr(V,S),O.h))+end;e=genEn('used',f,S,V,{obj:O.e});break;
+  /* a state that is over is plain past in Hebrew (פעם גרתי בחיפה); a habit that is over is הייתי + the present (פעם הייתי שותה קפה), so that פעם is not read as "one time" */
+  case 'used':h=(!O.f.H&&!O.f.Y?gJ('פעם',who,lo,gPa(V,S),O.h):gJ('פעם',who,lo,GHAYA[S.p],gPr(V,S),O.h))+end;e=genEn('used',f,S,V,{obj:O.e});break;
   case 'ever':if(f==='+'){h=gJ(who,'כבר',gPa(V,S),'פעם',O.h)+'.';e=genEn('pp','+',S,V,{obj:O.e,end:'before'});a.push(genEn('pp','+',S,V,{obj:O.e}))}
    else if(neg){h=gJ(who,'אף פעם לא',gPa(V,S),O.h)+'.';e=genEn('pp','+',S,V,{adv:'never',obj:O.e});a.push(genEn('pp','-',S,V,{obj:O.e,end:'before'}),genEn('pp','-',S,V,{obj:O.e}),genEn('pp','-',S,V,{adv:'ever',obj:O.e}),genEn('pp','+',S,V,{adv:'never',obj:O.e,end:'before'}))}
    else{h=gJ(who,gPa(V,S),'פעם',O.h)+'?';e=genEn('pp','?',S,V,{adv:'ever',obj:O.e});a.push(genEn('pp','?',S,V,{obj:O.e,end:'before'}),genEn('pp','?',S,V,{obj:O.e}),genEn('pp','?',S,V,{adv:'ever',obj:O.e,end:'before'}))}break;
@@ -21574,7 +21626,7 @@ function genMk(key){const p=String(key).split(':');if(p[0]!=='gen'||p.length!==8
  const t=genTool(sp.k,sp.f);return {type:'speak',key,t:TM[t]?t:'other',src:genBuild(sp),gen:sp.k}}
 /* the verbs (or what stands in their place) that a structure can use */
 function genVerbs(k){if(k==='be'||k==='was'||k==='durb')return [['be',GEN.BE.length]];if(k==='hv')return [['have',GEN.HAVE.length]];if(/^if[123]$/.test(k))return GEN.PAIRS.map((p,i)=>['p'+i,1]);
- return GEN.VL.filter(V=>genVerbOk(k,V)).map(V=>[V.id,V.o.length])}
+ const W={ps:['H','F'],pc:['N'],past:['P'],going:['G']}[k]||[];return GEN.VL.filter(V=>V.o.some(o=>GENNEED[k].some(n=>o.f[n]))||W.some(n=>V.w[n])).map(V=>[V.id,V.o.length])}
 /* every sentence of a structure, by its key: for counting, and for the tests */
 function genEach(k,cb){const F=GENF[k],nt=GENT[k]||1,nx=GENX[k]||1;let n=0;
  genVerbs(k).forEach(([vid,no])=>{for(let oi=0;oi<no;oi++)for(const f of F)for(const S of GEN.SL)for(let ti=0;ti<nt;ti++)for(let x=0;x<nx;x++)if(genSpec(k,f,S.id,vid,oi,ti,x)){n++;if(cb)cb(genKey(k,f,S.id,vid,oi,ti,x))}});return n}
@@ -21601,6 +21653,9 @@ function genKeys(sel,n){const G=genP(),W={};(sel&&sel.length?sel:genSel()).forEa
  const keys=[],used=new Set(RECENT);let last='',run=0;
  for(let g=0;keys.length<n&&g<n*30;g++){const k=wpick(W);if(k===last&&run>=2&&Object.keys(W).length>2)continue;const key=genDraw(k,used);if(!key)continue;used.add(key);keys.push(key);run=k===last?run+1:1;last=k}
  return keys}
+/* A sentence that waits in the review and can no longer be built (its parts were filtered out in a later version) would
+   wait there forever and be counted as due. Called once when the app starts. */
+function genPrune(){let n=0;for(const k in P.deck)if(k.slice(0,4)==='gen:'&&!genMk(k)){delete P.deck[k];n++}return n}
 /* called by rec(): how each structure goes */
 function genNote(it,ok){const G=genP(),r=G.k[it.gen]=G.k[it.gen]||[0,0];r[1]++;if(ok)r[0]++;if(r[1]>40){r[0]=Math.round(r[0]/2);r[1]=Math.round(r[1]/2)}G.n=(G.n||0)+1}
 
@@ -23140,7 +23195,7 @@ function act0(a,el){const it=S&&S.items[S.i];
  case 'ldfeel':LDF=+el.dataset.v;document.querySelectorAll('[data-act=ldfeel]').forEach(b=>b.classList.toggle('on',b===el));break;
  case 'ldsave':if(!LDF){toast('בחר איך זה הרגיש.');break}ldSave(el.dataset.id);break;
  }}
-function boot(){const mig=!!P._mig;rollDay();const had=Object.keys(P.ach).length;achCheck(true);streakTick();
+function boot(){const mig=!!P._mig;rollDay();if(genPrune())save();const had=Object.keys(P.ach).length;achCheck(true);streakTick();
  /* the home unit is passed already (from before the home screen moved on by itself): on to the next one */
  {const u=curUnit();if(unitPassed(u))unitOn(u)}
  if(mig){const n=Object.keys(P.ach).length-had;celebrate({k:'level',t:'ברוכים הבאים לגרסה החדשה',d:'ההתקדמות שלך נספרה: '+P.xp+' נקודות'+(n?' ו־'+n+' הישגים':'')+'.'});delete P._mig}
