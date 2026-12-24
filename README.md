@@ -434,7 +434,7 @@
 
 ## שחרור גרסה
 
-1. מעלים את `VERSION` ב־`source/build.py` (למשל `fq-2026-12-22d`). ה־service worker שומר את הקבצים הישנים עד שהוא רואה גרסה חדשה.
+1. מעלים את `VERSION` ב־`source/build.py` (למשל `fq-2026-12-24a`). ה־service worker שומר את הקבצים הישנים עד שהוא רואה גרסה חדשה.
 2. `python source/build.py --publish`
 3. מריצים את הבדיקות (`node source/tests/test_logic.js` מסתיים ב־`117 passed, 0 failed`), ודוחפים ל־`main`. הבדיקות ב־GitHub צריכות לעבור.
 

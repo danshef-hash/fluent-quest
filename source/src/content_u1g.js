@@ -330,7 +330,15 @@ A lot of {people} work from home.|הרבה אנשים עובדים מהבית.|w
 +{That} client always changes his mind.|הלקוח ההוא תמיד משנה את דעתו.|work
 +{These} settings control the whole system.|ההגדרות האלה שולטות בכל המערכת.|tech
 +{Those} children need more support at school.|הילדים ההם צריכים יותר תמיכה בבית הספר.|learn
-+{This} feature is useful for busy teachers.|התכונה הזאת שימושית למורים עסוקים.|tech`)
++{This} feature is useful for busy teachers.|התכונה הזאת שימושית למורים עסוקים.|tech
++{Those} engineers work in our Berlin office.|המהנדסים ההם עובדים במשרד שלנו בברלין.|work
++{This} printer never works when I need it.|המדפסת הזאת אף פעם לא עובדת כשאני צריך אותה.|tech
++{That} hotel has a pool and a gym.|המלון ההוא כולל בריכה וחדר כושר.|travel
++{These} apples are fresh, and I buy them every week.|התפוחים האלה טריים, ואני קונה אותם כל שבוע.|food
++{This is} my old friend from university.|זה החבר הוותיק שלי מהאוניברסיטה.|friends
++{These are} the keys to our new apartment.|אלה המפתחות לדירה החדשה שלנו.|home
++{That's} a fair offer, so I accept it.|זו הצעה הוגנת, אז אני מקבל אותה.|work|מגיבים להצעה שנאמרה הרגע, ולכן that. אחריה חייב לבוא is, ובדיבור מקצרים אותו ל־’s.
++Many {people} are nervous before a job interview.|הרבה אנשים לחוצים לפני ראיון עבודה.|feel`)
   }
   ],
   traps: FQ_ASK("trap", {obj: `

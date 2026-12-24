@@ -113,7 +113,15 @@ I'm {in} the car.|אני במכונית.|daily
 +He keeps the original contract {in} a safe.|הוא שומר את החוזה המקורי בכספת.|work
 +Someone is always {at} the front desk to help visitors.|תמיד יש מישהו בדלפק הקבלה כדי לעזור למבקרים.|work
 +I bring my own lunch {to} the office.|אני מביא לעצמי ארוחת צהריים למשרד.|food
-+She's {at home} with a sick child today.|היא בבית עם ילד חולה היום.|feel`)
++She's {at home} with a sick child today.|היא בבית עם ילד חולה היום.|feel
++Her sister lives {in} Canada.|אחותה גרה בקנדה.|friends
++The suitcases are {on} the bedroom floor.|המזוודות על רצפת חדר השינה.|home
++We wait {at} the gate for our flight.|אנחנו מחכים בשער לטיסה שלנו.|travel
++My mother is sick today, so she's {at home}.|אימא שלי חולה היום, אז היא בבית.|feel
++I drive my kids {to} school every morning.|אני מסיע את הילדים שלי לבית הספר כל בוקר.|home
++My colleagues {go home} early every Friday.|העמיתים שלי חוזרים הביתה מוקדם כל יום שישי.|work
++My daughter talks to her friends {on the bus}.|הבת שלי מדברת עם החברות שלה באוטובוס.|friends
++I always arrive {at the airport} two hours early.|אני תמיד מגיע לשדה התעופה שעתיים מוקדם.|travel`)
   },
   {
     id: "tim",

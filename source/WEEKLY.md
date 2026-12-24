@@ -14,7 +14,7 @@ Learner is at: u1b
 
 ## The queue (the order of the course)
 
-ps, psn, obj, own, ths ← next, doq, whq, plc, tim, thr, hv, can, canr, art, the, pst, pstq, pc, pcs, psc, whn, gt, wil, vto, ving, cmp, sup, qty, mm, adv, sos, must, shd, ever, past, dur, just, yet, tag, sod, usd, beus, if1, if2, mby, bet, wantto, letmake, pas, pasm, slf, hsd, rel, conn, hdd, hbn, shh, if3, mh, mgh, fcn, fpf, rep, repq, pol, sft, nrl, ptc, eml, emf, sig, data, cleft, inv, mix, rth, hedge, polite, frm, phr, col, idm, qa, brg, prs, evd, stry, hook, iron, wit, arg, reb, open, clos, svo, adjn, be1, beq
+ps, psn, obj, own, ths, doq, whq, plc, tim ← next, thr, hv, can, canr, art, the, pst, pstq, pc, pcs, psc, whn, gt, wil, vto, ving, cmp, sup, qty, mm, adv, sos, must, shd, ever, past, dur, just, yet, tag, sod, usd, beus, if1, if2, mby, bet, wantto, letmake, pas, pasm, slf, hsd, rel, conn, hdd, hbn, shh, if3, mh, mgh, fcn, fpf, rep, repq, pol, sft, nrl, ptc, eml, emf, sig, data, cleft, inv, mix, rth, hedge, polite, frm, phr, col, idm, qa, brg, prs, evd, stry, hook, iron, wit, arg, reb, open, clos, svo, adjn, be1, beq
 
 `node source/tools/examples.js nothing` prints every unit with its tools, and the file of a tool is `source/src/content_<unit>.js`.
 
@@ -73,3 +73,4 @@ In Hebrew, short, to the learner: how many sentences were added and to which top
 |---|---|---|---|
 | 2026-12-18 | fq-2026-12-18a | 23 tools of worlds 1–2 (by hand) | 288 |
 | 2026-12-18 | fq-2026-12-18b | ps, psn, obj, own | 32 |
+| 2026-12-24 | fq-2026-12-24a | ths, doq, whq, plc | 32 |

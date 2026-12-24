@@ -139,7 +139,16 @@ window.UNITS.push({
       {e:"Does the program save my work in the cloud?", h:"התוכנה שומרת את העבודה שלי בענן?", c:"tech", r:1},
       {e:"Do you recommend this restaurant?", h:"אתה ממליץ על המסעדה הזאת?", c:"food", r:1},
       {e:"Does he deserve another chance?", h:"מגיע לו עוד סיכוי?", c:"feel", r:1, n:"״מגיע לו״ הוא he deserves. בשאלה ה־s עוברת אל Does."},
-      {e:"Do the neighbors complain about the noise?", h:"השכנים מתלוננים על הרעש?", c:"home", r:1}
+      {e:"Do the neighbors complain about the noise?", h:"השכנים מתלוננים על הרעש?", c:"home", r:1},
+      /* weekly fq-2026-12-24a */
+      {e:"Does your manager read your reports?", h:"המנהל שלך קורא את הדוחות שלך?", c:"work", r:1},
+      {e:"Do you use a password manager?", h:"אתה משתמש במנהל סיסמאות?", c:"tech", r:1},
+      {e:"Does your landlord allow pets?", h:"בעל הבית שלך מרשה חיות מחמד?", c:"home", r:1},
+      {e:"Does this train stop in Haifa?", h:"הרכבת הזאת עוצרת בחיפה?", c:"travel", r:1},
+      {e:"Do your guests eat fish?", h:"האורחים שלך אוכלים דגים?", c:"food", r:1},
+      {e:"Do you understand this rule?", h:"אתה מבין את הכלל הזה?", c:"learn", r:1},
+      {e:"Does the noise bother you?", h:"הרעש מפריע לך?", c:"feel", r:1, n:"בעברית ״מפריע לך״ עם ״ל״. באנגלית bother בא ישר עם האדם: bother you, בלי to."},
+      {e:"Does she remember my name?", h:"היא זוכרת את השם שלי?", c:"friends", r:1}
     ]
   },
   {
@@ -264,7 +273,16 @@ window.UNITS.push({
       {e:"Which approach do you prefer?", h:"איזו גישה אתה מעדיף?", c:"work", r:1},
       {e:"Why do people resist change?", h:"למה אנשים מתנגדים לשינוי?", c:"feel", r:1},
       {e:"How much does the repair cost?", h:"כמה עולה התיקון?", c:"daily", r:1},
-      {e:"What does this expression mean?", h:"מה פירוש הביטוי הזה?", c:"learn", r:1}
+      {e:"What does this expression mean?", h:"מה פירוש הביטוי הזה?", c:"learn", r:1},
+      /* weekly fq-2026-12-24a */
+      {e:"What time does your flight leave?", h:"באיזו שעה הטיסה שלך יוצאת?", c:"travel", r:1},
+      {e:"Why does this app need my location?", h:"למה האפליקציה הזאת צריכה את המיקום שלי?", c:"tech", r:1},
+      {e:"How many hours do you sleep?", h:"כמה שעות אתה ישן?", c:"feel", r:1},
+      {e:"Where do you buy vegetables?", h:"איפה אתה קונה ירקות?", c:"food", r:1},
+      {e:"Who teaches your children English?", h:"מי מלמד את הילדים שלך אנגלית?", c:"learn", r:1, n:"בשאלה ״מי מלמד״ המילה Who היא מי שעושה, ולכן אין do והפועל מקבל s: teaches."},
+      {e:"What does your boss think about this plan?", h:"מה הבוס שלך חושב על התוכנית הזאת?", c:"work", r:1},
+      {e:"How do you spell your last name?", h:"איך אתה מאיית את שם המשפחה שלך?", c:"daily", r:1},
+      {e:"How often do you call your parents?", h:"כל כמה זמן אתה מתקשר להורים שלך?", c:"home", r:1}
     ]
   }
   ],
