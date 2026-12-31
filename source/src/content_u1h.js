@@ -222,7 +222,15 @@ The kids wake up {at} six.|הילדים מתעוררים בשש.|home
 +The offer is valid {until} the end of March.|ההצעה תקפה עד סוף מרץ.|work|ההצעה תקפה לאורך כל התקופה, ולכן until. מועד אחרון להגיש היה by.
 +He reviews every application {by} Wednesday.|הוא בודק את כל הבקשות עד יום רביעי.|work
 +Teachers prepare the exams {in} December.|המורים מכינים את המבחנים בדצמבר.|learn
-+I have a medical appointment {next week}.|יש לי תור לרופא בשבוע הבא.|feel`)
++I have a medical appointment {next week}.|יש לי תור לרופא בשבוע הבא.|feel
++The new software launches {in} March.|התוכנה החדשה יוצאת במרץ.|tech
++Our flight leaves {at} six in the morning.|הטיסה שלנו יוצאת בשש בבוקר.|travel
++My friends come to our house {on} Friday evening.|החברים שלי באים אלינו הביתה ביום שישי בערב.|friends
++Our neighbors play loud music {at night}.|השכנים שלנו מנגנים מוזיקה רועשת בלילה.|home
++The manager presents the results {next week}.|המנהלת מציגה את התוצאות בשבוע הבא.|work
++We stay at the hotel {until} Sunday.|אנחנו נשארים במלון עד יום ראשון.|travel
++The package arrives {by} Monday.|החבילה מגיעה עד יום שני.|daily
++My brother finishes his degree {this year}.|אחי מסיים את התואר שלו השנה.|learn`)
   }
   ],
   traps: FQ_ASK("trap", {plc: `

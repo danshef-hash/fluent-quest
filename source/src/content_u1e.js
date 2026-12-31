@@ -127,7 +127,16 @@ window.UNITS.push({
       {e:"Children can learn two languages at once.", h:"ילדים יכולים ללמוד שתי שפות בבת אחת.", c:"learn", r:1},
       {e:"This program can analyze huge amounts of data.", h:"התוכנה הזאת יכולה לנתח כמויות עצומות של נתונים.", c:"tech", r:1},
       {e:"He can't accept criticism.", h:"הוא לא יודע לקבל ביקורת.", c:"feel", r:1},
-      {e:"You can cancel the reservation for free.", h:"אפשר לבטל את ההזמנה בחינם.", c:"travel", r:1}
+      {e:"You can cancel the reservation for free.", h:"אפשר לבטל את ההזמנה בחינם.", c:"travel", r:1},
+      /* weekly fq-2026-12-31a */
+      {e:"My daughter can read in two languages.", h:"הבת שלי יודעת לקרוא בשתי שפות.", c:"learn", r:1},
+      {e:"He can fix almost any computer problem.", h:"הוא יודע לתקן כמעט כל בעיה במחשב.", c:"tech", r:1},
+      {e:"You can pay by card at the front desk.", h:"אפשר לשלם בכרטיס אשראי בדלפק הקבלה.", c:"travel", r:1},
+      {e:"We can start the meeting at nine.", h:"אנחנו יכולים להתחיל את הישיבה בתשע.", c:"work", r:1},
+      {e:"My grandfather can't use a smartphone.", h:"סבא שלי לא יודע להשתמש בסמארטפון.", c:"home", r:1},
+      {e:"Can you open the window, please?", h:"אתה יכול לפתוח את החלון, בבקשה?", c:"daily", r:1},
+      {e:"I can see the sea from our balcony.", h:"אני יכול לראות את הים מהמרפסת שלנו.", c:"home", r:1},
+      {e:"My mother can't drive at night.", h:"אמא שלי לא יכולה לנהוג בלילה.", c:"daily", r:1}
     ]
   },
   {

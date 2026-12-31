@@ -129,7 +129,16 @@ window.UNITS.push({
       {e:"There's a risk of rain this weekend.", h:"יש סיכוי לגשם בסוף השבוע.", c:"travel", r:1},
       {e:"Are there any security problems?", h:"יש בעיות אבטחה?", c:"tech", r:1},
       {e:"There are clear rules in this house.", h:"יש כללים ברורים בבית הזה.", c:"home", r:1},
-      {e:"There's a small misunderstanding between us.", h:"יש בינינו אי־הבנה קטנה.", c:"friends", r:1}
+      {e:"There's a small misunderstanding between us.", h:"יש בינינו אי־הבנה קטנה.", c:"friends", r:1},
+      /* weekly fq-2026-12-31a */
+      {e:"There's a long delay at the border.", h:"יש עיכוב ארוך בגבול.", c:"travel", r:1},
+      {e:"There are three bugs in the latest update.", h:"יש שלושה באגים בעדכון האחרון.", c:"tech", r:1},
+      {e:"There was a power outage in our building this morning.", h:"הייתה הפסקת חשמל בבניין שלנו הבוקר.", c:"home", r:1},
+      {e:"There were thousands of people at the concert.", h:"היו אלפי אנשים בקונצרט.", c:"fun", r:1},
+      {e:"There's an important exam on Monday.", h:"יש מבחן חשוב ביום שני.", c:"learn", r:1},
+      {e:"There's no hot water this morning.", h:"אין מים חמים הבוקר.", c:"home", r:1},
+      {e:"There's something strange about this email.", h:"יש משהו מוזר באימייל הזה.", c:"tech", r:1},
+      {e:"There are fresh vegetables at the local market.", h:"יש ירקות טריים בשוק המקומי.", c:"food", r:1}
     ]
   },
   {
@@ -245,7 +254,16 @@ window.UNITS.push({
       {e:"I don't have the patience for long meetings.", h:"אין לי סבלנות לישיבות ארוכות.", c:"feel", r:1},
       {e:"The old version has several bugs.", h:"בגרסה הישנה יש כמה באגים.", c:"tech", r:1},
       {e:"Does the apartment have a balcony?", h:"יש מרפסת בדירה?", c:"home", r:1},
-      {e:"We have a lot in common.", h:"יש לנו הרבה במשותף.", c:"friends", r:1}
+      {e:"We have a lot in common.", h:"יש לנו הרבה במשותף.", c:"friends", r:1},
+      /* weekly fq-2026-12-31a */
+      {e:"My sister has a degree in economics.", h:"לאחותי יש תואר בכלכלה.", c:"learn", r:1},
+      {e:"Do you have a spare key?", h:"יש לך מפתח רזרבי?", c:"home", r:1},
+      {e:"We don't have any plans for Friday.", h:"אין לנו שום תוכניות ליום שישי.", c:"friends", r:1},
+      {e:"He doesn't have a work visa.", h:"אין לו אשרת עבודה.", c:"travel", r:1},
+      {e:"Our new office has a big kitchen.", h:"במשרד החדש שלנו יש מטבח גדול.", c:"work", r:1},
+      {e:"Do they have a table for six?", h:"יש להם שולחן לשישה?", c:"food", r:1},
+      {e:"I have a bad feeling about this.", h:"יש לי הרגשה רעה לגבי זה.", c:"feel", r:1},
+      {e:"My daughter has a lot of homework today.", h:"לבת שלי יש הרבה שיעורי בית היום.", c:"home", r:1}
     ]
   }
   ],
